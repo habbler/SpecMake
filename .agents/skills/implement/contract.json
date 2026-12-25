@@ -1,0 +1,28 @@
+{
+  "id": "SK-05",
+  "name": "implement",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-04",
+    "FM-02",
+    "ARCH-02"
+  ],
+  "inputs": [
+    "contract",
+    "existing implementation",
+    "target context"
+  ],
+  "outputs": [
+    "minimal patch",
+    "validation results"
+  ],
+  "validators": [
+    "distinguishing case",
+    "regression suite"
+  ],
+  "preserves": [
+    "passing behaviour",
+    "hand edits"
+  ]
+}

@@ -39,3 +39,7 @@ Expect the [inventory](documentation/inventory.json) and its [receipt](metadata/
 ## Design lineage
 
 [Build Systems à la Carte](https://simon.peytonjones.org/assets/pdfs/build-systems-original.pdf) and [Shake](https://shakebuild.com/) inform the scheduler. [Salsa](https://github.com/salsa-rs/salsa) and [PIE](https://www.pl.informatik.uni-mainz.de/files/2019/04/pie-design.pdf) motivate tracked reads and persistent execution. [Model synchronization](https://arxiv.org/abs/2005.14510) motivates preserving existing decisions. [W3C Web Annotation](https://www.w3.org/TR/annotation-model/#text-quote-selector) informs textual anchoring. Compare [SpecD](https://github.com/specd-sdd/SpecD) for specification impact analysis.
+
+## Agent-assisted development
+
+[AGENTS.md](AGENTS.md) defines project conventions. The [ten repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review and traceability. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.

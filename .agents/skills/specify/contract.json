@@ -1,0 +1,28 @@
+{
+  "id": "SK-01",
+  "name": "specify",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "BR-01",
+    "FR-08"
+  ],
+  "inputs": [
+    "request",
+    "existing clauses"
+  ],
+  "outputs": [
+    "business rule",
+    "functional requirement",
+    "acceptance example"
+  ],
+  "validators": [
+    "unique IDs",
+    "observable outcome",
+    "scope boundary"
+  ],
+  "preserves": [
+    "existing IDs",
+    "unrelated behaviour"
+  ]
+}

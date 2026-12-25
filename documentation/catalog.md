@@ -31,5 +31,26 @@ Generated from identified sections. Edit the sources.
 | FR-06 | [Verify claims](../specifications/functional/system.md) | BR-01, BR-02 |
 | FR-07 | [Recover across revisions](../specifications/functional/system.md) | BR-03 |
 | FR-08 | [Report and review](../specifications/functional/system.md) | BR-01, BR-04 |
+| PROC-01 | [specify](../.agents/skills/specify/SKILL.md) | SK-01 |
+| PROC-02 | [formalize](../.agents/skills/formalize/SKILL.md) | SK-02 |
+| PROC-03 | [impact-analysis](../.agents/skills/impact-analysis/SKILL.md) | SK-03 |
+| PROC-04 | [design](../.agents/skills/design/SKILL.md) | SK-04 |
+| PROC-05 | [implement](../.agents/skills/implement/SKILL.md) | SK-05 |
+| PROC-06 | [generate-tests](../.agents/skills/generate-tests/SKILL.md) | SK-06 |
+| PROC-07 | [verify](../.agents/skills/verify/SKILL.md) | SK-07 |
+| PROC-08 | [manage-target](../.agents/skills/manage-target/SKILL.md) | SK-08 |
+| PROC-09 | [architecture-review](../.agents/skills/architecture-review/SKILL.md) | SK-09 |
+| PROC-10 | [maintain-traceability](../.agents/skills/maintain-traceability/SKILL.md) | SK-10 |
 | RULE-01 | [Independent evidence](../rules/validators/evidence.md) | FR-06 |
 | RULE-02 | [From intent to patches](../rules/transformations/refinement.md) | FR-04 |
+| RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
+| SK-01 | [specify contract](../.agents/skills/specify/contract.json) | BR-01, FR-08, RULE-03 |
+| SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | FM-01, FM-02, FM-03, RULE-03 |
+| SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FR-03, RULE-03 |
+| SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, RULE-03 |
+| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FR-04, RULE-03 |
+| SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, FR-06, RULE-01, RULE-03 |
+| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | FM-01, FR-07, RULE-01, RULE-03 |
+| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, ARCH-03, FR-05, RULE-03 |
+| SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, FM-03, RULE-03 |
+| SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FR-01, RULE-03 |

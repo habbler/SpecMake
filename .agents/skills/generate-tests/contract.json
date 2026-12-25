@@ -1,0 +1,28 @@
+{
+  "id": "SK-06",
+  "name": "generate-tests",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-06",
+    "RULE-01",
+    "AC-03"
+  ],
+  "inputs": [
+    "approved predicate",
+    "test strategy",
+    "target adapter"
+  ],
+  "outputs": [
+    "abstract cases",
+    "executable tests"
+  ],
+  "validators": [
+    "boundary cases",
+    "mutation sensitivity"
+  ],
+  "preserves": [
+    "independent oracle",
+    "existing assertions"
+  ]
+}

@@ -23,11 +23,54 @@ def fragments(path, data):
     for i, match in enumerate(headings):
         start = match.start()
         end = headings[i + 1].start() if i + 1 < len(headings) else len(data)
-        body = data[start:end]
-        text = body.decode()
-        yield (match[1].decode(), match[2].decode(), path, start, end,
-               data.count(b"\n", 0, start) + 1, data[:start].decode()[-48:],
-               text[:64], text[-64:], data[end:].decode()[:48], digest(body))
+        yield region(match[1].decode(), match[2].decode(), path, data, start, end)
+
+
+def region(key, title, path, data, start, end):
+    body = data[start:end]
+    text = body.decode()
+    return (key, title, path, start, end, data.count(b"\n", 0, start) + 1,
+            data[:start].decode()[-48:], text[:64], text[-64:],
+            data[end:].decode()[:48], digest(body))
+
+
+def workflows(root, links):
+    """Read the repository's deliberately small, single-line frontmatter subset."""
+    for folder in sorted((root / ".agents/skills").glob("*")):
+        if not folder.is_dir():
+            continue
+        name = folder.name
+        contract = folder / "contract.json"
+        procedure = folder / "SKILL.md"
+        raw = contract.read_bytes()
+        spec = json.loads(raw)
+        instructions = procedure.read_bytes()
+        header = instructions.decode().splitlines()
+        if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name)
+                or len(header) < 5 or header[:2] != ["---", f"name: {name}"]
+                or not re.fullmatch(r"description: \S.*", header[2])
+                or header[3] != "---" or not "".join(header[4:]).strip()
+                or not isinstance(spec, dict) or spec.get("name") != name):
+            raise ValueError(f"invalid workflow metadata in {folder}")
+        key = spec.get("id")
+        if (not isinstance(key, str) or not re.fullmatch(r"SK-[0-9]+", key)
+                or type(spec.get("version")) is not int or spec["version"] < 1):
+            raise ValueError(f"invalid workflow ID or version in {contract}")
+        for field in ("requires", "inputs", "outputs", "validators", "preserves"):
+            items = spec.get(field)
+            if (not isinstance(items, list) or not items
+                    or any(not isinstance(x, str) or not x.strip() for x in items)
+                    or len(set(items)) != len(items)):
+                raise ValueError(f"invalid {field} in {contract}")
+        proc = key.replace("SK-", "PROC-")
+        if key in links or proc in links:
+            raise ValueError(f"duplicate workflow or manual edge for {key}")
+        links[key] = spec["requires"]
+        links[proc] = [key]
+        yield region(key, f"{name} contract", contract.relative_to(root).as_posix(),
+                     raw, 0, len(raw))
+        yield region(proc, name, procedure.relative_to(root).as_posix(),
+                     instructions, 0, len(instructions))
 
 
 def index(root):
@@ -49,6 +92,8 @@ def index(root):
                         except sqlite3.IntegrityError as exc:
                             raise ValueError(f"duplicate ID {row[0]} in {file}") from exc
             links = json.loads((root / "metadata/dependencies/trace.json").read_text("utf8"))
+            db.executemany("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                           workflows(root, links))
             rows = db.execute("SELECT id,title,path,digest FROM artifact ORDER BY id").fetchall()
             missing = (set(links) | {v for vs in links.values() for v in vs}) - {r[0] for r in rows}
             if missing:

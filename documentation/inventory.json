@@ -247,6 +247,96 @@
   },
   {
     "depends": [
+      "SK-01"
+    ],
+    "digest": "2f0ff5f8cb8aab02e89ecd554ee21e2afa5dbfd236e3d6b9cf16a24042f83240",
+    "id": "PROC-01",
+    "path": ".agents/skills/specify/SKILL.md",
+    "title": "specify"
+  },
+  {
+    "depends": [
+      "SK-02"
+    ],
+    "digest": "7bffcadabc8259150cccf571022ff4a8df968bf4fe9371c2f96c44eb79ef9323",
+    "id": "PROC-02",
+    "path": ".agents/skills/formalize/SKILL.md",
+    "title": "formalize"
+  },
+  {
+    "depends": [
+      "SK-03"
+    ],
+    "digest": "b63345465767dd0b418530debc2090193cefab8e49a47c8d77fcc01f257cc367",
+    "id": "PROC-03",
+    "path": ".agents/skills/impact-analysis/SKILL.md",
+    "title": "impact-analysis"
+  },
+  {
+    "depends": [
+      "SK-04"
+    ],
+    "digest": "f9964e81f43e3a76c12a67cd71b4c0e156a9ed3a296dfad80329130cb88d5d45",
+    "id": "PROC-04",
+    "path": ".agents/skills/design/SKILL.md",
+    "title": "design"
+  },
+  {
+    "depends": [
+      "SK-05"
+    ],
+    "digest": "54b803efe6a2bbbf46f5cdeb9c8c780035fe1efbb3a0654b1ebad7c128b1cb25",
+    "id": "PROC-05",
+    "path": ".agents/skills/implement/SKILL.md",
+    "title": "implement"
+  },
+  {
+    "depends": [
+      "SK-06"
+    ],
+    "digest": "920917e4ef3810cc169bc6f70dc9f7ccfd155d0dbd854c465037eb3deb29fde8",
+    "id": "PROC-06",
+    "path": ".agents/skills/generate-tests/SKILL.md",
+    "title": "generate-tests"
+  },
+  {
+    "depends": [
+      "SK-07"
+    ],
+    "digest": "b42580de8d39999ad5c40b4271fa403d0cbac9b019172e69c48a230d197b3d44",
+    "id": "PROC-07",
+    "path": ".agents/skills/verify/SKILL.md",
+    "title": "verify"
+  },
+  {
+    "depends": [
+      "SK-08"
+    ],
+    "digest": "bbad1d90f1ec2a8d88ca6497b441c6c1ce945f013b66fbd4b0eb3a4563a4c460",
+    "id": "PROC-08",
+    "path": ".agents/skills/manage-target/SKILL.md",
+    "title": "manage-target"
+  },
+  {
+    "depends": [
+      "SK-09"
+    ],
+    "digest": "da8b313415f8c21d17e27c724381a92b382331b76ca23044aab27f97a6a45f70",
+    "id": "PROC-09",
+    "path": ".agents/skills/architecture-review/SKILL.md",
+    "title": "architecture-review"
+  },
+  {
+    "depends": [
+      "SK-10"
+    ],
+    "digest": "f6cba77e65b93cd314d64c28ee6dc1abd427634abe74c17add1999377fd7d22f",
+    "id": "PROC-10",
+    "path": ".agents/skills/maintain-traceability/SKILL.md",
+    "title": "maintain-traceability"
+  },
+  {
+    "depends": [
       "FR-06"
     ],
     "digest": "c8ff651bf7b6001b3cdac4b3ccb2a800dffacd0cfd08987731d2af093cd6d9af",
@@ -262,5 +352,135 @@
     "id": "RULE-02",
     "path": "rules/transformations/refinement.md",
     "title": "From intent to patches"
+  },
+  {
+    "depends": [
+      "BR-04",
+      "FR-03",
+      "FR-06"
+    ],
+    "digest": "56a724515cb90d782cc292b1b9f1e59a0b0bd5daf997175668780c202d37466f",
+    "id": "RULE-03",
+    "path": "rules/agent-workflows.md",
+    "title": "Versioned skill contracts"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "FR-08",
+      "RULE-03"
+    ],
+    "digest": "cc207c8f4c88ac0a0e2381d64c8bfe713affa99243c714e4c5b01e91d41f85cb",
+    "id": "SK-01",
+    "path": ".agents/skills/specify/contract.json",
+    "title": "specify contract"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FM-02",
+      "FM-03",
+      "RULE-03"
+    ],
+    "digest": "11de04fb74994b59e5ce7fb78fdd5318d3945b4478ca8880ee5a2b2dbd807af8",
+    "id": "SK-02",
+    "path": ".agents/skills/formalize/contract.json",
+    "title": "formalize contract"
+  },
+  {
+    "depends": [
+      "ARCH-02",
+      "ARCH-03",
+      "FR-03",
+      "RULE-03"
+    ],
+    "digest": "d7b9a67ae0a978cfad8c2ed86660f4e8785ff364e5eff76404d5dda72abbf142",
+    "id": "SK-03",
+    "path": ".agents/skills/impact-analysis/contract.json",
+    "title": "impact-analysis contract"
+  },
+  {
+    "depends": [
+      "ADR-01",
+      "ARCH-01",
+      "ARCH-03",
+      "RULE-03"
+    ],
+    "digest": "efd25c79d5200404efd12f9dcfed229ee9d3a44917a8933c925ccb3280d470a8",
+    "id": "SK-04",
+    "path": ".agents/skills/design/contract.json",
+    "title": "design contract"
+  },
+  {
+    "depends": [
+      "ARCH-02",
+      "FM-02",
+      "FR-04",
+      "RULE-03"
+    ],
+    "digest": "ae450892785cf33633d552cec834091824ae0b2476bb48118b544720c4f3cd75",
+    "id": "SK-05",
+    "path": ".agents/skills/implement/contract.json",
+    "title": "implement contract"
+  },
+  {
+    "depends": [
+      "AC-03",
+      "FR-06",
+      "RULE-01",
+      "RULE-03"
+    ],
+    "digest": "540fa26c14015538df9438f463bc57ba7da808a80b31d943f3bcaf58b02e7299",
+    "id": "SK-06",
+    "path": ".agents/skills/generate-tests/contract.json",
+    "title": "generate-tests contract"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FR-07",
+      "RULE-01",
+      "RULE-03"
+    ],
+    "digest": "f6ebc069713d4d3ff4dd73840fdbd8d188f988a837f2d73d10f9396561c56b55",
+    "id": "SK-07",
+    "path": ".agents/skills/verify/contract.json",
+    "title": "verify contract"
+  },
+  {
+    "depends": [
+      "AC-04",
+      "ARCH-03",
+      "FR-05",
+      "RULE-03"
+    ],
+    "digest": "6a2abf8cd1d89281825b5382b5abb6e91d4ae7242c674a0d966742afcbf39ff1",
+    "id": "SK-08",
+    "path": ".agents/skills/manage-target/contract.json",
+    "title": "manage-target contract"
+  },
+  {
+    "depends": [
+      "ADR-01",
+      "ARCH-01",
+      "FM-03",
+      "RULE-03"
+    ],
+    "digest": "2acf2c4ddebd47dd9590df7e1535a02c038f1107b8c58b57dfd304e50660f91e",
+    "id": "SK-09",
+    "path": ".agents/skills/architecture-review/contract.json",
+    "title": "architecture-review contract"
+  },
+  {
+    "depends": [
+      "ARCH-04",
+      "ARCH-05",
+      "FR-01",
+      "RULE-03"
+    ],
+    "digest": "cd1fdb74ba0103e6fa357dd8c009ffe0d512b1f19edb98b028f55e85f5f69ea0",
+    "id": "SK-10",
+    "path": ".agents/skills/maintain-traceability/contract.json",
+    "title": "maintain-traceability contract"
   }
 ]

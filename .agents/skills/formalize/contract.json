@@ -1,0 +1,27 @@
+{
+  "id": "SK-02",
+  "name": "formalize",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FM-01",
+    "FM-02",
+    "FM-03"
+  ],
+  "inputs": [
+    "approved clauses",
+    "domain assumptions"
+  ],
+  "outputs": [
+    "formal predicate",
+    "counterexample"
+  ],
+  "validators": [
+    "boundary evaluation",
+    "consistency with source"
+  ],
+  "preserves": [
+    "approved meaning",
+    "explicit unknowns"
+  ]
+}

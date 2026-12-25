@@ -1,0 +1,29 @@
+{
+  "id": "SK-07",
+  "name": "verify",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FM-01",
+    "RULE-01",
+    "FR-07"
+  ],
+  "inputs": [
+    "claim",
+    "candidate revision",
+    "checker context"
+  ],
+  "outputs": [
+    "evidence report",
+    "outstanding obligations"
+  ],
+  "validators": [
+    "subject identity",
+    "independent checks",
+    "freshness"
+  ],
+  "preserves": [
+    "working tree",
+    "scope of claim"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "SK-03",
+  "name": "impact-analysis",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-03",
+    "ARCH-02",
+    "ARCH-03"
+  ],
+  "inputs": [
+    "change set",
+    "trace graph",
+    "target definitions"
+  ],
+  "outputs": [
+    "impact report",
+    "unknown dependencies"
+  ],
+  "validators": [
+    "reverse reachability",
+    "projection comparison"
+  ],
+  "preserves": [
+    "working tree",
+    "uncertainty"
+  ]
+}

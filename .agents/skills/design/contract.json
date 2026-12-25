@@ -1,0 +1,28 @@
+{
+  "id": "SK-04",
+  "name": "design",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "ARCH-01",
+    "ARCH-03",
+    "ADR-01"
+  ],
+  "inputs": [
+    "functional clauses",
+    "existing decisions",
+    "target constraints"
+  ],
+  "outputs": [
+    "decision record",
+    "interface contract"
+  ],
+  "validators": [
+    "alternative comparison",
+    "dependency direction"
+  ],
+  "preserves": [
+    "shared semantics",
+    "decision history"
+  ]
+}

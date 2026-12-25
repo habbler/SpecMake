@@ -13,7 +13,7 @@ class Bootstrap(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for folder in ("metadata", "targets", "specifications", "architecture",
+        for folder in (".agents/skills", "metadata", "targets", "specifications", "architecture",
                        "rules", "tests/abstract", "documentation"):
             shutil.copytree(ROOT / folder, self.root / folder)
         self.source = self.root / "specifications/business/intent.md"

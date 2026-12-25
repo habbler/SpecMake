@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "eaa6202e02bc7b5936a6b7ba687d690291210db0e73514d69a53fc4e40b5c5ca",
+    "sha256": "b8b2f0bd789999ded45c8c9de75429a12bb5b01bf9103f167970e7a1713f795d",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "inventory": {
-    "sha256": "d22071b1c64a744b0a26db1957bbca60c5f87ee9907d0ffc79ff806bcc40902c",
+    "sha256": "300229b07d1a0d507f01e86634bb0b6cb7fca8e7097c44082954fe23fab7caec",
     "target": {
       "format": "json",
       "output": "inventory.json"

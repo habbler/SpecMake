@@ -1,0 +1,29 @@
+# Developing SpecMake
+
+SpecMake maintains consistency between specifications, implementations, tests and documentation across targets. Read README.md and CONTRIBUTING.md for the runnable subset. Only the Markdown and JSON report targets run today. General scheduling, repair and language adapters are design work.
+
+## Start with the requested change
+
+- Inspect the working tree and relevant clauses. Treat accepted specifications as authoritative. Report ambiguous intent with a distinguishing example. Keep inferred behaviour separate from approved requirements.
+- Identify affected IDs, target dimensions, claims and shared outputs. Follow metadata/dependencies/trace.json from consumer to prerequisite, reversing edges for impact. Missing links do not establish independence.
+- Use the relevant workflow in .agents/skills when helpful. Read its adjacent contract.json for scope and checks. Workflows describe operations and do not grant permission to publish, delete or expand scope.
+- For review or planning, report findings without changing tracked files. For implementation, validate existing behaviour first. Preserve passing code, independent tests, unrelated edits and documented decisions. Prefer a deterministic calculation or script where possible.
+
+## Keep the evidence intact
+
+- Preserve IDs through moves. Never silently rebind an ambiguous anchor. Update affected trace links, tests and documentation alongside the source change. Make target-specific decisions in the appropriate adapter.
+- Derive expected results from approved rules. Identify weakened assertions or changed assumptions explicitly. Distinguish a passing test from a proof and an unavailable check from a pass.
+- Git owns accepted state. Keep .build disposable. Do not edit generated reports or receipts by hand. Inspect local report edits before building. Avoid publishing secrets, private conversations or temporary model context.
+
+## Check the result
+
+Run from the root with Python 3.10+.
+
+```sh
+python3 implementations/python/specmake.py plan
+python3 implementations/python/specmake.py check
+python3 -m unittest discover -s tests/python -v
+git diff --check
+```
+
+If an intentional change affects reports, run `python3 implementations/python/specmake.py build` after inspecting the plan, then repeat the checks. Review the diff and untracked files. Report changed IDs, checks actually run, unresolved risks and any parts still proposed. Never imply that checking reports verifies the whole design.

@@ -1,0 +1,29 @@
+{
+  "id": "SK-10",
+  "name": "maintain-traceability",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-01",
+    "ARCH-04",
+    "ARCH-05"
+  ],
+  "inputs": [
+    "old and new fragments",
+    "text anchors",
+    "trace links"
+  ],
+  "outputs": [
+    "binding decisions",
+    "trace diff"
+  ],
+  "validators": [
+    "ID uniqueness",
+    "context agreement",
+    "dangling links"
+  ],
+  "preserves": [
+    "stable identities",
+    "unresolved ambiguity"
+  ]
+}

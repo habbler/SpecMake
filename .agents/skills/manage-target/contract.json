@@ -1,0 +1,29 @@
+{
+  "id": "SK-08",
+  "name": "manage-target",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-05",
+    "ARCH-03",
+    "AC-04"
+  ],
+  "inputs": [
+    "target definitions",
+    "ownership graph",
+    "current outputs"
+  ],
+  "outputs": [
+    "target diff",
+    "retirement preview"
+  ],
+  "validators": [
+    "compatibility",
+    "destination uniqueness",
+    "surviving owners"
+  ],
+  "preserves": [
+    "shared outputs",
+    "local modifications"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "SK-09",
+  "name": "architecture-review",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "ARCH-01",
+    "ADR-01",
+    "FM-03"
+  ],
+  "inputs": [
+    "candidate diff",
+    "architecture decisions",
+    "dependency paths"
+  ],
+  "outputs": [
+    "prioritized findings",
+    "counterexamples"
+  ],
+  "validators": [
+    "change simulation",
+    "ownership audit"
+  ],
+  "preserves": [
+    "working tree",
+    "independent checks"
+  ]
+}
