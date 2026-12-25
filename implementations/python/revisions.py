@@ -1,0 +1,78 @@
+"""Materialize tracked regular files from Git objects, without checkout or filters."""
+
+from contextlib import contextmanager
+from pathlib import Path
+import subprocess
+import tempfile
+
+if __package__:
+    from .vocabulary import check
+else:
+    from vocabulary import check
+
+
+@contextmanager
+def tree(root, revision):
+    if revision is None:
+        yield root, "worktree"
+        return
+
+    def git(*args):
+        p = subprocess.run(["git", *args], cwd=root, capture_output=True)
+        check(
+            p.returncode == 0,
+            f"cannot read {revision}: {p.stderr.decode(errors='replace').strip()}",
+        )
+        return p.stdout
+
+    check(revision and not revision.startswith("-"), "expected a Git revision")
+    commit = (
+        git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
+    )
+    entries = git("ls-tree", "-rz", commit, "--", ".").split(b"\0")
+    with tempfile.TemporaryDirectory(prefix="specmake-history-") as tmp:
+        base = Path(tmp).resolve()
+        # One process for all objects, with no executable input from the selected tree.
+        with subprocess.Popen(
+            ["git", "cat-file", "--batch"], cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE
+        ) as blobs:
+            try:
+                for entry in entries:
+                    if not entry:
+                        continue
+                    header, raw_path = entry.split(b"\t", 1)
+                    mode, kind, oid = header.split()
+                    path = Path(raw_path.decode())
+                    check(
+                        mode in (b"100644", b"100755") and kind == b"blob",
+                        f"unsupported symlink or submodule in history: {path}",
+                    )
+                    check(
+                        not path.is_absolute()
+                        and ".." not in path.parts
+                        and ".git" not in path.parts
+                        and ".build" not in path.parts,
+                        f"unexpected tracked path {path}",
+                    )
+                    blobs.stdin.write(oid + b"\n")
+                    blobs.stdin.flush()
+                    response = blobs.stdout.readline().split()
+                    check(
+                        len(response) == 3 and response[:2] == [oid, b"blob"],
+                        f"unavailable blob for {path}",
+                    )
+                    dest = base / path
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    with dest.open("xb") as output:
+                        remaining = int(response[2])
+                        while remaining:
+                            chunk = blobs.stdout.read(min(remaining, 1024 * 1024))
+                            check(chunk, f"missing bytes for {path}")
+                            output.write(chunk)
+                            remaining -= len(chunk)
+                    check(blobs.stdout.read(1) == b"\n", f"invalid Git object for {path}")
+            finally:
+                blobs.stdin.close()
+                blobs.stdout.close()
+            check(blobs.wait() == 0, "Git object reader failed")
+        yield base, commit

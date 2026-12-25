@@ -121,6 +121,7 @@
     "proposed",
     "accepted",
     "rejected",
+    "deferred",
     "superseded"
   ],
   "resolution": [

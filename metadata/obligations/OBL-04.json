@@ -13,5 +13,12 @@
     "work-4-1": "Show old and new observations, target, reason and affected ID for each proposed edit.",
     "work-4-2": "Track rejected, accepted and deferred edits and flag removed assertions and orphaned links."
   },
-  "escalate": true
+  "escalate": true,
+  "resolution": {
+    "OBL-04": "78097a55a76e6de8e0d8af92c05e91c51e4435e3cefca2f042ec13a492c44361",
+    "ADR-21": "89acfeedd4abeccfbcc9269946f075adb9917e09799b12b5dddfa085d2d97914",
+    "ARCH-02": "53dfa5acadac397e59e09489568b9d6837878946ecf4a986db663fb09b5d31c5",
+    "FR-03": "7f0ddbba6dc5293b930bc1f9366ba9b9bc37ca6dea9858afd3ee6add70404803",
+    "FR-08": "d25375e281b2d84075546ad06c9988189515b1f36e6bb8afecf86d65be465b42"
+  }
 }

@@ -1,4 +1,4 @@
-# SpecMake 0.6 · Trace an engineering decision
+# SpecMake 0.7 · Trace an engineering decision
 
 Start with the [public example](https://habbler.github.io/SpecMake/trace.html). Follow FR-15 to the implementation and test declarations. The project keeps those two bindings in [metadata/semantic.json](../metadata/semantic.json). Neither Python file needs an annotation.
 
@@ -20,7 +20,7 @@ specmake graph assess
 
 The impact query should find SUITE-01 through profile-regression. Paths contain edge IDs, starting with an empty path for the seed. Look up both endpoints with `graph show`. The two directions are outgoing and incoming respectively for explain and impact. These are structural traversals. Filter by relation to distinguish calls, implementation links and evidence. Conflicts are traversable both ways. A partial response can reflect provider diagnostics outside the selected path. An unknown ID is an error. A complete answer is scoped to the declarations and filters in this snapshot.
 
-Standing defaults to accepted. Select proposed, rejected, superseded or all with `--standing`. Repeat `--relation` to include multiple types. An unscoped link matches any target. The original CLI commands `impact` and `explain` still follow the original dependencies. `graph pairs` exports just those consumer/prerequisite pairs for compatibility checks.
+Standing defaults to accepted. Select proposed, deferred, rejected, superseded or all with `--standing`. Repeat `--relation` to include multiple types. An unscoped link matches any target. The original CLI commands `impact` and `explain` still follow the original dependencies. `graph pairs` exports just those consumer/prerequisite pairs for compatibility checks.
 
 ## Add a typed link
 
@@ -67,6 +67,25 @@ The first command prints a candidate using a half-open UTF-8 byte interval. Choo
 
 ## Compare two revisions
 
+Ask why an assertion holds at a particular commit, or compare the current worktree with a baseline.
+
+```sh
+specmake graph why SUITE-01 FR-15 --at HEAD --target python --text
+specmake graph why FR-15 SUITE-01 --reverse --relation verifies
+specmake graph gaps --at HEAD --target python
+specmake graph changes --since HEAD --audit
+specmake graph changes --since HEAD~1 --at HEAD --text
+```
+
+The first query returns the profile-regression link and the observed requirement. Change the target to java and the search explains why the link was excluded. For a known destination, no witness with a complete search means no path in scope. A depth limit that leaves unexplored nodes makes the search partial and the missing witness unknown. The gap report follows accepted implements links through formalizes and refines. Its list of unresolved questions includes the recorded cases. An implementation without a contract is a review candidate. A project may intentionally have requirements that need no implementation.
+
+Git must have the requested objects locally. SpecMake reads regular blobs into a temporary directory, using the installed engine and the selected revision's declarations. Historical trees containing symlinks, submodules or tracked cache paths are unsupported. No checkout or historical validator runs. Untracked inputs are visible only in the working tree. Changing the tool version can change the interpretation of both sides.
+
+The JSON plan groups reasons by affected consumer in `recheck`. Each reason identifies the edge, target and before/after observations. `decisions` records edge edits, including changes in standing. Keep an edge ID and change its standing and basis in Git to record a disposition. `orphaned_links` flags lost accepted bindings and unresolved links. `removed_assertions` flags missing assertion identities, including possible moves. The target filter scopes rechecks. Node changes and removed assertions describe the full inventory.
+
+For projects outside Git, save the baseline explicitly.
+
+
 ```sh
 specmake graph snapshot --cold > before.json
 # Edit a source or switch to another revision with the same project layout.
@@ -77,6 +96,38 @@ specmake graph snapshot --audit > after.json
 Store temporary snapshots outside any input glob and exclude them from publication. They can contain source details, pending decisions and provider observations. Snapshot paths accepted by the CLI are project-relative. Keep the environment and tool version fixed. Use a distinct snapshot for each revision.
 
 The comparison uses both generations of links. Selectors include whole@1, content@1, title@1, location@1 and signature@1 where available. A node can declare additional versioned values under properties. Missing projections remain unknown. An unchanged observation is local to one edge. Check the full recheck list and wider_check_required before interpreting a result. The command never skips a mandatory check.
+
+## Track the inputs of a decision
+
+Run `specmake graph reads profileBinding` here to inspect a conditional locator. In a Greenfield copy, add these fields to the version 1 semantic JSON object.
+
+```json
+{
+  "version": "1",
+  "environment": {"useFormal": true},
+  "reads": {
+    "ruleTitle": {
+      "consumer": "TEST-01", "version": "1", "target": "python",
+      "select": {
+        "if": {"environment": "useFormal"}, "equals": true,
+        "then": {"node": "FM-01", "property": "title@1"},
+        "else": {"node": "FR-01", "property": "title@1"}
+      }
+    },
+    "inventory": {
+      "consumer": "TEST-01", "version": "1", "target": "python",
+      "select": {"members": {"kind": "Requirement", "path": "specifications/*.md"}}
+    }
+  }
+}
+```
+
+Save a snapshot, switch useFormal to false, then inspect `graph reads ruleTitle` and `graph changes before.json`. The active set now reads FR-01. Even with equal titles the selector records the replacement so the next edit follows FR-01. The inventory reads sorted IDs including subtypes. An empty set gaining a member changes its answer. Path globs use case-sensitive fnmatch on project paths.
+
+Use `{"exists":"FM-02"}` to observe absence or `{"query":"ruleTitle"}` to consume another result. Definitions must be acyclic, including inactive branches. A referenced query must match the consumer target or use `*`. Environment values are declared JSON inputs. Never place secrets in this file. Missing values and incomplete discovery can produce unknown answers and require wider checks.
+
+Changing a definition or its version triggers direct review even if the answer is unchanged. The evaluator recomputes named reads on every snapshot. Its cutoff applies to advisory plans only. A complete inventory requires the relevant sources to be indexed. An unchanged function signature alone cannot establish unchanged behavior.
+
 
 ## Inspect Python without executing it
 
@@ -114,4 +165,4 @@ On Linux with Python 3.12, [the projection benchmark](../tools/bench_graph.py) t
 
 Warm indexing still scans the complete declarations and compares serialized rows. It avoids rewriting unchanged rows and reuses unchanged Python parses. The audit compares the stored projection with a fresh extraction using the same builder, so shared logic errors require independent fixtures. A speedup is not guaranteed.
 
-See the [roadmap](status.md) for the open gates. Automatic capture of dynamic reads, full branch and merge recovery, historical query support, semantic cutoff, a general explorer and multi-file repair remain in development.
+See the [roadmap](status.md) for the open gates. Inference of undeclared reads, full branch and merge recovery, validator cutoff, a general explorer and multi-file repair remain in development.

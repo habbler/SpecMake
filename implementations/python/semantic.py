@@ -5,6 +5,7 @@ import json
 import sqlite3
 
 if __package__:
+    from . import reads, revisions
     from . import (
         project,
         outputs,
@@ -17,6 +18,7 @@ if __package__:
     )
     from .vocabulary import check
 else:
+    import reads, revisions
     import project, outputs, vocabulary, regions, python_facts, explorer, observations, development
     from vocabulary import check
 
@@ -140,7 +142,7 @@ def build(root, rows, data, files, schema):
     for k, node in nodes.items():
         if node.get("resolution", "resolved") not in ("resolved", "retired"):
             diagnostics.append(f"{k}: {node['resolution']}")
-    return dict(
+    graph = dict(
         version=VERSION,
         vocabulary=digest(schema),
         nodes=nodes,
@@ -148,6 +150,8 @@ def build(root, rows, data, files, schema):
         gaps=gaps,
         diagnostics=sorted(diagnostics),
     )
+    graph["reads"] = reads.evaluate(data, graph, schema)
+    return graph
 
 
 def read_config(area):
@@ -155,7 +159,8 @@ def read_config(area):
     data = vocabulary.load(path) if path.exists() else {"version": "1"}
     check(
         data.get("version") == VERSION
-        and not set(data) - {"version", "vocabulary", "nodes", "edges", "python"},
+        and not set(data)
+        - {"version", "vocabulary", "nodes", "edges", "python", "reads", "environment"},
         f"{path}: unsupported schema or field",
     )
     check(
@@ -251,12 +256,23 @@ def query(graph, key, *, reverse=False, depth=None, relations=(), standing="acce
     reasons = set(graph["diagnostics"])
     if graph["nodes"][key].get("resolution", "resolved") in ("missing", "conflicting", "ambiguous"):
         reasons.add("unresolved seed")
+    excluded = defaultdict(list)
     for eid, e in sorted(graph["edges"].items()):
+        start = e["target" if reverse else "source"]
+
+        def omit(reason):
+            excluded[start].append(dict(edge=eid, reason=reason))
+            if e["relation"] == "conflicts_with":
+                excluded[e["source" if reverse else "target"]].append(dict(edge=eid, reason=reason))
+
         if standing != "all" and e["standing"] != standing:
+            omit("standing")
             continue
         if relations and e["relation"] not in relations:
+            omit("relations")
             continue
         if target and e["context"].get("target", "*") not in ("*", target):
+            omit("target")
             continue
         a, b = e["source"], e["target"]
         if reverse:
@@ -280,6 +296,10 @@ def query(graph, key, *, reverse=False, depth=None, relations=(), standing="acce
                     paths[other] = paths[node] + [edge]
                     queue.append(other)
     return dict(
+        excluded={k: excluded[k] for k in paths if excluded[k]},
+        witnesses={
+            eid: witness(graph, eid) for eid in sorted({i for path in paths.values() for i in path})
+        },
         seed=key,
         paths=paths,
         status="partial" if reasons else "complete",
@@ -292,14 +312,24 @@ def query(graph, key, *, reverse=False, depth=None, relations=(), standing="acce
     )
 
 
-def run(root, index, args):
+def witness(graph, eid):
+    edge = graph["edges"][eid]
+    return dict(
+        edge,
+        observation=observations.projection(graph["nodes"].get(edge["target"]), edge["property"]),
+    )
+
+
+def capture(root, index, args, revision, action):
+    with revisions.tree(root, revision) as (base, ref):
+        return collect(base, index, args, ref, action)
+
+
+def collect(root, index, args, ref, action):
     _, area = project.config(root)
     schema = vocabulary.registry(read_config(area).get("vocabulary"))
-    key = args.key
-    action = args.action
     if action == "schema":
-        print(canonical(schema))
-        return
+        return {}, schema, {}
     locations = {}
     groups = {}
     rows = index(root, locations=locations, interventions=groups)
@@ -307,7 +337,48 @@ def run(root, index, args):
     if action in ("assess", "explore"):
         assessment = development.assess(root, rows, groups)
         graph["assurance"] = observations.assurance(graph, assessment["requirements"])
-    if action == "assess":
+    graph["revision"] = ref
+    return graph, schema, groups
+
+
+def run(root, index, args):
+    action, key = args.action, args.key
+    check(
+        not args.since or (action == "changes" and key is None),
+        "use changes --since REV without a snapshot",
+    )
+    check(not args.destination or action == "why", "unexpected destination")
+    check(not args.reverse or action == "why", "--reverse requires why")
+    tracing = action in ("impact", "explain", "why")
+    check(
+        tracing or (not args.relation and args.depth is None and args.standing == "accepted"),
+        "relation, depth and standing filters require impact, explain or why",
+    )
+    check(
+        not args.target or tracing or action in ("gaps", "changes", "reads"),
+        "unsupported target filter",
+    )
+    check(
+        not args.text or tracing or action == "changes", "text output requires a trace or changes"
+    )
+    graph, schema, groups = capture(root, index, args, args.at, action)
+    if action == "schema":
+        print(canonical(schema))
+        return
+    if action == "reads":
+        check(key is None or key in graph["reads"], "unknown read")
+        result = dict(
+            reads={
+                k: v
+                for k, v in graph["reads"].items()
+                if (not key or k == key)
+                and (not args.target or v["definition"]["target"] in ("*", args.target))
+            }
+        )
+    elif action == "changes" and args.since:
+        source, _, _ = capture(root, index, args, args.since, "snapshot")
+        result = observations.compare(source, graph, schema, args.target)
+    elif action == "assess":
         result = graph["assurance"]
     elif action in ("changes", "explore"):
         check(
@@ -318,7 +389,7 @@ def run(root, index, args):
         if action == "explore":
             print("\n".join(explorer.render(graph, source)))
             return
-        result = observations.compare(source, graph, schema)
+        result = observations.compare(source, graph, schema, args.target)
     elif action == "snapshot":
         result = graph
     elif action == "pairs":
@@ -333,34 +404,71 @@ def run(root, index, args):
             node=graph["nodes"][key],
             edges=[e for e in graph["edges"].values() if key in (e["source"], e["target"])],
         )
-    elif action in ("impact", "explain"):
+    elif action in ("impact", "explain", "why"):
         check(set(args.relation) <= schema["relations"].keys(), "unknown relation")
         result = query(
             graph,
             key,
-            reverse=action == "impact",
+            reverse=action == "impact" or args.reverse,
             depth=args.depth,
             relations=args.relation,
             target=args.target,
             standing=args.standing,
         )
+        if action == "why":
+            dest = args.destination
+            check(dest in graph["nodes"], f"unknown destination {dest}")
+            path = result["paths"].get(dest)
+            result.update(
+                destination=dest,
+                found=path is not None,
+                steps=[result["witnesses"][i] for i in path or []],
+            )
+            if path is None and result["reasons"]:
+                result["status"] = "unknown"
+            del result["paths"], result["witnesses"]
     elif action == "gaps":
         accepted = [
             e
             for e in graph["edges"].values()
-            if e["standing"] == "accepted" and not any(g["edge"] == e["id"] for g in graph["gaps"])
+            if (not args.target or e["context"].get("target", "*") in ("*", args.target))
+            and e["standing"] == "accepted"
+            and not any(g["edge"] == e["id"] for g in graph["gaps"])
         ]
         covered = {e["target"] for e in accepted if e["relation"] == "implements"}
         linked = {e["source"] for e in accepted if e["relation"] == "implements"}
+        parents = defaultdict(set)
+        for e in accepted:
+            if e["relation"] in ("formalizes", "refines"):
+                parents[e["source"]].add(e["target"])
+        reached = set(covered)
+        queue = deque(covered)
+        while queue:
+            for parent in parents[queue.popleft()] - reached:
+                reached.add(parent)
+                queue.append(parent)
         result = dict(
+            scope=dict(
+                target=args.target,
+                standing="accepted",
+                relations=["implements", "formalizes", "refines"],
+            ),
+            status="partial" if graph["diagnostics"] or graph["gaps"] else "complete",
+            without_implementation_path=sorted(
+                k
+                for k, n in graph["nodes"].items()
+                if vocabulary.subtype(schema, n["kind"], "Requirement") and k not in reached
+            ),
             gaps=graph["gaps"],
             obligations={
-                k: dict(state=g["state"], question=g["question"], links=g["links"])
+                k: dict(
+                    state=g["state"], question=g["question"], links=g["links"], cases=g["cases"]
+                )
                 for k, g in groups.items()
                 if g["state"] != "resolved"
             },
             diagnostics=graph["diagnostics"],
-            conflicts=[e for e in graph["edges"].values() if e["relation"] == "conflicts_with"],
+            conflicts=[e for e in accepted if e["relation"] == "conflicts_with"],
             without_direct_implementation=sorted(
                 k
                 for k, n in graph["nodes"].items()
@@ -374,4 +482,51 @@ def run(root, index, args):
         )
     else:
         raise ValueError("unsupported operation")
-    print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
+    if isinstance(result, dict):
+        result["revision"] = graph["revision"]
+    if args.text and action in ("why", "impact", "explain"):
+        print(
+            result["revision"],
+            key,
+            result["status"],
+            "target",
+            args.target or "*",
+            "standing",
+            args.standing,
+        )
+        if action == "why":
+            print(args.destination, "found" if result["found"] else "no witness")
+        for e in result.get("steps", result.get("witnesses", {}).values()):
+            print(
+                e["id"],
+                e["source"],
+                e["relation"],
+                e["target"],
+                e["property"],
+                canonical(e["observation"]),
+            )
+        print("Limits", canonical(result["reasons"]), "Excluded", canonical(result["excluded"]))
+    elif args.text and action == "changes":
+        print(result["baseline"], "→", result["revision"])
+        for k, items in result["recheck"].items():
+            for item in items:
+                print(
+                    k,
+                    item["target"],
+                    item["edge"],
+                    item["reason"],
+                    canonical(item["before"]),
+                    "→",
+                    canonical(item["after"]),
+                )
+        for field in (
+            "changed",
+            "query_changes",
+            "decisions",
+            "removed_assertions",
+            "orphaned_links",
+            "wider_check_required",
+        ):
+            print(field, canonical(result[field]))
+    else:
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))

@@ -4,7 +4,7 @@ M0 proposal for review. The examples describe expected behavior.
 
 ## FR-19 Declare what a dependency consumes
 
-Proposed. Associate each consuming edge with versioned observations and target scope. Represent value, membership, absence, location, interface, behavioral claim and environmental reads. Observe the selector definition as well as the result. Unspecified reads require a whole-artifact fallback and an explicit uncertainty marker where scope is incomplete.
+Associate each consuming edge with versioned observations and target scope. Represent value, membership, absence, location, interface, behavioral claim and environmental reads. Observe the selector definition as well as the result. Unspecified reads require a whole-artifact fallback and an explicit uncertainty marker where scope is incomplete.
 
 ## FR-20 Maintain an equivalent incremental index
 

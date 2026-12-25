@@ -47,6 +47,8 @@ Generated from identified sections. Edit the sources.
 | ADR-18 | [Compatibility of typed links](../architecture/decisions/semantic-release.md) | AC-14, ARCH-10 |
 | ADR-19 | [Exact external anchors](../architecture/decisions/semantic-release.md) | AC-15, ARCH-04, ARCH-05 |
 | ADR-20 | [Static Python suggestions and publication scope](../architecture/decisions/semantic-release.md) | AC-19, AC-20, ADR-14 |
+| ADR-21 | [Inspect a scoped witness and review a graph edit](../architecture/decisions/semantic-release.md) | AC-16, FM-05, FR-18 |
+| ADR-22 | [Evaluate named observations in dependency order](../architecture/decisions/semantic-release.md) | AC-17, FM-07, FR-19 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

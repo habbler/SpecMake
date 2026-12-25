@@ -1,38 +1,46 @@
 {
   "FR-09": {
-    "inputs": "8f09f6c0e84ebf8966af5ebcb860919b4b4a1fcedbba260fa1716617d5359ab8",
-    "reason": "AC-07 remains applicable. Existing discovery does not import the sentinel. Opt-in graph reads preserved the source and tests in the separate shallow Greenfield checkout."
+    "inputs": "e23b7cfabec6f18677ffa6c6ca77d334b30d441bf70ca746a8a5fd84273e5523",
+    "reason": "Installed 0.7 read both independent ledger workspaces in place. Initialization and escape cases preserve project boundaries."
   },
   "FR-10": {
-    "inputs": "34288023358afc0ea8e1ef8401080fbc1f74faee88d7ced5de1f0d899a2c2bb5",
-    "reason": "The offline reconciliation and duplicate-publication fixtures still distinguish missing, closed and conflicting bindings. Graph gaps only projects outstanding decisions. No live tracker claim."
+    "inputs": "9407b2e858ff0d9fe039f1f8eb9a085770ad31b9a8f466032fe552e707ca3809",
+    "reason": "Brownfield exposes three decision groups and distinguishing cases offline. Blocker, reconciliation and duplicate publication tests cover the guarded tracker boundary."
   },
   "FR-11": {
-    "inputs": "2913f75d1725f2e5a919b2486ffd04fac64efd30c0edbdea86e3245f42622eb6",
-    "reason": "The status model still downgrades missing or stale approvals with passed evidence and counts blocked milestones separately. The optional explorer consumes this assessment without changing lifecycle policy."
+    "inputs": "73b89a008bd83dcc40896c39cb3cf4049ab6956d6c887f32ab5f651997ad4ba4",
+    "reason": "After the 71-test record the report still required reviews for the new claims. Tests cover stale evidence, missing mappings, blockers and view agreement."
   },
   "FR-12": {
-    "inputs": "7bcb8d24a42c743a6a51f710290fdf32fbcc438c735ce3b1289fa50adb2d038c",
-    "reason": "The one-cent fixture still requires an independent decision after rerunning the old tests. Typed links are additive. No graph cutoff suppresses a validator or renews review."
+    "inputs": "fceb1e04940f276af2cb5835e663e9215865884f18a56bccb37be95ad9a1c4b8",
+    "reason": "Graph cutoff remains advisory. Input race, upstream edits, unknown checks and one-cent counterexample still guard validator evidence and review."
   },
   "FR-13": {
-    "inputs": "c7a3c4cfda5587e34ce8c89007a5781c33fd2cd3170bf4b9c339882bf30c69ef",
-    "reason": "The new trace target uses the same receipt and guarded batch as the handbook. Edited and concurrent files, region ownership and rollback fixtures retain their original expectations."
+    "inputs": "bb4ea2d762c61fbec5d93343c895eea53ab42a8162a92e859d75027466cc78b5",
+    "reason": "Historical reads use a disposable directory. Mixed content, protected output, concurrent modification and rollback tests preserve authored bytes."
   },
   "FR-14": {
-    "inputs": "69758da7808803b4a427dfb98fd24adadb524b645e7f61d4b0a6c765c1a8138b",
-    "reason": "The package adds vocabulary data without changing the workflow installation path. AC-12 still exercises 15 procedures and refuses replacing an edited skill or project guidance."
+    "inputs": "ecd0a95c1a21ac721ec25ba9f9f2fe2fd1ef55093aaa908353c283b96e145df1",
+    "reason": "A Brownfield copy detected drift and synchronized only the affected workflow and receipt. The agent pack case covers local guidance preservation."
   },
   "FR-15": {
-    "inputs": "ed14994a810dbcce59d9124257fa75099f30f78ddb52877460a04d3ee8d988fa",
-    "reason": "AC-13 accepts a namespaced currency constraint and rejects cycles, collisions, unknown signatures, bad endpoints and unsupported versions. The failed candidate leaves prior SQLite edges intact."
+    "inputs": "f637fe4dca20a623f129b3255a8c7c29cd0d05192f27888292635c7d1e4a1916",
+    "reason": "Deferred standing extends the registry. Profile tests retain collision, hierarchy and endpoint checks before publishing a candidate."
   },
   "FR-16": {
-    "inputs": "00a0f02f7b1304d2cf93c628c0c85ecad58ec35e86c2fb30db531a4e2e56b5bf",
-    "reason": "AC-14 checks exact import pairs and reverse reachability, including when parallel links have different properties. Rejected observations survive a rescan. Stale accepted extraction and missing endpoints remain visible."
+    "inputs": "58c5af7da1c2c51d7971a2dc46420ffc12146fc09200531ce07761b525cbbcb4",
+    "reason": "Greenfield retained two requirement links and three callers across both replay edits. Typed round trips and provider relinking preserve scope and provenance."
   },
   "FR-17": {
-    "inputs": "c594a99d3757d1ed65b7f5a3824428f8e33495e92bd07cbdda017723ced4a8b5",
-    "reason": "AC-15 checks multibyte insertion, unique moves, ambiguous duplicates and missing roles without relying on history. Explicit successors preserve retired identity. This covers exact anchors only."
+    "inputs": "9432e5dc71958a4d583198931dd742d68a4edb18d890a1db13a5c0280400d8d2",
+    "reason": "The registry locator resolves in the packaged CLI. Region tests distinguish UTF-8 movement from duplicated context, missing regions and explicit lineage."
+  },
+  "FR-18": {
+    "inputs": "84454ebe0ef2e38bc93389666bc702583584b74ad2d0166fe6ef166b6654c326",
+    "reason": "Two committed states and a rejected working edit distinguish historical witnesses and lost links. Tie, depth, filtered absence and orphan tests cover scoped negatives. Brownfield exposed the disputed cases."
+  },
+  "FR-19": {
+    "inputs": "1b800b35b1b6ffee06e6f4e87afd1a8d52ed27e983d3a820066bc3d4511f8e74",
+    "reason": "Warm and cold plans agree after an equal-title branch switch, edits to each arm and first insertion. Version and unknown cases prevent unsafe reuse. A changed predicate body retains the signature alone."
   }
 }

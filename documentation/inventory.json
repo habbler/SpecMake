@@ -433,10 +433,32 @@
       "AC-20",
       "ADR-14"
     ],
-    "digest": "c967997f8ecc19fea93635ac39291f3bb7ee34b8aaa71cb7d1d6aac15511cff9",
+    "digest": "44e8ae1d82cf999dcbfffb6033f82991cc597e34167a588bbd7008f929e4a858",
     "id": "ADR-20",
     "path": "architecture/decisions/semantic-release.md",
     "title": "Static Python suggestions and publication scope"
+  },
+  {
+    "depends": [
+      "AC-16",
+      "FM-05",
+      "FR-18"
+    ],
+    "digest": "129b26af6e76675c19bc0028b43d895606363b618d17548c80a794e1be817c78",
+    "id": "ADR-21",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "Inspect a scoped witness and review a graph edit"
+  },
+  {
+    "depends": [
+      "AC-17",
+      "FM-07",
+      "FR-19"
+    ],
+    "digest": "02849fa951dd1adacfb9dab94d12a33496e0f431f3d5db6c4139c6bf0620bf5a",
+    "id": "ADR-22",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "Evaluate named observations in dependency order"
   },
   {
     "depends": [
@@ -922,7 +944,7 @@
       "UC-11",
       "UC-15"
     ],
-    "digest": "103b3c1308a68f256917777b4b19b564c5a9d0edece0d90960064a2a96c8f3bf",
+    "digest": "886f3059d5b92c857a2416f6bacbad21a4932790e2aec75e88f1bbd2fdc946d4",
     "id": "FR-18",
     "path": "specifications/functional/semantic-index.md",
     "title": "Query a bounded graph"
@@ -934,7 +956,7 @@
       "UC-08",
       "UC-12"
     ],
-    "digest": "69da4689cd7ef71165b634685f0f371bda01f38eae7b8e0ddc4ece91151fe332",
+    "digest": "86a7b6af859e4811623ec938879358629c63c61b9b261d051d2f9557dd13a8d6",
     "id": "FR-19",
     "path": "specifications/functional/change-management.md",
     "title": "Declare what a dependency consumes"

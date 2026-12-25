@@ -1,11 +1,19 @@
 """Compare two projections. No permission to skip mandatory validation."""
 
+import json
 from collections import defaultdict, deque
 
 if __package__:
     from .vocabulary import check
 else:
     from vocabulary import check
+
+
+def same(left, right):
+    # A Boolean is not a count. Python's structural equality conflates True and 1.
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(
+        right, sort_keys=True, allow_nan=False
+    )
 
 
 def projection(node, selector):
@@ -29,7 +37,7 @@ def projection(node, selector):
     return None
 
 
-def compare(before, after, schema):
+def compare(before, after, schema, target=None):
     """Use both generations. Do not equate missing observations or circular support."""
     for g in (before, after):
         check(
@@ -39,6 +47,20 @@ def compare(before, after, schema):
             and isinstance(g.get("edges"), dict),
             "expected a version 1 graph snapshot",
         )
+        check(isinstance(g.get("reads", {}), dict), "malformed snapshot reads")
+        for q in g.get("reads", {}).values():
+            check(
+                isinstance(q, dict)
+                and isinstance(q.get("definition"), dict)
+                and all(
+                    isinstance(q["definition"].get(k), str)
+                    for k in ("consumer", "target", "version")
+                )
+                and isinstance(q.get("active"), list)
+                and isinstance(q.get("output"), dict)
+                and q["output"].get("state") in ("known", "unknown"),
+                "malformed snapshot read",
+            )
     old, new = before["nodes"], after["nodes"]
     left, right = before["edges"], after["edges"]
     delta = {}
@@ -49,18 +71,96 @@ def compare(before, after, schema):
     for key in sorted(old.keys() | new.keys()):
         if key not in old or key not in new:
             delta[key] = ["added" if key in new else "removed"]
-        elif old[key] != new[key]:
+        elif not same(old[key], new[key]):
             delta[key] = sorted(
-                k for k in old[key].keys() | new[key].keys() if old[key].get(k) != new[key].get(k)
+                k
+                for k in old[key].keys() | new[key].keys()
+                if not same(old[key].get(k), new[key].get(k))
             ) or ["metadata"]
 
+    def scoped(e):
+        check(
+            e is None or (isinstance(e, dict) and isinstance(e.get("context"), dict)),
+            "malformed snapshot edge",
+        )
+        return e and (not target or e.get("context", {}).get("target", "*") in ("*", target))
+
+    def observe(edges, nodes, eid):
+        e = edges.get(eid)
+        if not e:
+            return None
+        return dict(
+            selector=e["property"],
+            subject=e["target"],
+            target=e["context"].get("target", "*"),
+            value=projection(nodes.get(e["target"]), e["property"]),
+        )
+
     def mark(key, edge, reason):
-        pending.setdefault(key, []).append(dict(edge=edge, reason=reason))
+        item = dict(
+            edge=edge,
+            reason=reason,
+            target=target or (right.get(edge) or left[edge])["context"].get("target", "*"),
+            before=observe(left, old, edge),
+            after=observe(right, new, edge),
+        )
+        if item not in pending.setdefault(key, []):
+            pending[key].append(item)
+
+    decisions = {}
+    orphaned = set()
+    unknown = False
+    changes = {}
+
+    def applicable(q):
+        return q and (not target or q["definition"]["target"] in ("*", target))
+
+    for name in sorted(before.get("reads", {}).keys() | after.get("reads", {}).keys()):
+        a, b = [g.get("reads", {}).get(name) for g in (before, after)]
+        if not (applicable(a) or applicable(b)):
+            continue
+        if not a or not b or not same(a["definition"], b["definition"]):
+            reason = "read definition changed"
+        elif uncertain or any(q["output"]["state"] != "known" for q in (a, b)):
+            reason = "unknown observation"
+        elif not same(a["output"], b["output"]):
+            reason = "observed value changed"
+        elif not same(a["active"], b["active"]):
+            reason = "replaced reads with equal output"
+        else:
+            continue
+        unknown |= any(q and q["output"]["state"] != "known" for q in (a, b) if q)
+        changes[name] = dict(before=a, after=b, reason=reason)
+        if reason != "replaced reads with equal output":
+            for consumer, scope in sorted(
+                {
+                    (q["definition"]["consumer"], q["definition"]["target"])
+                    for q in (a, b)
+                    if applicable(q)
+                }
+            ):
+                pending.setdefault(consumer, []).append(
+                    dict(edge="query:" + name, reason=reason, target=scope, before=a, after=b)
+                )
 
     for eid in sorted(left.keys() | right.keys()):
         a, b = left.get(eid), right.get(eid)
-        for e in [a, b] if a != b else [b]:
-            if not isinstance(e, dict):
+        if not (scoped(a) or scoped(b)):
+            continue
+        if not same(a, b):
+            decisions[eid] = dict(before=a, after=b)
+            if (
+                scoped(a)
+                and a["standing"] == "accepted"
+                and (
+                    not b
+                    or b["standing"] != "accepted"
+                    or any(a[k] != b[k] for k in ("source", "target", "relation", "context"))
+                )
+            ):
+                orphaned.add(eid)
+        for e in [a, b] if not same(a, b) else [b]:
+            if not scoped(e):
                 continue
             check(
                 all(
@@ -70,24 +170,27 @@ def compare(before, after, schema):
                 f"malformed edge {eid}",
             )
             role = schema["relations"].get(e["relation"], {}).get("role")
-            if e["standing"] in ("rejected", "superseded"):
+            if e["standing"] in ("rejected", "superseded", "deferred"):
                 continue
             if role in ("history", "context", "symmetric", "support"):
-                if a != b or e["source"] in delta or e["target"] in delta:
+                if not same(a, b) or e["source"] in delta or e["target"] in delta:
                     for key in (e["source"], e["target"]):
                         mark(key, eid, "review relationship")
                 continue
             u, v = e["source"], e["target"]
             reads[v].append((u, eid))
-            if a != b:
+            if role is None or projection((old if e is a else new).get(v), e["property"]) is None:
+                unknown = True
+            if not same(a, b):
                 mark(u, eid, "read set changed")
             elif uncertain or role is None:
                 mark(u, eid, "vocabulary changed or unknown")
             else:
                 x, y = (projection(g.get(v), e["property"]) for g in (old, new))
                 if x is None or y is None:
+                    unknown = True
                     mark(u, eid, "unknown observation")
-                elif x != y:
+                elif not same(x, y):
                     mark(u, eid, "observed value changed")
                 elif v in delta:
                     retained.append(eid)
@@ -98,8 +201,21 @@ def compare(before, after, schema):
             if u not in pending:
                 mark(u, eid, f"pending prerequisite {v}")
                 queue.append(u)
-    incomplete = uncertain or any(g.get("diagnostics") or g.get("gaps") for g in (before, after))
+    orphaned.update(g["edge"] for g in after.get("gaps", []) if scoped(right.get(g["edge"])))
+    incomplete = (
+        unknown or uncertain or any(g.get("diagnostics") or g.get("gaps") for g in (before, after))
+    )
     return dict(
+        baseline=before.get("revision", "snapshot"),
+        target=target,
+        query_changes=changes,
+        decisions=decisions,
+        orphaned_links=sorted(orphaned),
+        removed_assertions=sorted(
+            k
+            for k, n in old.items()
+            if n["kind"] == "Assertion" and new.get(k, {}).get("kind") != "Assertion"
+        ),
         changed=delta,
         recheck=pending,
         unchanged_observations=sorted(set(retained)),
@@ -117,7 +233,7 @@ def assurance(graph, requirements):
     incomplete = {gap["edge"] for gap in graph["gaps"]}
     unknown = set()
     for eid, e in graph["edges"].items():
-        if e["standing"] in ("rejected", "superseded"):
+        if e["standing"] in ("rejected", "superseded", "deferred"):
             continue
         a, b = e["source"], e["target"]
         if e["relation"] == "conflicts_with":

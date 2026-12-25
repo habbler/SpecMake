@@ -1,5 +1,8 @@
 {
   "version": "1",
+  "reads": {
+    "profileBinding": {"consumer":"SUITE-01","target":"python","version":"1","select":{"if":{"exists":"REGISTRY-01"},"equals":true,"then":{"node":"REGISTRY-01","property":"location@1"},"else":{"exists":"REGISTRY-01"}}}
+  },
   "nodes": {
     "REGISTRY-01": {
       "kind": "Function",

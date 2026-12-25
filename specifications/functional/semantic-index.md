@@ -8,7 +8,7 @@ Attach a stable ID to one or more ordered regions without changing the source. R
 
 ## FR-18 Query a bounded graph
 
-Proposed. Answer scoped trace, gap, contradiction and revision queries with witnesses. Accept revision, target, edge types, standing, direction and depth. Return stable IDs, paths, observations and completeness. Distinguish an empty complete answer from an unavailable, limited or partial answer. Explain any filter that hid relevant results. Keep accepted facts queryable without a provider.
+Answer scoped trace, gap, contradiction and revision queries with witnesses. Accept revision, target, edge types, standing, direction and depth. Return stable IDs, paths, observations and completeness. Distinguish an empty complete answer from an unavailable, limited or partial answer. Explain any filter that hid relevant results. Keep accepted facts queryable without a provider.
 
 ## FR-21 Extract Python observations
 

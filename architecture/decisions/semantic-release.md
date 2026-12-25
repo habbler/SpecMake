@@ -23,3 +23,15 @@ The history-free fixtures move two regions through a Unicode insertion, discard 
 Use the standard Python AST for advisory observations. Replay the two Greenfield edits from the comparison study. Re-extract only changed files and reconnect all call sites. In the 0.6 experiment both cold and warm runs preserved the three callers and the two direct requirement links. No conclusion about a newer upstream SpecD release follows. Do not rely on static name matching to resolve runtime dispatch, shadowing or reflection.
 
 Use a separate, positive publication list for the offline trace. Export only approved IDs, display labels, kinds, link types, standing, endpoints and summary states. Never emit raw source, paths, quotations, review reasons or the rest of the snapshot. Treat the public manifest as reviewed publication content. Defer a general graphical explorer and StrictDoc integration until they can demonstrate the same disclosure boundary.
+
+## ADR-21 Inspect a scoped witness and review a graph edit
+
+Accept M4 for indexed declarations. Resolve Git revisions once and read their regular blobs in isolation using the installed engine. Preserve legacy pairs. Search breadth first in edge ID order and retain the actual observation at each step. A filtered complete negative answer applies only to its stated scope. A limited search without a witness leaves the destination unknown. For gap analysis require accepted implementation links and allow continuation through formalization and refinement. Show unresolved questions alongside their cases.
+
+Use one change plan for JSON and text. Keep both versions of each changed edge, including accepted, rejected and deferred dispositions. Flag disappearing assertions and lost accepted links. Test with two commits and a third working state so a query that accidentally uses current metadata fails. The plan describes semantic edits and cannot authorize a source replacement.
+
+## ADR-22 Evaluate named observations in dependency order
+
+Accept M5 for explicitly declared reads. Compile a finite acyclic schedule over named selectors. Evaluate conditions first and record only the selected inputs, including negative existence, empty membership and declared environment values. Always replace the read set even if the answer stays equal. Changing a definition or its version invalidates the direct consumer. An unavailable observation requires broader checking. The bootstrap retains whole-artifact dependencies and mandatory validators.
+
+Compare cold and warm plans across an equal-output branch switch, edits to each arm and the first insertion into an empty collection. Distinguish a changed Python body from its stable signature. General incremental scheduling, inference of arbitrary program reads and semantic equivalence remain outside this decision.

@@ -127,4 +127,4 @@ The digest covers the requirement mapping, the requirement and acceptance clause
 
 ## Semantic graph
 
-See the [0.6 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.
+See the [0.7 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.
