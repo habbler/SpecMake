@@ -1,0 +1,266 @@
+[
+  {
+    "depends": [
+      "FR-02",
+      "FR-07"
+    ],
+    "digest": "ae0714a0c134d1f6392203d1043514450e1123c270809f8f59b0afd4f28d2fa6",
+    "id": "AC-01",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Recovery and resolution"
+  },
+  {
+    "depends": [
+      "FR-03"
+    ],
+    "digest": "c5d77da7fe5f4eceddeb757d4e11bdc409371739af4527c86f87a74057483701",
+    "id": "AC-02",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Dependency precision"
+  },
+  {
+    "depends": [
+      "FR-04",
+      "FR-06"
+    ],
+    "digest": "d66dbe0361ed1b9a3f250dfc46f1788ec94c1d8f4a4fe4f123b25859192408a8",
+    "id": "AC-03",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Safe repair"
+  },
+  {
+    "depends": [
+      "FR-05",
+      "FR-06"
+    ],
+    "digest": "696ad0050965d8a23d82efb9abcdf8c225a8f3076224c8df14b252094b6a8cfd",
+    "id": "AC-04",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Target isolation"
+  },
+  {
+    "depends": [
+      "BR-04",
+      "FR-08"
+    ],
+    "digest": "071d541a138d007d95ed27a8a08c91f7dd2215130850073c798efe02642e4063",
+    "id": "AC-05",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Bootstrap reports"
+  },
+  {
+    "depends": [
+      "FR-07"
+    ],
+    "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
+    "id": "ADR-01",
+    "path": "architecture/decisions/authority.md",
+    "title": "Git owns accepted state"
+  },
+  {
+    "depends": [
+      "BR-04"
+    ],
+    "digest": "8b5a843b020ab4d8b00388bd40df9caf329c7b982fb3517a89d82a7fde5362c3",
+    "id": "ADR-02",
+    "path": "architecture/decisions/authority.md",
+    "title": "Keep the bootstrap replaceable"
+  },
+  {
+    "depends": [
+      "FR-01",
+      "FR-08"
+    ],
+    "digest": "3b8f29bbc70ff6a53f1b63b90fe934699a2f6c445aabb3971ae1ce9f9eabfb36",
+    "id": "ARCH-01",
+    "path": "architecture/patterns/pipeline.md",
+    "title": "Boundaries"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FM-02"
+    ],
+    "digest": "00a6d3185b1e7ebe41c57939fbb68225af946dbad65c081a0e15ff050a02e786",
+    "id": "ARCH-02",
+    "path": "architecture/patterns/pipeline.md",
+    "title": "Planning and execution"
+  },
+  {
+    "depends": [
+      "FM-03"
+    ],
+    "digest": "87b1ec2f9dc2cec914a9db11f67f3a6c699dc3622cd4027cf47ecba19fd6ecf9",
+    "id": "ARCH-03",
+    "path": "architecture/patterns/pipeline.md",
+    "title": "Targets and sharing"
+  },
+  {
+    "depends": [
+      "FR-01"
+    ],
+    "digest": "5d26d1d0002e48474f7751e9b48a801848c6aa1ee7ed44f6e64492311bc2dd65",
+    "id": "ARCH-04",
+    "path": "architecture/constraints/anchors.md",
+    "title": "Identity and evidence"
+  },
+  {
+    "depends": [
+      "FR-02"
+    ],
+    "digest": "74ab64ee20d53e9dcdd5f3d6539364aaf0e795c13c3dbf7be6ebad220e0208d3",
+    "id": "ARCH-05",
+    "path": "architecture/constraints/anchors.md",
+    "title": "Resolution policy"
+  },
+  {
+    "depends": [],
+    "digest": "1162ec62f773aa80a7cc456fb85449746f865203dcd2331e62634d001b15bad1",
+    "id": "BR-01",
+    "path": "specifications/business/intent.md",
+    "title": "Preserve engineering decisions"
+  },
+  {
+    "depends": [],
+    "digest": "b07b8089250e590fb2d9eefa6160612b7c8deac740fae2f7cb95d96036850873",
+    "id": "BR-02",
+    "path": "specifications/business/intent.md",
+    "title": "Support several implementations"
+  },
+  {
+    "depends": [],
+    "digest": "5ec018e80b89f4fe66811d83d2076138ae943ad3b676e1ddb584703a3cb30cba",
+    "id": "BR-03",
+    "path": "specifications/business/intent.md",
+    "title": "Keep the project recoverable"
+  },
+  {
+    "depends": [],
+    "digest": "515b722221e0a15a57d3f90a27e456d3192e55588eac0ce054f6e2283c1ebff2",
+    "id": "BR-04",
+    "path": "specifications/business/intent.md",
+    "title": "Apply the system to itself"
+  },
+  {
+    "depends": [
+      "FR-03",
+      "FR-06"
+    ],
+    "digest": "a0bc60e4045bc5718c001b28617d185e9c89fdc317a20e494b37a3fdd5c20c3e",
+    "id": "FM-01",
+    "path": "specifications/formal/model.md",
+    "title": "State and observations"
+  },
+  {
+    "depends": [
+      "FR-04"
+    ],
+    "digest": "801a312de540bd01e6b927289acadeeb46997c788bcfc610e3fc5be7707c8407",
+    "id": "FM-02",
+    "path": "specifications/formal/model.md",
+    "title": "Repair relation"
+  },
+  {
+    "depends": [
+      "FR-05",
+      "FR-07"
+    ],
+    "digest": "01c0dcfd930f82cfd2ab3a93d3098fe8cbdcde2e1ccf59cef6ed781046059860",
+    "id": "FM-03",
+    "path": "specifications/formal/model.md",
+    "title": "Invariants"
+  },
+  {
+    "depends": [
+      "BR-03"
+    ],
+    "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
+    "id": "FR-01",
+    "path": "specifications/functional/system.md",
+    "title": "Identify fragments"
+  },
+  {
+    "depends": [
+      "FR-01"
+    ],
+    "digest": "b7338d3ff94b3248db90119abd2944993395e182664fe9b4d3fa0ca9c07d882b",
+    "id": "FR-02",
+    "path": "specifications/functional/system.md",
+    "title": "Relocate safely"
+  },
+  {
+    "depends": [
+      "BR-01"
+    ],
+    "digest": "83cc7b14e20866c298eae731581844a48f019fa449f4482ac5ddefa9e488b65e",
+    "id": "FR-03",
+    "path": "specifications/functional/system.md",
+    "title": "Track the actual inputs"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "FR-03"
+    ],
+    "digest": "bd74b011ed756dc9d822e979e404a63a97f4532d2b5eec7f0468ae9785ad1ed2",
+    "id": "FR-04",
+    "path": "specifications/functional/system.md",
+    "title": "Validate before editing"
+  },
+  {
+    "depends": [
+      "BR-02"
+    ],
+    "digest": "70c3c5c911f40e838a000542ff63f799effe9fd16e0a6240c2346c02b68436b1",
+    "id": "FR-05",
+    "path": "specifications/functional/system.md",
+    "title": "Manage target lifetimes"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-02"
+    ],
+    "digest": "75ce3a5d47a717e4fabc5d36b7b50fa492e9e4b577a5952ff4d40d60bb3707c4",
+    "id": "FR-06",
+    "path": "specifications/functional/system.md",
+    "title": "Verify claims"
+  },
+  {
+    "depends": [
+      "BR-03"
+    ],
+    "digest": "fee21b9f543237fe482fdb2937397595268c0f496e91c7a0a351ec884a7aabcd",
+    "id": "FR-07",
+    "path": "specifications/functional/system.md",
+    "title": "Recover across revisions"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-04"
+    ],
+    "digest": "0598cbe08af3579cd1a14b04f7ac764818f2a38a78a7fe29176c5cb6ca13b387",
+    "id": "FR-08",
+    "path": "specifications/functional/system.md",
+    "title": "Report and review"
+  },
+  {
+    "depends": [
+      "FR-06"
+    ],
+    "digest": "c8ff651bf7b6001b3cdac4b3ccb2a800dffacd0cfd08987731d2af093cd6d9af",
+    "id": "RULE-01",
+    "path": "rules/validators/evidence.md",
+    "title": "Independent evidence"
+  },
+  {
+    "depends": [
+      "FR-04"
+    ],
+    "digest": "367c4a398ea1529fe6a4ea79dd7b40b4946fcfd73c7787fc2137cfb97824ff85",
+    "id": "RULE-02",
+    "path": "rules/transformations/refinement.md",
+    "title": "From intent to patches"
+  }
+]

@@ -1,0 +1,35 @@
+# Functional contract
+
+These requirements describe the intended system. See the roadmap for implementation status.
+
+## FR-01 Identify fragments
+
+Index paragraphs, formal clauses, types, contracts, function bodies, test cases, architectural decisions, evidence and whole files. Assign stable IDs independent of location. Allow several regions per ID, with a role and ordinal for each. Reject duplicate identity declarations. A move changes location and may change scope, imports or visibility. Report these as separate observations.
+
+## FR-02 Relocate safely
+
+Record line and column, byte boundaries, text and context. Resolve unchanged regions cheaply. Search changed files and candidate moves. Report resolved, missing, ambiguous or conflicting with supporting observations. Never redirect a dependency solely on a fuzzy match. A user can bind a candidate explicitly and persist the resolution in Git.
+
+## FR-03 Track the actual inputs
+
+Record typed reads including projections, absence, queries, rule versions, tool configuration and relevant target dimensions. A new matching rule must invalidate a prior empty collection. Retain declared semantic links even when an execution path does not visit them. Explain a change as paths from changed observations to the requested result.
+
+## FR-04 Validate before editing
+
+Plan without changing tracked files. Recheck affected claims before proposing changes. Generate when absent, repair when invalid and leave a valid artifact intact. A timeout is inconclusive. Stage proposals separately, run independent checks and expose the diff. Reject stale proposals if the working tree inputs have changed. No silent edits to authoritative requirements to satisfy a failing test.
+
+## FR-05 Manage target lifetimes
+
+Compose purpose, language, architecture, persistence, framework, testing and deployment from versioned definitions. Reject incompatible combinations with specific reasons. Preview creation, cloning, changes and removal. Share results only across equivalent relevant inputs. Retire exclusively owned outputs after review. Preserve shared outputs, modified files and history. Detect competing writers to one path or overlapping regions.
+
+## FR-06 Verify claims
+
+Record the subject, property, scope, assumptions, checker, verdict and observations. Distinguish proof, executable tests, static checks and human judgement. Generate abstract cases from specifications independently of production code. Compare normalized target observations with the oracle and each other. Preserve disagreements as reproducible fixtures.
+
+## FR-07 Recover across revisions
+
+Commit authored sources, accepted generated outputs, explicit and accepted inferred links, rules, target descriptors and validation receipts. Reindex after checkout, branch switch and merge. Detect missing inputs, merge conflicts and stale receipts. Reconstruct the same outstanding obligations after deleting SQLite. Cached success alone cannot establish validity.
+
+## FR-08 Report and review
+
+Provide machine-readable and human-readable plans with artifact IDs, targets, old and new observations, decisions and reasons. Distinguish proposed, accepted and rejected edits. A failed batch leaves the accepted revision usable. Review includes changed tests, weakened assumptions and orphaned dependencies.

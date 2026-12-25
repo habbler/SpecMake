@@ -1,1 +1,41 @@
 # SpecMake
+
+A Make-like system for keeping requirements, formal specifications, implementations, tests and documentation consistent across software targets.
+
+**Status · design and runnable bootstrap.** SpecMake already indexes its own requirements and generates two views of them. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
+
+## Try it
+
+Run from the repository root with Python 3.10+ and SQLite support. No package installation, network access or model credentials are needed.
+
+```sh
+python3 implementations/python/specmake.py check
+python3 -m unittest discover -s tests/python -v
+```
+
+Edit a sentence under BR-01 in [the business specification](specifications/business/intent.md). Run the following commands on a development branch.
+
+```sh
+python3 implementations/python/specmake.py plan
+python3 implementations/python/specmake.py build
+git diff
+```
+
+Expect the [inventory](documentation/inventory.json) and its [receipt](metadata/provenance/reports.json) to change. The [catalog](documentation/catalog.md) consumes titles and links, so it stays untouched. Edit the heading and both views change. Build overwrites declared reports. Check returns 0 for current reports, 1 for drift and 2 for input errors. Plan and check only update the disposable index.
+
+## Read the design
+
+| Question | Starting point |
+|---|---|
+| What should users be able to do? | [Functional contract](specifications/functional/system.md) |
+| What does it mean for evidence to remain valid? | [Formal model and invariants](specifications/formal/model.md) |
+| How does a change travel through the system? | [Pipeline and target sharing](architecture/patterns/pipeline.md) |
+| What survives a fresh clone? | [Authority decisions](architecture/decisions/authority.md) |
+| How do references survive edits? | [Text anchors](architecture/constraints/anchors.md) |
+| How are tests kept independent? | [Evidence](rules/validators/evidence.md) and [refinement](rules/transformations/refinement.md) |
+| What does a real change look like? | [Posting tolerance example](examples/posting/README.md) |
+| What is implemented? | [Report contract](rules/generators/reports.md) and [development plan](CONTRIBUTING.md) |
+
+## Design lineage
+
+[Build Systems à la Carte](https://simon.peytonjones.org/assets/pdfs/build-systems-original.pdf) and [Shake](https://shakebuild.com/) inform the scheduler. [Salsa](https://github.com/salsa-rs/salsa) and [PIE](https://www.pl.informatik.uni-mainz.de/files/2019/04/pie-design.pdf) motivate tracked reads and persistent execution. [Model synchronization](https://arxiv.org/abs/2005.14510) motivates preserving existing decisions. [W3C Web Annotation](https://www.w3.org/TR/annotation-model/#text-quote-selector) informs textual anchoring. Compare [SpecD](https://github.com/specd-sdd/SpecD) for specification impact analysis.

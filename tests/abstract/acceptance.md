@@ -1,0 +1,21 @@
+# Acceptance scenarios for every engine
+
+## AC-01 Recovery and resolution
+
+Delete the cache and compare normalized plans. Switch branches with the same IDs at different locations. Insert Unicode text above a clause. Move it to another file. Edit its interior. Expect one identity, fresh offsets and only the relevant consumers invalidated. Duplicate its ID and require a diagnostic. In an anonymous fixture duplicate both context and text and expect ambiguity. Remove history and repeat from a shallow checkout.
+
+## AC-02 Dependency precision
+
+Change a function body while retaining its signature. Expect implementation checks but no signature-based rebuild. Change an empty query by adding its first member. Expect revalidation. Change a rule branch while keeping its result constant. Edit the new branch input and ensure the new dependency was recorded. Reject undeclared execution cycles.
+
+## AC-03 Safe repair
+
+Change the posting limit. Distinguish a configurable implementation from a hard-coded one. Fail the old hard-coded implementation on two cents. Reject a patch weakening its tests. Simulate checker timeout and a concurrent edit after planning. Neither may publish. Repeating an accepted plan yields an empty diff.
+
+## AC-04 Target isolation
+
+Clone a target with a distinct destination. Change persistence on the clone. Confirm the shared domain result survives. Remove one owner and then the other. Preserve hand edits and report orphans. Reject a destination collision before writing. Run shared oracle cases against independent targets including a pair sharing the same bug.
+
+## AC-05 Bootstrap reports
+
+With a clean checkout, check both generated reports without changing Git. A body-only edit changes the inventory digest and leaves the title projection alone. A title edit changes both. A dangling link, duplicate ID or edited report fails the check. Adding a report definition creates a new output on build. Removing its definition leaves the old output for review.

@@ -1,0 +1,16 @@
+{
+  "catalog": {
+    "sha256": "eaa6202e02bc7b5936a6b7ba687d690291210db0e73514d69a53fc4e40b5c5ca",
+    "target": {
+      "format": "markdown",
+      "output": "catalog.md"
+    }
+  },
+  "inventory": {
+    "sha256": "d22071b1c64a744b0a26db1957bbca60c5f87ee9907d0ffc79ff806bcc40902c",
+    "target": {
+      "format": "json",
+      "output": "inventory.json"
+    }
+  }
+}
