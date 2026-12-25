@@ -68,6 +68,61 @@ class Adoption(unittest.TestCase):
         (self.root / "src/new.py").write_text("pass")
         self.assertEqual(self.state(), "stale")
 
+    def claim(self):
+        return development.assess(self.root, specmake.index(self.root), {})["requirements"]["FR-01"]
+
+    def ledger(self):
+        self.rules.write_text(self.rules.read_text() + "## AC-01 Cases\nReject 99 against 100\n")
+        (self.area / "metadata/development.json").write_text(json.dumps({"requirements": {
+            "FR-01": ["verified", "Ledger", ["AC-01"], []]}}))
+        (self.root / "src").mkdir()
+        (self.root / "src/ledger.py").write_text("def accepts(a, b): return a == b\n")
+        self.suite.write_text("from src.ledger import accepts\nraise SystemExit(1 if accepts(100, 99) else 0)\n")
+        self.cli("verify")
+        self.assertEqual(self.claim()["review"], "missing")
+        token = self.claim()["token"]
+        self.cli("review", "FR-01", "--accept", token, "--reason", "99 must fail against 100")
+        self.cli("build")
+        self.assertEqual(self.cli("check"), 0)
+        return token
+
+    def test_one_cent(self):
+        old = self.ledger()
+        path = self.area / "metadata/provenance/reviews.json"
+        accepted = path.read_bytes()
+        self.rules.write_text(self.rules.read_text().replace("Exact", "Allow one cent"))
+        self.assertEqual(self.cli("verify", "FR-01"), 0)
+        self.assertEqual(self.cli("verify", "--affected"), 0)
+        self.cli("build")
+        self.assertEqual(self.state(), "passed")
+        self.assertEqual(self.claim()["stage"], "review required")
+        self.assertEqual(self.cli("check"), 1)
+        self.cli("review", "FR-01")
+        with self.assertRaises(SystemExit):
+            self.cli("review", "FR-01", "--accept", old, "--reason", "obsolete")
+        self.assertEqual(path.read_bytes(), accepted)
+        self.suite.write_text("from src.ledger import accepts\nraise SystemExit(0 if accepts(100, 99) else 1)\n")
+        self.assertEqual(self.cli("verify"), 1)
+        with self.assertRaises(SystemExit):
+            self.cli("review", "FR-01", "--accept", self.claim()["token"], "--reason", "failed")
+        (self.root / "src/ledger.py").write_text("def accepts(a, b): return abs(a-b) <= 1\n")
+        self.rules.write_text(self.rules.read_text().replace("Reject", "Accept"))
+        self.assertEqual(self.cli("verify"), 0)
+        token = self.claim()["token"]
+        with self.assertRaises(SystemExit):
+            self.cli("review", "FR-01", "--accept", token, "--reason", " ")
+        self.cli("review", "FR-01", "--accept", token, "--reason", "99 now passes against 100")
+        self.cli("build")
+        self.assertEqual(self.cli("check"), 0)
+
+    def test_review_boundary(self):
+        self.ledger()
+        self.rules.write_text(self.rules.read_text().replace("Yes", "No"))
+        self.assertEqual(self.claim()["review"], "current")
+        self.trace.write_text('{"TEST-01":["FR-01","ADR-01"],"FR-01":["BR-01"]}')
+        self.cli("verify")
+        self.assertEqual(self.claim()["review"], "stale")
+
     def test_obligation(self):
         meta = self.area / "metadata/obligations"
         meta.mkdir()

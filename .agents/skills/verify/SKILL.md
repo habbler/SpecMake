@@ -12,3 +12,5 @@ Classify each obligation as pass, fail or unknown. A checker timeout, missing to
 Return claim ID, subject, commands, results, limitations and a minimal reproducer for failures. Do not repair a review subject or manufacture a passing receipt.
 
 For projects with trusted validator commands, use specmake verify ID or specmake verify --affected when a receipt update is intended. In a read-only review use check and inspect the receipts instead.
+
+Inspect pending contract reviews with specmake review FR-ID. Compare the intended behavior, boundary cases and test assertions. A passing run cannot renew a contract decision. Leave acceptance to a separate review.

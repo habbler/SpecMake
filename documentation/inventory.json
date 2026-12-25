@@ -89,7 +89,7 @@
     "depends": [
       "FR-12"
     ],
-    "digest": "dcb82199404a99b3802e3e790a65078da0f094784ffdc3cdeae60bf832204e4d",
+    "digest": "289eb56da620913c5409229e2b065fa41f1efc3610eee94298dcc17274ef17de",
     "id": "AC-10",
     "path": "tests/abstract/acceptance.md",
     "title": "Verification and safe adoption"
@@ -363,7 +363,7 @@
       "BR-01",
       "BR-03"
     ],
-    "digest": "a6584c7b5a462a28033101e9061a7fb8fe4664c1068eedb875b436c8dbac012c",
+    "digest": "a30bc8d5dd5b802ec5cc31089d7f09bd1cbb133101abc4b139a105763cca7414",
     "id": "FR-12",
     "path": "specifications/functional/system.md",
     "title": "Verify changes across declared dependencies"
@@ -444,7 +444,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "740846eed87a05e2cda4042a095655993e9ac983a49da42b29be695662f8ca2b",
+    "digest": "6f3aee0496816b2cd1ce7fe2d21ac35164d782a1c41fb560e90f4411ab7b53a5",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"

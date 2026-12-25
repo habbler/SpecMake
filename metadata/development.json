@@ -1,7 +1,7 @@
 {
   "evidence_inputs": ["implementations/python/*.py", "implementations/python/workflows.json", "implementations/python/*.html", "tests/python/*.py", "tools/record_checks.py", "specmake.toml", "pyproject.toml"],
   "requirements": {
-    "FR-12": ["verified", "Explicit validators check declared transitive inputs and record verdicts.", ["AC-10"], ["test_adoption.Adoption.test_validate", "test_adoption.Adoption.test_upstream", "test_adoption.Adoption.test_obligation", "test_adoption.Adoption.test_unknown", "test_adoption.Adoption.test_input_race"]],
+    "FR-12": ["verified", "Passing evidence and a separate versioned review gate verified and released claims.", ["AC-10"], ["test_adoption.Adoption.test_one_cent", "test_adoption.Adoption.test_review_boundary", "test_adoption.Adoption.test_validate", "test_adoption.Adoption.test_upstream", "test_adoption.Adoption.test_obligation", "test_adoption.Adoption.test_unknown", "test_adoption.Adoption.test_input_race"]],
     "FR-13": ["verified", "Protected report writes with mixed sections and best-effort rollback.", ["AC-11"], ["test_adoption.Adoption.test_edited_and_concurrent", "test_adoption.Adoption.test_mixed", "test_adoption.Adoption.test_protected", "test_adoption.Adoption.test_rollback"]],
     "FR-14": ["verified", "Portable agent procedures with configurable language and local guidance.", ["AC-12"], ["test_adoption.Adoption.test_agent_pack"]],
     "FR-01": ["in progress", "Explicit headings and mapped files work. Multiple regions and scope changes remain.", ["AC-01"], ["test_bootstrap.Bootstrap.test_move", "test_bootstrap.Bootstrap.test_duplicate"]],
@@ -14,7 +14,7 @@
     "FR-08": ["in progress", "Plan shows destinations and optional diffs. Review history and per-artifact explanations remain.", ["AC-05", "AC-06"], ["test_bootstrap.Bootstrap.test_body", "test_bootstrap.Bootstrap.test_handbook", "test_bootstrap.Bootstrap.test_project_handbook"]],
     "FR-09": ["verified", "Initialization, discovery and in-place adoption work across independent roots.", ["AC-07"], ["test_projects.Projects.test_new", "test_projects.Projects.test_existing", "test_projects.Projects.test_escape"]],
     "FR-10": ["verified", "Offline groups, tracker previews, reconciliation and guarded publication work. Live CLI authentication is outside the automated suite.", ["AC-08"], ["test_projects.Projects.test_tracker_round_trip", "test_obligations.Obligations.test_blockers", "test_obligations.Obligations.test_publish_once", "test_obligations.Obligations.test_reconciliation"]],
-    "FR-11": ["verified", "The CLI, Markdown and handbook use one development model.", ["AC-09"], ["test_development.Development.test_views", "test_development.Development.test_stale", "test_development.Development.test_blocker", "test_development.Development.test_missing"]]
+    "FR-11": ["verified", "The CLI, Markdown and handbook use one development model.", ["AC-09"], ["test_development.Development.test_record_refresh_cannot_approve", "test_development.Development.test_acceptance_and_mapping", "test_development.Development.test_released_needs_review", "test_development.Development.test_views", "test_development.Development.test_stale", "test_development.Development.test_blocker", "test_development.Development.test_missing"]]
   },
   "milestones": [
     ["Bootstrap and adoption", "Rebuild reports and inspect independent projects, decisions and status.", [], ["FR-09","FR-10","FR-11"]],

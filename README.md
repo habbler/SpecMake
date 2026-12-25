@@ -6,7 +6,7 @@
 
 A Make-like system for keeping requirements, formal specifications, implementations, tests and documentation consistent across software targets.
 
-**0.4 · Agent-assisted development.** [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
+**0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
 
 ## Try it
 
@@ -25,7 +25,7 @@ python3 implementations/python/specmake.py build
 git diff
 ```
 
-Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.json) and [development report](documentation/status.md) to change as the recorded test evidence goes stale. The [catalog](documentation/catalog.md) consumes titles and links, so it stays untouched. Edit the heading and the catalog changes too. The development report tracks functional requirements and evidence separately. Build refuses unexpected edits. Follow the [evidence refresh sequence](CONTRIBUTING.md#updating-the-development-report) to restore verification. Check returns 0 for current reports and configured evidence, 1 for drift or failed checks and 2 for input errors. Plan and check only update the disposable index.
+Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.json) and [development report](documentation/status.md) to change as the recorded test evidence goes stale. The [catalog](documentation/catalog.md) consumes titles and links, so it stays untouched. Edit the heading and the catalog changes too. The development report tracks functional requirements and evidence separately. Build refuses unexpected edits. Follow the [evidence refresh sequence](CONTRIBUTING.md#updating-the-development-report) to restore verification. Check returns 0 for current reports and configured evidence, 1 for drift, pending reviews or failed checks and 2 for input errors. Plan and check only update the disposable index.
 
 ## Read the design
 

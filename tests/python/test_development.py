@@ -30,6 +30,34 @@ class Development(unittest.TestCase):
         self.receipt = dict(inputs=development.inputs(self.root, self.config, specmake.index(self.root)),
                             passed=["test_check.Entry.test_exact"], result="passed")
         self.record.write_text(json.dumps(self.receipt))
+        self.accept()
+
+    def accept(self):
+        token = self.assess()["requirements"]["FR-01"]["token"]
+        with patch("sys.stdout", new_callable=StringIO):
+            development.review(self.root, specmake.index, "FR-01", token, "Checked exact amounts against AC-01")
+
+    def test_record_refresh_cannot_approve(self):
+        self.source.write_text(self.source.read_text().replace("Entry", "Changed"))
+        self.receipt["inputs"] = development.inputs(self.root, self.config, specmake.index(self.root))
+        self.record.write_text(json.dumps(self.receipt))
+        data = self.assess()
+        claim = data["requirements"]["FR-01"]
+        self.assertEqual((claim["evidence"], claim["review"], claim["stage"]),
+                         ("passed", "stale", "review required"))
+        self.assertEqual(data["milestones"][0][2], "0/1")
+        for html in (False, True):
+            self.assertIn("FR-01 · contract review stale", development.report(data, html))
+        self.accept()
+        self.assertEqual(self.assess()["requirements"]["FR-01"]["stage"], "verified")
+
+    def test_acceptance_and_mapping(self):
+        self.source.write_text(self.source.read_text() + "Additional case")
+        self.assertEqual(self.assess()["requirements"]["FR-01"]["review"], "stale")
+        self.source.write_text("## FR-01 Entry\nA\n## AC-01 Exact\nB\n")
+        self.config["requirements"]["FR-01"][1] = "Different claim"
+        (self.meta / "development.json").write_text(json.dumps(self.config))
+        self.assertEqual(self.assess()["requirements"]["FR-01"]["review"], "stale")
 
     def assess(self):
         groups = {}
@@ -49,6 +77,7 @@ class Development(unittest.TestCase):
     def test_stale(self):
         self.test.write_text("raise Exception")
         self.assertEqual(self.assess()["suite"], "stale")
+        self.assertEqual(self.assess()["requirements"]["FR-01"]["review"], "stale")
         self.test.write_text("pass")
         self.source.write_text("## FR-01 Entry\nChanged\n## AC-01 Exact\nB\n")
         self.assertEqual(self.assess()["requirements"]["FR-01"]["stage"], "review required")
@@ -58,6 +87,20 @@ class Development(unittest.TestCase):
         folder.mkdir()
         (folder / "OBL-01.json").write_text(json.dumps(dict(title="Review", kind="decision",
             question="Allow?", links={"scope": ["FR-01"]}, cases={"case": "One"}, escalate=False)))
+        self.assertEqual(self.assess()["requirements"]["FR-01"]["stage"], "review required")
+
+        with self.assertRaisesRegex(ValueError, "blockers"):
+            self.accept()
+
+    def test_released_needs_review(self):
+        self.config["requirements"]["FR-01"][0] = "released"
+        (self.meta / "development.json").write_text(json.dumps(self.config))
+        self.receipt["inputs"] = development.inputs(self.root, self.config, specmake.index(self.root))
+        self.record.write_text(json.dumps(self.receipt))
+        self.assertEqual(self.assess()["requirements"]["FR-01"]["stage"], "review required")
+        self.accept()
+        self.assertEqual(self.assess()["requirements"]["FR-01"]["stage"], "released")
+        (self.meta / "provenance/reviews.json").unlink()
         self.assertEqual(self.assess()["requirements"]["FR-01"]["stage"], "review required")
 
     def test_missing(self):

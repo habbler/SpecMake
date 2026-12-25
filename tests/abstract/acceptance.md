@@ -40,6 +40,8 @@ Compare CLI, Markdown and handbook projections from one checkout. Record passing
 
 Change an upstream rule, a dependency edge, a mapped implementation and a glob membership independently. Expect stale evidence each time. Fail a validator and rebuild reports. Check must still fail. Simulate timeout and a worktree edit during validation. Never accept either as a pass. Restore inputs and verify from a clean checkout.
 
+Review an exact-balance rule that rejects 99 against 100. Allow a difference of one cent in the business rule alone. Repeat the old passing tests and rebuild. Expect stale review, an incomplete milestone and a failing project check. Reject the old review digest. Demonstrate that the new case fails against the old implementation. After aligning the predicate, cases, implementation and tests, require a reasoned review of the new inputs before restoring verified status.
+
 ## AC-11 Protected writes
 
 Edit one generated file before planning and again after planning. No unrelated file may change on conflict. Preserve a manual introduction and footer in mixed mode. Reject changes within the owned section. Simulate a later write failure and check restoration of earlier files.

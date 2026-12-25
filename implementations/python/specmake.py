@@ -202,6 +202,10 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init").add_argument("--existing", action="store_true")
     commands.add_parser("plan").add_argument("--diff", action="store_true")
+    review = commands.add_parser("review", help="inspect or accept a requirement's contract and checks")
+    review.add_argument("requirement")
+    review.add_argument("--accept", metavar="DIGEST")
+    review.add_argument("--reason")
     verify = commands.add_parser("verify")
     selection = verify.add_mutually_exclusive_group()
     selection.add_argument("subject", nargs="?")
@@ -231,8 +235,17 @@ def main():
             return 0
         if args.command == "agents":
             return agents.run(root, args.operation)
+        if args.command == "review":
+            return development.review(root, index, args.requirement, args.accept, args.reason)
         if args.command == "verify":
-            return verification.verify(root, index, args.subject, args.affected)
+            result = verification.verify(root, index, args.subject, args.affected)
+            groups = {}
+            rows = index(root, interventions=groups)
+            assessment = development.assess(root, rows, groups)
+            for key, claim in assessment["requirements"].items():
+                if claim["review"] in ("missing", "stale"):
+                    print(key, "contract review", claim["review"], "· inspect with specmake review", key)
+            return result
         if args.command == "discover":
             project.discover(root)
             return 0
@@ -304,6 +317,11 @@ def main():
             rows = index(root, interventions=groups)
             assessment = development.assess(root, rows, groups)
             failures = bool(changes)
+            for key, claim in assessment["requirements"].items():
+                if claim["stage"] == "review required":
+                    print(key, "review required · evidence", claim["evidence"],
+                          "· contract review", claim["review"], "· inspect with specmake review", key)
+                    failures = True
             for name, state in assessment["validators"].items():
                 print(name, state)
                 failures |= state != "passed"

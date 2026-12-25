@@ -6,25 +6,81 @@ import json
 from urllib.parse import quote
 
 if __package__:
-    from . import github_issues, project, verification
+    from . import github_issues, project, verification, outputs
 else:
-    import github_issues, project, verification
+    import github_issues, project, verification, outputs
 
 
 STAGES = ("proposed", "accepted", "in progress", "implemented", "verified", "released")
 
 
-def inputs(root, config, rows):
-    """Fingerprint the declared verification boundary, excluding derived reports."""
-    roots = [r["id"] for r in rows if r["id"].startswith(("FR-", "AC-"))]
-    observed = project.closure(rows, roots)
+def evidence_files(root, config):
+    observed = {}
     for pattern in config.get("evidence_inputs", []):
         project.local(root, pattern)
         for file in sorted(root.glob(pattern)):
             name = file.relative_to(root).as_posix()
-            observed[name] = hashlib.sha256(project.local(root, name).read_bytes()).hexdigest()
+            observed[name] = outputs.sha(project.local(root, name).read_bytes())
+    return observed
+
+
+def inputs(root, config, rows, files=None):
+    """Fingerprint the declared verification boundary, excluding derived reports."""
+    roots = [r["id"] for r in rows if r["id"].startswith(("FR-", "AC-"))]
+    observed = project.closure(rows, roots)
+    observed.update(evidence_files(root, config) if files is None else files)
     data = json.dumps([config, observed], sort_keys=True).encode()
     return hashlib.sha256(data).hexdigest()
+
+
+def review_store(area):
+    path = project.local(area, "metadata/provenance/reviews.json")
+    original = outputs.read(path)
+    saved = json.loads(original) if original is not None else {}
+    if not isinstance(saved, dict):
+        raise ValueError("invalid review store")
+    return path, original, saved
+
+
+def review(root, index, key, accept=None, reason=None):
+    """Preview a claim or record a decision for exactly the previewed inputs."""
+    _, area = project.config(root)
+    path, original, saved = review_store(area)
+    groups = {}
+    rows = index(root, interventions=groups)
+    data = assess(root, rows, groups)
+    claim = data["requirements"].get(key)
+    if not claim or not claim["token"]:
+        raise ValueError("select a requirement declared verified or released")
+    print(key, claim["title"], "·", claim["scope"])
+    print("Review inputs:", *claim["subjects"])
+    print("Checks:", *claim["tests"], "·", claim["evidence"])
+    print("Review:", claim["review"], "·", claim["token"])
+    if key in saved:
+        print("Previous decision:", saved[key].get("reason", "missing"))
+    if accept is None and reason is None:
+        return 0
+    if accept != claim["token"] or not reason or not reason.strip():
+        raise ValueError("review requires the current --accept digest and a nonempty --reason")
+    if not claim["ready"]:
+        raise ValueError("review requires acceptance cases, passing evidence and no open blockers")
+    saved[key] = dict(inputs=accept, reason=reason.strip())
+    batch = outputs.Batch()
+    batch.add(path, verification.encode(saved), original)
+    batch.apply()
+    print("Recorded review for", key)
+    return 0
+
+
+def review_state(decision, token):
+    if decision is None:
+        return "missing"
+    if not isinstance(decision, dict):
+        raise ValueError("invalid review decision")
+    reason = decision.get("reason")
+    if decision.get("inputs") == token and isinstance(reason, str) and reason.strip():
+        return "current"
+    return "stale"
 
 
 def assess(root, rows, groups):
@@ -34,7 +90,9 @@ def assess(root, rows, groups):
     config = json.loads(path.read_text("utf8")) if path.exists() else {}
     receipt = project.local(area, "metadata/provenance/tests.json")
     record = json.loads(receipt.read_text("utf8")) if receipt.exists() else {}
-    current = record.get("inputs") == inputs(root, config, rows)
+    files = evidence_files(root, config)
+    current = record.get("inputs") == inputs(root, config, rows, files)
+    reviews = review_store(area)[2]
     passed = set(record.get("passed", [])) if current else set()
     checks = verification.inspect(root, rows)[0]
     ids = {r["id"]: r for r in rows}
@@ -59,10 +117,21 @@ def assess(root, rows, groups):
             if not tests or verdict != "passed":
                 evidence = verdict
             tests = list(tests) + ["validator:" + n for n in mapped]
-        if stage in ("verified", "released") and (evidence != "passed" or active or not cases):
-            stage = "review required"
+        ready = evidence == "passed" and not active and bool(cases)
+        token, subjects, decision = None, [], "—"
+        if stage in ("verified", "released"):
+            # Independent of the execution receipt. A rerun cannot update a decision.
+            contract = project.closure(rows, [key, *cases])
+            validators = {n: checks[n]["fingerprint"] for n in mapped}
+            subjects = sorted(set(contract).union(*(checks[n]["scope"] for n in mapped)))
+            token = outputs.sha(verification.encode([specs[key], contract, validators,
+                                                     files if specs[key][3] else {}]))
+            decision = review_state(reviews.get(key), token)
+            if not ready or decision != "current":
+                stage = "review required"
         requirements[key] = dict(title=ids[key]["title"], stage=stage, scope=scope,
-                                 cases=cases, tests=tests, evidence=evidence, related=related)
+                                 cases=cases, tests=tests, evidence=evidence, related=related,
+                                 review=decision, token=token, subjects=subjects, ready=ready)
     milestones = []
     for title, exit_test, work, criteria in config.get("milestones", []):
         states = [groups[k]["state"] for k in work]
@@ -91,7 +160,9 @@ def summary(data):
             f"{states['resolved']} resolved obligations",
             *([f"Test record {data['suite']} · {data['passes']} passing tests on current inputs"]
               if data["suite"] != "missing" or not data["validators"] else []),
-            *(f"Validator {name} · {state}" for name, state in data["validators"].items())]
+            *(f"Validator {name} · {state}" for name, state in data["validators"].items()),
+            *(f"{key} · contract review {r['review']}" for key, r in req.items()
+              if r["review"] in ("missing", "stale"))]
 
 
 def tables(data):
@@ -108,8 +179,8 @@ def tables(data):
              f"#{data['bindings'][k]}" if k in data["bindings"] else "internal"]
             for k, g in data["work"].items() if (g["state"] == "resolved") == closed]
     yield "Decisions needed", ["Work", "Question"], list(data["decisions"].items())
-    yield "Test coverage", ["ID", "Scenarios", "Evidence", "Mapped checks"], [
-        [k, " ".join(r["cases"]), r["evidence"], " ".join(r["tests"])] for k, r in req.items()]
+    yield "Test coverage", ["ID", "Scenarios", "Evidence", "Contract review", "Mapped checks"], [
+        [k, " ".join(r["cases"]), r["evidence"], r["review"], " ".join(r["tests"])] for k, r in req.items()]
     yield "Delivered changes", ["Commit", "Capability"], list(data["history"].items())
 
 

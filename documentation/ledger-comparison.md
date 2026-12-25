@@ -2,6 +2,8 @@
 
 Source review and Greenfield experiments, 25 December 2026
 
+**Follow-up in 0.5.** The result below describes 0.4.1. The [contract review gate](../USING.md#contract-review) now keeps the changed requirement under review after a passing rerun. See the [one-cent regression](../tests/python/test_adoption.py).
+
 **The most consequential result was in SpecMake itself.** After changing the business rule to permit a one-cent difference, I could restore “verified” by rerunning the old tests. Those tests still required rejection. This matters more than adding another generator because a green report can conceal a disagreement about the intended behavior.
 
 | Project | Evidence | Decision for SpecMake |

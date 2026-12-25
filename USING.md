@@ -30,6 +30,7 @@ When the implementation is known to satisfy the requirement or is intended to im
 | specmake progress | Show requirement stages, remaining scope and milestone gates |
 | specmake roadmap | Show milestone criteria, outstanding and resolved obligations, decisions and delivered changes |
 | specmake coverage | Show acceptance references, mapped test names and freshness by requirement |
+| specmake review FR-01 | Inspect a claim and its current review digest |
 | specmake build | Apply conflict-free report updates and the receipt |
 | specmake check | Check reports, recorded validation and installed workflows without running commands. Exit 1 for drift or unsuccessful checks and 2 for input errors |
 
@@ -112,3 +113,14 @@ Create a target such as specmake-data/targets/github-pages.json in the selected 
 Template and example paths are relative to the project root. With a custom template the example is optional. Omitting both keeps SpecMake's original handbook. Use a trusted UTF-8 HTML template with Python string.Template placeholders. The renderer supplies $repo, $topics, $articles, $count, $example, $statuslink and $development. Write $$ for a literal dollar sign. Include $articles if linking to indexed IDs. This publishes full mapped source files, so review the diff before publishing.
 
 Run specmake plan --diff, build and check. Commit docs/index.html, an empty docs/.nojekyll and the report receipt. Configure GitHub Pages to serve /docs on main. See [Greenfield](https://github.com/habbler/SpecMake_test_Greenfield) for a working target.
+
+## Contract review
+
+Since 0.5, requirements declared verified or released in metadata/development.json need two records. Test evidence says what ran. A separate review records why those checks still represent the intended rule. Existing projects must review these claims once on upgrade. Projects without such claims need no migration.
+
+1. Inspect the rule, formal predicate, acceptance cases and linked tests. For example, changing exact balance to a tolerance of one cent should flip the result for 99 against 100. Show that the revised case fails on the old implementation before correcting it. For a wording clarification, explain why the same boundary cases still apply.
+2. Run the relevant validators and inspect the claim with `specmake review FR-01`. This preview writes no review. If the requirements disagree, leave the review pending.
+3. After review, substitute the displayed digest and your own explanation in `specmake review FR-01 --accept DIGEST --reason "EXPLANATION"`. Never automate acceptance as part of a build. Commit the workspace's `metadata/provenance/reviews.json` with the reviewed change. Git history records who committed the decision.
+4. Run `specmake plan --diff`, `specmake build` and `specmake check`. A successful `verify` reports command success. A pending review still fails `check`, even with current reports. Use `specmake coverage` to see both states.
+
+The digest covers the requirement mapping, the requirement and acceptance clauses with their transitive prerequisites and edges, and each mapped validator's configuration and inputs. For named suite tests it also includes the project's shared evidence_inputs files. Broad shared patterns can invalidate several reviews at once. Unrelated clauses outside that boundary leave the review intact. Returning to identical inputs restores applicability. A reason is a reviewer's assertion, not a proof of semantics or an authenticated signature. Enforce reviewer independence through repository permissions and review policy where required.

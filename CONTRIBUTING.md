@@ -22,9 +22,10 @@ python3 implementations/python/specmake.py check
 python3 implementations/python/specmake.py status
 ```
 
-3. Review the diff, including the test record, reports and receipts. Check that the selected tests address the claimed scope. Never change an expected result solely to advance a status. Commit these files together.
+3. Run `python3 implementations/python/specmake.py review FR-XX` for each missing or stale contract review. Follow the [review procedure](USING.md#contract-review) using the same Python entry point. Inspect the mapped checks and record a reason only when satisfied. Rebuild and repeat check. The initial check above is expected to fail while decisions are pending.
+4. Review the diff, including the test record, reports and receipts. Check that the selected tests address the claimed scope. Never change an expected result solely to advance a status. Commit these files together.
 
-The lifecycle is proposed, accepted, in progress, implemented, verified and released. Reviewers choose the intended stage. An accepted item is planned. In progress means partial capability, regardless of who is currently working on it. Verified and released require acceptance references, current passing mapped checks and no unresolved directly linked obligation. Otherwise the view displays review required. New FR entries with no mapping remain visible. Release publication is a separate human assertion.
+The lifecycle is proposed, accepted, in progress, implemented, verified and released. Reviewers choose the intended stage. An accepted item is planned. In progress means partial capability, regardless of who is currently working on it. Verified and released require acceptance references, current passing mapped checks, a current review and no unresolved directly linked obligation. Otherwise the view displays review required. New FR entries with no mapping remain visible. Release publication is a separate human assertion.
 
 The recorder fingerprints the FR and AC fragments, their transitive prerequisites and edges, the development map and files selected by evidence_inputs. It does not certify external dependencies, live GitHub authentication or behaviour outside that boundary. The mapping is test traceability, not source-line coverage. A test failure or missing check cannot promote a requirement. The CLI and generated reports use offline engineering state. Use github reconcile for current tracker differences.
 
