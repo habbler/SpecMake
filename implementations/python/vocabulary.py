@@ -1,7 +1,6 @@
 """Versioned, additive ontology. No project imports or dynamic dispatch."""
 
 from graphlib import CycleError, TopologicalSorter
-import json
 from pathlib import Path
 import re
 
@@ -10,23 +9,10 @@ if not PROFILE.exists():  # source checkout
     PROFILE = Path(__file__).resolve().parents[2] / "ontology/semantic-index.json"
 
 
-def load(path):
-    duplicates = []
-
-    def object_pairs(items):
-        result = {}
-        for key, value in items:
-            if key in result:
-                duplicates.append(key)
-            result[key] = value
-        return result
-
-    obj = json.loads(path.read_text("utf8"), object_pairs_hook=object_pairs)
-    if duplicates:
-        raise ValueError(f"{path}: duplicate keys {duplicates}")
-    if not isinstance(obj, dict):
-        raise ValueError(f"{path}: expected an object")
-    return obj
+if __package__:
+    from .records import load as load
+else:
+    from records import load as load
 
 
 def check(condition, message):

@@ -455,10 +455,23 @@
       "FM-07",
       "FR-19"
     ],
-    "digest": "02849fa951dd1adacfb9dab94d12a33496e0f431f3d5db6c4139c6bf0620bf5a",
+    "digest": "8fd3e40778173e903ec8f004d9cc6789cf1c372beaca2b4103381c82ff8dd50d",
     "id": "ADR-22",
     "path": "architecture/decisions/semantic-release.md",
     "title": "Evaluate named observations in dependency order"
+  },
+  {
+    "depends": [
+      "AC-18",
+      "ADR-06",
+      "FR-07",
+      "FR-20",
+      "NFR-01"
+    ],
+    "digest": "9bf863788f8f760d3d9198eb0991b63f57c93f7c8cea1ec8726ef129b37d1445",
+    "id": "ADR-23",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "Incremental projection and recovery"
   },
   {
     "depends": [
@@ -968,7 +981,7 @@
       "UC-10",
       "UC-15"
     ],
-    "digest": "15929d761bd3b7f03142c6a84bbdbf9eeeda48ae01bef4d6afebad4b0b8dfd93",
+    "digest": "d86bd98076dccd517b9ac0afd92eb5263cb34191a39ea5fe31bc5d6182f071f1",
     "id": "FR-20",
     "path": "specifications/functional/change-management.md",
     "title": "Maintain an equivalent incremental index"

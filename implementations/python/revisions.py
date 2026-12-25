@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 from pathlib import Path
 import subprocess
+import re
 import tempfile
 
 if __package__:
@@ -76,3 +77,34 @@ def tree(root, revision):
                 blobs.stdout.close()
             check(blobs.wait() == 0, "Git object reader failed")
         yield base, commit
+
+
+def require_merged(root):
+    """Git may report a clean textual merge while duplicate IDs remain in different files."""
+    if not any((p / ".git").exists() for p in (root, *root.parents)):
+        return
+    status = subprocess.run(
+        ["git", "-c", "core.fsmonitor=false", "ls-files", "--unmerged", "-z", "--", "."],
+        cwd=root,
+        capture_output=True,
+    )
+    check(status.returncode == 0, "cannot inspect Git merge state")
+    paths = {
+        item.split(b"\t", 1)[1].decode(errors="replace")
+        for item in status.stdout.split(b"\0")
+        if item
+    }
+    check(not paths, f"unresolved Git merge {sorted(paths)}")
+
+
+def check_markers(path, data):
+    if b"<<<<<<<" not in data:
+        return
+    state = 0
+    for line in data.splitlines():
+        if re.fullmatch(rb"<{7,}(?: .*)?", line):
+            state = 1
+        elif state == 1 and re.fullmatch(rb"={7,}", line):
+            state = 2
+        elif state == 2 and re.fullmatch(rb">{7,}(?: .*)?", line):
+            raise ValueError(f"unresolved merge markers in {path}")

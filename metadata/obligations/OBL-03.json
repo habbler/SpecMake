@@ -13,5 +13,12 @@
     "work-3-1": "Switch branches and merge conflicting identities without accepting a stale result.",
     "work-3-2": "Compare cached and fresh obligations after resolving the conflict."
   },
-  "escalate": true
+  "escalate": true,
+  "resolution": {
+    "OBL-03": "9e6c91c47b0cc8d610788d53c79a2dc3597058b12867fb82c680362e55560601",
+    "AC-01": "9561bf691f66fb2c02cc72619012da938f59d7253a4aa13417227aa4040d0190",
+    "ADR-01": "e340a2a15680f49cc652f6e22c74a79fe25e5c57ab3254654359ef0b0b1580bc",
+    "ADR-23": "43bd90b24933766465dd496c69b171e66ed17d2c4274e76ef7bd43182c2065e3",
+    "FR-07": "a61007a60724b2467bffef3a2307700eae01d60bf53eb0ff4737d1f18f41eecc"
+  }
 }

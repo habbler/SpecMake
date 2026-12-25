@@ -8,7 +8,7 @@ Associate each consuming edge with versioned observations and target scope. Repr
 
 ## FR-20 Maintain an equivalent incremental index
 
-Proposed. Update changed facts while preserving incoming links from unchanged consumers. Classify additions, deletions, location, syntax, interface, behavior and evidence changes separately. Invalidate negative queries as well as positive matches. Fall back to a clean index when provider identity or cache compatibility is uncertain. Reject a partial generation as a complete replacement.
+Update changed facts while preserving incoming links from unchanged consumers. Classify additions, deletions, location, syntax, interface, behavior and evidence changes separately. Invalidate negative queries as well as positive matches. Fall back to a clean index when provider identity or cache compatibility is uncertain. Reject a partial generation as a complete replacement.
 
 ## FR-23 Revalidate and justify each cutoff
 

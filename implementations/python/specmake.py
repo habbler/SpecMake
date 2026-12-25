@@ -9,10 +9,12 @@ import re
 import sqlite3
 
 if __package__:
-    from . import project, obligations, github_issues, development, verification, outputs, agents
+    from . import records
+    from . import project, obligations, github_issues, development, verification, outputs, agents, revisions
     from .handbook import render_site
 else:
-    import project, obligations, github_issues, development, verification, outputs, agents
+    import records
+    import project, obligations, github_issues, development, verification, outputs, agents, revisions
     from handbook import render_site
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,7 +55,7 @@ def workflows(root, links, texts=None):
         contract = folder / "contract.json"
         procedure = folder / "SKILL.md"
         raw = contract.read_bytes()
-        spec = json.loads(raw)
+        spec = records.parse(contract,raw)
         instructions = procedure.read_bytes()
         header = instructions.decode().splitlines()
         if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name)
@@ -88,6 +90,7 @@ def workflows(root, links, texts=None):
 def index(root, texts=None, interventions=None, locations=None):
     root = root.resolve()
     cfg, area = project.config(root)
+    revisions.require_merged(root)
     cache = project.local(area, ".build")
     project.local(cache, "index.sqlite")
     cache.mkdir(exist_ok=True)
@@ -101,6 +104,7 @@ def index(root, texts=None, interventions=None, locations=None):
                 start_line, prefix, opening, closing, suffix, digest)""")
             for key, file in project.sources(root, cfg):
                 data = file.read_bytes()
+                revisions.check_markers(file,data)
                 name = file.relative_to(root).as_posix()
                 entries = ([region(key, file.name, name, data, 0, len(data))]
                            if key else fragments(name, data))
@@ -111,7 +115,7 @@ def index(root, texts=None, interventions=None, locations=None):
                         db.execute("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)", row)
                     except sqlite3.IntegrityError as exc:
                         raise ValueError(f"duplicate ID {row[0]} in {file}") from exc
-            links = json.loads(project.local(area, "metadata/dependencies/trace.json").read_text("utf8"))
+            links = records.load(project.local(area, "metadata/dependencies/trace.json"))
             if cfg["project"].get("workflows", False):
                 db.executemany("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                                workflows(root, links, texts))
@@ -169,10 +173,10 @@ def plan(root):
     changes = outputs.Batch()
     previous = project.local(area, "metadata/provenance/reports.json")
     original_receipt = outputs.read(previous)
-    old = json.loads(original_receipt) if original_receipt is not None else {}
+    old = records.parse(previous,original_receipt) if original_receipt is not None else {}
     receipts = {}
     for file in sorted(project.local(area, "targets").glob("*.json")):
-        target = json.loads(file.read_text("utf8"))
+        target = records.load(file)
         name = target["output"]
         pages = target["format"] == "github-pages"
         valid = name == "docs/index.html" if pages else re.fullmatch(r"[a-z0-9_-]+\.(md|json)", name)
@@ -234,6 +238,7 @@ def main():
     graph.add_argument("--standing", choices=("accepted","proposed","rejected","deferred","superseded","all"), default="accepted")
     graph.add_argument("--target")
     graph.add_argument("--cold", action="store_true")
+    graph.add_argument("--stats", action="store_true", help="print projection reuse counts on stderr")
     graph.add_argument("--audit", action="store_true")
     anchor = commands.add_parser("anchor", help="preview a UTF-8 byte-range anchor")
     anchor.add_argument("path")
@@ -323,7 +328,9 @@ def main():
                         import semantic
                     typed = semantic.snapshot(root, rows, locations=locations)
                     print(len(typed["nodes"]), "semantic nodes,", len(typed["edges"]), "typed edges,",
-                          len(typed["gaps"]), "gaps")
+                          len(typed["gaps"]), "gaps,", typed["generation"])
+                    if typed["generation"]=="partial":
+                        print("Partial projection. No complete generation published.", *typed["diagnostics"])
                 print(len(rows), "artifacts indexed,", len(groups), "obligations")
                 return 0
             graph = rows + list(groups.values())
@@ -388,6 +395,10 @@ def main():
                 else:
                     import semantic
                 graph = semantic.snapshot(root, rows, audit=True, locations=locations)
+                for key,node in graph["nodes"].items():
+                    if node.get("resolution") in ("conflicting","ambiguous"):
+                        failures=True
+                        print("Conflicting semantic identity",key)
                 for gap in graph["gaps"]:
                     if graph["edges"][gap["edge"]]["standing"] == "accepted":
                         print("Unresolved semantic link", gap)

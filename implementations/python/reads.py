@@ -72,6 +72,7 @@ def evaluate(config, graph, schema):
     except CycleError as exc:
         raise ValueError(f"cyclic read definitions {exc.args[1]}") from exc
 
+    by_kind = {}
     results = {}
     for key in order:
         definition = queries[key]
@@ -101,12 +102,15 @@ def evaluate(config, graph, schema):
                     result = env[expr["environment"]]
             elif "members" in expr:
                 scope = expr["members"]
-                candidates = [
-                    (k, n)
-                    for k, n in nodes.items()
-                    if vocabulary.subtype(schema, n["kind"], scope["kind"])
-                    and n.get("resolution") != "retired"
-                ]
+                kind = scope["kind"]
+                if kind not in by_kind:
+                    by_kind[kind] = [
+                        (k, n)
+                        for k, n in nodes.items()
+                        if vocabulary.subtype(schema, n["kind"], kind)
+                        and n.get("resolution") != "retired"
+                    ]
+                candidates = by_kind[kind]
                 result = sorted(
                     k
                     for k, n in candidates

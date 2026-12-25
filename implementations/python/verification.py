@@ -5,8 +5,10 @@ import subprocess
 import sys
 
 if __package__:
+    from . import records
     from . import project, outputs
 else:
+    import records
     import project, outputs
 
 
@@ -18,7 +20,7 @@ def inspect(root, rows):
     cfg, area = project.config(root)
     path = project.local(area, "metadata/provenance/validators.json")
     original = outputs.read(path)
-    saved = json.loads(original) if original is not None else {}
+    saved = records.parse(path,original) if original is not None else {}
     checks = {}
     for name, spec in cfg.get("validators", {}).items():
         if not isinstance(spec, dict) or set(spec) - {"command", "kind", "subjects", "inputs", "timeout", "version"}:

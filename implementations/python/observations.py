@@ -61,6 +61,23 @@ def compare(before, after, schema, target=None):
                 and q["output"].get("state") in ("known", "unknown"),
                 "malformed snapshot read",
             )
+        evidence = g.get("evidence", {})
+        check(
+            isinstance(evidence, dict)
+            and all(
+                isinstance(evidence.get(k, {}), dict)
+                for k in ("validators", "requirements", "obligations")
+            )
+            and all(
+                isinstance(v, dict) and "state" in v
+                for v in evidence.get("obligations", {}).values()
+            )
+            and all(
+                isinstance(v, dict) and {"stage", "evidence"} <= v.keys()
+                for v in evidence.get("requirements", {}).values()
+            ),
+            "invalid snapshot evidence",
+        )
     old, new = before["nodes"], after["nodes"]
     left, right = before["edges"], after["edges"]
     delta = {}
@@ -201,11 +218,18 @@ def compare(before, after, schema, target=None):
             if u not in pending:
                 mark(u, eid, f"pending prerequisite {v}")
                 queue.append(u)
+    evidence_changes, pending_evidence = compare_evidence(before, after)
     orphaned.update(g["edge"] for g in after.get("gaps", []) if scoped(right.get(g["edge"])))
     incomplete = (
-        unknown or uncertain or any(g.get("diagnostics") or g.get("gaps") for g in (before, after))
+        unknown
+        or uncertain
+        or (("evidence" in before) != ("evidence" in after))
+        or any(g.get("diagnostics") or g.get("gaps") for g in (before, after))
     )
     return dict(
+        categories=categories(old, new, delta),
+        evidence_changes=evidence_changes,
+        pending_evidence=pending_evidence,
         baseline=before.get("revision", "snapshot"),
         target=target,
         query_changes=changes,
@@ -285,3 +309,83 @@ def assurance(graph, requirements):
         )
         for k in sorted(claims)
     }
+
+
+def categories(before, after, delta):
+    """Classify observable differences. Syntax can suggest but cannot prove behavior."""
+    result = {}
+    for key, fields in delta.items():
+        a, b = before.get(key), after.get(key)
+        if not a or not b:
+            result[key] = fields
+            continue
+        kinds = set()
+        if not same(projection(a, "location@1"), projection(b, "location@1")):
+            kinds.add("location")
+        if "signature" in fields:
+            kinds.add("interface")
+        if "syntax" in fields:
+            kinds.update(("syntax", "possible behavior"))
+        if "digest" in fields:
+            kinds.add("content")
+            if "syntax" not in b and b["kind"] in (
+                "Predicate",
+                "Implementation",
+                "Function",
+                "BusinessRule",
+            ):
+                kinds.add("possible behavior")
+        if b["kind"] in (
+            "Evidence",
+            "Assertion",
+            "Test",
+            "Result",
+            "Proof",
+            "Review",
+            "Counterexample",
+        ):
+            kinds.add("evidence")
+        if "properties" in fields:
+            kinds.add("properties")
+            for prop in a.get("properties", {}).keys() | b.get("properties", {}).keys():
+                if prop.startswith("behavior@") and not same(
+                    projection(a, prop), projection(b, prop)
+                ):
+                    kinds.add("declared behavior")
+        if "resolution" in fields:
+            kinds.add("binding")
+        result[key] = sorted(kinds or {"metadata"})
+    return result
+
+
+def compare_evidence(before, after):
+    changes = {}
+    pending = {}
+    for section in ("obligations", "validators", "requirements", "suite"):
+
+        def values(graph):
+            evidence = graph.get("evidence", {})
+            if section == "suite":
+                return {"suite": evidence["suite"]} if section in evidence else {}
+            return evidence.get(section, {})
+
+        old, new = values(before), values(after)
+        for key in sorted(old.keys() | new.keys()):
+            a, b = old.get(key), new.get(key)
+            if not same(a, b):
+                changes.setdefault(section, {})[key] = dict(before=a, after=b)
+            if not b:
+                continue
+            if section == "obligations":
+                state = b["state"]
+            elif section == "requirements":
+                if b["stage"] != "review required" and b["evidence"] != "stale":
+                    continue
+                state = b["stage"] if b["stage"] == "review required" else "stale"
+            else:
+                state = b
+            if state not in ("passed", "resolved") and not (
+                section == "suite" and state == "missing"
+            ):
+                pending.setdefault(section, {})[key] = state
+    return changes, pending

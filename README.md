@@ -8,11 +8,13 @@ A Make-like system for keeping requirements, formal specifications, implementati
 
 **0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. General repair, proof checking and model-assisted generation remain design goals.
 
-## Semantic index · 0.7
+## Semantic index · 0.8
 
 [Design and roadmap](development/semantic-index.md) · [Read the worked histories](tests/abstract/worked-examples.md) · [Inspect the vocabulary](ontology/semantic-index.json)
 
 [Use the graph CLI](documentation/semantic-graph.md) · [Explore the public trace](https://habbler.github.io/SpecMake/trace.html)
+
+After a branch switch or merge, [check the incremental index](documentation/semantic-graph.md#recover-after-a-branch-switch-or-merge) with `specmake graph snapshot --audit --stats`. Compare receipts and open work with `specmake graph changes --since HEAD`.
 
 Run `specmake graph why SUITE-01 FR-15 --at HEAD --text` to see the reviewed test link at a commit. Use `specmake graph changes --since HEAD` to compare working files with that commit. [Named reads](documentation/semantic-graph.md#track-the-inputs-of-a-decision) capture which inputs a conditional decision used.
 

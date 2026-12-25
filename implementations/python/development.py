@@ -6,8 +6,10 @@ import json
 from urllib.parse import quote
 
 if __package__:
+    from . import records
     from . import github_issues, project, verification, outputs
 else:
+    import records
     import github_issues, project, verification, outputs
 
 
@@ -36,7 +38,7 @@ def inputs(root, config, rows, files=None):
 def review_store(area):
     path = project.local(area, "metadata/provenance/reviews.json")
     original = outputs.read(path)
-    saved = json.loads(original) if original is not None else {}
+    saved = records.parse(path,original) if original is not None else {}
     if not isinstance(saved, dict):
         raise ValueError("invalid review store")
     return path, original, saved
@@ -87,9 +89,9 @@ def assess(root, rows, groups):
     cfg, area = project.config(root)
     repo, bindings = github_issues.settings(cfg, area, groups)
     path = project.local(area, "metadata/development.json")
-    config = json.loads(path.read_text("utf8")) if path.exists() else {}
+    config = records.load(path) if path.exists() else {}
     receipt = project.local(area, "metadata/provenance/tests.json")
-    record = json.loads(receipt.read_text("utf8")) if receipt.exists() else {}
+    record = records.load(receipt) if receipt.exists() else {}
     files = evidence_files(root, config)
     current = record.get("inputs") == inputs(root, config, rows, files)
     reviews = review_store(area)[2]

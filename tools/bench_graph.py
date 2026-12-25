@@ -1,65 +1,108 @@
-"""Measure the optional SQLite graph projection separately from the legacy scanner."""
+"""Linux NFR-04 projection measurements. Run each cell in a separate process."""
 
 from pathlib import Path
-import tempfile
-import statistics
-import time
-import sys
+import json
 import resource
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from implementations.python import project, semantic
 
 
 def fixture(n):
-    rows = []
-    for i in range(n):
-        base = i - i % 10
-        a, b, c, d, e, f, g, h, x, y = [f"Node-{j}" for j in range(base, base + 10)]
-        deps = [
-            [],
-            [a],
-            [a],
-            [b, c] + ([f"Node-{base - 7}"] if base else []),
-            [x],
-            [g],
-            [f],
-            [],
-            [],
-            [],
-        ]
-        rows.append(
-            dict(id=f"Node-{i}", title=f"n{i}", path="model", digest=str(i), depends=deps[i % 10])
+    nodes, edges, reads = {}, [], {}
+    for i in range(n // 10):
+        prefix = f"Group{i}."
+        for name in "ABCDEFGHXY":
+            nodes[prefix + name] = dict(
+                kind="Implementation" if name in "FG" else "Artifact",
+                title=name,
+                properties={"body@1": 0},
+            )
+        for src, dst, prop in [
+            ("B", "A", "title"),
+            ("C", "A", "body"),
+            ("D", "B", "whole"),
+            ("D", "C", "whole"),
+            ("F", "G", "whole"),
+            ("G", "F", "whole"),
+        ]:
+            edges.append(link(prefix + src, prefix + dst, prop))
+        if i:
+            edges.append(link(prefix + "D", f"Group{i - 1}.D", "whole"))
+        reads[prefix + "members"] = dict(
+            consumer=prefix + "E",
+            target="*",
+            version="1",
+            select={"members": {"kind": "Function", "path": f"group{i}/*"}},
         )
-    return rows
+    return dict(version="1", nodes=nodes, edges=edges, reads=reads)
+
+
+def link(src, dst, prop):
+    return dict(
+        id=src + ":" + dst,
+        source=src,
+        target=dst,
+        property=prop + "@1",
+        relation="calls" if src.endswith((".F", ".G")) else "depends_on",
+        context={},
+        origin="authored",
+        standing="accepted",
+        basis={"example": "EX-04"},
+    )
+
+
+def bytes_read():
+    return int(Path("/proc/self/io").read_text().splitlines()[0].split()[1])
 
 
 def measure(n, mode):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         project.initialize(root, False)
-        rows = fixture(n)
-        semantic.snapshot(root, rows)
-        durations = []
+        data = fixture(n)
+        path = root / "specmake-data/metadata/semantic.json"
+        path.write_text(json.dumps(data))
+        semantic.snapshot(root, [])
+        samples = []
         for i in range(30):
             if mode == "edit":
-                rows[-10]["digest"] = f"edit{i}"
+                data["nodes"][f"Group{n // 10 - 1}.A"]["properties"]["body@1"] = i + 1
+                path.write_text(json.dumps(data))
+            stats = {}
+            prior = bytes_read()
             start = time.perf_counter()
-            graph = semantic.snapshot(root, rows, cold=mode == "cold")
-            durations.append((time.perf_counter() - start) * 1000)
-            assert len(graph["nodes"]) == n
+            graph = semantic.snapshot(root, [], cold=mode == "cold", stats=stats)
+            elapsed = (time.perf_counter() - start) * 1000
+            samples.append(
+                [
+                    elapsed,
+                    bytes_read() - prior,
+                    stats["recomputed"],
+                    resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                ]
+            )
+            assert len(graph["nodes"]) == n and graph["generation"] == "complete"
+            assert stats["recomputed"] == {"cold": n, "warm": 0, "edit": 1}[mode]
+            del graph
         print(
             n,
             mode,
-            round(statistics.median(durations), 1),
-            round(sorted(durations)[28], 1),
-            resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            *[f"{statistics.median(c):.1f}/{sorted(c)[28]:.1f}" for c in zip(*samples)],
             flush=True,
         )
 
 
 if __name__ == "__main__":
-    print("nodes mode median_ms p95_ms cumulative_peak_rss_KiB", flush=True)
-    for count in (100, 1000, 10000):
-        for case in ("cold", "warm", "edit"):
-            measure(count, case)
+    if len(sys.argv) > 1:
+        measure(int(sys.argv[1]), sys.argv[2])
+    else:
+        print("nodes mode ms rchar recomputed_nodes process_peak_KiB (median/p95)", flush=True)
+        for count in (100, 1000, 10000):
+            for case in ("cold", "warm", "edit"):
+                subprocess.run([sys.executable, __file__, str(count), case], check=True)

@@ -8,7 +8,7 @@ if __package__:
 else:
     import regions, outputs
 
-VERSION = "ast-2-" + sys.implementation.cache_tag
+VERSION = "ast-3-" + sys.implementation.cache_tag
 
 
 def extract(path, raw):
@@ -73,7 +73,13 @@ def extract(path, raw):
                 ast.dump(node.returns) if node.returns else None,
                 [ast.dump(x) for x in node.decorator_list],
             )
-            self.add(self.owner, "Function", position(node), signature=signature)
+            self.add(
+                self.owner,
+                "Function",
+                position(node),
+                signature=signature,
+                syntax=outputs.sha(ast.dump(node).encode()),
+            )
             self.generic_visit(node)
             self.owner = old
 

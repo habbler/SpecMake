@@ -3,9 +3,10 @@
 from collections import defaultdict, deque
 import json
 import sqlite3
+import sys
 
 if __package__:
-    from . import reads, revisions
+    from . import reads, revisions, incremental
     from . import (
         project,
         outputs,
@@ -18,7 +19,7 @@ if __package__:
     )
     from .vocabulary import check
 else:
-    import reads, revisions
+    import reads, revisions, incremental
     import project, outputs, vocabulary, regions, python_facts, explorer, observations, development
     from vocabulary import check
 
@@ -41,8 +42,7 @@ KINDS = dict(
 VERSION = "1"
 
 
-def canonical(value):
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+canonical = incremental.canonical
 
 
 def digest(value):
@@ -109,8 +109,13 @@ def import_nodes(root, rows, declarations):
     return nodes
 
 
-def build(root, rows, data, files, schema):
-    nodes = import_nodes(root, rows, data.get("nodes", {}))
+def build(root, rows, data, files, schema, memo=None):
+    declarations = data.get("nodes", {})
+    nodes = (
+        incremental.declared(root, rows, declarations, import_nodes, memo)
+        if memo
+        else import_nodes(root, rows, declarations)
+    )
     diagnostics = []
     calls = list(python_facts.link(files, nodes, diagnostics))
     edges = data.get("edges", []) + list(legacy(rows))
@@ -151,6 +156,13 @@ def build(root, rows, data, files, schema):
         diagnostics=sorted(diagnostics),
     )
     graph["reads"] = reads.evaluate(data, graph, schema)
+    graph["generation"] = (
+        "partial"
+        if diagnostics
+        or gaps
+        or any(q["output"]["state"] != "known" for q in graph["reads"].values())
+        else "complete"
+    )
     return graph
 
 
@@ -185,8 +197,11 @@ def synchronize(db, table, records):
     db.executemany(f"INSERT OR REPLACE INTO {table} VALUES (?,?)", changed)
 
 
-def snapshot(root, rows, *, cold=False, audit=False, locations=None):
+def snapshot(root, rows, *, cold=False, audit=False, locations=None, stats=None):
     """Publish facts, nodes and edges in one transaction. Never trust a cached edge."""
+    if stats is None:
+        stats = {}
+    stats.update(recomputed=0, reused=0)
     if locations is not None:
         rows = [dict(row, location=locations[row["id"]]) for row in rows]
     _, area = project.config(root)
@@ -198,13 +213,12 @@ def snapshot(root, rows, *, cold=False, audit=False, locations=None):
     try:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS meta (id TEXT PRIMARY KEY,value TEXT)")
-        version = VERSION + "/" + python_facts.VERSION
+        version = digest(["projection-2", VERSION, python_facts.VERSION, schema, KINDS])
         reset = cold or db.execute("SELECT value FROM meta WHERE id='version'").fetchone() != (
             version,
         )
+        memo = incremental.Memo(db, version, reset, stats)
         for table in ("nodes", "edges", "facts"):
-            if reset:
-                db.execute(f"DROP TABLE IF EXISTS {table}")
             db.execute(
                 f"CREATE TABLE IF NOT EXISTS {table}(id TEXT PRIMARY KEY,value TEXT NOT NULL)"
             )
@@ -217,14 +231,23 @@ def snapshot(root, rows, *, cold=False, audit=False, locations=None):
                     continue
                 rel = file.relative_to(root).as_posix()
                 raw = project.local(root, rel).read_bytes()
-                cached = db.execute("SELECT value FROM facts WHERE id=?", (rel,)).fetchone()
-                record = json.loads(cached[0]) if cached else {}
-                if record.get("digest") != outputs.sha(raw):
-                    record = python_facts.extract(rel, raw)
-                files[rel] = record
+                if rel in files:
+                    continue
+                files[rel] = memo.get(
+                    "python:" + rel, outputs.sha(raw), lambda: python_facts.extract(rel, raw)
+                )
                 if audit:
                     clean[rel] = python_facts.extract(rel, raw)
-        result = build(root, rows, data, files, schema)
+        result = build(root, rows, data, files, schema, memo)
+        memo.finish()
+        db.executemany(
+            "INSERT OR REPLACE INTO meta VALUES (?,?)",
+            [("version", version), ("attempt", result["generation"])],
+        )
+        db.execute("SAVEPOINT projection")
+        if reset:
+            for table in ("nodes", "edges", "facts"):
+                db.execute(f"DELETE FROM {table}")
         synchronize(db, "facts", files)
         for table in ("nodes", "edges"):
             synchronize(db, table, result[table])
@@ -237,7 +260,12 @@ def snapshot(root, rows, *, cold=False, audit=False, locations=None):
                 canonical(result) == canonical(build(root, rows, data, clean, schema)),
                 "warm and cold graph differ, retry with --cold",
             )
-        db.execute("INSERT OR REPLACE INTO meta VALUES ('version',?)", (version,))
+        if result["generation"] == "partial":
+            # Keep the last complete projection. Memo entries only describe local inputs.
+            db.execute("ROLLBACK TO projection")
+            db.commit()
+            return json.loads(canonical(result))
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('published_version',?)", (version,))
         db.execute(
             "INSERT OR REPLACE INTO meta VALUES ('snapshot',?)",
             (canonical({k: v for k, v in result.items() if k not in ("nodes", "edges")}),),
@@ -333,9 +361,16 @@ def collect(root, index, args, ref, action):
     locations = {}
     groups = {}
     rows = index(root, locations=locations, interventions=groups)
-    graph = snapshot(root, rows, cold=args.cold, audit=args.audit, locations=locations)
-    if action in ("assess", "explore"):
+    stats = {}
+    graph = snapshot(root, rows, cold=args.cold, audit=args.audit, locations=locations, stats=stats)
+    if getattr(args, "stats", False):
+        print(
+            canonical(dict(revision=ref, generation=graph["generation"], **stats)), file=sys.stderr
+        )
+    if action in ("snapshot", "changes", "assess", "explore"):
         assessment = development.assess(root, rows, groups)
+        graph["evidence"] = incremental.evidence(assessment, groups)
+    if action in ("assess", "explore"):
         graph["assurance"] = observations.assurance(graph, assessment["requirements"])
     graph["revision"] = ref
     return graph, schema, groups
@@ -349,6 +384,7 @@ def run(root, index, args):
     )
     check(not args.destination or action == "why", "unexpected destination")
     check(not args.reverse or action == "why", "--reverse requires why")
+    check(not args.stats or action == "snapshot", "--stats requires snapshot")
     tracing = action in ("impact", "explain", "why")
     check(
         tracing or (not args.relation and args.depth is None and args.standing == "accepted"),
@@ -521,6 +557,9 @@ def run(root, index, args):
                 )
         for field in (
             "changed",
+            "categories",
+            "evidence_changes",
+            "pending_evidence",
             "query_changes",
             "decisions",
             "removed_assertions",

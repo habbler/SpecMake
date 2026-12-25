@@ -1,5 +1,5 @@
 {
-  "inputs": "4db49af29178608155b34e4b6ca8872e5b5451302e8cdf2bcb2d6f5e5ed78517",
+  "inputs": "14838c2bc2bf431ad9fbb1ce8d25bea656290fdf53fb5abc0a6c1d9d22865706",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -33,6 +33,11 @@
     "test_development.Development.test_released_needs_review",
     "test_development.Development.test_stale",
     "test_development.Development.test_views",
+    "test_incremental.Replay.test_conflicting_inputs",
+    "test_incremental.Replay.test_diamond",
+    "test_incremental.Replay.test_git_conflict",
+    "test_incremental.Replay.test_integrity",
+    "test_incremental.Replay.test_revisions",
     "test_obligations.Obligations.test_blockers",
     "test_obligations.Obligations.test_duplicate_case",
     "test_obligations.Obligations.test_group_recovery",

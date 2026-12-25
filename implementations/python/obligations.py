@@ -5,8 +5,10 @@ import json
 import re
 
 if __package__:
+    from . import records
     from .project import local, closure
 else:
+    import records
     from project import local, closure
 
 
@@ -29,7 +31,7 @@ def load(area, rows):
         key = path.stem
         require(re.fullmatch(r"OBL-[0-9]+", key) and key not in artifacts,
                 f"invalid or conflicting obligation ID {key}")
-        group = json.loads(local(path.parent, path.name).read_text("utf8"))
+        group = records.load(local(path.parent,path.name))
         allowed = {"title", "kind", "question", "cases", "links", "targets", "blocked_by",
                    "resolution", "escalate"}
         require(isinstance(group, dict) and group.keys() <= allowed, f"invalid fields in {key}")

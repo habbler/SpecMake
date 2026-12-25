@@ -1,4 +1,4 @@
-# SpecMake 0.7 · Trace an engineering decision
+# SpecMake 0.8 · Trace an engineering decision
 
 Start with the [public example](https://habbler.github.io/SpecMake/trace.html). Follow FR-15 to the implementation and test declarations. The project keeps those two bindings in [metadata/semantic.json](../metadata/semantic.json). Neither Python file needs an annotation.
 
@@ -153,16 +153,51 @@ specmake trial SRC-01 ../candidate.py
 
 The source must be an unshared, mapped SRC file covered by a validator that also covers a TEST ID. All configured validators run. The trial omits Git metadata, symlinks, .venv, .build and cached bytecode. Inspect the diff and independently verify the expected behavior. Only then repeat the command with `--accept DIGEST` using the printed digest. This reruns the trial and rechecks the input boundary. Only the selected source is replaced. Run normal verification, review and build separately. A trial never promotes evidence from its temporary copy. There is no automatic patch generator or general test-independence checker.
 
+## Recover after a branch switch or merge
+
+Run these commands from the project root. For a merge commit, replace HEAD in the comparison with HEAD^1 to compare the worktree against the first parent.
+
+```sh
+specmake index
+specmake graph snapshot --audit --stats
+specmake graph changes --since HEAD --text
+specmake check
+```
+
+The snapshot goes to stdout. Counts go to stderr. Each declared node and each Python source file counts as one input to the projection. Exact external regions are always recomputed so that a newly matching file can make an old binding ambiguous. Every invocation scans declarations, reconnects call sites and evaluates named reads. A cache entry is reusable only for matching inputs, stored bytes, vocabulary and provider version. The checksum detects accidental damage. It assumes a trusted local workspace.
+
+The change plan separates node fields (`changed`), classifications (`categories`), receipt transitions (`evidence_changes`) and outstanding work (`pending_evidence`). Pending work can remain even when a diff is empty. A change to a function's syntax tree can affect behavior even if the signature is identical. The plan reports that possibility separately from changes to explicit `behavior@1` observations.
+
+| What you see | Meaning and recovery |
+|---|---|
+| Unmerged Git paths | Resolve each conflict and stage the resolution. Inspect a committed tree with `--at HEAD` while the worktree is unmerged. |
+| Duplicate ID or JSON key | Inspect both definitions. Preserve one definition per identity or split distinct concepts into distinct IDs and update their links. |
+| Partial generation | Inspect gaps, diagnostics and unknown reads. The returned graph describes the candidate. SQLite retains the last complete projection separately from reusable local inputs. |
+| Stale validator | Inspect the changed inputs. For a trusted project, `specmake verify --affected` runs the outstanding checks. An unchanged pass runs no validator. |
+| Stale decision | Review the changed evidence and the decision independently. A passing validator cannot renew a review. |
+
+A moved clause keeps its ID. Changing its byte offset alone leaves the ordinary validation receipt current. Moving it to another path changes that receipt. The index rejects unresolved Git entries and complete conflict-marker blocks in indexed source files, including literal examples of those markers. A Git checkout needs Git available for that check. Ordinary directories with no Git metadata support offline indexing.
+
+Use `specmake graph snapshot --cold` to bypass reuse. The [recovery tests](../tests/python/test_incremental.py) compare against copies with no database or Git history, and repeat the resolved merge in a depth-one clone. See [ADR-23](../architecture/decisions/semantic-release.md).
+
 ## Measurement and remaining work
 
-On Linux with Python 3.12, [the projection benchmark](../tools/bench_graph.py) took the following times in milliseconds across 30 measured runs per cell. Each pair is median / p95. This measures SQLite projection from in-memory rows, excluding the legacy Markdown scan and optional AST parsing. Cold resets the tables. Edit changes one producer in the final group. Peak process RSS across the run was about 68 MiB.
+[Run the benchmark](../tools/bench_graph.py) with `python3 tools/bench_graph.py` on Linux. Each cell ran in a separate process on Linux x86-64, Python 3.12.16, AMD EPYC 9V74, with a temporary SQLite database. After one setup projection, each cell measured 30 runs. The fixture links the D nodes of repeated EX-04 groups. Cold bypasses reuse each time with the OS cache left warm. Edit changes the last group's A.body before timing.
 
-| Nodes | Cold | Warm | One edit |
-|---|---|---|---|
-| 100 | 4.0 / 6.5 | 4.4 / 6.6 | 3.6 / 6.5 |
-| 1,000 | 25.1 / 39.5 | 20.8 / 48.3 | 24.0 / 36.2 |
-| 10,000 | 298.7 / 361.8 | 284.0 / 323.7 | 285.2 / 365.8 |
+Pairs show median / p95. Read volume uses Linux process rchar, including JSON, SQLite and measurement overhead. Peak RSS is the process high-water mark sampled after each run. The projection excludes the Markdown scan, Python extraction and validator execution. All runs executed zero validators. A separate affected-only test checks that a current receipt suppresses execution.
 
-Warm indexing still scans the complete declarations and compares serialized rows. It avoids rewriting unchanged rows and reuses unchanged Python parses. The audit compares the stored projection with a fresh extraction using the same builder, so shared logic errors require independent fixtures. A speedup is not guaranteed.
+| Nodes | Mode | Time (ms) | Bytes read | Recomputed nodes | Peak RSS (MiB) |
+|---:|---|---:|---:|---:|---:|
+| 100 | cold | 5.8 / 7.8 | 129,684.0 / 129,685.0 | 100 / 100 | 16.2 / 16.2 |
+| 100 | warm | 5.0 / 7.7 | 113,298.0 / 113,299.0 | 0 / 0 | 16.6 / 16.6 |
+| 100 | edit | 5.4 / 9.3 | 121,492.0 / 121,493.0 | 1 / 1 | 16.6 / 16.6 |
+| 1,000 | cold | 53.2 / 168.5 | 935,913.5 / 935,914.0 | 1,000 / 1,000 | 21.3 / 21.3 |
+| 1,000 | warm | 46.5 / 71.0 | 853,991.0 / 853,992.0 | 0 / 0 | 22.1 / 22.1 |
+| 1,000 | edit | 47.0 / 83.5 | 870,377.0 / 870,378.0 | 1 / 1 | 22.4 / 22.4 |
+| 10,000 | cold | 763.2 / 921.6 | 13,827,415.0 / 13,827,416.0 | 10,000 / 10,000 | 68.3 / 68.3 |
+| 10,000 | warm | 579.8 / 806.8 | 8,379,733.0 / 8,379,734.0 | 0 / 0 | 77.7 / 93.2 |
+| 10,000 | edit | 663.4 / 978.2 | 8,396,118.0 / 8,396,119.0 | 1 / 1 | 77.5 / 93.2 |
 
-See the [roadmap](status.md) for the open gates. Inference of undeclared reads, full branch and merge recovery, validator cutoff, a general explorer and multi-file repair remain in development.
+A single edit recomputed one declaration at every size. At 10,000 nodes median time fell from 763 ms cold to 663 ms for one edit, but the edit p95 exceeded the cold p95. The scan, relinking and serialization still cover the whole graph. These results establish reuse on this fixture and give no latency guarantee.
+
+See the [roadmap](status.md) for the open gates. Broader Python extraction, inference of undeclared reads, validator cutoff, a general explorer and multi-file repair remain in development.
