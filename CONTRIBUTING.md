@@ -33,4 +33,4 @@ For another project add a development target like [status.json](targets/status.j
 
 [Abstract acceptance cases](tests/abstract/acceptance.md) describe future tests as well as today's subset. Measure unnecessary writes, missed invalidations, ambiguous relocations, validator outcomes and elapsed work against a full rebuild. An optimization that misses one required check fails the comparison.
 
-Open choices include the formal language, scheduler, confidence thresholds for anonymous anchors, and how to represent repository-wide constraints efficiently. Record decisions with alternatives and a counterexample where the choice would be inappropriate.
+Open choices include additional formal languages, general scheduling, confidence thresholds for anonymous anchors, and how to represent repository-wide constraints efficiently. Record decisions with alternatives and a counterexample where the choice would be inappropriate.

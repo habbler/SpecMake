@@ -1,62 +1,66 @@
 {
   "FR-07": {
-    "inputs": "29a0fd2a73bdf586db96607020fde1694f3b861fc783940f5a6023ac921207a5",
-    "reason": "The branch, merge and cache deletion cases preserve evidence. Historical question lookup returned the committed path after a working rename."
+    "inputs": "75fbd350a14792069bec6f1472e23ad8658e654f0368123df5c18d9bc21a3e7c",
+    "reason": "Recovery now includes the ledger fixture. Revision replay, conflicting inputs and duplicate bindings preserve the reconstruction boundary."
   },
   "FR-09": {
-    "inputs": "0b707ce4f063767dc2113895c5b68f917cbaae8e0df90d3d5d4400c28e60251f",
-    "reason": "Installed 0.10 operated from two independent ledger roots. New project, in-place adoption and path confinement remain covered."
+    "inputs": "17ee17c9220a7cbda4f12f15858f6dda9d895b31c2dbf99cc4b31ff714dce134",
+    "reason": "New and existing project fixtures cover independent roots and path escape. Installed CLI also reads both external test repositories in temporary copies."
   },
   "FR-10": {
-    "inputs": "2bd1c32a575a032f7b9d82127e9696f8d9acec8068a1e0a7fa1bf400098ed9c7",
-    "reason": "The Brownfield brief retained three unresolved decisions alongside a passing check. Blocker, reconciliation and duplicate-publication cases retain tracker boundaries."
+    "inputs": "5d94ab6f71d56c72730fda493f5eac5cfaeb4d6211e6647d0137f64819ebcda2",
+    "reason": "Offline blocker, reconciliation and duplicate-publication cases still apply. The plan reports all three open Brownfield decisions without tracker writes."
   },
   "FR-11": {
-    "inputs": "823375aadea2888166415852f2c5a30426a4262c22dbc14f1513fdf4f7f509df",
-    "reason": "Deferral leaves gate counts unchanged and cannot suppress a pending review. Invalid milestone names are rejected and reports use the same assessment."
+    "inputs": "f44c91f21a6fd482c4d5cf72f63eb1708c32e5886c103b661f221c4ab8f67a5c",
+    "reason": "Shared assessment keeps stale and missing reviews visible after recording checks. Both report formats and the deferred milestone cases pass."
   },
   "FR-12": {
-    "inputs": "7169c470b3b26512c6d116f0a12eb6b39d84ef1790c547bb508de4e19ad85851",
-    "reason": "Brief displays validator closure and detects stale upstream evidence without executing a checker. Counterexample, unavailable check and input race safeguards remain covered."
+    "inputs": "aa07624f3b06967705314b5e25cd664102f2f2a8e58dde99c086219ff5f0bb21",
+    "reason": "The old ledger test can pass after the rule changes while review stays stale. Legacy scope, input-race, timeout and blocker cases still fail closed."
   },
   "FR-13": {
-    "inputs": "d5e3b74417d536caf679f929ad2a7efda8a09b41a58d27c0ca8b0898fa49fe0a",
-    "reason": "The expanded workflow pack uses the guarded batch. Edited procedures survive a failed sync and mixed output, concurrent edits and rollback tests pass."
+    "inputs": "4fd30933becf87ddfab4ae8248091787225822951c21ea463e91d56d5eef0fd5",
+    "reason": "Concurrent changes, edited sections and protected files are checked before replacement. The rollback fixture covers partial batch failure."
   },
   "FR-14": {
-    "inputs": "ad93e5910aa87ff870f5361289d09d41b0fbce74e54082ea360a5140f611fa74",
-    "reason": "The wheel installed all sixteen procedures in disposable projects. The exploration procedure shares its native source, respects project guidance and detects local edits."
+    "inputs": "4f6ec6c62f2d05b2c1c68310f3247d686483dc805bf723e3bc8895c98af7c8fe",
+    "reason": "Agent pack and guarded sync tests still cover local customization. Both installed project copies report 16 current workflows."
   },
   "FR-15": {
-    "inputs": "158dce5e0bd4dbf2d518446c4f96ef9cb0c292c06da29a6111b842eced5d5f7d",
-    "reason": "Question commands use the same validated profile. Collision, endpoint and unsupported version cases continue to prevent invalid graph publication."
+    "inputs": "cd8bfcb93e9aad07442d5cf0db5eda4d8e7fb1d7a3729cb3869b2e25ac6d8065",
+    "reason": "Schema profile cases retain additive kinds, reject invalid signatures and protect the usable graph. Property validators reuse the vocabulary."
   },
   "FR-16": {
-    "inputs": "915662f0f68e6f4f61d9b637251e2329ad4cdc37f125633ed3b90b43d13e2c7c",
-    "reason": "The compact witness retains edge IDs, direction, selector, origin, target and standing. Round trips and relinking still distinguish reviewed and proposed links."
+    "inputs": "a4ed723916b047cee38c31bb8f8f198f02e87733c862aadbc80cf6cec5e87aba",
+    "reason": "Import and round-trip cases preserve legacy and typed links separately. Relinking and scoped gaps retain explicit standing."
   },
   "FR-17": {
-    "inputs": "bdf23ead568517fd7287658675f40578bb3799fc436285d877ba42acdbfc4dbf",
-    "reason": "A brief cites selected locations without copying anchors. External ambiguity, split lineage and multi-region recovery retain identity constraints."
+    "inputs": "3a2d0d15efc25bb2a3ccf007adef902cb091b3ea0748f495ef5d47803ac62d61",
+    "reason": "Quotation and context fixtures distinguish unique relocation from ambiguity, including multiple UTF-8 regions and split lineage."
   },
   "FR-18": {
-    "inputs": "25de92e945d49345a90182e54ea89c876067a6703da3d9a55423c22529aee671",
-    "reason": "Both brief directions agree with the existing queries. Depth, truncation, revision and target tests distinguish absence from incomplete traversal."
+    "inputs": "a20f70146eccdc782521c550fc65cf11749d38b586bad909db93e840427f8514",
+    "reason": "Scoped query, history and location checks still distinguish revision-specific witnesses from incomplete results."
   },
   "FR-19": {
-    "inputs": "eeb4f4fae458f034c8edc1ca0d61f031feffb6c6130a96780dd47511eff0bbd2",
-    "reason": "The brief carries the observed selector. Branch replacement, first collection member, signature, version and location cases retain conservative comparison."
+    "inputs": "badbb8a4d23110deb3e0855892221624a0b63722d3bb39f6619ea11675da690f",
+    "reason": "Selector tests cover environment switches, empty collections and signatures. The additional checker fixture follows the replacement branch after equal output."
   },
   "FR-20": {
-    "inputs": "122dd184c70a7bdeb1bdabd023479d4e07e21070fa481aac699f51da66b895d2",
-    "reason": "Search text and assessment are attached after projection. The cold and warm replays still agree on plans, merged evidence and incoming caller links."
+    "inputs": "caff34a8a8fce003ee07fc2e8f5fc245c47a67448b90a277adeb5098c7b631ad",
+    "reason": "Warm and cold replay, diamond edits, cache integrity and conflict recovery retain their scoped equivalence. Property assessment audits the snapshot."
   },
   "FR-21": {
-    "inputs": "a24085667fd4149ed812a2a5488b34951c43284f66ed556528ef64ff39afd772",
-    "reason": "The procedure identifies proposals and checks unresolved calls separately. Sentinel, rebinding, span, deferred dispatch and parse recovery cases retain the advisory boundary."
+    "inputs": "872efbe317a22f976184fffc959248e918a9b137d05c476529a167a05d6d1427",
+    "reason": "Static extraction remains separate from explicit validator execution. Sentinel, rebinding, lambda and deferred-call cases preserve uncertainty."
+  },
+  "FR-23": {
+    "inputs": "9faace837b5c7c798a534ec56d2b8843dcfe936ae12fc171b99e4419ecfd2a08",
+    "reason": "AC-21 covers 99 and 101 failures, independent amount reuse, identical wrong implementations, weakened checker review, unknown results, cycles and equal-output branch replacement. Scope is declared inputs and finite checks."
   },
   "FR-25": {
-    "inputs": "12a40999cca7bb8f6c513f6a27072104affc3e41977bd2f5f2e902e111a8f301",
-    "reason": "Scoped paths agree with both graph queries. The two ledger trials distinguish reviewed evidence from open decisions. Truncation, historical paths, stale receipts and no tracked edits were checked. Model compliance remains outside the executable guarantee."
+    "inputs": "26b6a8d3b51d6e67066604704cd95e00d205c0639c72e62e9f1147fec611fe97",
+    "reason": "Scoped evidence, proposal standing, open obligations and historical revision fixtures preserve read-only answers. No validator execution is added to exploration."
   }
 }

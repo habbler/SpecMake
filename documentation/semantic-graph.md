@@ -1,4 +1,6 @@
-# SpecMake 0.10 · Trace an engineering decision
+# SpecMake 0.11 · Trace an engineering decision
+
+[Revalidate named observations](revalidation.md) to check a property against an executable predicate and independent acceptance cases.
 
 Start with the [public example](https://habbler.github.io/SpecMake/trace.html). Follow FR-15 to the implementation and test declarations. The project keeps those two bindings in [metadata/semantic.json](../metadata/semantic.json). Neither Python file needs an annotation.
 

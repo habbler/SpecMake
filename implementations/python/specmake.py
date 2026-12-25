@@ -250,6 +250,7 @@ def main():
     review.add_argument("requirement")
     review.add_argument("--accept", metavar="DIGEST")
     review.add_argument("--reason")
+    commands.add_parser("revalidate", help="plan property checks and review decisions without executing validators")
     verify = commands.add_parser("verify")
     selection = verify.add_mutually_exclusive_group()
     selection.add_argument("subject", nargs="?")
@@ -297,6 +298,13 @@ def main():
             return agents.run(root, args.operation)
         if args.command == "review":
             return development.review(root, index, args.requirement, args.accept, args.reason)
+        if args.command == "revalidate":
+            groups = {}
+            rows = index(root, interventions=groups)
+            checks, _, _, saved = verification.inspect(root, rows)
+            assessment = development.assess(root, rows, groups, checks)
+            print(encode(verification.revalidation.report(checks, saved, assessment)).decode(), end="")
+            return 0
         if args.command == "verify":
             result = verification.verify(root, index, args.subject, args.affected)
             groups = {}

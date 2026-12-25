@@ -1,0 +1,6 @@
+{
+  "requirements": {
+    "FR-01": ["verified", "Check five pairs against approved literals.", ["AC-01"], []],
+    "FR-02": ["verified", "Check amount boundaries.", ["AC-02"], []]
+  }
+}

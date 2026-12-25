@@ -85,7 +85,7 @@ def review_state(decision, token):
     return "stale"
 
 
-def assess(root, rows, groups):
+def assess(root, rows, groups, checks=None):
     cfg, area = project.config(root)
     repo, bindings = github_issues.settings(cfg, area, groups)
     path = project.local(area, "metadata/development.json")
@@ -96,7 +96,8 @@ def assess(root, rows, groups):
     current = record.get("inputs") == inputs(root, config, rows, files)
     reviews = review_store(area)[2]
     passed = set(record.get("passed", [])) if current else set()
-    checks = verification.inspect(root, rows)[0]
+    if checks is None:
+        checks = verification.inspect(root, rows)[0]
     ids = {r["id"]: r for r in rows}
     keys = sorted(k for k in ids if k.startswith("FR-"))
     specs = config.get("requirements", {})
@@ -112,7 +113,7 @@ def assess(root, rows, groups):
         active = [k for k in related if groups[k]["state"] != "resolved"]
         evidence = ("unmapped" if not tests else "missing" if not record else "stale" if not current
                     else "passed" if record.get("result") == "passed" and set(tests) <= passed else "incomplete")
-        mapped = [n for n, c in checks.items() if key in c["scope"]]
+        mapped = [n for n, c in checks.items() if key in c["scope"] and c.get("requirement", key) == key]
         if mapped:
             states = [checks[n]["state"] for n in mapped]
             verdict = next((v for v in states if v != "passed"), "passed")
@@ -134,6 +135,7 @@ def assess(root, rows, groups):
         requirements[key] = dict(title=ids[key]["title"], stage=stage, scope=scope,
                                  cases=cases, tests=tests, evidence=evidence, related=related,
                                  review=decision, token=token, subjects=subjects, ready=ready)
+    verification.revalidation.gate(requirements, checks)
     milestones = []
     deferred = config.get("deferred_milestones", [])
     if not isinstance(deferred, list) or not all(isinstance(t, str) for t in deferred):

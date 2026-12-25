@@ -1,10 +1,10 @@
 # SpecMake development status
 
-25 requirements · 1 accepted, 9 in progress, 15 verified
+25 requirements · 1 accepted, 8 in progress, 16 verified
 
-4 open · 2 blocked · 0 stale · 8 resolved obligations
+3 open · 2 blocked · 0 stale · 9 resolved obligations
 
-Test record passed · 89 passing tests on current inputs
+Test record passed · 94 passing tests on current inputs
 
 24 of 25 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
@@ -27,7 +27,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | M7 · Python facts | complete | 2/2 | Pass [AC-19](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) with no source edits or execution. Compare with a provider adapter. | OBL-13 [FR-21](https://github.com/habbler/SpecMake/blob/main/specifications/functional/semantic-index.md) |
 | Agent exploration | complete | 1/1 | Answer project questions with scoped paths, evidence and explicit limits. | [FR-25](https://github.com/habbler/SpecMake/blob/main/specifications/functional/questions.md) |
 | M8 · Trace explorer | deferred | 0/2 | All visible paths agree with snapshot queries and [AC-20](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) exposes no private data. | OBL-14 [FR-22](https://github.com/habbler/SpecMake/blob/main/specifications/functional/exploration.md) |
-| M9 · Semantic revalidation | in progress | 0/2 | Demonstrate safe cutoff, unknown handling and rejection of circular support. | [OBL-06](https://github.com/habbler/SpecMake/issues/6) [FR-23](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) |
+| M9 · Semantic revalidation | complete | 2/2 | Demonstrate safe cutoff, unknown handling and rejection of circular support. | [OBL-06](https://github.com/habbler/SpecMake/issues/6) [FR-23](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) |
 | M10 · Controlled repair | in progress | 0/3 | Preserve protected work and obtain a clean second plan after AC-22. | [OBL-05](https://github.com/habbler/SpecMake/issues/5) [OBL-07](https://github.com/habbler/SpecMake/issues/7) [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) |
 | Multiple implementations | blocked | 0/2 | Share compatible results and compare independent executable targets. | [OBL-07](https://github.com/habbler/SpecMake/issues/7) [OBL-08](https://github.com/habbler/SpecMake/issues/8) |
 | Self-hosting | blocked | 0/1 | Reproduce the bootstrap&#x27;s conclusions with an independent engine. | [OBL-09](https://github.com/habbler/SpecMake/issues/9) |
@@ -58,7 +58,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-20](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) Maintain an equivalent incremental index | verified | Reuse declared nodes and Python parses, relink consumers and compare evidence. Full scans remain. Partial projections preserve the last complete generation. | — |
 | [FR-21](https://github.com/habbler/SpecMake/blob/main/specifications/functional/semantic-index.md) Extract Python observations | verified | Opt-in syntax analysis locates definitions, signatures, assertions, imports and proposed calls. Shadowing and ambiguous dispatch remain explicit. | OBL-13 |
 | [FR-22](https://github.com/habbler/SpecMake/blob/main/specifications/functional/exploration.md) Inspect one revision offline | in progress | Offline allowlisted trace with search and bidirectional links. UI expansion deferred while agents use FR-25. | OBL-14 |
-| [FR-23](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) Revalidate and justify each cutoff | in progress | Advisory support assessment detects cycles and disputes. No semantic cutoff may skip mandatory validation. | — |
+| [FR-23](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) Revalidate and justify each cutoff | verified | Opt-in property validators retain equal observations, refresh reads and block circular support. Review remains independent. | — |
 | [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) Bound a repair by affected claims | in progress | Preview one trusted replacement in a temporary copy. Multi-file generation, independent oracle analysis and general repair remain open. | — |
 | [FR-25](https://github.com/habbler/SpecMake/blob/main/specifications/functional/questions.md) Answer questions from scoped evidence | verified | Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review. | — |
 
@@ -67,7 +67,6 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | ID | Obligation | State | Blocked by | Issue |
 |---|---|---|---|---|
 | [OBL-05](https://github.com/habbler/SpecMake/issues/5) | Build an isolated generation and repair pipeline | open | — | [#5](https://github.com/habbler/SpecMake/issues/5) |
-| [OBL-06](https://github.com/habbler/SpecMake/issues/6) | Define a formal contract language and independent evidence checks | open | — | [#6](https://github.com/habbler/SpecMake/issues/6) |
 | [OBL-07](https://github.com/habbler/SpecMake/issues/7) | Compose implementation targets and track shared ownership | open | — | [#7](https://github.com/habbler/SpecMake/issues/7) |
 | [OBL-08](https://github.com/habbler/SpecMake/issues/8) | Compare independent implementations on shared abstract cases | blocked | [OBL-06](https://github.com/habbler/SpecMake/issues/6) [OBL-07](https://github.com/habbler/SpecMake/issues/7) | [#8](https://github.com/habbler/SpecMake/issues/8) |
 | [OBL-09](https://github.com/habbler/SpecMake/issues/9) | Replace the bootstrap after independent engine comparison | blocked | [OBL-02](https://github.com/habbler/SpecMake/issues/2) [OBL-05](https://github.com/habbler/SpecMake/issues/5) [OBL-08](https://github.com/habbler/SpecMake/issues/8) | [#9](https://github.com/habbler/SpecMake/issues/9) |
@@ -81,6 +80,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [OBL-02](https://github.com/habbler/SpecMake/issues/2) | Track dynamic reads and stop propagation at unchanged projections | resolved | — | [#2](https://github.com/habbler/SpecMake/issues/2) |
 | [OBL-03](https://github.com/habbler/SpecMake/issues/3) | Recover validation state across branch switches and merges | resolved | — | [#3](https://github.com/habbler/SpecMake/issues/3) |
 | [OBL-04](https://github.com/habbler/SpecMake/issues/4) | Explain planned changes and review outcomes per artifact | resolved | — | [#4](https://github.com/habbler/SpecMake/issues/4) |
+| [OBL-06](https://github.com/habbler/SpecMake/issues/6) | Define a formal contract language and independent evidence checks | resolved | — | [#6](https://github.com/habbler/SpecMake/issues/6) |
 | OBL-10 | Review M0 and authorize only the agreed scope | resolved | — | internal |
 | OBL-11 | Bound vocabulary extension | resolved | OBL-10 | internal |
 | OBL-12 | Migrate existing prerequisite edges | resolved | OBL-11 | internal |
@@ -91,7 +91,6 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | Work | Question |
 |---|---|
 | OBL-14 | Which fields may be public and can a staged StrictDoc export preserve the same filtered paths? |
-| [OBL-06](https://github.com/habbler/SpecMake/issues/6) | Which formal language and checker should express the first business predicate? |
 
 ## Test coverage
 
@@ -119,7 +118,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-20](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) | [AC-18](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) | passed | current | [test_warm_cold](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) [test_provider_relink](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) [test_diamond](https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py) [test_integrity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py) [test_revisions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py) [test_git_conflict](https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py) [test_conflicting_inputs](https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py) |
 | [FR-21](https://github.com/habbler/SpecMake/blob/main/specifications/functional/semantic-index.md) | [AC-19](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) | passed | current | [test_static](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) [test_provider_relink](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) [test_sentinel_and_spans](https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py) [test_rebinding](https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py) [test_conditional_and_deferred](https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py) [test_dynamic_and_nested](https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py) [test_parse_recovery](https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py) [test_missing_scope](https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py) [test_lambda_scope](https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py) |
 | [FR-22](https://github.com/habbler/SpecMake/blob/main/specifications/functional/exploration.md) | [AC-20](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) | passed | — | [test_public](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) |
-| [FR-23](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) | [AC-21](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) | passed | — | [test_assurance](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) [test_property_reads](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) |
+| [FR-23](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) | [AC-21](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) | passed | current | [test_assurance](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) [test_property_reads](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) [test_one_cent](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_boundary](https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py) [test_switch](https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py) [test_oracle](https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py) [test_support](https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py) [test_unknown](https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py) |
 | [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) | [AC-22](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) | passed | — | [test_trial](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) |
 | [FR-25](https://github.com/habbler/SpecMake/blob/main/specifications/functional/questions.md) | [AC-24](https://github.com/habbler/SpecMake/blob/main/tests/abstract/questions.md) | passed | current | [test_scoped_witnesses](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_proposals](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_receipt_and_open_decision](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_revision](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_sync](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) |
 

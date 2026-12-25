@@ -165,4 +165,6 @@ The digest covers the requirement mapping, the requirement and acceptance clause
 
 ## Semantic graph
 
-See the [0.10 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.
+Use [property validators](documentation/revalidation.md) in 0.11 to plan checks and distinguish counterexamples from inconclusive results.
+
+See the [0.11 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.

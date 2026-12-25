@@ -14,7 +14,9 @@ A Make-like system for keeping requirements, formal specifications, implementati
 
 The [read-only workflow](.agents/skills/specmake-explore/SKILL.md) uses local graph queries to cite paths, source locations and evidence. Try `specmake graph find vocabulary` and `specmake graph brief FR-15` directly. [Setup and examples](USING.md#ask-questions-about-a-project).
 
-## Semantic index · 0.10
+## Semantic index · 0.11
+
+[Try semantic revalidation](documentation/revalidation.md). Run `specmake revalidate` to see which checks can be retained and which approvals need attention. Use `specmake verify --affected` to run trusted checks.
 
 [Design and roadmap](development/semantic-index.md) · [Read the worked histories](tests/abstract/worked-examples.md) · [Inspect the vocabulary](ontology/semantic-index.json)
 

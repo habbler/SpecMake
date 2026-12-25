@@ -205,7 +205,7 @@
       "INV-07",
       "INV-13"
     ],
-    "digest": "47a377102d00bd9895ac287c407a7f40ea0f22bd1b5b22a2b98d7c2990ce3cd4",
+    "digest": "9a0efe4efa4cfe9303f7ca04b472c19c5c240d89df54c96b8baddb122266bd3f",
     "id": "AC-21",
     "path": "tests/abstract/semantic-index.md",
     "title": "Revalidation boundaries"
@@ -506,6 +506,19 @@
     "id": "ADR-25",
     "path": "architecture/decisions/agent-exploration.md",
     "title": "Use the existing query engine for agent questions"
+  },
+  {
+    "depends": [
+      "AC-21",
+      "FM-08",
+      "FM-09",
+      "FR-23",
+      "RULE-01"
+    ],
+    "digest": "7dbd9b7de6c54a22182f071c40885077e1a6f8f283875b7372f28831444a7a07",
+    "id": "ADR-26",
+    "path": "architecture/decisions/revalidation.md",
+    "title": "Revalidate declared observations with independent boundary cases"
   },
   {
     "depends": [
@@ -1060,7 +1073,7 @@
       "UC-09",
       "UC-12"
     ],
-    "digest": "8104f32927fd7d7835d52bb7c7ef79ae25c1a0affe9665f5c05246f2819ce2ad",
+    "digest": "fc55352d110c33d142ff38958f5a56b8b156fa67cb46d23ead1a81197a1daba3",
     "id": "FR-23",
     "path": "specifications/functional/change-management.md",
     "title": "Revalidate and justify each cutoff"

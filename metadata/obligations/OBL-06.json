@@ -13,5 +13,12 @@
     "work-6-1": "Record assumptions, checker version, observations, scope and verdict.",
     "work-6-2": "Derive boundary cases independently and reject a shared wrong answer and weakened oracle."
   },
-  "escalate": true
+  "escalate": true,
+  "resolution": {
+    "OBL-06": "7e1c2752a8f0d0707066c172c22df25a2e4b40cfcc8f47e29d1883532be40f5b",
+    "ADR-26": "fa66caa5469c90b35e687b8c1ffcc3a5715802e76a2001f06a4c9d2bb5de0e6c",
+    "FM-01": "a391526720a0c0dca3247605086962a9e265a4f54bdb1f02e64cd35a167f831d",
+    "FR-06": "b5abc65177fa2a9f9b042fe2e8cb15d42ee0e6b6142fcd56cedf6d6d9f0650ab",
+    "RULE-01": "3efbc3117ec0bc02a6d5187ecb726029aac5558b62e87970928816802e3226bc"
+  }
 }

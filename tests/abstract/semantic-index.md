@@ -36,7 +36,7 @@ Proposed. From the balance requirement follow its predicate to a test and its re
 
 ## AC-21 Revalidation boundaries
 
-Proposed. Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 101. Change the checker version, simulate a timeout and remove the only independent premise of a two-claim cycle. None can establish eligibility. Re-establish one property with an adequate checker and confirm only its branch stops.
+Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 101. Change the checker version, simulate a timeout and remove the only independent premise of a two-claim cycle. None can establish eligibility. Re-establish one property with an adequate checker and confirm only its branch stops.
 
 ## AC-22 Protected repair
 

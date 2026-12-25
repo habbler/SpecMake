@@ -1,0 +1,27 @@
+[project]
+name = "Ledger revalidation"
+schema = 1
+workspace = "."
+
+[sources]
+sections = ["rules.md"]
+
+[validators.balance]
+kind = "boundary-test"
+claim = "Balance"
+target = "python"
+assumptions = ["Totals are positive integer cents in one currency"]
+version = "1"
+subjects = ["FR-01", "AC-01"]
+inputs = ["check_balance.py", "predicate.py", "candidate.py"]
+command = ["{python}", "-B", "check_balance.py"]
+
+[validators.amount]
+kind = "boundary-test"
+claim = "Amount"
+target = "python"
+assumptions = ["Python bool is excluded"]
+version = "1"
+subjects = ["FR-02", "AC-02"]
+inputs = ["check_amount.py", "amount.py"]
+command = ["{python}", "-B", "check_amount.py"]

@@ -89,9 +89,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Git stores accepted inputs, outputs and evidence. The index is disposable. Each reference entry below links to its source, its prerequisites and the entries that use it. Follow <a href="#FR-02">FR-02</a> to see how a relocation requirement connects to a design and a test scenario.</p>
 </section>
 <section id="development"><h2>SpecMake development status</h2>
-<p>25 requirements · 1 accepted, 9 in progress, 15 verified</p>
-<p>4 open · 2 blocked · 0 stale · 8 resolved obligations</p>
-<p>Test record passed · 89 passing tests on current inputs</p>
+<p>25 requirements · 1 accepted, 8 in progress, 16 verified</p>
+<p>3 open · 2 blocked · 0 stale · 9 resolved obligations</p>
+<p>Test record passed · 94 passing tests on current inputs</p>
 <p>24 of 25 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
 <p>Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.</p>
 <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen">Open issues</a> · <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed">Closed issues</a>
@@ -109,7 +109,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td>M7 · Python facts</td><td>complete</td><td>2/2</td><td>Pass <a href="#AC-19">AC-19</a> with no source edits or execution. Compare with a provider adapter.</td><td>OBL-13 <a href="#FR-21">FR-21</a></td></tr>
 <tr><td>Agent exploration</td><td>complete</td><td>1/1</td><td>Answer project questions with scoped paths, evidence and explicit limits.</td><td><a href="#FR-25">FR-25</a></td></tr>
 <tr><td>M8 · Trace explorer</td><td>deferred</td><td>0/2</td><td>All visible paths agree with snapshot queries and <a href="#AC-20">AC-20</a> exposes no private data.</td><td>OBL-14 <a href="#FR-22">FR-22</a></td></tr>
-<tr><td>M9 · Semantic revalidation</td><td>in progress</td><td>0/2</td><td>Demonstrate safe cutoff, unknown handling and rejection of circular support.</td><td><a href="https://github.com/habbler/SpecMake/issues/6">OBL-06</a> <a href="#FR-23">FR-23</a></td></tr>
+<tr><td>M9 · Semantic revalidation</td><td>complete</td><td>2/2</td><td>Demonstrate safe cutoff, unknown handling and rejection of circular support.</td><td><a href="https://github.com/habbler/SpecMake/issues/6">OBL-06</a> <a href="#FR-23">FR-23</a></td></tr>
 <tr><td>M10 · Controlled repair</td><td>in progress</td><td>0/3</td><td>Preserve protected work and obtain a clean second plan after AC-22.</td><td><a href="https://github.com/habbler/SpecMake/issues/5">OBL-05</a> <a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a> <a href="#FR-24">FR-24</a></td></tr>
 <tr><td>Multiple implementations</td><td>blocked</td><td>0/2</td><td>Share compatible results and compare independent executable targets.</td><td><a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a> <a href="https://github.com/habbler/SpecMake/issues/8">OBL-08</a></td></tr>
 <tr><td>Self-hosting</td><td>blocked</td><td>0/1</td><td>Reproduce the bootstrap&#x27;s conclusions with an independent engine.</td><td><a href="https://github.com/habbler/SpecMake/issues/9">OBL-09</a></td></tr>
@@ -138,14 +138,13 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="#FR-20">FR-20</a> Maintain an equivalent incremental index</td><td>verified</td><td>Reuse declared nodes and Python parses, relink consumers and compare evidence. Full scans remain. Partial projections preserve the last complete generation.</td><td>—</td></tr>
 <tr><td><a href="#FR-21">FR-21</a> Extract Python observations</td><td>verified</td><td>Opt-in syntax analysis locates definitions, signatures, assertions, imports and proposed calls. Shadowing and ambiguous dispatch remain explicit.</td><td>OBL-13</td></tr>
 <tr><td><a href="#FR-22">FR-22</a> Inspect one revision offline</td><td>in progress</td><td>Offline allowlisted trace with search and bidirectional links. UI expansion deferred while agents use FR-25.</td><td>OBL-14</td></tr>
-<tr><td><a href="#FR-23">FR-23</a> Revalidate and justify each cutoff</td><td>in progress</td><td>Advisory support assessment detects cycles and disputes. No semantic cutoff may skip mandatory validation.</td><td>—</td></tr>
+<tr><td><a href="#FR-23">FR-23</a> Revalidate and justify each cutoff</td><td>verified</td><td>Opt-in property validators retain equal observations, refresh reads and block circular support. Review remains independent.</td><td>—</td></tr>
 <tr><td><a href="#FR-24">FR-24</a> Bound a repair by affected claims</td><td>in progress</td><td>Preview one trusted replacement in a temporary copy. Multi-file generation, independent oracle analysis and general repair remain open.</td><td>—</td></tr>
 <tr><td><a href="#FR-25">FR-25</a> Answer questions from scoped evidence</td><td>verified</td><td>Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review.</td><td>—</td></tr>
 </table></div>
 <h3>Outstanding work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/5">OBL-05</a></td><td>Build an isolated generation and repair pipeline</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/5">#5</a></td></tr>
-<tr><td><a href="https://github.com/habbler/SpecMake/issues/6">OBL-06</a></td><td>Define a formal contract language and independent evidence checks</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/6">#6</a></td></tr>
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a></td><td>Compose implementation targets and track shared ownership</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/7">#7</a></td></tr>
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/8">OBL-08</a></td><td>Compare independent implementations on shared abstract cases</td><td>blocked</td><td><a href="https://github.com/habbler/SpecMake/issues/6">OBL-06</a> <a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a></td><td><a href="https://github.com/habbler/SpecMake/issues/8">#8</a></td></tr>
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/9">OBL-09</a></td><td>Replace the bootstrap after independent engine comparison</td><td>blocked</td><td><a href="https://github.com/habbler/SpecMake/issues/2">OBL-02</a> <a href="https://github.com/habbler/SpecMake/issues/5">OBL-05</a> <a href="https://github.com/habbler/SpecMake/issues/8">OBL-08</a></td><td><a href="https://github.com/habbler/SpecMake/issues/9">#9</a></td></tr>
@@ -157,6 +156,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/2">OBL-02</a></td><td>Track dynamic reads and stop propagation at unchanged projections</td><td>resolved</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/2">#2</a></td></tr>
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/3">OBL-03</a></td><td>Recover validation state across branch switches and merges</td><td>resolved</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/3">#3</a></td></tr>
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/4">OBL-04</a></td><td>Explain planned changes and review outcomes per artifact</td><td>resolved</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/4">#4</a></td></tr>
+<tr><td><a href="https://github.com/habbler/SpecMake/issues/6">OBL-06</a></td><td>Define a formal contract language and independent evidence checks</td><td>resolved</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/6">#6</a></td></tr>
 <tr><td>OBL-10</td><td>Review M0 and authorize only the agreed scope</td><td>resolved</td><td>—</td><td>internal</td></tr>
 <tr><td>OBL-11</td><td>Bound vocabulary extension</td><td>resolved</td><td>OBL-10</td><td>internal</td></tr>
 <tr><td>OBL-12</td><td>Migrate existing prerequisite edges</td><td>resolved</td><td>OBL-11</td><td>internal</td></tr>
@@ -165,7 +165,6 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <h3>Decisions needed</h3>
 <div class="scroll"><table><tr><th>Work</th><th>Question</th></tr>
 <tr><td>OBL-14</td><td>Which fields may be public and can a staged StrictDoc export preserve the same filtered paths?</td></tr>
-<tr><td><a href="https://github.com/habbler/SpecMake/issues/6">OBL-06</a></td><td>Which formal language and checker should express the first business predicate?</td></tr>
 </table></div>
 <h3>Test coverage</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Scenarios</th><th>Evidence</th><th>Contract review</th><th>Mapped checks</th></tr>
@@ -191,7 +190,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="#FR-20">FR-20</a></td><td><a href="#AC-18">AC-18</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_warm_cold</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_provider_relink</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py">test_diamond</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py">test_integrity</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py">test_revisions</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py">test_git_conflict</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py">test_conflicting_inputs</a></td></tr>
 <tr><td><a href="#FR-21">FR-21</a></td><td><a href="#AC-19">AC-19</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_static</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_provider_relink</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py">test_sentinel_and_spans</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py">test_rebinding</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py">test_conditional_and_deferred</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py">test_dynamic_and_nested</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py">test_parse_recovery</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py">test_missing_scope</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py">test_lambda_scope</a></td></tr>
 <tr><td><a href="#FR-22">FR-22</a></td><td><a href="#AC-20">AC-20</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_public</a></td></tr>
-<tr><td><a href="#FR-23">FR-23</a></td><td><a href="#AC-21">AC-21</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_assurance</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_property_reads</a></td></tr>
+<tr><td><a href="#FR-23">FR-23</a></td><td><a href="#AC-21">AC-21</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_assurance</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_property_reads</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py">test_one_cent</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_boundary</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_switch</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_oracle</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_support</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_unknown</a></td></tr>
 <tr><td><a href="#FR-24">FR-24</a></td><td><a href="#AC-22">AC-22</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_trial</a></td></tr>
 <tr><td><a href="#FR-25">FR-25</a></td><td><a href="#AC-24">AC-24</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_scoped_witnesses</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_proposals</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_receipt_and_open_decision</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_revision</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_sync</a></td></tr>
 </table></div>
@@ -234,7 +233,7 @@ git diff</pre>
 <p>Read the <a href="https://github.com/habbler/SpecMake/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="https://github.com/habbler/SpecMake/blob/main/targets/github-pages.json">target that generated this page</a>.</p>
 </section>
 <section id="search"><h2>Reference</h2>
-<label for="query">Search 188 entries by ID, title or text</label>
+<label for="query">Search 189 entries by ID, title or text</label>
 <input id="query" type="search" placeholder="Try FR-02 or tolerance" autocomplete="off">
 <div id="results" aria-live="polite"></div><noscript>Use browser Find to search the entries below.</noscript>
 </section>
@@ -380,9 +379,9 @@ git diff</pre>
 <div class="links">Used by <a href="#AC-20">AC-20</a> <a href="#ADR-14">ADR-14</a> <a href="#ADR-25">ADR-25</a> <a href="#ARCH-09">ARCH-09</a></div>
 </article>
 <article id="FR-23"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md">Source ↗</a><a class="id" href="#FR-23">FR-23</a><h3>Revalidate and justify each cutoff</h3>
-<p>Proposed. Propagate uncertainty until every consumed observation has an adequate current justification. Return retain, recheck, repair or request decision with the deciding edge and old and new premises. Refresh the read set even if the answer is unchanged. Record a disagreement separately from an unavailable check. Preserve the independent review gate for verified and released requirements.</p>
+<p>Propagate uncertainty until every consumed observation has an adequate current justification. Return retain, recheck, repair or request decision with the deciding edge and old and new premises. Refresh the read set even if the answer is unchanged. Record a disagreement separately from an unavailable check. Preserve the independent review gate for verified and released requirements.</p>
 <div class="links">Depends on <a href="#FR-06">FR-06</a> <a href="#FR-12">FR-12</a> <a href="#FR-19">FR-19</a> <a href="#FR-20">FR-20</a> <a href="#UC-01">UC-01</a> <a href="#UC-05">UC-05</a> <a href="#UC-08">UC-08</a> <a href="#UC-09">UC-09</a> <a href="#UC-12">UC-12</a></div>
-<div class="links">Used by <a href="#AC-21">AC-21</a> <a href="#ADR-12">ADR-12</a> <a href="#ADR-13">ADR-13</a> <a href="#ADR-15">ADR-15</a> <a href="#ARCH-09">ARCH-09</a> <a href="#FM-08">FM-08</a> <a href="#FM-09">FM-09</a> <a href="#FR-24">FR-24</a></div>
+<div class="links">Used by <a href="#AC-21">AC-21</a> <a href="#ADR-12">ADR-12</a> <a href="#ADR-13">ADR-13</a> <a href="#ADR-15">ADR-15</a> <a href="#ADR-26">ADR-26</a> <a href="#ARCH-09">ARCH-09</a> <a href="#FM-08">FM-08</a> <a href="#FM-09">FM-09</a> <a href="#FR-24">FR-24</a></div>
 </article>
 <article id="FR-24"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md">Source ↗</a><a class="id" href="#FR-24">FR-24</a><h3>Bound a repair by affected claims</h3>
 <p>Proposed. Plan a minimal reviewable repair across affected targets with independent validation. Show changed claims, protected regions, dependencies, target owners, acceptance examples and write preconditions. Stage candidates outside the accepted tree. Refuse an obsolete base, a weakened oracle or an unverified required result. Preserve accepted decisions outside the authorized change.</p>
@@ -459,7 +458,7 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
           and no unresolved premise needed by e</pre>
 <p>Stop only along that edge. Another incoming change may still require work. A diamond with one unchanged arm and one changed arm must reconsider its join. For recursive structural components, accumulate a finite set of pending IDs until stable. For non-monotone execution cycles without a declared evaluator, return unknown and an obligation. A justification cycle cannot establish a claim. Use a configured retry bound for unstable providers. On exhaustion preserve the prior accepted tree and return unknown.</p>
 <div class="links">Depends on <a href="#FM-05">FM-05</a> <a href="#FM-07">FM-07</a> <a href="#FR-20">FR-20</a> <a href="#FR-23">FR-23</a></div>
-<div class="links">Used by <a href="#ARCH-08">ARCH-08</a> <a href="#INV-01">INV-01</a> <a href="#INV-08">INV-08</a> <a href="#PLAN-06">PLAN-06</a></div>
+<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#ARCH-08">ARCH-08</a> <a href="#INV-01">INV-01</a> <a href="#INV-08">INV-08</a> <a href="#PLAN-06">PLAN-06</a></div>
 </article>
 <article id="FM-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/validity.md">Source ↗</a><a class="id" href="#FM-09">FM-09</a><h3>Separate applicability from acceptance</h3>
 <p>Proposed. For a claim c at snapshot s, let R be the required evidence set under its assurance policy. Let B be its blocking obligations. An acceptance decision refers to the current review boundary defined by FR-12. For a verified or released claim require:</p>
@@ -470,7 +469,7 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
                 and no unresolved contradictory witness applies</pre>
 <p>A failing distinguishing case refutes the scoped claim. Missing proof, a validator timeout or an out-of-date review leaves eligibility unestablished. A fresh pass on an old exact-balance test cannot approve a different tolerance. This predicate governs promotion. It does not purport to decide equivalence of arbitrary programs.</p>
 <div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FR-12">FR-12</a> <a href="#FR-23">FR-23</a> <a href="#RULE-01">RULE-01</a></div>
-<div class="links">Used by <a href="#INV-06">INV-06</a> <a href="#INV-07">INV-07</a> <a href="#INV-13">INV-13</a> <a href="#PLAN-09">PLAN-09</a></div>
+<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#INV-06">INV-06</a> <a href="#INV-07">INV-07</a> <a href="#INV-13">INV-13</a> <a href="#PLAN-09">PLAN-09</a></div>
 </article>
 </section>
 <section id="group-ARCH"><h2>Architecture</h2>
@@ -703,13 +702,19 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
 <p>Use the same graph traversal and evidence assessment as the CLI. Let the model select questions and explain results. It must not infer missing edges or grant approvals. The local brief includes paths, test names and obligation titles and is unsuitable for public export. A skill is guidance, so an operator who needs enforced isolation must also restrict the agent&#x27;s tools.</p>
 <div class="links">Depends on <a href="#AC-24">AC-24</a> <a href="#FR-22">FR-22</a> <a href="#FR-25">FR-25</a></div>
 </article>
+<article id="ADR-26"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/revalidation.md">Source ↗</a><a class="id" href="#ADR-26">ADR-26</a><h3>Revalidate declared observations with independent boundary cases</h3>
+<p>Use an executable Python predicate for the first ledger contract. Over positive integer totals in cents, accept exactly when the absolute difference is at most the approved tolerance. Compare both the predicate and candidate against AC-01&#x27;s literal outcomes at debit 100 and credits 98 through 102. Agreement between two programs alone misses shared mistakes. Keep the amount domain separate.</p>
+<p>Bind each checker to one claim, requirement, target, version, assumptions, files, subject closure and named query definitions. Recompute the queries and compare their outputs. Replace active reads even after an equal result. Reuse execution only on a matching complete basis with grounded support. A conflict, missing input, timeout or unsupported cycle cannot establish eligibility. A changed checker invalidates the approval even when it reports success. Review the adequacy of the tests independently.</p>
+<p>This covers finite tests under declared inputs. It cannot certify every integer pair, discover undeclared inputs or guarantee that a modified checker is honest. For a required universal guarantee, use a separately reviewed proof procedure. Keep existing whole-scope validators and avoid imposing a common implementation language.</p>
+<div class="links">Depends on <a href="#AC-21">AC-21</a> <a href="#FM-08">FM-08</a> <a href="#FM-09">FM-09</a> <a href="#FR-23">FR-23</a> <a href="#RULE-01">RULE-01</a></div>
+</article>
 </section>
 <section id="group-RULE"><h2>Rules and evidence</h2>
 <article id="RULE-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/validators/evidence.md">Source ↗</a><a class="id" href="#RULE-01">RULE-01</a><h3>Independent evidence</h3>
 <p>A claim identifies exactly what a check establishes. A type checker can establish a signature. A proof about a caller may consume the callee contract if a separate obligation establishes conformance of the actual callee. A style check cannot establish posting correctness. Record checker revision, configuration, selected observations and outcome. Invalidate affected evidence when a premise changes. A manually edited output also needs checking.</p>
 <p>Derive expected values from a reviewed contract. Require separate review for changes to an oracle, deleted assertions and relaxed preconditions. For a changed rule, test that the previous implementation fails a distinguishing case when its behaviour is now wrong. If both implementations fail identically the oracle must still detect it. Report missing coverage separately from passing cases.</p>
 <div class="links">Depends on <a href="#FR-06">FR-06</a></div>
-<div class="links">Used by <a href="#FM-09">FM-09</a> <a href="#SK-06">SK-06</a> <a href="#SK-07">SK-07</a></div>
+<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#FM-09">FM-09</a> <a href="#SK-06">SK-06</a> <a href="#SK-07">SK-07</a></div>
 </article>
 <article id="RULE-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/transformations/refinement.md">Source ↗</a><a class="id" href="#RULE-02">RULE-02</a><h3>From intent to patches</h3>
 <p>Business intent yields functional clauses and user documentation. Functional clauses yield formal predicates and examples. Predicates yield implementation contracts, abstract cases and proof obligations. A target adapter turns contracts into implementation candidates and cases into executable tests. Technical documentation reads interfaces and relevant behaviour. Record each transformation as a versioned rule with input queries, allowed writes and its own validator.</p>
@@ -834,9 +839,9 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
 <div class="links">Used by <a href="#ADR-20">ADR-20</a> <a href="#PLAN-08">PLAN-08</a></div>
 </article>
 <article id="AC-21"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md">Source ↗</a><a class="id" href="#AC-21">AC-21</a><h3>Revalidation boundaries</h3>
-<p>Proposed. Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 101. Change the checker version, simulate a timeout and remove the only independent premise of a two-claim cycle. None can establish eligibility. Re-establish one property with an adequate checker and confirm only its branch stops.</p>
+<p>Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 101. Change the checker version, simulate a timeout and remove the only independent premise of a two-claim cycle. None can establish eligibility. Re-establish one property with an adequate checker and confirm only its branch stops.</p>
 <div class="links">Depends on <a href="#FR-23">FR-23</a> <a href="#INV-06">INV-06</a> <a href="#INV-07">INV-07</a> <a href="#INV-13">INV-13</a></div>
-<div class="links">Used by <a href="#EX-01">EX-01</a> <a href="#PLAN-09">PLAN-09</a></div>
+<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#EX-01">EX-01</a> <a href="#PLAN-09">PLAN-09</a></div>
 </article>
 <article id="AC-22"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md">Source ↗</a><a class="id" href="#AC-22">AC-22</a><h3>Protected repair</h3>
 <p>Proposed. Stage a change for EX-01. Fail the old implementation on 99. Reject a proposal dropping the failing assertion. Change the destination after preview, then simulate an unavailable required checker. Each must preserve the accepted version. On a clean base validate an aligned patch and replan. Require zero changes on the second plan.</p>

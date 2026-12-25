@@ -53,6 +53,7 @@ Generated from identified sections. Edit the sources.
 | ADR-23 | [Incremental projection and recovery](../architecture/decisions/semantic-release.md) | AC-18, ADR-06, FR-07, FR-20, NFR-01 |
 | ADR-24 | [Scope-aware Python observations](../architecture/decisions/semantic-release.md) | AC-19, ADR-20, ARCH-07, FR-21 |
 | ADR-25 | [Use the existing query engine for agent questions](../architecture/decisions/agent-exploration.md) | AC-24, FR-22, FR-25 |
+| ADR-26 | [Revalidate declared observations with independent boundary cases](../architecture/decisions/revalidation.md) | AC-21, FM-08, FM-09, FR-23, RULE-01 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

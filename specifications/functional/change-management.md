@@ -12,7 +12,7 @@ Update changed facts while preserving incoming links from unchanged consumers. C
 
 ## FR-23 Revalidate and justify each cutoff
 
-Proposed. Propagate uncertainty until every consumed observation has an adequate current justification. Return retain, recheck, repair or request decision with the deciding edge and old and new premises. Refresh the read set even if the answer is unchanged. Record a disagreement separately from an unavailable check. Preserve the independent review gate for verified and released requirements.
+Propagate uncertainty until every consumed observation has an adequate current justification. Return retain, recheck, repair or request decision with the deciding edge and old and new premises. Refresh the read set even if the answer is unchanged. Record a disagreement separately from an unavailable check. Preserve the independent review gate for verified and released requirements.
 
 ## FR-24 Bound a repair by affected claims
 

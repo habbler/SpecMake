@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "nodes": {
+    "BR-01": {"properties": {"tolerance@1": 0}},
+    "Balance": {"kind": "Claim", "properties": {"requirement": "FR-01"}},
+    "Amount": {"kind": "Claim", "properties": {"requirement": "FR-02"}}
+  },
+  "reads": {
+    "tolerance": {"consumer":"Balance", "target":"python", "version":"1",
+      "select":{"node":"BR-01","property":"tolerance@1"}},
+    "domain": {"consumer":"Amount", "target":"python", "version":"1",
+      "select":{"node":"FR-02","property":"content@1"}}
+  }
+}

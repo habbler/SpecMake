@@ -1,5 +1,5 @@
 {
-  "inputs": "bba79948bedceb8000058d21bc1385782fe7319682ef6991ac4297d4fdd8ba0d",
+  "inputs": "40842241851b0d01386450b47fa282aa1fd0b2f1be02dde3f2754b7da3c2e979",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -67,6 +67,11 @@
     "test_queries.Queries.test_scope",
     "test_queries.Queries.test_signature",
     "test_queries.Queries.test_switch",
+    "test_revalidation.Revalidation.test_boundary",
+    "test_revalidation.Revalidation.test_oracle",
+    "test_revalidation.Revalidation.test_support",
+    "test_revalidation.Revalidation.test_switch",
+    "test_revalidation.Revalidation.test_unknown",
     "test_semantic.Graph.test_assurance",
     "test_semantic.Graph.test_external",
     "test_semantic.Graph.test_import",
