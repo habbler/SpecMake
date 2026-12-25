@@ -101,3 +101,25 @@ class Bootstrap(unittest.TestCase):
         target.write_text(json.dumps(dict(format="github-pages", output="../index.html")))
         with self.assertRaisesRegex(ValueError, "invalid or conflicting"):
             plan(self.root)
+
+    def test_project_handbook(self):
+        target = self.root / "targets/github-pages.json"
+        config = dict(format="github-pages", output="docs/index.html",
+                      repository="owner/ledger", template="guide.html")
+        target.write_text(json.dumps(config))
+        shutil.rmtree(self.root / "examples")
+        (self.root / "guide.html").write_text("<h1>Ledger</h1>$repo $articles $example")
+        (self.root / "app.py").write_text("def first():\n    return 1 < 2\n")
+        with (self.root / "specmake.toml").open("a") as out:
+            out.write('[files]\nSRC-01 = "app.py"\n')
+        page = plan(self.root)[self.root / "docs/index.html"]
+        self.assertIn(b"<h1>Ledger</h1>https://github.com/owner/ledger", page)
+        self.assertIn(b"def first():", page)
+        self.assertIn(b"1 &lt; 2", page)
+        self.assertNotIn(b"One cent becomes five", page)
+        (self.root / "example.md").write_text("# Case\n\nFirst example")
+        target.write_text(json.dumps(dict(config, example="example.md")))
+        self.assertIn(b"First example", plan(self.root)[self.root / "docs/index.html"])
+        target.write_text(json.dumps(dict(config, template="../private.html")))
+        with self.assertRaisesRegex(ValueError, "invalid project path"):
+            plan(self.root)

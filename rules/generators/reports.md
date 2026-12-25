@@ -10,7 +10,7 @@ The bootstrap also indexes each procedure and contract in .agents/skills as two 
 
 ## RULE-04 GitHub Pages handbook
 
-The github-pages format exclusively owns docs/index.html. The target specifies the source repository as owner/name. Render the indexed bodies, IDs, titles, prerequisites, reverse trace links, the worked posting example and the trusted handbook template into one UTF-8 page. Escape repository text. The renderer supports simple paragraphs, ordered lists, tables, inline code and indented code blocks. No general Markdown engine is required. The handbook distinguishes current behaviour from proposed capabilities.
+The github-pages format exclusively owns docs/index.html. Consumer projects may provide a trusted HTML template and optional Markdown example. Render whole source files as escaped code. The target specifies the source repository as owner/name. Render the indexed bodies, IDs, titles, prerequisites, reverse trace links, the worked posting example and the trusted handbook template into one UTF-8 page. Escape repository text. The renderer supports simple paragraphs, ordered lists, tables, inline code and indented code blocks. No general Markdown engine is required. The handbook distinguishes current behaviour from proposed capabilities.
 
 The empty docs/.nojekyll marker is tracked deployment configuration. Publishing is separate from generation. Select Deploy from a branch, main, /docs in GitHub Pages settings. Only publish material suitable for public readers. For a private project with confidential specifications, keep the page local or use access-controlled hosting.
 

@@ -176,7 +176,8 @@ def plan(root):
             raise ValueError(f"invalid or conflicting output {name}")
         if pages:
             section = development.report(assessment, html=True) if (area / "metadata/development.json").exists() else ""
-            data = render_site(root, rows, texts, target["repository"], section)
+            data = render_site(root, rows, texts, target["repository"], section,
+                               template_path=target.get("template"), example_path=target.get("example"))
         elif target["format"] == "development" and name.endswith(".md"):
             data = development.report(assessment).encode()
         else:

@@ -134,7 +134,7 @@
     "depends": [
       "FR-09"
     ],
-    "digest": "3a69c2d232d3bd182457f42056d9e8b28e890c7e83a75b0283cffed80bb5c2c4",
+    "digest": "c2ad94164ab3721d263088c55d96d6cb8725af88eb533e67e990296b63cd4521",
     "id": "ADR-03",
     "path": "architecture/decisions/authority.md",
     "title": "Project boundary"
@@ -556,7 +556,7 @@
       "FR-05",
       "FR-08"
     ],
-    "digest": "993a9abdcc77d8ae48d84ecbc7fd877bc07c6fa48059c9751979ffd6680b97c9",
+    "digest": "1f1ca5be9814405942bec7f867bf4a438187d3cf53899d58a4305e06007d1a84",
     "id": "RULE-04",
     "path": "rules/generators/reports.md",
     "title": "GitHub Pages handbook"

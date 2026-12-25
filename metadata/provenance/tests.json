@@ -1,5 +1,5 @@
 {
-  "inputs": "0d392df34ff29b4bd2111409284e9ecf1bc9183e2717c76a21c5c8fa167ff594",
+  "inputs": "ef0c4cdd122f53d44cae20d1e4b02e6b953d174e16de958154eb78d377d8ca1a",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -20,6 +20,7 @@
     "test_bootstrap.Bootstrap.test_missing",
     "test_bootstrap.Bootstrap.test_move",
     "test_bootstrap.Bootstrap.test_pages_destination",
+    "test_bootstrap.Bootstrap.test_project_handbook",
     "test_bootstrap.Bootstrap.test_recover",
     "test_bootstrap.Bootstrap.test_targets",
     "test_bootstrap.Bootstrap.test_title",

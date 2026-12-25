@@ -18,7 +18,7 @@ A one-way derivation is appropriate for generated reports. Legacy implementation
 
 The CLI reads schema 1 from the selected root. A project declares its source globs, stable whole-file IDs, optional skill contracts and output workspace. Keep repository-specific rules in the consumer. Use an isolated specmake-data folder on adoption to avoid naming collisions. SpecMake itself retains its original layout by selecting the root as its workspace. Separate the installed package version from the project schema. Pin consumers to an exact Git revision for reproducible experiments.
 
-The generic reports cover Markdown sections and explicitly mapped UTF-8 files. The current HTML handbook is specialized to SpecMake's own example and content. Do not copy it unchanged into an unrelated project. Language-specific analysis, inferred contracts, automated target creation and model-driven repair remain future work.
+The generic reports cover Markdown sections and explicitly mapped UTF-8 files. The bundled HTML handbook describes SpecMake. Consumer projects can supply their own Pages template and optional example while sharing the index, renderer and verification logic. Language-specific analysis, inferred contracts, automated target creation and model-driven repair remain future work.
 
 ## ADR-04 Separate engineering state from tracker state
 

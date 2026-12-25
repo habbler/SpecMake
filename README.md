@@ -50,7 +50,7 @@ Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.
 
 ## GitHub Pages
 
-Open [docs/index.html](docs/index.html) locally after checkout for the offline handbook. The [Pages target](targets/github-pages.json) generates it from indexed sources, the posting example and [the page template](implementations/python/handbook.html). Run the same plan, build and check commands as for the other reports. Commit the generated page and receipt. To publish at [the project URL](https://habbler.github.io/SpecMake/), select **Deploy from a branch → main → /docs** in [Pages settings](https://github.com/habbler/SpecMake/settings/pages). The build command does not change hosting settings.
+Open [docs/index.html](docs/index.html) locally after checkout for the offline handbook. The [Pages target](targets/github-pages.json) generates it from indexed sources, the posting example and [the page template](implementations/python/handbook.html). Run the same plan, build and check commands as for the other reports. Commit the generated page and receipt. To publish at [the project URL](https://habbler.github.io/SpecMake/), select **Deploy from a branch → main → /docs** in [Pages settings](https://github.com/habbler/SpecMake/settings/pages). The build command does not change hosting settings. [Use a project template](USING.md#project-documentation-on-github-pages) for another repository.
 
 ## Engineering obligations
 

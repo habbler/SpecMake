@@ -7,11 +7,17 @@ import re
 from string import Template
 from urllib.parse import quote
 
+if __package__:
+    from .project import local
+else:
+    from project import local
+
 CHAPTERS = {
     "BR": "Product goals", "FR": "Functional requirements",
     "FM": "Formal model", "ARCH": "Architecture",
     "ADR": "Design decisions", "RULE": "Rules and evidence",
     "AC": "Acceptance scenarios", "PROC": "Agent procedures", "SK": "Skill contracts",
+    "SRC": "Implementation", "TEST": "Executable tests",
 }
 
 
@@ -52,11 +58,13 @@ def body(row, raw):
         yield "</dl>"
     elif row["path"].endswith("/SKILL.md"):
         yield from blocks(raw.split("---", 2)[2].replace("[contract](contract.json)", "contract"))
+    elif row["path"].lower().endswith(".md"):
+        yield from blocks(raw.partition("\n")[2] if raw.startswith("## " + row["id"] + " ") else raw)
     else:
-        yield from blocks(raw.partition("\n")[2])
+        yield "<pre><code>" + escape(raw) + "</code></pre>"
 
 
-def render_site(root, rows, texts, repo, development=""):
+def render_site(root, rows, texts, repo, development="", *, template_path=None, example_path=None):
     if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("invalid Pages repository")
     url = "https://github.com/" + repo
@@ -84,8 +92,18 @@ def render_site(root, rows, texts, repo, development=""):
                     articles.append(f'<div class="links">{caption} {links}</div>')
             articles.append("</article>")
         articles.append("</section>")
-    template = Template(Path(__file__).with_name("handbook.html").read_text("utf8"))
-    example = (root / "examples/posting/README.md").read_text("utf8").partition("\n")[2]
+    if template_path is None:
+        source = Path(__file__).with_name("handbook.html")
+        if example_path is None:
+            example_path = "examples/posting/README.md"
+    else:
+        source = local(root, template_path)
+    template = Template(source.read_text("utf8"))
+    example = ""
+    if example_path is not None:
+        example = local(root, example_path).read_text("utf8")
+        if example.startswith("# "):
+            example = example.partition("\n")[2]
     return template.substitute(repo=url, development=development,
                                statuslink='<a href="#development">Development status</a>' if development else "", topics="\n".join(topics), count=len(rows),
                                articles="\n".join(articles), example="\n".join(blocks(example))).encode()
