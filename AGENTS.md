@@ -2,6 +2,10 @@
 
 SpecMake maintains consistency between specifications, implementations, tests and documentation across targets. Read README.md and CONTRIBUTING.md for the runnable subset. The Markdown, JSON, development and GitHub Pages targets run today. General scheduling, repair and language adapters are design work.
 
+## Answer project questions
+
+For read-only questions about requirements, dependencies, validation or open decisions, follow [.agents/skills/specmake-explore/SKILL.md](.agents/skills/specmake-explore/SKILL.md) and its adjacent contract. Use the local CLI, cite the revision and supporting IDs, and qualify incomplete results. Keep investigation separate from edits and acceptance.
+
 ## Start with the requested change
 
 - Inspect the working tree and relevant clauses. Treat accepted specifications as authoritative. Report ambiguous intent with a distinguishing example. Keep inferred behaviour separate from approved requirements.

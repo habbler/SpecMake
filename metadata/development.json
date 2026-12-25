@@ -1,5 +1,5 @@
 {
-  "evidence_inputs": ["implementations/python/*.py", "implementations/python/workflows.json", "implementations/python/*.html", "tests/python/*.py", "tools/record_checks.py", "ontology/semantic-index.json", "metadata/semantic.json", "specmake.toml", "pyproject.toml"],
+  "evidence_inputs": ["implementations/python/*.py", "implementations/python/workflows.json", ".agents/skills/specmake-explore/SKILL.md", ".agents/skills/specmake-explore/contract.json", "implementations/python/*.html", "tests/python/*.py", "tools/record_checks.py", "ontology/semantic-index.json", "metadata/semantic.json", "specmake.toml", "pyproject.toml"],
   "requirements": {
     "FR-15": ["verified", "Validate schema 1, additive kinds, signatures and invalid candidates before graph publication.", ["AC-13"], ["test_semantic.Graph.test_profile"]],
     "FR-16": ["verified", "Preserve legacy pairs, distinct typed edges, provenance and standing with explicit gaps.", ["AC-14"], ["test_semantic.Graph.test_import", "test_semantic.Graph.test_roundtrip", "test_semantic.Graph.test_provider_relink", "test_semantic.Graph.test_scope_and_version"]],
@@ -10,10 +10,11 @@
     "FR-20": ["verified", "Reuse declared nodes and Python parses, relink consumers and compare evidence. Full scans remain. Partial projections preserve the last complete generation.", ["AC-18"], ["test_semantic.Graph.test_warm_cold", "test_semantic.Graph.test_provider_relink", "test_incremental.Replay.test_diamond", "test_incremental.Replay.test_integrity", "test_incremental.Replay.test_revisions", "test_incremental.Replay.test_git_conflict", "test_incremental.Replay.test_conflicting_inputs"]],
     "FR-23": ["in progress", "Advisory support assessment detects cycles and disputes. No semantic cutoff may skip mandatory validation.", ["AC-21"], ["test_semantic.Graph.test_assurance", "test_semantic.Graph.test_property_reads"]],
     "FR-24": ["in progress", "Preview one trusted replacement in a temporary copy. Multi-file generation, independent oracle analysis and general repair remain open.", ["AC-22"], ["test_semantic.Graph.test_trial"]],
-    "FR-22": ["in progress", "Offline allowlisted trace with search and bidirectional links. Interactive revision filtering and evidence drill-down remain open.", ["AC-20"], ["test_semantic.Graph.test_public"]],
+    "FR-25": ["verified", "Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review.", ["AC-24"], ["test_exploration.Exploration.test_scoped_witnesses", "test_exploration.Exploration.test_proposals", "test_exploration.Exploration.test_receipt_and_open_decision", "test_exploration.Exploration.test_revision", "test_exploration.Exploration.test_sync"]],
+    "FR-22": ["in progress", "Offline allowlisted trace with search and bidirectional links. UI expansion deferred while agents use FR-25.", ["AC-20"], ["test_semantic.Graph.test_public"]],
     "FR-12": ["verified", "Passing evidence and a separate versioned review gate verified and released claims.", ["AC-10"], ["test_adoption.Adoption.test_one_cent", "test_adoption.Adoption.test_review_boundary", "test_adoption.Adoption.test_validate", "test_adoption.Adoption.test_upstream", "test_adoption.Adoption.test_obligation", "test_adoption.Adoption.test_unknown", "test_adoption.Adoption.test_input_race"]],
     "FR-13": ["verified", "Protected report writes with mixed sections and best-effort rollback.", ["AC-11"], ["test_adoption.Adoption.test_edited_and_concurrent", "test_adoption.Adoption.test_mixed", "test_adoption.Adoption.test_protected", "test_adoption.Adoption.test_rollback"]],
-    "FR-14": ["verified", "Portable agent procedures with configurable language and local guidance.", ["AC-12"], ["test_adoption.Adoption.test_agent_pack"]],
+    "FR-14": ["verified", "Portable agent procedures with configurable language and local guidance.", ["AC-12"], ["test_adoption.Adoption.test_agent_pack", "test_exploration.Exploration.test_sync"]],
     "FR-01": ["in progress", "Explicit headings and mapped files work. Multiple regions and scope changes remain.", ["AC-01"], ["test_bootstrap.Bootstrap.test_move", "test_bootstrap.Bootstrap.test_duplicate"]],
     "FR-02": ["in progress", "The index records byte spans and text anchors. Anonymous matching is pending.", ["AC-01"], ["test_bootstrap.Bootstrap.test_move"]],
     "FR-03": ["in progress", "Declared inputs invalidate transitively. Named reads support advisory cutoff. Validator scheduling remains conservative.", ["AC-02"], ["test_projects.Projects.test_existing"]],
@@ -24,8 +25,9 @@
     "FR-08": ["in progress", "Plan shows destinations and optional diffs. Graph edits have review history. General source edit planning remains open.", ["AC-05", "AC-06"], ["test_bootstrap.Bootstrap.test_body", "test_bootstrap.Bootstrap.test_handbook", "test_bootstrap.Bootstrap.test_project_handbook"]],
     "FR-09": ["verified", "Initialization, discovery and in-place adoption work across independent roots.", ["AC-07"], ["test_projects.Projects.test_new", "test_projects.Projects.test_existing", "test_projects.Projects.test_escape"]],
     "FR-10": ["verified", "Offline groups, tracker previews, reconciliation and guarded publication work. Live CLI authentication is outside the automated suite.", ["AC-08"], ["test_projects.Projects.test_tracker_round_trip", "test_obligations.Obligations.test_blockers", "test_obligations.Obligations.test_publish_once", "test_obligations.Obligations.test_reconciliation"]],
-    "FR-11": ["verified", "The CLI, Markdown and handbook use one development model.", ["AC-09"], ["test_development.Development.test_record_refresh_cannot_approve", "test_development.Development.test_acceptance_and_mapping", "test_development.Development.test_released_needs_review", "test_development.Development.test_views", "test_development.Development.test_stale", "test_development.Development.test_blocker", "test_development.Development.test_missing"]]
+    "FR-11": ["verified", "The CLI, Markdown and handbook use one development model.", ["AC-09"], ["test_development.Development.test_record_refresh_cannot_approve", "test_development.Development.test_acceptance_and_mapping", "test_development.Development.test_released_needs_review", "test_development.Development.test_views", "test_development.Development.test_deferred", "test_development.Development.test_stale", "test_development.Development.test_blocker", "test_development.Development.test_missing"]]
   },
+  "deferred_milestones": ["M8 · Trace explorer"],
   "milestones": [
     ["Bootstrap and adoption", "Rebuild reports and inspect independent projects, decisions and status.", [], ["FR-09","FR-10","FR-11"]],
     ["0.4 · Reusable agent-assisted development", "Check affected inputs, protect authored work and install portable skills.", [], ["FR-12","FR-13","FR-14"]],
@@ -37,6 +39,7 @@
     ["M5 · Property reads", "Demonstrate selective invalidation and replacement of reads with equal results.", ["OBL-02"], ["FR-19"]],
     ["M6 · Incremental index", "Zero cold versus warm discrepancies on EX-04 including branch and merge trials.", ["OBL-03"], ["FR-20"]],
     ["M7 · Python facts", "Pass AC-19 with no source edits or execution. Compare with a provider adapter.", ["OBL-13"], ["FR-21"]],
+    ["Agent exploration", "Answer project questions with scoped paths, evidence and explicit limits.", [], ["FR-25"]],
     ["M8 · Trace explorer", "All visible paths agree with snapshot queries and AC-20 exposes no private data.", ["OBL-14"], ["FR-22"]],
     ["M9 · Semantic revalidation", "Demonstrate safe cutoff, unknown handling and rejection of circular support.", ["OBL-06"], ["FR-23"]],
     ["M10 · Controlled repair", "Preserve protected work and obtain a clean second plan after AC-22.", ["OBL-05", "OBL-07"], ["FR-24"]],

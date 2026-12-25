@@ -1,4 +1,4 @@
-# Using SpecMake 0.4
+# Using SpecMake
 
 Install from a checkout in a virtual environment with Python 3.11 or newer. Python 3.10 needs tomli, declared in the package metadata. From the framework root run `python -m pip install .`. For an uninstalled checkout, substitute `python /path/to/SpecMake/implementations/python/specmake.py` for `specmake`. Commands default to the current directory. Use `specmake --project PATH check` to select another root.
 
@@ -44,6 +44,44 @@ Run the project's own tests separately. Impact is conservative over recorded edg
 Both use the same installed framework. Each pins the tested revision in requirements-dev.txt. Run the commands in each README from its root.
 
 See [engineering obligations](ISSUES.md) for issue intake, offline queries, optional GitHub access and resolution receipts.
+
+## Ask questions about a project
+
+Use [`$specmake-explore`](.agents/skills/specmake-explore/SKILL.md) with an agent that can read the checkout and run local commands. In this repository the procedure is already present. An agent that supports repository instructions can also use it for an ordinary question.
+
+> $specmake-explore Which tests support FR-15? Show the evidence and any limitations.
+
+> $specmake-explore What could be affected if BR-01 changed? Distinguish direct consumers from transitive ones.
+
+> $specmake-explore Compare HEAD with the working files. Which validation results are stale?
+
+The procedure uses the CLI to obtain facts. The agent explains them and cites the evidence. SpecMake does not require an API key, bundle a model or send the index to a model. Your chosen agent may transmit its context to its provider. Use only a project and agent authorized for that data. The instructions guide the agent, and tool permissions determine what it can do.
+
+### Enable in another checkout
+
+Install SpecMake 0.10 or later in the project's environment. From the directory containing specmake.toml run `specmake agents init` for the first installation. For an existing managed pack inspect `specmake agents check` and use `specmake agents sync` to install the new procedure. Review changes under .agents/skills and the workspace's metadata/provenance/agents.json. Do not copy the framework's own contract IDs into the project. Local edits to a managed procedure block replacement. Reload the agent's repository context if needed. If the agent does not discover skills automatically, ask it to follow .agents/skills/specmake-explore/SKILL.md.
+
+These setup commands write files. Ordinary questions refresh only disposable local indexes. Use the same CLI directly without a model.
+
+```sh
+specmake graph find "vocabulary"
+specmake graph brief FR-15 --depth 2 --limit 10
+specmake graph brief FR-15 --target python --relation verifies --at HEAD
+specmake graph why SUITE-01 FR-15 --at HEAD
+```
+
+The last two commands in SpecMake show the accepted profile-regression link from SUITE-01 to FR-15. The link identifies the test declaration. Inspect its actual assertions and recorded review before concluding which invalid profiles it covers.
+
+### Interpret the evidence
+
+- `find` matches a literal substring, ignoring case. It searches IDs, titles, paths and indexed project text. It returns matching IDs, matched fields and locations. A code symbol requires an indexed source or a configured provider.
+- `brief` starts with accepted relationships, one hop and 20 paths per direction. Each path is a shortest sequence of edge IDs. The edges retain their stored consumer-to-prerequisite direction during reverse traversal. Use `--standing proposed` to inspect suggestions separately.
+- A depth limit that hides paths or a result cap makes the answer partial. Increase depth, narrow the relation or follow a specific pair with `graph why`. A complete result is scoped to the index and selected filters.
+- Validator subjects are the visible members of their recorded dependency scope. They need not be explicitly asserted by a test. Review status and unresolved obligations are independent of a passing run. `graph gaps` supplies the underlying questions and examples.
+
+For example, in the Greenfield ledger, `specmake graph brief SRC-01 --depth 4` reaches BR-01 through FM-01 and shows the reviewed FR-01. In Brownfield the same question shows a passing unit receipt alongside three open decisions on balance, types and empty entries. A passing test does not decide the one-cent case. The trials used temporary copies of the example projects. Their pinned framework versions may predate these commands.
+
+The [public trace](https://habbler.github.io/SpecMake/trace.html) is a separate, filtered publication. A local brief can contain private paths, titles, diagnostics and test names. Do not publish it as a public export.
 
 ## Agent-assisted development
 
@@ -127,4 +165,4 @@ The digest covers the requirement mapping, the requirement and acceptance clause
 
 ## Semantic graph
 
-See the [0.9 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.
+See the [0.10 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.

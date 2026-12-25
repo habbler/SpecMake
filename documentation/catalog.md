@@ -27,6 +27,7 @@ Generated from identified sections. Edit the sources.
 | AC-21 | [Revalidation boundaries](../tests/abstract/semantic-index.md) | FR-23, INV-06, INV-07, INV-13 |
 | AC-22 | [Protected repair](../tests/abstract/semantic-index.md) | FR-24, INV-10, INV-11 |
 | AC-23 | [M0 design review](../tests/abstract/semantic-index.md) | BR-05, BR-06, EX-01, EX-02, EX-03, EX-04 |
+| AC-24 | [Answer without altering the project](../tests/abstract/questions.md) | AC-12, AC-16, FR-25 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -51,6 +52,7 @@ Generated from identified sections. Edit the sources.
 | ADR-22 | [Evaluate named observations in dependency order](../architecture/decisions/semantic-release.md) | AC-17, FM-07, FR-19 |
 | ADR-23 | [Incremental projection and recovery](../architecture/decisions/semantic-release.md) | AC-18, ADR-06, FR-07, FR-20, NFR-01 |
 | ADR-24 | [Scope-aware Python observations](../architecture/decisions/semantic-release.md) | AC-19, ADR-20, ARCH-07, FR-21 |
+| ADR-25 | [Use the existing query engine for agent questions](../architecture/decisions/agent-exploration.md) | AC-24, FR-22, FR-25 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -104,6 +106,7 @@ Generated from identified sections. Edit the sources.
 | FR-22 | [Inspect one revision offline](../specifications/functional/exploration.md) | FR-08, FR-18, UC-02, UC-05, UC-09, UC-11, UC-14, UC-15 |
 | FR-23 | [Revalidate and justify each cutoff](../specifications/functional/change-management.md) | FR-06, FR-12, FR-19, FR-20, UC-01, UC-05, UC-08, UC-09, UC-12 |
 | FR-24 | [Bound a repair by affected claims](../specifications/functional/change-management.md) | FR-04, FR-05, FR-13, FR-23, UC-01, UC-08, UC-12 |
+| FR-25 | [Answer questions from scoped evidence](../specifications/functional/questions.md) | FR-12, FR-14, FR-18, FR-19, FR-21 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -152,6 +155,7 @@ Generated from identified sections. Edit the sources.
 | PROC-13 | [request-decision](../.agents/skills/request-decision/SKILL.md) | SK-13 |
 | PROC-14 | [reconcile-issues](../.agents/skills/reconcile-issues/SKILL.md) | SK-14 |
 | PROC-15 | [prepare-pull-request](../.agents/skills/prepare-pull-request/SKILL.md) | SK-15 |
+| PROC-16 | [specmake-explore](../.agents/skills/specmake-explore/SKILL.md) | SK-16 |
 | RULE-01 | [Independent evidence](../rules/validators/evidence.md) | FR-06 |
 | RULE-02 | [From intent to patches](../rules/transformations/refinement.md) | FR-04 |
 | RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
@@ -172,6 +176,7 @@ Generated from identified sections. Edit the sources.
 | SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
 | SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
 | SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
+| SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FR-18, FR-19, FR-21, FR-25, RULE-03 |
 | UC-01 | [What changes with a rule?](../specifications/business/semantic-dependencies.md) | BR-05 |
 | UC-02 | [Why does this line exist?](../specifications/business/semantic-dependencies.md) | BR-06 |
 | UC-03 | [Which requirements lack an implementation?](../specifications/business/semantic-dependencies.md) | BR-05 |

@@ -6,7 +6,7 @@ import sqlite3
 import sys
 
 if __package__:
-    from . import reads, revisions, incremental
+    from . import reads, revisions, incremental, brief
     from . import (
         project,
         outputs,
@@ -19,7 +19,7 @@ if __package__:
     )
     from .vocabulary import check
 else:
-    import reads, revisions, incremental
+    import reads, revisions, incremental, brief
     import project, outputs, vocabulary, regions, python_facts, explorer, observations, development
     from vocabulary import check
 
@@ -379,13 +379,18 @@ def collect(root, index, args, ref, action):
         return {}, schema, {}
     locations = {}
     groups = {}
-    rows = index(root, locations=locations, interventions=groups)
+    texts = {} if action == "find" else None
+    rows = index(root, locations=locations, interventions=groups, texts=texts)
     stats = {}
     graph = snapshot(root, rows, cold=args.cold, audit=args.audit, locations=locations, stats=stats)
     if getattr(args, "stats", False):
         print(
             canonical(dict(revision=ref, generation=graph["generation"], **stats)), file=sys.stderr
         )
+    if action == "find":
+        graph["search_texts"] = texts
+    if action == "brief":
+        graph["brief_evidence"] = development.assess(root, rows, groups)
     if action in ("snapshot", "changes", "assess", "explore"):
         assessment = development.assess(root, rows, groups)
         graph["evidence"] = incremental.evidence(assessment, groups)
@@ -404,23 +409,42 @@ def run(root, index, args):
     check(not args.destination or action == "why", "unexpected destination")
     check(not args.reverse or action == "why", "--reverse requires why")
     check(not args.stats or action == "snapshot", "--stats requires snapshot")
-    tracing = action in ("impact", "explain", "why")
+    check(
+        args.limit is None or (action in ("find", "brief") and args.limit > 0),
+        "--limit requires find or brief and a positive count",
+    )
+    tracing = action in ("impact", "explain", "why", "brief")
     check(
         tracing or (not args.relation and args.depth is None and args.standing == "accepted"),
-        "relation, depth and standing filters require impact, explain or why",
+        "relation, depth and standing filters require impact, explain, why or brief",
     )
     check(
         not args.target or tracing or action in ("gaps", "changes", "reads"),
         "unsupported target filter",
     )
     check(
-        not args.text or tracing or action == "changes", "text output requires a trace or changes"
+        not args.text or action in ("impact", "explain", "why", "changes"),
+        "text output requires a trace or changes",
     )
     graph, schema, groups = capture(root, index, args, args.at, action)
     if action == "schema":
         print(canonical(schema))
         return
-    if action == "python":
+    if action == "find":
+        result = brief.find(graph, key, args.limit or 20)
+    elif action == "brief":
+        check(set(args.relation) <= schema["relations"].keys(), "unknown relation")
+        result = brief.summarize(
+            graph,
+            key,
+            query,
+            depth=args.depth,
+            relations=args.relation,
+            standing=args.standing,
+            target=args.target,
+            limit=args.limit or 20,
+        )
+    elif action == "python":
         check("python" in graph, "configure python paths in metadata/semantic.json")
         result = dict(graph["python"])
         if key is not None:

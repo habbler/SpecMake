@@ -1,58 +1,62 @@
 {
   "FR-07": {
-    "inputs": "5718b06f63863ad56065a7292a82a47ea971e64a67730a93c872b8ccff573def",
-    "reason": "Branch, merge, duplicate and shallow reconstruction cases still agree. Repairing a syntax error also recovered the same reviewed graph from cold storage."
+    "inputs": "29a0fd2a73bdf586db96607020fde1694f3b861fc783940f5a6023ac921207a5",
+    "reason": "The branch, merge and cache deletion cases preserve evidence. Historical question lookup returned the committed path after a working rename."
   },
   "FR-09": {
-    "inputs": "a1039574b44459bbbeac4247db776a4ce32119bdaa66517c6cd97eef79797bd6",
-    "reason": "Installed 0.9 scanned both project roots with only opt-in sidecars. Project initialization, adoption and path confinement tests passed."
+    "inputs": "0b707ce4f063767dc2113895c5b68f917cbaae8e0df90d3d5d4400c28e60251f",
+    "reason": "Installed 0.10 operated from two independent ledger roots. New project, in-place adoption and path confinement remain covered."
   },
   "FR-10": {
-    "inputs": "a7d36651b4ff3f10fdca6936c5d555c8a7fd2e5889a0d31903ee547a638e75bc",
-    "reason": "Extraction adds proposals without changing offline group state. Blocker, reconciliation and single-publication fixtures still constrain tracker operations."
+    "inputs": "2bd1c32a575a032f7b9d82127e9696f8d9acec8068a1e0a7fa1bf400098ed9c7",
+    "reason": "The Brownfield brief retained three unresolved decisions alongside a passing check. Blocker, reconciliation and duplicate-publication cases retain tracker boundaries."
   },
   "FR-11": {
-    "inputs": "e63085b204a2462c7765283cc99504aab2761eeff9fb53a2600dcc62dab4bb5b",
-    "reason": "The 83-test record alone left M7 awaiting review. Missing, stale, blocked and released claim tests retain the shared status rules."
+    "inputs": "823375aadea2888166415852f2c5a30426a4262c22dbc14f1513fdf4f7f509df",
+    "reason": "Deferral leaves gate counts unchanged and cannot suppress a pending review. Invalid milestone names are rejected and reports use the same assessment."
   },
   "FR-12": {
-    "inputs": "747c97cfa6b07b7619396916070b897b2e9a45d46ee6743120e02efbd607988a",
-    "reason": "New import and call suggestions confer no validation authority. Counterexample, stale prerequisite, input race and unavailable check fixtures still prevent invalid approvals."
+    "inputs": "7169c470b3b26512c6d116f0a12eb6b39d84ef1790c547bb508de4e19ad85851",
+    "reason": "Brief displays validator closure and detects stale upstream evidence without executing a checker. Counterexample, unavailable check and input race safeguards remain covered."
   },
   "FR-13": {
-    "inputs": "24be17cf3e88d6d98a5737149a23d20bca92edbfe08cd4003264b8d32d3bca82",
-    "reason": "Tracked inputs matched byte for byte after extraction. Mixed ownership, concurrent edits and rollback remain independently tested."
+    "inputs": "d5e3b74417d536caf679f929ad2a7efda8a09b41a58d27c0ca8b0898fa49fe0a",
+    "reason": "The expanded workflow pack uses the guarded batch. Edited procedures survive a failed sync and mixed output, concurrent edits and rollback tests pass."
   },
   "FR-14": {
-    "inputs": "6357a8c689a50735e6d3676681119c250446e468c152ecf07af59b7d79849a47",
-    "reason": "The agent pack fixture retains project guidance. Syncing a temporary Brownfield copy restored a current check with the installed command."
+    "inputs": "ad93e5910aa87ff870f5361289d09d41b0fbce74e54082ea360a5140f611fa74",
+    "reason": "The wheel installed all sixteen procedures in disposable projects. The exploration procedure shares its native source, respects project guidance and detects local edits."
   },
   "FR-15": {
-    "inputs": "15abbae3ec377b1821abca3ca001ecdf6cafefaf50276777349500bd7a3e4903",
-    "reason": "The new imports candidate has Implementation and Module endpoints. The profile test exercises the extended registry and rejects invalid imports before publication."
+    "inputs": "158dce5e0bd4dbf2d518446c4f96ef9cb0c292c06da29a6111b842eced5d5f7d",
+    "reason": "Question commands use the same validated profile. Collision, endpoint and unsupported version cases continue to prevent invalid graph publication."
   },
   "FR-16": {
-    "inputs": "ba8b2d07ad57d924a523448564385d91bd0501852a3b649c353df7b4ae97b477",
-    "reason": "Legacy pairs, parallel edges and dispositions survive round trips. A shadowing parameter leaves the reviewed call visible with a stale extraction gap."
+    "inputs": "915662f0f68e6f4f61d9b637251e2329ad4cdc37f125633ed3b90b43d13e2c7c",
+    "reason": "The compact witness retains edge IDs, direction, selector, origin, target and standing. Round trips and relinking still distinguish reviewed and proposed links."
   },
   "FR-17": {
-    "inputs": "77c0a99ca2d726b2f05abd2e2b38730bb83a40f7946379c9b54d3b1a4bcfd196",
-    "reason": "External move, ambiguity and split fixtures still pass. New provider offsets also match hand-labelled byte ranges across CRLF and non-ASCII text."
+    "inputs": "bdf23ead568517fd7287658675f40578bb3799fc436285d877ba42acdbfc4dbf",
+    "reason": "A brief cites selected locations without copying anchors. External ambiguity, split lineage and multi-region recovery retain identity constraints."
   },
   "FR-18": {
-    "inputs": "f94d18cbe235e253b36548b3dbde93d1e9711b7ceb3c462830ce27a3b3b9e32c",
-    "reason": "Scoped impact returned three direct Brownfield callers plus a separate transitive caller. Historical, depth and filtered absence tests retain their distinctions."
+    "inputs": "25de92e945d49345a90182e54ea89c876067a6703da3d9a55423c22529aee671",
+    "reason": "Both brief directions agree with the existing queries. Depth, truncation, revision and target tests distinguish absence from incomplete traversal."
   },
   "FR-19": {
-    "inputs": "ee043fc9f273acc0b78c2b62a8a1798da85b545591369fd06b176fe01bcb806f",
-    "reason": "Changed function syntax retains signature observations. Conditional replacement, first collection member and unknown cases still distinguish selective advisory invalidation."
+    "inputs": "eeb4f4fae458f034c8edc1ca0d61f031feffb6c6130a96780dd47511eff0bbd2",
+    "reason": "The brief carries the observed selector. Branch replacement, first collection member, signature, version and location cases retain conservative comparison."
   },
   "FR-20": {
-    "inputs": "143aa440d2dc0014b39aa8ad5a955a33a15312653cd378611b243fa9d693d4fb",
-    "reason": "Warm and cold snapshots match for both ledgers with the new provider. Diamond, branch and integrity replays preserve incoming edges and last complete projections."
+    "inputs": "122dd184c70a7bdeb1bdabd023479d4e07e21070fa481aac699f51da66b895d2",
+    "reason": "Search text and assessment are attached after projection. The cold and warm replays still agree on plans, merged evidence and incoming caller links."
   },
   "FR-21": {
-    "inputs": "96d40c111ebe9d84e67aeba6cabf49ddfc4ed03daca6e154a11a1ae6fc75d271",
-    "reason": "AC-19 verified sentinel absence, unchanged inputs, labelled spans and syntax recovery. Ordered imports, shadowed parameters, late-bound closures and dynamic receivers have distinct outcomes. Pinned SpecD replay reproduced the incremental omissions. Runtime dispatch stays unresolved."
+    "inputs": "a24085667fd4149ed812a2a5488b34951c43284f66ed556528ef64ff39afd772",
+    "reason": "The procedure identifies proposals and checks unresolved calls separately. Sentinel, rebinding, span, deferred dispatch and parse recovery cases retain the advisory boundary."
+  },
+  "FR-25": {
+    "inputs": "12a40999cca7bb8f6c513f6a27072104affc3e41977bd2f5f2e902e111a8f301",
+    "reason": "Scoped paths agree with both graph queries. The two ledger trials distinguish reviewed evidence from open decisions. Truncation, historical paths, stale receipts and no tracked edits were checked. Model compliance remains outside the executable guarantee."
   }
 }

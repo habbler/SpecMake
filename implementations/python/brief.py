@@ -1,0 +1,126 @@
+"""Bounded, local evidence for a question. Graph traversal stays in semantic.query."""
+
+from collections import Counter
+
+if __package__:
+    from .vocabulary import check
+else:
+    from vocabulary import check
+
+
+def describe(node):
+    item = {k: node[k] for k in ("kind", "title", "resolution") if k in node}
+    locations = [node.get("location")] + [r.get("selected") for r in node.get("regions", [])]
+    item["locations"] = [
+        {k: loc[k] for k in ("path", "line", "start", "end") if k in loc}
+        for loc in locations
+        if loc
+    ]
+    return item
+
+
+def find(graph, words, limit):
+    check(words and words.strip(), "supply an ID or title fragment")
+    term = words.casefold().strip()
+    hits = []
+    for key, node in graph["nodes"].items():
+        fields = [
+            ("exact ID", key if key.casefold() == term else ""),
+            ("ID", key),
+            ("title", node.get("title", "")),
+            ("path", node.get("path", node.get("location", {}).get("path", ""))),
+            ("content", graph["search_texts"].get(key, "")),
+        ]
+        for rank, (label, value) in enumerate(fields):
+            if term in value.casefold():
+                hits.append((rank, key, label))
+                break
+    hits.sort()
+    return dict(
+        matches={
+            k: dict(describe(graph["nodes"][k]), matched=field) for _, k, field in hits[:limit]
+        },
+        omitted=max(0, len(hits) - limit),
+        generation=graph["generation"],
+        diagnostics=len(graph["diagnostics"]),
+        scope="IDs, titles, paths and indexed project text",
+    )
+
+
+def summarize(graph, key, query, *, depth, relations, standing, target, limit):
+    depth = 1 if depth is None else depth
+    visible = {key}
+    witnesses = {}
+    directions = {}
+    reasons = set()
+    for name in ("prerequisites", "impact"):
+        trace = query(
+            graph,
+            key,
+            reverse=name == "impact",
+            depth=depth,
+            relations=relations,
+            standing=standing,
+            target=target,
+        )
+        paths = trace["paths"]
+        # A breadth-first prefix includes every intermediate vertex of a retained path.
+        ids = [k for k in paths if k != key][:limit]
+        visible.update(ids)
+        omitted = len(paths) - 1 - len(ids)
+        if omitted:
+            reasons.add("result limit")
+        reasons.update(trace["reasons"])
+        hidden = Counter(i["reason"] for items in trace["excluded"].values() for i in items)
+        directions[name] = dict(
+            paths={k: paths[k] for k in ids}, omitted=omitted, excluded=dict(hidden)
+        )
+        for k in ids:
+            for eid in paths[k]:
+                e = trace["witnesses"][eid]
+                witnesses[eid] = {
+                    f: e[f]
+                    for f in ("source", "relation", "target", "property", "origin", "standing")
+                }
+                witnesses[eid]["scope"] = e["context"].get("target", "*")
+    evidence = graph["brief_evidence"]
+    nodes = {k: describe(graph["nodes"][k]) for k in sorted(visible)}
+    for k, item in nodes.items():
+        req = evidence["requirements"].get(k)
+        if req:
+            item["requirement"] = {
+                f: req[f] for f in ("stage", "evidence", "review", "cases", "tests")
+            }
+    obligations = {}
+    for oid, g in evidence["work"].items():
+        linked = sorted(visible.intersection(g["depends"]))
+        if linked and (not target or not g["targets"] or target in g["targets"]):
+            obligations[oid] = dict(
+                state=g["state"], linked=linked, targets=g["targets"], title=g["title"]
+            )
+    validators = {}
+    for name, scope in evidence["validator_subjects"].items():
+        subjects = sorted(visible.intersection(scope))
+        if subjects:
+            validators[name] = dict(state=evidence["validators"][name], subjects=subjects)
+    if graph["generation"] == "partial":
+        reasons.add("partial generation")
+    limits = sorted(reasons)
+    return dict(
+        seed=key,
+        scope=dict(
+            depth=depth,
+            limit_per_direction=limit,
+            relations=relations,
+            standing=standing,
+            target=target,
+        ),
+        nodes=nodes,
+        edges=witnesses,
+        **directions,
+        obligations=obligations,
+        validators=validators,
+        status="partial" if limits else "complete",
+        reasons=limits[:limit],
+        omitted_reasons=max(0, len(limits) - limit),
+    )

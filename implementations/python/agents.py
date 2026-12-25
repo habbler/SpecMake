@@ -1,4 +1,5 @@
 """Install portable SpecMake procedures without replacing project guidance."""
+
 import json
 from pathlib import Path
 
@@ -30,11 +31,8 @@ def run(root, operation):
         raise ValueError("run agents init first")
     batch = outputs.Batch()
     hashes = {}
-    for key, (description, procedure) in pack["workflows"].items():
-        name = "specmake-" + key
+    for name, raw in procedures(pack, advice, language, config):
         path = project.local(root, f".agents/skills/{name}/SKILL.md")
-        raw = (f"---\nname: {name}\ndescription: {description}\n---\n\n"
-               f"{pack['common']}\n\n{advice}\n\n{procedure}\n").encode()
         before = outputs.read(path)
         edited = before is not None and prior.get(name) != outputs.sha(before)
         batch.add(path, raw, before, edited)
@@ -49,3 +47,21 @@ def run(root, operation):
     batch.apply()
     print(len(hashes), "workflows current")
     return 0
+
+
+def procedures(pack, advice, language, config):
+    """Use one source for the native and installed exploration workflow."""
+    for key, (description, procedure) in pack["workflows"].items():
+        name = "specmake-" + key
+        raw = (
+            f"---\nname: {name}\ndescription: {description}\n---\n\n"
+            f"{pack['common']}\n\n{advice}\n\n{procedure}\n"
+        ).encode()
+        yield name, raw
+    source = Path(__file__).with_name("exploration") / "SKILL.md"
+    if not source.exists():
+        source = Path(__file__).resolve().parents[2] / ".agents/skills/specmake-explore/SKILL.md"
+    context = f"Project profile is {language}."
+    if config:
+        context += f" Read local guidance in {config}."
+    yield "specmake-explore", (source.read_text("utf8") + "\n" + context + "\n").encode()

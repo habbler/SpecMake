@@ -109,3 +109,16 @@ class Development(unittest.TestCase):
         self.assertEqual(self.assess()["requirements"]["FR-01"]["stage"], "review required")
         self.source.write_text(self.source.read_text() + "## FR-02 New\n")
         self.assertEqual(self.assess()["requirements"]["FR-02"]["stage"], "unmapped")
+
+    def test_deferred(self):
+        path = self.meta / "development.json"
+        self.config["deferred_milestones"] = ["Start"]
+        path.write_text(json.dumps(self.config))
+        self.assertEqual(self.assess()["milestones"][0][1], "review required")
+        self.config["requirements"]["FR-01"][0] = "in progress"
+        path.write_text(json.dumps(self.config))
+        self.assertEqual(self.assess()["milestones"][0][1:3], ["deferred", "0/1"])
+        self.config["deferred_milestones"] = ["Typo"]
+        path.write_text(json.dumps(self.config))
+        with self.assertRaisesRegex(ValueError, "unknown deferred"):
+            self.assess()

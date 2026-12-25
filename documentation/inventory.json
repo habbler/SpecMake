@@ -107,7 +107,7 @@
     "depends": [
       "FR-14"
     ],
-    "digest": "c8ed0575dcb49389040708e8e254c88b201305254481ca13d3312b4bbbe29f75",
+    "digest": "abb659a77469db92545fae177f703995c32b8ac64c4699b2890d32b71da77423",
     "id": "AC-12",
     "path": "tests/abstract/acceptance.md",
     "title": "Reusable workflows"
@@ -234,6 +234,17 @@
     "id": "AC-23",
     "path": "tests/abstract/semantic-index.md",
     "title": "M0 design review"
+  },
+  {
+    "depends": [
+      "AC-12",
+      "AC-16",
+      "FR-25"
+    ],
+    "digest": "fd7d043bc0fbdb8f777805dec6dd9a745abd4fc8ffd55c6cb752d501164407b4",
+    "id": "AC-24",
+    "path": "tests/abstract/questions.md",
+    "title": "Answer without altering the project"
   },
   {
     "depends": [
@@ -484,6 +495,17 @@
     "id": "ADR-24",
     "path": "architecture/decisions/semantic-release.md",
     "title": "Scope-aware Python observations"
+  },
+  {
+    "depends": [
+      "AC-24",
+      "FR-22",
+      "FR-25"
+    ],
+    "digest": "df935470e2cf2af85f6de0720faa6d97cf27f105dea356fc576adb7aac3861a6",
+    "id": "ADR-25",
+    "path": "architecture/decisions/agent-exploration.md",
+    "title": "Use the existing query engine for agent questions"
   },
   {
     "depends": [
@@ -1060,6 +1082,19 @@
   },
   {
     "depends": [
+      "FR-12",
+      "FR-14",
+      "FR-18",
+      "FR-19",
+      "FR-21"
+    ],
+    "digest": "97c795fc540960bfe72c00500ce480b50bd75ab0be03a2e7bd6f287c086c9727",
+    "id": "FR-25",
+    "path": "specifications/functional/questions.md",
+    "title": "Answer questions from scoped evidence"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -1536,6 +1571,15 @@
   },
   {
     "depends": [
+      "SK-16"
+    ],
+    "digest": "438eef22b8727bfa666c4d953611babd46d705bb8874cc976081fe43212e5da4",
+    "id": "PROC-16",
+    "path": ".agents/skills/specmake-explore/SKILL.md",
+    "title": "specmake-explore"
+  },
+  {
+    "depends": [
       "FR-06"
     ],
     "digest": "c8ff651bf7b6001b3cdac4b3ccb2a800dffacd0cfd08987731d2af093cd6d9af",
@@ -1768,6 +1812,20 @@
     "id": "SK-15",
     "path": ".agents/skills/prepare-pull-request/contract.json",
     "title": "prepare-pull-request contract"
+  },
+  {
+    "depends": [
+      "AC-24",
+      "FR-18",
+      "FR-19",
+      "FR-21",
+      "FR-25",
+      "RULE-03"
+    ],
+    "digest": "e15fd37660124432da184efe4a97c278c5406258110c13db0f8ed06081bbfc91",
+    "id": "SK-16",
+    "path": ".agents/skills/specmake-explore/contract.json",
+    "title": "specmake-explore contract"
   },
   {
     "depends": [

@@ -1,6 +1,10 @@
-# SpecMake 0.9 · Trace an engineering decision
+# SpecMake 0.10 · Trace an engineering decision
 
 Start with the [public example](https://habbler.github.io/SpecMake/trace.html). Follow FR-15 to the implementation and test declarations. The project keeps those two bindings in [metadata/semantic.json](../metadata/semantic.json). Neither Python file needs an annotation.
+
+## Ask an agent
+
+Use [the exploration workflow](../USING.md#ask-questions-about-a-project) for a cited answer. Start with `specmake graph find "keyword"` to identify a subject. Then `specmake graph brief ID` returns bounded paths in both directions, relevant evidence and related obligations. These local commands do not change the public export.
 
 ## Run the example
 

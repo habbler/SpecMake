@@ -8,7 +8,13 @@ A Make-like system for keeping requirements, formal specifications, implementati
 
 **0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. General repair, proof checking and model-assisted generation remain design goals.
 
-## Semantic index · 0.9
+## Ask SpecMake a question
+
+> $specmake-explore Which tests support FR-15, and what remains unverified?
+
+The [read-only workflow](.agents/skills/specmake-explore/SKILL.md) uses local graph queries to cite paths, source locations and evidence. Try `specmake graph find vocabulary` and `specmake graph brief FR-15` directly. [Setup and examples](USING.md#ask-questions-about-a-project).
+
+## Semantic index · 0.10
 
 [Design and roadmap](development/semantic-index.md) · [Read the worked histories](tests/abstract/worked-examples.md) · [Inspect the vocabulary](ontology/semantic-index.json)
 
@@ -62,7 +68,7 @@ Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.
 
 ## Agent-assisted development
 
-[AGENTS.md](AGENTS.md) defines project conventions. The [fifteen repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review, traceability and issue workflows. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.
+[AGENTS.md](AGENTS.md) defines project conventions. The [sixteen repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review, traceability and issue workflows. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.
 
 ## GitHub Pages
 

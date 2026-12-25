@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "specmake"
-version = "0.9.0"
+version = "0.10.0"
 requires-python = ">=3.10"
 dependencies = ["tomli>=2; python_version < '3.11'"]
 description = "Index project specifications and trace their relationships to implementation artifacts"
@@ -14,9 +14,10 @@ readme = "README.md"
 specmake = "specmake.specmake:main"
 
 [tool.setuptools]
-packages = ["specmake", "specmake.ontology"]
-package-dir = {specmake = "implementations/python", "specmake.ontology" = "ontology"}
+packages = ["specmake", "specmake.ontology", "specmake.exploration"]
+package-dir = {specmake = "implementations/python", "specmake.ontology" = "ontology", "specmake.exploration" = ".agents/skills/specmake-explore"}
 
 [tool.setuptools.package-data]
 specmake = ["handbook.html", "workflows.json"]
 "specmake.ontology" = ["semantic-index.json"]
+"specmake.exploration" = ["SKILL.md"]

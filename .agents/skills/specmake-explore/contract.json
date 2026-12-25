@@ -1,0 +1,10 @@
+{
+  "id": "SK-16",
+  "name": "specmake-explore",
+  "version": 1,
+  "requires": ["RULE-03", "FR-25", "FR-18", "FR-19", "FR-21", "AC-24"],
+  "inputs": ["project question", "artifact or search terms", "revision and filters"],
+  "outputs": ["answer with source and edge references", "limits and open decisions"],
+  "validators": ["identity and revision", "query parity", "evidence freshness", "no tracked changes"],
+  "preserves": ["source files", "review and execution receipts", "uncertainty", "publication boundary"]
+}

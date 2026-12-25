@@ -135,6 +135,11 @@ def assess(root, rows, groups):
                                  cases=cases, tests=tests, evidence=evidence, related=related,
                                  review=decision, token=token, subjects=subjects, ready=ready)
     milestones = []
+    deferred = config.get("deferred_milestones", [])
+    if not isinstance(deferred, list) or not all(isinstance(t, str) for t in deferred):
+        raise ValueError("deferred_milestones must list milestone titles")
+    if set(deferred) - {m[0] for m in config.get("milestones", [])}:
+        raise ValueError("unknown deferred milestone")
     for title, exit_test, work, criteria in config.get("milestones", []):
         states = [groups[k]["state"] for k in work]
         done = sum(s == "resolved" for s in states) + sum(
@@ -144,9 +149,12 @@ def assess(root, rows, groups):
                  else "review required" if any(requirements[k]["stage"] == "review required" for k in criteria)
                  else "in progress" if done or any(r["stage"] == "in progress" and
                  set(r["related"]).intersection(work) for r in requirements.values()) else "planned")
+        if title in deferred and state in ("planned", "in progress"):
+            state = "deferred"
         milestones.append([title, state, f"{done}/{total}", exit_test, work + criteria])
     decisions = {k: v for k, v in config.get("decisions", {}).items() if groups[k]["state"] != "resolved"}
-    return dict(validators={n: c["state"] for n, c in checks.items()}, name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
+    return dict(validator_subjects={n: sorted(c["scope"]) for n,c in checks.items()},
+                validators={n: c["state"] for n, c in checks.items()}, name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
                 work=groups, milestones=milestones, decisions=decisions, history=config.get("history", {}),
                 suite=("missing" if not record else "stale" if not current else record["result"]),
                 passes=len(passed), paths={k: v["path"] for k, v in ids.items()})
