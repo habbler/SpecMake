@@ -42,6 +42,8 @@ Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.
 
 ## Design lineage
 
+[Compare SpecMake with related projects](documentation/related-projects.md), including Drasil, SpecD and StrictDoc, and see the proposed Greenfield ledger experiment.
+
 [Build Systems à la Carte](https://simon.peytonjones.org/assets/pdfs/build-systems-original.pdf) and [Shake](https://shakebuild.com/) inform the scheduler. [Salsa](https://github.com/salsa-rs/salsa) and [PIE](https://www.pl.informatik.uni-mainz.de/files/2019/04/pie-design.pdf) motivate tracked reads and persistent execution. [Model synchronization](https://arxiv.org/abs/2005.14510) motivates preserving existing decisions. [W3C Web Annotation](https://www.w3.org/TR/annotation-model/#text-quote-selector) informs textual anchoring. Compare [SpecD](https://github.com/specd-sdd/SpecD) for specification impact analysis.
 
 ## Agent-assisted development
