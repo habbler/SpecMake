@@ -19,3 +19,7 @@ Clone a target with a distinct destination. Change persistence on the clone. Con
 ## AC-05 Bootstrap reports
 
 With a clean checkout, check both generated reports without changing Git. A body-only edit changes the inventory digest and leaves the title projection alone. A title edit changes both. A dangling link, duplicate ID or edited report fails the check. Adding a report definition creates a new output on build. Removing its definition leaves the old output for review.
+
+## AC-06 Public handbook
+
+Render the handbook twice from the same checkout and compare bytes. Verify all IDs have unique destinations and every internal link resolves. Edit a clause body and check the new text is visible and HTML escaped. Change only the worked example and expect the page and receipt to change. Reject a Pages destination outside docs/index.html. Confirm that a local preview works offline.

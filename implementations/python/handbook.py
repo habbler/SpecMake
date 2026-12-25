@@ -1,0 +1,90 @@
+"""Static handbook for SpecMake. Only the trusted template supplies HTML."""
+from collections import defaultdict
+from html import escape
+import json
+from pathlib import Path
+import re
+from string import Template
+from urllib.parse import quote
+
+CHAPTERS = {
+    "BR": "Product goals", "FR": "Functional requirements",
+    "FM": "Formal model", "ARCH": "Architecture",
+    "ADR": "Design decisions", "RULE": "Rules and evidence",
+    "AC": "Acceptance scenarios", "PROC": "Agent procedures", "SK": "Skill contracts",
+}
+
+
+def inline(text):
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", escape(text))
+
+
+def blocks(text):
+    """Render the paragraph, table, code and ordered list subset used here."""
+    for block in text.strip("\n").split("\n\n"):
+        lines = block.splitlines()
+        if not lines:
+            continue
+        if block.startswith("    "):
+            yield "<pre>" + escape("\n".join(line[4:] for line in lines)) + "</pre>"
+        elif block.startswith("|") and len(lines) > 1:
+            yield '<div class="scroll"><table>'
+            for i, line in enumerate(lines):
+                if i == 1 and re.fullmatch(r"[| :\-]+", line):
+                    continue
+                tag = "td" if i else "th"
+                yield "<tr>" + "".join(f"<{tag}>{inline(x.strip())}</{tag}>"
+                                      for x in line.strip("|").split("|")) + "</tr>"
+            yield "</table></div>"
+        elif all(re.match(r"^\d+\. ", line) for line in lines):
+            yield "<ol>" + "".join("<li>" + inline(line.split(". ", 1)[1]) + "</li>"
+                                   for line in lines) + "</ol>"
+        else:
+            yield "<p>" + inline(block) + "</p>"
+
+
+def body(row, raw):
+    if row["path"].endswith("/contract.json"):
+        spec = json.loads(raw)
+        yield f'<p>Contract version {spec["version"]}</p><dl>'
+        for field in ("inputs", "outputs", "validators", "preserves"):
+            yield f'<dt>{field.title()}</dt><dd>{escape(" · ".join(spec[field]))}</dd>'
+        yield "</dl>"
+    elif row["path"].endswith("/SKILL.md"):
+        yield from blocks(raw.split("---", 2)[2].replace("[contract](contract.json)", "contract"))
+    else:
+        yield from blocks(raw.partition("\n")[2])
+
+
+def render_site(root, rows, texts, repo):
+    if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+        raise ValueError("invalid Pages repository")
+    url = "https://github.com/" + repo
+    groups, users = defaultdict(list), defaultdict(list)
+    for row in rows:
+        groups[row["id"].split("-")[0]].append(row)
+        for key in row["depends"]:
+            users[key].append(row["id"])
+    topics, articles = [], []
+    for group in dict.fromkeys([*CHAPTERS, *groups]):
+        if not groups[group]:
+            continue
+        label = CHAPTERS.get(group, group)
+        topics.append(f'<a href="#group-{group}">{label}</a>')
+        articles.append(f'<section id="group-{group}"><h2>{label}</h2>')
+        for row in groups[group]:
+            key = row["id"]
+            src = url + "/blob/main/" + quote(row["path"])
+            articles.append(f'<article id="{key}"><a class="source" href="{src}">Source ↗</a>'
+                            f'<a class="id" href="#{key}">{key}</a><h3>{escape(row["title"])}</h3>')
+            articles.extend(body(row, texts[key]))
+            for caption, ids in (("Depends on", row["depends"]), ("Used by", users[key])):
+                if ids:
+                    links = " ".join(f'<a href="#{k}">{k}</a>' for k in ids)
+                    articles.append(f'<div class="links">{caption} {links}</div>')
+            articles.append("</article>")
+        articles.append("</section>")
+    template = Template(Path(__file__).with_name("handbook.html").read_text("utf8"))
+    example = (root / "examples/posting/README.md").read_text("utf8").partition("\n")[2]
+    return template.substitute(repo=url, topics="\n".join(topics), count=len(rows),
+                               articles="\n".join(articles), example="\n".join(blocks(example))).encode()

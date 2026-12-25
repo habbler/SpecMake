@@ -1,0 +1,5 @@
+{
+  "format": "github-pages",
+  "output": "docs/index.html",
+  "repository": "habbler/SpecMake"
+}

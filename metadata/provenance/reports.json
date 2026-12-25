@@ -1,13 +1,21 @@
 {
   "catalog": {
-    "sha256": "b8b2f0bd789999ded45c8c9de75429a12bb5b01bf9103f167970e7a1713f795d",
+    "sha256": "461aa2e3705f84f0500d27058dc94572d673e03c8aa797bc93c1b2716aa11509",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
+  "github-pages": {
+    "sha256": "0849af205f8927053526b3e47ecf0385344cc6874e17dfee93b69eea007e278a",
+    "target": {
+      "format": "github-pages",
+      "output": "docs/index.html",
+      "repository": "habbler/SpecMake"
+    }
+  },
   "inventory": {
-    "sha256": "300229b07d1a0d507f01e86634bb0b6cb7fca8e7097c44082954fe23fab7caec",
+    "sha256": "413eeeae97d634d31c7802f8dc280cd1b976a4ed5aeef9a4cc438c3af3528e98",
     "target": {
       "format": "json",
       "output": "inventory.json"

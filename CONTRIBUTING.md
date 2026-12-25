@@ -8,7 +8,7 @@ For a new report target copy targets/catalog.json to a new name and choose a uni
 
 | Stage | Deliverable | Exit criterion |
 |---|---|---|
-| 0 · present | Self-index and two reports | AC-05 and the executable bootstrap tests pass from a fresh checkout |
+| 0 · present | Self-index and three reports | AC-05, AC-06 and the executable bootstrap tests pass from a fresh checkout |
 | 1 | Persistent bindings for unmarked text, resolver and conflict UI | AC-01 including ambiguous copies and shallow history |
 | 2 | Tracked projections, query membership, versioned receipts and explanation paths | AC-02 plus equality of warm and cold plans |
 | 3 | Isolated generation, independent validation and bounded repair | AC-03 including concurrent edit rejection |

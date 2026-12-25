@@ -6,6 +6,11 @@ from pathlib import Path
 import re
 import sqlite3
 
+if __package__:
+    from .handbook import render_site
+else:
+    from handbook import render_site
+
 ROOT = Path(__file__).resolve().parents[2]
 HEADING = re.compile(rb"^## ([A-Z]+-[0-9]+) ([^\r\n]+)", re.M)
 
@@ -34,7 +39,7 @@ def region(key, title, path, data, start, end):
             data[end:].decode()[:48], digest(body))
 
 
-def workflows(root, links):
+def workflows(root, links, texts=None):
     """Read the repository's deliberately small, single-line frontmatter subset."""
     for folder in sorted((root / ".agents/skills").glob("*")):
         if not folder.is_dir():
@@ -67,13 +72,15 @@ def workflows(root, links):
             raise ValueError(f"duplicate workflow or manual edge for {key}")
         links[key] = spec["requires"]
         links[proc] = [key]
+        if texts is not None:
+            texts[key], texts[proc] = raw.decode(), instructions.decode()
         yield region(key, f"{name} contract", contract.relative_to(root).as_posix(),
                      raw, 0, len(raw))
         yield region(proc, name, procedure.relative_to(root).as_posix(),
                      instructions, 0, len(instructions))
 
 
-def index(root):
+def index(root, texts=None):
     cache = root / ".build"
     cache.mkdir(exist_ok=True)
     db = sqlite3.connect(cache / "index.sqlite")
@@ -86,14 +93,17 @@ def index(root):
                 start_line, prefix, opening, closing, suffix, digest)""")
             for folder in ("specifications", "architecture", "rules", "tests/abstract"):
                 for file in sorted((root / folder).rglob("*.md")):
-                    for row in fragments(file.relative_to(root).as_posix(), file.read_bytes()):
+                    data = file.read_bytes()
+                    for row in fragments(file.relative_to(root).as_posix(), data):
+                        if texts is not None:
+                            texts[row[0]] = data[row[3]:row[4]].decode()
                         try:
                             db.execute("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)", row)
                         except sqlite3.IntegrityError as exc:
                             raise ValueError(f"duplicate ID {row[0]} in {file}") from exc
             links = json.loads((root / "metadata/dependencies/trace.json").read_text("utf8"))
             db.executemany("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                           workflows(root, links))
+                           workflows(root, links, texts))
             rows = db.execute("SELECT id,title,path,digest FROM artifact ORDER BY id").fetchall()
             missing = (set(links) | {v for vs in links.values() for v in vs}) - {r[0] for r in rows}
             if missing:
@@ -122,20 +132,24 @@ def render(fmt, rows):
 
 
 def plan(root):
-    rows = index(root)
+    texts = {}
+    rows = index(root, texts)
     outputs = {}
     receipts = {}
     for file in sorted((root / "targets").glob("*.json")):
         target = json.loads(file.read_text("utf8"))
         name = target["output"]
-        if not re.fullmatch(r"[a-z0-9_-]+\.(md|json)", name) or name in outputs:
+        pages = target["format"] == "github-pages"
+        valid = name == "docs/index.html" if pages else re.fullmatch(r"[a-z0-9_-]+\.(md|json)", name)
+        if not valid or name in outputs:
             raise ValueError(f"invalid or conflicting output {name}")
-        data = render(target["format"], rows)
+        data = (render_site(root, rows, texts, target["repository"]) if pages
+                else render(target["format"], rows))
         outputs[name] = data
         receipts[file.stem] = dict(target=target, sha256=digest(data))
     previous = root / "metadata/provenance/reports.json"
     old = json.loads(previous.read_text("utf8")) if previous.exists() else {}
-    expected = {root / "documentation" / n: data for n, data in outputs.items()}
+    expected = {root / ("" if n == "docs/index.html" else "documentation") / n: data for n, data in outputs.items()}
     for key, receipt in old.items():
         name = receipt["target"]["output"]
         if name not in outputs:

@@ -9,6 +9,7 @@ Generated from identified sections. Edit the sources.
 | AC-03 | [Safe repair](../tests/abstract/acceptance.md) | FR-04, FR-06 |
 | AC-04 | [Target isolation](../tests/abstract/acceptance.md) | FR-05, FR-06 |
 | AC-05 | [Bootstrap reports](../tests/abstract/acceptance.md) | BR-04, FR-08 |
+| AC-06 | [Public handbook](../tests/abstract/acceptance.md) | RULE-04 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
@@ -44,6 +45,7 @@ Generated from identified sections. Edit the sources.
 | RULE-01 | [Independent evidence](../rules/validators/evidence.md) | FR-06 |
 | RULE-02 | [From intent to patches](../rules/transformations/refinement.md) | FR-04 |
 | RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
+| RULE-04 | [GitHub Pages handbook](../rules/generators/reports.md) | BR-04, FR-05, FR-08 |
 | SK-01 | [specify contract](../.agents/skills/specify/contract.json) | BR-01, FR-08, RULE-03 |
 | SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | FM-01, FM-02, FM-03, RULE-03 |
 | SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FR-03, RULE-03 |
@@ -51,6 +53,6 @@ Generated from identified sections. Edit the sources.
 | SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FR-04, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, FR-06, RULE-01, RULE-03 |
 | SK-07 | [verify contract](../.agents/skills/verify/contract.json) | FM-01, FR-07, RULE-01, RULE-03 |
-| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, ARCH-03, FR-05, RULE-03 |
+| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, ARCH-03, FR-05, RULE-03, RULE-04 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, FM-03, RULE-03 |
 | SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FR-01, RULE-03 |

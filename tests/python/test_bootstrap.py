@@ -13,7 +13,7 @@ class Bootstrap(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for folder in (".agents/skills", "metadata", "targets", "specifications", "architecture",
+        for folder in ("docs", "examples/posting", ".agents/skills", "metadata", "targets", "specifications", "architecture",
                        "rules", "tests/abstract", "documentation"):
             shutil.copytree(ROOT / folder, self.root / folder)
         self.source = self.root / "specifications/business/intent.md"
@@ -39,11 +39,11 @@ class Bootstrap(unittest.TestCase):
 
     def test_body(self):
         self.source.write_bytes(self.source.read_bytes() + b"More detail.\n")
-        self.assertEqual(self.changes(), {"inventory.json", "reports.json"})
+        self.assertEqual(self.changes(), {"index.html", "inventory.json", "reports.json"})
 
     def test_title(self):
         self.source.write_bytes(self.source.read_bytes().replace(b"## BR-01 ", b"## BR-01 New "))
-        self.assertEqual(self.changes(), {"inventory.json", "catalog.md", "reports.json"})
+        self.assertEqual(self.changes(), {"index.html", "inventory.json", "catalog.md", "reports.json"})
 
     def test_duplicate(self):
         self.source.write_bytes(self.source.read_bytes() + b"## BR-01 Collision\n")
@@ -72,4 +72,27 @@ class Bootstrap(unittest.TestCase):
         folder = self.root / "targets"
         shutil.copy(folder / "catalog.json", folder / "second.json")
         with self.assertRaisesRegex(ValueError, "conflicting"):
+            plan(self.root)
+
+    def test_handbook(self):
+        import re
+        page = (self.root / "docs/index.html").read_text("utf8")
+        ids = re.findall(r' id="([^"]+)"', page)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all(k in ids for k in re.findall(r'href="#([^"]+)"', page)))
+        self.assertTrue(all(r["id"] in ids for r in index(self.root)))
+        self.source.write_bytes(self.source.read_bytes() + b"<script>bad()</script>\n")
+        expected = plan(self.root)[self.root / "docs/index.html"]
+        self.assertIn(b"&lt;script&gt;bad()", expected)
+        self.assertNotIn(b"<script>bad()", expected)
+
+    def test_handbook_only(self):
+        example = self.root / "examples/posting/README.md"
+        example.write_bytes(example.read_bytes() + b"\nAnother case.\n")
+        self.assertEqual(self.changes(), {"index.html", "reports.json"})
+
+    def test_pages_destination(self):
+        target = self.root / "targets/github-pages.json"
+        target.write_text(json.dumps(dict(format="github-pages", output="../index.html")))
+        with self.assertRaisesRegex(ValueError, "invalid or conflicting"):
             plan(self.root)

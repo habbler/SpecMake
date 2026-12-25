@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpecMake · System handbook</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="#start">Overview</a>
+<a href="#example">A change in practice</a>
+<a href="#try">Run the bootstrap</a>
+<a href="#search">Search the handbook</a>
+<small>Reference</small>
+<a href="#group-BR">Product goals</a>
+<a href="#group-FR">Functional requirements</a>
+<a href="#group-FM">Formal model</a>
+<a href="#group-ARCH">Architecture</a>
+<a href="#group-ADR">Design decisions</a>
+<a href="#group-RULE">Rules and evidence</a>
+<a href="#group-AC">Acceptance scenarios</a>
+<a href="#group-PROC">Agent procedures</a>
+<a href="#group-SK">Skill contracts</a>
+</nav>
+<div>
+<section id="start">
+<small>System handbook</small>
+<h1>What changes when<br>a requirement changes?</h1>
+<p class="lead">SpecMake traces a rule to the code, tests and documentation that depend on it. The goal is to preserve work that still meets the rule and explain every proposed edit.</p>
+<div class="flow">
+<div><strong>01 / Identify</strong>Find the changed clause by its stable ID, even after it moves.</div>
+<div><strong>02 / Trace</strong>Follow dependencies to the parts of each target that consume it.</div>
+<div><strong>03 / Validate</strong>Check existing results before generating a replacement.</div>
+</div>
+<p><strong>Running today.</strong> The Python bootstrap scans this repository, rebuilds a SQLite index and renders a Markdown catalog, a JSON inventory and this handbook. It compares all three with the committed files and writes only changed outputs.</p>
+<p><strong>Still in design.</strong> The <a href="#ARCH-02">incremental scheduler</a>, automatic repair, <a href="#ARCH-05">anonymous text relocation</a> and <a href="#ARCH-03">shared language targets</a> have specifications and acceptance scenarios. The bootstrap does not yet execute them.</p>
+<p>Git stores accepted inputs, outputs and evidence. The index is disposable. Each reference entry below links to its source, its prerequisites and the entries that use it. Follow <a href="#FR-02">FR-02</a> to see how a relocation requirement connects to a design and a test scenario.</p>
+</section>
+<section id="example"><h2>One cent becomes five</h2>
+<p>A fictional EUR posting rule changes from a maximum absolute imbalance of one cent to five cents. Use integer cents after a separately specified rounding step. Hold currency conversion fixed.</p>
+<pre>accepted(delta, limit) = abs(delta) &lt;= limit</pre>
+<div class="scroll"><table>
+<tr><th>Delta in cents</th><th>Before</th><th>After</th></tr>
+<tr><td>-6</td><td>reject</td><td>reject</td></tr>
+<tr><td>-5</td><td>reject</td><td>accept</td></tr>
+<tr><td>-2</td><td>reject</td><td>accept</td></tr>
+<tr><td>0</td><td>accept</td><td>accept</td></tr>
+<tr><td>1</td><td>accept</td><td>accept</td></tr>
+<tr><td>2</td><td>reject</td><td>accept</td></tr>
+<tr><td>5</td><td>reject</td><td>accept</td></tr>
+<tr><td>6</td><td>reject</td><td>reject</td></tr>
+</table></div>
+<p>Change the formal parameter and user-facing tolerance. Revalidate the configuration and comparisons. A configurable implementation may need only a data edit. A hard-coded implementation needs repair. A signature-only caller remains current. A proof quantified over every nonnegative limit remains applicable if the new parameter meets its premise. Re-run boundary cases on each target, including the negative side to expose missing absolute value. A strict less-than mutant must fail at five. Keep unrelated currency conversion and architecture documents unchanged unless they also consume the limit.</p>
+<p>If the rule changes only for one company, a global update is wrong. Add a scoped predicate, record its membership query and check unaffected companies explicitly.</p>
+<p>See <a href="#FM-02">the repair relation</a> and <a href="#AC-03">the safe repair scenario</a>.</p>
+</section>
+<section id="try"><h2>Run the bootstrap</h2>
+<p>From a checkout with Python 3.10+ and SQLite support, run these checks. No external service is required.</p>
+<pre>python3 implementations/python/specmake.py check
+python3 -m unittest discover -s tests/python -v</pre>
+<p>Edit a sentence in <a href="#BR-01">BR-01</a> without changing its title. Run the plan. Expect the inventory, this page and the receipt to change. The catalog depends on the title and path, so its bytes stay the same.</p>
+<pre>python3 implementations/python/specmake.py plan</pre>
+<p>Review the destinations first. Building replaces generated files, including manual edits to them.</p>
+<pre>python3 implementations/python/specmake.py build
+git diff</pre>
+<p>Read the <a href="https://github.com/habbler/SpecMake/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="https://github.com/habbler/SpecMake/blob/main/targets/github-pages.json">target that generated this page</a>.</p>
+</section>
+<section id="search"><h2>Reference</h2>
+<label for="query">Search 52 entries by ID, title or text</label>
+<input id="query" type="search" placeholder="Try FR-02 or tolerance" autocomplete="off">
+<div id="results" aria-live="polite"></div><noscript>Use browser Find to search the entries below.</noscript>
+</section>
+<section id="group-BR"><h2>Product goals</h2>
+<article id="BR-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/intent.md">Source ↗</a><a class="id" href="#BR-01">BR-01</a><h3>Preserve engineering decisions</h3>
+<p>A maintainer changes one business rule and asks what needs attention. Show the affected claims and why. Preserve valid implementations, including hand edits and design choices that the specification leaves open. Generate missing artifacts, repair violations and show unresolved questions. The review unit is a coherent Git diff of inputs, outputs and evidence.</p>
+<div class="links">Used by <a href="#FR-03">FR-03</a> <a href="#FR-04">FR-04</a> <a href="#FR-06">FR-06</a> <a href="#FR-08">FR-08</a> <a href="#SK-01">SK-01</a></div>
+</article>
+<article id="BR-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/intent.md">Source ↗</a><a class="id" href="#BR-02">BR-02</a><h3>Support several implementations</h3>
+<p>A product owner can add, clone, change or retire a target without rewriting the business rules. Independently evolving implementations must be comparable on their shared observable behaviour. A simulation may deliberately abstract details if the scope is explicit.</p>
+<div class="links">Used by <a href="#FR-05">FR-05</a> <a href="#FR-06">FR-06</a></div>
+</article>
+<article id="BR-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/intent.md">Source ↗</a><a class="id" href="#BR-03">BR-03</a><h3>Keep the project recoverable</h3>
+<p>A developer with an ordinary editor and a fresh checkout can inspect requirements, code, tests, documentation and their relationships. A Git backup must suffice to reconstruct what needs checking, even if a model, tool or local cache disappears. A failed reconstruction must expose uncertainty.</p>
+<div class="links">Used by <a href="#FR-01">FR-01</a> <a href="#FR-07">FR-07</a></div>
+</article>
+<article id="BR-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/intent.md">Source ↗</a><a class="id" href="#BR-04">BR-04</a><h3>Apply the system to itself</h3>
+<p>Develop SpecMake using the same artifact model it provides. The initial trusted program is small enough to inspect and run offline. The project should be able to replace that program with a different implementation by comparing their results on the same fixtures.</p>
+<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ADR-02">ADR-02</a> <a href="#FR-08">FR-08</a> <a href="#RULE-03">RULE-03</a> <a href="#RULE-04">RULE-04</a></div>
+</article>
+</section>
+<section id="group-FR"><h2>Functional requirements</h2>
+<article id="FR-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-01">FR-01</a><h3>Identify fragments</h3>
+<p>Index paragraphs, formal clauses, types, contracts, function bodies, test cases, architectural decisions, evidence and whole files. Assign stable IDs independent of location. Allow several regions per ID, with a role and ordinal for each. Reject duplicate identity declarations. A move changes location and may change scope, imports or visibility. Report these as separate observations.</p>
+<div class="links">Depends on <a href="#BR-03">BR-03</a></div>
+<div class="links">Used by <a href="#ARCH-01">ARCH-01</a> <a href="#ARCH-04">ARCH-04</a> <a href="#FR-02">FR-02</a> <a href="#SK-10">SK-10</a></div>
+</article>
+<article id="FR-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-02">FR-02</a><h3>Relocate safely</h3>
+<p>Record line and column, byte boundaries, text and context. Resolve unchanged regions cheaply. Search changed files and candidate moves. Report resolved, missing, ambiguous or conflicting with supporting observations. Never redirect a dependency solely on a fuzzy match. A user can bind a candidate explicitly and persist the resolution in Git.</p>
+<div class="links">Depends on <a href="#FR-01">FR-01</a></div>
+<div class="links">Used by <a href="#AC-01">AC-01</a> <a href="#ARCH-05">ARCH-05</a></div>
+</article>
+<article id="FR-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-03">FR-03</a><h3>Track the actual inputs</h3>
+<p>Record typed reads including projections, absence, queries, rule versions, tool configuration and relevant target dimensions. A new matching rule must invalidate a prior empty collection. Retain declared semantic links even when an execution path does not visit them. Explain a change as paths from changed observations to the requested result.</p>
+<div class="links">Depends on <a href="#BR-01">BR-01</a></div>
+<div class="links">Used by <a href="#AC-02">AC-02</a> <a href="#FM-01">FM-01</a> <a href="#FR-04">FR-04</a> <a href="#RULE-03">RULE-03</a> <a href="#SK-03">SK-03</a></div>
+</article>
+<article id="FR-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-04">FR-04</a><h3>Validate before editing</h3>
+<p>Plan without changing tracked files. Recheck affected claims before proposing changes. Generate when absent, repair when invalid and leave a valid artifact intact. A timeout is inconclusive. Stage proposals separately, run independent checks and expose the diff. Reject stale proposals if the working tree inputs have changed. No silent edits to authoritative requirements to satisfy a failing test.</p>
+<div class="links">Depends on <a href="#BR-01">BR-01</a> <a href="#FR-03">FR-03</a></div>
+<div class="links">Used by <a href="#AC-03">AC-03</a> <a href="#FM-02">FM-02</a> <a href="#RULE-02">RULE-02</a> <a href="#SK-05">SK-05</a></div>
+</article>
+<article id="FR-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-05">FR-05</a><h3>Manage target lifetimes</h3>
+<p>Compose purpose, language, architecture, persistence, framework, testing and deployment from versioned definitions. Reject incompatible combinations with specific reasons. Preview creation, cloning, changes and removal. Share results only across equivalent relevant inputs. Retire exclusively owned outputs after review. Preserve shared outputs, modified files and history. Detect competing writers to one path or overlapping regions.</p>
+<div class="links">Depends on <a href="#BR-02">BR-02</a></div>
+<div class="links">Used by <a href="#AC-04">AC-04</a> <a href="#FM-03">FM-03</a> <a href="#RULE-04">RULE-04</a> <a href="#SK-08">SK-08</a></div>
+</article>
+<article id="FR-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-06">FR-06</a><h3>Verify claims</h3>
+<p>Record the subject, property, scope, assumptions, checker, verdict and observations. Distinguish proof, executable tests, static checks and human judgement. Generate abstract cases from specifications independently of production code. Compare normalized target observations with the oracle and each other. Preserve disagreements as reproducible fixtures.</p>
+<div class="links">Depends on <a href="#BR-01">BR-01</a> <a href="#BR-02">BR-02</a></div>
+<div class="links">Used by <a href="#AC-03">AC-03</a> <a href="#AC-04">AC-04</a> <a href="#FM-01">FM-01</a> <a href="#RULE-01">RULE-01</a> <a href="#RULE-03">RULE-03</a> <a href="#SK-06">SK-06</a></div>
+</article>
+<article id="FR-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-07">FR-07</a><h3>Recover across revisions</h3>
+<p>Commit authored sources, accepted generated outputs, explicit and accepted inferred links, rules, target descriptors and validation receipts. Reindex after checkout, branch switch and merge. Detect missing inputs, merge conflicts and stale receipts. Reconstruct the same outstanding obligations after deleting SQLite. Cached success alone cannot establish validity.</p>
+<div class="links">Depends on <a href="#BR-03">BR-03</a></div>
+<div class="links">Used by <a href="#AC-01">AC-01</a> <a href="#ADR-01">ADR-01</a> <a href="#FM-03">FM-03</a> <a href="#SK-07">SK-07</a></div>
+</article>
+<article id="FR-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-08">FR-08</a><h3>Report and review</h3>
+<p>Provide machine-readable and human-readable plans with artifact IDs, targets, old and new observations, decisions and reasons. Distinguish proposed, accepted and rejected edits. A failed batch leaves the accepted revision usable. Review includes changed tests, weakened assumptions and orphaned dependencies.</p>
+<div class="links">Depends on <a href="#BR-01">BR-01</a> <a href="#BR-04">BR-04</a></div>
+<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ARCH-01">ARCH-01</a> <a href="#RULE-04">RULE-04</a> <a href="#SK-01">SK-01</a></div>
+</article>
+</section>
+<section id="group-FM"><h2>Formal model</h2>
+<article id="FM-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-01">FM-01</a><h3>State and observations</h3>
+<p>Let S be a finite map from stable IDs to revisions. A revision has kind, content, regions and role. A target T maps dimensions to versioned values. A query q is a deterministic function of S and T returning a canonical value or an explicit absence. Its observation is (query identity, query version, digest of value). Errors are distinct from absence. A membership query includes sorted member IDs and the projections actually consumed. Ordered queries retain order.</p>
+<p>A receipt e records claim c, subject projection p, checker v, assumptions A, environment E, verdict and the set D of observations. Define</p>
+<pre>current(e,S,T) =
+  resolved(c,p,A) AND verdict(e) = pass
+  AND fingerprint(c,p(S),v,A,E) = e.key
+  AND for all d in D, observe(d.query,S,T) = d</pre>
+<p>All required prerequisite claims must also be current. Evaluate this recursively over an acyclic justification graph. Reject circular self-justification. Missing observations or an unsupported receipt version imply unknown. A current passing test proves only that test under its recorded conditions.</p>
+<div class="links">Depends on <a href="#FR-03">FR-03</a> <a href="#FR-06">FR-06</a></div>
+<div class="links">Used by <a href="#ARCH-02">ARCH-02</a> <a href="#SK-02">SK-02</a> <a href="#SK-07">SK-07</a></div>
+</article>
+<article id="FM-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-02">FM-02</a><h3>Repair relation</h3>
+<p>Let R(x,y) mean output y satisfies the required constraints for input x. For an edit to x&#x27;, retain y if R(x&#x27;,y) is established. Otherwise search for z satisfying R(x&#x27;,z) minimizing a project-defined cost over interface breakage, lost decisions, edit size, complexity and performance. Hard constraints dominate cost. This is a specification of preference, with no promise of global optimization. If no candidate can be verified, return diagnostics and preserve y. A generator may be nondeterministic. Its accepted output is a new versioned input to subsequent checks.</p>
+<div class="links">Depends on <a href="#FR-04">FR-04</a></div>
+<div class="links">Used by <a href="#ARCH-02">ARCH-02</a> <a href="#SK-02">SK-02</a> <a href="#SK-05">SK-05</a></div>
+</article>
+<article id="FM-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-03">FM-03</a><h3>Invariants</h3>
+<ol><li>Reindex(checkout, empty cache) and reindex(checkout, warm cache) yield identical normalized identities, observations and outstanding obligations for the same environment.</li><li>If a recomputation leaves a consumed projection unchanged, that edge alone causes no downstream work. Update its read set even if its value stays equal.</li><li>For live target roots L and retired roots X, retirement candidates are Reach(X) minus Reach(L), restricted to owned outputs with unchanged recorded bytes. References outside the target graph count as live roots.</li><li>A relocation preserving bytes and logical context cannot invalidate a content-only consumer. A location consumer observes the new path and span.</li><li>For each abstract case a and target t in scope, normalize(t,run(t,a)) belongs to Allowed(a). Agreement alone is insufficient. Report divergence separately where Allowed permits multiple results.</li><li>Applying an accepted plan twice to unchanged inputs produces no second patch. Replaying a plan requires exact base observations and write preconditions.</li></ol>
+<div class="links">Depends on <a href="#FR-05">FR-05</a> <a href="#FR-07">FR-07</a></div>
+<div class="links">Used by <a href="#ARCH-03">ARCH-03</a> <a href="#SK-02">SK-02</a> <a href="#SK-09">SK-09</a></div>
+</article>
+</section>
+<section id="group-ARCH"><h2>Architecture</h2>
+<article id="ARCH-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/patterns/pipeline.md">Source ↗</a><a class="id" href="#ARCH-01">ARCH-01</a><h3>Boundaries</h3>
+<p>The repository adapter reads an immutable snapshot plus a working-tree overlay. Parsers emit fragments. The resolver binds IDs. The index supplies typed reads to the scheduler. Rules receive a read interface, existing output and target context. They return observations, proposed patches and diagnostics. Only the publisher writes accepted changes. Validators read the proposed snapshot. Neither generators nor validators move Git refs.</p>
+<p>Keep a trace graph (implements, refines, verifies, documents, constrains) separate from the directed graph of computation reads. Trace cycles can be useful. Scheduling a cycle requires a declared fixed point over a bounded domain or an explicit diagnostic. Store consumer, producer, projection, query version, observed digest and origin. Reverse indexes answer impact questions. A query node represents membership, including an empty result.</p>
+<div class="links">Depends on <a href="#FR-01">FR-01</a> <a href="#FR-08">FR-08</a></div>
+<div class="links">Used by <a href="#SK-04">SK-04</a> <a href="#SK-09">SK-09</a></div>
+</article>
+<article id="ARCH-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/patterns/pipeline.md">Source ↗</a><a class="id" href="#ARCH-02">ARCH-02</a><h3>Planning and execution</h3>
+<p>Start with requested target roots. Recursively validate prior reads against the new snapshot. For a changed read, recompute its producer first. Compare the consumed projection, such as a signature instead of a body. Stop propagation at equality. Re-evaluate the consumer when necessary, replacing dynamic reads atomically. Capture negative lookups and environment inputs. Treat untracked I/O as uncacheable. Use content as the safe fallback where no trustworthy semantic projection exists.</p>
+<p>Rule operations are validate(existing, context), generate(context) and repair(existing, context). Return pass, fail or unknown from validation. Prefer no change on pass. Failures produce diagnostics that guide candidate search. Unknown blocks automatic acceptance. Bound retries and retain a reproducible failing case. A model can propose a patch or candidate dependency. Only approved dependencies become durable. Keep model identifier, prompt template revision, selected inputs and output digest where appropriate. Exclude credentials, private prompts and transient reasoning.</p>
+<p>Plan from a base snapshot. Materialize in a separate worktree, check write ownership, compare expected old bytes, validate the entire proposed change, then present one reviewable diff. If the base changed, replan. Publish by a single Git ref update with an expected parent. Recover from interruption by discarding staging or resuming from the recorded snapshot.</p>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FM-02">FM-02</a></div>
+<div class="links">Used by <a href="#SK-03">SK-03</a> <a href="#SK-05">SK-05</a></div>
+</article>
+<article id="ARCH-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/patterns/pipeline.md">Source ↗</a><a class="id" href="#ARCH-03">ARCH-03</a><h3>Targets and sharing</h3>
+<p>Resolve component references to immutable definitions. Validate compatibility before any writes. A logical result is identified by rule, subject and relevant target dimensions. Cache variants by complete observed inputs, including the rule version. To reuse a prior dynamic variant, replay its reads against the new target, including the reads that chose the branch. Separate logical identity, content equality and physical ownership.</p>
+<p>A Python hexagonal SQLite target and a Python hexagonal PostgreSQL target may share a pure domain module. A Haskell implementation may share the same abstract cases. ABAP Cloud with RAP and HANA may require a separate transaction model. Do not force a common architecture when only the business contract is common.</p>
+<p>Add by declaring a root and satisfying missing dependencies. Clone by copying dimensions with a new root ID and distinct destination. Change by comparing old and new resolution. Remove by previewing the reachability difference in FM-03. Removing the last owner of a locally edited output requires reconciliation. Never erase history. Reference, production, verification, prototype, documentation, simulation and migration are possible purposes.</p>
+<div class="links">Depends on <a href="#FM-03">FM-03</a></div>
+<div class="links">Used by <a href="#SK-03">SK-03</a> <a href="#SK-04">SK-04</a> <a href="#SK-08">SK-08</a></div>
+</article>
+<article id="ARCH-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/constraints/anchors.md">Source ↗</a><a class="id" href="#ARCH-04">ARCH-04</a><h3>Identity and evidence</h3>
+<p>Use an explicit ID where possible. A qualified symbol is a locator that can change on rename. Store the source snapshot, repository-relative path, zero-based half-open UTF-8 byte interval and one-based line and column for display. Record the convention for columns. Preserve exact bytes for change detection. A separate normalized search representation needs a reversible position map. For several noncontiguous fragments keep separate anchors.</p>
+<p>For short regions cache the quotation, prefix and suffix. For long regions cache independent opening and closing quotations, surrounding context and a content digest. Derive these from a reachable Git blob when possible. Persist compact context for externally attached identities without inline IDs so that shallow clones remain usable. Git history is optional acceleration. Never commit every offset of every heading merely because a line was inserted.</p>
+<div class="links">Depends on <a href="#FR-01">FR-01</a></div>
+<div class="links">Used by <a href="#SK-10">SK-10</a></div>
+</article>
+<article id="ARCH-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/constraints/anchors.md">Source ↗</a><a class="id" href="#ARCH-05">ARCH-05</a><h3>Resolution policy</h3>
+<ol><li>Check the original interval against the digest and identity. Use diff hunks to predict new positions and renames.</li><li>Verify unique explicit IDs globally. Conflicting declarations block the build. Do not fall back to a different explicit ID with identical text.</li><li>For anonymous regions seek exact text. Then pair ordered start and end quotations, constrained by logical scope and surrounding context. Avoid crossing sibling boundaries. Compare parsed symbols and enclosing structures.</li><li>Rank unresolved candidates using text similarity and structural context. A model may suggest a match. Require confirmation for weak or conflicting matches and persist the accepted binding. No candidate means missing, multiple plausible matches mean ambiguous. Splits and merges require explicit lineage.</li><li>Update the index separately from validation. Compare content, location and semantic context independently. A copied paragraph in another scope can have identical text and different meaning.</li></ol>
+<p>The bootstrap handles explicitly identified Markdown headings only. It rescans headings and caches text anchors in SQLite. Anonymous-region matching is a later milestone.</p>
+<div class="links">Depends on <a href="#FR-02">FR-02</a></div>
+<div class="links">Used by <a href="#SK-10">SK-10</a></div>
+</article>
+</section>
+<section id="group-ADR"><h2>Design decisions</h2>
+<article id="ADR-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/authority.md">Source ↗</a><a class="id" href="#ADR-01">ADR-01</a><h3>Git owns accepted state</h3>
+<p>A database-first design makes joins easy but requires reliable two-way import, merge and export for ordinary editors. File-only scans avoid cache management but repeatedly parse large trees. Use Git for revisions and a disposable SQLite read model per worktree. The working tree is a proposed revision. No auto-commit on generation.</p>
+<p>Store semantic links and receipts in small mergeable sidecars or explicit inline annotations. Choose one owner per fact. A receipt records output digest, rule, input projections and their observed values, avoiding self-referential commit hashes. A Git blob ID may locate historical text but a shallow checkout must still work. Keep reviewed model outputs because regeneration can be expensive or unavailable. Omit reproducible disposable binaries. Back up referenced external artifacts separately if later introduced.</p>
+<p>On merge, resolve conflicting identities and ownership before regenerating derived views. Never union competing passing receipts without checking their subjects. Recompute affected claims against the merged tree. A missing model prevents regeneration but need not invalidate an independent proof.</p>
+<div class="links">Depends on <a href="#FR-07">FR-07</a></div>
+<div class="links">Used by <a href="#SK-04">SK-04</a> <a href="#SK-09">SK-09</a></div>
+</article>
+<article id="ADR-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/authority.md">Source ↗</a><a class="id" href="#ADR-02">ADR-02</a><h3>Keep the bootstrap replaceable</h3>
+<p>Start with Python standard library and SQLite for indexing and two deterministic reports. This choice does not bind future target languages. Compare Shake&#x27;s typed queries, Salsa&#x27;s early cutoff and PIE&#x27;s persistent scheduling against the acceptance suite before choosing an engine. Evaluate Datalog for collection dependencies, restricted Shen for contracts and an SMT solver for selected obligations. None is a required runtime dependency today.</p>
+<p>A one-way derivation is appropriate for generated reports. Legacy implementations may contain undocumented rules. Import these as proposed specifications with provenance and human review before treating them as authoritative. Explore bidirectional model repair for such projects.</p>
+<div class="links">Depends on <a href="#BR-04">BR-04</a></div>
+</article>
+</section>
+<section id="group-RULE"><h2>Rules and evidence</h2>
+<article id="RULE-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/validators/evidence.md">Source ↗</a><a class="id" href="#RULE-01">RULE-01</a><h3>Independent evidence</h3>
+<p>A claim identifies exactly what a check establishes. A type checker can establish a signature. A proof about a caller may consume the callee contract if a separate obligation establishes conformance of the actual callee. A style check cannot establish posting correctness. Record checker revision, configuration, selected observations and outcome. Invalidate affected evidence when a premise changes. A manually edited output also needs checking.</p>
+<p>Derive expected values from a reviewed contract. Require separate review for changes to an oracle, deleted assertions and relaxed preconditions. For a changed rule, test that the previous implementation fails a distinguishing case when its behaviour is now wrong. If both implementations fail identically the oracle must still detect it. Report missing coverage separately from passing cases.</p>
+<div class="links">Depends on <a href="#FR-06">FR-06</a></div>
+<div class="links">Used by <a href="#SK-06">SK-06</a> <a href="#SK-07">SK-07</a></div>
+</article>
+<article id="RULE-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/transformations/refinement.md">Source ↗</a><a class="id" href="#RULE-02">RULE-02</a><h3>From intent to patches</h3>
+<p>Business intent yields functional clauses and user documentation. Functional clauses yield formal predicates and examples. Predicates yield implementation contracts, abstract cases and proof obligations. A target adapter turns contracts into implementation candidates and cases into executable tests. Technical documentation reads interfaces and relevant behaviour. Record each transformation as a versioned rule with input queries, allowed writes and its own validator.</p>
+<p>Allow one-to-many and many-to-one refinements. For legacy code, infer proposed intent on a separate review path. A discrepancy is a question for the author. Never silently redefine input intent from output behaviour.</p>
+<div class="links">Depends on <a href="#FR-04">FR-04</a></div>
+</article>
+<article id="RULE-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/agent-workflows.md">Source ↗</a><a class="id" href="#RULE-03">RULE-03</a><h3>Versioned skill contracts</h3>
+<p>A repository skill pairs Codex instructions in SKILL.md with a SpecMake contract in contract.json. These are development procedures. The bootstrap indexes them and checks their structure. It does not execute natural-language rules, enforce a sandbox or certify their conclusions.</p>
+<p>The directory name, frontmatter name and contract name agree. Each contract declares a stable SK ID and positive integer version. The corresponding procedure has the same numeric suffix with prefix PROC. Increment version when the procedure&#x27;s obligations or behaviour change. Git records exact revisions, including editorial edits.</p>
+<p>The requires list names existing specification or design IDs. Inputs and outputs describe logical artifacts. Validators name checks the operator must perform or explicitly mark unverified. Preserves lists invariants. These lists are declarative and grant no filesystem permissions. The bootstrap derives SK → requirements and PROC → SK edges. Keep those edges out of the manual trace map. A future scheduler must observe both file digests, actual reads and applicable target dimensions before reusing a result.</p>
+<p>For example, invoke <code>$impact-analysis</code> on a proposed change to FR-02. Expect a read-only account of affected anchors and AC-01, with any uncertain code links identified. Then use <code>$generate-tests</code> for the ambiguous-copy case. Use <code>$verify</code> to distinguish a designed scenario from an executable test.</p>
+<p>When adding a skill, choose unused IDs, provide a concrete trigger, define its exit evidence and include a case where automatic action would be wrong. Build both reports and run the test suite. For behavioural evaluation, give the workflow a positive fixture and a confusable negative fixture, then inspect its result against the contract. Structural validation alone cannot measure agent performance.</p>
+<div class="links">Depends on <a href="#BR-04">BR-04</a> <a href="#FR-03">FR-03</a> <a href="#FR-06">FR-06</a></div>
+<div class="links">Used by <a href="#SK-01">SK-01</a> <a href="#SK-02">SK-02</a> <a href="#SK-03">SK-03</a> <a href="#SK-04">SK-04</a> <a href="#SK-05">SK-05</a> <a href="#SK-06">SK-06</a> <a href="#SK-07">SK-07</a> <a href="#SK-08">SK-08</a> <a href="#SK-09">SK-09</a> <a href="#SK-10">SK-10</a></div>
+</article>
+<article id="RULE-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/generators/reports.md">Source ↗</a><a class="id" href="#RULE-04">RULE-04</a><h3>GitHub Pages handbook</h3>
+<p>The github-pages format exclusively owns docs/index.html. The target specifies the source repository as owner/name. Render the indexed bodies, IDs, titles, prerequisites, reverse trace links, the worked posting example and the trusted handbook template into one UTF-8 page. Escape repository text. The renderer supports simple paragraphs, ordered lists, tables, inline code and indented code blocks. No general Markdown engine is required. The handbook distinguishes current behaviour from proposed capabilities.</p>
+<p>The empty docs/.nojekyll marker is tracked deployment configuration. Publishing is separate from generation. Select Deploy from a branch, main, /docs in GitHub Pages settings. Only publish material suitable for public readers. For a private project with confidential specifications, keep the page local or use access-controlled hosting.</p>
+<div class="links">Depends on <a href="#BR-04">BR-04</a> <a href="#FR-05">FR-05</a> <a href="#FR-08">FR-08</a></div>
+<div class="links">Used by <a href="#AC-06">AC-06</a> <a href="#SK-08">SK-08</a></div>
+</article>
+</section>
+<section id="group-AC"><h2>Acceptance scenarios</h2>
+<article id="AC-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-01">AC-01</a><h3>Recovery and resolution</h3>
+<p>Delete the cache and compare normalized plans. Switch branches with the same IDs at different locations. Insert Unicode text above a clause. Move it to another file. Edit its interior. Expect one identity, fresh offsets and only the relevant consumers invalidated. Duplicate its ID and require a diagnostic. In an anonymous fixture duplicate both context and text and expect ambiguity. Remove history and repeat from a shallow checkout.</p>
+<div class="links">Depends on <a href="#FR-02">FR-02</a> <a href="#FR-07">FR-07</a></div>
+</article>
+<article id="AC-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-02">AC-02</a><h3>Dependency precision</h3>
+<p>Change a function body while retaining its signature. Expect implementation checks but no signature-based rebuild. Change an empty query by adding its first member. Expect revalidation. Change a rule branch while keeping its result constant. Edit the new branch input and ensure the new dependency was recorded. Reject undeclared execution cycles.</p>
+<div class="links">Depends on <a href="#FR-03">FR-03</a></div>
+</article>
+<article id="AC-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-03">AC-03</a><h3>Safe repair</h3>
+<p>Change the posting limit. Distinguish a configurable implementation from a hard-coded one. Fail the old hard-coded implementation on two cents. Reject a patch weakening its tests. Simulate checker timeout and a concurrent edit after planning. Neither may publish. Repeating an accepted plan yields an empty diff.</p>
+<div class="links">Depends on <a href="#FR-04">FR-04</a> <a href="#FR-06">FR-06</a></div>
+<div class="links">Used by <a href="#SK-06">SK-06</a></div>
+</article>
+<article id="AC-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-04">AC-04</a><h3>Target isolation</h3>
+<p>Clone a target with a distinct destination. Change persistence on the clone. Confirm the shared domain result survives. Remove one owner and then the other. Preserve hand edits and report orphans. Reject a destination collision before writing. Run shared oracle cases against independent targets including a pair sharing the same bug.</p>
+<div class="links">Depends on <a href="#FR-05">FR-05</a> <a href="#FR-06">FR-06</a></div>
+<div class="links">Used by <a href="#SK-08">SK-08</a></div>
+</article>
+<article id="AC-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-05">AC-05</a><h3>Bootstrap reports</h3>
+<p>With a clean checkout, check both generated reports without changing Git. A body-only edit changes the inventory digest and leaves the title projection alone. A title edit changes both. A dangling link, duplicate ID or edited report fails the check. Adding a report definition creates a new output on build. Removing its definition leaves the old output for review.</p>
+<div class="links">Depends on <a href="#BR-04">BR-04</a> <a href="#FR-08">FR-08</a></div>
+</article>
+<article id="AC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-06">AC-06</a><h3>Public handbook</h3>
+<p>Render the handbook twice from the same checkout and compare bytes. Verify all IDs have unique destinations and every internal link resolves. Edit a clause body and check the new text is visible and HTML escaped. Change only the worked example and expect the page and receipt to change. Reject a Pages destination outside docs/index.html. Confirm that a local preview works offline.</p>
+<div class="links">Depends on <a href="#RULE-04">RULE-04</a></div>
+</article>
+</section>
+<section id="group-PROC"><h2>Agent procedures</h2>
+<article id="PROC-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specify/SKILL.md">Source ↗</a><a class="id" href="#PROC-01">PROC-01</a><h3>specify</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Read specifications/business/intent.md and specifications/functional/system.md. Identify the actor, triggering event and observable result. Separate motivation from mechanism. Locate an existing clause before allocating a new ID.</p>
+<p>Write the smallest change that distinguishes desired behaviour from current behaviour. Give one positive example, one boundary and one case outside scope. If two readings predict different outcomes, present the distinguishing case for a decision. A proposed implementation technique alone does not establish a business requirement.</p>
+<p>Return the clause diff, affected prerequisites and acceptance scenarios. Flag assumptions separately.</p>
+<div class="links">Depends on <a href="#SK-01">SK-01</a></div>
+</article>
+<article id="PROC-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/formalize/SKILL.md">Source ↗</a><a class="id" href="#PROC-02">PROC-02</a><h3>formalize</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Read specifications/formal/model.md. Define the domain, units, preconditions, state and observable result. Bind each quantified variable. State what an absent value, failure and unknown result mean. Link the formal clause to the source ID.</p>
+<p>Evaluate a satisfying witness, a violating witness and a boundary by hand or with an available checker. For a tolerance limit compare equality with strict inequality. If both fit the wording, request a decision before choosing one.</p>
+<p>Return the predicate, assumptions, examples and proof status. Do not call mathematical prose a machine-checked proof.</p>
+<div class="links">Depends on <a href="#SK-02">SK-02</a></div>
+</article>
+<article id="PROC-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/impact-analysis/SKILL.md">Source ↗</a><a class="id" href="#PROC-03">PROC-03</a><h3>impact-analysis</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Work read-only. Identify changed IDs and old and new projected values. Run the bootstrap plan for worktree changes. For hypothetical edits reason from the supplied delta. Use the complete inventory or freshly indexed SQLite trace table. Follow producer to consumer with a visited set. Check collection membership, missing inputs and target components outside declared links.</p>
+<p>Classify each path as unchanged, revalidate, regenerate or unresolved. Explain where equality stops propagation. A body-only edit may spare a title consumer while affecting the inventory. Missing graph edges are not evidence of safety.</p>
+<p>Return a table of target, path of IDs, reason, action and confidence. Separate observed report drift from predictions.</p>
+<div class="links">Depends on <a href="#SK-03">SK-03</a></div>
+</article>
+<article id="PROC-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/design/SKILL.md">Source ↗</a><a class="id" href="#PROC-04">PROC-04</a><h3>design</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Read architecture/decisions and architecture/patterns. Identify the invariant, its owner and the minimum interface callers need. Compare at least two viable designs on the same change scenario, including a failure or recovery case.</p>
+<p>Describe inputs, outputs, failure modes, ownership and migration cost. Test the proposal against a second target. A shared business predicate need not imply a shared transaction model.</p>
+<p>Record the decision, rejected alternative, counterexample and conditions for revisiting it. Link affected requirements and mark superseded decisions explicitly.</p>
+<div class="links">Depends on <a href="#SK-04">SK-04</a></div>
+</article>
+<article id="PROC-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/implement/SKILL.md">Source ↗</a><a class="id" href="#PROC-05">PROC-05</a><h3>implement</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Find the governing clause and target. Inspect current changes and run a distinguishing check before editing. Identify whether the difference lives in configuration, a shared rule or an adapter. If the behaviour already passes, investigate missing evidence before changing code.</p>
+<p>Generate only missing pieces or repair the smallest responsible unit. Keep calculation and I/O separate. Use deterministic tools for parsing and hashing. Do not hard-code a value that the target already reads from configuration.</p>
+<p>Recheck the original failure, unaffected cases and report plan. Return the patch scope, before and after results and any unresolved obligation.</p>
+<div class="links">Depends on <a href="#SK-05">SK-05</a></div>
+</article>
+<article id="PROC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/SKILL.md">Source ↗</a><a class="id" href="#PROC-06">PROC-06</a><h3>generate-tests</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Start with specifications and tests/abstract/acceptance.md. Derive expected observations before consulting implementation details. Partition valid, invalid and unknown inputs. Include a smallest distinguishing case, a stable control and an edge case.</p>
+<p>Map cases to tests/python or the requested adapter. Use isolated temporary workspaces for edits. Show that a plausible faulty version fails, using an old revision, an isolated mutation or explicit reasoning labelled as such. Avoid deriving expected output by invoking the code under test.</p>
+<p>Return the case-to-clause mapping, executable results and missing coverage. Keep changes to reviewed oracle values visible.</p>
+<div class="links">Depends on <a href="#SK-06">SK-06</a></div>
+</article>
+<article id="PROC-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/verify/SKILL.md">Source ↗</a><a class="id" href="#PROC-07">PROC-07</a><h3>verify</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Identify the exact subject, revision, assumptions and expected observable. Run check before any rebuild so drift remains visible. Run relevant tests and inspect changes to assertions, oracles and dependencies. For recovery claims repeat with an isolated cache in a temporary copy.</p>
+<p>Classify each obligation as pass, fail or unknown. A checker timeout, missing tool or skipped target remains unknown. Matching reports alone cannot validate a repair algorithm.</p>
+<p>Return claim ID, subject, commands, results, limitations and a minimal reproducer for failures. Do not repair a review subject or manufacture a passing receipt.</p>
+<div class="links">Depends on <a href="#SK-07">SK-07</a></div>
+</article>
+<article id="PROC-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/SKILL.md">Source ↗</a><a class="id" href="#PROC-08">PROC-08</a><h3>manage-target</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Inspect targets, documentation and metadata/provenance/reports.json. Distinguish an executable report target from a proposed language adapter. The singleton github-pages format owns docs/index.html. Check the worked example, template, public content and trace links before publishing. For a flat report choose an unused stem, markdown or json format and a unique flat output name under documentation. For a clone change the destination before building.</p>
+<p>For changes compare old and new paths and affected consumers. For retirement list live owners and changed bytes before removal. Removing a definition does not authorize deleting a modified output. Preserve orphans for review.</p>
+<p>Run plan, inspect destinations, then build for an authorized change. Check unaffected reports and run the suite. Report retained outputs and unsupported dimensions.</p>
+<div class="links">Depends on <a href="#SK-08">SK-08</a></div>
+</article>
+<article id="PROC-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/architecture-review/SKILL.md">Source ↗</a><a class="id" href="#PROC-09">PROC-09</a><h3>architecture-review</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Review without editing. Trace one representative change from specification through parser, scheduler, adapter and publisher where implemented. Identify which module owns each decision and which callers must know its representation.</p>
+<p>Try a second change, such as a new target or moving a clause. Locate duplicated policy, special-case bypasses, hidden I/O, cache-only authority and leaking target assumptions. Similar-looking independent test oracles may be intentional. Avoid merging them into the implementation merely to reduce repetition.</p>
+<p>For each finding give severity, file and line, violated obligation, concrete failure scenario and smallest corrective boundary. Separate missing future capabilities from current regressions.</p>
+<div class="links">Depends on <a href="#SK-09">SK-09</a></div>
+</article>
+<article id="PROC-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/maintain-traceability/SKILL.md">Source ↗</a><a class="id" href="#PROC-10">PROC-10</a><h3>maintain-traceability</h3>
+<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
+<p>Compare old and current IDs, bytes and scope. Consult the diff, exact quotation, prefix and suffix, then ordered opening and closing text. Prefer unique explicit IDs. For anonymous regions present weak candidates for review. A duplicated quote is insufficient to rebind an identity. Record splits and merges as proposed lineage.</p>
+<p>Separate relocation from content change. Update metadata/dependencies/trace.json in consumer-to-prerequisite order for manual links. Edit the adjacent contract for skill dependencies. Never persist SQLite offsets as the sole binding.</p>
+<p>Run plan and inspect the resulting trace. Return old and new locations, supporting evidence, changed links and unresolved cases. The bootstrap does not automatically resolve anonymous text.</p>
+<div class="links">Depends on <a href="#SK-10">SK-10</a></div>
+</article>
+</section>
+<section id="group-SK"><h2>Skill contracts</h2>
+<article id="SK-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specify/contract.json">Source ↗</a><a class="id" href="#SK-01">SK-01</a><h3>specify contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>request · existing clauses</dd>
+<dt>Outputs</dt><dd>business rule · functional requirement · acceptance example</dd>
+<dt>Validators</dt><dd>unique IDs · observable outcome · scope boundary</dd>
+<dt>Preserves</dt><dd>existing IDs · unrelated behaviour</dd>
+</dl>
+<div class="links">Depends on <a href="#BR-01">BR-01</a> <a href="#FR-08">FR-08</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-01">PROC-01</a></div>
+</article>
+<article id="SK-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/formalize/contract.json">Source ↗</a><a class="id" href="#SK-02">SK-02</a><h3>formalize contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>approved clauses · domain assumptions</dd>
+<dt>Outputs</dt><dd>formal predicate · counterexample</dd>
+<dt>Validators</dt><dd>boundary evaluation · consistency with source</dd>
+<dt>Preserves</dt><dd>approved meaning · explicit unknowns</dd>
+</dl>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FM-02">FM-02</a> <a href="#FM-03">FM-03</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-02">PROC-02</a></div>
+</article>
+<article id="SK-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/impact-analysis/contract.json">Source ↗</a><a class="id" href="#SK-03">SK-03</a><h3>impact-analysis contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>change set · trace graph · target definitions</dd>
+<dt>Outputs</dt><dd>impact report · unknown dependencies</dd>
+<dt>Validators</dt><dd>reverse reachability · projection comparison</dd>
+<dt>Preserves</dt><dd>working tree · uncertainty</dd>
+</dl>
+<div class="links">Depends on <a href="#ARCH-02">ARCH-02</a> <a href="#ARCH-03">ARCH-03</a> <a href="#FR-03">FR-03</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-03">PROC-03</a></div>
+</article>
+<article id="SK-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/design/contract.json">Source ↗</a><a class="id" href="#SK-04">SK-04</a><h3>design contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>functional clauses · existing decisions · target constraints</dd>
+<dt>Outputs</dt><dd>decision record · interface contract</dd>
+<dt>Validators</dt><dd>alternative comparison · dependency direction</dd>
+<dt>Preserves</dt><dd>shared semantics · decision history</dd>
+</dl>
+<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="#ARCH-01">ARCH-01</a> <a href="#ARCH-03">ARCH-03</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-04">PROC-04</a></div>
+</article>
+<article id="SK-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/implement/contract.json">Source ↗</a><a class="id" href="#SK-05">SK-05</a><h3>implement contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>contract · existing implementation · target context</dd>
+<dt>Outputs</dt><dd>minimal patch · validation results</dd>
+<dt>Validators</dt><dd>distinguishing case · regression suite</dd>
+<dt>Preserves</dt><dd>passing behaviour · hand edits</dd>
+</dl>
+<div class="links">Depends on <a href="#ARCH-02">ARCH-02</a> <a href="#FM-02">FM-02</a> <a href="#FR-04">FR-04</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-05">PROC-05</a></div>
+</article>
+<article id="SK-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/contract.json">Source ↗</a><a class="id" href="#SK-06">SK-06</a><h3>generate-tests contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>approved predicate · test strategy · target adapter</dd>
+<dt>Outputs</dt><dd>abstract cases · executable tests</dd>
+<dt>Validators</dt><dd>boundary cases · mutation sensitivity</dd>
+<dt>Preserves</dt><dd>independent oracle · existing assertions</dd>
+</dl>
+<div class="links">Depends on <a href="#AC-03">AC-03</a> <a href="#FR-06">FR-06</a> <a href="#RULE-01">RULE-01</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-06">PROC-06</a></div>
+</article>
+<article id="SK-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/verify/contract.json">Source ↗</a><a class="id" href="#SK-07">SK-07</a><h3>verify contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>claim · candidate revision · checker context</dd>
+<dt>Outputs</dt><dd>evidence report · outstanding obligations</dd>
+<dt>Validators</dt><dd>subject identity · independent checks · freshness</dd>
+<dt>Preserves</dt><dd>working tree · scope of claim</dd>
+</dl>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FR-07">FR-07</a> <a href="#RULE-01">RULE-01</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-07">PROC-07</a></div>
+</article>
+<article id="SK-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/contract.json">Source ↗</a><a class="id" href="#SK-08">SK-08</a><h3>manage-target contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>target definitions · ownership graph · current outputs</dd>
+<dt>Outputs</dt><dd>target diff · retirement preview</dd>
+<dt>Validators</dt><dd>compatibility · destination uniqueness · surviving owners</dd>
+<dt>Preserves</dt><dd>shared outputs · local modifications</dd>
+</dl>
+<div class="links">Depends on <a href="#AC-04">AC-04</a> <a href="#ARCH-03">ARCH-03</a> <a href="#FR-05">FR-05</a> <a href="#RULE-03">RULE-03</a> <a href="#RULE-04">RULE-04</a></div>
+<div class="links">Used by <a href="#PROC-08">PROC-08</a></div>
+</article>
+<article id="SK-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/architecture-review/contract.json">Source ↗</a><a class="id" href="#SK-09">SK-09</a><h3>architecture-review contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>candidate diff · architecture decisions · dependency paths</dd>
+<dt>Outputs</dt><dd>prioritized findings · counterexamples</dd>
+<dt>Validators</dt><dd>change simulation · ownership audit</dd>
+<dt>Preserves</dt><dd>working tree · independent checks</dd>
+</dl>
+<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="#ARCH-01">ARCH-01</a> <a href="#FM-03">FM-03</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-09">PROC-09</a></div>
+</article>
+<article id="SK-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/maintain-traceability/contract.json">Source ↗</a><a class="id" href="#SK-10">SK-10</a><h3>maintain-traceability contract</h3>
+<p>Contract version 1</p><dl>
+<dt>Inputs</dt><dd>old and new fragments · text anchors · trace links</dd>
+<dt>Outputs</dt><dd>binding decisions · trace diff</dd>
+<dt>Validators</dt><dd>ID uniqueness · context agreement · dangling links</dd>
+<dt>Preserves</dt><dd>stable identities · unresolved ambiguity</dd>
+</dl>
+<div class="links">Depends on <a href="#ARCH-04">ARCH-04</a> <a href="#ARCH-05">ARCH-05</a> <a href="#FR-01">FR-01</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="#PROC-10">PROC-10</a></div>
+</article>
+</section>
+</div>
+</main>
+<script>
+const query = document.querySelector('#query');
+const results = document.querySelector('#results');
+const entries = Array.from(document.querySelectorAll('article'));
+query.addEventListener('input', () => {
+  const term = query.value.toLowerCase().trim();
+  results.replaceChildren();
+  if (!term) return;
+  for (const article of entries) {
+    if (!article.textContent.toLowerCase().includes(term)) continue;
+    const link = document.createElement('a');
+    link.href = '#' + article.id;
+    link.textContent = article.id + ' · ' + article.querySelector('h3').textContent;
+    results.append(link);
+  }
+  if (!results.childElementCount) results.textContent = 'No matching entries';
+});
+</script>
+</body>
+</html>

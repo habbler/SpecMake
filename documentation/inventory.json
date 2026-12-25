@@ -43,10 +43,19 @@
       "BR-04",
       "FR-08"
     ],
-    "digest": "071d541a138d007d95ed27a8a08c91f7dd2215130850073c798efe02642e4063",
+    "digest": "2b1c926bd0db65be1971f6802098943a61ce83fec4b573e6ef4136862ae5b109",
     "id": "AC-05",
     "path": "tests/abstract/acceptance.md",
     "title": "Bootstrap reports"
+  },
+  {
+    "depends": [
+      "RULE-04"
+    ],
+    "digest": "2ddac53b7645449b81e4b1b53dcd33df08bbcfb92503fb790fb3a77ccfabe120",
+    "id": "AC-06",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Public handbook"
   },
   {
     "depends": [
@@ -312,7 +321,7 @@
     "depends": [
       "SK-08"
     ],
-    "digest": "bbad1d90f1ec2a8d88ca6497b441c6c1ce945f013b66fbd4b0eb3a4563a4c460",
+    "digest": "0585eff580421450305d6675f22904e138187bf842f98df2102cf30ce51c2102",
     "id": "PROC-08",
     "path": ".agents/skills/manage-target/SKILL.md",
     "title": "manage-target"
@@ -363,6 +372,17 @@
     "id": "RULE-03",
     "path": "rules/agent-workflows.md",
     "title": "Versioned skill contracts"
+  },
+  {
+    "depends": [
+      "BR-04",
+      "FR-05",
+      "FR-08"
+    ],
+    "digest": "75ca47a7f5db800037ccfa1362ecf16e2c1e4a7cf63324a061bd960dbbfaadd1",
+    "id": "RULE-04",
+    "path": "rules/generators/reports.md",
+    "title": "GitHub Pages handbook"
   },
   {
     "depends": [
@@ -452,9 +472,10 @@
       "AC-04",
       "ARCH-03",
       "FR-05",
-      "RULE-03"
+      "RULE-03",
+      "RULE-04"
     ],
-    "digest": "6a2abf8cd1d89281825b5382b5abb6e91d4ae7242c674a0d966742afcbf39ff1",
+    "digest": "583d89dd7eaff63c164c8a6aec0bf165b3eb75074e58f0912389b66ece337eba",
     "id": "SK-08",
     "path": ".agents/skills/manage-target/contract.json",
     "title": "manage-target contract"
