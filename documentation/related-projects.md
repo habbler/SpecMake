@@ -2,7 +2,7 @@
 
 Which project comes closest depends on what you want to do. **Drasil** is the closest match for generating several implementations and documents from shared knowledge. **SpecD** is the closest match for tracing a change through a codebase with an agent. **StrictDoc** is the closest match for browsing the relationships between requirements and source code.
 
-This comparison uses the linked project documentation. The [ledger experiment](#a-comparison-using-the-greenfield-ledger) is a proposal. We have not benchmarked these tools against one another.
+This comparison uses the linked project documentation. See the [source review and Greenfield results](ledger-comparison.md) for the trials completed and their limits. The experiment design below describes the wider comparison.
 
 ## What SpecMake does today
 
