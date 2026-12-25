@@ -14,5 +14,13 @@
     "work-1-1": "Preserve identity through Unicode insertion, file moves and shallow checkout.",
     "work-1-2": "Report ambiguous copies and conflicting bindings without choosing silently."
   },
-  "escalate": true
+  "escalate": true,
+  "resolution": {
+    "OBL-01": "b62a496ae0b479f14ff7ed08aede4ce8e5fdf2f11f0b67ecf90f887b83d3e18d",
+    "AC-01": "9561bf691f66fb2c02cc72619012da938f59d7253a4aa13417227aa4040d0190",
+    "ADR-19": "984a1b22b51acd0c122550887359eceb645a27be2f98af6975e46c2e6be4f35a",
+    "ARCH-05": "6f81bcea1e2846ab1a3191000e6ec7d74ee6afb42aeaf6e2205e757f8a6009c8",
+    "FR-01": "c9c6a0b7afd14b2b7db813696a36b9ceb0f766f3c6f7c5983b17858a455c1d80",
+    "FR-02": "0124ad0582cdae5dcbc1ddde7bde3f1705a39b8271f371271be19f9f0387ec71"
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "status": "proposed",
-  "version": "0.1-draft",
+  "status": "active",
+  "version": "1",
   "parents": {
     "Entity": null,
     "Artifact": "Entity",

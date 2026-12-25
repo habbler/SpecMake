@@ -1,0 +1,25 @@
+# Scope review for the first semantic release
+
+## ADR-17 M0 disposition and release boundary
+
+Proceed with an additive index. The AC-23 review compared the 98 proposal records with the earlier 0.5 baseline. All fifteen questions reach acceptance work. All thirteen invariants have distinguishing cases in AC-13 through AC-22. Deleting the incoming edges of a changed producer violates INV-01 even if every node survived. Conversely, equal signatures cannot justify skipping an equality test. A duplicate quotation blocks automatic relocation. A fresh test result cannot resolve the disagreement in EX-01.
+
+Adopt ADR-05 through ADR-10 for an external, versioned vocabulary with explicit standing. Accept ADR-11 through ADR-13 with conservative queries and independent existing verification. Accept ADR-14 as a comparison policy only. The SpecD experiment rules out relying on its tested incremental results for omissions. Use ADR-15 and ADR-16 to permit native specifications and specialized adapters. Defer a general inference language, a common backend and automatic semantic equivalence. No requirement to generate another programming language follows from this decision.
+
+M1 accepts a rooted, single-parent kind hierarchy and named relation signatures. A currency constraint needs one parent. Independent concerns can be expressed by separate links. Reject collisions and multiple inheritance until a use case defines conflict resolution. A failed candidate must leave the last usable graph intact. Subsequent milestones can expose advisory results while the conservative 0.5 dependency graph remains authoritative for validation. Revisit this boundary only with differential tests and reviewed evidence of complete reads.
+
+## ADR-18 Compatibility of typed links
+
+A generic dependency survives every import, even alongside several more precise edges. An inferred call has no automatic authority to relax it. A future retirement requires a reviewed, versioned mapping of every prior observation, independent comparison of impact in both directions and a reversible migration. Until that is available there is no automatic retirement. This trades unnecessary checks for preserving existing obligations across upgrades.
+
+## ADR-19 Exact external anchors
+
+Use exact UTF-8 quotations with matching supplied context in the declared path or search set. Require a unique supported candidate for every role and ordinal. For an anchor without surrounding context, only the original interval and digest can support an exact unique match. A weak, conflicting, missing or ambiguous binding stays unresolved. A reviewer edits the binding in Git to resolve it. A split uses new IDs and explicit supersedes links to the retired ID. Heuristic similarity and structural symbol matching remain deferred.
+
+The history-free fixtures move two regions through a Unicode insertion, discard SQLite and compare their content fingerprint. Duplicating one region with matching context must block the binding. A separate split fixture preserves the old tombstone and both successors. The test deliberately uses an ordinary directory without Git history.
+
+## ADR-20 Static Python suggestions and publication scope
+
+Use the standard Python AST for advisory observations. Replay the two Greenfield edits from the comparison study. Re-extract only changed files and reconnect all call sites. In the 0.6 experiment both cold and warm runs preserved the three callers and the two direct requirement links. No conclusion about a newer upstream SpecD release follows. Do not rely on static name matching to resolve runtime dispatch, shadowing or reflection.
+
+Use a separate, positive publication list for the offline trace. Export only approved IDs, display labels, kinds, link types, standing, endpoints and summary states. Never emit raw source, paths, quotations, review reasons or the rest of the snapshot. Treat the public manifest as reviewed publication content. Defer a general graphical explorer and StrictDoc integration until they can demonstrate the same disclosure boundary.

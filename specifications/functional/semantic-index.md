@@ -4,7 +4,7 @@ M0 proposal for review. The examples describe expected behavior.
 
 ## FR-17 Bind external identities to regions
 
-Proposed. Attach a stable ID to one or more ordered regions without changing the source. Record each role and ordinal. Resolve against a named revision using ARCH-04 and ARCH-05. Expose candidate spans and reasons. Require explicit lineage for split or merge. Preserve a tombstone for a retired ID. An incomplete required region prevents resolution of the whole subject.
+Attach a stable ID to one or more ordered regions without changing the source. Record each role and ordinal. Resolve against a named revision using ARCH-04 and ARCH-05. Expose candidate spans and reasons. Require explicit lineage for split or merge. Preserve a tombstone for a retired ID. An incomplete required region prevents resolution of the whole subject.
 
 ## FR-18 Query a bounded graph
 

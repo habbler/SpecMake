@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpecMake · Public trace</title>
+<style>body{margin:auto;max-width:60rem;padding:2rem;font:1rem/1.6 system-ui;color:#172e35;background:#fbfaf6}
+a{color:#08675e}a:focus{outline:3px solid orange}article{border-top:1px solid #999;padding:1rem}
+article:target{background:#e4efea}h1,h2{font-family:Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.04;margin:.4em 0}
+input{display:block;width:100%;padding:.7rem;font:inherit;border:1px solid #819994;background:white;box-sizing:border-box}
+small,label{font:bold .9rem monospace;color:#08675e}nav{margin:1rem 0 2rem}nav a{padding:.35rem .7rem;background:#edf0eb;text-decoration:none}
+nav a:hover{text-decoration:underline}article h2{margin-bottom:0}article p{margin-top:.25rem;font:1rem monospace}
+@media(min-width:42rem){nav{grid-template-columns:1fr 1fr}}nav{display:grid;gap:.45rem}
+li{margin-bottom:.55rem}body{overflow-wrap:anywhere}</style>
+<small>SpecMake / Trace explorer</small>
+<h1 id="index">Follow a requirement</h1><p>Select an entry to follow its relationships in either direction.
+Only links selected for publication appear here. A missing link does not establish absence.</p>
+<label hidden>Find an ID or title<input type="search" autocomplete="off"></label>
+<div aria-live="polite"></div><nav>
+<a href="#AC-13">AC-13 · Exercise a currency constraint and malformed profiles</a>
+<a href="#AC-14">AC-14 · Preserve every legacy pair</a>
+<a href="#FM-04">FM-04 · Well-formed edges</a>
+<a href="#FR-15">FR-15 · Validate kind and relation definitions</a>
+<a href="#FR-16">FR-16 · Keep typed assertions distinct</a>
+<a href="#INV-02">INV-02 · Require valid endpoints</a>
+<a href="#ONT-01">ONT-01 · Entity kinds and inheritance</a>
+<a href="#ONT-02">ONT-02 · Relationship signatures</a>
+<a href="#REGISTRY-01">REGISTRY-01 · The Python registry function</a>
+<a href="#SUITE-01">SUITE-01 · The profile regression test</a>
+<a href="#UC-13">UC-13 · Can a team extend the vocabulary?</a>
+</nav><main>
+<article tabindex="-1" id="AC-13"><h2>Exercise a currency constraint and malformed profiles</h2>
+<p>AC-13 · Example · resolved</p><ul>
+<li>depends_on to <a href="#FR-15">FR-15 · Validate kind and relation definitions</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="AC-14"><h2>Preserve every legacy pair</h2>
+<p>AC-14 · Example · resolved</p><ul>
+<li>depends_on to <a href="#INV-02">INV-02 · Require valid endpoints</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="FM-04"><h2>Well-formed edges</h2>
+<p>FM-04 · Predicate · resolved</p><ul>
+<li>depends_on to <a href="#ONT-02">ONT-02 · Relationship signatures</a> (accepted)</li>
+<li>depends_on from <a href="#INV-02">INV-02 · Require valid endpoints</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="FR-15"><h2>Validate kind and relation definitions</h2>
+<p>FR-15 · Requirement · resolved</p><ul>
+<li>Stage: current · Evidence: passed · Review: current</li>
+<li>depends_on from <a href="#AC-13">AC-13 · Exercise a currency constraint and malformed profiles</a> (accepted)</li>
+<li>depends_on to <a href="#UC-13">UC-13 · Can a team extend the vocabulary?</a> (accepted)</li>
+<li>depends_on from <a href="#ONT-01">ONT-01 · Entity kinds and inheritance</a> (accepted)</li>
+<li>implements from <a href="#REGISTRY-01">REGISTRY-01 · The Python registry function</a> (accepted)</li>
+<li>verifies from <a href="#SUITE-01">SUITE-01 · The profile regression test</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="FR-16"><h2>Keep typed assertions distinct</h2>
+<p>FR-16 · Requirement · resolved</p><ul>
+<li>Stage: current · Evidence: passed · Review: current</li>
+<li>depends_on from <a href="#ONT-02">ONT-02 · Relationship signatures</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="INV-02"><h2>Require valid endpoints</h2>
+<p>INV-02 · Invariant · resolved</p><ul>
+<li>depends_on from <a href="#AC-14">AC-14 · Preserve every legacy pair</a> (accepted)</li>
+<li>depends_on to <a href="#FM-04">FM-04 · Well-formed edges</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="ONT-01"><h2>Entity kinds and inheritance</h2>
+<p>ONT-01 · Artifact · resolved</p><ul>
+<li>depends_on to <a href="#FR-15">FR-15 · Validate kind and relation definitions</a> (accepted)</li>
+<li>depends_on from <a href="#ONT-02">ONT-02 · Relationship signatures</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="ONT-02"><h2>Relationship signatures</h2>
+<p>ONT-02 · Artifact · resolved</p><ul>
+<li>depends_on from <a href="#FM-04">FM-04 · Well-formed edges</a> (accepted)</li>
+<li>depends_on to <a href="#FR-16">FR-16 · Keep typed assertions distinct</a> (accepted)</li>
+<li>depends_on to <a href="#ONT-01">ONT-01 · Entity kinds and inheritance</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="REGISTRY-01"><h2>The Python registry function</h2>
+<p>REGISTRY-01 · Function · resolved</p><ul>
+<li>implements to <a href="#FR-15">FR-15 · Validate kind and relation definitions</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="SUITE-01"><h2>The profile regression test</h2>
+<p>SUITE-01 · Test · resolved</p><ul>
+<li>verifies to <a href="#FR-15">FR-15 · Validate kind and relation definitions</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+<article tabindex="-1" id="UC-13"><h2>Can a team extend the vocabulary?</h2>
+<p>UC-13 · Intent · resolved</p><ul>
+<li>depends_on from <a href="#FR-15">FR-15 · Validate kind and relation definitions</a> (accepted)</li>
+</ul><a href="#index">Back to index</a></article>
+</main><script>
+const field = document.querySelector("input");
+field.parentNode.hidden = false;
+field.addEventListener("input", () => {
+  let count = 0;
+  for (const link of document.querySelectorAll("nav a")) {
+    link.hidden = !link.textContent.toLowerCase().includes(field.value.trim().toLowerCase());
+    if (!link.hidden) count++;
+  }
+  document.querySelector("[aria-live]").textContent = count + " matches";
+});
+</script></html>

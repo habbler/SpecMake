@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "nodes": {
+    "REGISTRY-01": {
+      "kind": "Function",
+      "regions": [{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def registry(extension=None):","suffix":"\n    spec ="}]
+    },
+    "SUITE-01": {
+      "kind": "Test",
+      "regions": [{"path":"tests/python/test_semantic.py","role":"declaration","ordinal":0,"text":"def test_profile(self):","prefix":"\n    "}]
+    }
+  },
+  "edges": [
+    {"id":"profile-implementation","source":"REGISTRY-01","target":"FR-15","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-17"}},
+    {"id":"profile-regression","source":"SUITE-01","target":"FR-15","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-13"}}
+  ]
+}

@@ -85,7 +85,7 @@ def workflows(root, links, texts=None):
                      instructions, 0, len(instructions))
 
 
-def index(root, texts=None, interventions=None):
+def index(root, texts=None, interventions=None, locations=None):
     root = root.resolve()
     cfg, area = project.config(root)
     cache = project.local(area, ".build")
@@ -116,6 +116,9 @@ def index(root, texts=None, interventions=None):
                 db.executemany("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                                workflows(root, links, texts))
             rows = db.execute("SELECT id,title,path,digest FROM artifact ORDER BY id").fetchall()
+            if locations is not None:
+                for key,path,start,end,line in db.execute("SELECT id,path,start_byte,end_byte,start_line FROM artifact"):
+                    locations[key] = dict(path=path,start=start,end=end,line=line)
             missing = (set(links) | {v for vs in links.values() for v in vs}) - {r[0] for r in rows}
             if missing:
                 raise ValueError(f"unknown IDs {sorted(missing)}")
@@ -159,7 +162,8 @@ def plan(root):
     prefix = Path(os.path.relpath(root, area / "documentation")).as_posix()
     texts = {}
     groups = {}
-    rows = index(root, texts, groups)
+    locations = {}
+    rows = index(root, texts, groups, locations)
     assessment = development.assess(root, rows, groups)
     destinations = set()
     changes = outputs.Batch()
@@ -172,9 +176,21 @@ def plan(root):
         name = target["output"]
         pages = target["format"] == "github-pages"
         valid = name == "docs/index.html" if pages else re.fullmatch(r"[a-z0-9_-]+\.(md|json)", name)
+        if target["format"] == "semantic-explorer":
+            valid = name == "docs/trace.html"
         if not valid or name in destinations:
             raise ValueError(f"invalid or conflicting output {name}")
-        if pages:
+        if target["format"] == "semantic-explorer":
+            if __package__:
+                from . import semantic
+            else:
+                import semantic
+            graph = semantic.snapshot(root, rows, locations=locations)
+            graph["assurance"] = semantic.observations.assurance(graph,assessment["requirements"])
+            publication = semantic.vocabulary.load(project.local(root,target["manifest"]))
+            data = ("\n".join(semantic.explorer.render(graph,publication))+"\n").encode()
+            pages = True
+        elif pages:
             section = development.report(assessment, html=True) if (area / "metadata/development.json").exists() else ""
             data = render_site(root, rows, texts, target["repository"], section,
                                template_path=target.get("template"), example_path=target.get("example"))
@@ -201,6 +217,23 @@ def main():
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init").add_argument("--existing", action="store_true")
+    trial = commands.add_parser("trial", help="run trusted validators on a trusted replacement in a temporary copy")
+    trial.add_argument("source")
+    trial.add_argument("candidate", type=Path)
+    trial.add_argument("--accept", metavar="DIGEST")
+    graph = commands.add_parser("graph", help="inspect the semantic projection")
+    graph.add_argument("action", choices=("schema","snapshot","impact","explain","show","pairs","changes","explore","gaps","assess"))
+    graph.add_argument("key", nargs="?")
+    graph.add_argument("--depth", type=int)
+    graph.add_argument("--relation", action="append", default=[])
+    graph.add_argument("--standing", choices=("accepted","proposed","rejected","superseded","all"), default="accepted")
+    graph.add_argument("--target")
+    graph.add_argument("--cold", action="store_true")
+    graph.add_argument("--audit", action="store_true")
+    anchor = commands.add_parser("anchor", help="preview a UTF-8 byte-range anchor")
+    anchor.add_argument("path")
+    anchor.add_argument("start", type=int)
+    anchor.add_argument("end", type=int)
     commands.add_parser("plan").add_argument("--diff", action="store_true")
     review = commands.add_parser("review", help="inspect or accept a requirement's contract and checks")
     review.add_argument("requirement")
@@ -229,6 +262,22 @@ def main():
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "trial":
+            if __package__:
+                from . import repair
+            else:
+                import repair
+            return repair.run(root, index, args.source, args.candidate, args.accept)
+        if args.command in ("graph","anchor"):
+            if __package__:
+                from . import semantic, regions
+            else:
+                import semantic, regions
+            if args.command == "anchor":
+                print(encode(regions.anchor(root,args.path,args.start,args.end)).decode(), end="")
+            else:
+                semantic.run(root, index, args)
+            return 0
         if args.command == "init":
             project.initialize(root, args.existing)
             print("Created specmake.toml and specmake-data/")
@@ -251,7 +300,8 @@ def main():
             return 0
         if args.command in ("index", "impact", "explain", "issues", "unresolved", "resolution", "github"):
             groups = {}
-            rows = index(root, interventions=groups)
+            locations = {}
+            rows = index(root, interventions=groups,locations=locations)
             cfg, area = project.config(root)
             repo, bindings = github_issues.settings(cfg, area, groups)
             if args.command == "resolution":
@@ -261,6 +311,14 @@ def main():
             if args.command == "github":
                 return github_issues.run(args, repo, bindings, groups, rows)
             if args.command == "index":
+                if project.local(area, "metadata/semantic.json").exists():
+                    if __package__:
+                        from . import semantic
+                    else:
+                        import semantic
+                    typed = semantic.snapshot(root, rows, locations=locations)
+                    print(len(typed["nodes"]), "semantic nodes,", len(typed["edges"]), "typed edges,",
+                          len(typed["gaps"]), "gaps")
                 print(len(rows), "artifacts indexed,", len(groups), "obligations")
                 return 0
             graph = rows + list(groups.values())
@@ -314,9 +372,21 @@ def main():
             print("Reports current")
         if args.command == "check":
             groups = {}
-            rows = index(root, interventions=groups)
+            locations = {}
+            rows = index(root, interventions=groups,locations=locations)
             assessment = development.assess(root, rows, groups)
             failures = bool(changes)
+            _, area = project.config(root)
+            if project.local(area, "metadata/semantic.json").exists():
+                if __package__:
+                    from . import semantic
+                else:
+                    import semantic
+                graph = semantic.snapshot(root, rows, audit=True, locations=locations)
+                for gap in graph["gaps"]:
+                    if graph["edges"][gap["edge"]]["standing"] == "accepted":
+                        print("Unresolved semantic link", gap)
+                        failures = True
             for key, claim in assessment["requirements"].items():
                 if claim["stage"] == "review required":
                     print(key, "review required · evidence", claim["evidence"],

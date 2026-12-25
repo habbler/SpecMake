@@ -395,6 +395,51 @@
   },
   {
     "depends": [
+      "AC-23",
+      "ADR-07",
+      "ADR-10",
+      "ONT-01",
+      "ONT-02"
+    ],
+    "digest": "94135c6dab889f3c871f73bd5f51f5a711eb9d740568dc74064e1984fceae12b",
+    "id": "ADR-17",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "M0 disposition and release boundary"
+  },
+  {
+    "depends": [
+      "AC-14",
+      "ARCH-10"
+    ],
+    "digest": "ed271898f8aa9d20eb1ac40372bd0dfbdc933642b7f6473555cd336b5633b2f4",
+    "id": "ADR-18",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "Compatibility of typed links"
+  },
+  {
+    "depends": [
+      "AC-15",
+      "ARCH-04",
+      "ARCH-05"
+    ],
+    "digest": "a1a7b8829ac78dd9d580ac879d5352553ad7a2447ab4ea94d31452020bd8b6f4",
+    "id": "ADR-19",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "Exact external anchors"
+  },
+  {
+    "depends": [
+      "AC-19",
+      "AC-20",
+      "ADR-14"
+    ],
+    "digest": "c967997f8ecc19fea93635ac39291f3bb7ee34b8aaa71cb7d1d6aac15511cff9",
+    "id": "ADR-20",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "Static Python suggestions and publication scope"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],
@@ -435,7 +480,7 @@
     "depends": [
       "FR-02"
     ],
-    "digest": "74ab64ee20d53e9dcdd5f3d6539364aaf0e795c13c3dbf7be6ebad220e0208d3",
+    "digest": "b9611529d117a059c4edfdc25fea5d99db2ba16e034e10ae3752f726057e8555",
     "id": "ARCH-05",
     "path": "architecture/constraints/anchors.md",
     "title": "Resolution policy"
@@ -835,7 +880,7 @@
       "FR-01",
       "UC-13"
     ],
-    "digest": "f7d7909d038b59ef8bd89632fece935aa0a07e25a0c04a428c7207fde5cd9350",
+    "digest": "3326f9656cc50cd237ae862e7fec8b93235c4a177bdccc7ddc33111b91497d25",
     "id": "FR-15",
     "path": "specifications/functional/ontology.md",
     "title": "Validate a versioned vocabulary"
@@ -849,7 +894,7 @@
       "UC-11",
       "UC-14"
     ],
-    "digest": "cd8019bdd3b6c4ba2b5911dd105d7417fdf33491ae8a5649fa661cc2defdba83",
+    "digest": "a89cbd4f8e1fc39c4c66c993180a40bc0b7167549da68d717086ff0342c3d412",
     "id": "FR-16",
     "path": "specifications/functional/ontology.md",
     "title": "Keep typed assertions distinct"
@@ -861,7 +906,7 @@
       "UC-06",
       "UC-07"
     ],
-    "digest": "9df42e2f24322e861033aa183e6ae63ecb0fa705a30bfdbc6c9d73ee0a41f64b",
+    "digest": "2715153ba405c547cf00e3dff5ebb6e573ddecfd4b5e7e45517ab065c73bcb50",
     "id": "FR-17",
     "path": "specifications/functional/semantic-index.md",
     "title": "Bind external identities to regions"
@@ -1157,7 +1202,7 @@
     "depends": [
       "FR-15"
     ],
-    "digest": "ef05b91af6ffd589bf7a393d178358581cb6ea08224b7b23e6ab6d983a4caa7f",
+    "digest": "f12a25ba3e57710002ab76f111090a9eb76b4957a14080da00862837afde16e2",
     "id": "ONT-01",
     "path": "specifications/functional/vocabulary.md",
     "title": "Kinds and inheritance"
@@ -1167,7 +1212,7 @@
       "FR-16",
       "ONT-01"
     ],
-    "digest": "e5d30a50231c96814622afe032395fc2faecdb85bf132b1b35526107aebb3c1c",
+    "digest": "e1719401d989a56562986b645da06511a2e37a330ca34cdf0d3d1f41bf40f86e",
     "id": "ONT-02",
     "path": "specifications/functional/vocabulary.md",
     "title": "Relationship signatures"
@@ -1177,7 +1222,7 @@
       "FR-16",
       "ONT-02"
     ],
-    "digest": "e7dada848dcc9b550831cb90332e2a7a421adf141891565c159c6a4bf1f12768",
+    "digest": "4b346edb77bbc01591b4ae13903eba9e672eb2294130460b472358456b861314",
     "id": "ONT-03",
     "path": "specifications/functional/vocabulary.md",
     "title": "Provenance and decisions"
@@ -1187,7 +1232,7 @@
       "AC-23",
       "ARCH-10"
     ],
-    "digest": "9973fd3aed05ad92b7fb585874bc8259ea10fc57062f2f4f1d538977762b9100",
+    "digest": "f2835501f8d07d8a970d36b567498525e961938111161d80bb08ba5d08414bdc",
     "id": "PLAN-00",
     "path": "architecture/semantic-roadmap.md",
     "title": "M0 Design review"
@@ -1198,7 +1243,7 @@
       "ARCH-06",
       "PLAN-00"
     ],
-    "digest": "2b605f827eeb0a7d727bf242d654d01e9b4230bae7368ccead54ad5e1c575454",
+    "digest": "a6091bec18d3e77cf5a2c4e1e753f7ddcac6833b360bb397e387f8ebeb71e391",
     "id": "PLAN-01",
     "path": "architecture/semantic-roadmap.md",
     "title": "M1 Vocabulary"
@@ -1209,7 +1254,7 @@
       "ARCH-10",
       "PLAN-01"
     ],
-    "digest": "bbee8089b5fd1248bdfa0df4dab93f7c186d802268192a82e2cd1704c1e1db49",
+    "digest": "e8cee25f722cca334fdc3f04cdd554ee92c6ec2a77116d0dbe56de1695c9924e",
     "id": "PLAN-02",
     "path": "architecture/semantic-roadmap.md",
     "title": "M2 Typed graph"
@@ -1220,7 +1265,7 @@
       "ARCH-07",
       "PLAN-02"
     ],
-    "digest": "7c5fd55d257b952002e6bf109424baab4c345a5c057e8c8e9ab427a7034fd765",
+    "digest": "15db386f24f0d8335debe193ac6f320a6d5d2e4c6a73798062a8f111aeb31aa1",
     "id": "PLAN-03",
     "path": "architecture/semantic-roadmap.md",
     "title": "M3 External identity"
@@ -1232,7 +1277,7 @@
       "PLAN-02",
       "PLAN-03"
     ],
-    "digest": "6e8d31e244210d9ad3d79f0d647be1a005a5794a3eb7fe528c258552b6375b84",
+    "digest": "faa660b4c52b399c7920e3d662f313e729c090d6a91c73a69618d41df190475c",
     "id": "PLAN-04",
     "path": "architecture/semantic-roadmap.md",
     "title": "M4 Graph queries"
@@ -1243,7 +1288,7 @@
       "FM-07",
       "PLAN-04"
     ],
-    "digest": "5069e0089c21e9ed1e0c4197089c45a4bdc64c2cee2a914e0932f469a4cabc4a",
+    "digest": "69a7dca054fb352ea0ca6ba028c3c7b8f44c9c6c373b49923c46ead591490301",
     "id": "PLAN-05",
     "path": "architecture/semantic-roadmap.md",
     "title": "M5 Property reads"
@@ -1254,7 +1299,7 @@
       "FM-08",
       "PLAN-05"
     ],
-    "digest": "c63f5509e26228d31b3e602d97e869b4d926efd2d51b8fc941fa07a4512180a2",
+    "digest": "1c3b00a2ace640a8c0c91189fade02319e2e14515c7a93d89723363f51c77ac4",
     "id": "PLAN-06",
     "path": "architecture/semantic-roadmap.md",
     "title": "M6 Incremental index"
@@ -1266,7 +1311,7 @@
       "PLAN-03",
       "PLAN-06"
     ],
-    "digest": "285e0c3ee293ba9a507c5925a3768d795af05cf1aaf89662d0a16189caf3b2ce",
+    "digest": "00ea7b69d3efe835f43ca1026e40ddb89345c51a95a2f377d74dfc5159052ca0",
     "id": "PLAN-07",
     "path": "architecture/semantic-roadmap.md",
     "title": "M7 Python facts"
@@ -1278,7 +1323,7 @@
       "PLAN-04",
       "PLAN-06"
     ],
-    "digest": "7681ed04819f988786dd91790fb9252a61108b4641bcbf885455dc3719bf704a",
+    "digest": "e361830ddd1f5592a7b41430544e805d0dfc8fab9d054af6967554fa52410aef",
     "id": "PLAN-08",
     "path": "architecture/semantic-roadmap.md",
     "title": "M8 Trace explorer"
@@ -1291,7 +1336,7 @@
       "PLAN-06",
       "PLAN-07"
     ],
-    "digest": "9c8e6407dd9c77c96cf51f7ec3f4b264b20d369f04d6ff31c403dc007b32073a",
+    "digest": "9ad06e6ceb5b66c20027a82331fc8cee5ec728968f933124c2f357ed0cfb5e67",
     "id": "PLAN-09",
     "path": "architecture/semantic-roadmap.md",
     "title": "M9 Semantic revalidation"
@@ -1302,7 +1347,7 @@
       "ARCH-09",
       "PLAN-09"
     ],
-    "digest": "bcd7f6c31966358c7f16029c97944ab84f4706a7c942e4ca971b61788ccf0aff",
+    "digest": "848cf504cb2de1e4ea2f91bf9a483e57afbcf89ec3e20e95f6fd5dcd94ddcebd",
     "id": "PLAN-10",
     "path": "architecture/semantic-roadmap.md",
     "title": "M10 Controlled repair"

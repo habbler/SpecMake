@@ -1,0 +1,27 @@
+{
+  "nodes": {
+    "UC-13": "Can a team extend the vocabulary?",
+    "FR-15": "Validate kind and relation definitions",
+    "AC-13": "Exercise a currency constraint and malformed profiles",
+    "ONT-01": "Entity kinds and inheritance",
+    "FR-16": "Keep typed assertions distinct",
+    "ONT-02": "Relationship signatures",
+    "FM-04": "Well-formed edges",
+    "INV-02": "Require valid endpoints",
+    "AC-14": "Preserve every legacy pair",
+    "REGISTRY-01": "The Python registry function",
+    "SUITE-01": "The profile regression test"
+  },
+  "edges": [
+    "legacy:FR-15:UC-13",
+    "legacy:AC-13:FR-15",
+    "legacy:ONT-01:FR-15",
+    "legacy:ONT-02:FR-16",
+    "legacy:ONT-02:ONT-01",
+    "legacy:FM-04:ONT-02",
+    "legacy:INV-02:FM-04",
+    "legacy:AC-14:INV-02",
+    "profile-implementation",
+    "profile-regression"
+  ]
+}

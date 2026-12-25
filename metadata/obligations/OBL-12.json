@@ -15,5 +15,12 @@
   "blocked_by": [
     "OBL-11"
   ],
-  "escalate": false
+  "escalate": false,
+  "resolution": {
+    "OBL-12": "138e757c7e2d007afe2b67e3182ee98f5438961cea4ab17522a033559dda4bc5",
+    "AC-14": "58d388727309a14a4fb1bf41f27a448c148fed7d5771ec53b26962e3674a0777",
+    "ADR-18": "8f4b6afbf5a6dc89a3d57ae412057c98f2a20b6a4d16ca6a81c9b844cf2687ff",
+    "ARCH-10": "f1d3fd969a5cbc0171752543fca5b75c66a74155f906273a667098df0bbd8116",
+    "FR-16": "3b463000f4fe41983c2753b9c334eb2fbdc24498c73f7d0f0d37c468e5d9173b"
+  }
 }

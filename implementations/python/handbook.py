@@ -17,6 +17,8 @@ CHAPTERS = {
     "FM": "Formal model", "ARCH": "Architecture",
     "ADR": "Design decisions", "RULE": "Rules and evidence",
     "AC": "Acceptance scenarios", "PROC": "Agent procedures", "SK": "Skill contracts",
+    "UC": "Use cases", "NFR": "Quality", "ONT": "Vocabulary", "INV": "Invariants",
+    "PLAN": "Delivery plan", "EX": "Worked histories",
     "SRC": "Implementation", "TEST": "Executable tests",
 }
 

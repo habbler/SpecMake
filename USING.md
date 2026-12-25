@@ -124,3 +124,7 @@ Since 0.5, requirements declared verified or released in metadata/development.js
 4. Run `specmake plan --diff`, `specmake build` and `specmake check`. A successful `verify` reports command success. A pending review still fails `check`, even with current reports. Use `specmake coverage` to see both states.
 
 The digest covers the requirement mapping, the requirement and acceptance clauses with their transitive prerequisites and edges, and each mapped validator's configuration and inputs. For named suite tests it also includes the project's shared evidence_inputs files. Broad shared patterns can invalidate several reviews at once. Unrelated clauses outside that boundary leave the review intact. Returning to identical inputs restores applicability. A reason is a reviewer's assertion, not a proof of semantics or an authenticated signature. Enforce reviewer independence through repository permissions and review policy where required.
+
+## Semantic graph
+
+See the [0.6 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.

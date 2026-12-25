@@ -1,6 +1,6 @@
 # M0 review guide · Semantic dependencies
 
-**Proposed · approval pending under OBL-10.** Review the model before implementing M1. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
+**Scope reviewed in [ADR-17](../architecture/decisions/semantic-release.md).** See the [0.6 guide](../documentation/semantic-graph.md) for executable commands. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
 
 ## Start with one change
 
@@ -14,7 +14,7 @@ The 0.5 bootstrap already indexes headings and mapped files, follows generic dep
 
 | Topic | What to review | Primary sources | Gate |
 |---|---|---|---|
-| 1. Ontology | Which distinctions affect a decision? | [Requirements](../specifications/functional/ontology.md), [terms](../specifications/functional/vocabulary.md), [draft data](../ontology/semantic-index.json) | M1, M2 |
+| 1. Ontology | Which distinctions affect a decision? | [Requirements](../specifications/functional/ontology.md), [terms](../specifications/functional/vocabulary.md), [profile data](../ontology/semantic-index.json) | M1, M2 |
 | 2. Identity | Can an unchanged region move or split? | [Existing anchors](../architecture/constraints/anchors.md), [resolution](../specifications/formal/identity.md) | M3 |
 | 3. Properties | What does each consumer actually read? | [Change requirements](../specifications/functional/change-management.md), [observations](../specifications/formal/validity.md) | M5 |
 | 4. Authority | What survives deleting SQLite? | [Accepted decisions](../architecture/decisions/authority.md), [proposed components](../architecture/semantic-index.md) | M2, M6 |
@@ -34,7 +34,7 @@ The new sequence incorporates the previous Fragment identity (M3), Incremental c
 ## Review checklist
 
 1. Walk the fifteen questions. For each, identify a user, an observable answer, a failure boundary and a distinguishing example. Reject a type or rule with no useful decision to support.
-2. Check the direction of each relation and the treatment of absence, incomplete coverage, conflicting evidence and cycles. Review the [draft profile](../ontology/semantic-index.json) against ONT-01 to ONT-03. It is an illustrative machine-readable proposal outside the live index. The Markdown clauses and roadmap are indexed. Approve a single owner for each definition before migration.
+2. Check the direction of each relation and the treatment of absence, incomplete coverage, conflicting evidence and cycles. Review the [version 1 profile](../ontology/semantic-index.json) against ONT-01 to ONT-03. The packaged profile defines the registry. The indexed Markdown clauses explain its meaning.
 3. Challenge the examples. A changed implementation with the same signature is insufficient to establish equal behavior. A passing test that encodes old intent is insufficient to renew review. Check that the conservative fallback is affordable.
 4. Examine reuse before adopting a provider. The [comparative study](../documentation/ledger-comparison.md) distinguishes source review from measured trials. Do not select a universal code generator, database replacement or inference language as a prerequisite to M1.
 5. Record the disposition of each contested proposal in a separate indexed decision with rationale and references. Review that decision in Git. Resolve OBL-10 only with independent evidence under the [obligation workflow](../ISSUES.md). Keep deferred items open.
@@ -53,9 +53,10 @@ The initial review checks the structure of the proposal. It provides no evidence
 
 ## Inspect with the existing CLI
 
-Run these read-only commands in a checkout with SpecMake installed. They exercise today's untyped trace, not the proposed semantics.
+Run these read-only commands in a checkout with SpecMake installed. The original trace commands and typed graph commands can be compared on the same checkout.
 
 ```sh
+specmake graph explain AC-17 --audit
 specmake explain AC-17
 specmake impact UC-01
 specmake explain PLAN-10

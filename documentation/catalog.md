@@ -43,6 +43,10 @@ Generated from identified sections. Edit the sources.
 | ADR-14 | [Reuse through adapters](../architecture/decisions/semantic-index.md) | FR-18, FR-21, FR-22 |
 | ADR-15 | [Executable contracts where appropriate](../architecture/decisions/semantic-index.md) | FR-06, FR-23 |
 | ADR-16 | [Select targets by semantics](../architecture/decisions/semantic-index.md) | BR-02, FR-05 |
+| ADR-17 | [M0 disposition and release boundary](../architecture/decisions/semantic-release.md) | AC-23, ADR-07, ADR-10, ONT-01, ONT-02 |
+| ADR-18 | [Compatibility of typed links](../architecture/decisions/semantic-release.md) | AC-14, ARCH-10 |
+| ADR-19 | [Exact external anchors](../architecture/decisions/semantic-release.md) | AC-15, ARCH-04, ARCH-05 |
+| ADR-20 | [Static Python suggestions and publication scope](../architecture/decisions/semantic-release.md) | AC-19, AC-20, ADR-14 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

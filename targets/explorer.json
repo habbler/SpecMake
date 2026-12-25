@@ -1,0 +1,5 @@
+{
+  "format": "semantic-explorer",
+  "output": "docs/trace.html",
+  "manifest": "metadata/public-trace.json"
+}

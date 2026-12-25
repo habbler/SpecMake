@@ -6,13 +6,15 @@
 
 A Make-like system for keeping requirements, formal specifications, implementations, tests and documentation consistent across software targets.
 
-**0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
+**0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. General repair, proof checking and model-assisted generation remain design goals.
 
-## Proposed semantic index
+## Semantic index · 0.6
 
-[Start the M0 design review](development/semantic-index.md) · [Read the worked histories](tests/abstract/worked-examples.md) · [Inspect the draft vocabulary](ontology/semantic-index.json)
+[Design and roadmap](development/semantic-index.md) · [Read the worked histories](tests/abstract/worked-examples.md) · [Inspect the vocabulary](ontology/semantic-index.json)
 
-The proposal asks when a changed rule requires work and when existing evidence can safely be reused. M0 is open for review. The new requirements, decisions and example outcomes are proposals for later milestones.
+[Use the graph CLI](documentation/semantic-graph.md) · [Explore the public trace](https://habbler.github.io/SpecMake/trace.html)
+
+Run `specmake graph impact FR-15 --audit` to see which artifacts consume the vocabulary requirement. The typed graph preserves legacy dependencies and supports external regions. Python facts, snapshot comparisons, public export and single-file repair trials are available for evaluation. Validator selection remains conservative.
 
 ## Try it
 

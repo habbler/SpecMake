@@ -14,4 +14,4 @@ For short regions cache the quotation, prefix and suffix. For long regions cache
 4. Rank unresolved candidates using text similarity and structural context. A model may suggest a match. Require confirmation for weak or conflicting matches and persist the accepted binding. No candidate means missing, multiple plausible matches mean ambiguous. Splits and merges require explicit lineage.
 5. Update the index separately from validation. Compare content, location and semantic context independently. A copied paragraph in another scope can have identical text and different meaning.
 
-The bootstrap handles explicitly identified Markdown headings only. It rescans headings and caches text anchors in SQLite. Anonymous-region matching is a later milestone.
+The original scanner handles explicit headings and mapped files. The semantic graph also supports external exact quotations under ADR-19. Fuzzy and structural matching remain future work.

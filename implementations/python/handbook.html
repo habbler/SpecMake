@@ -70,8 +70,8 @@ $topics
 <div><strong>02 / Trace</strong>Follow dependencies to the parts of each target that consume it.</div>
 <div><strong>03 / Validate</strong>Check existing results before generating a replacement.</div>
 </div>
-<p><strong>Running today.</strong> The Python bootstrap scans this repository, rebuilds a SQLite index and renders a Markdown catalog, a JSON inventory, a development report and this handbook. It compares the outputs with the committed files and writes only changed outputs.</p>
-<p><strong>Still in design.</strong> The <a href="#ARCH-02">incremental scheduler</a>, automatic repair, <a href="#ARCH-05">anonymous text relocation</a> and <a href="#ARCH-03">shared language targets</a> have specifications and acceptance scenarios. The bootstrap does not yet execute them.</p>
+<p><strong>Running today.</strong> <a href="trace.html">Explore a typed trace</a> from a requirement to its code and tests. The Python bootstrap scans this repository, rebuilds a SQLite index and renders a Markdown catalog, a JSON inventory, a development report and this handbook. It compares the outputs with the committed files and writes only changed outputs.</p>
+<p><strong>Still in design.</strong> The <a href="#ARCH-02">incremental scheduler</a>, automatic repair, <a href="#ARCH-05">structural relocation</a> and <a href="#ARCH-03">shared language targets</a> have specifications and acceptance scenarios. The bootstrap does not yet execute them.</p>
 <p>Git stores accepted inputs, outputs and evidence. The index is disposable. Each reference entry below links to its source, its prerequisites and the entries that use it. Follow <a href="#FR-02">FR-02</a> to see how a relocation requirement connects to a design and a test scenario.</p>
 </section>
 $development

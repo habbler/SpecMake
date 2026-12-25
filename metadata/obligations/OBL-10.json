@@ -13,5 +13,12 @@
     "semantic-10": "Record independent review against AC-23. Keep disputed choices open and identify M1 scope."
   },
   "blocked_by": [],
-  "escalate": false
+  "escalate": false,
+  "resolution": {
+    "OBL-10": "b9d2461e8b400e28d0e07bd9def6f47556eb309eb5fd1a847d057479bdcd3eff",
+    "ADR-17": "08bed48a3d6646fdadf9e8d3059db3431b0c4952a8934a4a1b1e7cf6ed18b47a",
+    "PLAN-00": "5c5e4be1e9ae7ea92c7a73a0bcc95816dd6bf5a4b84745b4c36247f42e97e40a",
+    "PLAN-08": "3e5ff87fb253a000224da05f40e25d6cde9b4229112dea110ddf5fcb3e7104f4",
+    "PLAN-10": "5bc844400f8a45600953d9da197c0cddebac460141e5aaced59c3c85cd987fb2"
+  }
 }
