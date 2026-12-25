@@ -6,15 +6,21 @@ import shutil
 import tempfile
 
 if __package__:
+    from .controlled import ignore
     from . import outputs, project, verification
     from .vocabulary import check
 else:
+    from controlled import ignore
     import outputs, project, verification
     from vocabulary import check
 
 
 def boundary(root, index, key):
     cfg, area = project.config(root)
+    check(
+        not (area / "metadata/implementations.json").exists(),
+        "use repair preview for managed outputs",
+    )
     rel = cfg.get("files", {}).get(key)
     check(key.startswith("SRC-") and rel, "select an existing SRC- implementation")
     path = project.local(root, rel)
@@ -62,15 +68,6 @@ def run(root, index, key, candidate, accept=None):
     )
 
     # Never carry Git metadata, stale bytecode, or links back into the original tree.
-    def ignore(directory, names):
-        return [
-            n
-            for n in names
-            if n in (".git", ".build", ".venv", "__pycache__")
-            or n.endswith(".pyc")
-            or (Path(directory) / n).is_symlink()
-        ]
-
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp).resolve() / "trial"
         shutil.copytree(root, stage, ignore=ignore)

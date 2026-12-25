@@ -221,6 +221,10 @@ def main():
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init").add_argument("--existing", action="store_true")
+    repair_cmd = commands.add_parser("repair", help="inspect ownership or validate a trusted patch directory")
+    repair_cmd.add_argument("operation", choices=("plan", "preview", "apply"))
+    repair_cmd.add_argument("directory", nargs="?", type=Path)
+    repair_cmd.add_argument("--accept", metavar="DIGEST")
     trial = commands.add_parser("trial", help="run trusted validators on a trusted replacement in a temporary copy")
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
@@ -274,6 +278,14 @@ def main():
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "repair":
+            if __package__:
+                from . import controlled
+            else:
+                import controlled
+            if (args.operation == "apply") != (args.accept is not None):
+                raise ValueError("only repair apply requires --accept DIGEST")
+            return controlled.run(root, index, args.directory, args.accept, args.operation != "plan")
         if args.command == "trial":
             if __package__:
                 from . import repair
@@ -421,6 +433,17 @@ def main():
                 print(name, state)
                 failures |= state != "passed"
             _, area = project.config(root)
+            if (project.local(area, "metadata/implementations.json").exists()
+                    or project.local(area, "metadata/provenance/implementations.json").exists()):
+                if __package__:
+                    from . import controlled, ownership
+                else:
+                    import controlled, ownership
+                model = controlled.inspect(root, index)
+                _, old, new, _ = ownership.inventory(root, area, model["targets"], model["outputs"], {})
+                if old != new or model["missing"] or any(x["blockers"] for x in model["outputs"].values()):
+                    print("Implementation ownership needs review · inspect with specmake repair plan")
+                    failures = True
             test_record = area / "metadata/provenance/tests.json"
             if not test_record.exists() and not assessment["validators"]:
                 print("No validators configured. Application behaviour is unchecked.")

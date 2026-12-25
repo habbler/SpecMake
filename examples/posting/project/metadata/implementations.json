@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "targets": {
+    "local": {"dimensions": {"language": "python", "architecture": "domain", "persistence": "sqlite"}},
+    "server": {"extends": "local", "dimensions": {"persistence": "postgres"}}
+  },
+  "outputs": {
+    "comparison": {
+      "path": "src/fixed.py", "owners": ["local", "server"],
+      "axes": ["language", "architecture"], "validators": ["boundaries"],
+      "region": ["# begin comparison", "# end comparison"]
+    },
+    "limit": {
+      "path": "config/limit.json", "owners": ["local"],
+      "axes": ["language", "persistence"], "validators": ["boundaries"]
+    }
+  }
+}

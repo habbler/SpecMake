@@ -1,0 +1,19 @@
+[project]
+name = "Posting limit"
+schema = 1
+workspace = "."
+
+[sources]
+sections = ["rules.md"]
+
+[files]
+SRC-01 = "src/fixed.py"
+SRC-02 = "src/configurable.py"
+CFG-01 = "config/limit.json"
+TEST-01 = "check.py"
+
+[validators.boundaries]
+command = ["{python}", "-B", "check.py"]
+subjects = ["TEST-01"]
+inputs = ["src/*.py", "config/*.json", "check.py"]
+version = "1"

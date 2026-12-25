@@ -13,5 +13,12 @@
     "work-7-1": "Clone a target, change persistence and keep the pure domain result shared.",
     "work-7-2": "Reject conflicts and preserve modified and shared files when retiring targets."
   },
-  "escalate": true
+  "escalate": true,
+  "resolution": {
+    "OBL-07": "eabb4936f6da1895234bfcbcdbe00c44384e6bf2c05a00ff0ec3ba730bab5a37",
+    "AC-04": "ed92e8d87a9330a1c1688b78492301c98fc82f4fe467f7c95407a46893fb7176",
+    "ADR-28": "8833c7e347bde03add114b4d9d373e9993f4ba1857d2ca6c118e3473448038cc",
+    "ARCH-03": "7fa99f3c120e11d325c0372099996fb293391e7f480203f1d393674bc5be0d26",
+    "FR-05": "99e09acb0032ade50549ccc6b71d2cc037bad5125cc20a6cc21a0f0095562c35"
+  }
 }

@@ -167,4 +167,6 @@ The digest covers the requirement mapping, the requirement and acceptance clause
 
 Use [property validators](documentation/revalidation.md) in 0.11 to plan checks and distinguish counterexamples from inconclusive results.
 
-See the [0.11 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.
+Use [controlled repair](documentation/controlled-repair.md) in 0.12 for trusted implementation candidates. After syncing the managed procedures, ask `$specmake-repair` to prepare a preview for an approved rule.
+
+See the [0.12 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.

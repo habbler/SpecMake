@@ -54,6 +54,8 @@ Generated from identified sections. Edit the sources.
 | ADR-24 | [Scope-aware Python observations](../architecture/decisions/semantic-release.md) | AC-19, ADR-20, ARCH-07, FR-21 |
 | ADR-25 | [Use the existing query engine for agent questions](../architecture/decisions/agent-exploration.md) | AC-24, FR-22, FR-25 |
 | ADR-26 | [Revalidate declared observations with independent boundary cases](../architecture/decisions/revalidation.md) | AC-21, FM-08, FM-09, FR-23, RULE-01 |
+| ADR-27 | [Stage reviewed proposals against independent checks](../architecture/decisions/controlled-repair.md) | AC-03, AC-22, FM-02, FR-04, FR-24, RULE-03 |
+| ADR-28 | [Compose implementation targets by relevant dimensions](../architecture/decisions/controlled-repair.md) | AC-04, ARCH-03, FR-05 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -157,6 +159,7 @@ Generated from identified sections. Edit the sources.
 | PROC-14 | [reconcile-issues](../.agents/skills/reconcile-issues/SKILL.md) | SK-14 |
 | PROC-15 | [prepare-pull-request](../.agents/skills/prepare-pull-request/SKILL.md) | SK-15 |
 | PROC-16 | [specmake-explore](../.agents/skills/specmake-explore/SKILL.md) | SK-16 |
+| PROC-17 | [specmake-repair](../.agents/skills/specmake-repair/SKILL.md) | SK-17 |
 | RULE-01 | [Independent evidence](../rules/validators/evidence.md) | FR-06 |
 | RULE-02 | [From intent to patches](../rules/transformations/refinement.md) | FR-04 |
 | RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
@@ -178,6 +181,7 @@ Generated from identified sections. Edit the sources.
 | SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
 | SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
 | SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FR-18, FR-19, FR-21, FR-25, RULE-03 |
+| SK-17 | [specmake-repair contract](../.agents/skills/specmake-repair/contract.json) | AC-22, FM-02, FR-04, FR-05, FR-23, FR-24, RULE-03 |
 | UC-01 | [What changes with a rule?](../specifications/business/semantic-dependencies.md) | BR-05 |
 | UC-02 | [Why does this line exist?](../specifications/business/semantic-dependencies.md) | BR-06 |
 | UC-03 | [Which requirements lack an implementation?](../specifications/business/semantic-dependencies.md) | BR-05 |

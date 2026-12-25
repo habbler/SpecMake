@@ -13,5 +13,12 @@
     "work-5-1": "Use independent validation and bounded retries. Preserve the accepted tree on timeout or concurrent edit.",
     "work-5-2": "Demonstrate the configurable and hard-coded posting examples and an empty second patch."
   },
-  "escalate": true
+  "escalate": true,
+  "resolution": {
+    "OBL-05": "af71822359a6c825660589bbadb241147f3bd55610bbde879d8d6e3e49a7953b",
+    "AC-03": "dfbbb45ff3b39feccfde3ac7971d61790df6bb52641bf0bac2c69f13861ced90",
+    "ADR-27": "c02deb9b69782c3ca453188f6591744dd863df9c6957ac38af9c25b1fb185f47",
+    "FM-02": "ee9465d07ac3deffd16265753243b37f9339c1c84a99aa16187949507dafc14b",
+    "FR-04": "f4ac1415e326007b2152259d596c95346732936a8ae32d2234ef5503842b90b4"
+  }
 }

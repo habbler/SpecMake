@@ -16,4 +16,4 @@ Propagate uncertainty until every consumed observation has an adequate current j
 
 ## FR-24 Bound a repair by affected claims
 
-Proposed. Plan a minimal reviewable repair across affected targets with independent validation. Show changed claims, protected regions, dependencies, target owners, acceptance examples and write preconditions. Stage candidates outside the accepted tree. Refuse an obsolete base, a weakened oracle or an unverified required result. Preserve accepted decisions outside the authorized change.
+Plan a minimal reviewable repair across affected targets with independent validation. Show changed claims, protected regions, dependencies, target owners, acceptance examples and write preconditions. Stage candidates outside the accepted tree. Refuse an obsolete base, a weakened oracle or an unverified required result. Preserve accepted decisions outside the authorized change.

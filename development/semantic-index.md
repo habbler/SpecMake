@@ -2,7 +2,7 @@
 
 **Current priority.** Use [agent-assisted exploration](../USING.md#ask-questions-about-a-project) for questions. The expanded M8 interface is deferred under [ADR-25](../architecture/decisions/agent-exploration.md). The existing filtered trace remains available. [M9](../documentation/revalidation.md) works independently of the interface. See [ADR-26](../architecture/decisions/revalidation.md) for the scope of its checks.
 
-**Scope reviewed in [ADR-17](../architecture/decisions/semantic-release.md).** See the [0.11 guide](../documentation/semantic-graph.md) for executable commands. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
+**Scope reviewed in [ADR-17](../architecture/decisions/semantic-release.md).** See the [0.12 guide](../documentation/semantic-graph.md) for executable commands. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
 
 ## Start with one change
 
@@ -22,7 +22,7 @@ The 0.5 bootstrap already indexes headings and mapped files, follows generic dep
 | 4. Authority | What survives deleting SQLite? | [Accepted decisions](../architecture/decisions/authority.md), [proposed components](../architecture/semantic-index.md) | M2, M6 |
 | 5. Queries | What would a complete negative answer mean? | [Questions and use cases](../specifications/business/semantic-dependencies.md), [graph](../specifications/formal/graph.md) | M4 |
 | 6. Changes | What changed between two revisions? | [Observation semantics](../specifications/formal/validity.md), [quality](../specifications/nonfunctional/quality.md) | M5, M6 |
-| 7. Revalidation | Where can propagation stop? | [Existing model](../specifications/formal/model.md), [new predicates](../specifications/formal/validity.md) | M9, M10 |
+| 7. Revalidation | Where can propagation stop? | [Existing model](../specifications/formal/model.md), [new predicates](../specifications/formal/validity.md) | M9, [M10](../documentation/controlled-repair.md) |
 | 8. Extraction | Which relationships need review? | [Index requirements](../specifications/functional/semantic-index.md), [provider study](../documentation/ledger-comparison.md) | M7 |
 | 9. Exploration | Can a reader reproduce the explanation offline? | [Explorer](../specifications/functional/exploration.md), [publication criteria](../specifications/nonfunctional/quality.md) | M8 |
 | 10. Correctness | What observation would disprove each claim? | [Invariants](../specifications/formal/invariants.md), [scenarios](../tests/abstract/semantic-index.md) | Every milestone |

@@ -58,10 +58,11 @@ def procedures(pack, advice, language, config):
             f"{pack['common']}\n\n{advice}\n\n{procedure}\n"
         ).encode()
         yield name, raw
-    source = Path(__file__).with_name("exploration") / "SKILL.md"
-    if not source.exists():
-        source = Path(__file__).resolve().parents[2] / ".agents/skills/specmake-explore/SKILL.md"
-    context = f"Project profile is {language}."
-    if config:
-        context += f" Read local guidance in {config}."
-    yield "specmake-explore", (source.read_text("utf8") + "\n" + context + "\n").encode()
+    for folder, name in (("exploration", "specmake-explore"), ("repairs", "specmake-repair")):
+        source = Path(__file__).with_name(folder) / "SKILL.md"
+        if not source.exists():
+            source = Path(__file__).resolve().parents[2] / ".agents/skills" / name / "SKILL.md"
+        context = f"Project profile is {language}."
+        if config:
+            context += f" Read local guidance in {config}."
+        yield name, (source.read_text("utf8") + "\n" + context + "\n").encode()

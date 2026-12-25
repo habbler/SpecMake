@@ -1,0 +1,10 @@
+{
+  "id": "SK-17",
+  "name": "specmake-repair",
+  "version": 1,
+  "requires": ["RULE-03", "FR-04", "FR-05", "FR-23", "FR-24", "FM-02", "AC-22"],
+  "inputs": ["approved rule", "implementation ownership", "independent cases", "validation results"],
+  "outputs": ["external candidate directory", "preview with diff and digest", "verification summary"],
+  "validators": ["counterexample", "protected paths", "all staged validators", "empty second plan"],
+  "preserves": ["authored requirements", "independent checks", "unrelated decisions", "shared files"]
+}

@@ -40,7 +40,7 @@ Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 
 
 ## AC-22 Protected repair
 
-Proposed. Stage a change for EX-01. Fail the old implementation on 99. Reject a proposal dropping the failing assertion. Change the destination after preview, then simulate an unavailable required checker. Each must preserve the accepted version. On a clean base validate an aligned patch and replan. Require zero changes on the second plan.
+Stage a change for EX-01. Fail the old implementation on 99. Reject a proposal dropping the failing assertion. Change the destination after preview, then simulate an unavailable required checker. Each must preserve the accepted version. On a clean base validate an aligned patch and replan. Require zero changes on the second plan.
 
 ## AC-23 M0 design review
 

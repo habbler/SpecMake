@@ -216,7 +216,7 @@
       "INV-10",
       "INV-11"
     ],
-    "digest": "e18c692b9ffbe0b4090a366d69f1ed873e04cb89c968689a2dc2808647962a44",
+    "digest": "a6399a4204b4f14ede2ff79e53ccd15416cd04fcd1baf71c1f7f70d0834cf897",
     "id": "AC-22",
     "path": "tests/abstract/semantic-index.md",
     "title": "Protected repair"
@@ -519,6 +519,31 @@
     "id": "ADR-26",
     "path": "architecture/decisions/revalidation.md",
     "title": "Revalidate declared observations with independent boundary cases"
+  },
+  {
+    "depends": [
+      "AC-03",
+      "AC-22",
+      "FM-02",
+      "FR-04",
+      "FR-24",
+      "RULE-03"
+    ],
+    "digest": "e7cb41b0eaf653d0cab92d6ad87eb5a1327c40b68ce995c6e6f7a4c003fce65b",
+    "id": "ADR-27",
+    "path": "architecture/decisions/controlled-repair.md",
+    "title": "Stage reviewed proposals against independent checks"
+  },
+  {
+    "depends": [
+      "AC-04",
+      "ARCH-03",
+      "FR-05"
+    ],
+    "digest": "808dd697c70cb48436fafb9c7459d9045505096aa0f5428a1ef63a7eb5a358d7",
+    "id": "ADR-28",
+    "path": "architecture/decisions/controlled-repair.md",
+    "title": "Compose implementation targets by relevant dimensions"
   },
   {
     "depends": [
@@ -1088,7 +1113,7 @@
       "UC-08",
       "UC-12"
     ],
-    "digest": "2d6fb8860dff301351a032564e0f70edab00fa45de791d5b8f6714ffe93461eb",
+    "digest": "6976092ea4b2bc810c2eff2bf64072f9d3d268cbafbf944e84aff2192358ad5b",
     "id": "FR-24",
     "path": "specifications/functional/change-management.md",
     "title": "Bound a repair by affected claims"
@@ -1593,6 +1618,15 @@
   },
   {
     "depends": [
+      "SK-17"
+    ],
+    "digest": "953af148c506a90654b7a58bdac55d867a7d42669ac66a0d5b7774fd01d8b007",
+    "id": "PROC-17",
+    "path": ".agents/skills/specmake-repair/SKILL.md",
+    "title": "specmake-repair"
+  },
+  {
+    "depends": [
       "FR-06"
     ],
     "digest": "c8ff651bf7b6001b3cdac4b3ccb2a800dffacd0cfd08987731d2af093cd6d9af",
@@ -1839,6 +1873,21 @@
     "id": "SK-16",
     "path": ".agents/skills/specmake-explore/contract.json",
     "title": "specmake-explore contract"
+  },
+  {
+    "depends": [
+      "AC-22",
+      "FM-02",
+      "FR-04",
+      "FR-05",
+      "FR-23",
+      "FR-24",
+      "RULE-03"
+    ],
+    "digest": "b7c4c72e3de65f0e8438cd4307046088a6144c55e746c4b2398a81e2cec2f332",
+    "id": "SK-17",
+    "path": ".agents/skills/specmake-repair/contract.json",
+    "title": "specmake-repair contract"
   },
   {
     "depends": [

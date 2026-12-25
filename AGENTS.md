@@ -1,6 +1,6 @@
 # Developing SpecMake
 
-SpecMake maintains consistency between specifications, implementations, tests and documentation across targets. Read README.md and CONTRIBUTING.md for the runnable subset. The Markdown, JSON, development and GitHub Pages targets run today. General scheduling, repair and language adapters are design work.
+SpecMake maintains consistency between specifications, implementations, tests and documentation across targets. Read README.md and CONTRIBUTING.md for the runnable subset. The Markdown, JSON, development and GitHub Pages targets run today. For a trusted implementation candidate, use the controlled repair workflow in documentation/controlled-repair.md. General scheduling and automatic synthesis remain design work.
 
 ## Answer project questions
 

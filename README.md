@@ -6,7 +6,7 @@
 
 A Make-like system for keeping requirements, formal specifications, implementations, tests and documentation consistent across software targets.
 
-**0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. General repair, proof checking and model-assisted generation remain design goals.
+**0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. A person or agent can supply a repair candidate. Proof checking and automatic synthesis remain design goals.
 
 ## Ask SpecMake a question
 
@@ -14,7 +14,9 @@ A Make-like system for keeping requirements, formal specifications, implementati
 
 The [read-only workflow](.agents/skills/specmake-explore/SKILL.md) uses local graph queries to cite paths, source locations and evidence. Try `specmake graph find vocabulary` and `specmake graph brief FR-15` directly. [Setup and examples](USING.md#ask-questions-about-a-project).
 
-## Semantic index · 0.11
+## Semantic index · 0.12
+
+[Try controlled repair](documentation/controlled-repair.md) with the [posting example](examples/posting/). Preview a two-file patch, preserve shared work and confirm that the next plan has no writes.
 
 [Try semantic revalidation](documentation/revalidation.md). Run `specmake revalidate` to see which checks can be retained and which approvals need attention. Use `specmake verify --affected` to run trusted checks.
 
@@ -28,7 +30,7 @@ After a branch switch or merge, [check the incremental index](documentation/sema
 
 Run `specmake graph why SUITE-01 FR-15 --at HEAD --text` to see the reviewed test link at a commit. Use `specmake graph changes --since HEAD` to compare working files with that commit. [Named reads](documentation/semantic-graph.md#track-the-inputs-of-a-decision) capture which inputs a conditional decision used.
 
-Run `specmake graph impact FR-15 --audit` to see which artifacts consume the vocabulary requirement. The typed graph preserves legacy dependencies and supports external regions. Python facts, snapshot comparisons, public export and single-file repair trials are available for evaluation. Validator selection remains conservative.
+Run `specmake graph impact FR-15 --audit` to see which artifacts consume the vocabulary requirement. The typed graph preserves legacy dependencies and supports external regions. Python facts, snapshot comparisons, public export and controlled repair previews are available for evaluation. Validator selection remains conservative.
 
 ## Try it
 
@@ -70,7 +72,7 @@ Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.
 
 ## Agent-assisted development
 
-[AGENTS.md](AGENTS.md) defines project conventions. The [sixteen repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review, traceability and issue workflows. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.
+[AGENTS.md](AGENTS.md) defines project conventions. The [seventeen repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review, traceability and issue workflows. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.
 
 ## GitHub Pages
 

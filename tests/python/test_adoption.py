@@ -201,7 +201,8 @@ class Adoption(unittest.TestCase):
         self.cli("agents", "init")
         self.assertEqual(self.cli("agents", "check"), 0)
         skills = self.root / ".agents/skills"
-        self.assertEqual(len(list(skills.glob("*/SKILL.md"))), 16)
+        self.assertEqual(len(list(skills.glob("*/SKILL.md"))), 17)
+        self.assertIn("repair preview", (skills / "specmake-repair/SKILL.md").read_text())
         skill = skills / "specmake-implement/SKILL.md"
         self.assertIn("Python", skill.read_text())
         skill.write_text("user change")

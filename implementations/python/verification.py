@@ -22,6 +22,8 @@ def inspect(root, rows):
     path = project.local(area, "metadata/provenance/validators.json")
     original = outputs.read(path)
     saved = records.parse(path, original) if original is not None else {}
+    policy = project.local(area, "metadata/implementations.json")
+    policy_bytes = outputs.read(policy)
     checks = {}
     for name, spec in cfg.get("validators", {}).items():
         if not isinstance(spec, dict) or set(spec) - revalidation.FIELDS - {
@@ -64,6 +66,8 @@ def inspect(root, rows):
                     files[rel] = outputs.sha(project.local(root, rel).read_bytes())
             if not matched:
                 unmatched.append(pattern)
+        if policy_bytes is not None:
+            files[policy.relative_to(root).as_posix()] = outputs.sha(policy_bytes)
         fingerprint = outputs.sha(encode([spec, scope, files]))
         receipt = saved.get(name, {})
         if not isinstance(receipt, dict):
@@ -89,7 +93,7 @@ def inspect(root, rows):
     return checks, path, original, saved
 
 
-def verify(root, index, subject=None, affected=False):
+def verify(root, index, subject=None, affected=False, capture=False):
     checks, path, original, saved = inspect(root, index(root))
     selected = {n for n, c in checks.items() if not subject or subject in c["scope"]}
     if not selected:
@@ -120,9 +124,9 @@ def verify(root, index, subject=None, affected=False):
         print("running", name, flush=True)
         witness = None
         try:
-            options = {}
+            options = dict(stdout=subprocess.PIPE, stderr=subprocess.PIPE) if capture else {}
             if "claim" in c:
-                options = dict(input=encode(c["values"]), stdout=subprocess.PIPE)
+                options.update(input=encode(c["values"]), stdout=subprocess.PIPE)
             run = subprocess.run(
                 c["cmd"], cwd=root, timeout=c["timeout"], shell=False, check=False, **options
             )

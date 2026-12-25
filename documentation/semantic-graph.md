@@ -1,4 +1,4 @@
-# SpecMake 0.11 · Trace an engineering decision
+# SpecMake 0.12 · Trace an engineering decision
 
 [Revalidate named observations](revalidation.md) to check a property against an executable predicate and independent acceptance cases.
 
@@ -181,6 +181,8 @@ The [example manifest](../metadata/public-trace.json) names the public nodes, la
 
 ## Trial a single replacement
 
+For projects with an implementation manifest, use [controlled repair](controlled-repair.md). The single-file command below is for unmanaged projects.
+
 Use only a trusted checkout, trusted candidate and trusted validator commands. This executes the replacement in a temporary project copy. It does not sandbox processes, restrict network access or hide environment variables. Do not run it on untrusted submissions.
 
 ```sh
@@ -236,4 +238,4 @@ Pairs show median / p95. Read volume uses Linux process rchar, including JSON, S
 
 A single edit recomputed one declaration at every size. At 10,000 nodes median time fell from 763 ms cold to 663 ms for one edit, but the edit p95 exceeded the cold p95. The scan, relinking and serialization still cover the whole graph. These results establish reuse on this fixture and give no latency guarantee.
 
-See the [roadmap](status.md) for the open gates. Whole-program Python analysis, inference of undeclared reads, validator cutoff, a general explorer and multi-file repair remain in development.
+See the [roadmap](status.md) for the open gates. Whole-program Python analysis, inference of undeclared reads, a general explorer and automated repair generation remain in development.
