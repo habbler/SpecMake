@@ -1,0 +1,21 @@
+{
+  "title": "Bound vocabulary extension",
+  "kind": "decision",
+  "question": "Should the first profile permit only single inheritance or also multiple parents? What happens on a name collision?",
+  "links": {
+    "scope": [
+      "FR-15",
+      "ONT-01",
+      "ONT-02",
+      "ONT-03",
+      "AC-13"
+    ]
+  },
+  "cases": {
+    "semantic-11": "Exercise a currency constraint, incompatible kind change and cyclic extension."
+  },
+  "blocked_by": [
+    "OBL-10"
+  ],
+  "escalate": false
+}

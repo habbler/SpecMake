@@ -1,0 +1,19 @@
+{
+  "title": "Select a Python fact provider",
+  "kind": "decision",
+  "question": "Can an existing provider meet the cold-rebuild and non-execution requirements, including dynamic dispatch?",
+  "links": {
+    "scope": [
+      "FR-21",
+      "ADR-14",
+      "AC-19"
+    ]
+  },
+  "cases": {
+    "semantic-13": "Repeat the caller edit from the ledger study with pinned tools. Reject silent omissions."
+  },
+  "blocked_by": [
+    "OBL-12"
+  ],
+  "escalate": false
+}

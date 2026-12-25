@@ -1,0 +1,17 @@
+{
+  "title": "Review M0 and authorize only the agreed scope",
+  "kind": "decision",
+  "question": "Which of the proposed semantics, exclusions and milestone dependencies should be accepted, revised or deferred?",
+  "links": {
+    "scope": [
+      "PLAN-00",
+      "PLAN-08",
+      "PLAN-10"
+    ]
+  },
+  "cases": {
+    "semantic-10": "Record independent review against AC-23. Keep disputed choices open and identify M1 scope."
+  },
+  "blocked_by": [],
+  "escalate": false
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Migrate existing prerequisite edges",
+  "kind": "decision",
+  "question": "When may a precise property read replace a whole-artifact dependency?",
+  "links": {
+    "scope": [
+      "ARCH-10",
+      "FR-16",
+      "AC-14"
+    ]
+  },
+  "cases": {
+    "semantic-12": "Compare imported pairs, parallel edges, downgrade behavior and staged review."
+  },
+  "blocked_by": [
+    "OBL-11"
+  ],
+  "escalate": false
+}

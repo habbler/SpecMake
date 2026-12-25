@@ -1,0 +1,143 @@
+{
+  "status": "proposed",
+  "version": "0.1-draft",
+  "parents": {
+    "Entity": null,
+    "Artifact": "Entity",
+    "Intent": "Artifact",
+    "BusinessRule": "Intent",
+    "Requirement": "Intent",
+    "Constraint": "Intent",
+    "Specification": "Artifact",
+    "Predicate": "Specification",
+    "Invariant": "Specification",
+    "Design": "Artifact",
+    "Decision": "Design",
+    "Algorithm": "Design",
+    "Interface": "Design",
+    "Implementation": "Artifact",
+    "Module": "Implementation",
+    "Function": "Implementation",
+    "Type": "Implementation",
+    "Expression": "Implementation",
+    "Check": "Artifact",
+    "Test": "Check",
+    "Assertion": "Check",
+    "Proof": "Check",
+    "Documentation": "Artifact",
+    "Example": "Documentation",
+    "Rule": "Artifact",
+    "Property": "Entity",
+    "Claim": "Entity",
+    "Observation": "Entity",
+    "Evidence": "Entity",
+    "Result": "Evidence",
+    "Counterexample": "Evidence",
+    "Review": "Evidence",
+    "Obligation": "Entity",
+    "Target": "Entity",
+    "Provider": "Entity",
+    "RelationKind": "Entity",
+    "EntityKind": "Entity"
+  },
+  "relations": {
+    "depends_on": {
+      "source": "Entity",
+      "target": "Entity",
+      "role": "read"
+    },
+    "refines": {
+      "source": "Artifact",
+      "target": "Artifact",
+      "role": "read"
+    },
+    "formalizes": {
+      "source": "Specification",
+      "target": "Intent",
+      "role": "read"
+    },
+    "implements": {
+      "source": "Implementation",
+      "target": "Artifact",
+      "role": "read"
+    },
+    "verifies": {
+      "source": "Check",
+      "target": "Artifact",
+      "role": "read"
+    },
+    "assumes": {
+      "source": "Entity",
+      "target": "Claim",
+      "role": "read"
+    },
+    "documents": {
+      "source": "Documentation",
+      "target": "Entity",
+      "role": "read"
+    },
+    "derived_from": {
+      "source": "Artifact",
+      "target": "Artifact",
+      "role": "read"
+    },
+    "calls": {
+      "source": "Implementation",
+      "target": "Implementation",
+      "role": "candidate"
+    },
+    "constrains": {
+      "source": "Constraint",
+      "target": "Entity",
+      "role": "context"
+    },
+    "justifies": {
+      "source": "Evidence",
+      "target": "Claim",
+      "role": "support"
+    },
+    "conflicts_with": {
+      "source": "Entity",
+      "target": "Entity",
+      "role": "symmetric"
+    },
+    "supersedes": {
+      "source": "Entity",
+      "target": "Entity",
+      "role": "history"
+    },
+    "has_property": {
+      "source": "Entity",
+      "target": "Property",
+      "role": "context"
+    }
+  },
+  "origin": [
+    "authored",
+    "extracted",
+    "inferred"
+  ],
+  "standing": [
+    "proposed",
+    "accepted",
+    "rejected",
+    "superseded"
+  ],
+  "resolution": [
+    "resolved",
+    "missing",
+    "ambiguous",
+    "conflicting"
+  ],
+  "requiredEdgeFields": [
+    "id",
+    "source",
+    "relation",
+    "target",
+    "property",
+    "context",
+    "origin",
+    "standing",
+    "basis"
+  ]
+}

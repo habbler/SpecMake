@@ -1,0 +1,19 @@
+{
+  "title": "Choose a safe explorer export",
+  "kind": "decision",
+  "question": "Which fields may be public and can a staged StrictDoc export preserve the same filtered paths?",
+  "links": {
+    "scope": [
+      "FR-22",
+      "NFR-06",
+      "AC-20"
+    ]
+  },
+  "cases": {
+    "semantic-14": "Inspect raw export and text navigation for restricted data and broken links."
+  },
+  "blocked_by": [
+    "OBL-12"
+  ],
+  "escalate": false
+}

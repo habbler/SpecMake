@@ -8,6 +8,12 @@ A Make-like system for keeping requirements, formal specifications, implementati
 
 **0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
 
+## Proposed semantic index
+
+[Start the M0 design review](development/semantic-index.md) · [Read the worked histories](tests/abstract/worked-examples.md) · [Inspect the draft vocabulary](ontology/semantic-index.json)
+
+The proposal asks when a changed rule requires work and when existing evidence can safely be reused. M0 is open for review. The new requirements, decisions and example outcomes are proposals for later milestones.
+
 ## Try it
 
 Run from the repository root with Python 3.10+ and SQLite support. Python 3.11+ needs no third-party packages. On 3.10 install tomli first.

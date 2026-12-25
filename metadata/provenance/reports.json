@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "3c08c757f30785a042d6de15261f3298429b78e508ea0557d1a63027e07a69a4",
+    "sha256": "299a728cc0b4c1fc4b86491ff0d1b0e83d8734e85fa60bcff7e204ce26821d31",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "github-pages": {
-    "sha256": "b8fbae48018fab2b32926f36229ea3d5cff8f041e8cb5bfd8d03a0e6b62a4400",
+    "sha256": "9a63ff1fd7c574e61691c208686d24c2ec5c8a08ddfbb63addc5806effb0ef8e",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -15,14 +15,14 @@
     }
   },
   "inventory": {
-    "sha256": "a3361fdc95698ce729f199ab2d14ad52982aeb3dff131d5334518a48a8a4bf9c",
+    "sha256": "0d8a39f9da3496601f60b9d75c7a858ec436f75954e63047274e90fdb1f68353",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "440a4ebc2983ae96b6c81ca96dfb9a12e93499a00cb7a8bf12a3460534adec27",
+    "sha256": "fc5b92a0a2f5214f449163a890a79a3370937717b82a923a9ecbe44dc36a62d1",
     "target": {
       "format": "development",
       "output": "status.md"

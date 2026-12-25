@@ -114,6 +114,129 @@
   },
   {
     "depends": [
+      "FR-15",
+      "NFR-05"
+    ],
+    "digest": "513b7cf71a321faec25423ce41b2e0c37c496e18a1a8c1fd51d461cae56301b8",
+    "id": "AC-13",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Vocabulary compatibility"
+  },
+  {
+    "depends": [
+      "FR-16",
+      "INV-02",
+      "INV-05"
+    ],
+    "digest": "15e88577e5e83c9026382c01a9e5adf5471f4f918f4325ed320163cb25adffc9",
+    "id": "AC-14",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Meaning survives import"
+  },
+  {
+    "depends": [
+      "FR-17",
+      "INV-03"
+    ],
+    "digest": "577e592f3c184ce4f37865b13cf5fc9129646991e89e73aab8e5609f8c6364c0",
+    "id": "AC-15",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Moves and ambiguity"
+  },
+  {
+    "depends": [
+      "FR-18",
+      "INV-12",
+      "NFR-03"
+    ],
+    "digest": "c43d257047e3b2f037dbe668640f5d9677dce956b8ecbdeadf835df35c68080a",
+    "id": "AC-16",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Answers and witnesses"
+  },
+  {
+    "depends": [
+      "FR-19",
+      "INV-08"
+    ],
+    "digest": "b89632732468c2430e3d0873375370223bffc22f91eaa9d3940a143768876d9b",
+    "id": "AC-17",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Projection precision"
+  },
+  {
+    "depends": [
+      "FR-20",
+      "INV-01",
+      "INV-09",
+      "NFR-04"
+    ],
+    "digest": "4f7a59e43d5273bd6085e879a3871f9b2f8a0859bb7204bb2f231de4826795a3",
+    "id": "AC-18",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Rebuild comparison"
+  },
+  {
+    "depends": [
+      "FR-21",
+      "INV-04",
+      "NFR-02",
+      "UC-04"
+    ],
+    "digest": "1f986c40d6d6a3d83074954b4688c549f15bc592feaea6e501d2f88bee9bd391",
+    "id": "AC-19",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Non-executing extraction"
+  },
+  {
+    "depends": [
+      "FR-22",
+      "NFR-06"
+    ],
+    "digest": "1936fd34639acd8e41c421550a9bf3e60e910fca70481e171883274ff0e5d5a5",
+    "id": "AC-20",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Offline exploration"
+  },
+  {
+    "depends": [
+      "FR-23",
+      "INV-06",
+      "INV-07",
+      "INV-13"
+    ],
+    "digest": "47a377102d00bd9895ac287c407a7f40ea0f22bd1b5b22a2b98d7c2990ce3cd4",
+    "id": "AC-21",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Revalidation boundaries"
+  },
+  {
+    "depends": [
+      "FR-24",
+      "INV-10",
+      "INV-11"
+    ],
+    "digest": "e18c692b9ffbe0b4090a366d69f1ed873e04cb89c968689a2dc2808647962a44",
+    "id": "AC-22",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "Protected repair"
+  },
+  {
+    "depends": [
+      "BR-05",
+      "BR-06",
+      "EX-01",
+      "EX-02",
+      "EX-03",
+      "EX-04"
+    ],
+    "digest": "ecb45ec6c82a0abec59d7fa21437d7a6e600a6c7f003983b81efee4f0b0b536c",
+    "id": "AC-23",
+    "path": "tests/abstract/semantic-index.md",
+    "title": "M0 design review"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -147,6 +270,128 @@
     "id": "ADR-04",
     "path": "architecture/decisions/authority.md",
     "title": "Separate engineering state from tracker state"
+  },
+  {
+    "depends": [
+      "ADR-01",
+      "FR-17"
+    ],
+    "digest": "4e2794d3974f23444a5b9a7f33f33b81b25d53228c3d5de71234c88eef500597",
+    "id": "ADR-05",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "External semantic links"
+  },
+  {
+    "depends": [
+      "ADR-01",
+      "FR-07",
+      "NFR-01"
+    ],
+    "digest": "c722ad488efe859b3a0ca7903475386fe4ae4971152324ef853c841785b66e97",
+    "id": "ADR-06",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Rebuildable storage"
+  },
+  {
+    "depends": [
+      "FR-15",
+      "NFR-05"
+    ],
+    "digest": "d71333dece07e8a94c3822b00993e5482231aa479d396e83351e6f9d626f973f",
+    "id": "ADR-07",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Versioned vocabulary"
+  },
+  {
+    "depends": [
+      "ARCH-04",
+      "FR-17"
+    ],
+    "digest": "32f4dda7b94f495f80bad5beb5caae747ad991fd820b47520d37cf39d9672256",
+    "id": "ADR-08",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Logical identity before location"
+  },
+  {
+    "depends": [
+      "FR-03",
+      "FR-19"
+    ],
+    "digest": "9edf8e8a05dd8ac88becf0d7cef59c90fd28b375fab939fc67948eedbe0e86ff",
+    "id": "ADR-09",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Observe properties selectively"
+  },
+  {
+    "depends": [
+      "FR-16",
+      "FR-21"
+    ],
+    "digest": "a1b8ae62862f949230adafa6c1af117b587d2009fc25cbe2acda08e6cf4df638",
+    "id": "ADR-10",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Track origin independently of approval"
+  },
+  {
+    "depends": [
+      "ADR-02",
+      "FR-21"
+    ],
+    "digest": "a4ebf681dd4028bb64a92308a332cd8a19cefa42654ab2159a95963939651189",
+    "id": "ADR-11",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Isolate extractors"
+  },
+  {
+    "depends": [
+      "FR-20",
+      "FR-23"
+    ],
+    "digest": "4d049b9860a1f0456e56152cbbe5bca21cb66652038f6d450d5139a111397992",
+    "id": "ADR-12",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Conservative uncertainty"
+  },
+  {
+    "depends": [
+      "FR-12",
+      "FR-23"
+    ],
+    "digest": "f5cf9243a83ad87483bb0c98a69a4ccf7ee2162dd07e16e907f8f1dac018b05d",
+    "id": "ADR-13",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Preserve independent review"
+  },
+  {
+    "depends": [
+      "FR-18",
+      "FR-21",
+      "FR-22"
+    ],
+    "digest": "60f19d1f3d81a0c7d3cbe9f5a6eb8a3426cbb0645baa25d4f1086a26761c7937",
+    "id": "ADR-14",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Reuse through adapters"
+  },
+  {
+    "depends": [
+      "FR-06",
+      "FR-23"
+    ],
+    "digest": "70908b665a94af9b48e6683da7ab3f5b17aa160bc98c86830c6e929c46f0265f",
+    "id": "ADR-15",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Executable contracts where appropriate"
+  },
+  {
+    "depends": [
+      "BR-02",
+      "FR-05"
+    ],
+    "digest": "43409a5e3c2e092fb40447126bdf0135b79a2eaef8b309d6ae0356f8df7661bd",
+    "id": "ADR-16",
+    "path": "architecture/decisions/semantic-index.md",
+    "title": "Select targets by semantics"
   },
   {
     "depends": [
@@ -196,6 +441,76 @@
     "title": "Resolution policy"
   },
   {
+    "depends": [
+      "ADR-01",
+      "ADR-05",
+      "ADR-06",
+      "ADR-07",
+      "FR-15",
+      "FR-16"
+    ],
+    "digest": "34cdeb336351205a54c5dd6091e6744059517272014f5c032d43adb0545da364",
+    "id": "ARCH-06",
+    "path": "architecture/semantic-index.md",
+    "title": "Separate storage from authority"
+  },
+  {
+    "depends": [
+      "ADR-08",
+      "ADR-10",
+      "ADR-11",
+      "ADR-14",
+      "FR-17",
+      "FR-21"
+    ],
+    "digest": "261860d361f5408c23f3f26c7c11e578bf0c18144b5dfdcf6c6481e903cd98ff",
+    "id": "ARCH-07",
+    "path": "architecture/semantic-index.md",
+    "title": "Provider boundary"
+  },
+  {
+    "depends": [
+      "ADR-09",
+      "ADR-12",
+      "ARCH-06",
+      "ARCH-07",
+      "FM-08",
+      "FR-18",
+      "FR-19",
+      "FR-20"
+    ],
+    "digest": "7f01bacef1a941dde039362c032d3be215bab3f866fae2daf6562c4026ba1bab",
+    "id": "ARCH-08",
+    "path": "architecture/semantic-index.md",
+    "title": "Query and plan boundary"
+  },
+  {
+    "depends": [
+      "ADR-13",
+      "ADR-15",
+      "ADR-16",
+      "ARCH-08",
+      "FR-22",
+      "FR-23",
+      "FR-24"
+    ],
+    "digest": "b6130beeb810319255a1eea45973265e819e8efd77973278dc3c90bd2c8da0e5",
+    "id": "ARCH-09",
+    "path": "architecture/semantic-index.md",
+    "title": "Evidence and publication"
+  },
+  {
+    "depends": [
+      "ADR-03",
+      "ARCH-06",
+      "FR-16"
+    ],
+    "digest": "0ee8f97fd29f86676da9eec05ca2653497eb862454f692d16078bf2c47397faf",
+    "id": "ARCH-10",
+    "path": "architecture/semantic-index.md",
+    "title": "Migration without loss"
+  },
+  {
     "depends": [],
     "digest": "1162ec62f773aa80a7cc456fb85449746f865203dcd2331e62634d001b15bad1",
     "id": "BR-01",
@@ -225,6 +540,68 @@
   },
   {
     "depends": [
+      "BR-01",
+      "BR-03"
+    ],
+    "digest": "c1d332007a3543e2908b1f73ed21a1579a8e257bd2d3a3b4ed0c72a7e9a1e93c",
+    "id": "BR-05",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Explain the effect of a change"
+  },
+  {
+    "depends": [
+      "BR-02",
+      "BR-03",
+      "BR-04"
+    ],
+    "digest": "963b07e310ea679855b5b9fae16eae312a048e19c2610442afbb950ac8ddf819",
+    "id": "BR-06",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Keep existing artifacts independently usable"
+  },
+  {
+    "depends": [
+      "AC-21",
+      "AC-22"
+    ],
+    "digest": "943dbb22e135f737f6d82d1f17b2625a80d33a6dfbb6cd5cc78e4879210c1581",
+    "id": "EX-01",
+    "path": "tests/abstract/worked-examples.md",
+    "title": "Greenfield changes a one-cent boundary"
+  },
+  {
+    "depends": [
+      "AC-14",
+      "AC-16",
+      "AC-19"
+    ],
+    "digest": "e67df4e960d3a80b244e93c0a8ffb568e50fbb1197a954414af84513e4425189",
+    "id": "EX-02",
+    "path": "tests/abstract/worked-examples.md",
+    "title": "Brownfield keeps intent open"
+  },
+  {
+    "depends": [
+      "AC-14",
+      "AC-17"
+    ],
+    "digest": "f21d490c3a6bcd4d37238a3d58271adfd0d30bc6c2db7ad64e0766c3f501838f",
+    "id": "EX-03",
+    "path": "tests/abstract/worked-examples.md",
+    "title": "SpecMake indexes its own design"
+  },
+  {
+    "depends": [
+      "AC-16",
+      "AC-18"
+    ],
+    "digest": "8498d567ef5f000266dd38869ff3f68748f6e4e4fd3ee17f4c1021439b8ea0b8",
+    "id": "EX-04",
+    "path": "tests/abstract/worked-examples.md",
+    "title": "Synthetic diamond, cycles and missing reads"
+  },
+  {
+    "depends": [
       "FR-03",
       "FR-06"
     ],
@@ -251,6 +628,73 @@
     "id": "FM-03",
     "path": "specifications/formal/model.md",
     "title": "Invariants"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "ONT-02",
+      "ONT-03"
+    ],
+    "digest": "ceb64155a24b6c177b45223b7d32b7bc4149a12f543ca23a2b5ca2a0bcba47cf",
+    "id": "FM-04",
+    "path": "specifications/formal/graph.md",
+    "title": "Snapshot and well-formed edges"
+  },
+  {
+    "depends": [
+      "FM-04",
+      "FR-18"
+    ],
+    "digest": "c0fb77d58c0fb5fe3338e6ebe413392cc43ce72ec24acd2a924485c89005ea85",
+    "id": "FM-05",
+    "path": "specifications/formal/graph.md",
+    "title": "Scoped reachability and negative answers"
+  },
+  {
+    "depends": [
+      "ARCH-04",
+      "ARCH-05",
+      "FR-17"
+    ],
+    "digest": "bcf8bd9f834f03ad4f42114817b9db348b8f51e520ade07dde944d3a7c3ad251",
+    "id": "FM-06",
+    "path": "specifications/formal/identity.md",
+    "title": "Resolve regions before comparing content"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FM-06",
+      "FR-19"
+    ],
+    "digest": "e700293d780bca88d2320df742035e317b5d57bebc92ec1dc450c58b7bfe1558",
+    "id": "FM-07",
+    "path": "specifications/formal/validity.md",
+    "title": "Classify observations conservatively"
+  },
+  {
+    "depends": [
+      "FM-05",
+      "FM-07",
+      "FR-20",
+      "FR-23"
+    ],
+    "digest": "0668f572faea61bc72a551e78965df6bfd5c4198099e70f28b85e2acbd221a0e",
+    "id": "FM-08",
+    "path": "specifications/formal/validity.md",
+    "title": "Recompute to a safe stopping point"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FR-12",
+      "FR-23",
+      "RULE-01"
+    ],
+    "digest": "2a8aa271a2a4fa0b2f0af9453869e0d3077098373b5d11ebdd283358b7387195",
+    "id": "FM-09",
+    "path": "specifications/formal/validity.md",
+    "title": "Separate applicability from acceptance"
   },
   {
     "depends": [
@@ -385,6 +829,483 @@
     "id": "FR-14",
     "path": "specifications/functional/system.md",
     "title": "Install project agent workflows"
+  },
+  {
+    "depends": [
+      "FR-01",
+      "UC-13"
+    ],
+    "digest": "f7d7909d038b59ef8bd89632fece935aa0a07e25a0c04a428c7207fde5cd9350",
+    "id": "FR-15",
+    "path": "specifications/functional/ontology.md",
+    "title": "Validate a versioned vocabulary"
+  },
+  {
+    "depends": [
+      "FR-07",
+      "FR-10",
+      "UC-02",
+      "UC-03",
+      "UC-11",
+      "UC-14"
+    ],
+    "digest": "cd8019bdd3b6c4ba2b5911dd105d7417fdf33491ae8a5649fa661cc2defdba83",
+    "id": "FR-16",
+    "path": "specifications/functional/ontology.md",
+    "title": "Keep typed assertions distinct"
+  },
+  {
+    "depends": [
+      "FR-01",
+      "FR-02",
+      "UC-06",
+      "UC-07"
+    ],
+    "digest": "9df42e2f24322e861033aa183e6ae63ecb0fa705a30bfdbc6c9d73ee0a41f64b",
+    "id": "FR-17",
+    "path": "specifications/functional/semantic-index.md",
+    "title": "Bind external identities to regions"
+  },
+  {
+    "depends": [
+      "FR-08",
+      "UC-02",
+      "UC-03",
+      "UC-04",
+      "UC-05",
+      "UC-10",
+      "UC-11",
+      "UC-15"
+    ],
+    "digest": "103b3c1308a68f256917777b4b19b564c5a9d0edece0d90960064a2a96c8f3bf",
+    "id": "FR-18",
+    "path": "specifications/functional/semantic-index.md",
+    "title": "Query a bounded graph"
+  },
+  {
+    "depends": [
+      "FR-03",
+      "UC-01",
+      "UC-08",
+      "UC-12"
+    ],
+    "digest": "69da4689cd7ef71165b634685f0f371bda01f38eae7b8e0ddc4ece91151fe332",
+    "id": "FR-19",
+    "path": "specifications/functional/change-management.md",
+    "title": "Declare what a dependency consumes"
+  },
+  {
+    "depends": [
+      "FR-03",
+      "FR-07",
+      "UC-10",
+      "UC-15"
+    ],
+    "digest": "15929d761bd3b7f03142c6a84bbdbf9eeeda48ae01bef4d6afebad4b0b8dfd93",
+    "id": "FR-20",
+    "path": "specifications/functional/change-management.md",
+    "title": "Maintain an equivalent incremental index"
+  },
+  {
+    "depends": [
+      "FR-09",
+      "UC-04",
+      "UC-07",
+      "UC-14"
+    ],
+    "digest": "c02a57161ff863adc130f568ffadcaf63f4d3298eef59c5c3c73b5f6473b0df7",
+    "id": "FR-21",
+    "path": "specifications/functional/semantic-index.md",
+    "title": "Extract Python observations"
+  },
+  {
+    "depends": [
+      "FR-08",
+      "FR-18",
+      "UC-02",
+      "UC-05",
+      "UC-09",
+      "UC-11",
+      "UC-14",
+      "UC-15"
+    ],
+    "digest": "b1cd536087d8c97b170cc9a56981397bfc10ce4221035acc5508713d7ec4dfab",
+    "id": "FR-22",
+    "path": "specifications/functional/exploration.md",
+    "title": "Inspect one revision offline"
+  },
+  {
+    "depends": [
+      "FR-06",
+      "FR-12",
+      "FR-19",
+      "FR-20",
+      "UC-01",
+      "UC-05",
+      "UC-08",
+      "UC-09",
+      "UC-12"
+    ],
+    "digest": "8104f32927fd7d7835d52bb7c7ef79ae25c1a0affe9665f5c05246f2819ce2ad",
+    "id": "FR-23",
+    "path": "specifications/functional/change-management.md",
+    "title": "Revalidate and justify each cutoff"
+  },
+  {
+    "depends": [
+      "FR-04",
+      "FR-05",
+      "FR-13",
+      "FR-23",
+      "UC-01",
+      "UC-08",
+      "UC-12"
+    ],
+    "digest": "2d6fb8860dff301351a032564e0f70edab00fa45de791d5b8f6714ffe93461eb",
+    "id": "FR-24",
+    "path": "specifications/functional/change-management.md",
+    "title": "Bound a repair by affected claims"
+  },
+  {
+    "depends": [
+      "FM-03",
+      "FM-08",
+      "NFR-01"
+    ],
+    "digest": "f6b875b0af49f3d5b78453bd080f85800be30e0d25bfd2cfe80cc626cd7f4941",
+    "id": "INV-01",
+    "path": "specifications/formal/invariants.md",
+    "title": "Rebuild equivalence"
+  },
+  {
+    "depends": [
+      "FM-04"
+    ],
+    "digest": "c73545984084aeed38bbe8e9d68b8f0e3436e4682f9b10948272a92158d8ade9",
+    "id": "INV-02",
+    "path": "specifications/formal/invariants.md",
+    "title": "Endpoint integrity"
+  },
+  {
+    "depends": [
+      "FM-06"
+    ],
+    "digest": "a1f2020b7c93bc577505b2b7fb5944e0c675650d4b89f343f85661d32ecb9dd1",
+    "id": "INV-03",
+    "path": "specifications/formal/invariants.md",
+    "title": "No silent rebinding"
+  },
+  {
+    "depends": [
+      "NFR-03",
+      "ONT-03"
+    ],
+    "digest": "2f2c0bd333d482b56cd89e5bce7dc025c55aba3fbeb95729e6a7e3746d4ef36a",
+    "id": "INV-04",
+    "path": "specifications/formal/invariants.md",
+    "title": "Attributable inference"
+  },
+  {
+    "depends": [
+      "ADR-01",
+      "ONT-03"
+    ],
+    "digest": "def3517ef4ef968017a570e4712475f85341c4f257310818003099c0210cd49c",
+    "id": "INV-05",
+    "path": "specifications/formal/invariants.md",
+    "title": "Authority separation"
+  },
+  {
+    "depends": [
+      "FM-09"
+    ],
+    "digest": "7cf5804f36adb80a9177a882f2043957fccaea61a435119beb3244048df66cc3",
+    "id": "INV-06",
+    "path": "specifications/formal/invariants.md",
+    "title": "Fresh premises"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FM-09"
+    ],
+    "digest": "0dbb78c2310d7a15bed3c016209c795d9c686599840b6bd28f9649708542ce86",
+    "id": "INV-07",
+    "path": "specifications/formal/invariants.md",
+    "title": "Independent support"
+  },
+  {
+    "depends": [
+      "FM-03",
+      "FM-08"
+    ],
+    "digest": "201c45275000771bb32a7e1983311b248d26421eef653ee2c2a550db3ab53840",
+    "id": "INV-08",
+    "path": "specifications/formal/invariants.md",
+    "title": "Local cutoff"
+  },
+  {
+    "depends": [
+      "FM-03",
+      "FR-07"
+    ],
+    "digest": "b4124ae585ea0db97587cdab14f28560bd2ebbd0a14503965f9719fbdbcff755",
+    "id": "INV-09",
+    "path": "specifications/formal/invariants.md",
+    "title": "Cache disposability"
+  },
+  {
+    "depends": [
+      "FM-03",
+      "FR-24"
+    ],
+    "digest": "78bdbdd33d58ead91283bfa76bbe23cfabb93657a4ef6a44381258ecef498852",
+    "id": "INV-10",
+    "path": "specifications/formal/invariants.md",
+    "title": "Idempotent application"
+  },
+  {
+    "depends": [
+      "FM-02",
+      "FR-13"
+    ],
+    "digest": "9f07dcdb8e6ddf9c7b21dcbf8dab7dff7b2b5d5246eaca095ef8d67acd351953",
+    "id": "INV-11",
+    "path": "specifications/formal/invariants.md",
+    "title": "Preserve accepted work"
+  },
+  {
+    "depends": [
+      "FM-05",
+      "NFR-03"
+    ],
+    "digest": "6a5d7a7b65effaa458ca310bbebdeae53c33ee9a6a53a474b7a77b60035f365a",
+    "id": "INV-12",
+    "path": "specifications/formal/invariants.md",
+    "title": "Explain every action"
+  },
+  {
+    "depends": [
+      "FM-09",
+      "FR-12"
+    ],
+    "digest": "9cfa0092dcc75d073b8fa709c0f350f01883ac1e567d05570738c2085ada1551",
+    "id": "INV-13",
+    "path": "specifications/formal/invariants.md",
+    "title": "Review independence"
+  },
+  {
+    "depends": [
+      "FR-07",
+      "UC-10"
+    ],
+    "digest": "d7f4876997765b7eb6a4d2e4ec36a5fabf84bc510b76984405cd73deced6bf00",
+    "id": "NFR-01",
+    "path": "specifications/nonfunctional/quality.md",
+    "title": "Reproducibility"
+  },
+  {
+    "depends": [
+      "FR-09",
+      "UC-07"
+    ],
+    "digest": "0ee5df9f6bd435115dd1e86ec8a9147b50dc727d5c42b479cd817885ad6c2c32",
+    "id": "NFR-02",
+    "path": "specifications/nonfunctional/quality.md",
+    "title": "Non-invasive adoption"
+  },
+  {
+    "depends": [
+      "UC-09",
+      "UC-14"
+    ],
+    "digest": "ecf7206902ef6af97654e51cc0d1a1ce7f67e1ab46a139bc7b3853775d33b84b",
+    "id": "NFR-03",
+    "path": "specifications/nonfunctional/quality.md",
+    "title": "Explainability"
+  },
+  {
+    "depends": [
+      "UC-12"
+    ],
+    "digest": "abf64b0a0c4111e7d3bb627f51bf54967d896e4184401988da44148aaece347b",
+    "id": "NFR-04",
+    "path": "specifications/nonfunctional/quality.md",
+    "title": "Performance accounting"
+  },
+  {
+    "depends": [
+      "ADR-02",
+      "UC-13"
+    ],
+    "digest": "5c86b683111efe046939fa2656aa2c6e661ecbcd85ba73b564ddc88ed0299b6c",
+    "id": "NFR-05",
+    "path": "specifications/nonfunctional/quality.md",
+    "title": "Portability and extension"
+  },
+  {
+    "depends": [
+      "FR-13",
+      "UC-05"
+    ],
+    "digest": "1bbce1ae2e3616794af72fd5bcd30a6d1c5e837d15ec64dd692912b38c57a65c",
+    "id": "NFR-06",
+    "path": "specifications/nonfunctional/quality.md",
+    "title": "Safe publication"
+  },
+  {
+    "depends": [
+      "FR-15"
+    ],
+    "digest": "ef05b91af6ffd589bf7a393d178358581cb6ea08224b7b23e6ab6d983a4caa7f",
+    "id": "ONT-01",
+    "path": "specifications/functional/vocabulary.md",
+    "title": "Kinds and inheritance"
+  },
+  {
+    "depends": [
+      "FR-16",
+      "ONT-01"
+    ],
+    "digest": "e5d30a50231c96814622afe032395fc2faecdb85bf132b1b35526107aebb3c1c",
+    "id": "ONT-02",
+    "path": "specifications/functional/vocabulary.md",
+    "title": "Relationship signatures"
+  },
+  {
+    "depends": [
+      "FR-16",
+      "ONT-02"
+    ],
+    "digest": "e7dada848dcc9b550831cb90332e2a7a421adf141891565c159c6a4bf1f12768",
+    "id": "ONT-03",
+    "path": "specifications/functional/vocabulary.md",
+    "title": "Provenance and decisions"
+  },
+  {
+    "depends": [
+      "AC-23",
+      "ARCH-10"
+    ],
+    "digest": "9973fd3aed05ad92b7fb585874bc8259ea10fc57062f2f4f1d538977762b9100",
+    "id": "PLAN-00",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M0 Design review"
+  },
+  {
+    "depends": [
+      "AC-13",
+      "ARCH-06",
+      "PLAN-00"
+    ],
+    "digest": "2b605f827eeb0a7d727bf242d654d01e9b4230bae7368ccead54ad5e1c575454",
+    "id": "PLAN-01",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M1 Vocabulary"
+  },
+  {
+    "depends": [
+      "AC-14",
+      "ARCH-10",
+      "PLAN-01"
+    ],
+    "digest": "bbee8089b5fd1248bdfa0df4dab93f7c186d802268192a82e2cd1704c1e1db49",
+    "id": "PLAN-02",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M2 Typed graph"
+  },
+  {
+    "depends": [
+      "AC-15",
+      "ARCH-07",
+      "PLAN-02"
+    ],
+    "digest": "7c5fd55d257b952002e6bf109424baab4c345a5c057e8c8e9ab427a7034fd765",
+    "id": "PLAN-03",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M3 External identity"
+  },
+  {
+    "depends": [
+      "AC-16",
+      "ARCH-08",
+      "PLAN-02",
+      "PLAN-03"
+    ],
+    "digest": "6e8d31e244210d9ad3d79f0d647be1a005a5794a3eb7fe528c258552b6375b84",
+    "id": "PLAN-04",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M4 Graph queries"
+  },
+  {
+    "depends": [
+      "AC-17",
+      "FM-07",
+      "PLAN-04"
+    ],
+    "digest": "5069e0089c21e9ed1e0c4197089c45a4bdc64c2cee2a914e0932f469a4cabc4a",
+    "id": "PLAN-05",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M5 Property reads"
+  },
+  {
+    "depends": [
+      "AC-18",
+      "FM-08",
+      "PLAN-05"
+    ],
+    "digest": "c63f5509e26228d31b3e602d97e869b4d926efd2d51b8fc941fa07a4512180a2",
+    "id": "PLAN-06",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M6 Incremental index"
+  },
+  {
+    "depends": [
+      "AC-19",
+      "ARCH-07",
+      "PLAN-03",
+      "PLAN-06"
+    ],
+    "digest": "285e0c3ee293ba9a507c5925a3768d795af05cf1aaf89662d0a16189caf3b2ce",
+    "id": "PLAN-07",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M7 Python facts"
+  },
+  {
+    "depends": [
+      "AC-20",
+      "ARCH-09",
+      "PLAN-04",
+      "PLAN-06"
+    ],
+    "digest": "7681ed04819f988786dd91790fb9252a61108b4641bcbf885455dc3719bf704a",
+    "id": "PLAN-08",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M8 Trace explorer"
+  },
+  {
+    "depends": [
+      "AC-21",
+      "FM-09",
+      "PLAN-05",
+      "PLAN-06",
+      "PLAN-07"
+    ],
+    "digest": "9c8e6407dd9c77c96cf51f7ec3f4b264b20d369f04d6ff31c403dc007b32073a",
+    "id": "PLAN-09",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M9 Semantic revalidation"
+  },
+  {
+    "depends": [
+      "AC-22",
+      "ARCH-09",
+      "PLAN-09"
+    ],
+    "digest": "bcd7f6c31966358c7f16029c97944ab84f4706a7c942e4ca971b61788ccf0aff",
+    "id": "PLAN-10",
+    "path": "architecture/semantic-roadmap.md",
+    "title": "M10 Controlled repair"
   },
   {
     "depends": [
@@ -755,5 +1676,140 @@
     "id": "SK-15",
     "path": ".agents/skills/prepare-pull-request/contract.json",
     "title": "prepare-pull-request contract"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "85cf076b78077d6401aaa74d96e270a51b8fb0d20715405608f0a320145c0d18",
+    "id": "UC-01",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "What changes with a rule?"
+  },
+  {
+    "depends": [
+      "BR-06"
+    ],
+    "digest": "b6908ddd5727d94c3fcb9c2bc143d5814d163abaaad607f12e9a792adedbbeaf",
+    "id": "UC-02",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Why does this line exist?"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "1876a511cf68e0e0676d6cabdf19af52f1c0be6427da097c7d0b44d4306e663a",
+    "id": "UC-03",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Which requirements lack an implementation?"
+  },
+  {
+    "depends": [
+      "BR-06"
+    ],
+    "digest": "9c040477e9edbd9d3316945bc2dcef85cbc0aeb9132a06e15e5a4e7a0a60bea4",
+    "id": "UC-04",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Which behavior lacks a specification?"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "4cd53f75fa8bae8fb53abe86753d4367477314b14a68c160b75f9ff87eb6f9b3",
+    "id": "UC-05",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "What does a test establish?"
+  },
+  {
+    "depends": [
+      "BR-06"
+    ],
+    "digest": "a8035be5289b4eedcc05f2fbabcf73164f59ccbaacba86c97949d10d4b5ec7d6",
+    "id": "UC-06",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Did a move preserve identity?"
+  },
+  {
+    "depends": [
+      "BR-06"
+    ],
+    "digest": "824a60a6e15b1e070036bb88bfe3f1097abb33238ecc8c7a8c0a78af7ba71b6f",
+    "id": "UC-07",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Can we adopt this tree unchanged?"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "edc16dba1eb051fa3af36f4eeca867f94ff59572cf8bbcbe75ee14a43824c94e",
+    "id": "UC-08",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Does this refactoring preserve the contract?"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "c544ed88ac7386178e24d8ece6821b750d9ba4b0abc9b26f169f077e14491365",
+    "id": "UC-09",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Can we reuse this result?"
+  },
+  {
+    "depends": [
+      "BR-06"
+    ],
+    "digest": "f5835536f3be1a2e26c729bd47adb8fe903cb8f2c6eee237197421922bbbd854",
+    "id": "UC-10",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Can we recover without the cache?"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "4a568597fa808822f4d35a0933a55379bce165200570c52a837d48056d373101",
+    "id": "UC-11",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Which statements disagree?"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "779d6e441f5b3f658e2cc5609b0154ec0f484e19119a5657d217fe2f4fa62ceb",
+    "id": "UC-12",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Where can propagation stop?"
+  },
+  {
+    "depends": [
+      "BR-06"
+    ],
+    "digest": "739447f53914b5e9f9c55efa4746479632264510ec14b3c51460afb1c4a1c12e",
+    "id": "UC-13",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Can a project extend the vocabulary?"
+  },
+  {
+    "depends": [
+      "BR-06"
+    ],
+    "digest": "155b517a2fcdb8a467f8f3ee6de8bf9015df14517c33e8fc632947f03849e766",
+    "id": "UC-14",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "Why was this edge suggested?"
+  },
+  {
+    "depends": [
+      "BR-05"
+    ],
+    "digest": "5ec91fe0329e461d394b969c272ac15c1984a117787dc10d2880ebff1692617d",
+    "id": "UC-15",
+    "path": "specifications/business/semantic-dependencies.md",
+    "title": "What differs between revisions?"
   }
 ]

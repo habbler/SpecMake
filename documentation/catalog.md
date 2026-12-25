@@ -16,22 +16,62 @@ Generated from identified sections. Edit the sources.
 | AC-10 | [Verification and safe adoption](../tests/abstract/acceptance.md) | FR-12 |
 | AC-11 | [Protected writes](../tests/abstract/acceptance.md) | FR-13 |
 | AC-12 | [Reusable workflows](../tests/abstract/acceptance.md) | FR-14 |
+| AC-13 | [Vocabulary compatibility](../tests/abstract/semantic-index.md) | FR-15, NFR-05 |
+| AC-14 | [Meaning survives import](../tests/abstract/semantic-index.md) | FR-16, INV-02, INV-05 |
+| AC-15 | [Moves and ambiguity](../tests/abstract/semantic-index.md) | FR-17, INV-03 |
+| AC-16 | [Answers and witnesses](../tests/abstract/semantic-index.md) | FR-18, INV-12, NFR-03 |
+| AC-17 | [Projection precision](../tests/abstract/semantic-index.md) | FR-19, INV-08 |
+| AC-18 | [Rebuild comparison](../tests/abstract/semantic-index.md) | FR-20, INV-01, INV-09, NFR-04 |
+| AC-19 | [Non-executing extraction](../tests/abstract/semantic-index.md) | FR-21, INV-04, NFR-02, UC-04 |
+| AC-20 | [Offline exploration](../tests/abstract/semantic-index.md) | FR-22, NFR-06 |
+| AC-21 | [Revalidation boundaries](../tests/abstract/semantic-index.md) | FR-23, INV-06, INV-07, INV-13 |
+| AC-22 | [Protected repair](../tests/abstract/semantic-index.md) | FR-24, INV-10, INV-11 |
+| AC-23 | [M0 design review](../tests/abstract/semantic-index.md) | BR-05, BR-06, EX-01, EX-02, EX-03, EX-04 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
 | ADR-04 | [Separate engineering state from tracker state](../architecture/decisions/authority.md) | FR-10 |
+| ADR-05 | [External semantic links](../architecture/decisions/semantic-index.md) | ADR-01, FR-17 |
+| ADR-06 | [Rebuildable storage](../architecture/decisions/semantic-index.md) | ADR-01, FR-07, NFR-01 |
+| ADR-07 | [Versioned vocabulary](../architecture/decisions/semantic-index.md) | FR-15, NFR-05 |
+| ADR-08 | [Logical identity before location](../architecture/decisions/semantic-index.md) | ARCH-04, FR-17 |
+| ADR-09 | [Observe properties selectively](../architecture/decisions/semantic-index.md) | FR-03, FR-19 |
+| ADR-10 | [Track origin independently of approval](../architecture/decisions/semantic-index.md) | FR-16, FR-21 |
+| ADR-11 | [Isolate extractors](../architecture/decisions/semantic-index.md) | ADR-02, FR-21 |
+| ADR-12 | [Conservative uncertainty](../architecture/decisions/semantic-index.md) | FR-20, FR-23 |
+| ADR-13 | [Preserve independent review](../architecture/decisions/semantic-index.md) | FR-12, FR-23 |
+| ADR-14 | [Reuse through adapters](../architecture/decisions/semantic-index.md) | FR-18, FR-21, FR-22 |
+| ADR-15 | [Executable contracts where appropriate](../architecture/decisions/semantic-index.md) | FR-06, FR-23 |
+| ADR-16 | [Select targets by semantics](../architecture/decisions/semantic-index.md) | BR-02, FR-05 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
 | ARCH-04 | [Identity and evidence](../architecture/constraints/anchors.md) | FR-01 |
 | ARCH-05 | [Resolution policy](../architecture/constraints/anchors.md) | FR-02 |
+| ARCH-06 | [Separate storage from authority](../architecture/semantic-index.md) | ADR-01, ADR-05, ADR-06, ADR-07, FR-15, FR-16 |
+| ARCH-07 | [Provider boundary](../architecture/semantic-index.md) | ADR-08, ADR-10, ADR-11, ADR-14, FR-17, FR-21 |
+| ARCH-08 | [Query and plan boundary](../architecture/semantic-index.md) | ADR-09, ADR-12, ARCH-06, ARCH-07, FM-08, FR-18, FR-19, FR-20 |
+| ARCH-09 | [Evidence and publication](../architecture/semantic-index.md) | ADR-13, ADR-15, ADR-16, ARCH-08, FR-22, FR-23, FR-24 |
+| ARCH-10 | [Migration without loss](../architecture/semantic-index.md) | ADR-03, ARCH-06, FR-16 |
 | BR-01 | [Preserve engineering decisions](../specifications/business/intent.md) |  |
 | BR-02 | [Support several implementations](../specifications/business/intent.md) |  |
 | BR-03 | [Keep the project recoverable](../specifications/business/intent.md) |  |
 | BR-04 | [Apply the system to itself](../specifications/business/intent.md) |  |
+| BR-05 | [Explain the effect of a change](../specifications/business/semantic-dependencies.md) | BR-01, BR-03 |
+| BR-06 | [Keep existing artifacts independently usable](../specifications/business/semantic-dependencies.md) | BR-02, BR-03, BR-04 |
+| EX-01 | [Greenfield changes a one-cent boundary](../tests/abstract/worked-examples.md) | AC-21, AC-22 |
+| EX-02 | [Brownfield keeps intent open](../tests/abstract/worked-examples.md) | AC-14, AC-16, AC-19 |
+| EX-03 | [SpecMake indexes its own design](../tests/abstract/worked-examples.md) | AC-14, AC-17 |
+| EX-04 | [Synthetic diamond, cycles and missing reads](../tests/abstract/worked-examples.md) | AC-16, AC-18 |
 | FM-01 | [State and observations](../specifications/formal/model.md) | FR-03, FR-06 |
 | FM-02 | [Repair relation](../specifications/formal/model.md) | FR-04 |
 | FM-03 | [Invariants](../specifications/formal/model.md) | FR-05, FR-07 |
+| FM-04 | [Snapshot and well-formed edges](../specifications/formal/graph.md) | FM-01, ONT-02, ONT-03 |
+| FM-05 | [Scoped reachability and negative answers](../specifications/formal/graph.md) | FM-04, FR-18 |
+| FM-06 | [Resolve regions before comparing content](../specifications/formal/identity.md) | ARCH-04, ARCH-05, FR-17 |
+| FM-07 | [Classify observations conservatively](../specifications/formal/validity.md) | FM-01, FM-06, FR-19 |
+| FM-08 | [Recompute to a safe stopping point](../specifications/formal/validity.md) | FM-05, FM-07, FR-20, FR-23 |
+| FM-09 | [Separate applicability from acceptance](../specifications/formal/validity.md) | FM-01, FR-12, FR-23, RULE-01 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -46,6 +86,49 @@ Generated from identified sections. Edit the sources.
 | FR-12 | [Verify changes across declared dependencies](../specifications/functional/system.md) | BR-01, BR-03 |
 | FR-13 | [Preserve authored content during generation](../specifications/functional/system.md) | BR-01 |
 | FR-14 | [Install project agent workflows](../specifications/functional/system.md) | BR-04 |
+| FR-15 | [Validate a versioned vocabulary](../specifications/functional/ontology.md) | FR-01, UC-13 |
+| FR-16 | [Keep typed assertions distinct](../specifications/functional/ontology.md) | FR-07, FR-10, UC-02, UC-03, UC-11, UC-14 |
+| FR-17 | [Bind external identities to regions](../specifications/functional/semantic-index.md) | FR-01, FR-02, UC-06, UC-07 |
+| FR-18 | [Query a bounded graph](../specifications/functional/semantic-index.md) | FR-08, UC-02, UC-03, UC-04, UC-05, UC-10, UC-11, UC-15 |
+| FR-19 | [Declare what a dependency consumes](../specifications/functional/change-management.md) | FR-03, UC-01, UC-08, UC-12 |
+| FR-20 | [Maintain an equivalent incremental index](../specifications/functional/change-management.md) | FR-03, FR-07, UC-10, UC-15 |
+| FR-21 | [Extract Python observations](../specifications/functional/semantic-index.md) | FR-09, UC-04, UC-07, UC-14 |
+| FR-22 | [Inspect one revision offline](../specifications/functional/exploration.md) | FR-08, FR-18, UC-02, UC-05, UC-09, UC-11, UC-14, UC-15 |
+| FR-23 | [Revalidate and justify each cutoff](../specifications/functional/change-management.md) | FR-06, FR-12, FR-19, FR-20, UC-01, UC-05, UC-08, UC-09, UC-12 |
+| FR-24 | [Bound a repair by affected claims](../specifications/functional/change-management.md) | FR-04, FR-05, FR-13, FR-23, UC-01, UC-08, UC-12 |
+| INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
+| INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
+| INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
+| INV-04 | [Attributable inference](../specifications/formal/invariants.md) | NFR-03, ONT-03 |
+| INV-05 | [Authority separation](../specifications/formal/invariants.md) | ADR-01, ONT-03 |
+| INV-06 | [Fresh premises](../specifications/formal/invariants.md) | FM-09 |
+| INV-07 | [Independent support](../specifications/formal/invariants.md) | FM-01, FM-09 |
+| INV-08 | [Local cutoff](../specifications/formal/invariants.md) | FM-03, FM-08 |
+| INV-09 | [Cache disposability](../specifications/formal/invariants.md) | FM-03, FR-07 |
+| INV-10 | [Idempotent application](../specifications/formal/invariants.md) | FM-03, FR-24 |
+| INV-11 | [Preserve accepted work](../specifications/formal/invariants.md) | FM-02, FR-13 |
+| INV-12 | [Explain every action](../specifications/formal/invariants.md) | FM-05, NFR-03 |
+| INV-13 | [Review independence](../specifications/formal/invariants.md) | FM-09, FR-12 |
+| NFR-01 | [Reproducibility](../specifications/nonfunctional/quality.md) | FR-07, UC-10 |
+| NFR-02 | [Non-invasive adoption](../specifications/nonfunctional/quality.md) | FR-09, UC-07 |
+| NFR-03 | [Explainability](../specifications/nonfunctional/quality.md) | UC-09, UC-14 |
+| NFR-04 | [Performance accounting](../specifications/nonfunctional/quality.md) | UC-12 |
+| NFR-05 | [Portability and extension](../specifications/nonfunctional/quality.md) | ADR-02, UC-13 |
+| NFR-06 | [Safe publication](../specifications/nonfunctional/quality.md) | FR-13, UC-05 |
+| ONT-01 | [Kinds and inheritance](../specifications/functional/vocabulary.md) | FR-15 |
+| ONT-02 | [Relationship signatures](../specifications/functional/vocabulary.md) | FR-16, ONT-01 |
+| ONT-03 | [Provenance and decisions](../specifications/functional/vocabulary.md) | FR-16, ONT-02 |
+| PLAN-00 | [M0 Design review](../architecture/semantic-roadmap.md) | AC-23, ARCH-10 |
+| PLAN-01 | [M1 Vocabulary](../architecture/semantic-roadmap.md) | AC-13, ARCH-06, PLAN-00 |
+| PLAN-02 | [M2 Typed graph](../architecture/semantic-roadmap.md) | AC-14, ARCH-10, PLAN-01 |
+| PLAN-03 | [M3 External identity](../architecture/semantic-roadmap.md) | AC-15, ARCH-07, PLAN-02 |
+| PLAN-04 | [M4 Graph queries](../architecture/semantic-roadmap.md) | AC-16, ARCH-08, PLAN-02, PLAN-03 |
+| PLAN-05 | [M5 Property reads](../architecture/semantic-roadmap.md) | AC-17, FM-07, PLAN-04 |
+| PLAN-06 | [M6 Incremental index](../architecture/semantic-roadmap.md) | AC-18, FM-08, PLAN-05 |
+| PLAN-07 | [M7 Python facts](../architecture/semantic-roadmap.md) | AC-19, ARCH-07, PLAN-03, PLAN-06 |
+| PLAN-08 | [M8 Trace explorer](../architecture/semantic-roadmap.md) | AC-20, ARCH-09, PLAN-04, PLAN-06 |
+| PLAN-09 | [M9 Semantic revalidation](../architecture/semantic-roadmap.md) | AC-21, FM-09, PLAN-05, PLAN-06, PLAN-07 |
+| PLAN-10 | [M10 Controlled repair](../architecture/semantic-roadmap.md) | AC-22, ARCH-09, PLAN-09 |
 | PROC-01 | [specify](../.agents/skills/specify/SKILL.md) | SK-01 |
 | PROC-02 | [formalize](../.agents/skills/formalize/SKILL.md) | SK-02 |
 | PROC-03 | [impact-analysis](../.agents/skills/impact-analysis/SKILL.md) | SK-03 |
@@ -81,3 +164,18 @@ Generated from identified sections. Edit the sources.
 | SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
 | SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
 | SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
+| UC-01 | [What changes with a rule?](../specifications/business/semantic-dependencies.md) | BR-05 |
+| UC-02 | [Why does this line exist?](../specifications/business/semantic-dependencies.md) | BR-06 |
+| UC-03 | [Which requirements lack an implementation?](../specifications/business/semantic-dependencies.md) | BR-05 |
+| UC-04 | [Which behavior lacks a specification?](../specifications/business/semantic-dependencies.md) | BR-06 |
+| UC-05 | [What does a test establish?](../specifications/business/semantic-dependencies.md) | BR-05 |
+| UC-06 | [Did a move preserve identity?](../specifications/business/semantic-dependencies.md) | BR-06 |
+| UC-07 | [Can we adopt this tree unchanged?](../specifications/business/semantic-dependencies.md) | BR-06 |
+| UC-08 | [Does this refactoring preserve the contract?](../specifications/business/semantic-dependencies.md) | BR-05 |
+| UC-09 | [Can we reuse this result?](../specifications/business/semantic-dependencies.md) | BR-05 |
+| UC-10 | [Can we recover without the cache?](../specifications/business/semantic-dependencies.md) | BR-06 |
+| UC-11 | [Which statements disagree?](../specifications/business/semantic-dependencies.md) | BR-05 |
+| UC-12 | [Where can propagation stop?](../specifications/business/semantic-dependencies.md) | BR-05 |
+| UC-13 | [Can a project extend the vocabulary?](../specifications/business/semantic-dependencies.md) | BR-06 |
+| UC-14 | [Why was this edge suggested?](../specifications/business/semantic-dependencies.md) | BR-06 |
+| UC-15 | [What differs between revisions?](../specifications/business/semantic-dependencies.md) | BR-05 |
