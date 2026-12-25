@@ -1,0 +1,8 @@
+[project]
+name = "SpecMake"
+schema = 1
+workspace = "."
+workflows = true
+
+[sources]
+sections = ["specifications/**/*.md", "architecture/**/*.md", "rules/**/*.md", "tests/abstract/**/*.md"]

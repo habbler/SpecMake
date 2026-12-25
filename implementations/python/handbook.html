@@ -78,7 +78,7 @@ $example
 <p>See <a href="#FM-02">the repair relation</a> and <a href="#AC-03">the safe repair scenario</a>.</p>
 </section>
 <section id="try"><h2>Run the bootstrap</h2>
-<p>From a checkout with Python 3.10+ and SQLite support, run these checks. No external service is required.</p>
+<p>From a checkout with Python 3.10+ and SQLite support, run these checks. Python 3.10 needs tomli. See the <a href="$repo/blob/main/USING.md">project setup guide</a> for new and existing repositories.</p>
 <pre>python3 implementations/python/specmake.py check
 python3 -m unittest discover -s tests/python -v</pre>
 <p>Edit a sentence in <a href="#BR-01">BR-01</a> without changing its title. Run the plan. Expect the inventory, this page and the receipt to change. The catalog depends on the title and path, so its bytes stay the same.</p>

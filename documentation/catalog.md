@@ -10,8 +10,10 @@ Generated from identified sections. Edit the sources.
 | AC-04 | [Target isolation](../tests/abstract/acceptance.md) | FR-05, FR-06 |
 | AC-05 | [Bootstrap reports](../tests/abstract/acceptance.md) | BR-04, FR-08 |
 | AC-06 | [Public handbook](../tests/abstract/acceptance.md) | RULE-04 |
+| AC-07 | [Independent projects](../tests/abstract/acceptance.md) | FR-09 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
+| ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -32,6 +34,7 @@ Generated from identified sections. Edit the sources.
 | FR-06 | [Verify claims](../specifications/functional/system.md) | BR-01, BR-02 |
 | FR-07 | [Recover across revisions](../specifications/functional/system.md) | BR-03 |
 | FR-08 | [Report and review](../specifications/functional/system.md) | BR-01, BR-04 |
+| FR-09 | [Adopt a project without moving its sources](../specifications/functional/system.md) | BR-03, BR-04 |
 | PROC-01 | [specify](../.agents/skills/specify/SKILL.md) | SK-01 |
 | PROC-02 | [formalize](../.agents/skills/formalize/SKILL.md) | SK-02 |
 | PROC-03 | [impact-analysis](../.agents/skills/impact-analysis/SKILL.md) | SK-03 |

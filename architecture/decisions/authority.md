@@ -13,3 +13,9 @@ On merge, resolve conflicting identities and ownership before regenerating deriv
 Start with Python standard library and SQLite for indexing and two deterministic reports. This choice does not bind future target languages. Compare Shake's typed queries, Salsa's early cutoff and PIE's persistent scheduling against the acceptance suite before choosing an engine. Evaluate Datalog for collection dependencies, restricted Shen for contracts and an SMT solver for selected obligations. None is a required runtime dependency today.
 
 A one-way derivation is appropriate for generated reports. Legacy implementations may contain undocumented rules. Import these as proposed specifications with provenance and human review before treating them as authoritative. Explore bidirectional model repair for such projects.
+
+## ADR-03 Project boundary
+
+The CLI reads schema 1 from the selected root. A project declares its source globs, stable whole-file IDs, optional skill contracts and output workspace. Keep repository-specific rules in the consumer. Use an isolated specmake-data folder on adoption to avoid naming collisions. SpecMake itself retains its original layout by selecting the root as its workspace. Separate the installed package version from the project schema. Pin consumers to an exact Git revision for reproducible experiments.
+
+The generic reports cover Markdown sections and explicitly mapped UTF-8 files. The current HTML handbook is specialized to SpecMake's own example and content. Do not copy it unchanged into an unrelated project. Language-specific analysis, inferred contracts, automated target creation and model-driven repair remain future work.

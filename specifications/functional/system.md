@@ -33,3 +33,7 @@ Commit authored sources, accepted generated outputs, explicit and accepted infer
 ## FR-08 Report and review
 
 Provide machine-readable and human-readable plans with artifact IDs, targets, old and new observations, decisions and reasons. Distinguish proposed, accepted and rejected edits. A failed batch leaves the accepted revision usable. Review includes changed tests, weakened assumptions and orphaned dependencies.
+
+## FR-09 Adopt a project without moving its sources
+
+The same installed command operates on its own checkout and independent projects. New projects start with a configuration, trace map and two report targets. Existing projects keep their layout and commands. Initialization must reject a collision before writing. File discovery offers candidates for explicit inclusion. Reading files must not execute them. Preserve the distinction between observed behaviour, inferred intent, proposals, accepted specifications and evidence for a particular claim.

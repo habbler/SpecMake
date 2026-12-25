@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "461aa2e3705f84f0500d27058dc94572d673e03c8aa797bc93c1b2716aa11509",
+    "sha256": "ef7d769fb3e36d40aaf417aad1902e318a6d470db3fb3504010846dcfd623b1f",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "github-pages": {
-    "sha256": "0849af205f8927053526b3e47ecf0385344cc6874e17dfee93b69eea007e278a",
+    "sha256": "149a89f583c0a2e9a008cfa910c1c2d5f92f142cad177609764a3f70768f12c5",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -15,7 +15,7 @@
     }
   },
   "inventory": {
-    "sha256": "413eeeae97d634d31c7802f8dc280cd1b976a4ed5aeef9a4cc438c3af3528e98",
+    "sha256": "83bbc424fb6033ab92e44fe9aec84824810026c6a271fe693a6731064b87b6fc",
     "target": {
       "format": "json",
       "output": "inventory.json"

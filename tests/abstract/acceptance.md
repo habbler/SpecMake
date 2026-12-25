@@ -23,3 +23,7 @@ With a clean checkout, check both generated reports without changing Git. A body
 ## AC-06 Public handbook
 
 Render the handbook twice from the same checkout and compare bytes. Verify all IDs have unique destinations and every internal link resolves. Edit a clause body and check the new text is visible and HTML escaped. Change only the worked example and expect the page and receipt to change. Reject a Pages destination outside docs/index.html. Confirm that a local preview works offline.
+
+## AC-07 Independent projects
+
+Install once and initialize an empty project. Add one rule, build twice and expect no drift. In a separate nonempty tree reject ordinary init, adopt with --existing, discover a Python file without executing it, assign an ID and follow a cyclic dependency graph in both directions. Check that the source remains identical, outside paths fail and a source edit invalidates the inventory.

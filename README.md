@@ -1,12 +1,14 @@
 # SpecMake
 
+
+[Use SpecMake in a new or existing project](USING.md) · [Greenfield](https://github.com/habbler/SpecMake_test_Greenfield) · [Brownfield](https://github.com/habbler/SpecMake_test_Brownfield)
 A Make-like system for keeping requirements, formal specifications, implementations, tests and documentation consistent across software targets.
 
 **Status · design and runnable bootstrap.** SpecMake already indexes its own requirements and generates three views of them. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
 
 ## Try it
 
-Run from the repository root with Python 3.10+ and SQLite support. No package installation, network access or model credentials are needed.
+Run from the repository root with Python 3.10+ and SQLite support. Python 3.11+ needs no third-party packages. On 3.10 install tomli first.
 
 ```sh
 python3 implementations/python/specmake.py check

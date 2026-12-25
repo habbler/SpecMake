@@ -13,6 +13,7 @@ class Bootstrap(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        shutil.copy(ROOT / "specmake.toml", self.root)
         for folder in ("docs", "examples/posting", ".agents/skills", "metadata", "targets", "specifications", "architecture",
                        "rules", "tests/abstract", "documentation"):
             shutil.copytree(ROOT / folder, self.root / folder)

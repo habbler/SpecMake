@@ -12,6 +12,7 @@ class Workflows(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        shutil.copy(ROOT / "specmake.toml", self.root)
         for folder in (".agents/skills", "metadata", "specifications",
                        "architecture", "rules", "tests/abstract"):
             shutil.copytree(ROOT / folder, self.root / folder)

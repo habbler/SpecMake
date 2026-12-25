@@ -1,14 +1,18 @@
-"""Offline bootstrap for the SpecMake repository. Python 3.10+."""
+"""Index and check a SpecMake project. Python 3.10+."""
 import argparse
 import hashlib
 import json
+import os
+from urllib.parse import quote
 from pathlib import Path
 import re
 import sqlite3
 
 if __package__:
+    from . import project
     from .handbook import render_site
 else:
+    import project
     from handbook import render_site
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -81,7 +85,10 @@ def workflows(root, links, texts=None):
 
 
 def index(root, texts=None):
-    cache = root / ".build"
+    root = root.resolve()
+    cfg, area = project.config(root)
+    cache = project.local(area, ".build")
+    project.local(cache, "index.sqlite")
     cache.mkdir(exist_ok=True)
     db = sqlite3.connect(cache / "index.sqlite")
     try:
@@ -91,19 +98,22 @@ def index(root, texts=None):
             db.execute("""CREATE TABLE artifact(
                 id TEXT PRIMARY KEY, title, path, start_byte, end_byte,
                 start_line, prefix, opening, closing, suffix, digest)""")
-            for folder in ("specifications", "architecture", "rules", "tests/abstract"):
-                for file in sorted((root / folder).rglob("*.md")):
-                    data = file.read_bytes()
-                    for row in fragments(file.relative_to(root).as_posix(), data):
-                        if texts is not None:
-                            texts[row[0]] = data[row[3]:row[4]].decode()
-                        try:
-                            db.execute("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)", row)
-                        except sqlite3.IntegrityError as exc:
-                            raise ValueError(f"duplicate ID {row[0]} in {file}") from exc
-            links = json.loads((root / "metadata/dependencies/trace.json").read_text("utf8"))
-            db.executemany("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                           workflows(root, links, texts))
+            for key, file in project.sources(root, cfg):
+                data = file.read_bytes()
+                name = file.relative_to(root).as_posix()
+                entries = ([region(key, file.name, name, data, 0, len(data))]
+                           if key else fragments(name, data))
+                for row in entries:
+                    if texts is not None:
+                        texts[row[0]] = data[row[3]:row[4]].decode()
+                    try:
+                        db.execute("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)", row)
+                    except sqlite3.IntegrityError as exc:
+                        raise ValueError(f"duplicate ID {row[0]} in {file}") from exc
+            links = json.loads(project.local(area, "metadata/dependencies/trace.json").read_text("utf8"))
+            if cfg["project"].get("workflows", False):
+                db.executemany("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                               workflows(root, links, texts))
             rows = db.execute("SELECT id,title,path,digest FROM artifact ORDER BY id").fetchall()
             missing = (set(links) | {v for vs in links.values() for v in vs}) - {r[0] for r in rows}
             if missing:
@@ -118,25 +128,28 @@ def index(root, texts=None):
         db.close()
 
 
-def render(fmt, rows):
+def render(fmt, rows, title, prefix):
     if fmt == "json":
         return encode(rows)
     if fmt != "markdown":
         raise ValueError(f"unsupported format {fmt}")
-    lines = ["# SpecMake catalog", "", "Generated from identified sections. Edit the sources.", "",
+    lines = [f"# {title} catalog", "", "Generated from identified sections. Edit the sources.", "",
              "| ID | Section | Depends on |", "|---|---|---|"]
     for row in rows:
         title = row["title"].replace("|", "&#124;")
-        lines.append(f"| {row['id']} | [{title}](../{row['path']}) | {', '.join(row['depends'])} |")
+        lines.append(f"| {row['id']} | [{title}]({prefix}/{quote(row['path'], safe='/.')}) | {', '.join(row['depends'])} |")
     return ("\n".join(lines) + "\n").encode()
 
 
 def plan(root):
+    root = root.resolve()
+    cfg, area = project.config(root)
+    prefix = Path(os.path.relpath(root, area / "documentation")).as_posix()
     texts = {}
     rows = index(root, texts)
     outputs = {}
     receipts = {}
-    for file in sorted((root / "targets").glob("*.json")):
+    for file in sorted(project.local(area, "targets").glob("*.json")):
         target = json.loads(file.read_text("utf8"))
         name = target["output"]
         pages = target["format"] == "github-pages"
@@ -144,12 +157,13 @@ def plan(root):
         if not valid or name in outputs:
             raise ValueError(f"invalid or conflicting output {name}")
         data = (render_site(root, rows, texts, target["repository"]) if pages
-                else render(target["format"], rows))
+                else render(target["format"], rows, cfg["project"]["name"], prefix))
         outputs[name] = data
         receipts[file.stem] = dict(target=target, sha256=digest(data))
-    previous = root / "metadata/provenance/reports.json"
+    previous = project.local(area, "metadata/provenance/reports.json")
     old = json.loads(previous.read_text("utf8")) if previous.exists() else {}
-    expected = {root / ("" if n == "docs/index.html" else "documentation") / n: data for n, data in outputs.items()}
+    expected = {(root / n if n == "docs/index.html" else area / "documentation" / n): data
+                for n, data in outputs.items()}
     for key, receipt in old.items():
         name = receipt["target"]["output"]
         if name not in outputs:
@@ -163,12 +177,34 @@ def plan(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["plan", "build", "check"])
+    parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("init").add_argument("--existing", action="store_true")
+    for name in ("index", "discover", "plan", "build", "check", "status"):
+        commands.add_parser(name)
+    for name in ("impact", "explain"):
+        commands.add_parser(name).add_argument("artifact")
     args = parser.parse_args()
+    root = args.project.resolve()
     try:
-        changes = plan(ROOT)
+        if args.command == "init":
+            project.initialize(root, args.existing)
+            print("Created specmake.toml and specmake-data/")
+            return 0
+        if args.command == "discover":
+            project.discover(root)
+            return 0
+        if args.command in ("index", "impact", "explain"):
+            rows = index(root)
+            if args.command == "index":
+                print(len(rows), "artifacts indexed")
+            else:
+                for route in project.trace(rows, args.artifact, args.command == "impact"):
+                    print(" -> ".join(route))
+            return 0
+        changes = plan(root)
         for path, data in changes.items():
-            print("write" if args.command == "build" else "stale", path.relative_to(ROOT))
+            print("write" if args.command == "build" else "stale", path.relative_to(root))
             if args.command == "build":
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)

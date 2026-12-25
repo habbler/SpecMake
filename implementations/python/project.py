@@ -1,0 +1,103 @@
+"""Portable project layout, explicit source discovery and trace queries."""
+import json
+from pathlib import Path
+import re
+try:
+    import tomllib
+except ImportError:
+    import tomli as tomllib
+
+
+def local(root, name):
+    if not isinstance(name, str) or not name or Path(name).is_absolute() or ".." in Path(name).parts:
+        raise ValueError(f"invalid project path {name!r}")
+    path = root / name
+    if path.resolve() != path.absolute():
+        raise ValueError(f"symlink in project path {name}")
+    return path
+
+
+def config(root):
+    data = tomllib.loads(local(root, "specmake.toml").read_text("utf8"))
+    project = data["project"]
+    if project["schema"] != 1 or not isinstance(project["name"], str) or not project["name"].strip():
+        raise ValueError("expected project name and schema 1")
+    workspace = local(root, project["workspace"])
+    if not isinstance(data["sources"]["sections"], list):
+        raise ValueError("sources.sections must be an array of globs")
+    return data, workspace
+
+
+def initialize(root, existing):
+    if not root.is_dir():
+        raise ValueError("create the project directory first")
+    if not existing and any(p.name != ".git" for p in root.iterdir()):
+        raise ValueError("nonempty directory, use init --existing")
+    area = "specmake-data"
+    if any((root / p).exists() or (root / p).is_symlink() for p in (area, "specmake.toml")):
+        raise ValueError("existing SpecMake files, refusing to overwrite")
+    data = {
+        "specmake.toml": ('[project]\nname = ' + json.dumps(root.name, ensure_ascii=False) +
+                          '\nschema = 1\nworkspace = "specmake-data"\n\n[sources]\n'
+                          'sections = ["specmake-data/specifications/**/*.md"]\n\n[files]\n'),
+        area + "/.gitignore": ".build/\n",
+        area + "/metadata/dependencies/trace.json": "{}\n",
+        area + "/targets/catalog.json": '{"format":"markdown","output":"catalog.md"}\n',
+        area + "/targets/inventory.json": '{"format":"json","output":"inventory.json"}\n',
+        area + "/specifications/README.md": "# Project clauses\n\nUse headings like `## BR-01 Intent`.\n",
+    }
+    for name, contents in data.items():
+        path = root / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        with path.open("x", encoding="utf8", newline="\n") as out:
+            out.write(contents)
+
+
+def sources(root, data):
+    paths = set()
+    for pattern in data["sources"]["sections"]:
+        local(root, pattern)
+        for file in root.glob(pattern):
+            if file.is_file():
+                paths.add(local(root, file.relative_to(root).as_posix()))
+    for file in sorted(paths):
+        yield None, file
+    for key, name in sorted(data.get("files", {}).items()):
+        if not re.fullmatch(r"[A-Z]+-[0-9]+", key):
+            raise ValueError(f"invalid file ID {key}")
+        yield key, local(root, name)
+
+
+def discover(root):
+    data, workspace = config(root)
+    known = {p for _, p in sources(root, data)}
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root)
+        if (path.suffix.lower() not in {".md", ".py", ".hs", ".abap"}
+                or any(x.startswith(".") or x in {"build", "dist", "venv", "node_modules"}
+                       for x in rel.parts)
+                or path in known or path.is_symlink() or not path.is_file()
+                or path.is_relative_to(workspace / "documentation")
+                or (root != workspace and path.is_relative_to(workspace))):
+            continue
+        print("candidate", rel.as_posix())
+
+
+def trace(rows, key, reverse):
+    graph = {r["id"]: [] for r in rows}
+    if key not in graph:
+        raise ValueError(f"unknown artifact {key}")
+    for row in rows:
+        for dep in row["depends"]:
+            a, b = row["id"], dep
+            if reverse:
+                a, b = b, a
+            graph[a].append(b)
+    paths = {key: [key]}
+    queue = [key]
+    for node in queue:
+        for other in sorted(graph[node]):
+            if other not in paths:
+                paths[other] = paths[node] + [other]
+                queue.append(other)
+    return list(paths.values())

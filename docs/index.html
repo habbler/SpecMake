@@ -100,7 +100,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>See <a href="#FM-02">the repair relation</a> and <a href="#AC-03">the safe repair scenario</a>.</p>
 </section>
 <section id="try"><h2>Run the bootstrap</h2>
-<p>From a checkout with Python 3.10+ and SQLite support, run these checks. No external service is required.</p>
+<p>From a checkout with Python 3.10+ and SQLite support, run these checks. Python 3.10 needs tomli. See the <a href="https://github.com/habbler/SpecMake/blob/main/USING.md">project setup guide</a> for new and existing repositories.</p>
 <pre>python3 implementations/python/specmake.py check
 python3 -m unittest discover -s tests/python -v</pre>
 <p>Edit a sentence in <a href="#BR-01">BR-01</a> without changing its title. Run the plan. Expect the inventory, this page and the receipt to change. The catalog depends on the title and path, so its bytes stay the same.</p>
@@ -111,7 +111,7 @@ git diff</pre>
 <p>Read the <a href="https://github.com/habbler/SpecMake/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="https://github.com/habbler/SpecMake/blob/main/targets/github-pages.json">target that generated this page</a>.</p>
 </section>
 <section id="search"><h2>Reference</h2>
-<label for="query">Search 52 entries by ID, title or text</label>
+<label for="query">Search 55 entries by ID, title or text</label>
 <input id="query" type="search" placeholder="Try FR-02 or tolerance" autocomplete="off">
 <div id="results" aria-live="polite"></div><noscript>Use browser Find to search the entries below.</noscript>
 </section>
@@ -126,11 +126,11 @@ git diff</pre>
 </article>
 <article id="BR-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/intent.md">Source ↗</a><a class="id" href="#BR-03">BR-03</a><h3>Keep the project recoverable</h3>
 <p>A developer with an ordinary editor and a fresh checkout can inspect requirements, code, tests, documentation and their relationships. A Git backup must suffice to reconstruct what needs checking, even if a model, tool or local cache disappears. A failed reconstruction must expose uncertainty.</p>
-<div class="links">Used by <a href="#FR-01">FR-01</a> <a href="#FR-07">FR-07</a></div>
+<div class="links">Used by <a href="#FR-01">FR-01</a> <a href="#FR-07">FR-07</a> <a href="#FR-09">FR-09</a></div>
 </article>
 <article id="BR-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/intent.md">Source ↗</a><a class="id" href="#BR-04">BR-04</a><h3>Apply the system to itself</h3>
 <p>Develop SpecMake using the same artifact model it provides. The initial trusted program is small enough to inspect and run offline. The project should be able to replace that program with a different implementation by comparing their results on the same fixtures.</p>
-<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ADR-02">ADR-02</a> <a href="#FR-08">FR-08</a> <a href="#RULE-03">RULE-03</a> <a href="#RULE-04">RULE-04</a></div>
+<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ADR-02">ADR-02</a> <a href="#FR-08">FR-08</a> <a href="#FR-09">FR-09</a> <a href="#RULE-03">RULE-03</a> <a href="#RULE-04">RULE-04</a></div>
 </article>
 </section>
 <section id="group-FR"><h2>Functional requirements</h2>
@@ -173,6 +173,11 @@ git diff</pre>
 <p>Provide machine-readable and human-readable plans with artifact IDs, targets, old and new observations, decisions and reasons. Distinguish proposed, accepted and rejected edits. A failed batch leaves the accepted revision usable. Review includes changed tests, weakened assumptions and orphaned dependencies.</p>
 <div class="links">Depends on <a href="#BR-01">BR-01</a> <a href="#BR-04">BR-04</a></div>
 <div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ARCH-01">ARCH-01</a> <a href="#RULE-04">RULE-04</a> <a href="#SK-01">SK-01</a></div>
+</article>
+<article id="FR-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-09">FR-09</a><h3>Adopt a project without moving its sources</h3>
+<p>The same installed command operates on its own checkout and independent projects. New projects start with a configuration, trace map and two report targets. Existing projects keep their layout and commands. Initialization must reject a collision before writing. File discovery offers candidates for explicit inclusion. Reading files must not execute them. Preserve the distinction between observed behaviour, inferred intent, proposals, accepted specifications and evidence for a particular claim.</p>
+<div class="links">Depends on <a href="#BR-03">BR-03</a> <a href="#BR-04">BR-04</a></div>
+<div class="links">Used by <a href="#AC-07">AC-07</a> <a href="#ADR-03">ADR-03</a></div>
 </article>
 </section>
 <section id="group-FM"><h2>Formal model</h2>
@@ -245,6 +250,11 @@ git diff</pre>
 <p>A one-way derivation is appropriate for generated reports. Legacy implementations may contain undocumented rules. Import these as proposed specifications with provenance and human review before treating them as authoritative. Explore bidirectional model repair for such projects.</p>
 <div class="links">Depends on <a href="#BR-04">BR-04</a></div>
 </article>
+<article id="ADR-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/authority.md">Source ↗</a><a class="id" href="#ADR-03">ADR-03</a><h3>Project boundary</h3>
+<p>The CLI reads schema 1 from the selected root. A project declares its source globs, stable whole-file IDs, optional skill contracts and output workspace. Keep repository-specific rules in the consumer. Use an isolated specmake-data folder on adoption to avoid naming collisions. SpecMake itself retains its original layout by selecting the root as its workspace. Separate the installed package version from the project schema. Pin consumers to an exact Git revision for reproducible experiments.</p>
+<p>The generic reports cover Markdown sections and explicitly mapped UTF-8 files. The current HTML handbook is specialized to SpecMake&#x27;s own example and content. Do not copy it unchanged into an unrelated project. Language-specific analysis, inferred contracts, automated target creation and model-driven repair remain future work.</p>
+<div class="links">Depends on <a href="#FR-09">FR-09</a></div>
+</article>
 </section>
 <section id="group-RULE"><h2>Rules and evidence</h2>
 <article id="RULE-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/validators/evidence.md">Source ↗</a><a class="id" href="#RULE-01">RULE-01</a><h3>Independent evidence</h3>
@@ -300,6 +310,10 @@ git diff</pre>
 <article id="AC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-06">AC-06</a><h3>Public handbook</h3>
 <p>Render the handbook twice from the same checkout and compare bytes. Verify all IDs have unique destinations and every internal link resolves. Edit a clause body and check the new text is visible and HTML escaped. Change only the worked example and expect the page and receipt to change. Reject a Pages destination outside docs/index.html. Confirm that a local preview works offline.</p>
 <div class="links">Depends on <a href="#RULE-04">RULE-04</a></div>
+</article>
+<article id="AC-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-07">AC-07</a><h3>Independent projects</h3>
+<p>Install once and initialize an empty project. Add one rule, build twice and expect no drift. In a separate nonempty tree reject ordinary init, adopt with --existing, discover a Python file without executing it, assign an ID and follow a cyclic dependency graph in both directions. Check that the source remains identical, outside paths fail and a source edit invalidates the inventory.</p>
+<div class="links">Depends on <a href="#FR-09">FR-09</a></div>
 </article>
 </section>
 <section id="group-PROC"><h2>Agent procedures</h2>
