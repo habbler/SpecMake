@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "nodes": {
+    "BR-01": {"properties": {"tolerance@1": 1}},
+    "Balance": {"kind":"Claim", "properties":{"requirement":"FR-01"}}
+  },
+  "reads": {
+    "limit": {"consumer":"Balance", "target":"ledger", "version":"1",
+              "select":{"node":"BR-01","property":"tolerance@1"}}
+  }
+}

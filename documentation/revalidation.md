@@ -2,6 +2,8 @@
 
 In SpecMake 0.11, `specmake revalidate` prints a JSON plan without executing the project's validators or recording approvals. It reports configured validators, removed validators, requirements with review gates and unresolved obligations. A successful command means the plan was computed. Use `specmake check` for the acceptance gate.
 
+For a first-class executable oracle with one or more implementations, see [specification-driven comparison](comparison.md).
+
 ## Try a one-cent rule change
 
 With SpecMake installed, start at the framework root and work in a disposable copy of [the ledger example](../examples/revalidation/). Inspect the commands first. Verification runs trusted project code with your permissions.

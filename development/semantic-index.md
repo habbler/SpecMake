@@ -2,7 +2,7 @@
 
 **Current priority.** Use [agent-assisted exploration](../USING.md#ask-questions-about-a-project) for questions. The expanded M8 interface is deferred under [ADR-25](../architecture/decisions/agent-exploration.md). The existing filtered trace remains available. [M9](../documentation/revalidation.md) works independently of the interface. See [ADR-26](../architecture/decisions/revalidation.md) for the scope of its checks.
 
-**Scope reviewed in [ADR-17](../architecture/decisions/semantic-release.md).** See the [0.12 guide](../documentation/semantic-graph.md) for executable commands. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
+**Scope reviewed in [ADR-17](../architecture/decisions/semantic-release.md).** See the [0.13 guide](../documentation/semantic-graph.md) for executable commands. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
 
 ## Start with one change
 

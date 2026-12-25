@@ -1,0 +1,18 @@
+[project]
+name = "Ledger comparison"
+schema = 1
+workspace = "."
+
+[sources]
+sections = ["rules.md"]
+
+[validators.balance]
+kind = "differential"
+comparison = "balance.json"
+claim = "Balance"
+target = "ledger"
+version = "1"
+assumptions = ["Positive integer cents in one currency", "Every case is independent"]
+subjects = ["FR-01", "AC-01"]
+inputs = ["balance.json"]
+timeout = 15

@@ -1,5 +1,5 @@
 {
-  "inputs": "b02546230b9bf871a6d0049458e9b2438c814dcecaf472459cf10d57bcb7e437",
+  "inputs": "8b8c7162caa3a7843cf37b2a214fa8a5259d13bb24728b38c2cc0d7d5890b14c",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -26,6 +26,13 @@
     "test_bootstrap.Bootstrap.test_recover",
     "test_bootstrap.Bootstrap.test_targets",
     "test_bootstrap.Bootstrap.test_title",
+    "test_comparison.Comparison.test_allowed",
+    "test_comparison.Comparison.test_inconclusive",
+    "test_comparison.Comparison.test_protected",
+    "test_comparison.Comparison.test_replacement",
+    "test_comparison.Comparison.test_scope",
+    "test_comparison.Comparison.test_shared_error",
+    "test_comparison.Comparison.test_single",
     "test_controlled.Controlled.test_blocker",
     "test_controlled.Controlled.test_conflicts",
     "test_controlled.Controlled.test_during_checks",

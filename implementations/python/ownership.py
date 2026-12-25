@@ -93,6 +93,7 @@ def resolve(root, rows, checks, groups):
         file.relative_to(root).as_posix() for key, file in project.sources(root, cfg) if not key
     )
     protected.update(Path(arg).as_posix() for c in checks.values() for arg in c["cmd"])
+    protected.update(p for c in checks.values() for p in c.get("protected", []))
     protected = {p.casefold() for p in protected}
     for key, s in policy["outputs"].items():
         check(
@@ -151,6 +152,7 @@ def resolve(root, rows, checks, groups):
             if path.exists():
                 check(
                     set(ids).intersection(c["scope"])
+                    or rel in c.get("observed", [])
                     or any(path in root.glob(p) for p in c["spec"].get("inputs", [])),
                     f"{v}: does not cover {rel}",
                 )

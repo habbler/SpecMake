@@ -248,6 +248,18 @@
   },
   {
     "depends": [
+      "AC-04",
+      "EX-01",
+      "FM-03",
+      "FR-06"
+    ],
+    "digest": "084803e997d5ccd9aae402d311ce13bca19c1607c703b861b4074b2cc0b4c023",
+    "id": "AC-25",
+    "path": "tests/abstract/differential.md",
+    "title": "Independent outcomes and replay"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -544,6 +556,19 @@
     "id": "ADR-28",
     "path": "architecture/decisions/controlled-repair.md",
     "title": "Compose implementation targets by relevant dimensions"
+  },
+  {
+    "depends": [
+      "AC-25",
+      "ADR-26",
+      "FM-03",
+      "FR-06",
+      "RULE-01"
+    ],
+    "digest": "4b227dc4dd36762868c6c9495705b5f4cd56330324f8460030cdec3a4537e001",
+    "id": "ADR-29",
+    "path": "architecture/decisions/differential-verification.md",
+    "title": "Compare each target against an executable contract"
   },
   {
     "depends": [

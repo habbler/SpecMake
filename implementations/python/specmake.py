@@ -221,6 +221,9 @@ def main():
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init").add_argument("--existing", action="store_true")
+    compare = commands.add_parser("compare", help="run a trusted comparison without updating receipts")
+    compare.add_argument("validator")
+    compare.add_argument("--replay", metavar="FIXTURE")
     repair_cmd = commands.add_parser("repair", help="inspect ownership or validate a trusted patch directory")
     repair_cmd.add_argument("operation", choices=("plan", "preview", "apply"))
     repair_cmd.add_argument("directory", nargs="?", type=Path)
@@ -278,6 +281,8 @@ def main():
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "compare":
+            return verification.comparison.compare(root, index, args.validator, args.replay)
         if args.command == "repair":
             if __package__:
                 from . import controlled

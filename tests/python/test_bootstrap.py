@@ -15,7 +15,7 @@ class Bootstrap(unittest.TestCase):
         self.root = Path(tmp.name)
         for name in ("specmake.toml", "pyproject.toml"):
             shutil.copy(ROOT / name, self.root)
-        for folder in ("implementations/python", "ontology", "tools", "tests/python", "docs", "examples/posting", "examples/revalidation", ".agents/skills", "metadata", "targets", "specifications", "architecture",
+        for folder in ("implementations/python", "ontology", "tools", "tests/python", "docs", "examples/posting", "examples/revalidation", "examples/differential", ".agents/skills", "metadata", "targets", "specifications", "architecture",
                        "rules", "tests/abstract", "documentation"):
             shutil.copytree(ROOT / folder, self.root / folder)
         self.source = self.root / "specifications/business/intent.md"

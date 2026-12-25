@@ -6,10 +6,10 @@ import subprocess
 import sys
 
 if __package__:
-    from . import records, revalidation
+    from . import records, revalidation, comparison
     from . import project, outputs
 else:
-    import records, revalidation
+    import records, revalidation, comparison
     import project, outputs
 
 
@@ -28,6 +28,7 @@ def inspect(root, rows):
     for name, spec in cfg.get("validators", {}).items():
         if not isinstance(spec, dict) or set(spec) - revalidation.FIELDS - {
             "command",
+            "comparison",
             "kind",
             "subjects",
             "inputs",
@@ -35,13 +36,18 @@ def inspect(root, rows):
             "version",
         }:
             raise ValueError(f"invalid validator {name}")
-        cmd = spec.get("command")
+        differential = "comparison" in spec
+        if differential and (
+            "command" in spec or not spec.get("claim") or spec.get("kind") != "differential"
+        ):
+            raise ValueError(f"{name}: comparison needs a differential claim without command")
+        cmd = [] if differential else spec.get("command")
         if isinstance(cmd, str):
             cmd = shlex.split(cmd)
         timeout = spec.get("timeout", 300)
         if (
             not isinstance(cmd, list)
-            or not cmd
+            or (not cmd and not differential)
             or not all(isinstance(s, str) and s for s in cmd)
             or type(timeout) is not int
             or timeout < 1
@@ -68,6 +74,8 @@ def inspect(root, rows):
                 unmatched.append(pattern)
         if policy_bytes is not None:
             files[policy.relative_to(root).as_posix()] = outputs.sha(policy_bytes)
+        if differential:
+            policy_data, protected = comparison.load(root, spec, files)
         fingerprint = outputs.sha(encode([spec, scope, files]))
         receipt = saved.get(name, {})
         if not isinstance(receipt, dict):
@@ -88,6 +96,8 @@ def inspect(root, rows):
             spec=spec,
             unmatched=unmatched,
         )
+        if differential:
+            checks[name].update(comparison=policy_data, protected=protected, observed=sorted(files))
     if any(revalidation.FIELDS.intersection(c["spec"]) for c in checks.values()):
         checks = revalidation.bind(root, rows, checks, saved)
     return checks, path, original, saved
@@ -123,22 +133,32 @@ def verify(root, index, subject=None, affected=False, capture=False):
             continue
         print("running", name, flush=True)
         witness = None
-        try:
-            options = dict(stdout=subprocess.PIPE, stderr=subprocess.PIPE) if capture else {}
-            if "claim" in c:
-                options.update(input=encode(c["values"]), stdout=subprocess.PIPE)
-            run = subprocess.run(
-                c["cmd"], cwd=root, timeout=c["timeout"], shell=False, check=False, **options
-            )
-            code = run.returncode
-            if "claim" in c:
-                result, witness = revalidation.verdict(run)
-            else:
-                result = "passed" if code == 0 else "failed"
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            print(name, exc, file=sys.stderr)
-            code, result = None, "unknown"
+        report = None
+        if "comparison" in c:
+            report = comparison.run(root, c)
+            result = report["result"]
+            witness = report.get("witness")
+            code = {"passed": 0, "failed": 1, "unknown": None}[result]
+            for error in report["errors"]:
+                print(name, error, file=sys.stderr)
+        else:
+            try:
+                options = dict(stdout=subprocess.PIPE, stderr=subprocess.PIPE) if capture else {}
+                if "claim" in c:
+                    options.update(input=encode(c["values"]), stdout=subprocess.PIPE)
+                run = subprocess.run(
+                    c["cmd"], cwd=root, timeout=c["timeout"], shell=False, check=False, **options
+                )
+                code = run.returncode
+                if "claim" in c:
+                    result, witness = revalidation.verdict(run)
+                else:
+                    result = "passed" if code == 0 else "failed"
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                print(name, exc, file=sys.stderr)
+                code, result = None, "unknown"
         failed |= result != "passed"
+        history = saved.get(name, {}).get("fixtures", {})
         saved[name] = dict(
             inputs=c["fingerprint"],
             result=result,
@@ -148,6 +168,13 @@ def verify(root, index, subject=None, affected=False, capture=False):
         )
         if "claim" in c:
             saved[name].update(basis=c["basis"], active=c["active"], witness=witness)
+        if report is not None:
+            for token, fixture in report["fixtures"].items():
+                print(name, "case", fixture["id"], "fixture", token)
+            history = {**history, **report.pop("fixtures")}
+            saved[name]["comparison"] = report
+        if history:
+            saved[name]["fixtures"] = history
         completed[name] = {"state": result}
         print(name, result)
     fresh, new_path, _, _ = inspect(root, index(root))

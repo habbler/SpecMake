@@ -28,6 +28,7 @@ Generated from identified sections. Edit the sources.
 | AC-22 | [Protected repair](../tests/abstract/semantic-index.md) | FR-24, INV-10, INV-11 |
 | AC-23 | [M0 design review](../tests/abstract/semantic-index.md) | BR-05, BR-06, EX-01, EX-02, EX-03, EX-04 |
 | AC-24 | [Answer without altering the project](../tests/abstract/questions.md) | AC-12, AC-16, FR-25 |
+| AC-25 | [Independent outcomes and replay](../tests/abstract/differential.md) | AC-04, EX-01, FM-03, FR-06 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -56,6 +57,7 @@ Generated from identified sections. Edit the sources.
 | ADR-26 | [Revalidate declared observations with independent boundary cases](../architecture/decisions/revalidation.md) | AC-21, FM-08, FM-09, FR-23, RULE-01 |
 | ADR-27 | [Stage reviewed proposals against independent checks](../architecture/decisions/controlled-repair.md) | AC-03, AC-22, FM-02, FR-04, FR-24, RULE-03 |
 | ADR-28 | [Compose implementation targets by relevant dimensions](../architecture/decisions/controlled-repair.md) | AC-04, ARCH-03, FR-05 |
+| ADR-29 | [Compare each target against an executable contract](../architecture/decisions/differential-verification.md) | AC-25, ADR-26, FM-03, FR-06, RULE-01 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

@@ -1,4 +1,4 @@
-# SpecMake 0.12 · Trace an engineering decision
+# SpecMake 0.13 · Trace an engineering decision
 
 [Revalidate named observations](revalidation.md) to check a property against an executable predicate and independent acceptance cases.
 

@@ -221,6 +221,25 @@ def receipt_state(c, receipt):
     if type(receipt.get("exit_code")) is not int:
         return "unknown"
     verdict = receipt.get("result")
+    if "comparison" in c:
+        summary = receipt.get("comparison")
+        if (
+            not isinstance(summary, dict)
+            or summary.get("inputs") != c["fingerprint"]
+            or summary.get("result") != verdict
+            or summary.get("errors") != []
+            or not isinstance(summary.get("cases"), dict)
+            or not c["comparison"]["examples"].keys() <= summary["cases"].keys()
+        ):
+            return "unknown"
+        if verdict == "passed" and any(
+            not isinstance(row, dict)
+            or row.get("failed") != []
+            or not isinstance(row.get("actual"), dict)
+            or row["actual"].keys() != c["comparison"]["targets"].keys()
+            for row in summary["cases"].values()
+        ):
+            return "unknown"
     if verdict == "failed" and not isinstance(receipt.get("witness"), dict):
         return "unknown"
     if (verdict, receipt.get("exit_code")) in (("passed", 0), ("failed", 1)):

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "oracle": {
+    "version": "1", "command": ["{python}", "-B", "oracle.py"], "files": ["oracle.py"]
+  },
+  "targets": {
+    "candidate": {
+      "version": "1", "command": ["{python}", "-B", "adapter.py"],
+      "files": ["adapter.py", "ledger.py"],
+      "normalize": [["OK", true], ["UNBALANCED", false]]
+    }
+  },
+  "examples": {
+    "100-98": {"input":[100,98], "allowed":[false]},
+    "100-99": {"input":[100,99], "allowed":[true]},
+    "100-100": {"input":[100,100], "allowed":[true]},
+    "100-101": {"input":[100,101], "allowed":[true]},
+    "100-102": {"input":[100,102], "allowed":[false]}
+  }
+}
