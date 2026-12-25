@@ -12,6 +12,7 @@ Generated from identified sections. Edit the sources.
 | AC-06 | [Public handbook](../tests/abstract/acceptance.md) | RULE-04 |
 | AC-07 | [Independent projects](../tests/abstract/acceptance.md) | FR-09 |
 | AC-08 | [Issue reconciliation](../tests/abstract/acceptance.md) | ADR-04, FR-10 |
+| AC-09 | [Development status](../tests/abstract/acceptance.md) | FR-11 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -38,6 +39,7 @@ Generated from identified sections. Edit the sources.
 | FR-08 | [Report and review](../specifications/functional/system.md) | BR-01, BR-04 |
 | FR-09 | [Adopt a project without moving its sources](../specifications/functional/system.md) | BR-03, BR-04 |
 | FR-10 | [Track unresolved engineering obligations](../specifications/functional/system.md) | FR-06, FR-07, FR-08 |
+| FR-11 | [Report development status](../specifications/functional/system.md) | FR-08, FR-10 |
 | PROC-01 | [specify](../.agents/skills/specify/SKILL.md) | SK-01 |
 | PROC-02 | [formalize](../.agents/skills/formalize/SKILL.md) | SK-02 |
 | PROC-03 | [impact-analysis](../.agents/skills/impact-analysis/SKILL.md) | SK-03 |
@@ -57,6 +59,7 @@ Generated from identified sections. Edit the sources.
 | RULE-02 | [From intent to patches](../rules/transformations/refinement.md) | FR-04 |
 | RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
 | RULE-04 | [GitHub Pages handbook](../rules/generators/reports.md) | BR-04, FR-05, FR-08 |
+| RULE-05 | [Development report](../rules/generators/reports.md) | FR-10, FR-11 |
 | SK-01 | [specify contract](../.agents/skills/specify/contract.json) | BR-01, FR-08, RULE-03 |
 | SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | FM-01, FM-02, FM-03, RULE-03 |
 | SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FR-03, RULE-03 |
@@ -64,7 +67,7 @@ Generated from identified sections. Edit the sources.
 | SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FR-04, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, FR-06, RULE-01, RULE-03 |
 | SK-07 | [verify contract](../.agents/skills/verify/contract.json) | FM-01, FR-07, RULE-01, RULE-03 |
-| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, ARCH-03, FR-05, RULE-03, RULE-04 |
+| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, ARCH-03, FR-05, RULE-03, RULE-04, RULE-05 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, FM-03, RULE-03 |
 | SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FR-01, RULE-03 |
 | SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |

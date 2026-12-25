@@ -1,0 +1,17 @@
+{
+  "title": "Recover validation state across branch switches and merges",
+  "kind": "development",
+  "question": "Rebuilding SQLite works. Extend recovery to conflicting bindings, stale receipts and merged project states.",
+  "links": {
+    "scope": [
+      "FR-07",
+      "ADR-01",
+      "AC-01"
+    ]
+  },
+  "cases": {
+    "work-3-1": "Switch branches and merge conflicting identities without accepting a stale result.",
+    "work-3-2": "Compare cached and fresh obligations after resolving the conflict."
+  },
+  "escalate": true
+}

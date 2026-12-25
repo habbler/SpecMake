@@ -5,7 +5,7 @@ description: Add, clone, change or retire SpecMake targets and assess shared out
 
 Read the adjacent [contract](contract.json) and apply the repository's AGENTS.md.
 
-Inspect targets, documentation and metadata/provenance/reports.json. Distinguish an executable report target from a proposed language adapter. The singleton github-pages format owns docs/index.html. Check the worked example, template, public content and trace links before publishing. For a flat report choose an unused stem, markdown or json format and a unique flat output name under documentation. For a clone change the destination before building.
+Inspect targets, documentation and metadata/provenance/reports.json. Distinguish an executable report target from a proposed language adapter. The singleton github-pages format owns docs/index.html. Check the worked example, template, public content and trace links before publishing. For a flat report choose an unused stem, markdown, json or development format and a unique flat output name under documentation. A development target uses a Markdown destination and the project's reviewed evidence map. For a clone change the destination before building.
 
 For changes compare old and new paths and affected consumers. For retirement list live owners and changed bytes before removal. Removing a definition does not authorize deleting a modified output. Preserve orphans for review.
 

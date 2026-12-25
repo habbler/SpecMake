@@ -1,0 +1,22 @@
+{
+  "title": "Replace the bootstrap after independent engine comparison",
+  "kind": "development",
+  "question": "Define the replacement gate for self-hosting. Keep the existing bootstrap until the new engine reproduces the same engineering conclusions.",
+  "links": {
+    "scope": [
+      "BR-04",
+      "ADR-02",
+      "FM-03"
+    ]
+  },
+  "cases": {
+    "work-9-1": "Replay identical change histories through both engines on both example projects.",
+    "work-9-2": "Compare normalized plans, evidence and unresolved work. Document fallback and migration."
+  },
+  "escalate": true,
+  "blocked_by": [
+    "OBL-02",
+    "OBL-05",
+    "OBL-08"
+  ]
+}

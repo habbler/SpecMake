@@ -1,0 +1,178 @@
+"""One offline assessment shared by the terminal, Markdown and Pages."""
+from collections import Counter
+import hashlib
+from html import escape
+import json
+from urllib.parse import quote
+
+if __package__:
+    from . import github_issues, project
+else:
+    import github_issues, project
+
+
+STAGES = ("proposed", "accepted", "in progress", "implemented", "verified", "released")
+
+
+def inputs(root, config, rows):
+    """Fingerprint the declared verification boundary, excluding derived reports."""
+    observed = {r["id"]: r["digest"] for r in rows if r["id"].startswith(("FR-", "AC-"))}
+    for pattern in config.get("evidence_inputs", []):
+        project.local(root, pattern)
+        for file in sorted(root.glob(pattern)):
+            name = file.relative_to(root).as_posix()
+            observed[name] = hashlib.sha256(project.local(root, name).read_bytes()).hexdigest()
+    data = json.dumps([config, observed], sort_keys=True).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+def assess(root, rows, groups):
+    cfg, area = project.config(root)
+    repo, bindings = github_issues.settings(cfg, area, groups)
+    path = project.local(area, "metadata/development.json")
+    config = json.loads(path.read_text("utf8")) if path.exists() else {}
+    receipt = project.local(area, "metadata/provenance/tests.json")
+    record = json.loads(receipt.read_text("utf8")) if receipt.exists() else {}
+    current = record.get("inputs") == inputs(root, config, rows)
+    passed = set(record.get("passed", [])) if current else set()
+    ids = {r["id"]: r for r in rows}
+    keys = sorted(k for k in ids if k.startswith("FR-"))
+    specs = config.get("requirements", {})
+    if specs.keys() - set(keys):
+        raise ValueError(f"unknown requirements {sorted(specs.keys() - set(keys))}")
+    requirements = {}
+    for key in keys:
+        stage, scope, cases, tests = specs.get(key, ("unmapped", "Needs review", [], []))
+        if (key in specs and stage not in STAGES) or any(
+                k not in ids or not k.startswith("AC-") for k in cases):
+            raise ValueError(f"invalid stage or acceptance reference for {key}")
+        related = [k for k, g in groups.items() if key in g["depends"]]
+        active = [k for k in related if groups[k]["state"] != "resolved"]
+        evidence = ("unmapped" if not tests else "missing" if not record else "stale" if not current
+                    else "passed" if record.get("result") == "passed" and set(tests) <= passed else "incomplete")
+        if stage in ("verified", "released") and (evidence != "passed" or active or not cases):
+            stage = "review required"
+        requirements[key] = dict(title=ids[key]["title"], stage=stage, scope=scope,
+                                 cases=cases, tests=tests, evidence=evidence, related=related)
+    milestones = []
+    for title, exit_test, work, criteria in config.get("milestones", []):
+        states = [groups[k]["state"] for k in work]
+        done = sum(s == "resolved" for s in states) + sum(
+            requirements[k]["stage"] in ("verified", "released") for k in criteria)
+        total = len(work) + len(criteria)
+        state = ("complete" if total and done == total else "blocked" if "blocked" in states
+                 else "review required" if any(requirements[k]["stage"] == "review required" for k in criteria)
+                 else "in progress" if done or any(r["stage"] == "in progress" and
+                 set(r["related"]).intersection(work) for r in requirements.values()) else "planned")
+        milestones.append([title, state, f"{done}/{total}", exit_test, work + criteria])
+    decisions = {k: v for k, v in config.get("decisions", {}).items() if groups[k]["state"] != "resolved"}
+    return dict(name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
+                work=groups, milestones=milestones, decisions=decisions, history=config.get("history", {}),
+                suite=("missing" if not record else "stale" if not current else record["result"]),
+                passes=len(passed), paths={k: v["path"] for k, v in ids.items()})
+
+
+def summary(data):
+    req, work = data["requirements"], data["work"]
+    stages = Counter(v["stage"] for v in req.values())
+    states = Counter(v["state"] for v in work.values())
+    counts = ", ".join(f"{n} {s}" for s, n in sorted(stages.items()))
+    return [f"{len(req)} requirements" + (f" · {counts}" if counts else ""),
+            f"{states['open']} open · {states['blocked']} blocked · {states['stale']} stale · "
+            f"{states['resolved']} resolved obligations",
+            f"Test record {data['suite']} · {data['passes']} passing tests on current inputs"]
+
+
+def tables(data):
+    req = data["requirements"]
+    yield "Milestones", ["Milestone", "State", "Gates", "Exit criterion", "Work"], [
+        [title, state, gates, criterion, " ".join(keys)]
+        for title, state, gates, criterion, keys in data["milestones"]]
+    yield "Requirements", ["Requirement", "Stage", "Implemented scope and gaps", "Work"], [
+        [k + " " + r["title"], r["stage"], r["scope"], " ".join(r["related"])] for k, r in req.items()]
+    for closed in [False, True]:
+        yield ("Resolved work" if closed else "Outstanding work"), [
+            "ID", "Obligation", "State", "Blocked by", "Issue"], [
+            [k, g["title"], g["state"], " ".join(g["blocked_by"]),
+             f"#{data['bindings'][k]}" if k in data["bindings"] else "internal"]
+            for k, g in data["work"].items() if (g["state"] == "resolved") == closed]
+    yield "Decisions needed", ["Work", "Question"], list(data["decisions"].items())
+    yield "Test coverage", ["ID", "Scenarios", "Evidence", "Mapped checks"], [
+        [k, " ".join(r["cases"]), r["evidence"], " ".join(r["tests"])] for k, r in req.items()]
+    yield "Delivered changes", ["Commit", "Capability"], list(data["history"].items())
+
+
+def console(data, command):
+    print(*summary(data), sep="\n")
+    for title, headers, rows in tables(data):
+        if command == "coverage" and title != "Test coverage":
+            continue
+        if command == "roadmap" and title in ("Test coverage", "Requirements", "Delivered changes"):
+            continue
+        if command == "progress" and title not in ("Requirements", "Milestones"):
+            continue
+        if rows and command != "status":
+            print(title)
+            for row in rows:
+                print(" | ".join(row))
+
+
+def report(data, html=False):
+    base = f"https://github.com/{data['repo']}" if data["repo"] else ""
+    def clean(s):
+        return escape(s).replace("|", "&#124;").replace("\n", " ")
+
+    def link(token):
+        url = ""
+        label = token
+        if token in data["paths"]:
+            url = "#" + token if html else base + "/blob/main/" + quote(data["paths"][token])
+        elif token.startswith("#") and token[1:].isdigit():
+            url = base + "/issues/" + token[1:]
+        elif token in data["bindings"]:
+            url = base + "/issues/" + str(data["bindings"][token])
+        elif token in data["history"]:
+            url, label = base + "/commit/" + quote(token), token[:8]
+        elif token.startswith("test_") and token.count(".") == 2:
+            url = base + "/blob/main/tests/python/" + quote(token.split(".")[0]) + ".py"
+            label = token.split(".")[-1]
+        if not url or not base:
+            return clean(label)
+        if html:
+            return f'<a href="{escape(url)}">{clean(label)}</a>'
+        return f"[{clean(label)}]({url})"
+
+    title = clean(data["name"]) + " development status"
+    lines = [f'<section id="development"><h2>{title}</h2>' if html else "# " + title]
+    mapped = sum(bool(r["tests"]) for r in data["requirements"].values())
+    notes = summary(data) + [
+        f"{mapped} of {len(data['requirements'])} requirements have mapped tests. "
+        "Coverage counts links to tests, not lines of code or proof of completeness.",
+        "Gates count resolved obligations or verified requirements. States come from Git. "
+        "GitHub discussions may change independently."]
+    for note in notes:
+        lines.append(f"<p>{clean(note)}</p>" if html else "\n" + clean(note))
+    if base:
+        links = [(base + "/issues?q=is%3Aissue+is%3A" + state, state.title() + " issues")
+                 for state in ("open", "closed")]
+        lines.append(" · ".join(f'<a href="{url}">{label}</a>' if html else
+                                f'[{label}]({url})' for url, label in links))
+    for section, headers, rows in tables(data):
+        lines.append(f"<h3>{section}</h3>" if html else f"\n## {section}\n")
+        if not rows:
+            lines.append("<p>None recorded.</p>" if html else "None recorded.")
+            continue
+        if html:
+            lines.append('<div class="scroll"><table><tr>' +
+                         "".join(f"<th>{h}</th>" for h in headers) + "</tr>")
+        else:
+            lines.extend(["| " + " | ".join(headers) + " |", "|---" * len(headers) + "|"])
+        for row in rows:
+            cells = [" ".join(link(t) for t in s.split()) or "—" for s in row]
+            lines.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+                         if html else "| " + " | ".join(cells) + " |")
+        if html:
+            lines.append("</table></div>")
+    if html:
+        lines.append("</section>")
+    return "\n".join(lines) + "\n"

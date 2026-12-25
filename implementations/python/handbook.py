@@ -56,7 +56,7 @@ def body(row, raw):
         yield from blocks(raw.partition("\n")[2])
 
 
-def render_site(root, rows, texts, repo):
+def render_site(root, rows, texts, repo, development=""):
     if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("invalid Pages repository")
     url = "https://github.com/" + repo
@@ -86,5 +86,6 @@ def render_site(root, rows, texts, repo):
         articles.append("</section>")
     template = Template(Path(__file__).with_name("handbook.html").read_text("utf8"))
     example = (root / "examples/posting/README.md").read_text("utf8").partition("\n")[2]
-    return template.substitute(repo=url, topics="\n".join(topics), count=len(rows),
+    return template.substitute(repo=url, development=development,
+                               statuslink='<a href="#development">Development status</a>' if development else "", topics="\n".join(topics), count=len(rows),
                                articles="\n".join(articles), example="\n".join(blocks(example))).encode()

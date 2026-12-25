@@ -1,0 +1,17 @@
+{
+  "title": "Compose implementation targets and track shared ownership",
+  "kind": "development",
+  "question": "Extend report targets to language, architecture and persistence adapters. Define compatibility and sharing semantics.",
+  "links": {
+    "scope": [
+      "FR-05",
+      "ARCH-03",
+      "AC-04"
+    ]
+  },
+  "cases": {
+    "work-7-1": "Clone a target, change persistence and keep the pure domain result shared.",
+    "work-7-2": "Reject conflicts and preserve modified and shared files when retiring targets."
+  },
+  "escalate": true
+}

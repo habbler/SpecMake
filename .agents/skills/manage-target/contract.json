@@ -1,13 +1,14 @@
 {
   "id": "SK-08",
   "name": "manage-target",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-05",
     "ARCH-03",
     "AC-04",
-    "RULE-04"
+    "RULE-04",
+    "RULE-05"
   ],
   "inputs": [
     "target definitions",

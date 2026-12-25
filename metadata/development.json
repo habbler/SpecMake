@@ -1,0 +1,34 @@
+{
+  "evidence_inputs": ["implementations/python/*.py", "implementations/python/*.html", "tests/python/*.py", "tools/record_checks.py", "specmake.toml", "pyproject.toml"],
+  "requirements": {
+    "FR-01": ["in progress", "Explicit headings and mapped files work. Multiple regions and scope changes remain.", ["AC-01"], ["test_bootstrap.Bootstrap.test_move", "test_bootstrap.Bootstrap.test_duplicate"]],
+    "FR-02": ["in progress", "The index records byte spans and text anchors. Anonymous matching is pending.", ["AC-01"], ["test_bootstrap.Bootstrap.test_move"]],
+    "FR-03": ["in progress", "Declared edges and reachability work. Dynamic reads and early cutoff remain.", ["AC-02"], ["test_projects.Projects.test_existing"]],
+    "FR-04": ["accepted", "Read-only planning exists. General validation and repair are planned.", ["AC-03"], []],
+    "FR-05": ["in progress", "Report targets support collision checks and retirement previews. Implementation adapters are pending.", ["AC-04"], ["test_bootstrap.Bootstrap.test_targets", "test_bootstrap.Bootstrap.test_conflict"]],
+    "FR-06": ["in progress", "Resolution receipts track digests. Formal checks and independent target comparisons are pending.", ["AC-04", "AC-08"], ["test_obligations.Obligations.test_receipt"]],
+    "FR-07": ["in progress", "Cold reconstruction works. Branch and merge conflicts still need explicit handling.", ["AC-01", "AC-08"], ["test_bootstrap.Bootstrap.test_recover", "test_obligations.Obligations.test_group_recovery"]],
+    "FR-08": ["in progress", "Plan shows destinations. Review history and per-artifact explanations remain.", ["AC-05", "AC-06"], ["test_bootstrap.Bootstrap.test_body", "test_bootstrap.Bootstrap.test_handbook"]],
+    "FR-09": ["verified", "Initialization, discovery and in-place adoption work across independent roots.", ["AC-07"], ["test_projects.Projects.test_new", "test_projects.Projects.test_existing", "test_projects.Projects.test_escape"]],
+    "FR-10": ["verified", "Offline groups, tracker previews, reconciliation and guarded publication work. Live CLI authentication is outside the automated suite.", ["AC-08"], ["test_projects.Projects.test_tracker_round_trip", "test_obligations.Obligations.test_blockers", "test_obligations.Obligations.test_publish_once", "test_obligations.Obligations.test_reconciliation"]],
+    "FR-11": ["verified", "The CLI, Markdown and handbook use one development model.", ["AC-09"], ["test_development.Development.test_views", "test_development.Development.test_stale", "test_development.Development.test_blocker", "test_development.Development.test_missing"]]
+  },
+  "milestones": [
+    ["Bootstrap and adoption", "Rebuild reports and inspect independent projects, decisions and status.", [], ["FR-09","FR-10","FR-11"]],
+    ["Fragment identity", "Resolve moves without guessing between ambiguous copies.", ["OBL-01"], []],
+    ["Incremental computation", "Compare cold and warm plans across edits, branches and merges.", ["OBL-02","OBL-03","OBL-04"], []],
+    ["Safe generation", "Reject stale patches and independently detect incorrect implementations.", ["OBL-05","OBL-06"], []],
+    ["Multiple implementations", "Share compatible results and compare independent executable targets.", ["OBL-07","OBL-08"], []],
+    ["Self-hosting", "Reproduce the bootstrap's conclusions with an independent engine.", ["OBL-09"], []]
+  ],
+  "decisions": {
+    "OBL-01":"When is an anonymous match strong enough to accept?",
+    "OBL-02":"Which scheduler and representation should track collection membership?",
+    "OBL-06":"Which formal language and checker should express the first business predicate?"
+  },
+  "history": {
+    "adb3dbcff5607a915e4042d687e54e3970f6f5b7":"Searchable handbook",
+    "97c076b87cac386b82b6bad579841875966d0e38":"Reusable CLI and adoption",
+    "8e595a07e44d7164da0d1d21e01bb668c1973c59":"Obligations and GitHub reconciliation"
+  }
+}

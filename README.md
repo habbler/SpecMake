@@ -1,10 +1,12 @@
 # SpecMake
 
+**[Development status and roadmap](documentation/status.md)** · [Open work](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
 
 [Use SpecMake in a new or existing project](USING.md) · [Greenfield](https://github.com/habbler/SpecMake_test_Greenfield) · [Brownfield](https://github.com/habbler/SpecMake_test_Brownfield)
+
 A Make-like system for keeping requirements, formal specifications, implementations, tests and documentation consistent across software targets.
 
-**Status · design and runnable bootstrap.** SpecMake already indexes its own requirements and generates three views of them. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
+**Status · design and runnable bootstrap.** SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. The general repair engine, language adapters, proof checking and model-assisted generation are design goals.
 
 ## Try it
 
@@ -23,7 +25,7 @@ python3 implementations/python/specmake.py build
 git diff
 ```
 
-Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.json) and its [receipt](metadata/provenance/reports.json) to change. The [catalog](documentation/catalog.md) consumes titles and links, so it stays untouched. Edit the heading and all three views change. Build overwrites declared reports. Check returns 0 for current reports, 1 for drift and 2 for input errors. Plan and check only update the disposable index.
+Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.json) and its [receipt](metadata/provenance/reports.json) to change. The [catalog](documentation/catalog.md) consumes titles and links, so it stays untouched. Edit the heading and the catalog changes too. The development report tracks functional requirements and evidence separately. Build overwrites declared reports. Check returns 0 for current reports, 1 for drift and 2 for input errors. Plan and check only update the disposable index.
 
 ## Read the design
 

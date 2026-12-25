@@ -43,3 +43,7 @@ The same installed command operates on its own checkout and independent projects
 Group related cases into independently resolvable obligations. Link their subjects and evidence by stable ID. A group can block another group. Report unresolved work per target with no network access. Preserve enough information in Git to reconstruct these answers after deleting the cache. Automatic work stays internal unless explicitly escalated.
 
 Offer an optional GitHub adapter. Identify review candidates from existing discussions, preview decision requests, check open and closed issues before publication and flag conflicting bindings. A human accepts the engineering decision through repository review. Changing an issue title, assignee or state does not establish a claim. A pull request should distinguish related issues from completed resolutions.
+
+## FR-11 Report development status
+
+From a clean checkout, show the implementation stage of every functional requirement, its acceptance criteria, mapped tests, outstanding obligations and related GitHub issues. Separate plans from delivered capability. Expose open and resolved work, blockers, decisions, milestone exit criteria and test evidence in the CLI, a Git-readable report and the handbook. Surface missing mappings and stale evidence. A successful report build or closed discussion alone must never promote a requirement.

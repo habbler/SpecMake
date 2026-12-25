@@ -1,0 +1,21 @@
+{
+  "title": "Compare independent implementations on shared abstract cases",
+  "kind": "development",
+  "question": "Build a differential runner with an independent oracle. It needs executable predicates and separate target adapters.",
+  "links": {
+    "scope": [
+      "FR-06",
+      "AC-04",
+      "FM-03"
+    ]
+  },
+  "cases": {
+    "work-8-1": "Normalize observations and check each target against the allowed outcomes.",
+    "work-8-2": "Retain a minimal reproducible fixture for divergences, including two targets agreeing on the same error."
+  },
+  "escalate": true,
+  "blocked_by": [
+    "OBL-06",
+    "OBL-07"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Track dynamic reads and stop propagation at unchanged projections",
+  "kind": "development",
+  "question": "Select a scheduler and representation for collection dependencies. Today the bootstrap rescans sources and compares rendered bytes.",
+  "links": {
+    "scope": [
+      "FR-03",
+      "ARCH-02",
+      "AC-02"
+    ]
+  },
+  "cases": {
+    "work-2-1": "Record branch, absence and membership reads, including an empty collection gaining its first member.",
+    "work-2-2": "Replace stale reads on branch changes and prove warm and cold plans agree on the fixture history."
+  },
+  "escalate": true
+}

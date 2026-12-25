@@ -1,0 +1,17 @@
+{
+  "title": "Explain planned changes and review outcomes per artifact",
+  "kind": "development",
+  "question": "The CLI currently reports drift by destination. Define a shared plan model for both human review and machine consumers.",
+  "links": {
+    "scope": [
+      "FR-08",
+      "FR-03",
+      "ARCH-02"
+    ]
+  },
+  "cases": {
+    "work-4-1": "Show old and new observations, target, reason and affected ID for each proposed edit.",
+    "work-4-2": "Track rejected, accepted and deferred edits and flag removed assertions and orphaned links."
+  },
+  "escalate": true
+}

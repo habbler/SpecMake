@@ -71,10 +71,19 @@
       "ADR-04",
       "FR-10"
     ],
-    "digest": "72a68678d4c8340d46118060ce468cb4ce9493c7d0d7c8caa6dda2c9a595efb8",
+    "digest": "779876fc9d48859c8b8abe83f4eb40ae329269ec6c28dc0505574e477628e01f",
     "id": "AC-08",
     "path": "tests/abstract/acceptance.md",
     "title": "Issue reconciliation"
+  },
+  {
+    "depends": [
+      "FR-11"
+    ],
+    "digest": "542fde8b4855b18d3e61aeee42f4fca3dfd0d587fc950aa011001b8fcbac16f4",
+    "id": "AC-09",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Development status"
   },
   {
     "depends": [
@@ -307,10 +316,20 @@
       "FR-07",
       "FR-08"
     ],
-    "digest": "9acf6759f0962c0d9490dd85d30526b2b24407958d6e86c02ce30128550274aa",
+    "digest": "74684a644d66ed95d3b5f73193a763f0e3b4b25294612cf3bf5f95698b41bad6",
     "id": "FR-10",
     "path": "specifications/functional/system.md",
     "title": "Track unresolved engineering obligations"
+  },
+  {
+    "depends": [
+      "FR-08",
+      "FR-10"
+    ],
+    "digest": "6513e7cc7b4f3255b01e6b507eb8abf23eb0e12f5ad7200851c2c4f6a292152b",
+    "id": "FR-11",
+    "path": "specifications/functional/system.md",
+    "title": "Report development status"
   },
   {
     "depends": [
@@ -379,7 +398,7 @@
     "depends": [
       "SK-08"
     ],
-    "digest": "0585eff580421450305d6675f22904e138187bf842f98df2102cf30ce51c2102",
+    "digest": "b29618c4105c730aea06cd1c009361327a4917b263094ba1f9c579e5bad761de",
     "id": "PROC-08",
     "path": ".agents/skills/manage-target/SKILL.md",
     "title": "manage-target"
@@ -482,10 +501,20 @@
       "FR-05",
       "FR-08"
     ],
-    "digest": "75ca47a7f5db800037ccfa1362ecf16e2c1e4a7cf63324a061bd960dbbfaadd1",
+    "digest": "993a9abdcc77d8ae48d84ecbc7fd877bc07c6fa48059c9751979ffd6680b97c9",
     "id": "RULE-04",
     "path": "rules/generators/reports.md",
     "title": "GitHub Pages handbook"
+  },
+  {
+    "depends": [
+      "FR-10",
+      "FR-11"
+    ],
+    "digest": "5f22e369060dd7bb383aeeff22c50c8e74a6fa861d4e8b6084ae818345fef458",
+    "id": "RULE-05",
+    "path": "rules/generators/reports.md",
+    "title": "Development report"
   },
   {
     "depends": [
@@ -576,9 +605,10 @@
       "ARCH-03",
       "FR-05",
       "RULE-03",
-      "RULE-04"
+      "RULE-04",
+      "RULE-05"
     ],
-    "digest": "583d89dd7eaff63c164c8a6aec0bf165b3eb75074e58f0912389b66ece337eba",
+    "digest": "327f09f6875d3e92622ca0f455bda8162771a78a0a5fc590ceab9acefd957380",
     "id": "SK-08",
     "path": ".agents/skills/manage-target/contract.json",
     "title": "manage-target contract"

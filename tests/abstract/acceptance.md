@@ -31,3 +31,7 @@ Install once and initialize an empty project. Add one rule, build twice and expe
 ## AC-08 Issue reconciliation
 
 Check two cases under one stable group. Recreate the index from scratch, follow typed links and reject missing prerequisites or cyclic blocking. Verify that a resolution goes stale on a changed question or decision. Simulate a successful issue creation followed by loss of the local binding. Repeating publication must stop at the existing marker. Flag two markers on different issues, a missing bound issue and an unresolved group whose issue closed. Preserve the local state throughout reconciliation.
+
+## AC-09 Development status
+
+Compare CLI, Markdown and handbook projections from one checkout. Record passing tests against a declared requirement. Edit a requirement, implementation or test and require stale verification. An unmapped requirement remains visible. An open blocker or missing test must prevent verification. Check that internal work and GitHub bindings remain distinct and that an empty project works without tracker access.

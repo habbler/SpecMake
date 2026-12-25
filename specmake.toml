@@ -6,3 +6,6 @@ workflows = true
 
 [sources]
 sections = ["specifications/**/*.md", "architecture/**/*.md", "rules/**/*.md", "tests/abstract/**/*.md"]
+
+[github]
+repository = "habbler/SpecMake"

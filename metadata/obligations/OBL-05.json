@@ -1,0 +1,17 @@
+{
+  "title": "Build an isolated generation and repair pipeline",
+  "kind": "development",
+  "question": "Design the execution boundary for deterministic and model-assisted generators. Preserve valid implementations and unrelated work.",
+  "links": {
+    "scope": [
+      "FR-04",
+      "FM-02",
+      "AC-03"
+    ]
+  },
+  "cases": {
+    "work-5-1": "Use independent validation and bounded retries. Preserve the accepted tree on timeout or concurrent edit.",
+    "work-5-2": "Demonstrate the configurable and hard-coded posting examples and an empty second patch."
+  },
+  "escalate": true
+}

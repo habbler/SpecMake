@@ -1,4 +1,4 @@
-# Using SpecMake 0.2
+# Using SpecMake 0.3
 
 Install from a checkout in a virtual environment with Python 3.11 or newer. Python 3.10 needs tomli, declared in the package metadata. From the framework root run `python -m pip install .`. For an uninstalled checkout, substitute `python /path/to/SpecMake/implementations/python/specmake.py` for `specmake`. Commands default to the current directory. Use `specmake --project PATH check` to select another root.
 
@@ -26,7 +26,10 @@ When the implementation is known to satisfy the requirement or is intended to im
 | specmake impact BR-01 | Show one shortest declared path to each reachable consumer |
 | specmake explain SRC-01 | Follow prerequisites in the opposite direction |
 | specmake plan | Preview changed report destinations |
-| specmake status | Display report drift without failing on drift |
+| specmake status | Show development counts, recorded test results and report drift |
+| specmake progress | Show requirement stages, remaining scope and milestone gates |
+| specmake roadmap | Show milestone criteria, outstanding and resolved obligations, decisions and delivered changes |
+| specmake coverage | Show acceptance references, mapped test names and freshness by requirement |
 | specmake build | Replace declared reports and receipt |
 | specmake check | Exit 0 for current reports, 1 for drift, 2 for input errors |
 

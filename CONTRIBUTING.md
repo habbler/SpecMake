@@ -6,14 +6,29 @@ For a new report target copy targets/catalog.json to a new name and choose a uni
 
 ## Milestones and exit criteria
 
-| Stage | Deliverable | Exit criterion |
-|---|---|---|
-| 0 · present | Self-index and three reports | AC-05, AC-06 and the executable bootstrap tests pass from a fresh checkout |
-| 1 | Persistent bindings for unmarked text, resolver and conflict UI | AC-01 including ambiguous copies and shallow history |
-| 2 | Tracked projections, query membership, versioned receipts and explanation paths | AC-02 plus equality of warm and cold plans |
-| 3 | Isolated generation, independent validation and bounded repair | AC-03 including concurrent edit rejection |
-| 4 | Composable targets and differential testing | AC-04 with two independent executable implementations |
-| 5 | Replace the bootstrap | Both engines agree on normalized plans and evidence for the same fixture history |
+Read the [generated development report](documentation/status.md) for milestones, requirements, verification and outstanding decisions. The [live issue list](https://github.com/habbler/SpecMake/issues) tracks discussions separately. Work predating the issue tracker appears under delivered changes.
+
+## Updating the development report
+
+1. Edit [development.json](metadata/development.json) when scope changes. Its requirement entries contain a reviewed lifecycle stage, scope note, acceptance IDs and exact unittest IDs. Add open work under metadata/obligations and maintain [reviewed issue bindings](metadata/github.json). Each milestone declares a name, exit criterion, obligation IDs and requirement IDs.
+2. Run the following sequence from the framework root. Inspect the plan before overwriting generated outputs. The first build lets recovery tests run against up-to-date files. Only the explicit recorder runs project tests and writes the test record. The second build projects that evidence into the reports.
+
+```sh
+python3 implementations/python/specmake.py plan
+python3 implementations/python/specmake.py build
+python3 tools/record_checks.py
+python3 implementations/python/specmake.py build
+python3 implementations/python/specmake.py check
+python3 implementations/python/specmake.py status
+```
+
+3. Review the diff, including the test record, reports and receipts. Check that the selected tests address the claimed scope. Never change an expected result solely to advance a status. Commit these files together.
+
+The lifecycle is proposed, accepted, in progress, implemented, verified and released. Reviewers choose the intended stage. An accepted item is planned. In progress means partial capability, regardless of who is currently working on it. Verified and released require acceptance references, current passing mapped checks and no unresolved directly linked obligation. Otherwise the view displays review required. New FR entries with no mapping remain visible. Release publication is a separate human assertion.
+
+The recorder fingerprints the FR and AC fragments, the development map and files selected by evidence_inputs. It does not certify external dependencies, live GitHub authentication or behaviour outside that boundary. The mapping is test traceability, not source-line coverage. A test failure or missing check cannot promote a requirement. The CLI and generated reports use offline engineering state. Use github reconcile for current tracker differences.
+
+For another project add a development target like [status.json](targets/status.json) and a workspace metadata/development.json. Without a mapping the CLI still reports unclassified requirements and obligations. The test recorder is specific to this repository's Python tests. Supply equivalent reviewed evidence for other runners.
 
 [Abstract acceptance cases](tests/abstract/acceptance.md) describe future tests as well as today's subset. Measure unnecessary writes, missed invalidations, ambiguous relocations, validator outcomes and elapsed work against a full rebuild. An optimization that misses one required check fails the comparison.
 

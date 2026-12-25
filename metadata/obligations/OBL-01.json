@@ -1,0 +1,18 @@
+{
+  "title": "Resolve anonymous and multi-region artifacts across edits",
+  "kind": "development",
+  "question": "Explicit headings and mapped files work. Add durable bindings for anonymous text and split fragments. Decide which matches require human review.",
+  "links": {
+    "scope": [
+      "FR-01",
+      "FR-02",
+      "ARCH-05",
+      "AC-01"
+    ]
+  },
+  "cases": {
+    "work-1-1": "Preserve identity through Unicode insertion, file moves and shallow checkout.",
+    "work-1-2": "Report ambiguous copies and conflicting bindings without choosing silently."
+  },
+  "escalate": true
+}

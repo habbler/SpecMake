@@ -1,0 +1,17 @@
+{
+  "title": "Define a formal contract language and independent evidence checks",
+  "kind": "development",
+  "question": "Choose a formal representation and a checker for the first executable business predicate. Distinguish testing, proof and human review.",
+  "links": {
+    "scope": [
+      "FR-06",
+      "FM-01",
+      "RULE-01"
+    ]
+  },
+  "cases": {
+    "work-6-1": "Record assumptions, checker version, observations, scope and verdict.",
+    "work-6-2": "Derive boundary cases independently and reject a shared wrong answer and weakened oracle."
+  },
+  "escalate": true
+}

@@ -9,10 +9,10 @@ import re
 import sqlite3
 
 if __package__:
-    from . import project, obligations, github_issues
+    from . import project, obligations, github_issues, development
     from .handbook import render_site
 else:
-    import project, obligations, github_issues
+    import project, obligations, github_issues, development
     from handbook import render_site
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -157,7 +157,9 @@ def plan(root):
     cfg, area = project.config(root)
     prefix = Path(os.path.relpath(root, area / "documentation")).as_posix()
     texts = {}
-    rows = index(root, texts)
+    groups = {}
+    rows = index(root, texts, groups)
+    assessment = development.assess(root, rows, groups)
     outputs = {}
     receipts = {}
     for file in sorted(project.local(area, "targets").glob("*.json")):
@@ -167,8 +169,13 @@ def plan(root):
         valid = name == "docs/index.html" if pages else re.fullmatch(r"[a-z0-9_-]+\.(md|json)", name)
         if not valid or name in outputs:
             raise ValueError(f"invalid or conflicting output {name}")
-        data = (render_site(root, rows, texts, target["repository"]) if pages
-                else render(target["format"], rows, cfg["project"]["name"], prefix))
+        if pages:
+            section = development.report(assessment, html=True) if (area / "metadata/development.json").exists() else ""
+            data = render_site(root, rows, texts, target["repository"], section)
+        elif target["format"] == "development" and name.endswith(".md"):
+            data = development.report(assessment).encode()
+        else:
+            data = render(target["format"], rows, cfg["project"]["name"], prefix)
         outputs[name] = data
         receipts[file.stem] = dict(target=target, sha256=digest(data))
     previous = project.local(area, "metadata/provenance/reports.json")
@@ -191,7 +198,7 @@ def main():
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init").add_argument("--existing", action="store_true")
-    for name in ("index", "discover", "plan", "build", "check", "status"):
+    for name in ("index", "discover", "plan", "build", "check", "status", "progress", "roadmap", "coverage"):
         commands.add_parser(name)
     for name in ("impact", "explain"):
         commands.add_parser(name).add_argument("artifact")
@@ -260,6 +267,12 @@ def main():
                 for route in project.trace(graph, key, reverse):
                     print(" -> ".join(route))
             return 0
+        if args.command in ("status", "progress", "roadmap", "coverage"):
+            groups = {}
+            rows = index(root, interventions=groups)
+            development.console(development.assess(root, rows, groups), args.command)
+            if args.command != "status":
+                return 0
         changes = plan(root)
         for path, data in changes.items():
             print("write" if args.command == "build" else "stale", path.relative_to(root))
