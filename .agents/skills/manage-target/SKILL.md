@@ -10,3 +10,5 @@ Inspect targets, documentation and metadata/provenance/reports.json. Distinguish
 For changes compare old and new paths and affected consumers. For retirement list live owners and changed bytes before removal. Removing a definition does not authorize deleting a modified output. Preserve orphans for review.
 
 Run plan, inspect destinations, then build for an authorized change. Check unaffected reports and run the suite. Report retained outputs and unsupported dimensions.
+
+Review ownership and specmake plan --diff. Protect authored and external destinations. For mixed reports keep manual edits outside the single marked region. Never discard local edits to force a build.

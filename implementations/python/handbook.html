@@ -83,9 +83,9 @@ $example
 <p>From a checkout with Python 3.10+ and SQLite support, run these checks. Python 3.10 needs tomli. See the <a href="$repo/blob/main/USING.md">project setup guide</a> for new and existing repositories.</p>
 <pre>python3 implementations/python/specmake.py check
 python3 -m unittest discover -s tests/python -v</pre>
-<p>Edit a sentence in <a href="#BR-01">BR-01</a> without changing its title. Run the plan. Expect the inventory, this page and the receipt to change. The catalog depends on the title and path, so its bytes stay the same.</p>
+<p>Edit a sentence in <a href="#BR-01">BR-01</a> without changing its title. Run the plan. Expect the inventory, this page, evidence status and the receipt to change. The catalog depends on the title and path, so its bytes stay the same.</p>
 <pre>python3 implementations/python/specmake.py plan</pre>
-<p>Review the destinations first. Building replaces generated files, including manual edits to them.</p>
+<p>Review the destinations first. Building refuses conflicting edits. Refresh test evidence using the development guide.</p>
 <pre>python3 implementations/python/specmake.py build
 git diff</pre>
 <p>Read the <a href="$repo/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="$repo/blob/main/targets/github-pages.json">target that generated this page</a>.</p>

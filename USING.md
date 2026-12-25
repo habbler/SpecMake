@@ -1,4 +1,4 @@
-# Using SpecMake 0.3
+# Using SpecMake 0.4
 
 Install from a checkout in a virtual environment with Python 3.11 or newer. Python 3.10 needs tomli, declared in the package metadata. From the framework root run `python -m pip install .`. For an uninstalled checkout, substitute `python /path/to/SpecMake/implementations/python/specmake.py` for `specmake`. Commands default to the current directory. Use `specmake --project PATH check` to select another root.
 
@@ -25,13 +25,13 @@ When the implementation is known to satisfy the requirement or is intended to im
 | specmake discover | List unmapped candidate files by extension, including possible untracked files |
 | specmake impact BR-01 | Show one shortest declared path to each reachable consumer |
 | specmake explain SRC-01 | Follow prerequisites in the opposite direction |
-| specmake plan | Preview changed report destinations |
+| specmake plan | Preview changed report destinations. Add --diff to inspect the patch |
 | specmake status | Show development counts, recorded test results and report drift |
 | specmake progress | Show requirement stages, remaining scope and milestone gates |
 | specmake roadmap | Show milestone criteria, outstanding and resolved obligations, decisions and delivered changes |
 | specmake coverage | Show acceptance references, mapped test names and freshness by requirement |
-| specmake build | Replace declared reports and receipt |
-| specmake check | Exit 0 for current reports, 1 for drift, 2 for input errors |
+| specmake build | Apply conflict-free report updates and the receipt |
+| specmake check | Check reports, recorded validation and installed workflows without running commands. Exit 1 for drift or unsuccessful checks and 2 for input errors |
 
 Run the project's own tests separately. Impact is conservative over recorded edges and cannot find missing dependencies. Keep output files outside input globs. Review file selections before publishing reports, especially for private projects. Initialization creates no Git commits and never copies agent instructions over a project's existing ones.
 
@@ -43,3 +43,54 @@ Run the project's own tests separately. Impact is conservative over recorded edg
 Both use the same installed framework. Each pins the tested revision in requirements-dev.txt. Run the commands in each README from its root.
 
 See [engineering obligations](ISSUES.md) for issue intake, offline queries, optional GitHub access and resolution receipts.
+
+## Agent-assisted development
+
+In a new or adopted project, add the following sections to specmake.toml. This example assumes that TEST-01 maps to a test file and links to the implementation and requirement through the trace graph. Omit subjects to include every indexed artifact. Omit guidance if there is no local guide.
+
+```toml
+[agents]
+language = "python"
+guidance = "AGENTS.md"
+
+[validators.unit]
+kind = "test"
+command = ["{python}", "-m", "unittest", "discover", "-s", "tests"]
+subjects = ["TEST-01"]
+inputs = ["src/**/*.py", "tests/**/*.py"]
+timeout = 60
+version = "1"
+```
+
+```sh
+specmake agents init
+specmake agents check
+specmake verify
+specmake plan --diff
+specmake build
+specmake check
+```
+
+Commit the generated skills under .agents/skills/specmake-*, reports and provenance files. Existing AGENTS.md and unrelated skills stay untouched. Profiles generic, python, haskell and abap supply language-specific guidance. They do not install compilers. After changing profiles or upgrading the framework, inspect `specmake agents check` and run `specmake agents sync` to update unmodified procedures. Move local customizations into the project guide before reconciling modified managed skills.
+
+Try this request in the Greenfield project with an agent that supports repository skills.
+
+> Use $specmake-impact-analysis to trace BR-01. Use $specmake-generate-tests to show whether splitting a positive debit into two positive lines of the same total preserves acceptance. Keep the existing contract and run the affected validators.
+
+### Verification boundary
+
+- Review validator commands before running them. They run as your user in the project root without a sandbox. Prefer argument arrays. A string is split with POSIX quoting and no shell expansion. The exact argument {python} selects the active interpreter. Never put secrets in command arguments. The command definition is recorded in Git.
+- `specmake verify` runs all configured commands. `specmake verify FR-01` runs those whose declared closure contains the ID. `specmake verify --affected` retries missing, changed, failed or unknown results. These commands require a configured validator. Exit zero means the command succeeded. Timeouts and launch failures are unknown.
+- The receipt in metadata/provenance/validators.json binds each verdict to the validator definition, subjects, upstream file paths, digests, graph edges and matching file sets. Include every relevant input. Bump version when changing an external tool or environment that is not represented by files. Global validators are preferable if dependency links are incomplete.
+- Only a successful explicit verification establishes new passing evidence. Build never runs a validator. Check also detects stale configured evidence and managed skill drift. A passing command cannot establish that its tests cover every requirement. Brownfield intentionally demonstrates that distinction.
+
+### Ownership and review
+
+Set ownership in each target JSON. Generated is the default. Existing generated reports must match the last owned digest before replacement. An unrecognized destination with different bytes is a conflict. Authored and external destinations are comparison-only. Mixed Markdown or HTML reports need an existing empty region on first use, with the following markers on separate lines using LF.
+
+```html
+<!-- specmake:start -->
+<!-- specmake:end -->
+```
+
+The renderer owns only the bytes between the markers. Keep handwritten content outside. To resolve a conflict, save your edits, reconcile them into an authoritative source or an unowned section, and restore the previously generated bytes before rebuilding. Review the Git diff after building. There is no force overwrite option. The batch checks for changed destinations, replaces each file atomically and attempts rollback on failure. Use a single writer per checkout. A process crash or simultaneous writer can still leave a partial update.

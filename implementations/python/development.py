@@ -6,9 +6,9 @@ import json
 from urllib.parse import quote
 
 if __package__:
-    from . import github_issues, project
+    from . import github_issues, project, verification
 else:
-    import github_issues, project
+    import github_issues, project, verification
 
 
 STAGES = ("proposed", "accepted", "in progress", "implemented", "verified", "released")
@@ -16,7 +16,8 @@ STAGES = ("proposed", "accepted", "in progress", "implemented", "verified", "rel
 
 def inputs(root, config, rows):
     """Fingerprint the declared verification boundary, excluding derived reports."""
-    observed = {r["id"]: r["digest"] for r in rows if r["id"].startswith(("FR-", "AC-"))}
+    roots = [r["id"] for r in rows if r["id"].startswith(("FR-", "AC-"))]
+    observed = project.closure(rows, roots)
     for pattern in config.get("evidence_inputs", []):
         project.local(root, pattern)
         for file in sorted(root.glob(pattern)):
@@ -35,6 +36,7 @@ def assess(root, rows, groups):
     record = json.loads(receipt.read_text("utf8")) if receipt.exists() else {}
     current = record.get("inputs") == inputs(root, config, rows)
     passed = set(record.get("passed", [])) if current else set()
+    checks = verification.inspect(root, rows)[0]
     ids = {r["id"]: r for r in rows}
     keys = sorted(k for k in ids if k.startswith("FR-"))
     specs = config.get("requirements", {})
@@ -50,6 +52,13 @@ def assess(root, rows, groups):
         active = [k for k in related if groups[k]["state"] != "resolved"]
         evidence = ("unmapped" if not tests else "missing" if not record else "stale" if not current
                     else "passed" if record.get("result") == "passed" and set(tests) <= passed else "incomplete")
+        mapped = [n for n, c in checks.items() if key in c["scope"]]
+        if mapped:
+            states = [checks[n]["state"] for n in mapped]
+            verdict = next((v for v in states if v != "passed"), "passed")
+            if not tests or verdict != "passed":
+                evidence = verdict
+            tests = list(tests) + ["validator:" + n for n in mapped]
         if stage in ("verified", "released") and (evidence != "passed" or active or not cases):
             stage = "review required"
         requirements[key] = dict(title=ids[key]["title"], stage=stage, scope=scope,
@@ -66,7 +75,7 @@ def assess(root, rows, groups):
                  set(r["related"]).intersection(work) for r in requirements.values()) else "planned")
         milestones.append([title, state, f"{done}/{total}", exit_test, work + criteria])
     decisions = {k: v for k, v in config.get("decisions", {}).items() if groups[k]["state"] != "resolved"}
-    return dict(name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
+    return dict(validators={n: c["state"] for n, c in checks.items()}, name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
                 work=groups, milestones=milestones, decisions=decisions, history=config.get("history", {}),
                 suite=("missing" if not record else "stale" if not current else record["result"]),
                 passes=len(passed), paths={k: v["path"] for k, v in ids.items()})
@@ -80,7 +89,9 @@ def summary(data):
     return [f"{len(req)} requirements" + (f" · {counts}" if counts else ""),
             f"{states['open']} open · {states['blocked']} blocked · {states['stale']} stale · "
             f"{states['resolved']} resolved obligations",
-            f"Test record {data['suite']} · {data['passes']} passing tests on current inputs"]
+            *([f"Test record {data['suite']} · {data['passes']} passing tests on current inputs"]
+              if data["suite"] != "missing" or not data["validators"] else []),
+            *(f"Validator {name} · {state}" for name, state in data["validators"].items())]
 
 
 def tables(data):

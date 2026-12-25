@@ -1,12 +1,12 @@
 # SpecMake development status
 
-11 requirements · 1 accepted, 7 in progress, 3 verified
+14 requirements · 1 accepted, 7 in progress, 6 verified
 
 7 open · 2 blocked · 0 stale · 0 resolved obligations
 
-Test record passed · 34 passing tests on current inputs
+Test record passed · 44 passing tests on current inputs
 
-10 of 11 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+13 of 14 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -16,6 +16,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | Milestone | State | Gates | Exit criterion | Work |
 |---|---|---|---|---|
 | Bootstrap and adoption | complete | 3/3 | Rebuild reports and inspect independent projects, decisions and status. | [FR-09](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-10](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-11](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
+| 0.4 · Reusable agent-assisted development | complete | 3/3 | Check affected inputs, protect authored work and install portable skills. | [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-13](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-14](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
 | Fragment identity | in progress | 0/1 | Resolve moves without guessing between ambiguous copies. | [OBL-01](https://github.com/habbler/SpecMake/issues/1) |
 | Incremental computation | in progress | 0/3 | Compare cold and warm plans across edits, branches and merges. | [OBL-02](https://github.com/habbler/SpecMake/issues/2) [OBL-03](https://github.com/habbler/SpecMake/issues/3) [OBL-04](https://github.com/habbler/SpecMake/issues/4) |
 | Safe generation | in progress | 0/2 | Reject stale patches and independently detect incorrect implementations. | [OBL-05](https://github.com/habbler/SpecMake/issues/5) [OBL-06](https://github.com/habbler/SpecMake/issues/6) |
@@ -28,15 +29,18 @@ Gates count resolved obligations or verified requirements. States come from Git.
 |---|---|---|---|
 | [FR-01](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Identify fragments | in progress | Explicit headings and mapped files work. Multiple regions and scope changes remain. | [OBL-01](https://github.com/habbler/SpecMake/issues/1) |
 | [FR-02](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Relocate safely | in progress | The index records byte spans and text anchors. Anonymous matching is pending. | [OBL-01](https://github.com/habbler/SpecMake/issues/1) |
-| [FR-03](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Track the actual inputs | in progress | Declared edges and reachability work. Dynamic reads and early cutoff remain. | [OBL-02](https://github.com/habbler/SpecMake/issues/2) [OBL-04](https://github.com/habbler/SpecMake/issues/4) |
+| [FR-03](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Track the actual inputs | in progress | Declared inputs invalidate transitively. Dynamic reads and early cutoff remain. | [OBL-02](https://github.com/habbler/SpecMake/issues/2) [OBL-04](https://github.com/habbler/SpecMake/issues/4) |
 | [FR-04](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Validate before editing | accepted | Read-only planning exists. General validation and repair are planned. | [OBL-05](https://github.com/habbler/SpecMake/issues/5) |
 | [FR-05](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Manage target lifetimes | in progress | Report targets support collision checks and retirement previews. Implementation adapters are pending. | [OBL-07](https://github.com/habbler/SpecMake/issues/7) |
 | [FR-06](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Verify claims | in progress | Resolution receipts track digests. Formal checks and independent target comparisons are pending. | [OBL-06](https://github.com/habbler/SpecMake/issues/6) [OBL-08](https://github.com/habbler/SpecMake/issues/8) |
 | [FR-07](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Recover across revisions | in progress | Cold reconstruction works. Branch and merge conflicts still need explicit handling. | [OBL-03](https://github.com/habbler/SpecMake/issues/3) |
-| [FR-08](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Report and review | in progress | Plan shows destinations. Review history and per-artifact explanations remain. | [OBL-04](https://github.com/habbler/SpecMake/issues/4) |
+| [FR-08](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Report and review | in progress | Plan shows destinations and optional diffs. Review history and per-artifact explanations remain. | [OBL-04](https://github.com/habbler/SpecMake/issues/4) |
 | [FR-09](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Adopt a project without moving its sources | verified | Initialization, discovery and in-place adoption work across independent roots. | — |
 | [FR-10](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Track unresolved engineering obligations | verified | Offline groups, tracker previews, reconciliation and guarded publication work. Live CLI authentication is outside the automated suite. | — |
 | [FR-11](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Report development status | verified | The CLI, Markdown and handbook use one development model. | — |
+| [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Verify changes across declared dependencies | verified | Explicit validators check declared transitive inputs and record verdicts. | — |
+| [FR-13](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Preserve authored content during generation | verified | Protected report writes with mixed sections and best-effort rollback. | — |
+| [FR-14](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Install project agent workflows | verified | Portable agent procedures with configurable language and local guidance. | — |
 
 ## Outstanding work
 
@@ -79,11 +83,15 @@ None recorded.
 | [FR-09](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) | [AC-07](https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md) | passed | [test_new](https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py) [test_existing](https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py) [test_escape](https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py) |
 | [FR-10](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) | [AC-08](https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md) | passed | [test_tracker_round_trip](https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py) [test_blockers](https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py) [test_publish_once](https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py) [test_reconciliation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py) |
 | [FR-11](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) | [AC-09](https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md) | passed | [test_views](https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py) [test_stale](https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py) [test_blocker](https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py) [test_missing](https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py) |
+| [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) | [AC-10](https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md) | passed | [test_validate](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_upstream](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_obligation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_unknown](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_input_race](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) |
+| [FR-13](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) | [AC-11](https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md) | passed | [test_edited_and_concurrent](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_mixed](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_protected](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_rollback](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) |
+| [FR-14](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) | [AC-12](https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md) | passed | [test_agent_pack](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) |
 
 ## Delivered changes
 
 | Commit | Capability |
 |---|---|
+| [cb831bf8](https://github.com/habbler/SpecMake/commit/cb831bf8f9384f8fc1cd95e72ced3546cd12f4ac) | Development status and evidence reporting |
 | [adb3dbcf](https://github.com/habbler/SpecMake/commit/adb3dbcff5607a915e4042d687e54e3970f6f5b7) | Searchable handbook |
 | [97c076b8](https://github.com/habbler/SpecMake/commit/97c076b87cac386b82b6bad579841875966d0e38) | Reusable CLI and adoption |
 | [8e595a07](https://github.com/habbler/SpecMake/commit/8e595a07e44d7164da0d1d21e01bb668c1973c59) | Obligations and GitHub reconciliation |

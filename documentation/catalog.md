@@ -13,6 +13,9 @@ Generated from identified sections. Edit the sources.
 | AC-07 | [Independent projects](../tests/abstract/acceptance.md) | FR-09 |
 | AC-08 | [Issue reconciliation](../tests/abstract/acceptance.md) | ADR-04, FR-10 |
 | AC-09 | [Development status](../tests/abstract/acceptance.md) | FR-11 |
+| AC-10 | [Verification and safe adoption](../tests/abstract/acceptance.md) | FR-12 |
+| AC-11 | [Protected writes](../tests/abstract/acceptance.md) | FR-13 |
+| AC-12 | [Reusable workflows](../tests/abstract/acceptance.md) | FR-14 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -40,6 +43,9 @@ Generated from identified sections. Edit the sources.
 | FR-09 | [Adopt a project without moving its sources](../specifications/functional/system.md) | BR-03, BR-04 |
 | FR-10 | [Track unresolved engineering obligations](../specifications/functional/system.md) | FR-06, FR-07, FR-08 |
 | FR-11 | [Report development status](../specifications/functional/system.md) | FR-08, FR-10 |
+| FR-12 | [Verify changes across declared dependencies](../specifications/functional/system.md) | BR-01, BR-03 |
+| FR-13 | [Preserve authored content during generation](../specifications/functional/system.md) | BR-01 |
+| FR-14 | [Install project agent workflows](../specifications/functional/system.md) | BR-04 |
 | PROC-01 | [specify](../.agents/skills/specify/SKILL.md) | SK-01 |
 | PROC-02 | [formalize](../.agents/skills/formalize/SKILL.md) | SK-02 |
 | PROC-03 | [impact-analysis](../.agents/skills/impact-analysis/SKILL.md) | SK-03 |
@@ -66,8 +72,8 @@ Generated from identified sections. Edit the sources.
 | SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, RULE-03 |
 | SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FR-04, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, FR-06, RULE-01, RULE-03 |
-| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | FM-01, FR-07, RULE-01, RULE-03 |
-| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, ARCH-03, FR-05, RULE-03, RULE-04, RULE-05 |
+| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, FM-01, FR-07, FR-12, RULE-01, RULE-03 |
+| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FR-05, FR-13, RULE-03, RULE-04, RULE-05 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, FM-03, RULE-03 |
 | SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FR-01, RULE-03 |
 | SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |

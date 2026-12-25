@@ -1,6 +1,6 @@
 """Index and check a SpecMake project. Python 3.10+."""
 import argparse
-import hashlib
+import difflib
 import json
 import os
 from urllib.parse import quote
@@ -9,18 +9,17 @@ import re
 import sqlite3
 
 if __package__:
-    from . import project, obligations, github_issues, development
+    from . import project, obligations, github_issues, development, verification, outputs, agents
     from .handbook import render_site
 else:
-    import project, obligations, github_issues, development
+    import project, obligations, github_issues, development, verification, outputs, agents
     from handbook import render_site
 
 ROOT = Path(__file__).resolve().parents[2]
 HEADING = re.compile(rb"^## ([A-Z]+-[0-9]+) ([^\r\n]+)", re.M)
 
 
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
+digest = outputs.sha
 
 
 def encode(value):
@@ -46,6 +45,8 @@ def region(key, title, path, data, start, end):
 def workflows(root, links, texts=None):
     """Read the repository's deliberately small, single-line frontmatter subset."""
     for folder in sorted((root / ".agents/skills").glob("*")):
+        if folder.name.startswith("specmake-") and not (folder / "contract.json").exists():
+            continue
         if not folder.is_dir():
             continue
         name = folder.name
@@ -160,14 +161,18 @@ def plan(root):
     groups = {}
     rows = index(root, texts, groups)
     assessment = development.assess(root, rows, groups)
-    outputs = {}
+    destinations = set()
+    changes = outputs.Batch()
+    previous = project.local(area, "metadata/provenance/reports.json")
+    original_receipt = outputs.read(previous)
+    old = json.loads(original_receipt) if original_receipt is not None else {}
     receipts = {}
     for file in sorted(project.local(area, "targets").glob("*.json")):
         target = json.loads(file.read_text("utf8"))
         name = target["output"]
         pages = target["format"] == "github-pages"
         valid = name == "docs/index.html" if pages else re.fullmatch(r"[a-z0-9_-]+\.(md|json)", name)
-        if not valid or name in outputs:
+        if not valid or name in destinations:
             raise ValueError(f"invalid or conflicting output {name}")
         if pages:
             section = development.report(assessment, html=True) if (area / "metadata/development.json").exists() else ""
@@ -176,21 +181,18 @@ def plan(root):
             data = development.report(assessment).encode()
         else:
             data = render(target["format"], rows, cfg["project"]["name"], prefix)
-        outputs[name] = data
-        receipts[file.stem] = dict(target=target, sha256=digest(data))
-    previous = project.local(area, "metadata/provenance/reports.json")
-    old = json.loads(previous.read_text("utf8")) if previous.exists() else {}
-    expected = {(root / n if n == "docs/index.html" else area / "documentation" / n): data
-                for n, data in outputs.items()}
-    for key, receipt in old.items():
+        destinations.add(name)
+        path = project.local(root if pages else area / "documentation", name)
+        original = outputs.read(path)
+        candidate, checksum, conflict = outputs.report(target, data, original, old.get(file.stem, {}))
+        changes.add(path, candidate, original, conflict)
+        receipts[file.stem] = dict(target=target, sha256=checksum)
+    for receipt in old.values():
         name = receipt["target"]["output"]
-        if name not in outputs:
+        if name not in destinations:
             print("retired output retained for review:", name)
-    expected[previous] = encode(receipts)
-    for path in expected:
-        if path.is_symlink() or path.parent.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
-            raise ValueError(f"unsafe destination {path}")
-    return {p: d for p, d in expected.items() if not p.exists() or p.read_bytes() != d}
+    changes.add(previous, encode(receipts), original_receipt)
+    return changes
 
 
 def main():
@@ -198,7 +200,13 @@ def main():
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init").add_argument("--existing", action="store_true")
-    for name in ("index", "discover", "plan", "build", "check", "status", "progress", "roadmap", "coverage"):
+    commands.add_parser("plan").add_argument("--diff", action="store_true")
+    verify = commands.add_parser("verify")
+    selection = verify.add_mutually_exclusive_group()
+    selection.add_argument("subject", nargs="?")
+    selection.add_argument("--affected", action="store_true")
+    commands.add_parser("agents").add_argument("operation", choices=["init", "sync", "check"])
+    for name in ("index", "discover", "build", "check", "status", "progress", "roadmap", "coverage"):
         commands.add_parser(name)
     for name in ("impact", "explain"):
         commands.add_parser(name).add_argument("artifact")
@@ -220,6 +228,10 @@ def main():
             project.initialize(root, args.existing)
             print("Created specmake.toml and specmake-data/")
             return 0
+        if args.command == "agents":
+            return agents.run(root, args.operation)
+        if args.command == "verify":
+            return verification.verify(root, index, args.subject, args.affected)
         if args.command == "discover":
             project.discover(root)
             return 0
@@ -274,14 +286,37 @@ def main():
             if args.command != "status":
                 return 0
         changes = plan(root)
+        if args.command == "build":
+            changes.apply()
         for path, data in changes.items():
-            print("write" if args.command == "build" else "stale", path.relative_to(root))
-            if args.command == "build":
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(data)
+            label = str(path.relative_to(root))
+            print("conflict" if path in changes.conflicts else
+                  "write" if args.command == "build" else "stale", label)
+            if args.command == "plan" and args.diff:
+                old = (changes.before[path] or b"").decode("utf8", errors="replace")
+                print("".join(difflib.unified_diff(old.splitlines(True), data.decode().splitlines(True),
+                                                   "a/" + label, "b/" + label)))
         if not changes:
             print("Reports current")
-        return int(args.command == "check" and bool(changes))
+        if args.command == "check":
+            groups = {}
+            rows = index(root, interventions=groups)
+            assessment = development.assess(root, rows, groups)
+            failures = bool(changes)
+            for name, state in assessment["validators"].items():
+                print(name, state)
+                failures |= state != "passed"
+            _, area = project.config(root)
+            test_record = area / "metadata/provenance/tests.json"
+            if not test_record.exists() and not assessment["validators"]:
+                print("No validators configured. Application behaviour is unchecked.")
+            if test_record.exists() and assessment["suite"] != "passed":
+                print("test record", assessment["suite"])
+                failures = True
+            if (area / "metadata/provenance/agents.json").exists():
+                failures |= bool(agents.run(root, "check"))
+            return int(failures)
+        return 0
     except (ValueError, KeyError, OSError, sqlite3.Error) as exc:
         parser.error(str(exc))
 

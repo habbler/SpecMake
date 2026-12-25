@@ -101,3 +101,20 @@ def trace(rows, key, reverse):
                 paths[other] = paths[node] + [other]
                 queue.append(other)
     return list(paths.values())
+
+
+def closure(rows, roots):
+    """Observe every reachable prerequisite, including edges, once even in cycles."""
+    graph = {r["id"]: r for r in rows}
+    pending = list(roots)
+    found = {}
+    while pending:
+        key = pending.pop()
+        if key in found:
+            continue
+        if key not in graph:
+            raise ValueError(f"unknown subject {key}")
+        row = graph[key]
+        found[key] = {k: row[k] for k in ("path", "digest", "depends")}
+        pending.extend(row["depends"])
+    return dict(sorted(found.items()))

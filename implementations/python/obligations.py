@@ -5,14 +5,19 @@ import json
 import re
 
 if __package__:
-    from .project import local
+    from .project import local, closure
 else:
-    from project import local
+    from project import local, closure
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def observation(rows, key):
+    value = json.dumps(closure(rows, [key]), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(value.encode()).hexdigest()
 
 
 def load(area, rows):
@@ -73,7 +78,7 @@ def load(area, rows):
             state = "blocked"
         elif not evidence:
             state = "open"
-        elif any(artifacts[k] != value for k, value in evidence.items()):
+        elif any((artifacts[k] if k == key else observation(rows, k)) != value for k, value in evidence.items()):
             state = "stale"
         else:
             state = "resolved"
@@ -89,4 +94,4 @@ def receipt(group, rows, evidence):
     require(set(evidence) <= digests.keys() and set(evidence) - refs,
             "supply independent indexed decision or evidence IDs")
     return {group["id"]: group["fingerprint"],
-            **{k: digests[k] for k in sorted(refs | set(evidence))}}
+            **{k: observation(rows, k) for k in sorted(refs | set(evidence))}}

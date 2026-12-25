@@ -10,3 +10,5 @@ Identify the exact subject, revision, assumptions and expected observable. Run c
 Classify each obligation as pass, fail or unknown. A checker timeout, missing tool or skipped target remains unknown. Matching reports alone cannot validate a repair algorithm.
 
 Return claim ID, subject, commands, results, limitations and a minimal reproducer for failures. Do not repair a review subject or manufacture a passing receipt.
+
+For projects with trusted validator commands, use specmake verify ID or specmake verify --affected when a receipt update is intended. In a read-only review use check and inspect the receipts instead.

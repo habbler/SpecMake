@@ -11,7 +11,7 @@ Read the [generated development report](documentation/status.md) for milestones,
 ## Updating the development report
 
 1. Edit [development.json](metadata/development.json) when scope changes. Its requirement entries contain a reviewed lifecycle stage, scope note, acceptance IDs and exact unittest IDs. Add open work under metadata/obligations and maintain [reviewed issue bindings](metadata/github.json). Each milestone declares a name, exit criterion, obligation IDs and requirement IDs.
-2. Run the following sequence from the framework root. Inspect the plan before overwriting generated outputs. The first build lets recovery tests run against up-to-date files. Only the explicit recorder runs project tests and writes the test record. The second build projects that evidence into the reports.
+2. Run the following sequence from the framework root. Inspect the plan before overwriting generated outputs. The first build lets recovery tests run against up-to-date files. The explicit recorder runs this framework’s tests and writes the test record. The second build projects that evidence into the reports.
 
 ```sh
 python3 implementations/python/specmake.py plan
@@ -26,9 +26,9 @@ python3 implementations/python/specmake.py status
 
 The lifecycle is proposed, accepted, in progress, implemented, verified and released. Reviewers choose the intended stage. An accepted item is planned. In progress means partial capability, regardless of who is currently working on it. Verified and released require acceptance references, current passing mapped checks and no unresolved directly linked obligation. Otherwise the view displays review required. New FR entries with no mapping remain visible. Release publication is a separate human assertion.
 
-The recorder fingerprints the FR and AC fragments, the development map and files selected by evidence_inputs. It does not certify external dependencies, live GitHub authentication or behaviour outside that boundary. The mapping is test traceability, not source-line coverage. A test failure or missing check cannot promote a requirement. The CLI and generated reports use offline engineering state. Use github reconcile for current tracker differences.
+The recorder fingerprints the FR and AC fragments, their transitive prerequisites and edges, the development map and files selected by evidence_inputs. It does not certify external dependencies, live GitHub authentication or behaviour outside that boundary. The mapping is test traceability, not source-line coverage. A test failure or missing check cannot promote a requirement. The CLI and generated reports use offline engineering state. Use github reconcile for current tracker differences.
 
-For another project add a development target like [status.json](targets/status.json) and a workspace metadata/development.json. Without a mapping the CLI still reports unclassified requirements and obligations. The test recorder is specific to this repository's Python tests. Supply equivalent reviewed evidence for other runners.
+For another project add a development target like [status.json](targets/status.json) and a workspace metadata/development.json. Without a mapping the CLI still reports unclassified requirements and obligations. The test recorder is specific to this repository's Python tests. For other runners configure project validators as described in USING.md.
 
 [Abstract acceptance cases](tests/abstract/acceptance.md) describe future tests as well as today's subset. Measure unnecessary writes, missed invalidations, ambiguous relocations, validator outcomes and elapsed work against a full rebuild. An optimization that misses one required check fails the comparison.
 

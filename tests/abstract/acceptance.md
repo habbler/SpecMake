@@ -35,3 +35,15 @@ Check two cases under one stable group. Recreate the index from scratch, follow 
 ## AC-09 Development status
 
 Compare CLI, Markdown and handbook projections from one checkout. Record passing tests against a declared requirement. Edit a requirement, implementation or test and require stale verification. An unmapped requirement remains visible. An open blocker or missing test must prevent verification. Check that internal work and GitHub bindings remain distinct and that an empty project works without tracker access.
+
+## AC-10 Verification and safe adoption
+
+Change an upstream rule, a dependency edge, a mapped implementation and a glob membership independently. Expect stale evidence each time. Fail a validator and rebuild reports. Check must still fail. Simulate timeout and a worktree edit during validation. Never accept either as a pass. Restore inputs and verify from a clean checkout.
+
+## AC-11 Protected writes
+
+Edit one generated file before planning and again after planning. No unrelated file may change on conflict. Preserve a manual introduction and footer in mixed mode. Reject changes within the owned section. Simulate a later write failure and check restoration of earlier files.
+
+## AC-12 Reusable workflows
+
+Install the package into a clean environment. Add the fifteen portable workflows to a project with an existing AGENTS.md. Verify synchronization, profile updates and drift detection. A local workflow edit must survive. Keep legacy business behaviour and unresolved proposals intact.

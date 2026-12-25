@@ -1,12 +1,14 @@
 {
   "id": "SK-07",
   "name": "verify",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FM-01",
     "RULE-01",
-    "FR-07"
+    "FR-07",
+    "FR-12",
+    "AC-10"
   ],
   "inputs": [
     "claim",

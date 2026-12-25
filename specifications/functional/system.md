@@ -47,3 +47,15 @@ Offer an optional GitHub adapter. Identify review candidates from existing discu
 ## FR-11 Report development status
 
 From a clean checkout, show the implementation stage of every functional requirement, its acceptance criteria, mapped tests, outstanding obligations and related GitHub issues. Separate plans from delivered capability. Expose open and resolved work, blockers, decisions, milestone exit criteria and test evidence in the CLI, a Git-readable report and the handbook. Surface missing mappings and stale evidence. A successful report build or closed discussion alone must never promote a requirement.
+
+## FR-12 Verify changes across declared dependencies
+
+Projects configure named checks with a command, subjects, optional file patterns, timeout and version. Running a check is explicit. Bind the verdict to the command and its declared inputs, including reachable prerequisites and edge changes. Selecting a requirement runs checks covering that ID. Affected-only runs skip current passes. A report rebuild cannot turn a missing, stale, failed or inconclusive configured check into success.
+
+## FR-13 Preserve authored content during generation
+
+Preview diffs without editing tracked files. Treat existing authored and external destinations as protected. For generated outputs compare the previous owned bytes to their receipt. For mixed reports own only a single marked region. Refuse conflicting batches before writing, recheck destinations during application and attempt rollback on write failure.
+
+## FR-14 Install project agent workflows
+
+An installed package supplies portable agent procedures without copying the framework checkout. Compose them with selected language guidance and existing project conventions. Preserve existing instructions and unrelated skills. Detect edits during synchronization. The external agent performs implementation work under review.

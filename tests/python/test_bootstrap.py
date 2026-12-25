@@ -40,11 +40,14 @@ class Bootstrap(unittest.TestCase):
         self.assertTrue(self.source.read_bytes()[pos:].startswith(text.encode()))
 
     def test_body(self):
-        self.source.write_bytes(self.source.read_bytes() + b"More detail.\n")
+        # Choose a non-prerequisite to isolate the report projections from test freshness.
+        rule = self.root / "rules/generators/reports.md"
+        rule.write_bytes(rule.read_bytes() + b"More detail.\n")
         self.assertEqual(self.changes(), {"index.html", "inventory.json", "reports.json"})
 
     def test_title(self):
-        self.source.write_bytes(self.source.read_bytes().replace(b"## BR-01 ", b"## BR-01 New "))
+        rule = self.root / "rules/generators/reports.md"
+        rule.write_bytes(rule.read_bytes().replace(b"## RULE-05 ", b"## RULE-05 New "))
         self.assertEqual(self.changes(), {"index.html", "inventory.json", "catalog.md", "reports.json"})
 
     def test_duplicate(self):

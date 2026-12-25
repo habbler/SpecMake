@@ -80,10 +80,37 @@
     "depends": [
       "FR-11"
     ],
-    "digest": "542fde8b4855b18d3e61aeee42f4fca3dfd0d587fc950aa011001b8fcbac16f4",
+    "digest": "efc208313eeea131a4af299138c25dd8484607f4b9d88f7d5c7b1bb85172521c",
     "id": "AC-09",
     "path": "tests/abstract/acceptance.md",
     "title": "Development status"
+  },
+  {
+    "depends": [
+      "FR-12"
+    ],
+    "digest": "dcb82199404a99b3802e3e790a65078da0f094784ffdc3cdeae60bf832204e4d",
+    "id": "AC-10",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Verification and safe adoption"
+  },
+  {
+    "depends": [
+      "FR-13"
+    ],
+    "digest": "34eeb53fe383e21b27b62b1e0e5b0da2e91b5f636c15a80fa6191c454e0ac02d",
+    "id": "AC-11",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Protected writes"
+  },
+  {
+    "depends": [
+      "FR-14"
+    ],
+    "digest": "c8ed0575dcb49389040708e8e254c88b201305254481ca13d3312b4bbbe29f75",
+    "id": "AC-12",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Reusable workflows"
   },
   {
     "depends": [
@@ -326,10 +353,38 @@
       "FR-08",
       "FR-10"
     ],
-    "digest": "6513e7cc7b4f3255b01e6b507eb8abf23eb0e12f5ad7200851c2c4f6a292152b",
+    "digest": "a60c91d414f28cdd16a422a36c6771768d51915e045c5aa3990837b532b67d46",
     "id": "FR-11",
     "path": "specifications/functional/system.md",
     "title": "Report development status"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03"
+    ],
+    "digest": "a6584c7b5a462a28033101e9061a7fb8fe4664c1068eedb875b436c8dbac012c",
+    "id": "FR-12",
+    "path": "specifications/functional/system.md",
+    "title": "Verify changes across declared dependencies"
+  },
+  {
+    "depends": [
+      "BR-01"
+    ],
+    "digest": "406fb7c435aa6a4dfa834e0e422ce572589210e71a039174ecf2248d5514a3df",
+    "id": "FR-13",
+    "path": "specifications/functional/system.md",
+    "title": "Preserve authored content during generation"
+  },
+  {
+    "depends": [
+      "BR-04"
+    ],
+    "digest": "7088ed2fe2a462159002983022bd951a886ca409f27e0f324b06688258377c38",
+    "id": "FR-14",
+    "path": "specifications/functional/system.md",
+    "title": "Install project agent workflows"
   },
   {
     "depends": [
@@ -389,7 +444,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "b42580de8d39999ad5c40b4271fa403d0cbac9b019172e69c48a230d197b3d44",
+    "digest": "740846eed87a05e2cda4042a095655993e9ac983a49da42b29be695662f8ca2b",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -398,7 +453,7 @@
     "depends": [
       "SK-08"
     ],
-    "digest": "b29618c4105c730aea06cd1c009361327a4917b263094ba1f9c579e5bad761de",
+    "digest": "83519cd5b97114c5cf5497bdc02e5c2038d184ddc15eb9e78fd77bf615eab867",
     "id": "PROC-08",
     "path": ".agents/skills/manage-target/SKILL.md",
     "title": "manage-target"
@@ -589,12 +644,14 @@
   },
   {
     "depends": [
+      "AC-10",
       "FM-01",
       "FR-07",
+      "FR-12",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "f6ebc069713d4d3ff4dd73840fdbd8d188f988a837f2d73d10f9396561c56b55",
+    "digest": "4b9ced74e3a5d9d5cfb0d238bf09760bda08a7c572a56e3acd625fd824ecffde",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"
@@ -602,13 +659,15 @@
   {
     "depends": [
       "AC-04",
+      "AC-11",
       "ARCH-03",
       "FR-05",
+      "FR-13",
       "RULE-03",
       "RULE-04",
       "RULE-05"
     ],
-    "digest": "327f09f6875d3e92622ca0f455bda8162771a78a0a5fc590ceab9acefd957380",
+    "digest": "a543f767b71193654f9f8dece9834bc94576310be103da5209b9e557b13c5a3d",
     "id": "SK-08",
     "path": ".agents/skills/manage-target/contract.json",
     "title": "manage-target contract"

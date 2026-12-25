@@ -1,6 +1,16 @@
 {
-  "inputs": "2dc2b9c17be0f4dfa7549a1ff4281d2d4d829d1604996446fd97b03cf0225fab",
+  "inputs": "0d392df34ff29b4bd2111409284e9ecf1bc9183e2717c76a21c5c8fa167ff594",
   "passed": [
+    "test_adoption.Adoption.test_agent_pack",
+    "test_adoption.Adoption.test_edited_and_concurrent",
+    "test_adoption.Adoption.test_input_race",
+    "test_adoption.Adoption.test_mixed",
+    "test_adoption.Adoption.test_obligation",
+    "test_adoption.Adoption.test_protected",
+    "test_adoption.Adoption.test_rollback",
+    "test_adoption.Adoption.test_unknown",
+    "test_adoption.Adoption.test_upstream",
+    "test_adoption.Adoption.test_validate",
     "test_bootstrap.Bootstrap.test_body",
     "test_bootstrap.Bootstrap.test_conflict",
     "test_bootstrap.Bootstrap.test_duplicate",
