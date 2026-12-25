@@ -1,0 +1,218 @@
+"""Static, hand-labelled Python observations and adversarial binding histories."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from implementations.python import project, semantic, specmake
+
+
+class PythonProvider(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        project.initialize(self.root, False)
+        self.path = self.root / "specmake-data/metadata/semantic.json"
+        self.path.write_text(json.dumps({"version": "1", "python": ["pkg/**/*.py"]}))
+        self.pkg = self.root / "pkg"
+        self.pkg.mkdir()
+        (self.pkg / "__init__.py").write_bytes(b"")
+        self.rule = self.pkg / "rule.py"
+        self.rule.write_text("def balance(a,b): return a==b\n")
+        self.main = self.pkg / "main.py"
+
+    def snapshot(self, **flags):
+        return semantic.snapshot(self.root, specmake.index(self.root), **flags)
+
+    def cli(self, *args):
+        return json.loads(
+            subprocess.check_output(
+                [sys.executable, specmake.__file__, "graph", *args], cwd=self.root
+            )
+        )
+
+    def calls(self, g):
+        return sorted(
+            [e for e in g["edges"].values() if e["relation"] == "calls"],
+            key=lambda e: e["basis"]["locator"]["start"],
+        )
+
+    def report(self, g):
+        return g["python"]["files"]["pkg/main.py"]
+
+    def test_sentinel_and_spans(self):
+        raw = (
+            "\ufefffrom .rule import balance as exact\r\n"
+            'open("sentinel","w")\r\n'
+            "def run(fn):\r\n"
+            '    label = "€"; assert exact(3, 3)\r\n'
+            "    return fn(1)\r\n"
+        ).encode()
+        self.main.write_bytes(raw)
+
+        def tracked():
+            return {
+                p.relative_to(self.root): p.read_bytes()
+                for p in self.root.rglob("*")
+                if p.is_file() and ".build" not in p.parts
+            }
+
+        before = tracked()
+        g = self.cli("snapshot", "--audit")
+        report = self.cli("python", "pkg/main.py")["files"]["pkg/main.py"]
+        self.assertEqual(report, self.report(g))
+        self.assertEqual(before, tracked())
+        self.assertFalse((self.root / "sentinel").exists())
+        self.assertEqual(report["status"], "partial")
+        self.assertEqual(report["imports"][0]["symbol"], "pkg.rule.balance")
+        self.assertEqual(
+            [e["target"] for e in g["edges"].values() if e["relation"] == "imports"], ["pkg.rule"]
+        )
+        (call,) = self.calls(g)
+        self.assertEqual((call["source"], call["target"]), ("pkg.main.run", "pkg.rule.balance"))
+        self.assertEqual(call["standing"], "proposed")
+        self.assertEqual(call["basis"]["revision"], report["revision"])
+        self.assertEqual(call["basis"]["method"], "import")
+        (assertion,) = [n for n in g["nodes"].values() if n["kind"] == "Assertion"]
+        self.assertEqual(assertion["owner"], "pkg.main.run")
+        for loc, expected, line, column in [
+            (g["nodes"]["pkg.main.run"]["location"], raw[raw.index(b"def run") :].rstrip(), 3, 1),
+            (call["basis"]["locator"], b"exact(3, 3)", 4, 25),
+            (assertion["location"], b"assert exact(3, 3)", 4, 18),
+            (report["imports"][0]["locator"], b"balance as exact", 1, 19),
+        ]:
+            self.assertEqual(
+                (loc["start"], loc["end"]),
+                (raw.index(expected), raw.index(expected) + len(expected)),
+            )
+            self.assertEqual((loc["line"], loc["column"]), (line, column))
+        self.assertIn("fn", [item["spelling"] for item in report["unresolved"]])
+
+    def test_rebinding(self):
+        (self.pkg / "other.py").write_text("def balance(a,b): return a<=b\n")
+        self.main.write_text(
+            "from .rule import balance as check\n"
+            "check(1,1)\n"
+            "from .other import balance as check\n"
+            "check(2,2)\n"
+            "def shadow(check):\n"
+            "    check(3,3)\n"
+            "    from .rule import balance as check\n"
+            "    return check(4,4)\n"
+            "def global_alias(): return check(5,5)\n"
+        )
+        g = self.snapshot(audit=True)
+        self.assertEqual(
+            [(e["basis"]["locator"]["line"], e["target"]) for e in self.calls(g)],
+            [
+                (2, "pkg.rule.balance"),
+                (4, "pkg.other.balance"),
+                (8, "pkg.rule.balance"),
+                (9, "pkg.other.balance"),
+            ],
+        )
+        (unresolved,) = self.report(g)["unresolved"]
+        self.assertEqual((unresolved["locator"]["line"], unresolved["reason"]), (6, "parameter"))
+        self.assertEqual(unresolved["alternatives"], [])
+        self.assertEqual(g, self.snapshot(cold=True))
+
+    def test_conditional_and_deferred(self):
+        (self.pkg / "other.py").write_text("def balance(a,b): return a<=b\n")
+        self.main.write_text(
+            "from .rule import balance as check\n"
+            "def later(): return check(1,1)\n"
+            "from .other import balance as check\n"
+            "def choose(flag):\n"
+            "    if flag:\n"
+            "        from .rule import balance as f\n"
+            "    else:\n"
+            "        from .other import balance as f\n"
+            "    return f(1,1)\n"
+        )
+        g = self.snapshot()
+        self.assertFalse(self.calls(g))
+        unresolved = self.report(g)["unresolved"]
+        self.assertEqual(
+            [u["reason"] for u in unresolved], ["late-bound name", "conditional or dynamic binding"]
+        )
+        for u in unresolved:
+            self.assertEqual(u["alternatives"], ["pkg.other.balance", "pkg.rule.balance"])
+
+    def test_dynamic_and_nested(self):
+        self.main.write_text(
+            "from . import rule as api\n"
+            "class Example:\n"
+            "    def balance(self): pass\n"
+            "    def test_it(self): self.assertTrue(api.balance(1,1))\n"
+            "def outer(obj):\n"
+            "    def inner(): return api.balance(1,2)\n"
+            "    obj.balance()\n"
+            "    return inner()\n"
+        )
+        g = self.snapshot(audit=True)
+        self.assertEqual(
+            [e["target"] for e in self.calls(g)],
+            ["pkg.rule.balance", "pkg.rule.balance", "pkg.main.outer.inner"],
+        )
+        self.assertEqual(sum(n["kind"] == "Assertion" for n in g["nodes"].values()), 1)
+        item = next(u for u in self.report(g)["unresolved"] if u["spelling"] == "obj.balance")
+        self.assertIn("pkg.main.Example.balance", item["alternatives"])
+        self.assertEqual(self.report(g)["status"], "partial")
+
+    def test_parse_recovery(self):
+        self.main.write_text("from .rule import balance\nasync def caller(): return balance(1,1)\n")
+        g = self.snapshot()
+        self.assertEqual(g["generation"], "complete")
+        (call,) = self.calls(g)
+        reviewed = dict(call, standing="accepted")
+        self.path.write_text(
+            json.dumps({"version": "1", "python": ["pkg/**/*.py"], "edges": [reviewed]})
+        )
+        good = self.snapshot()
+        self.assertFalse(good["gaps"])
+        original = self.rule.read_bytes()
+        self.rule.write_bytes(b"def balance(")
+        partial = self.snapshot(audit=True)
+        self.assertEqual(partial["python"]["files"]["pkg/rule.py"]["status"], "partial")
+        self.assertEqual(partial["edges"][call["id"]], reviewed)
+        self.assertIn("stale extraction", str(partial["gaps"]))
+        self.assertEqual(self.report(partial)["status"], "partial")
+        self.rule.write_bytes(original)
+        self.assertEqual(good, self.snapshot())
+        self.assertEqual(good, self.snapshot(cold=True))
+        self.main.write_text(
+            "from .rule import balance\nasync def caller(balance): return balance(1,1)\n"
+        )
+        shadowed = self.snapshot()
+        self.assertEqual(shadowed["edges"][call["id"]], reviewed)
+        self.assertIn("stale extraction", str(shadowed["gaps"]))
+        self.assertFalse(self.report(shadowed)["unresolved"][0]["alternatives"])
+
+    def test_missing_scope(self):
+        self.path.write_text('{"version":"1","python":["absent/*.py"]}')
+        graph = self.snapshot()
+        self.assertEqual(graph["generation"], "partial")
+        self.assertIn("no Python files matched", str(graph["diagnostics"]))
+
+    def test_lambda_scope(self):
+        (self.pkg / "other.py").write_text("def balance(a,b): return a<=b\n")
+        self.main.write_text(
+            "from .rule import balance as check\n"
+            "shadow = lambda check: check(1,1)\n"
+            "check(1,2)\n"
+            "late = lambda: check(1,3)\n"
+            "from .other import balance as check\n"
+            "check(1,4)\n"
+        )
+        graph = self.snapshot()
+        self.assertEqual(
+            [e["target"] for e in self.calls(graph)], ["pkg.rule.balance", "pkg.other.balance"]
+        )
+        self.assertEqual(
+            [u["reason"] for u in self.report(graph)["unresolved"]],
+            ["parameter", "late-bound name"],
+        )

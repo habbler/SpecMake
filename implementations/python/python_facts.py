@@ -1,42 +1,49 @@
 """Static observations only. Never import or execute the inspected project."""
 
 import ast
+from collections import defaultdict
+import re
 import sys
 
 if __package__:
-    from . import regions, outputs
+    from . import regions, outputs, python_bindings as bindings
 else:
-    import regions, outputs
+    import regions, outputs, python_bindings as bindings
 
-VERSION = "ast-3-" + sys.implementation.cache_tag
+VERSION = "ast-4-" + sys.implementation.cache_tag
 
 
 def extract(path, raw):
-    digest = outputs.sha(raw)
-    facts = dict(nodes={}, imports={}, calls=[], diagnostics=[], digest=digest)
     module = path[:-3].replace("/", ".").removesuffix(".__init__")
+    package = module if path.endswith("/__init__.py") else module.rpartition(".")[0]
+    facts = dict(
+        module=module, nodes={}, imports=[], calls=[], diagnostics=[], digest=outputs.sha(raw)
+    )
     if not all(name.isascii() and name.isidentifier() for name in module.split(".")):
         facts["diagnostics"].append(f"{path}: unsupported module path")
         return facts
     try:
-        tree = ast.parse(raw.decode("utf8"), filename=path)
+        tree = ast.parse(raw.decode("utf-8-sig"), filename=path)
     except (SyntaxError, UnicodeError, ValueError, RecursionError) as exc:
         facts["diagnostics"].append(f"{path}: incomplete parse: {exc}")
         return facts
-    lines = [0]
-    for line in raw.splitlines(keepends=True):
-        lines.append(lines[-1] + len(line))
+    # AST offsets count UTF-8 bytes within each physical line.
+    lines = [3 if raw.startswith(b"\xef\xbb\xbf") else 0]
+    lines.extend(m.end() for m in re.finditer(rb"\r\n?|\n", raw))
 
     def position(node):
-        return regions.span(
-            path,
-            raw,
-            lines[node.lineno - 1] + node.col_offset,
-            lines[node.end_lineno - 1] + node.end_col_offset,
-        )
+        start = lines[node.lineno - 1] + node.col_offset
+        end = lines[node.end_lineno - 1] + node.end_col_offset
+        loc = regions.span(path, raw, start, end)
+        loc.update(line=node.lineno, column=len(raw[lines[node.lineno - 1] : start].decode()) + 1)
+        return loc
 
     class Visitor(ast.NodeVisitor):
         owner = module
+        generator_depth = 0
+
+        def __init__(self):
+            self.scopes = [bindings.Scope(tree, module, package)]
 
         def add(self, key, kind, loc, **extra):
             if not key.isascii():
@@ -47,106 +54,233 @@ def extract(path, raw):
                 facts["diagnostics"].append(f"duplicate declaration {key}")
                 return
             facts["nodes"][key] = dict(
-                kind=kind, title=key, location=loc, digest=loc["digest"], **extra
+                kind=kind,
+                title=key,
+                location=loc,
+                digest=loc["digest"],
+                basis=dict(
+                    provider="python", version=VERSION, revision=facts["digest"], method="ast"
+                ),
+                **extra,
             )
 
-        def visit_ImportFrom(self, node):
-            if node.level or self.owner != module:
-                facts["diagnostics"].append(
-                    f"{path}:{node.lineno}: unresolved scoped or relative import"
-                )
-                return
-            for alias in node.names:
-                facts["imports"][alias.asname or alias.name] = node.module + "." + alias.name
-
         def visit_Import(self, node):
-            for alias in node.names:
-                short = alias.name.split(".")[0]
-                facts["imports"][alias.asname or short] = alias.name if alias.asname else short
+            for name, value, base, alias in bindings.imports(node, package):
+                facts["imports"].append(
+                    dict(
+                        owner=self.owner,
+                        name=name,
+                        symbol=value,
+                        module=base,
+                        locator=position(alias),
+                        statement=position(node),
+                    )
+                )
+                if not value or name == "*":
+                    facts["diagnostics"].append(f"{path}:{node.lineno}: unresolved import {name}")
+
+        visit_ImportFrom = visit_Import
+
+        def definition(self, node, kind, **extra):
+            # Decorators, defaults and bases are evaluated outside the new scope.
+            for field, value in ast.iter_fields(node):
+                if field == "body":
+                    continue
+                for item in value if isinstance(value, list) else [value]:
+                    if isinstance(item, ast.AST):
+                        self.visit(item)
+            previous = self.owner, self.scopes
+            self.owner += "." + node.name
+            self.add(self.owner, kind, position(node), **extra)
+            parents = [s for s in self.scopes if not isinstance(s.parent_node, ast.ClassDef)]
+            self.scopes = parents + [bindings.Scope(node, self.owner, package)]
+            for stmt in node.body:
+                self.visit(stmt)
+            self.owner, self.scopes = previous
 
         def visit_FunctionDef(self, node):
-            old = self.owner
-            self.owner += "." + node.name
             signature = (
                 type(node).__name__,
                 ast.dump(node.args),
                 ast.dump(node.returns) if node.returns else None,
                 [ast.dump(x) for x in node.decorator_list],
             )
-            self.add(
-                self.owner,
-                "Function",
-                position(node),
-                signature=signature,
-                syntax=outputs.sha(ast.dump(node).encode()),
+            self.definition(
+                node, "Function", signature=signature, syntax=outputs.sha(ast.dump(node).encode())
             )
-            self.generic_visit(node)
-            self.owner = old
 
         visit_AsyncFunctionDef = visit_FunctionDef
 
         def visit_ClassDef(self, node):
-            old = self.owner
-            self.owner += "." + node.name
-            self.add(self.owner, "Type", position(node))
-            self.generic_visit(node)
-            self.owner = old
+            self.definition(node, "Type")
+
+        def assertion(self, node, method):
+            self.add(
+                f"{self.owner}:assert:{node.lineno}:{node.col_offset}",
+                "Assertion",
+                position(node),
+                owner=self.owner,
+                method=method,
+            )
 
         def visit_Assert(self, node):
-            self.add(
-                f"{self.owner}:assert:{node.lineno}:{node.col_offset}", "Assertion", position(node)
-            )
+            self.assertion(node, "assert")
             self.generic_visit(node)
 
+        def visit_Lambda(self, node):
+            self.visit(node.args)
+            previous = self.scopes
+            self.scopes = [s for s in previous if not isinstance(s.parent_node, ast.ClassDef)]
+            self.scopes.append(bindings.Scope(node, self.owner, package))
+            self.visit(node.body)
+            self.scopes = previous
+
+        def visit_GeneratorExp(self, node):
+            self.generator_depth += 1
+            self.generic_visit(node)
+            self.generator_depth -= 1
+
         def visit_Call(self, node):
-            name = ast.unparse(node.func)
-            facts["calls"].append([self.owner, name, position(node)])
+            if (
+                isinstance(node.func, ast.Attribute)
+                and isinstance(node.func.value, ast.Name)
+                and node.func.value.id == "self"
+                and re.fullmatch(r"assert[A-Z]\w*", node.func.attr)
+            ):
+                self.assertion(node, "unittest-style candidate")
+            dest, options, reason, binding = bindings.resolve(
+                self.scopes, node.func, self.generator_depth > 0
+            )
+            facts["calls"].append(
+                dict(
+                    owner=self.owner,
+                    spelling=ast.unparse(node.func),
+                    locator=position(node),
+                    destination=dest,
+                    binding=list(binding) if binding else None,
+                    alternatives=options,
+                    reason=reason,
+                )
+            )
             self.generic_visit(node)
 
     visitor = Visitor()
     visitor.add(module, "Module", regions.span(path, raw, 0, len(raw)))
     visitor.visit(tree)
+    scope = visitor.scopes[0]
+    facts["exports"] = {
+        name: values[0].symbol
+        for name, values in scope.bindings.items()
+        if len(values) == 1
+        and values[0].definite
+        and values[0].symbol
+        and "*" not in scope.bindings
+    }
     facts["nodes"][module]["imports"] = facts["imports"]
     return facts
 
 
-def link(files, nodes, diagnostics):
-    """Resolve all call sites against this generation, including unchanged callers."""
+def suggestion(facts, owner, relation, target, loc, spelling, method):
+    return dict(
+        id=f"{relation.removesuffix('s')}:{owner}:{loc['start']}",
+        source=owner,
+        target=target,
+        relation=relation,
+        property="whole@1",
+        context={},
+        origin="extracted",
+        standing="proposed",
+        basis=dict(
+            provider="python",
+            version=VERSION,
+            revision=facts["digest"],
+            locator=loc,
+            spelling=spelling,
+            method=method,
+        ),
+    )
+
+
+def link(files, nodes, diagnostics, coverage):
+    """Relink unchanged callers against the current set of parsed definitions."""
+    definitions = {}
+    modules = {}
+    by_name = defaultdict(list)
     for facts in files.values():
-        diagnostics.extend(facts["diagnostics"])
         for key, node in facts["nodes"].items():
             if key in nodes:
                 raise ValueError(f"duplicate provider ID {key}")
             nodes[key] = node
+            if node["kind"] == "Module":
+                modules[key] = facts
+            if node["kind"] == "Function" and "resolution" not in node:
+                definitions[key] = facts
+                by_name[key.split(".")[-1]].append(key)
     for path, facts in files.items():
-        module = next(iter(k for k, n in facts["nodes"].items() if n["kind"] == "Module"), "")
-        for owner, callee, loc in facts["calls"]:
-            head, dot, rest = callee.partition(".")
-            dest = facts["imports"].get(head, module + "." + head) + dot + rest
-            if (
-                owner not in nodes
-                or nodes[owner]["kind"] == "Assertion"
-                or dest not in nodes
-                or nodes[dest]["kind"] != "Function"
-            ):
-                diagnostics.append(
-                    f"{path}:{loc['line']}:{loc['column']}: unresolved call {callee}"
+        problems = list(facts["diagnostics"])
+        unresolved = []
+        emitted = []
+        for item in facts["imports"]:
+            dest = item["module"]
+            if item["symbol"] in modules:
+                dest = item["symbol"]
+            if dest in modules and item["owner"] in nodes:
+                emitted.append(
+                    suggestion(
+                        facts,
+                        item["owner"],
+                        "imports",
+                        dest,
+                        item["locator"],
+                        item["name"],
+                        "import syntax",
+                    )
                 )
-                continue
-            yield dict(
-                id=f"call:{owner}:{loc['start']}",
-                source=owner,
-                target=dest,
-                relation="calls",
-                property="whole@1",
-                context={},
-                origin="extracted",
-                standing="proposed",
-                basis=dict(
-                    provider="python",
-                    version=VERSION,
-                    revision=facts["digest"],
-                    locator=loc,
+        for call in facts["calls"]:
+            owner, callee, loc = call["owner"], call["spelling"], call["locator"]
+            dest = call["destination"]
+            reason = call["reason"]
+            if dest in definitions and owner in nodes:
+                origin = definitions[dest]
+                parent, _, name = dest.rpartition(".")
+                if parent == origin["module"]:
+                    valid = origin["exports"].get(name) == dest
+                else:
+                    # An import cannot reach a local function or prove method dispatch.
+                    valid = origin is facts and reason == "definition" and "." not in callee
+                if valid and not nodes[owner].get("resolution"):
+                    proposed = suggestion(facts, owner, "calls", dest, loc, callee, reason)
+                    proposed["basis"]["binding"] = call["binding"]
+                    emitted.append(proposed)
+                    continue
+                reason = "ambiguous or dynamic declaration"
+            elif dest:
+                reason = "outside indexed definitions"
+            options = set(call["alternatives"])
+            if dest:
+                options.add(dest)
+            if "." in callee:
+                options.update(by_name[callee.rsplit(".", 1)[-1]])
+            unresolved.append(
+                dict(
+                    owner=owner,
                     spelling=callee,
-                ),
+                    locator=loc,
+                    reason=reason,
+                    alternatives=sorted(options),
+                )
             )
+            problems.append(
+                f"{path}:{loc['line']}:{loc['column']}: unresolved call {callee} ({reason})"
+            )
+        diagnostics.extend(problems)
+        coverage[path] = dict(
+            revision=facts["digest"],
+            status="partial" if problems else "complete",
+            diagnostics=sorted(problems),
+            imports=facts["imports"],
+            unresolved=unresolved,
+            definitions=sorted(facts["nodes"]),
+            edges=[],
+        )
+        yield from emitted

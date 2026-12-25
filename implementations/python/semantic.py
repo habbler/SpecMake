@@ -109,22 +109,23 @@ def import_nodes(root, rows, declarations):
     return nodes
 
 
-def build(root, rows, data, files, schema, memo=None):
+def build(root, rows, data, files, schema, memo=None, unmatched=()):
     declarations = data.get("nodes", {})
     nodes = (
         incremental.declared(root, rows, declarations, import_nodes, memo)
         if memo
         else import_nodes(root, rows, declarations)
     )
-    diagnostics = []
-    calls = list(python_facts.link(files, nodes, diagnostics))
+    diagnostics = [f"no Python files matched {pattern}" for pattern in unmatched]
+    coverage = {}
+    suggestions = list(python_facts.link(files, nodes, diagnostics, coverage))
     edges = data.get("edges", []) + list(legacy(rows))
     for e in data.get("edges", []):
         if isinstance(e, dict) and str(e.get("id", "")).startswith("legacy:"):
             raise ValueError("legacy: is reserved for imported edges")
     # Retain a prior disposition only for the identical provider observation.
     decided = {e["id"]: e for e in edges if isinstance(e, dict) and isinstance(e.get("id"), str)}
-    for call in calls:
+    for call in suggestions:
         old = decided.get(call["id"])
         if old and dict(old, standing="proposed") == call:
             continue
@@ -134,6 +135,10 @@ def build(root, rows, data, files, schema, memo=None):
             if old and dict(old, standing="proposed") == call:
                 continue
         edges.append(call)
+    for call in suggestions:
+        coverage[call["basis"]["locator"]["path"]]["edges"].append(call["id"])
+    for report in coverage.values():
+        report["edges"].sort()
     gaps = vocabulary.validate(schema, nodes, edges)
     # A provider observation cannot authorize a different revision or target.
     for e in data.get("edges", []):
@@ -142,7 +147,7 @@ def build(root, rows, data, files, schema, memo=None):
             and e["standing"] == "accepted"
             and e["basis"]["provider"] == "python"
         ):
-            if not any(dict(e, standing="proposed") == c for c in calls):
+            if not any(dict(e, standing="proposed") == c for c in suggestions):
                 gaps.append(dict(edge=e["id"], endpoint=e["source"], reason="stale extraction"))
     for k, node in nodes.items():
         if node.get("resolution", "resolved") not in ("resolved", "retired"):
@@ -155,6 +160,14 @@ def build(root, rows, data, files, schema, memo=None):
         gaps=gaps,
         diagnostics=sorted(diagnostics),
     )
+    if data.get("python"):
+        graph["python"] = dict(
+            provider="python",
+            version=python_facts.VERSION,
+            files=coverage,
+            patterns=data["python"],
+            status="partial" if diagnostics or gaps else "complete",
+        )
     graph["reads"] = reads.evaluate(data, graph, schema)
     graph["generation"] = (
         "partial"
@@ -223,22 +236,27 @@ def snapshot(root, rows, *, cold=False, audit=False, locations=None, stats=None)
                 f"CREATE TABLE IF NOT EXISTS {table}(id TEXT PRIMARY KEY,value TEXT NOT NULL)"
             )
         files, clean = {}, {}
+        unmatched = []
         for pattern in data.get("python", []):
             check(isinstance(pattern, str) and pattern, "invalid Python pattern")
             project.local(root, pattern)
+            matched = False
             for file in sorted(root.glob(pattern)):
                 if not file.is_file() or file.suffix != ".py":
                     continue
                 rel = file.relative_to(root).as_posix()
-                raw = project.local(root, rel).read_bytes()
+                matched = True
                 if rel in files:
                     continue
+                raw = project.local(root, rel).read_bytes()
                 files[rel] = memo.get(
                     "python:" + rel, outputs.sha(raw), lambda: python_facts.extract(rel, raw)
                 )
                 if audit:
                     clean[rel] = python_facts.extract(rel, raw)
-        result = build(root, rows, data, files, schema, memo)
+            if not matched:
+                unmatched.append(pattern)
+        result = build(root, rows, data, files, schema, memo, unmatched)
         memo.finish()
         db.executemany(
             "INSERT OR REPLACE INTO meta VALUES (?,?)",
@@ -257,7 +275,8 @@ def snapshot(root, rows, *, cold=False, audit=False, locations=None, stats=None)
                 }
         if audit:
             check(
-                canonical(result) == canonical(build(root, rows, data, clean, schema)),
+                canonical(result)
+                == canonical(build(root, rows, data, clean, schema, unmatched=unmatched)),
                 "warm and cold graph differ, retry with --cold",
             )
         if result["generation"] == "partial":
@@ -401,7 +420,15 @@ def run(root, index, args):
     if action == "schema":
         print(canonical(schema))
         return
-    if action == "reads":
+    if action == "python":
+        check("python" in graph, "configure python paths in metadata/semantic.json")
+        result = dict(graph["python"])
+        if key is not None:
+            check(key in result["files"], f"unknown Python file {key}")
+            result["files"] = {key: result["files"][key]}
+        result["diagnostics"] = graph["diagnostics"]
+        result["gaps"] = graph["gaps"]
+    elif action == "reads":
         check(key is None or key in graph["reads"], "unknown read")
         result = dict(
             reads={

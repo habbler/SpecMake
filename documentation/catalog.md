@@ -50,6 +50,7 @@ Generated from identified sections. Edit the sources.
 | ADR-21 | [Inspect a scoped witness and review a graph edit](../architecture/decisions/semantic-release.md) | AC-16, FM-05, FR-18 |
 | ADR-22 | [Evaluate named observations in dependency order](../architecture/decisions/semantic-release.md) | AC-17, FM-07, FR-19 |
 | ADR-23 | [Incremental projection and recovery](../architecture/decisions/semantic-release.md) | AC-18, ADR-06, FR-07, FR-20, NFR-01 |
+| ADR-24 | [Scope-aware Python observations](../architecture/decisions/semantic-release.md) | AC-19, ADR-20, ARCH-07, FR-21 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

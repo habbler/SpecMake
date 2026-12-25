@@ -226,7 +226,7 @@ def main():
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
     graph = commands.add_parser("graph", help="inspect the semantic projection")
-    graph.add_argument("action", choices=("schema","snapshot","impact","explain","show","pairs","changes","explore","gaps","assess","why","reads"))
+    graph.add_argument("action", choices=("schema","snapshot","impact","explain","show","pairs","changes","explore","gaps","assess","why","reads","python"))
     graph.add_argument("key", nargs="?")
     graph.add_argument("destination", nargs="?")
     graph.add_argument("--at", metavar="REV")

@@ -97,6 +97,17 @@ In a separate scratch trial I hand-wrote a JavaScript version using arrays of po
 
 SpecD indexed all three source and test files in a clean store. StrictDoc linked the JavaScript file to FM-01 after I added a File relation. Neither operation generated the implementation. This was a representation experiment, not a complete cross-language conformance test.
 
+## Python provider replay in SpecMake 0.9
+
+The pinned adapter script with Node 24.24.0 and @specd/code-graph 0.1.0 reproduced the two incremental omissions in the original comparison. This result is specific to that version and fixture. The [built-in extractor](semantic-graph.md#inspect-python-without-executing-it) was run on a disposable Greenfield copy with the same wording and comparison edits. Each result was compared with a cold rebuild.
+
+| Edit | SpecMake warm and cold | SpecD incremental | SpecD fresh |
+|---|---|---|---|
+| BR-01 wording | Both dependents and three callers | No dependents, three callers | Both dependents and three callers |
+| Predicate body | Both dependents and three callers | Both dependents, no callers | Both dependents and three callers |
+
+These are structural observations. Preserving a caller after the one-cent edit says nothing about whether the new behavior is acceptable. The independent validation and contract review still apply.
+
 ## Reproduce the two adapter trials
 
 Use a scratch directory with the [graph script](../examples/comparison/graph.mjs) and [StrictDoc script](../examples/comparison/strictdoc_trial.py) copied into it. These are optional experiments with their own dependencies. Both scripts copy inputs to temporary directories and leave the checkout unchanged.

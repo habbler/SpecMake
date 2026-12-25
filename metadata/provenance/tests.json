@@ -1,5 +1,5 @@
 {
-  "inputs": "14838c2bc2bf431ad9fbb1ce8d25bea656290fdf53fb5abc0a6c1d9d22865706",
+  "inputs": "304177052d19a44458f98f21bfe2f04ecab815de97f8bcae81deed79bf3e9f9d",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -49,6 +49,13 @@
     "test_projects.Projects.test_existing",
     "test_projects.Projects.test_new",
     "test_projects.Projects.test_tracker_round_trip",
+    "test_python_provider.PythonProvider.test_conditional_and_deferred",
+    "test_python_provider.PythonProvider.test_dynamic_and_nested",
+    "test_python_provider.PythonProvider.test_lambda_scope",
+    "test_python_provider.PythonProvider.test_missing_scope",
+    "test_python_provider.PythonProvider.test_parse_recovery",
+    "test_python_provider.PythonProvider.test_rebinding",
+    "test_python_provider.PythonProvider.test_sentinel_and_spans",
     "test_queries.Queries.test_collection",
     "test_queries.Queries.test_history",
     "test_queries.Queries.test_scope",

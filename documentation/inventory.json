@@ -468,10 +468,22 @@
       "FR-20",
       "NFR-01"
     ],
-    "digest": "9bf863788f8f760d3d9198eb0991b63f57c93f7c8cea1ec8726ef129b37d1445",
+    "digest": "e583bbf08b36f96003dab9a264fa33b5200b463d6eceb716950ec0276b8efa12",
     "id": "ADR-23",
     "path": "architecture/decisions/semantic-release.md",
     "title": "Incremental projection and recovery"
+  },
+  {
+    "depends": [
+      "AC-19",
+      "ADR-20",
+      "ARCH-07",
+      "FR-21"
+    ],
+    "digest": "196a492dbc25866d134a2663e825af512bf0b85f08a0db03f65adef9d9673deb",
+    "id": "ADR-24",
+    "path": "architecture/decisions/semantic-release.md",
+    "title": "Scope-aware Python observations"
   },
   {
     "depends": [
@@ -993,7 +1005,7 @@
       "UC-07",
       "UC-14"
     ],
-    "digest": "c02a57161ff863adc130f568ffadcaf63f4d3298eef59c5c3c73b5f6473b0df7",
+    "digest": "bb6782b7be7f7723dc06672d263c29ddd797ce22fef4563e6663759777ea7487",
     "id": "FR-21",
     "path": "specifications/functional/semantic-index.md",
     "title": "Extract Python observations"

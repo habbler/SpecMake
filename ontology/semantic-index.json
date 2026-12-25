@@ -81,6 +81,11 @@
       "target": "Artifact",
       "role": "read"
     },
+    "imports": {
+      "source": "Implementation",
+      "target": "Module",
+      "role": "candidate"
+    },
     "calls": {
       "source": "Implementation",
       "target": "Implementation",

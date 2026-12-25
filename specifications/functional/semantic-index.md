@@ -12,4 +12,4 @@ Answer scoped trace, gap, contradiction and revision queries with witnesses. Acc
 
 ## FR-21 Extract Python observations
 
-Proposed. Discover Python definitions, signatures, assertions, imports and statically resolvable calls without executing the program. Emit candidates with source revision and extraction method. Preserve ambiguity in aliases and dynamic dispatch. A syntax error invalidates any cached claim of completeness for that file. Keep manually reviewed links intact and flag inconsistent observations.
+Discover Python definitions, signatures, assertions, imports and statically resolvable calls without executing the program. Emit candidates with source revision and extraction method. Preserve ambiguity in aliases and dynamic dispatch. A syntax error invalidates any cached claim of completeness for that file. Keep manually reviewed links intact and flag inconsistent observations.

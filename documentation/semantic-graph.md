@@ -1,4 +1,4 @@
-# SpecMake 0.8 · Trace an engineering decision
+# SpecMake 0.9 · Trace an engineering decision
 
 Start with the [public example](https://habbler.github.io/SpecMake/trace.html). Follow FR-15 to the implementation and test declarations. The project keeps those two bindings in [metadata/semantic.json](../metadata/semantic.json). Neither Python file needs an annotation.
 
@@ -131,13 +131,43 @@ Changing a definition or its version triggers direct review even if the answer i
 
 ## Inspect Python without executing it
 
-In the Greenfield project, add `"python": ["src/*.py","tests/*.py"]` at the top level of the version 1 sidecar. From the project root run:
+Enable the provider in the project's `metadata/semantic.json` inside the configured workspace. For Greenfield, merge the following fields into `specmake-data/metadata/semantic.json` and preserve existing declarations.
 
-```sh
-specmake graph impact src.ledger.can_import --relation calls --standing proposed --audit
+```json
+{"version":"1","python":["src/*.py","tests/*.py"]}
 ```
 
-Expect three test methods. The parser caches content-keyed AST facts in the workspace's disposable .build/semantic.sqlite. It reconnects all callers after a change. Static suggestions may be wrong in the presence of shadowing, dynamic dispatch or import tricks. Diagnostics mark unsupported calls and parse errors. To reject a suggestion, copy the edge with its full basis into the sidecar and change standing to rejected. Changed observations require fresh consideration. The Python provider is optional.
+```sh
+specmake graph python
+specmake graph python tests/test_ledger.py
+specmake graph impact src.ledger.can_import --relation calls --standing proposed --audit
+specmake graph impact src.ledger --relation imports --standing proposed
+specmake graph show tests.test_ledger.LedgerTests.test_split
+```
+
+Greenfield has five call sites in three test methods. The impact query returns one shortest path per caller. The file report lists every proposed edge ID. Inspect the snapshot for all sites, including repeated calls in one method. A file can have known calls and partial coverage at the same time. Brownfield also has three direct callers when `audit/*.py` is included. The audit module calls the probe, which in turn calls the ledger.
+
+### Which function does a name refer to?
+
+```python
+from .strict import balance as check
+check(100, 99)                        # strict.balance
+from .tolerant import balance as check
+check(100, 99)                        # tolerant.balance
+
+def evaluate(check):
+    return check(100, 99)             # supplied by the caller
+```
+
+Each direct import takes effect at its own position. The parameter hides both imports. A later direct import inside evaluate could establish another local binding. Conditional imports, late-bound closures and receiver dispatch may have several targets. Inspect `files[path].unresolved` for the reason, spelling, call range and possible alternatives. Same-name methods are search leads. The provider does not know which instance receives a call.
+
+### What the report guarantees
+
+The extractor reads UTF-8 bytes with the installed Python grammar. It never imports the project. Module names follow project-relative paths. Only indexed modules and functions can receive proposed import and call edges. Other imports remain visible as syntax. Function, class, native assertion and call locations use half-open byte ranges, with one-based display lines and columns. A call's binding pair gives the declaration line and zero-based UTF-8 byte column. The provider recognizes `self.assertX(...)` by spelling, so it labels those nodes as candidates.
+
+A missing file pattern, syntax error or unresolved call makes the scan partial. The parser caches file facts and reconnects unchanged callers. A repaired parse must agree with a cold scan. A complete scan describes the supported syntax in the declared files. Runtime patching, arbitrary assignments, import hooks, external libraries and whole-program dispatch remain outside this boundary.
+
+To review a suggestion, copy the edge with its full basis into the sidecar and change standing to accepted, rejected or deferred. A change to the source, binding or provider version can invalidate an accepted basis. The original decision remains visible with a stale extraction gap. Inspect the new candidate before updating the decision. See [ADR-24](../architecture/decisions/semantic-release.md) and the [regression fixtures](../tests/python/test_python_provider.py).
 
 ## Publish a limited view
 
@@ -200,4 +230,4 @@ Pairs show median / p95. Read volume uses Linux process rchar, including JSON, S
 
 A single edit recomputed one declaration at every size. At 10,000 nodes median time fell from 763 ms cold to 663 ms for one edit, but the edit p95 exceeded the cold p95. The scan, relinking and serialization still cover the whole graph. These results establish reuse on this fixture and give no latency guarantee.
 
-See the [roadmap](status.md) for the open gates. Broader Python extraction, inference of undeclared reads, validator cutoff, a general explorer and multi-file repair remain in development.
+See the [roadmap](status.md) for the open gates. Whole-program Python analysis, inference of undeclared reads, validator cutoff, a general explorer and multi-file repair remain in development.

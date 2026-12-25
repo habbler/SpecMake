@@ -1,6 +1,6 @@
 # M0 review guide · Semantic dependencies
 
-**Scope reviewed in [ADR-17](../architecture/decisions/semantic-release.md).** See the [0.8 guide](../documentation/semantic-graph.md) for executable commands. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
+**Scope reviewed in [ADR-17](../architecture/decisions/semantic-release.md).** See the [0.9 guide](../documentation/semantic-graph.md) for executable commands. The [live development report](../documentation/status.md) carries the current gates. This guide describes proposed work. The [handbook](https://habbler.github.io/SpecMake/#PLAN-00) provides a searchable projection with links in both directions.
 
 ## Start with one change
 

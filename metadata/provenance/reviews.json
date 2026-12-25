@@ -1,54 +1,58 @@
 {
   "FR-07": {
-    "inputs": "bdf532976b1e5efd3877f88ef64f8e5fe245db659a5b47ee0dc466665e01ec51",
-    "reason": "Real branch switches distinguish offset changes from path-sensitive receipt changes. Git index conflicts, duplicate IDs, duplicate records and staged markers block ambiguous inputs. The resolved worktree agrees with cache deletion and a depth-one clone."
+    "inputs": "5718b06f63863ad56065a7292a82a47ea971e64a67730a93c872b8ccff573def",
+    "reason": "Branch, merge, duplicate and shallow reconstruction cases still agree. Repairing a syntax error also recovered the same reviewed graph from cold storage."
   },
   "FR-09": {
-    "inputs": "22b192dd2bb21bc512d0bea9a919281f7f83b5a2494ba12f0e29d799834c63d6",
-    "reason": "Installed 0.8 exercised independent Greenfield and Brownfield clones. Adoption and escape tests retain project-local paths and permit directories without Git."
+    "inputs": "a1039574b44459bbbeac4247db776a4ce32119bdaa66517c6cd97eef79797bd6",
+    "reason": "Installed 0.9 scanned both project roots with only opt-in sidecars. Project initialization, adoption and path confinement tests passed."
   },
   "FR-10": {
-    "inputs": "3333e990a3c48af08c2167d9a16ccdff65dfe0a524ba885e5f0cde75c6275876",
-    "reason": "All three Brownfield questions survived cold and warm reconstruction. Offline blocker, reconciliation and publish-once fixtures still prevent invalid transitions."
+    "inputs": "a7d36651b4ff3f10fdca6936c5d555c8a7fd2e5889a0d31903ee547a638e75bc",
+    "reason": "Extraction adds proposals without changing offline group state. Blocker, reconciliation and single-publication fixtures still constrain tracker operations."
   },
   "FR-11": {
-    "inputs": "b30f2546647df4c5c2cbfac44998e4ce5ec787e4493ceb6b65c00ecc97c0240b",
-    "reason": "All 76 checks recorded with two missing and eleven stale reviews correctly blocking promotion. View, mapping and blocker tests exercise the common status model."
+    "inputs": "e63085b204a2462c7765283cc99504aab2761eeff9fb53a2600dcc62dab4bb5b",
+    "reason": "The 83-test record alone left M7 awaiting review. Missing, stale, blocked and released claim tests retain the shared status rules."
   },
   "FR-12": {
-    "inputs": "72754ea8f2a9760635d64b47139b03b8cc63a20951d0a497073d248b86c06136",
-    "reason": "Unchanged ledgers executed zero validators in affected mode. Editing Greenfield made the validator stale and the review required. Unknown, race and counterexample cases remain covered."
+    "inputs": "747c97cfa6b07b7619396916070b897b2e9a45d46ee6743120e02efbd607988a",
+    "reason": "New import and call suggestions confer no validation authority. Counterexample, stale prerequisite, input race and unavailable check fixtures still prevent invalid approvals."
   },
   "FR-13": {
-    "inputs": "dda5dac46219598e12bc8aee7ebc0dd2871f6164bdea65ae2718635809df6e91",
-    "reason": "Strict receipt parsing precedes planning. Protected, mixed, concurrent and rollback cases preserve the existing batch write boundary."
+    "inputs": "24be17cf3e88d6d98a5737149a23d20bca92edbfe08cd4003264b8d32d3bca82",
+    "reason": "Tracked inputs matched byte for byte after extraction. Mixed ownership, concurrent edits and rollback remain independently tested."
   },
   "FR-14": {
-    "inputs": "c35a2c27f959179aa860c3efabc930816f3b084ce7619398e94a24868dc81bba",
-    "reason": "Agent pack tests retain local instructions. A disposable Brownfield sync reconciled the workflow and receipt and passed the project check."
+    "inputs": "6357a8c689a50735e6d3676681119c250446e468c152ecf07af59b7d79849a47",
+    "reason": "The agent pack fixture retains project guidance. Syncing a temporary Brownfield copy restored a current check with the installed command."
   },
   "FR-15": {
-    "inputs": "92a07cabec5df9440c3e33dbb507ad684c90c28554c340efa9291c8ec423ab7d",
-    "reason": "Shared JSON parser rejects duplicate keys. Schema, collision and endpoint failures leave the previous projection intact in the profile fixture."
+    "inputs": "15abbae3ec377b1821abca3ca001ecdf6cafefaf50276777349500bd7a3e4903",
+    "reason": "The new imports candidate has Implementation and Module endpoints. The profile test exercises the extended registry and rejects invalid imports before publication."
   },
   "FR-16": {
-    "inputs": "6de2a57c3fe706cffdde39f8ef9f3af251cb0922565438dad91943451e54fbf4",
-    "reason": "Typed import and round trips preserve legacy links and parallel observations. Relinking includes unchanged callers after producer edits and exposes stale provider bases."
+    "inputs": "ba8b2d07ad57d924a523448564385d91bd0501852a3b649c353df7b4ae97b477",
+    "reason": "Legacy pairs, parallel edges and dispositions survive round trips. A shadowing parameter leaves the reviewed call visible with a stale extraction gap."
   },
   "FR-17": {
-    "inputs": "e0385813e05654c9f85d9599ac61aa7ad4fe613bad09e52ed42a62862b616428",
-    "reason": "Both self-hosted regions were recomputed on a warm scan. Ambiguity, multi-region movement and split tests preserve the external identity boundary."
+    "inputs": "77c0a99ca2d726b2f05abd2e2b38730bb83a40f7946379c9b54d3b1a4bcfd196",
+    "reason": "External move, ambiguity and split fixtures still pass. New provider offsets also match hand-labelled byte ranges across CRLF and non-ASCII text."
   },
   "FR-18": {
-    "inputs": "d7f48a903cf403d878cadb9c250f6b3a9621f624be80423d1a8eec7190987bf8",
-    "reason": "The replay compares witnesses in both directions for every identity. Bounded, filtered and historical tests distinguish unavailable answers and preserve edge dispositions."
+    "inputs": "f94d18cbe235e253b36548b3dbde93d1e9711b7ceb3c462830ce27a3b3b9e32c",
+    "reason": "Scoped impact returned three direct Brownfield callers plus a separate transitive caller. Historical, depth and filtered absence tests retain their distinctions."
   },
   "FR-19": {
-    "inputs": "b8373653d7a8468b6847a2e938c88988324a0c5fa676c2a484c889910a77e672",
-    "reason": "Kind lookup is limited to one evaluation. Empty collection insertion and equal-output branch switches still replace active reads. Signature and location selectors retain their separate meanings."
+    "inputs": "ee043fc9f273acc0b78c2b62a8a1798da85b545591369fd06b176fe01bcb806f",
+    "reason": "Changed function syntax retains signature observations. Conditional replacement, first collection member and unknown cases still distinguish selective advisory invalidation."
   },
   "FR-20": {
-    "inputs": "38ca921a0e05b66813412b6e615c12f0d7c967d8c520534b8c9a13bddd9098f7",
-    "reason": "EX-04 replay against independent empty storage matched plans and witnesses, including missing X. Provider changes and damaged entries force recomputation. Incomplete parsing preserves the published graph. Scale runs recomputed one declaration per leaf edit."
+    "inputs": "143aa440d2dc0014b39aa8ad5a955a33a15312653cd378611b243fa9d693d4fb",
+    "reason": "Warm and cold snapshots match for both ledgers with the new provider. Diamond, branch and integrity replays preserve incoming edges and last complete projections."
+  },
+  "FR-21": {
+    "inputs": "96d40c111ebe9d84e67aeba6cabf49ddfc4ed03daca6e154a11a1ae6fc75d271",
+    "reason": "AC-19 verified sentinel absence, unchanged inputs, labelled spans and syntax recovery. Ordered imports, shadowed parameters, late-bound closures and dynamic receivers have distinct outcomes. Pinned SpecD replay reproduced the incremental omissions. Runtime dispatch stays unresolved."
   }
 }
