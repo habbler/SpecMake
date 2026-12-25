@@ -37,3 +37,9 @@ Provide machine-readable and human-readable plans with artifact IDs, targets, ol
 ## FR-09 Adopt a project without moving its sources
 
 The same installed command operates on its own checkout and independent projects. New projects start with a configuration, trace map and two report targets. Existing projects keep their layout and commands. Initialization must reject a collision before writing. File discovery offers candidates for explicit inclusion. Reading files must not execute them. Preserve the distinction between observed behaviour, inferred intent, proposals, accepted specifications and evidence for a particular claim.
+
+## FR-10 Track unresolved engineering obligations
+
+Group related cases into independently resolvable obligations. Link their subjects and evidence by stable ID. A group can block another group. Report unresolved work per target with no network access. Preserve enough information in Git to reconstruct these answers after deleting the cache. Automatic work stays internal unless explicitly escalated.
+
+Offer an optional GitHub adapter. Identify review candidates from existing discussions, preview decision requests, check open and closed issues before publication and flag conflicting bindings. A human accepts the engineering decision through repository review. Changing an issue title, assignee or state does not establish a claim. A pull request should distinguish related issues from completed resolutions.

@@ -27,3 +27,7 @@ Render the handbook twice from the same checkout and compare bytes. Verify all I
 ## AC-07 Independent projects
 
 Install once and initialize an empty project. Add one rule, build twice and expect no drift. In a separate nonempty tree reject ordinary init, adopt with --existing, discover a Python file without executing it, assign an ID and follow a cyclic dependency graph in both directions. Check that the source remains identical, outside paths fail and a source edit invalidates the inventory.
+
+## AC-08 Issue reconciliation
+
+Check two cases under one stable group. Recreate the index from scratch, follow typed links and reject missing prerequisites or cyclic blocking. Verify that a resolution goes stale on a changed question or decision. Simulate a successful issue creation followed by loss of the local binding. Repeating publication must stop at the existing marker. Flag two markers on different issues, a missing bound issue and an unresolved group whose issue closed. Preserve the local state throughout reconciliation.

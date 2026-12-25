@@ -1,0 +1,28 @@
+{
+  "id": "SK-13",
+  "name": "request-decision",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-10",
+    "ADR-04",
+    "AC-08"
+  ],
+  "inputs": [
+    "conflicting observations",
+    "affected artifacts"
+  ],
+  "outputs": [
+    "decision options",
+    "issue preview"
+  ],
+  "validators": [
+    "counterexamples",
+    "duplicate review"
+  ],
+  "preserves": [
+    "accepted intent",
+    "independent evidence",
+    "unrelated work"
+  ]
+}

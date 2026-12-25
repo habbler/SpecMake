@@ -19,3 +19,11 @@ A one-way derivation is appropriate for generated reports. Legacy implementation
 The CLI reads schema 1 from the selected root. A project declares its source globs, stable whole-file IDs, optional skill contracts and output workspace. Keep repository-specific rules in the consumer. Use an isolated specmake-data folder on adoption to avoid naming collisions. SpecMake itself retains its original layout by selecting the root as its workspace. Separate the installed package version from the project schema. Pin consumers to an exact Git revision for reproducible experiments.
 
 The generic reports cover Markdown sections and explicitly mapped UTF-8 files. The current HTML handbook is specialized to SpecMake's own example and content. Do not copy it unchanged into an unrelated project. Language-specific analysis, inferred contracts, automated target creation and model-driven repair remain future work.
+
+## ADR-04 Separate engineering state from tracker state
+
+One obligation represents a common resolution for one or more cases. Stable case keys avoid accidental reuse. Each obligation has typed artifact links, optional targets, blockers and an escalation flag. An open group lacks evidence. A blocked group waits for prerequisites. A resolved group has a reviewed receipt matching the definition and selected artifact digests. A stale group has a receipt that no longer matches. Blocked takes precedence. Receipt freshness says nothing about the soundness of the human decision.
+
+Keep the obligation and accepted evidence in Git. Associate issue numbers through an optional mapping scoped to a repository. SQLite stores disposable details. Live reconciliation reads a snapshot and never edits accepted state. A marker identifies a potential match even after a title edit. A second issue carrying the same marker requires investigation. Closing a discussion cannot silently settle an unanswered policy question.
+
+For example, the Brownfield fixture groups six differences into balance, type and emptiness questions. A project with ten thousand stale checks should generally recompute them internally and expose only questions that actually need intervention.

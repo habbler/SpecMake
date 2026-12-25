@@ -1,0 +1,28 @@
+{
+  "id": "SK-15",
+  "name": "prepare-pull-request",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-10",
+    "ADR-04",
+    "AC-08"
+  ],
+  "inputs": [
+    "reviewed diff",
+    "issue bindings"
+  ],
+  "outputs": [
+    "pull request draft",
+    "check summary"
+  ],
+  "validators": [
+    "scope review",
+    "resolution status"
+  ],
+  "preserves": [
+    "accepted intent",
+    "independent evidence",
+    "unrelated work"
+  ]
+}

@@ -44,8 +44,12 @@ Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.
 
 ## Agent-assisted development
 
-[AGENTS.md](AGENTS.md) defines project conventions. The [ten repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review and traceability. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.
+[AGENTS.md](AGENTS.md) defines project conventions. The [fifteen repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review, traceability and issue workflows. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.
 
 ## GitHub Pages
 
 Open [docs/index.html](docs/index.html) locally after checkout for the offline handbook. The [Pages target](targets/github-pages.json) generates it from indexed sources, the posting example and [the page template](implementations/python/handbook.html). Run the same plan, build and check commands as for the other reports. Commit the generated page and receipt. To publish at [the project URL](https://habbler.github.io/SpecMake/), select **Deploy from a branch → main → /docs** in [Pages settings](https://github.com/habbler/SpecMake/settings/pages). The build command does not change hosting settings.
+
+## Engineering obligations
+
+[Use GitHub Issues with SpecMake](ISSUES.md) to group decision requests, trace their impact, check for duplicate threads and record accepted evidence. Ordinary builds stay offline. See [the three Brownfield decisions](https://github.com/habbler/SpecMake_test_Brownfield/issues) for a worked example.

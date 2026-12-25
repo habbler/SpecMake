@@ -1,4 +1,4 @@
-# Using SpecMake 0.1
+# Using SpecMake 0.2
 
 Install from a checkout in a virtual environment with Python 3.11 or newer. Python 3.10 needs tomli, declared in the package metadata. From the framework root run `python -m pip install .`. For an uninstalled checkout, substitute `python /path/to/SpecMake/implementations/python/specmake.py` for `specmake`. Commands default to the current directory. Use `specmake --project PATH check` to select another root.
 
@@ -38,3 +38,5 @@ Run the project's own tests separately. Impact is conservative over recorded edg
 - [Brownfield](https://github.com/habbler/SpecMake_test_Brownfield) preserves a synthetic legacy ledger. Compare observed behaviour with its original documentation and inspect unresolved decisions.
 
 Both use the same installed framework. Each pins the tested revision in requirements-dev.txt. Run the commands in each README from its root.
+
+See [engineering obligations](ISSUES.md) for issue intake, offline queries, optional GitHub access and resolution receipts.

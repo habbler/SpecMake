@@ -61,10 +61,20 @@
     "depends": [
       "FR-09"
     ],
-    "digest": "787aec59cdbc9725482ac747e250376d9f075a23e6725f9b772974d469be1404",
+    "digest": "980be1a63d119db7e401c1e3c7c3b263a711190facead07f108051118f7c4b94",
     "id": "AC-07",
     "path": "tests/abstract/acceptance.md",
     "title": "Independent projects"
+  },
+  {
+    "depends": [
+      "ADR-04",
+      "FR-10"
+    ],
+    "digest": "72a68678d4c8340d46118060ce468cb4ce9493c7d0d7c8caa6dda2c9a595efb8",
+    "id": "AC-08",
+    "path": "tests/abstract/acceptance.md",
+    "title": "Issue reconciliation"
   },
   {
     "depends": [
@@ -88,10 +98,19 @@
     "depends": [
       "FR-09"
     ],
-    "digest": "901c808e2b78b9b6504c09e4b6a5c9ca260abc0cd46c8447c862d0922611a2df",
+    "digest": "3a69c2d232d3bd182457f42056d9e8b28e890c7e83a75b0283cffed80bb5c2c4",
     "id": "ADR-03",
     "path": "architecture/decisions/authority.md",
     "title": "Project boundary"
+  },
+  {
+    "depends": [
+      "FR-10"
+    ],
+    "digest": "928fb9c92579e6606265d5d05c10853f804066644bfe581d8e8ca7eceb54b73c",
+    "id": "ADR-04",
+    "path": "architecture/decisions/authority.md",
+    "title": "Separate engineering state from tracker state"
   },
   {
     "depends": [
@@ -277,10 +296,21 @@
       "BR-03",
       "BR-04"
     ],
-    "digest": "35cdabee6080e0dbdbafad3c7407d9aca686e323c2aebc0b6b6d40b391870ebe",
+    "digest": "9039d1ffdf02af5463fa265f6c8bb427fbb03e071b147e13597a508e70f6bbc0",
     "id": "FR-09",
     "path": "specifications/functional/system.md",
     "title": "Adopt a project without moving its sources"
+  },
+  {
+    "depends": [
+      "FR-06",
+      "FR-07",
+      "FR-08"
+    ],
+    "digest": "9acf6759f0962c0d9490dd85d30526b2b24407958d6e86c02ce30128550274aa",
+    "id": "FR-10",
+    "path": "specifications/functional/system.md",
+    "title": "Track unresolved engineering obligations"
   },
   {
     "depends": [
@@ -371,6 +401,51 @@
     "id": "PROC-10",
     "path": ".agents/skills/maintain-traceability/SKILL.md",
     "title": "maintain-traceability"
+  },
+  {
+    "depends": [
+      "SK-11"
+    ],
+    "digest": "26c4c8fc7023a05a99d25724e384d19dd8bb19b5a385ef92a8caee5183d1c6c7",
+    "id": "PROC-11",
+    "path": ".agents/skills/triage-issue/SKILL.md",
+    "title": "triage-issue"
+  },
+  {
+    "depends": [
+      "SK-12"
+    ],
+    "digest": "86261d34f058f4d97bcb23d6b801ca060a9e7b3992ffb34eeb16378f12459476",
+    "id": "PROC-12",
+    "path": ".agents/skills/resolve-issue/SKILL.md",
+    "title": "resolve-issue"
+  },
+  {
+    "depends": [
+      "SK-13"
+    ],
+    "digest": "f0b0d6de5197d21661d1d3ad49542294d90f39b269fd3f04f974e8fe38a056e6",
+    "id": "PROC-13",
+    "path": ".agents/skills/request-decision/SKILL.md",
+    "title": "request-decision"
+  },
+  {
+    "depends": [
+      "SK-14"
+    ],
+    "digest": "1396f8bc28a1c65917d6132f5fe7984e22001f27a2c75a9dfca7283a609fa5bb",
+    "id": "PROC-14",
+    "path": ".agents/skills/reconcile-issues/SKILL.md",
+    "title": "reconcile-issues"
+  },
+  {
+    "depends": [
+      "SK-15"
+    ],
+    "digest": "b956d3b53d34e70afe6c59ea4af4cfb41550b9d020fe866cecfdfd69378be98f",
+    "id": "PROC-15",
+    "path": ".agents/skills/prepare-pull-request/SKILL.md",
+    "title": "prepare-pull-request"
   },
   {
     "depends": [
@@ -531,5 +606,65 @@
     "id": "SK-10",
     "path": ".agents/skills/maintain-traceability/contract.json",
     "title": "maintain-traceability contract"
+  },
+  {
+    "depends": [
+      "AC-08",
+      "ADR-04",
+      "FR-10",
+      "RULE-03"
+    ],
+    "digest": "3b1df10bba1c7a093e0a2024995b73c9c27d002d5aaf1ef1f1def231c58471bf",
+    "id": "SK-11",
+    "path": ".agents/skills/triage-issue/contract.json",
+    "title": "triage-issue contract"
+  },
+  {
+    "depends": [
+      "AC-08",
+      "ADR-04",
+      "FR-10",
+      "RULE-03"
+    ],
+    "digest": "7faa0fbe1d637558439f760045a2d361448d62fe1c2d1ef42a200381b7426bc3",
+    "id": "SK-12",
+    "path": ".agents/skills/resolve-issue/contract.json",
+    "title": "resolve-issue contract"
+  },
+  {
+    "depends": [
+      "AC-08",
+      "ADR-04",
+      "FR-10",
+      "RULE-03"
+    ],
+    "digest": "5d340b9134284c638fb97267c7d574e998cd94473419e4782a97fce1bd17ec08",
+    "id": "SK-13",
+    "path": ".agents/skills/request-decision/contract.json",
+    "title": "request-decision contract"
+  },
+  {
+    "depends": [
+      "AC-08",
+      "ADR-04",
+      "FR-10",
+      "RULE-03"
+    ],
+    "digest": "fb89edd7ccfb44ea48976530f45981cf7235444387f61fdcfd61d037318b84f9",
+    "id": "SK-14",
+    "path": ".agents/skills/reconcile-issues/contract.json",
+    "title": "reconcile-issues contract"
+  },
+  {
+    "depends": [
+      "AC-08",
+      "ADR-04",
+      "FR-10",
+      "RULE-03"
+    ],
+    "digest": "45a4dac1e7c0e045a27d9b4e34b62ecd8ff9a09b9dc303baf55f0596b12d65a2",
+    "id": "SK-15",
+    "path": ".agents/skills/prepare-pull-request/contract.json",
+    "title": "prepare-pull-request contract"
   }
 ]

@@ -1,0 +1,40 @@
+name: Engineering request
+description: Propose a change, report a discrepancy or request a decision.
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What needs attention?
+      options:
+        - Requirement
+        - Defect
+        - Specification gap
+        - Contradiction
+        - Decision
+        - Verification failure
+        - Architecture violation
+        - Technical debt
+        - Target change
+        - Research
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What should change or be decided?
+      description: Separate intended behaviour from observations. Exclude secrets and private data.
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Artifact IDs and affected targets
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproducer or distinguishing example
+      description: Include expected and actual outcomes, relevant revision and available evidence.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How could we verify a resolution?

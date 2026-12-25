@@ -1,0 +1,28 @@
+{
+  "id": "SK-11",
+  "name": "triage-issue",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-10",
+    "ADR-04",
+    "AC-08"
+  ],
+  "inputs": [
+    "issue URL",
+    "current requirements"
+  ],
+  "outputs": [
+    "proposed obligation",
+    "impact paths"
+  ],
+  "validators": [
+    "existing bindings",
+    "reproducer"
+  ],
+  "preserves": [
+    "accepted intent",
+    "independent evidence",
+    "unrelated work"
+  ]
+}

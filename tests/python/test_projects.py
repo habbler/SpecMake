@@ -57,3 +57,33 @@ class Projects(unittest.TestCase):
         with (self.root / "specmake.toml").open("a") as out:
             out.write('SRC-01 = "../outside.py"\n')
         self.cli("index", status=2)
+
+    def test_tracker_round_trip(self):
+        import json
+        self.cli("init")
+        with (self.root / "specmake.toml").open("a") as out:
+            out.write('[github]\nrepository = "org/example"\n')
+        (self.area / "specifications/a.md").write_text("## BR-01 Intent\n## ADR-01 Outcome\n")
+        folder = self.area / "metadata/obligations"
+        folder.mkdir()
+        record = dict(title="Balance", kind="decision", escalate=True,
+                      cases={"boundary": "One cent"}, question="Allow tolerance?",
+                      links={"questions": ["BR-01"]}, targets=["python"])
+        path = folder / "OBL-01.json"
+        path.write_text(json.dumps(record))
+        draft = json.loads(self.cli("github", "preview"))
+        self.assertIn("specmake:OBL-01", draft["body"])
+        snap = self.root / "sample.json"
+        snap.write_text(json.dumps(dict(repository="org/example", issues=[
+            dict(number=4, state="closed", body=draft["body"])])))
+        command = ("github", "reconcile", "--snapshot", str(snap))
+        self.assertIn("review-binding", self.cli(*command))
+        (self.area / "metadata/github.json").write_text('{"OBL-01":4}')
+        self.assertIn("closed-unresolved", self.cli(*command))
+        self.assertIn("org/example#4", self.cli("issues", "BR-01"))
+        self.assertIn("OBL-01 -> BR-01", self.cli("impact", "github:4"))
+        self.assertFalse(self.cli("unresolved", "--target", "unrelated"))
+        record.update(json.loads(self.cli("resolution", "OBL-01", "ADR-01")))
+        path.write_text(json.dumps(record))
+        self.assertFalse(self.cli("unresolved"))
+        self.assertIn("linked", self.cli(*command))

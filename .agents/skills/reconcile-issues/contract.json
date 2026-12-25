@@ -1,0 +1,28 @@
+{
+  "id": "SK-14",
+  "name": "reconcile-issues",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-10",
+    "ADR-04",
+    "AC-08"
+  ],
+  "inputs": [
+    "Git bindings",
+    "tracker snapshot"
+  ],
+  "outputs": [
+    "reconciliation report",
+    "proposed binding corrections"
+  ],
+  "validators": [
+    "repository identity",
+    "marker uniqueness"
+  ],
+  "preserves": [
+    "accepted intent",
+    "independent evidence",
+    "unrelated work"
+  ]
+}

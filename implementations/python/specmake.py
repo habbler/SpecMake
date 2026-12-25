@@ -9,10 +9,10 @@ import re
 import sqlite3
 
 if __package__:
-    from . import project
+    from . import project, obligations, github_issues
     from .handbook import render_site
 else:
-    import project
+    import project, obligations, github_issues
     from handbook import render_site
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,7 +84,7 @@ def workflows(root, links, texts=None):
                      instructions, 0, len(instructions))
 
 
-def index(root, texts=None):
+def index(root, texts=None, interventions=None):
     root = root.resolve()
     cfg, area = project.config(root)
     cache = project.local(area, ".build")
@@ -122,8 +122,19 @@ def index(root, texts=None):
             db.execute("CREATE TABLE trace(consumer, producer, PRIMARY KEY(consumer,producer))")
             db.executemany("INSERT INTO trace VALUES (?,?)",
                            [(k, v) for k, vs in links.items() for v in vs])
-            return [dict(id=k, title=t, path=p, digest=h, depends=sorted(links.get(k, [])))
+            result = [dict(id=k, title=t, path=p, digest=h, depends=sorted(links.get(k, [])))
                     for k, t, p, h in rows]
+            groups = obligations.load(area, result)
+            repo, bindings = github_issues.settings(cfg, area, groups)
+            db.execute("DROP TABLE IF EXISTS obligation")
+            db.execute("CREATE TABLE obligation(id TEXT PRIMARY KEY, state, details, external)")
+            db.executemany("INSERT INTO obligation VALUES (?,?,?,?)",
+                           [(k, g["state"], json.dumps(g, sort_keys=True),
+                             f"{repo}#{bindings[k]}" if k in bindings else None)
+                            for k, g in groups.items()])
+            if interventions is not None:
+                interventions.update(groups)
+            return result
     finally:
         db.close()
 
@@ -184,6 +195,17 @@ def main():
         commands.add_parser(name)
     for name in ("impact", "explain"):
         commands.add_parser(name).add_argument("artifact")
+    resolution = commands.add_parser("resolution")
+    resolution.add_argument("group")
+    resolution.add_argument("evidence", nargs="+")
+    commands.add_parser("unresolved").add_argument("--target")
+    commands.add_parser("issues").add_argument("artifact", nargs="?")
+    ops = commands.add_parser("github").add_subparsers(dest="operation", required=True)
+    ops.add_parser("preview")
+    ops.add_parser("reconcile").add_argument("--snapshot", type=Path)
+    publish = ops.add_parser("publish")
+    publish.add_argument("group")
+    publish.add_argument("--repo", required=True)
     args = parser.parse_args()
     root = args.project.resolve()
     try:
@@ -194,12 +216,48 @@ def main():
         if args.command == "discover":
             project.discover(root)
             return 0
-        if args.command in ("index", "impact", "explain"):
-            rows = index(root)
+        if args.command in ("index", "impact", "explain", "issues", "unresolved", "resolution", "github"):
+            groups = {}
+            rows = index(root, interventions=groups)
+            cfg, area = project.config(root)
+            repo, bindings = github_issues.settings(cfg, area, groups)
+            if args.command == "resolution":
+                receipt = obligations.receipt(groups[args.group], rows, args.evidence)
+                print(json.dumps({"resolution": receipt}, indent=2))
+                return 0
+            if args.command == "github":
+                return github_issues.run(args, repo, bindings, groups, rows)
             if args.command == "index":
-                print(len(rows), "artifacts indexed")
+                print(len(rows), "artifacts indexed,", len(groups), "obligations")
+                return 0
+            graph = rows + list(groups.values())
+            aliases = {f"github:{n}": k for k, n in bindings.items()}
+            key = getattr(args, "artifact", None)
+            key = aliases.get(key, key)
+            if args.command in ("issues", "unresolved"):
+                reachable = {p[-1] for p in project.trace(graph, key, True)} if key else None
+                for k, g in groups.items():
+                    if reachable is not None and k not in reachable:
+                        continue
+                    if args.command == "unresolved":
+                        if g["state"] == "resolved":
+                            continue
+                        if args.target and g["targets"] and args.target not in g["targets"]:
+                            continue
+                    print(k, g["state"], f"{repo}#{bindings[k]}" if k in bindings else "-", g["title"])
+                return 0
+            reverse = args.command == "impact"
+            if reverse and key in groups:
+                paths = {}
+                for ref in groups[key]["depends"]:
+                    for route in project.trace(graph, ref, True):
+                        end = route[-1]
+                        if key not in route and (end not in paths or len(route) < len(paths[end])):
+                            paths[end] = route
+                for route in sorted(paths.values(), key=lambda p: (len(p), p)):
+                    print(" -> ".join([key] + route))
             else:
-                for route in project.trace(rows, args.artifact, args.command == "impact"):
+                for route in project.trace(graph, key, reverse):
                     print(" -> ".join(route))
             return 0
         changes = plan(root)

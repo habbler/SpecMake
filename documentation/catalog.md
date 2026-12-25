@@ -11,9 +11,11 @@ Generated from identified sections. Edit the sources.
 | AC-05 | [Bootstrap reports](../tests/abstract/acceptance.md) | BR-04, FR-08 |
 | AC-06 | [Public handbook](../tests/abstract/acceptance.md) | RULE-04 |
 | AC-07 | [Independent projects](../tests/abstract/acceptance.md) | FR-09 |
+| AC-08 | [Issue reconciliation](../tests/abstract/acceptance.md) | ADR-04, FR-10 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
+| ADR-04 | [Separate engineering state from tracker state](../architecture/decisions/authority.md) | FR-10 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -35,6 +37,7 @@ Generated from identified sections. Edit the sources.
 | FR-07 | [Recover across revisions](../specifications/functional/system.md) | BR-03 |
 | FR-08 | [Report and review](../specifications/functional/system.md) | BR-01, BR-04 |
 | FR-09 | [Adopt a project without moving its sources](../specifications/functional/system.md) | BR-03, BR-04 |
+| FR-10 | [Track unresolved engineering obligations](../specifications/functional/system.md) | FR-06, FR-07, FR-08 |
 | PROC-01 | [specify](../.agents/skills/specify/SKILL.md) | SK-01 |
 | PROC-02 | [formalize](../.agents/skills/formalize/SKILL.md) | SK-02 |
 | PROC-03 | [impact-analysis](../.agents/skills/impact-analysis/SKILL.md) | SK-03 |
@@ -45,6 +48,11 @@ Generated from identified sections. Edit the sources.
 | PROC-08 | [manage-target](../.agents/skills/manage-target/SKILL.md) | SK-08 |
 | PROC-09 | [architecture-review](../.agents/skills/architecture-review/SKILL.md) | SK-09 |
 | PROC-10 | [maintain-traceability](../.agents/skills/maintain-traceability/SKILL.md) | SK-10 |
+| PROC-11 | [triage-issue](../.agents/skills/triage-issue/SKILL.md) | SK-11 |
+| PROC-12 | [resolve-issue](../.agents/skills/resolve-issue/SKILL.md) | SK-12 |
+| PROC-13 | [request-decision](../.agents/skills/request-decision/SKILL.md) | SK-13 |
+| PROC-14 | [reconcile-issues](../.agents/skills/reconcile-issues/SKILL.md) | SK-14 |
+| PROC-15 | [prepare-pull-request](../.agents/skills/prepare-pull-request/SKILL.md) | SK-15 |
 | RULE-01 | [Independent evidence](../rules/validators/evidence.md) | FR-06 |
 | RULE-02 | [From intent to patches](../rules/transformations/refinement.md) | FR-04 |
 | RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
@@ -59,3 +67,8 @@ Generated from identified sections. Edit the sources.
 | SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, ARCH-03, FR-05, RULE-03, RULE-04 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, FM-03, RULE-03 |
 | SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FR-01, RULE-03 |
+| SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
+| SK-12 | [resolve-issue contract](../.agents/skills/resolve-issue/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
+| SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
+| SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
+| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |

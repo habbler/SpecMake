@@ -1,0 +1,28 @@
+{
+  "id": "SK-12",
+  "name": "resolve-issue",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FR-10",
+    "ADR-04",
+    "AC-08"
+  ],
+  "inputs": [
+    "bound issue",
+    "accepted decision"
+  ],
+  "outputs": [
+    "proposed patch",
+    "resolution receipt"
+  ],
+  "validators": [
+    "acceptance cases",
+    "evidence freshness"
+  ],
+  "preserves": [
+    "accepted intent",
+    "independent evidence",
+    "unrelated work"
+  ]
+}
