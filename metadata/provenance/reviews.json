@@ -1,78 +1,78 @@
 {
   "FR-04": {
-    "inputs": "7fd32b39a74118a7549e57cfb933c72a0383ab67c23c7cac5a7f0c42a9b607aa",
-    "reason": "The posting fixture requires a data edit and a hard-coded comparison change. Omission checks reject an unnecessary third file. Timeouts and concurrent edits prevent application."
+    "inputs": "382245a6d6755e60fcd65f49314d3741a7d30682ea1d5efc3c6001441b7ec896",
+    "reason": "The omission, timeout and concurrent-edit checks still require an independently validated replacement. The blocker display leaves the repair guard unchanged."
   },
   "FR-05": {
-    "inputs": "b42ffca7d2bff298f483ba6b687ac5d4f7b7742be4077c4de216ccbec5fad21e",
-    "reason": "The persistence override preserves the shared domain output. Incompatible dimensions and duplicate paths fail. Retiring owners preserves shared and hand-edited files, and generation covers a new adapter."
+    "inputs": "246106da022f26d38f88c80718a406f3361b890f68cc0c3b2d50ee8b3c66e4a4",
+    "reason": "Shared output survival and collision rejection still pass, including the persistence override and retirement cases for issue 7."
   },
   "FR-07": {
-    "inputs": "85474c6398f7bc0af152619ab6ab258e4ac43604509b36648849d3aadfcb5df9",
-    "reason": "Revision, conflict and recovery tests still reconstruct the graph and obligations after cache loss. Repair does not rely on cached checkout evidence."
+    "inputs": "438bbb68b53bc2b079618b09ede713400cbe44292634392cb2341572a91d22a0",
+    "reason": "The shallow clone matches the resolved merge fixture and stale inputs stay stale after deleting SQLite. Issue 3 covers both replay and conflict detection."
   },
   "FR-09": {
-    "inputs": "8dbf634fa47512f44b939a46566bab8b7282d893aa7d9fad8df0740f7e58786c",
-    "reason": "Independent-root initialization and path checks pass. Both external workspaces accept the optional implementation manifest without source relocation."
+    "inputs": "fb87ae1991148db0c48558147af8b4262e3a8a3ffe2f6d879953fa17c4274838",
+    "reason": "New and existing roots and escape rejection remain covered. No initialization or project layout change is introduced."
   },
   "FR-10": {
-    "inputs": "9b7401300efd0888ade8dff9fc11126f000ea01e6ca1fd31d26e15de6ce98439",
-    "reason": "Offline tracker cases preserve guarded publication and reconciliation. The copied Brownfield project blocks on its three open obligations without tracker writes."
+    "inputs": "63a8073ba2b1791655065fa8fbb291cef5ef548bba88c33047c13cef2c636b29",
+    "reason": "The full nine-issue snapshot has unique bindings. Offline tests retain conflict detection, blocker propagation and guarded publication."
   },
   "FR-11": {
-    "inputs": "3259756d72c38a130e75cdefa34476e422f1cd31cd47a6b7cb1c44a5133a4a8a",
-    "reason": "Mapped evidence refresh leaves approvals pending. Stage and blocker projections agree across report views and deferral remains explicit."
+    "inputs": "573d912cc2524550b3e1a38a69738b17f58c84f1fd22c01e1633c76aae280c4d",
+    "reason": "The shared table now lists only unresolved prerequisites. The regression adds a stale transition and the current report shows only OBL-08 blocking OBL-09."
   },
   "FR-12": {
-    "inputs": "6cd0336b9a11c2c7ece885a78e4090d182a1edf4ca3437f9986b4f3a2415ceb1",
-    "reason": "Legacy review, unknown and race tests pass. Greenfield's staged one-cent correction leaves the old contract stale even after successful execution."
+    "inputs": "42df9cc5cca67c1d57a7727851739fe3cf4fcdd85bf8e1ce059f026ad7245697",
+    "reason": "The one-cent case continues to separate evidence from approval. Input changes and unavailable checks prevent promotion independently of report filtering."
   },
   "FR-13": {
-    "inputs": "8e360aa5ad496d8bda58209ba69c05453b4b1fc1bf6ddde0ab764ed8763fcffe",
-    "reason": "Mixed authored text and concurrent report edits retain protection. The shared batch also restores earlier repair writes on injected failure."
+    "inputs": "1205ab81ff59ba30515324090d4d9324a5d59610207bd2b2a6ea89e80a367d94",
+    "reason": "Report formatting changes leave mixed ownership, concurrent edits and guarded rollback behavior covered by their original assertions."
   },
   "FR-14": {
-    "inputs": "841dda224ec8180f663ce47321830b46a47286be77904e40211c6f7d775cad67",
-    "reason": "Installation tests check the seventeenth procedure and preservation of local edits. The installed package synced the repair instructions into both test copies."
+    "inputs": "f7d1a1955a06835dfe493cc34b393538057c431649ea14a81f421a2ecb835d04",
+    "reason": "The agent installation and synchronization fixtures still exercise the packaged workflows and edited local guidance. The report change leaves installation untouched."
   },
   "FR-15": {
-    "inputs": "ee586acf183fdfd32452feb9666f48d954986f91c741adc6f6998978ae44e274",
-    "reason": "The vocabulary profile continues to reject invalid candidates and allows additive kinds. Target dimensions are independently validated outside the vocabulary."
+    "inputs": "3c629965b2359ca8e323c43419bfcef5c9779c6f140f6f161756c398be1cddb2",
+    "reason": "Vocabulary validation still covers additive kinds and malformed candidates. Reconciliation makes no schema change."
   },
   "FR-16": {
-    "inputs": "581f24d1b1d0a3875bd581baed3f10e3a3752e29b5cbb7e5295445f5f8015c9c",
-    "reason": "Typed link import, round-trip and relinking still preserve legacy pairs and explicit gaps alongside the new decision and workflow dependencies."
+    "inputs": "4b4dc2f5c81fad4d05035384028dea9701bd4dfee1bd531d9d33cfa471cbad83",
+    "reason": "Import, round-trip, relinking and scope fixtures retain parallel assertions and explicit gaps. Filtering blockers does not delete engineering links."
   },
   "FR-17": {
-    "inputs": "54440abad7bfc29274f93cc77da40d35f63407957768cfc02d0b7d7bfcf12846",
-    "reason": "External identity, split lineage and UTF-8 recovery cases still detect ambiguous bindings. Repair markers grant no authority to rebind an external identity."
+    "inputs": "b0aa08b085995c06080979764e9d176d237cfcd735c5c2a5e08d4371d3655dbe",
+    "reason": "The anonymous quotation fixture covers Unicode moves, ambiguity, conflicts and missing regions. Multi-region recovery preserves the digest without the cache."
   },
   "FR-18": {
-    "inputs": "385e1f9904ac7f70605cad2f5dd2ff5648c92efe04d64702867f861d1d91d6a1",
-    "reason": "Historical and bounded scope cases continue to enforce witness and location limits. The additional repair plan reports declared closure separately."
+    "inputs": "7f90fcebeb982893118066ddb4c666021592c074b51c780191819a1ff1468223",
+    "reason": "History compares old and new observations and exposes removed assertions, orphaned links and deferred or rejected choices for issue 4."
   },
   "FR-19": {
-    "inputs": "7dbb6656c5cca4f25b3180008b4f8742d9740813b335a4311381bad64b526aa5",
-    "reason": "Branch, absence, collection and signature cases pass. The ownership manifest adds a conservative file observation without removing selector dependencies."
+    "inputs": "2fd54eb58636bab0ce58eeb84f6d63815367c2f1fd35d187e7a87fc3907279ab",
+    "reason": "Branch replacement, first collection insertion and signature-only reads still pass. These cases support the declared query scope of issue 2."
   },
   "FR-20": {
-    "inputs": "61c65b71c12f0c067aa24710f80d06ab48034590554499e0f47ba97a7ef917bd",
-    "reason": "Diamond, cache integrity, revision and conflict replays preserve cold and warm agreement. Staging rebuilds its own index outside the active cache."
+    "inputs": "8bf6b2b6eec058a4794904596685a1ec226bca195f47cc15ce086fbcd08bf60c",
+    "reason": "Replayed diamonds, revision changes and cache corruption preserve warm and cold equivalence. Report filtering leaves the underlying prerequisites intact."
   },
   "FR-21": {
-    "inputs": "44b8c6023d26bd62f4b13f93ec311e412bc4e47eaea9e04cb24ce4a25eb7b454",
-    "reason": "Static sentinel, source ranges, rebound aliases and deferred dispatch cases remain conservative. Trusted execution is confined to explicit validation commands."
+    "inputs": "30eb4a522f36e808196068ab19be4a16cd1eb82601084e41471df13ad361d452",
+    "reason": "Static Python coverage continues to distinguish rebinding, parameter shadowing and deferred dispatch without executing target modules."
   },
   "FR-23": {
-    "inputs": "beeed7a4337fb62672b7729628743fa68b8de8de30c2ef71bf941810bb1d886b",
-    "reason": "Revalidation retains equal observations and replaces active branches. Disagreement, weakened oracle, unsupported cycle and unknown cases still prevent unwarranted eligibility."
+    "inputs": "bde3f685f5817c6ca31f5ca3607598c5d62de237a02bda07f6b96abacda5f5bc",
+    "reason": "Independent boundary cases expose a shared wrong answer. A weaker checker cannot reuse old approval. Unknown results and circular support still block eligibility."
   },
   "FR-24": {
-    "inputs": "3b0ec8446dc01740f7db6573fb1978976ea1cd8ba97f9905dee9ebd1a2afeb23",
-    "reason": "AC-22 fails at 99, rejects checker removal, protects marked text, blocks stale and unavailable attempts and yields no second writes. Rollback is best effort for trusted local proposals."
+    "inputs": "0785ececf763fb743a55a71311606fe2884c27938cdcccffe93c91c802afb85d",
+    "reason": "The protected posting example requires both files and yields an empty second plan. Failed checks, obsolete previews and write failures preserve the accepted work."
   },
   "FR-25": {
-    "inputs": "005d9a4cc61c038edbe250169451b62b97de551a2c62b66acd0e32886700e9de",
-    "reason": "Scoped exploration remains read-only. Revision, proposal and open-decision tests preserve evidence limits alongside the separately installed repair procedure."
+    "inputs": "c2b28de855deba742314a08bb3082f102a1b36f1407b78582b9a2d74603c979e",
+    "reason": "Scoped evidence and open decisions remain accessible to read-only queries. The report change preserves the underlying obligation data."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "inputs": "bbd15b03cdb95330cb397c6c68bc450d3be6a13dd4b85d1123ce05780bec94ee",
+  "inputs": "b02546230b9bf871a6d0049458e9b2438c814dcecaf472459cf10d57bcb7e437",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -39,6 +39,7 @@
     "test_controlled.Controlled.test_unavailable",
     "test_controlled.Controlled.test_unnecessary",
     "test_development.Development.test_acceptance_and_mapping",
+    "test_development.Development.test_active_blockers",
     "test_development.Development.test_blocker",
     "test_development.Development.test_deferred",
     "test_development.Development.test_missing",

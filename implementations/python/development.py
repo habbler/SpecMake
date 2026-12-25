@@ -187,7 +187,8 @@ def tables(data):
     for closed in [False, True]:
         yield ("Resolved work" if closed else "Outstanding work"), [
             "ID", "Obligation", "State", "Blocked by", "Issue"], [
-            [k, g["title"], g["state"], " ".join(g["blocked_by"]),
+            [k, g["title"], g["state"], " ".join(b for b in g["blocked_by"]
+                                                if data["work"][b]["state"] != "resolved"),
              f"#{data['bindings'][k]}" if k in data["bindings"] else "internal"]
             for k, g in data["work"].items() if (g["state"] == "resolved") == closed]
     yield "Decisions needed", ["Work", "Question"], list(data["decisions"].items())

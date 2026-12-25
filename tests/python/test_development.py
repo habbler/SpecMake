@@ -74,6 +74,24 @@ class Development(unittest.TestCase):
             self.assertIn("verified", view)
             self.assertIn("Balanced", view)
 
+    def test_active_blockers(self):
+        data = self.assess()
+        data["work"] = {
+            "OBL-01": dict(title="Done", state="resolved", blocked_by=[]),
+            "OBL-02": dict(title="Ready", state="open", blocked_by=["OBL-01"]),
+            "OBL-03": dict(title="Waiting", state="blocked", blocked_by=["OBL-01", "OBL-02"]),
+        }
+
+        def blockers():
+            rows = next(rows for title, _, rows in development.tables(data)
+                        if title == "Outstanding work")
+            return {row[0]: row[3] for row in rows}
+
+        self.assertEqual(blockers(), {"OBL-02": "", "OBL-03": "OBL-02"})
+        data["work"]["OBL-01"]["state"] = "stale"
+        data["work"]["OBL-02"]["state"] = "blocked"
+        self.assertEqual(blockers()["OBL-03"], "OBL-01 OBL-02")
+
     def test_stale(self):
         self.test.write_text("raise Exception")
         self.assertEqual(self.assess()["suite"], "stale")

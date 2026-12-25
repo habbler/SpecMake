@@ -15,7 +15,7 @@
     }
   },
   "github-pages": {
-    "sha256": "1b42800516945911686a0f859cb7f045e5aa83a95ca7a24481009d6d1e6288c6",
+    "sha256": "912d8e80b0c06eb9488f866429f7b99f786c20a0dcb42d21af5adb22a6a9a2ac",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -30,7 +30,7 @@
     }
   },
   "status": {
-    "sha256": "2521b95b3c11ac5ceb6516503cdfaa457cef339c43e8a460637bc74ed30dbffc",
+    "sha256": "cda25a7c4304bcf61f0de6825e7f422426bc4a1d3a10a554ba717f6e14205881",
     "target": {
       "format": "development",
       "output": "status.md"
