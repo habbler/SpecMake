@@ -232,3 +232,25 @@ class Adoption(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inputs changed"):
             verification.verify(self.root, specmake.index)
         self.assertEqual(self.state(), "missing")
+
+    def test_receipt_consistency(self):
+        self.assertEqual(self.cli("verify"), 0)
+        _, path, _, saved = verification.inspect(self.root, specmake.index(self.root))
+        for code in (1, False, None, 0.0, "0"):
+            with self.subTest(code=code):
+                saved["unit"]["exit_code"] = code
+                path.write_text(json.dumps(saved))
+                self.assertEqual(self.state(), "unknown")
+        del saved["unit"]["exit_code"]
+        path.write_text(json.dumps(saved))
+        self.assertEqual(self.state(), "unknown")
+        self.assertEqual(self.cli("verify", "--affected"), 0)
+        self.assertEqual(self.state(), "passed")
+        self.assertEqual(json.loads(path.read_text())["unit"]["exit_code"], 0)
+
+    def test_validator_version(self):
+        with self.config.open("a") as out:
+            out.write('version="1"\n')
+        self.assertEqual(self.cli("verify"), 0)
+        self.config.write_text(self.config.read_text().replace('version="1"', 'version="2"'))
+        self.assertEqual(self.state(), "stale")

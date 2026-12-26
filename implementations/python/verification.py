@@ -6,10 +6,10 @@ import subprocess
 import sys
 
 if __package__:
-    from . import records, revalidation, comparison
+    from . import receipts, records, revalidation, comparison
     from . import project, outputs
 else:
-    import records, revalidation, comparison
+    import receipts, records, revalidation, comparison
     import project, outputs
 
 
@@ -85,7 +85,7 @@ def inspect(root, rows):
             if not receipt
             else "stale"
             if receipt.get("inputs") != fingerprint
-            else receipt.get("result", "unknown")
+            else receipts.decide("command", receipt.get("result"), receipt.get("exit_code")).state
         )
         checks[name] = dict(
             state=state,

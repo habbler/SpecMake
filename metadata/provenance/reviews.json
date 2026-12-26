@@ -1,86 +1,86 @@
 {
   "FR-04": {
-    "inputs": "b348e0ddc610b8242976e15e4154e165053b6403af888e1a2957624149ba48bc",
-    "reason": "The guides require an isolated failing control. Replacement, obsolete proposal and rollback checks still exercise the unchanged repair gate."
+    "inputs": "7ba38936d73d0ee92d5f3a5f9df147b86bb78568b5a5e8ad04e25a2317719a31",
+    "reason": "The posting, obsolete preview, rollback and unavailable-check controls pass with the stricter receipt classification."
   },
   "FR-05": {
-    "inputs": "27183b6367813000fca3e85e478a1cbfee9718fc755ca74a453e00869952a0f1",
-    "reason": "The guides share one packaged source per procedure. Target, conflict and owner fixtures still protect the existing ownership behavior."
+    "inputs": "0755e3ce702ba60978913b35d66c9095f032e5a8ac83db9a6aaf3e1bece56ebe",
+    "reason": "Target conflict, ownership release and generation remain covered. This change adds no implementation owner or destination."
   },
   "FR-06": {
-    "inputs": "ba9c9cec2d456f8210f33324c68ef4bd2db00752a5231618a1ace8afb732aebe",
-    "reason": "The new instructions distinguish sampled cases, independent reference results and proof. The shared-error, scope and inconclusive cases retain their independent expectations."
+    "inputs": "f018eba0030b0961138ce724d5396ff33414ecf971dbc76636a23d4d4fc24934",
+    "reason": "The comparison and oracle cases still pass. Semantic failure still needs exit 1 and a witness. Inconsistent results cannot pass."
   },
   "FR-07": {
-    "inputs": "00723642753d24199e0de71c171a1f01003f6de03e6105a9daea8475b741ddb2",
-    "reason": "The changed workflow inputs are versioned. Recovery, conflict and multi-region tests still check the original reconstruction rules."
+    "inputs": "3b3e69b3e89e360f4e90f2bf1ad57aeb1d70d479be92b62c76716c8b7f4989d3",
+    "reason": "Recovery, revision conflict and receipt cases remain green. No changes to the persisted obligation format."
   },
   "FR-09": {
-    "inputs": "6ae1e98cb393330dacf4d8ccfb28ee63c249d6cd6d86f03b6420217bccf4397d",
-    "reason": "A prior package initialized an existing project. Upgrading its skill pack retained AGENTS.md. New installs and escape checks pass."
+    "inputs": "c380ab0eb531107b67a6b720440809717732ab0540d50620dcfbb35f59fa539b",
+    "reason": "Fresh and existing adoption and path escape controls pass. Existing commands retain ordinary nonzero exit semantics."
   },
   "FR-10": {
-    "inputs": "933346615213cbd78d63d8956b6b47379cd10257de57a975e3d1177901275211",
-    "reason": "The read-only architecture procedure grants no tracker authority. Publication, reconciliation, blockers and round-trip cases remain intact."
+    "inputs": "374a42aef976c175b05619b25c14f307deacfe7ebd966568ca6842ca765808c7",
+    "reason": "Offline tracker reconciliation, blockers and publish-once cases pass. The change performs no tracker writes."
   },
   "FR-11": {
-    "inputs": "ab97431f1a40154b9f18c5ba5b81d28f5905f2de2eaaaec0a966f606247b805b",
-    "reason": "The shared development assessment reports stale decisions separately after refreshing tests. All three views and the missing-mapping case remain covered."
+    "inputs": "b21dfd09392b8d2e6aa36d458494f8a6434d39c5fe9c6d46eaeeaa6f9b131de8",
+    "reason": "The mapping and stale review controls pass. The new FR-27 evidence is explicitly in progress and does not promote the requirement."
   },
   "FR-12": {
-    "inputs": "23188bcdbf04c27c37f85a121d2838e2e1118c0fae0ffacc5de770da6b27db8f",
-    "reason": "Changed guide files enter the test fingerprint. A fresh run left all prior reviews stale. Input races and the one-cent change are still distinguished."
+    "inputs": "6215c14c1099618b29f63728238e5846f25e951cffb5de5f3908c4c70284d432",
+    "reason": "The one-cent, upstream, input race and unknown controls pass. The new contradictory receipt test also demonstrates rerun instead of reuse."
   },
   "FR-13": {
-    "inputs": "a6fdb6e6200caf825b52af94b4b26e2919329d88d17b6b3d911d968116e4a24b",
-    "reason": "Updates retain the guarded batch and receipt checks. A local edit to the design guide was detected and preserved alongside the mixed and concurrent write cases."
+    "inputs": "5a4dce7fe4601f169fb955304d6cec9abed54e4ed8aefb680be3949bf0469ece",
+    "reason": "Concurrent edits, protected mixed sections and rollback remain covered. Receipt updates still use the existing batch writer."
   },
   "FR-14": {
-    "inputs": "20b6aad92f29d41d01b9a356925f7283bc5dd445d3b6b6d956f472dd5dee1d31",
-    "reason": "AC-12 passed with a clean wheel in generic, Python, Haskell and ABAP projects and an upgrade from the previous pack. The five bodies match their reviewed sources. Profile changes and local edits were checked. This covers distribution only."
+    "inputs": "bcdf4e17f86816d2df2deb11487a6231af9b8147ee5643a7cb1f480c3e096ba6",
+    "reason": "Pack installation and sync controls pass. The new module adds no runtime package or workflow dependency."
   },
   "FR-15": {
-    "inputs": "6542fd8a573c829c16e1a1139e8c79e269f2818590a83a2fc347b60ff199c4b9",
-    "reason": "The guides use existing relation kinds. The extension acceptance and malformed vocabulary tests still address the same contract."
+    "inputs": "8e32befa9999908246caec5a7c36fdcfb99ffd2617a5f965548891ffd1d3f118",
+    "reason": "Profile validation remains green with the new declaration and test edges. No vocabulary changes."
   },
   "FR-16": {
-    "inputs": "769ccac265b334b04310eec741c144caa6bf89b3f86c46a5b964187d9badef60",
-    "reason": "The updated procedure contracts retain their IDs and typed graph round trips. No provenance or disposition logic changed."
+    "inputs": "9894382be0bc82181623a0fbed85ffea22efaf9397b1ea3522194ec0d41eddc3",
+    "reason": "Roundtrip and scope controls pass. The reviewed additions preserve existing relation identities and targets."
   },
   "FR-17": {
-    "inputs": "82d557d6ef371478c5a2785e487580b36445d9af03afdde852fe054411215693",
-    "reason": "Source anchors still resolve after the test edits. Existing ambiguous, lineage and recovery fixtures passed without relaxed matching."
+    "inputs": "69b8e9956252b7acb09cc923c595e11badf3bbfcdba5d5ca56119504d14d1108",
+    "reason": "External anchor, recovery and lineage cases pass. New declaration anchors resolve against the exact Python definitions."
   },
   "FR-18": {
-    "inputs": "4492bc9571695bcd9142cb1f633c511f7be37699f1a4b011490fc5760570fb45",
-    "reason": "Procedure prerequisites remain queryable. Revision, scope and location witnesses are still checked by the existing cases."
+    "inputs": "8a02418a57e988885d0312aecd997382b2c986c38ea869a1dfeb6a9e897d5c89",
+    "reason": "History, scope and location queries pass with the additional declaration and requirement links."
   },
   "FR-19": {
-    "inputs": "fa7f876e802719c8f6a726479dd0541258290d629485a692f1e51fe57965a744",
-    "reason": "The workflow installer reads guide files explicitly. Branch switching, collection membership and signature selection tests remain unchanged."
+    "inputs": "85a07e6dff3247f083efcec98cd4d94b549723b2c464a87dc6dfdda3674f3ff2",
+    "reason": "The active branch, collection and property cases pass. The stored verdict decision does not change observation selection."
   },
   "FR-20": {
-    "inputs": "7ae14e5bd32353c9534b806c895a3cdf09a2fcfa72d52257bd81cf12252d2033",
-    "reason": "The updated graph passed the report audit. Warm and cold indexing, diamond and revision recovery checks still apply."
+    "inputs": "59130141cbc411c8fe36200f1dff7898ca5f30a7c3e9097254224ab593ebc02a",
+    "reason": "Diamond propagation, integrity, conflict and warm versus cold checks remain green. No cache format changed."
   },
   "FR-21": {
-    "inputs": "01391aa3aa74d0f4a7339d5c9f556909cbddf9c3b139743716c605cf849ceb02",
-    "reason": "Packaging Markdown introduces no new Python inference rules. Static analysis, shadowing, scope and recovery cases passed unchanged."
+    "inputs": "1758899d37d80215d08204f25ebb5a29104eb542476bbc91492487ce433ca73f",
+    "reason": "Scope, rebinding, parse recovery and span tests pass. Both added Python files appear in the coverage inventory."
   },
   "FR-23": {
-    "inputs": "c683132aaeb4f1c44520c3006014f3e55b953a61021db6b5093ccb4aafaa000e",
-    "reason": "Missing checks and solver timeouts are described as unknown. The existing oracle, support, branch switch and assurance cases still exercise these distinctions."
+    "inputs": "755f4cea9dd6d9f303f07b247e8ec76de54f50df0e2dacd5e7c37094e832e685",
+    "reason": "Claim tests reject Boolean zero and equal disagreement witnesses. The existing switch, support, timeout and oracle controls pass."
   },
   "FR-24": {
-    "inputs": "8eb778bd10f38d8fd07ae9275db42b2855a2147e92e734cc2d90beba9c25dd9c",
-    "reason": "The new generation procedure confines mutations to disposable fixtures. Protected files, blockers, stale proposals and rollback checks pass."
+    "inputs": "6add37d485a0a84a546ea25e0580ecc6b3a7e05fb069b994778d2c9730da7a05",
+    "reason": "Posting, stale previews, blocked work, unavailable checks and rollback pass with shared exit classification."
   },
   "FR-25": {
-    "inputs": "f2e02466a5abf78329c6bb2a3c1ce0abc933303e1728c9b39587f1c08784a89e",
-    "reason": "The exploration procedure retains its own body and read-only rules. Sync still preserves an edited exploration guide. Revision and bounded witness tests pass."
+    "inputs": "23bfa1daed215474e1612bfcc3c0acbd80db9be5daf5ddd89ed3b4a6547eebdc",
+    "reason": "The proposal, receipt and scoped witness tests pass. The read-only workflow still distinguishes pending decisions."
   },
   "FR-26": {
-    "inputs": "f3b9533f7fd9d8e908b18a0b8e165a15da2ab9dc9ca846472dff61899775e847",
-    "reason": "The changed adoption test resolves to its original declaration. Coverage, binding audit, verification links and the isolated stale-approval drill passed."
+    "inputs": "c979223d0241c80a83d1df308fcca35bb6d9b5702ce32b7ee5956e5c10dcfef6",
+    "reason": "The audit resolves 102 of 180 functions. Both validators and the independent repair drill pass. All 123 tests ran and the five new tests have reviewed links."
   }
 }

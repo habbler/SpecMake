@@ -145,6 +145,11 @@ def trial(archive, case, timeout, checks):
             files.extractall(copy)
         if case != "control":
             module, old, new = FAULTS[case]
+            # E6 moved from the semantic adapter to the shared verdict predicate.
+            if case == "E6" and (copy / "implementations/python/receipts.py").exists():
+                module = "receipts"
+                old = "if type(exit_code) is not int:"
+                new = "if not isinstance(exit_code, int):"
             file = copy / "implementations/python" / (module + ".py")
             source = file.read_text("utf8")
             if source.count(old) != 1:

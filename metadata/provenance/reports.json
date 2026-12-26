@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "af6198bc8d52f7527ba06d0e2831bcd89a164cb904def1caf7b92f6ba5380259",
+    "sha256": "d373732e32b8aa36ec7cece5492afce230bb08ba9bc03958883d8b2d44548fd2",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -29,6 +29,7 @@
         "implementations/python/python_bindings.py",
         "implementations/python/python_facts.py",
         "implementations/python/reads.py",
+        "implementations/python/receipts.py",
         "implementations/python/records.py",
         "implementations/python/regions.py",
         "implementations/python/repair.py",
@@ -49,6 +50,7 @@
         "tests/python/test_projects.py",
         "tests/python/test_python_provider.py",
         "tests/python/test_queries.py",
+        "tests/python/test_receipts.py",
         "tests/python/test_revalidation.py",
         "tests/python/test_selfhost.py",
         "tests/python/test_semantic.py",
@@ -67,7 +69,7 @@
     }
   },
   "github-pages": {
-    "sha256": "408dbec116aaad46d863fe01246aa9a62b07b4178a186d6ce0be3430920d206d",
+    "sha256": "cc20b78a9c6b131344ef0e21d2190023b7110af6364cb62efc0021a3bf23811b",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -82,7 +84,7 @@
     }
   },
   "status": {
-    "sha256": "374a816024f617a3f8457f9d726101e55f32ade88175699fb74c04c16b659044",
+    "sha256": "42f969258f3e35dfe206d50522b8105f30cf35d0046ba36671796af7ca0d8859",
     "target": {
       "format": "development",
       "output": "status.md"

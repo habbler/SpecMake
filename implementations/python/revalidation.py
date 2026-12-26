@@ -5,12 +5,12 @@ import json
 import sys
 
 if __package__:
-    from . import observations, reads
+    from . import receipts, observations, reads
     from .incremental import canonical
     from .outputs import sha
     from .vocabulary import check, name
 else:
-    import observations, reads
+    import receipts, observations, reads
     from incremental import canonical
     from outputs import sha
     from vocabulary import check, name
@@ -218,9 +218,7 @@ def receipt_state(c, receipt):
         or not c["values"].keys() <= receipt["active"].keys()
     ):
         return "unknown"
-    if type(receipt.get("exit_code")) is not int:
-        return "unknown"
-    verdict = receipt.get("result")
+    verdict = receipts.decide("claim", receipt.get("result"), receipt.get("exit_code")).state
     if "comparison" in c:
         summary = receipt.get("comparison")
         if (
@@ -242,9 +240,7 @@ def receipt_state(c, receipt):
             return "unknown"
     if verdict == "failed" and not isinstance(receipt.get("witness"), dict):
         return "unknown"
-    if (verdict, receipt.get("exit_code")) in (("passed", 0), ("failed", 1)):
-        return verdict
-    return "unknown"
+    return verdict
 
 
 def blocked(c, checks):

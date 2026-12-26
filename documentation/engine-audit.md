@@ -4,6 +4,23 @@
 
 This is the 11.1 audit of the [Python engine at 5b046e3](https://github.com/habbler/SpecMake/tree/5b046e3dcd91f771f2c831bb35aec263f4d5eff5/implementations/python). Line numbers below refer to that revision. [FR-27](../specifications/functional/engine-correctness.md) and [FM-11](../specifications/formal/engine-correctness.md) describe the proposed destination. The audit records current behavior. It does not settle the requirement or OBL-17.
 
+## Follow-up · first typed decision
+
+The original counterexample below is fixed. With the new engine its output is `passed unknown 0 0`. The current inconsistent receipt is ineligible for reuse and the successful rerun replaces it. The original observation and fault table remain pinned to the baseline.
+
+[receipts.decide](../implementations/python/receipts.py) owns the shared verdict rule. The protocol is a literal type. External result and exit code enter as objects and undergo exact runtime checks. The immutable decision includes the state and a reason. The adapters project the state into the existing API. They still own freshness, active reads, witness structure, comparison details and writes. The reason is internal. These checks do not authenticate stored evidence.
+
+Strict checking covered this module only, using development-only mypy 2.5.0 with the Python 3.10 target. Run from the repository root with mypy installed. The second command must fail with an argument type diagnostic.
+
+```sh
+python3 -m mypy --strict --python-version 3.10 implementations/python/receipts.py
+python3 -m mypy --strict --python-version 3.10 -c 'from implementations.python.receipts import decide; decide("other", "passed", 0)'
+```
+
+[Adoption tests](../tests/python/test_adoption.py) cover missing codes, contradictions, rerun and validator version changes. [Receipt tests](../tests/python/test_receipts.py) distinguish command failure from semantic disagreement, check Boolean exit codes and reject equal expected and actual values from a live checker. The repeated-decision check guards file opens and subprocess execution only. This leaves broader effect checks and generated histories open.
+
+In fresh copies the focused tests detected E4 (validator_version), E6 (claim_receipt and decisions) and E7 (equal_witness). All three escaped the original checks. E6 now changes the integer check in receipts.decide. The replay tool retains the old location for the pinned baseline. This was a targeted recheck, not a new 19-fault measurement.
+
 ## First finding worth reproducing
 
 An ordinary command validator can report **passed** with a recorded exit code of **1**. I reproduced this on the unmodified engine with a disposable adoption project. I changed only the stored exit code after a successful run. Inspection still returned passed. Running `verify --affected` returned success and left the 1 in place. This demonstrates acceptance of inconsistent stored evidence. It does not show that a newly executed failing command earns a pass.
