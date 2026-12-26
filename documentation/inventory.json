@@ -216,7 +216,7 @@
       "INV-10",
       "INV-11"
     ],
-    "digest": "a6399a4204b4f14ede2ff79e53ccd15416cd04fcd1baf71c1f7f70d0834cf897",
+    "digest": "504adf71ebcd479d13886d355a41ef414c5a484d97699ae637e73b4bb13beba8",
     "id": "AC-22",
     "path": "tests/abstract/semantic-index.md",
     "title": "Protected repair"

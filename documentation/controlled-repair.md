@@ -47,6 +47,14 @@ Commit accepted files and the workspace's metadata/provenance/implementations.js
 
 After `specmake agents sync` (or `agents init` for a new pack), try asking the agent to “Use $specmake-repair to preview a correction for the approved posting limit. Keep the tests unchanged.” Review the digest and diff before authorizing application. With unsettled Brownfield rules, the expected response is to identify the open decisions and preserve the source.
 
+## When a validator leaves files behind
+
+SpecMake compares ordinary file contents before and after the validator suite in **every** temporary copy. This includes the original project, each partial candidate and the full candidate. A failing check on a modified copy cannot establish that a replacement is necessary. A passing check on a modified copy cannot justify applying the proposal.
+
+The designated validator receipt may change. A new log or other persistent file inside the snapshot causes rejection. The error names the stage, such as `before`, `omit-0` or `after`. Write disposable logs to an isolated temporary directory. If a generated file is an input to a check, include it in the reviewed proposal and validator inputs. Hiding such a file in an ignored directory would make its changes invisible.
+
+This adds two snapshot scans per control copy. It compares final contents, so it cannot detect writes reversed before the suite returns. The workspace and external proposal are also rechecked after staging. If either has changed, inspect the edits and obtain a fresh preview.
+
 ## Safety and cost
 
 - Use trusted checkouts, validators and proposals. Preview and apply execute code with the caller's permissions. Temporary copies isolate ordinary relative writes. Absolute writes, network access and other side effects remain possible.

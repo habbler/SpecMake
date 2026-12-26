@@ -1,86 +1,86 @@
 {
   "FR-04": {
-    "inputs": "7ba38936d73d0ee92d5f3a5f9df147b86bb78568b5a5e8ad04e25a2317719a31",
-    "reason": "The posting, obsolete preview, rollback and unavailable-check controls pass with the stricter receipt classification."
+    "inputs": "e03426cb1c3d133ee09cd628cbd811fd9a84762fe8c90ec6fcdc3f484584c71d",
+    "reason": "The two-file posting control still converges and handles obsolete, unavailable and rollback cases. The new stage guard also rejects changes that could taint necessity evidence."
   },
   "FR-05": {
-    "inputs": "0755e3ce702ba60978913b35d66c9095f032e5a8ac83db9a6aaf3e1bece56ebe",
-    "reason": "Target conflict, ownership release and generation remain covered. This change adds no implementation owner or destination."
+    "inputs": "4bacdd983980707b25478745700f031cfb6b9b7a61281219922bd3c2642da8ac",
+    "reason": "The ownership and generation controls still pass. The guard affects validator trials only and retains the ownership-only path."
   },
   "FR-06": {
-    "inputs": "f018eba0030b0961138ce724d5396ff33414ecf971dbc76636a23d4d4fc24934",
-    "reason": "The comparison and oracle cases still pass. Semantic failure still needs exit 1 and a witness. Inconsistent results cannot pass."
+    "inputs": "58e5b1066ddb42e1fe2148ce402e9e715c3eb899abb798a3dd7c550631fd5815",
+    "reason": "The differential and semantic checker cases pass. The validator receipt remains the only tracked staging exception. No comparison outcome or oracle changed."
   },
   "FR-07": {
-    "inputs": "3b3e69b3e89e360f4e90f2bf1ad57aeb1d70d479be92b62c76716c8b7f4989d3",
-    "reason": "Recovery, revision conflict and receipt cases remain green. No changes to the persisted obligation format."
+    "inputs": "54fbf3acd3a1578403f79dbf1cc103bda04b810dd69c112c97b2644aacc46be7",
+    "reason": "Conflict, receipt, revision and group recovery tests pass. The affected resolution digests were regenerated for the extended AC-22 dependencies."
   },
   "FR-09": {
-    "inputs": "c380ab0eb531107b67a6b720440809717732ab0540d50620dcfbb35f59fa539b",
-    "reason": "Fresh and existing adoption and path escape controls pass. Existing commands retain ordinary nonzero exit semantics."
+    "inputs": "4e92b013e50ee0b49a633f76a9bf6d10f1f450bb003f17358cb78905662d40d0",
+    "reason": "New and existing project adoption and path confinement pass with unchanged configuration and initialization."
   },
   "FR-10": {
-    "inputs": "374a42aef976c175b05619b25c14f307deacfe7ebd966568ca6842ca765808c7",
-    "reason": "Offline tracker reconciliation, blockers and publish-once cases pass. The change performs no tracker writes."
+    "inputs": "a71337a9396a46ce431c42cb251c3f247aa8134f0876f930aa58094d5e6c6456",
+    "reason": "Offline blocker, publish-once and reconciliation checks pass after refreshing local obligation evidence. No external issue state changed."
   },
   "FR-11": {
-    "inputs": "b21dfd09392b8d2e6aa36d458494f8a6434d39c5fe9c6d46eaeeaa6f9b131de8",
-    "reason": "The mapping and stale review controls pass. The new FR-27 evidence is explicitly in progress and does not promote the requirement."
+    "inputs": "2bd961ece8aa1f5c20b1f1010b260da3b75ae897a62f5213fff091222451edb1",
+    "reason": "The mapping, stale evidence and independent review tests pass. New repair checks are linked to both FR-24 and the in-progress FR-27."
   },
   "FR-12": {
-    "inputs": "6215c14c1099618b29f63728238e5846f25e951cffb5de5f3908c4c70284d432",
-    "reason": "The one-cent, upstream, input race and unknown controls pass. The new contradictory receipt test also demonstrates rerun instead of reuse."
+    "inputs": "50e80eff88d93df562e32505382d433888c10960db17a26de79ed7021c84bca8",
+    "reason": "The one-cent and rerun checks still distinguish review from execution. No new repair path records approval."
   },
   "FR-13": {
-    "inputs": "5a4dce7fe4601f169fb955304d6cec9abed54e4ed8aefb680be3949bf0469ece",
-    "reason": "Concurrent edits, protected mixed sections and rollback remain covered. Receipt updates still use the existing batch writer."
+    "inputs": "4e8ef2ca43e84b49a77463cf69588d98d2e3ed98671581b6d777c02d6e6e98e1",
+    "reason": "Protected mixed outputs, concurrent edits and rollback checks pass. The guard runs before the existing batch write."
   },
   "FR-14": {
-    "inputs": "bcdf4e17f86816d2df2deb11487a6231af9b8147ee5643a7cb1f480c3e096ba6",
-    "reason": "Pack installation and sync controls pass. The new module adds no runtime package or workflow dependency."
+    "inputs": "9b63cd7710d5a3b79762b847a40f20941e71e602e93ffe8a7d9040fedb881fd3",
+    "reason": "Pack and synchronization controls pass. Staging changes leave the portable agent procedures unchanged."
   },
   "FR-15": {
-    "inputs": "8e32befa9999908246caec5a7c36fdcfb99ffd2617a5f965548891ffd1d3f118",
-    "reason": "Profile validation remains green with the new declaration and test edges. No vocabulary changes."
+    "inputs": "7cd389828fdb1dece24d48d015dd0b360327b7218ca1c2d858df060bb5c710a1",
+    "reason": "Profile checks and the audit accept the new helper and three test declarations without vocabulary changes."
   },
   "FR-16": {
-    "inputs": "9894382be0bc82181623a0fbed85ffea22efaf9397b1ea3522194ec0d41eddc3",
-    "reason": "Roundtrip and scope controls pass. The reviewed additions preserve existing relation identities and targets."
+    "inputs": "0117fe9e313013d63bc3e4ca7a6e38ff5ed17a1ea713f92eac14d69324799e97",
+    "reason": "Roundtrip and scope controls pass. Existing edges are retained and separate verifies edges link both relevant requirements."
   },
   "FR-17": {
-    "inputs": "69b8e9956252b7acb09cc923c595e11badf3bbfcdba5d5ca56119504d14d1108",
-    "reason": "External anchor, recovery and lineage cases pass. New declaration anchors resolve against the exact Python definitions."
+    "inputs": "9d5b40808f39249df7622b134fb0ae2797ebc7c2720d3e8bfb25af874d39c51d",
+    "reason": "External and recovery tests pass. The nested checked declaration resolves with its indentation and exact text."
   },
   "FR-18": {
-    "inputs": "8a02418a57e988885d0312aecd997382b2c986c38ea869a1dfeb6a9e897d5c89",
-    "reason": "History, scope and location queries pass with the additional declaration and requirement links."
+    "inputs": "23a130a3879122f6b91154b5de686458c918ad2740c9a7721cd845a4204174ae",
+    "reason": "History, scope and location controls pass with the additional declaration and requirement links."
   },
   "FR-19": {
-    "inputs": "85a07e6dff3247f083efcec98cd4d94b549723b2c464a87dc6dfdda3674f3ff2",
-    "reason": "The active branch, collection and property cases pass. The stored verdict decision does not change observation selection."
+    "inputs": "1163372a60440e5eea43e688d49a5eb43f68152e467be007bd259bfe0cebc90e",
+    "reason": "The active branch, collection and property cases pass. Stage scans do not modify graph read selection."
   },
   "FR-20": {
-    "inputs": "59130141cbc411c8fe36200f1dff7898ca5f30a7c3e9097254224ab593ebc02a",
-    "reason": "Diamond propagation, integrity, conflict and warm versus cold checks remain green. No cache format changed."
+    "inputs": "9c907b4fc3c34f25d264e702bdecbf73cddc5241f1302aa5b696b467b9004b62",
+    "reason": "Diamond propagation, integrity, conflict and warm versus cold checks pass without any change to the cache protocol."
   },
   "FR-21": {
-    "inputs": "1758899d37d80215d08204f25ebb5a29104eb542476bbc91492487ce433ca73f",
-    "reason": "Scope, rebinding, parse recovery and span tests pass. Both added Python files appear in the coverage inventory."
+    "inputs": "9321c74d59c0edcdfe644303f53819d88be40454ebee36f15b1ffea0bff4ae98",
+    "reason": "Scope, rebinding, parse recovery and span tests pass. The nested repair helper is located in the function inventory."
   },
   "FR-23": {
-    "inputs": "755f4cea9dd6d9f303f07b247e8ec76de54f50df0e2dacd5e7c37094e832e685",
-    "reason": "Claim tests reject Boolean zero and equal disagreement witnesses. The existing switch, support, timeout and oracle controls pass."
+    "inputs": "cbaeedc2e8a4698b99eba480967af0c5e9132ced79e8e22ded773b90aff2d227",
+    "reason": "The switch, premise, unavailable and disagreement cases pass. The extra stage scans exclude only the validator receipt among tracked files."
   },
   "FR-24": {
-    "inputs": "6add37d485a0a84a546ea25e0580ecc6b3a7e05fb069b994778d2c9730da7a05",
-    "reason": "Posting, stale previews, blocked work, unavailable checks and rollback pass with shared exit classification."
+    "inputs": "05c84aad0cafd794071ef21141a904ffd6376a4d796073d74be1379d9ea51871",
+    "reason": "AC-22 now separates workspace edits, candidate edits and validator writes. All four stages reject extra files. The unchanged posting control converges and the five isolated repair faults each fail an intended test."
   },
   "FR-25": {
-    "inputs": "23bfa1daed215474e1612bfcc3c0acbd80db9be5daf5ddd89ed3b4a6547eebdc",
-    "reason": "The proposal, receipt and scoped witness tests pass. The read-only workflow still distinguishes pending decisions."
+    "inputs": "b7f3c5ce9a9a351f038da7c86f4b5543be7b7fd9e43433d264aea45134644926",
+    "reason": "The proposal, receipt and scoped witness tests pass. The exploration workflow remains read-only."
   },
   "FR-26": {
-    "inputs": "c979223d0241c80a83d1df308fcca35bb6d9b5702ce32b7ee5956e5c10dcfef6",
-    "reason": "The audit resolves 102 of 180 functions. Both validators and the independent repair drill pass. All 123 tests ran and the five new tests have reviewed links."
+    "inputs": "c19a2126be82a0ae3bc8a5caab3542586d882e77108e0148242f5e243f6af82d",
+    "reason": "The audit resolves 103 of 181 functions. Both validators and the frozen-controller drill pass. The three new linked tests exercise distinct repair hazards."
   }
 }

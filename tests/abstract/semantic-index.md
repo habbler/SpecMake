@@ -42,6 +42,8 @@ Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 
 
 Stage a change for EX-01. Fail the old implementation on 99. Reject a proposal dropping the failing assertion. Change the destination after preview, then simulate an unavailable required checker. Each must preserve the accepted version. On a clean base validate an aligned patch and replan. Require zero changes on the second plan.
 
+During final checks, separately create an unrelated workspace file and edit the external candidate inside an allowed region. Refuse application and preserve both the concurrent edit and the accepted files. In separate trials let a validator leave an extra ordinary file in the base, each omission and the final candidate. Reject each trial before publishing any change. The designated validator receipt may change in a staged copy.
+
 ## AC-23 M0 design review
 
 Proposed. Walk each UC to a proposed FR, an acceptance scenario and a milestone. For each invariant identify a counterexample. Compare the four examples with the model, classify reuse decisions and record disputed readings. Require a reviewed decision artifact before closing OBL-10. Passing bootstrap tests alone cannot close this review.

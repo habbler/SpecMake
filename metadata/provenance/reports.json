@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "d373732e32b8aa36ec7cece5492afce230bb08ba9bc03958883d8b2d44548fd2",
+    "sha256": "1b2ae98950097f970d1ac502422395d629b0bb5810579b14cdfed5e4997db216",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -69,7 +69,7 @@
     }
   },
   "github-pages": {
-    "sha256": "cc20b78a9c6b131344ef0e21d2190023b7110af6364cb62efc0021a3bf23811b",
+    "sha256": "522743b9e4c566accf38daf7f6c797bdc57100add2024e402c970302af97309d",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -77,14 +77,14 @@
     }
   },
   "inventory": {
-    "sha256": "33f3fd48255ba107c11b2b7ab4cd21a99537674e7e4e5b2c74451d72423c337c",
+    "sha256": "f1951a29450fead05d5477dc29ac0065ffddba09551d1a4e35e09f8fd1c3a55a",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "42f969258f3e35dfe206d50522b8105f30cf35d0046ba36671796af7ca0d8859",
+    "sha256": "866a7a52b4507d7db245094dab39d045be4cb59eb380309043c128b3421f442a",
     "target": {
       "format": "development",
       "output": "status.md"

@@ -73,3 +73,24 @@ I separately compared original and changed functions in disposable fixtures afte
 First pin down the [inconsistent receipt on the original engine](engine-audit.md#first-finding-worth-reproducing). Pair that case with E4, E6 and E7 when defining the evidence interface. Add the three repair guards as separate histories so one guard cannot hide another. Keep the impact cases separate from evidence reuse. Compare the same fault IDs before and after each change. Retain the original controls and explain any retired or replaced cases.
 
 This is the 11.2 baseline. It covers selected faults in Python only. It does not estimate the probability of real bugs. It does not implement strict typing, independent generated histories, shrinking or the remaining AC-28 acceptance work. FR-27 remains proposed.
+
+## Repair follow-up for issue #11
+
+The original baseline above remains unchanged. In a separate focused run, the 15 tests in [test_controlled.py](../tests/python/test_controlled.py) passed on the updated engine and detected **all five repair faults** in separate copies. The baseline detected two. This comparison covers the repair subset only.
+
+| Fault | Behavioral detection after the change |
+|---|---|
+| R1 | test_obsolete still rejects a changed preview base. |
+| R2 | test_workspace_addition creates notes.txt during final validation. Without the workspace check, application succeeds. No destination marker changes. |
+| R3 | test_posting and test_unnecessary still reject unjustified replacements. |
+| R4 | test_candidate_edit changes the external proposal from 5 to 6 inside the permitted region. Without the reread, the old proposal is applied. |
+| R5 | test_staged_writes runs a real checker that leaves an extra file. Removing the shared guard permits application in each of four trials, including the original final-stage case. |
+
+The new R5 test also revealed a defect in the unmodified engine at [da204fe](https://github.com/habbler/SpecMake/commit/da204fec96248199a022604962b13ce8e64d4414). It accepted side effects in the base and both omission copies while rejecting them in the complete candidate. The same check now protects all stages. Each trial starts from a fresh project with a clean preview. Rejection must preserve the workspace including any concurrent edit. The valid posting case still checks for an empty second plan.
+
+To repeat the checks from a checkout containing this change, run the focused control or use the existing replay tool for full-suite trials. The latter also reports incidental generated-report failures, which receive no detection credit.
+
+```sh
+python3 -m unittest discover -s tests/python -p test_controlled.py
+python3 tools/mutation_baseline.py R1 R2 R3 R4 R5 > ../repair-trials.jsonl
+```

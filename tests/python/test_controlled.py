@@ -269,3 +269,68 @@ class Controlled(unittest.TestCase):
             self.run_patch(token)
         self.assertEqual(self.fixed.read_text(), "# concurrent work")
         self.assertEqual((self.root / "config/limit.json").read_text(), "1\n")
+
+    def test_workspace_addition(self):
+        token = self.run_patch()["accept"]
+        original = controlled.run_checks
+        extra = self.root / "notes.txt"
+        before = controlled.snapshot(self.root)
+
+        def edit(stage, index):
+            result = original(stage, index)
+            if stage.name == "after":
+                extra.write_text("concurrent work")
+            return result
+
+        with (
+            patch.object(controlled, "run_checks", edit),
+            self.assertRaisesRegex(ValueError, "inputs changed"),
+        ):
+            self.run_patch(token)
+        self.assertEqual(extra.read_text(), "concurrent work")
+        before["notes.txt"] = outputs.sha(extra.read_bytes())
+        self.assertEqual(controlled.snapshot(self.root), before)
+
+    def test_candidate_edit(self):
+        token = self.run_patch()["accept"]
+        original = controlled.run_checks
+        candidate = self.folder / "src/fixed.py"
+        changed = candidate.read_text().replace("<= 5", "<= 6")
+        self.assertNotEqual(changed, candidate.read_text())
+        before = controlled.snapshot(self.root)
+
+        def edit(stage, index):
+            result = original(stage, index)
+            if stage.name == "after":
+                candidate.write_text(changed)
+            return result
+
+        with (
+            patch.object(controlled, "run_checks", edit),
+            self.assertRaisesRegex(ValueError, "inputs changed"),
+        ):
+            self.run_patch(token)
+        self.assertEqual(candidate.read_text(), changed)
+        self.assertEqual(controlled.snapshot(self.root), before)
+
+    def test_staged_writes(self):
+        checker = self.root / "check.py"
+        checker.write_text(
+            "import os\nfrom pathlib import Path\n"
+            "if Path.cwd().name == os.getenv('SPECMAKE_TEST_WRITE_STAGE'):\n"
+            "    Path('unexpected.txt').write_text('side effect')\n" + checker.read_text()
+        )
+        source = self.root
+        before = controlled.snapshot(source)
+        for name in ("before", "omit-0", "omit-1", "after"):
+            with (
+                self.subTest(stage=name),
+                patch.dict("os.environ", {"SPECMAKE_TEST_WRITE_STAGE": name}),
+            ):
+                self.root = source.parent / ("trial-" + name)
+                shutil.copytree(source, self.root)
+                with patch.dict("os.environ", {"SPECMAKE_TEST_WRITE_STAGE": ""}):
+                    token = self.run_patch()["accept"]
+                with self.assertRaisesRegex(ValueError, "validator modified staged files"):
+                    self.run_patch(token)
+                self.assertEqual(controlled.snapshot(self.root), before)

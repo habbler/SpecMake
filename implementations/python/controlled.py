@@ -130,9 +130,19 @@ def validate(root, index, plan, patch, base):
                 outputs.replace(ownership.destination(stage, rel), data)
             return stage
 
+        def checked(stage):
+            # A failing control is evidence too. Guard it like the complete candidate.
+            expected = snapshot(stage)
+            result = run_checks(stage, index)
+            observed = snapshot(stage)
+            expected.pop(evidence, None)
+            observed.pop(evidence, None)
+            check(expected == observed, f"validator modified staged files in {stage.name}")
+            return result
+
         if patch:
             baseline = copy("before")
-            _, initial = run_checks(baseline, index)
+            _, initial = checked(baseline)
             result["before"] = initial
             for i, rel in enumerate(patch):
                 if rel in plan["missing"]:
@@ -141,7 +151,7 @@ def validate(root, index, plan, patch, base):
                 states = initial
                 if len(patch) > 1:
                     reduced = variant(f"omit-{i}", {k: v for k, v in patch.items() if k != rel})
-                    _, states = run_checks(reduced, index)
+                    _, states = checked(reduced)
                     result.setdefault("without", {})[rel] = states
                     shutil.rmtree(reduced)
                 check(
@@ -154,12 +164,7 @@ def validate(root, index, plan, patch, base):
             not staged["missing"] and staged["outputs"] == plan["outputs"],
             "candidate changed scope",
         )
-        expected = snapshot(stage)
-        rc, result["after"] = run_checks(stage, index)
-        observed = snapshot(stage)
-        expected.pop(evidence, None)
-        observed.pop(evidence, None)
-        check(expected == observed, "validator modified staged files")
+        rc, result["after"] = checked(stage)
         check(
             not rc and all(s == "passed" for s in result["after"].values()),
             f"candidate failed or inconclusive: {result['after']}",
