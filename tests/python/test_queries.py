@@ -177,6 +177,53 @@ class Queries(unittest.TestCase):
         self.read("cycle", {"query": "cycle"})
         self.assertIn("cyclic", self.graph("reads", fail=True))
 
+    def test_removed_edge(self):
+        before = self.step()
+        self.edges.pop(0)
+        after = self.step()
+        self.assertEqual(before["nodes"], after["nodes"])
+        plan = observations.compare(before, after, self.schema, "python")
+        self.assertEqual(plan["orphaned_links"], ["contract"])
+        self.assertEqual(set(plan["recheck"]), {"C"})
+        self.assertEqual(plan["recheck"]["C"][0]["before"]["subject"], "P")
+        self.assertIsNone(plan["recheck"]["C"][0]["after"])
+        other = observations.compare(before, after, self.schema, "other")
+        self.assertEqual(other["orphaned_links"], [])
+        self.assertFalse(other["recheck"])
+
+    def test_retired_member(self):
+        self.read("functions", {"members": {"kind": "Function"}})
+        self.nodes["X"] = dict(kind="Function")
+        before = self.step()
+        self.assertEqual(before["reads"]["functions"]["output"], {"state": "known", "value": ["X"]})
+        self.nodes["X"]["retired"] = True
+        retired = self.step()
+        self.assertEqual(retired["nodes"]["X"]["resolution"], "retired")
+        self.assertEqual(retired["reads"]["functions"]["output"], {"state": "known", "value": []})
+        self.assertIn("S", observations.compare(before, retired, self.schema)["recheck"])
+        del self.nodes["X"]
+        removed = self.step()
+        self.assertNotIn("S", observations.compare(retired, removed, self.schema)["recheck"])
+
+    def test_incomplete_absence(self):
+        self.read("optional", {"exists": "X"}, "R")
+        absent = self.step()
+        self.assertIs(absent["reads"]["optional"]["output"]["value"], False)
+        self.data["python"] = ["missing/*.py"]
+        partial = self.step()
+        self.assertTrue(partial["diagnostics"])
+        query = partial["reads"]["optional"]
+        self.assertEqual(query["output"]["state"], "unknown")
+        self.assertEqual(query["active"][0]["observation"], query["output"])
+        plan = observations.compare(absent, partial, self.schema)
+        self.assertIn("R", plan["recheck"])
+        self.assertTrue(plan["wider_check_required"])
+        del self.data["python"]
+        recovered = self.step()
+        self.assertFalse(recovered["diagnostics"])
+        self.assertEqual(recovered["reads"]["optional"], absent["reads"]["optional"])
+        self.assertIn("R", observations.compare(partial, recovered, self.schema)["recheck"])
+
     def test_signature(self):
         self.data["python"] = ["*.py"]
         file = self.root / "logic.py"

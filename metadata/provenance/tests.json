@@ -1,5 +1,5 @@
 {
-  "inputs": "0aa28dd0b8d6eb0db6113262006eb6e8b170c50004c286e726bbebeb206b7475",
+  "inputs": "744c5cce4c6a9c4227b0fe7aa8d80d2782da1fbd684028126e870ce79ac572c1",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -89,6 +89,9 @@
     "test_python_provider.PythonProvider.test_sentinel_and_spans",
     "test_queries.Queries.test_collection",
     "test_queries.Queries.test_history",
+    "test_queries.Queries.test_incomplete_absence",
+    "test_queries.Queries.test_removed_edge",
+    "test_queries.Queries.test_retired_member",
     "test_queries.Queries.test_scope",
     "test_queries.Queries.test_signature",
     "test_queries.Queries.test_switch",

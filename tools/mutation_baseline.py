@@ -74,11 +74,39 @@ FAULTS = {
     ),
     "R5": ("controlled", "check(expected == observed,", "check(True,"),
 }
+# One targeted assertion per behavior where available. E2 needs the separate
+# core validator. Keep this list independent of which fault is under test.
+FOCUSED = (
+    "test_revalidation.Revalidation.test_switch",
+    "test_queries.Queries.test_removed_edge",
+    "test_queries.Queries.test_collection",
+    "test_incremental.Replay.test_diamond",
+    "test_queries.Queries.test_switch",
+    "test_queries.Queries.test_retired_member",
+    "test_queries.Queries.test_incomplete_absence",
+    "test_adoption.Adoption.test_one_cent",
+    "test_development.Development.test_blocker",
+    "test_adoption.Adoption.test_validator_version",
+    "test_revalidation.Revalidation.test_unknown",
+    "test_receipts.Receipts.test_claim_receipt",
+    "test_receipts.Receipts.test_equal_witness",
+    "test_controlled.Controlled.test_obsolete",
+    "test_controlled.Controlled.test_workspace_addition",
+    "test_controlled.Controlled.test_unnecessary",
+    "test_controlled.Controlled.test_candidate_edit",
+    "test_controlled.Controlled.test_staged_writes",
+)
+
 # Collect real unittest outcomes separately from arbitrary output printed by tests.
 DRIVER = """
 import json, sys, unittest
 sys.path.insert(0, ".")
-suite = unittest.TestLoader().discover("tests/python")
+loader = unittest.TestLoader()
+if sys.argv[2:]:
+    sys.path.insert(0, "tests/python")
+    suite = loader.loadTestsFromNames(sys.argv[2:])
+else:
+    suite = loader.discover("tests/python")
 result = unittest.TextTestRunner(verbosity=2).run(suite)
 def ids(pairs):
     return [t.id() for t, _ in pairs]
@@ -163,9 +191,10 @@ def trial(archive, case, timeout, checks):
         if checks == "validators":
             return validators(copy, case, timeout)
         output = base / "results.json"
+        names = FOCUSED if checks == "focused" else ()
         try:
             run = subprocess.run(
-                [sys.executable, "-I", "-c", DRIVER, str(output)],
+                [sys.executable, "-I", "-c", DRIVER, str(output), *names],
                 check=False,
                 cwd=copy,
                 stdout=subprocess.PIPE,
@@ -198,7 +227,9 @@ def trial(archive, case, timeout, checks):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checks", choices=["tests", "validators"], default="tests")
+    parser.add_argument(
+        "--checks", choices=["tests", "focused", "validators"], default="tests"
+    )
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--timeout", type=int, default=300)
