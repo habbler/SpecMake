@@ -2,6 +2,41 @@
 
 [Issue #11](https://github.com/habbler/SpecMake/issues/11) · [Decision audit](engine-audit.md) · [Acceptance criteria](../tests/abstract/engine-correctness.md) · [Replay tool](../tools/mutation_baseline.py)
 
+## Follow-up · all 19 selected faults detected
+
+At [c0bcd8d](https://github.com/habbler/SpecMake/commit/c0bcd8dbeae5550f24ff0153b4522e47aab84607) the propagation tests detected **7 of 7** faults, up from 4. The engine already handled all three newly exercised cases. The new tests check explicit results as well as agreement between incremental and clean snapshots.
+
+| Fault | New test | Observation when the fault is present |
+|---|---|---|
+| P2 | test_removed_edge | Removing an accepted edge without deleting its endpoints loses the orphan. The control also checks the former consumer and an unrelated target. |
+| P6 | test_retired_member | Retiring the last function produces unknown instead of a known empty collection. Removing the retired declaration should cause no further membership change. |
+| P7 | test_incomplete_absence | A missing provider reports known absence. The control checks false, unknown, then false after recovery, with rechecks on both changes. |
+
+The same tree was tested against the complete fault list. Each fault received the same 18 focused tests in one copy and both validators in a separate copy. Both unmodified controls passed. The full 129-test suite passed separately on the clean engine.
+
+| Domain | Original detections | Focused tests | Core validator | Distinct detections now |
+|---|---:|---|---|---:|
+| Propagation | 4/7 | P1–P7 | None | 7/7 |
+| Evidence | 4/7 | E1, E3–E7 | E1, E2 | 7/7 |
+| Repair | 2/5 | R1–R5 | None | 5/5 |
+| Total | 10/19 | 18 | 2 | 19/19 |
+
+E1 was detected twice and counted once. Only the core validator distinguished E2, returning current instead of the expected stale for a blank reason. The bindings check passed throughout. No timeouts, missing cases or incidental failures earned credit. E6 now targets the shared receipt predicate. R5 now affects every staged copy. The result measures this hand-selected set, not general defect detection. Generated histories and independent models remain open under [AC-28](../tests/abstract/engine-correctness.md).
+
+### Replay the follow-up
+
+Run both commands from a checkout containing this revision. The focused list uses tests added after the original baseline. Keep the default full-suite mode for that older revision.
+
+```sh
+rev=c0bcd8dbeae5550f24ff0153b4522e47aab84607
+python3 tools/mutation_baseline.py --ref "$rev" --checks focused --jobs 5 > ../focused.jsonl
+python3 tools/mutation_baseline.py --ref "$rev" --checks validators --jobs 2 > ../validators.jsonl
+```
+
+With Python 3.12.16, summed trial times including controls were 207 seconds for focused tests and 81 seconds for validators. Parallel trials overlap. Inspect the reported test IDs, assertion messages and validator witnesses before crediting a detection.
+
+## Original baseline
+
 **10 of 19 faults detected, 9 survived.** The unit suite detected 9. The core validator detected 2, one shared with the suite. All three required fault examples were caught (P1, E1, R1). No invalid, equivalent or inconclusive variants were counted. The extra diagnostic signal for R2 is discussed below.
 
 | Domain | Detected | Survived |
