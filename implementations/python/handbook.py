@@ -1,15 +1,20 @@
 """Static handbook for SpecMake. Only the trusted template supplies HTML."""
+
+from __future__ import annotations
+
+import json
+import re
 from collections import defaultdict
 from html import escape
-import json
 from pathlib import Path
-import re
 from string import Template
 from urllib.parse import quote
 
 if __package__:
+    from . import contracts as t
     from .project import local
 else:
+    import contracts as t
     from project import local
 
 CHAPTERS = {
@@ -23,11 +28,11 @@ CHAPTERS = {
 }
 
 
-def inline(text):
+def inline(text: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", escape(text))
 
 
-def blocks(text):
+def blocks(text: str) -> t.Iterator[str]:
     """Render the paragraph, table, code and ordered list subset used here."""
     for block in text.strip("\n").split("\n\n"):
         lines = block.splitlines()
@@ -51,7 +56,7 @@ def blocks(text):
             yield "<p>" + inline(block) + "</p>"
 
 
-def body(row, raw):
+def body(row: t.Record, raw: str) -> t.Iterator[str]:
     if row["path"].endswith("/contract.json"):
         spec = json.loads(raw)
         yield f'<p>Contract version {spec["version"]}</p><dl>'
@@ -66,7 +71,17 @@ def body(row, raw):
         yield "<pre><code>" + escape(raw) + "</code></pre>"
 
 
-def render_site(root, rows, texts, repo, development="", *, template_path=None, example_path=None, coverage=False):
+def render_site(
+    root: t.Path,
+    rows: t.Rows,
+    texts: t.Strings,
+    repo: str,
+    development: str = "",
+    *,
+    template_path: str | None = None,
+    example_path: str | None = None,
+    coverage: bool = False,
+) -> bytes:
     if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("invalid Pages repository")
     url = "https://github.com/" + repo

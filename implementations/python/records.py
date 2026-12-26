@@ -1,16 +1,23 @@
 """Reject duplicate keys at every level of an authored JSON object or receipt."""
 
+from __future__ import annotations
+
+if __package__:
+    from . import contracts as t
+else:
+    import contracts as t
+
 import json
 
 
-def load(path):
+def load(path: t.Path) -> t.Record:
     return parse(path, path.read_text("utf8"))
 
 
-def parse(path, raw):
+def parse(path: t.Path | str, raw: str | bytes) -> t.Record:
     duplicates = []
 
-    def object_pairs(items):
+    def object_pairs(items: list[tuple[str, object]]) -> t.Record:
         result = {}
         for key, value in items:
             if key in result:

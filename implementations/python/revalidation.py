@@ -1,16 +1,23 @@
 """Plan property checks using current observations. No project command runs here."""
 
-from graphlib import TopologicalSorter, CycleError
+from __future__ import annotations
+
 import json
 import sys
+from collections.abc import Mapping
+from graphlib import CycleError, TopologicalSorter
 
 if __package__:
-    from . import receipts, observations, reads
+    from . import contracts as t
+    from . import observations, reads, receipts
     from .incremental import canonical
     from .outputs import sha
     from .vocabulary import check, name
 else:
-    import receipts, observations, reads
+    import contracts as t
+    import observations
+    import reads
+    import receipts
     from incremental import canonical
     from outputs import sha
     from vocabulary import check, name
@@ -20,13 +27,19 @@ FIELDS = {"claim", "assumptions", "target"}
 VERSION = "property-1"
 
 
-def digest(value):
+def digest(value: object) -> str:
     return sha(canonical(value).encode())
 
 
-def read_basis(graph, claim, target, schema, problems):
+def read_basis(
+    graph: t.Record,
+    claim: str,
+    target: str,
+    schema: t.Record,
+    problems: list[str],
+) -> tuple[t.Strings, t.Record, dict[str, t.Rows]]:
     """Fingerprint query semantics and output. Active inputs are separately refreshed."""
-    queries = graph["reads"]
+    queries: dict[str, t.Query] = graph["reads"]
     selected = {
         k: q
         for k, q in queries.items()
@@ -42,7 +55,7 @@ def read_basis(graph, claim, target, schema, problems):
             definitions[k] = digest(definition)
             pending.extend(reads.dependencies(definition["select"], schema))
     values = {}
-    active = {}
+    active: dict[str, t.Rows] = {}
     for k, q in sorted(selected.items()):
         if q["output"]["state"] != "known":
             problems.append(f"{k}: {q['output']['reason']}")
@@ -63,20 +76,23 @@ def read_basis(graph, claim, target, schema, problems):
     return definitions, values, active
 
 
-def bind(root, rows, checks, saved):
+def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Checks:
     """Preserve each validator's existing file and transitive subject boundary."""
     if __package__:
-        from . import semantic, specmake, vocabulary
+        from . import project, semantic, specmake, vocabulary
     else:
-        import semantic, specmake, vocabulary
-    locations = {}
-    groups = {}
+        import project
+        import semantic
+        import specmake
+        import vocabulary
+    locations: t.Records = {}
+    groups: t.Records = {}
     check(
         rows == specmake.index(root, locations=locations, interventions=groups),
         "index changed during assessment",
     )
     graph = semantic.snapshot(root, rows, locations=locations, audit=True)
-    _, area = semantic.project.config(root)
+    _, area = project.config(root)
     schema = vocabulary.registry(semantic.read_config(area).get("vocabulary"))
     owners = {}
     for key, c in checks.items():
@@ -84,12 +100,13 @@ def bind(root, rows, checks, saved):
         if not FIELDS.intersection(spec):
             continue
         claim = spec.get("claim")
-        check(
-            name(claim)
-            and claim not in owners
-            and graph["nodes"].get(claim, {}).get("kind") == "Claim",
-            f"{key}: expected one checker per declared Claim",
-        )
+        if (
+            not isinstance(claim, str)
+            or not name(claim)
+            or claim in owners
+            or graph["nodes"].get(claim, {}).get("kind") != "Claim"
+        ):
+            raise ValueError(f"{key}: expected one checker per declared Claim")
         req = graph["nodes"][claim].get("properties", {}).get("requirement")
         check(
             isinstance(req, str) and req.startswith("FR-") and req in c["scope"],
@@ -106,7 +123,10 @@ def bind(root, rows, checks, saved):
             f"{key}: declare target, kind, version, checker inputs and assumptions",
         )
         owners[claim] = key
-        c.update(claim=claim, requirement=req, premises={}, problems=[])
+        c["claim"] = claim
+        c["requirement"] = req
+        c["premises"] = {}
+        c["problems"] = []
     for claim, key in owners.items():
         c = checks[key]
         target = c["spec"]["target"]
@@ -173,7 +193,7 @@ def bind(root, rows, checks, saved):
         order.prepare()
     except CycleError:
         pass
-    ordered = {}
+    ordered: t.Checks = {}
     while order.is_active():
         batch = order.get_ready()
         for key in sorted(batch):
@@ -195,7 +215,7 @@ def bind(root, rows, checks, saved):
     return ordered
 
 
-def receipt_state(c, receipt):
+def receipt_state(c: t.Check, receipt: t.Record | None) -> t.Receipt:
     if not receipt:
         return "missing"
     if receipt.get("inputs") != c["fingerprint"] or receipt.get("basis") != c["basis"]:
@@ -243,7 +263,7 @@ def receipt_state(c, receipt):
     return verdict
 
 
-def blocked(c, checks):
+def blocked(c: t.Check, checks: Mapping[str, t.Status]) -> list[str]:
     if c.get("problems"):
         return list(c["problems"])
     return [
@@ -253,7 +273,7 @@ def blocked(c, checks):
     ]
 
 
-def report(checks, saved, assessment):
+def report(checks: t.Checks, saved: t.Records, assessment: t.Record) -> t.Record:
     decisions = {}
     for key, c in checks.items():
         prior = saved.get(key, {})
@@ -331,7 +351,7 @@ def report(checks, saved, assessment):
     )
 
 
-def verdict(process):
+def verdict(process: t.CompletedProcess[bytes]) -> tuple[t.Verdict, t.Record | None]:
     """Distinguish a reported counterexample from an arbitrary process failure."""
     if __package__:
         from . import records
@@ -356,9 +376,9 @@ def verdict(process):
     return "unknown", None
 
 
-def gate(requirements, checks):
+def gate(requirements: t.Records, checks: t.Checks) -> None:
     """Execution can finish before review. No dependent promotion on unreviewed premises."""
-    dependencies = {}
+    dependencies: dict[str, set[str]] = {}
     for c in checks.values():
         if "claim" in c:
             key = c["requirement"]

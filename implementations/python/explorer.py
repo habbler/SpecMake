@@ -1,15 +1,19 @@
 """A static allowlisted graph. Do not embed the private snapshot or provide a raw dump."""
 
-from html import escape
+from __future__ import annotations
+
 from collections import defaultdict
+from html import escape
 
 if __package__:
+    from . import contracts as t
     from .vocabulary import check
 else:
+    import contracts as t
     from vocabulary import check
 
 
-def render(graph, publication):
+def render(graph: t.Record, publication: t.Record) -> t.Iterator[str]:
     check(
         set(publication) == {"nodes", "edges"}
         and isinstance(publication["nodes"], dict)
@@ -32,7 +36,7 @@ def render(graph, publication):
         for key, other, direction in ((a, b, "to"), (b, a, "from")):
             links[key].append((direction, e, other))
 
-    def link(k):
+    def link(k: str) -> str:
         return f'<a href="#{escape(k)}">{escape(k)} · {escape(labels[k])}</a>'
 
     yield """<!doctype html><html lang="en"><meta charset="utf-8">

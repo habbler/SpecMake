@@ -1,22 +1,26 @@
 """Compare two projections. No permission to skip mandatory validation."""
 
+from __future__ import annotations
+
 import json
 from collections import defaultdict, deque
 
 if __package__:
+    from . import contracts as t
     from .vocabulary import check
 else:
+    import contracts as t
     from vocabulary import check
 
 
-def same(left, right):
+def same(left: object, right: object) -> bool:
     # A Boolean is not a count. Python's structural equality conflates True and 1.
     return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(
         right, sort_keys=True, allow_nan=False
     )
 
 
-def projection(node, selector):
+def projection(node: t.Record | None, selector: str) -> object:
     if not node or node.get("resolution", "resolved") != "resolved":
         return None
     if selector == "whole@1":
@@ -37,7 +41,12 @@ def projection(node, selector):
     return None
 
 
-def compare(before, after, schema, target=None):
+def compare(
+    before: t.Record,
+    after: t.Record,
+    schema: t.Record,
+    target: str | None = None,
+) -> t.Record:
     """Use both generations. Do not equate missing observations or circular support."""
     for g in (before, after):
         check(
@@ -81,7 +90,7 @@ def compare(before, after, schema, target=None):
     old, new = before["nodes"], after["nodes"]
     left, right = before["edges"], after["edges"]
     delta = {}
-    pending = {}
+    pending: dict[str, t.Rows] = {}
     reads = defaultdict(list)
     retained = []
     uncertain = before.get("vocabulary") != after.get("vocabulary")
@@ -95,14 +104,14 @@ def compare(before, after, schema, target=None):
                 if not same(old[key].get(k), new[key].get(k))
             ) or ["metadata"]
 
-    def scoped(e):
+    def scoped(e: t.Record | None) -> bool:
         check(
             e is None or (isinstance(e, dict) and isinstance(e.get("context"), dict)),
             "malformed snapshot edge",
         )
-        return e and (not target or e.get("context", {}).get("target", "*") in ("*", target))
+        return bool(e and (not target or e.get("context", {}).get("target", "*") in ("*", target)))
 
-    def observe(edges, nodes, eid):
+    def observe(edges: t.Records, nodes: t.Records, eid: str) -> t.Record | None:
         e = edges.get(eid)
         if not e:
             return None
@@ -113,7 +122,7 @@ def compare(before, after, schema, target=None):
             value=projection(nodes.get(e["target"]), e["property"]),
         )
 
-    def mark(key, edge, reason):
+    def mark(key: str, edge: str, reason: str) -> None:
         item = dict(
             edge=edge,
             reason=reason,
@@ -129,8 +138,8 @@ def compare(before, after, schema, target=None):
     unknown = False
     changes = {}
 
-    def applicable(q):
-        return q and (not target or q["definition"]["target"] in ("*", target))
+    def applicable(q: t.Record | None) -> bool:
+        return bool(q and (not target or q["definition"]["target"] in ("*", target)))
 
     for name in sorted(before.get("reads", {}).keys() | after.get("reads", {}).keys()):
         a, b = [g.get("reads", {}).get(name) for g in (before, after)]
@@ -248,12 +257,12 @@ def compare(before, after, schema, target=None):
     )
 
 
-def assurance(graph, requirements):
+def assurance(graph: t.Record, requirements: t.Records) -> t.Records:
     """Report support for recorded claims without conferring new review authority."""
     from graphlib import TopologicalSorter
 
     support = defaultdict(set)
-    conflicts = set()
+    conflicts: set[str] = set()
     incomplete = {gap["edge"] for gap in graph["gaps"]}
     unknown = set()
     for eid, e in graph["edges"].items():
@@ -279,7 +288,7 @@ def assurance(graph, requirements):
         sort.prepare()
     except CycleError:
         pass  # Evaluate independent branches. The unready remainder stays unknown.
-    states = {}
+    states: t.Strings = {}
     while sort.is_active():
         batch = sort.get_ready()
         for key in batch:
@@ -311,7 +320,11 @@ def assurance(graph, requirements):
     }
 
 
-def categories(before, after, delta):
+def categories(
+    before: t.Records,
+    after: t.Records,
+    delta: dict[str, list[str]],
+) -> dict[str, list[str]]:
     """Classify observable differences. Syntax can suggest but cannot prove behavior."""
     result = {}
     for key, fields in delta.items():
@@ -358,13 +371,13 @@ def categories(before, after, delta):
     return result
 
 
-def compare_evidence(before, after):
-    changes = {}
-    pending = {}
+def compare_evidence(before: t.Record, after: t.Record) -> tuple[t.Record, t.Record]:
+    changes: t.Record = {}
+    pending: t.Record = {}
     for section in ("obligations", "validators", "requirements", "suite"):
 
-        def values(graph):
-            evidence = graph.get("evidence", {})
+        def values(graph: t.Record) -> t.Record:
+            evidence: t.Records = graph.get("evidence", {})
             if section == "suite":
                 return {"suite": evidence["suite"]} if section in evidence else {}
             return evidence.get(section, {})

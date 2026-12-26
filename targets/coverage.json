@@ -6,6 +6,7 @@
     "implementations/python/agents.py",
     "implementations/python/brief.py",
     "implementations/python/comparison.py",
+    "implementations/python/contracts.py",
     "implementations/python/controlled.py",
     "implementations/python/development.py",
     "implementations/python/explorer.py",

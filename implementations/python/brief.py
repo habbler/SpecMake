@@ -1,15 +1,19 @@
 """Bounded, local evidence for a question. Graph traversal stays in semantic.query."""
 
+from __future__ import annotations
+
 from collections import Counter
 
 if __package__:
+    from . import contracts as t
     from .vocabulary import check
 else:
+    import contracts as t
     from vocabulary import check
 
 
-def describe(node):
-    item = {k: node[k] for k in ("kind", "title", "resolution") if k in node}
+def describe(node: t.Record) -> t.Record:
+    item: t.Record = {k: node[k] for k in ("kind", "title", "resolution") if k in node}
     locations = [node.get("location")] + [r.get("selected") for r in node.get("regions", [])]
     item["locations"] = [
         {k: loc[k] for k in ("path", "line", "start", "end") if k in loc}
@@ -19,7 +23,7 @@ def describe(node):
     return item
 
 
-def find(graph, words, limit):
+def find(graph: t.Record, words: str, limit: int) -> t.Record:
     check(words and words.strip(), "supply an ID or title fragment")
     term = words.casefold().strip()
     hits = []
@@ -47,7 +51,17 @@ def find(graph, words, limit):
     )
 
 
-def summarize(graph, key, query, *, depth, relations, standing, target, limit):
+def summarize(
+    graph: t.Record,
+    key: str,
+    query: t.Callable[..., t.Record],
+    *,
+    depth: int | None,
+    relations: t.Iterable[str],
+    standing: str,
+    target: str | None,
+    limit: int,
+) -> t.Record:
     depth = 1 if depth is None else depth
     visible = {key}
     witnesses = {}

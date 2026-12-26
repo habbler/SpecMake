@@ -1,21 +1,27 @@
 """Explicit trials for trusted checkouts and trusted replacement source files."""
 
+from __future__ import annotations
+
 import difflib
-from pathlib import Path
 import shutil
 import tempfile
+from pathlib import Path
 
 if __package__:
-    from .controlled import ignore
+    from . import contracts as t
     from . import outputs, project, verification
+    from .controlled import ignore
     from .vocabulary import check
 else:
+    import contracts as t
+    import outputs
+    import project
+    import verification
     from controlled import ignore
-    import outputs, project, verification
     from vocabulary import check
 
 
-def boundary(root, index, key):
+def boundary(root: t.Path, index: t.Index, key: str) -> tuple[t.Path, t.Strings]:
     cfg, area = project.config(root)
     check(
         not (area / "metadata/implementations.json").exists(),
@@ -41,11 +47,12 @@ def boundary(root, index, key):
     return path, {n: c["fingerprint"] for n, c in checks.items()}
 
 
-def run(root, index, key, candidate, accept=None):
+def run(root: t.Path, index: t.Index, key: str, candidate: t.Path, accept: str | None = None) -> int:
     path, inputs = boundary(root, index, key)
     original = outputs.read(path)
     replacement = outputs.read(candidate.resolve())
-    check(replacement is not None, "missing candidate")
+    if replacement is None or original is None:
+        raise ValueError("missing candidate or source")
     if original == replacement:
         print("No changes")
         return 0

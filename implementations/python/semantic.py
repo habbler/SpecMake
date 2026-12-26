@@ -1,27 +1,47 @@
 """Build a typed projection without weakening the existing validation boundary."""
 
-from collections import defaultdict, deque
+from __future__ import annotations
+
 import json
 import sqlite3
 import sys
+from collections import defaultdict, deque
 
 if __package__:
-    from . import reads, revisions, incremental, brief
     from . import (
-        project,
-        outputs,
-        vocabulary,
-        regions,
-        python_facts,
-        explorer,
-        observations,
+        brief,
         development,
+        incremental,
+        outputs,
+        project,
+        python_facts,
+        reads,
+        records,
+        regions,
+        revisions,
     )
+    from . import contracts as t
+    from . import explorer as explorer
+    from . import observations as observations
+    from . import vocabulary as vocabulary
     from .vocabulary import check
 else:
-    import reads, revisions, incremental, brief
-    import project, outputs, vocabulary, regions, python_facts, explorer, observations, development
+    import brief
+    import contracts as t
+    import explorer
+    import incremental
+    import observations
+    import outputs
+    import project
+    import python_facts
+    import reads
+    import records
+    import regions
+    import revisions
+    import vocabulary
     from vocabulary import check
+
+    import development
 
 KINDS = dict(
     BR="BusinessRule",
@@ -45,11 +65,11 @@ VERSION = "1"
 canonical = incremental.canonical
 
 
-def digest(value):
+def digest(value: object) -> str:
     return outputs.sha(canonical(value).encode())
 
 
-def legacy(rows):
+def legacy(rows: t.Rows) -> t.Iterator[t.Record]:
     for row in rows:
         for dep in row["depends"]:
             yield dict(
@@ -65,7 +85,7 @@ def legacy(rows):
             )
 
 
-def import_nodes(root, rows, declarations):
+def import_nodes(root: t.Path, rows: t.Rows, declarations: t.Records) -> t.Records:
     nodes = {
         r["id"]: dict(
             kind=KINDS.get(r["id"].partition("-")[0], "Artifact"),
@@ -109,7 +129,15 @@ def import_nodes(root, rows, declarations):
     return nodes
 
 
-def build(root, rows, data, files, schema, memo=None, unmatched=()):
+def build(
+    root: t.Path,
+    rows: t.Rows,
+    data: t.Record,
+    files: t.Records,
+    schema: t.Record,
+    memo: incremental.Memo | None = None,
+    unmatched: t.Iterable[str] = (),
+) -> t.Record:
     declarations = data.get("nodes", {})
     nodes = (
         incremental.declared(root, rows, declarations, import_nodes, memo)
@@ -117,7 +145,7 @@ def build(root, rows, data, files, schema, memo=None, unmatched=()):
         else import_nodes(root, rows, declarations)
     )
     diagnostics = [f"no Python files matched {pattern}" for pattern in unmatched]
-    coverage = {}
+    coverage: t.Record = {}
     suggestions = list(python_facts.link(files, nodes, diagnostics, coverage))
     edges = data.get("edges", []) + list(legacy(rows))
     for e in data.get("edges", []):
@@ -152,7 +180,7 @@ def build(root, rows, data, files, schema, memo=None, unmatched=()):
     for k, node in nodes.items():
         if node.get("resolution", "resolved") not in ("resolved", "retired"):
             diagnostics.append(f"{k}: {node['resolution']}")
-    graph = dict(
+    graph: t.Record = dict(
         version=VERSION,
         vocabulary=digest(schema),
         nodes=nodes,
@@ -179,7 +207,7 @@ def build(root, rows, data, files, schema, memo=None, unmatched=()):
     return graph
 
 
-def read_config(area):
+def read_config(area: t.Path) -> t.Record:
     path = project.local(area, "metadata/semantic.json")
     data = vocabulary.load(path) if path.exists() else {"version": "1"}
     check(
@@ -197,7 +225,7 @@ def read_config(area):
     return data
 
 
-def synchronize(db, table, records):
+def synchronize(db: t.Connection, table: str, records: t.Records) -> None:
     previous = dict(db.execute(f"SELECT id, value FROM {table}"))
     db.executemany(
         f"DELETE FROM {table} WHERE id=?", [(key,) for key in previous.keys() - records.keys()]
@@ -210,7 +238,15 @@ def synchronize(db, table, records):
     db.executemany(f"INSERT OR REPLACE INTO {table} VALUES (?,?)", changed)
 
 
-def snapshot(root, rows, *, cold=False, audit=False, locations=None, stats=None):
+def snapshot(
+    root: t.Path,
+    rows: t.Rows,
+    *,
+    cold: bool = False,
+    audit: bool = False,
+    locations: t.Records | None = None,
+    stats: dict[str, int] | None = None,
+) -> t.Record:
     """Publish facts, nodes and edges in one transaction. Never trust a cached edge."""
     if stats is None:
         stats = {}
@@ -283,19 +319,28 @@ def snapshot(root, rows, *, cold=False, audit=False, locations=None, stats=None)
             # Keep the last complete projection. Memo entries only describe local inputs.
             db.execute("ROLLBACK TO projection")
             db.commit()
-            return json.loads(canonical(result))
+            return records.parse("graph snapshot", canonical(result))
         db.execute("INSERT OR REPLACE INTO meta VALUES ('published_version',?)", (version,))
         db.execute(
             "INSERT OR REPLACE INTO meta VALUES ('snapshot',?)",
             (canonical({k: v for k, v in result.items() if k not in ("nodes", "edges")}),),
         )
         db.commit()
-        return json.loads(canonical(result))
+        return records.parse("graph snapshot", canonical(result))
     finally:
         db.close()
 
 
-def query(graph, key, *, reverse=False, depth=None, relations=(), standing="accepted", target=None):
+def query(
+    graph: t.Record,
+    key: str,
+    *,
+    reverse: bool = False,
+    depth: int | None = None,
+    relations: t.Iterable[str] = (),
+    standing: str = "accepted",
+    target: str | None = None,
+) -> t.Record:
     check(key in graph["nodes"], f"unknown identity {key}")
     check(depth is None or depth >= 0, "negative depth")
     adjacency = defaultdict(list)
@@ -307,7 +352,7 @@ def query(graph, key, *, reverse=False, depth=None, relations=(), standing="acce
     for eid, e in sorted(graph["edges"].items()):
         start = e["target" if reverse else "source"]
 
-        def omit(reason):
+        def omit(reason: str) -> None:
             excluded[start].append(dict(edge=eid, reason=reason))
             if e["relation"] == "conflicts_with":
                 excluded[e["source" if reverse else "target"]].append(dict(edge=eid, reason=reason))
@@ -329,7 +374,7 @@ def query(graph, key, *, reverse=False, depth=None, relations=(), standing="acce
             adjacency[b].append((eid, a))
     if any(g["endpoint"] == key for g in graph["gaps"]):
         reasons.add("unresolved endpoint")
-    paths = {key: []}
+    paths: dict[str, list[str]] = {key: []}
     queue = deque([key])
     while queue:
         node = queue.popleft()
@@ -359,7 +404,7 @@ def query(graph, key, *, reverse=False, depth=None, relations=(), standing="acce
     )
 
 
-def witness(graph, eid):
+def witness(graph: t.Record, eid: str) -> t.Record:
     edge = graph["edges"][eid]
     return dict(
         edge,
@@ -367,21 +412,33 @@ def witness(graph, eid):
     )
 
 
-def capture(root, index, args, revision, action):
+def capture(
+    root: t.Path,
+    index: t.Index,
+    args: t.Namespace,
+    revision: str | None,
+    action: str,
+) -> tuple[t.Record, t.Record, t.Records]:
     with revisions.tree(root, revision) as (base, ref):
         return collect(base, index, args, ref, action)
 
 
-def collect(root, index, args, ref, action):
+def collect(
+    root: t.Path,
+    index: t.Index,
+    args: t.Namespace,
+    ref: str,
+    action: str,
+) -> tuple[t.Record, t.Record, t.Records]:
     _, area = project.config(root)
     schema = vocabulary.registry(read_config(area).get("vocabulary"))
     if action == "schema":
         return {}, schema, {}
-    locations = {}
-    groups = {}
-    texts = {} if action == "find" else None
+    locations: t.Records = {}
+    groups: t.Records = {}
+    texts: t.Strings | None = {} if action == "find" else None
     rows = index(root, locations=locations, interventions=groups, texts=texts)
-    stats = {}
+    stats: dict[str, int] = {}
     graph = snapshot(root, rows, cold=args.cold, audit=args.audit, locations=locations, stats=stats)
     if getattr(args, "stats", False):
         print(
@@ -400,7 +457,7 @@ def collect(root, index, args, ref, action):
     return graph, schema, groups
 
 
-def run(root, index, args):
+def run(root: t.Path, index: t.Index, args: t.Namespace) -> None:
     action, key = args.action, args.key
     check(
         not args.since or (action == "changes" and key is None),
@@ -480,11 +537,13 @@ def run(root, index, args):
     elif action == "snapshot":
         result = graph
     elif action == "pairs":
-        result = sorted(
+        pairs = sorted(
             [e["source"], e["target"]]
             for eid, e in graph["edges"].items()
             if eid.startswith("legacy:")
         )
+        print(json.dumps(pairs, ensure_ascii=False, sort_keys=True, indent=2))
+        return
     elif action == "show":
         check(key in graph["nodes"], f"unknown identity {key}")
         result = dict(

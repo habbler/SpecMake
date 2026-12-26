@@ -126,7 +126,7 @@
     "function_coverage.requirement_rows": {"kind":"Function","regions":[{"path":"implementations/python/function_coverage.py","role":"declaration","ordinal":0,"text":"def requirement_rows(","prefix":"\n"}]},
     "function_coverage.render": {"kind":"Function","regions":[{"path":"implementations/python/function_coverage.py","role":"declaration","ordinal":0,"text":"def render(","prefix":"\n"}]},
     "function_coverage.audit": {"kind":"Function","regions":[{"path":"implementations/python/function_coverage.py","role":"declaration","ordinal":0,"text":"def audit(","prefix":"\n"}]},
-    "REGISTRY-01": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def registry(extension=None):","suffix":"\n    spec ="}]},
+    "REGISTRY-01": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def registry(","suffix":"extension:"}]},
     "SUITE-01": {"kind":"Test","regions":[{"path":"tests/python/test_semantic.py","role":"declaration","ordinal":0,"text":"def test_profile(self):","prefix":"\n    "}]},
     "CoreContracts": {"kind":"Claim","properties":{"requirement":"FR-26"}},
     "agents.run": {"kind":"Function","regions":[{"path":"implementations/python/agents.py","role":"declaration","ordinal":0,"text":"def run(","prefix":"\n"}]},

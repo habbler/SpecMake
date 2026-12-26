@@ -1,18 +1,23 @@
 """Opt-in GitHub issue adapter. Only publish can make an external change."""
+
+from __future__ import annotations
+
 import json
 import re
 import subprocess
 from urllib.parse import quote
 
 if __package__:
-    from .project import local
+    from . import contracts as t
     from .obligations import require
+    from .project import local
 else:
-    from project import local
+    import contracts as t
     from obligations import require
+    from project import local
 
 
-def settings(cfg, area, groups):
+def settings(cfg: t.Record, area: t.Path, groups: t.Records) -> tuple[str, dict[str, int]]:
     repo = cfg.get("github", {}).get("repository", "")
     path = local(area, "metadata/github.json")
     bindings = json.loads(path.read_text("utf8")) if path.exists() else {}
@@ -24,11 +29,11 @@ def settings(cfg, area, groups):
     return repo, bindings
 
 
-def marker(key):
+def marker(key: str) -> str:
     return f"<!-- specmake:{key} -->"
 
 
-def draft(repo, group, rows):
+def draft(repo: str, group: t.Record, rows: t.Rows) -> t.Strings:
     paths = {r["id"]: quote(r["path"]) for r in rows}
     key = group["id"]
     lines = [marker(key), "", group["question"], "", "### Cases to decide", ""]
@@ -42,7 +47,7 @@ def draft(repo, group, rows):
     return {"title": group["title"], "body": "\n".join(lines)}
 
 
-def api(repo, payload=None):
+def api(repo: str, payload: t.Strings | None = None) -> t.Record | t.Rows:
     cmd = ["gh", "api", "--hostname", "github.com", f"repos/{repo}/issues"]
     if payload is None:
         cmd[-1] += "?state=all&per_page=100"
@@ -59,10 +64,12 @@ def api(repo, payload=None):
         require(isinstance(result, list) and result and all(isinstance(p, list) for p in result),
                 "incomplete GitHub response")
         return [i for page in result for i in page if "pull_request" not in i]
+    if not isinstance(result, dict):
+        raise ValueError("invalid GitHub issue response")
     return result
 
 
-def reconcile(group, number, issues):
+def reconcile(group: t.Record, number: int | None, issues: t.Rows) -> tuple[str, int | None]:
     """A marker is a candidate identity, never an accepted engineering decision."""
     key = group["id"]
     marked = [i for i in issues if marker(key) in (i.get("body") or "")]
@@ -85,7 +92,13 @@ def reconcile(group, number, issues):
     return "linked", number
 
 
-def run(args, repo, bindings, groups, rows):
+def run(
+    args: t.Namespace,
+    repo: str,
+    bindings: dict[str, int],
+    groups: t.Records,
+    rows: t.Rows,
+) -> int:
     require(repo, "set [github].repository in specmake.toml")
     if args.operation == "preview":
         for key, group in groups.items():
@@ -96,10 +109,12 @@ def run(args, repo, bindings, groups, rows):
     if args.operation == "publish":
         require(args.repo == repo and args.group in groups, "confirm the configured repository and group")
         issues = api(repo)
+        assert isinstance(issues, list)
         group = groups[args.group]
         action, number = reconcile(group, bindings.get(args.group), issues)
         require(action == "create", f"refused publication: {action} {number}")
         issue = api(repo, draft(repo, group, rows))
+        assert isinstance(issue, dict)
         print(f"Created {repo}#{issue['number']}. Record {args.group} in metadata/github.json")
         return 0
     if args.snapshot:
@@ -109,6 +124,7 @@ def run(args, repo, bindings, groups, rows):
         issues = snapshot["issues"]
     else:
         issues = api(repo)
+        assert isinstance(issues, list)
     require(all(isinstance(i, dict) and type(i.get("number")) is int and i["number"] > 0
                 and i.get("state") in ("open", "closed") and isinstance(i.get("body") or "", str)
                 and "pull_request" not in i for i in issues), "invalid issue record")

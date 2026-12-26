@@ -1,28 +1,33 @@
 """Offline obligations. External tracker bindings live in separate adapters."""
-from graphlib import TopologicalSorter
+
+from __future__ import annotations
+
 import hashlib
 import json
 import re
+from graphlib import TopologicalSorter
 
 if __package__:
+    from . import contracts as t
     from . import records
-    from .project import local, closure
+    from .project import closure, local
 else:
+    import contracts as t
     import records
-    from project import local, closure
+    from project import closure, local
 
 
-def require(condition, message):
+def require(condition: object, message: str) -> None:
     if not condition:
         raise ValueError(message)
 
 
-def observation(rows, key):
+def observation(rows: t.Rows, key: str) -> str:
     value = json.dumps(closure(rows, [key]), sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def load(area, rows):
+def load(area: t.Path, rows: t.Rows) -> t.Records:
     """One intervention per file. Cases share its resolution and blockers."""
     artifacts = {row["id"]: row["digest"] for row in rows}
     groups = {}
@@ -39,7 +44,8 @@ def load(area, rows):
             require(isinstance(group.get(field), str) and group[field].strip(), f"{key} needs {field}")
         require(type(group.get("escalate")) is bool, f"{key} needs boolean escalate")
         cases = group.get("cases")
-        require(isinstance(cases, dict) and cases, f"{key} needs cases")
+        if not isinstance(cases, dict) or not cases:
+            raise ValueError(f"{key} needs cases")
         for case, description in cases.items():
             require(re.fullmatch(r"[a-z0-9-]+", case) and case not in seen
                     and isinstance(description, str) and description.strip(),
@@ -47,7 +53,8 @@ def load(area, rows):
             seen.add(case)
         refs = set()
         links = group.get("links")
-        require(isinstance(links, dict) and links, f"{key} needs typed links")
+        if not isinstance(links, dict) or not links:
+            raise ValueError(f"{key} needs typed links")
         for relation, ids in links.items():
             require(re.fullmatch(r"[a-z_]+", relation) and isinstance(ids, list) and ids
                     and all(isinstance(x, str) and x in artifacts for x in ids),
@@ -88,7 +95,7 @@ def load(area, rows):
     return groups
 
 
-def receipt(group, rows, evidence):
+def receipt(group: t.Record, rows: t.Rows, evidence: t.Iterable[str]) -> t.Strings:
     """Preview an attestation for human review, never approve it implicitly."""
     digests = {row["id"]: row["digest"] for row in rows}
     refs = {ref for refs in group["links"].values() for ref in refs}

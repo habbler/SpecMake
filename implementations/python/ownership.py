@@ -1,17 +1,24 @@
 """Resolve versioned implementation targets separately from rendered reports."""
 
-from pathlib import Path
+from __future__ import annotations
+
 import re
+from pathlib import Path
 
 if __package__:
+    from . import contracts as t
     from . import outputs, project, records, verification
     from .vocabulary import check
 else:
-    import outputs, project, records, verification
+    import contracts as t
+    import outputs
+    import project
+    import records
+    import verification
     from vocabulary import check
 
 
-def names(items, label):
+def names(items: list[str], label: str) -> list[str]:
     check(
         isinstance(items, list)
         and items
@@ -22,12 +29,12 @@ def names(items, label):
     return sorted(items)
 
 
-def compose(targets):
+def compose(targets: t.Records) -> t.Records:
     check(isinstance(targets, dict), "invalid targets")
-    resolved = {}
+    resolved: t.Records = {}
     visiting = set()
 
-    def resolve(name):
+    def resolve(name: str) -> t.Record:
         if name in resolved:
             return resolved[name]
         check(name in targets and name not in visiting, f"unknown or circular base target {name}")
@@ -56,7 +63,7 @@ def compose(targets):
     return resolved
 
 
-def destination(root, rel):
+def destination(root: t.Path, rel: str) -> t.Path:
     path = project.local(root, rel)
     check(
         Path(rel).as_posix() == rel
@@ -71,7 +78,12 @@ def destination(root, rel):
     return path
 
 
-def resolve(root, rows, checks, groups):
+def resolve(
+    root: t.Path,
+    rows: t.Rows,
+    checks: t.Checks,
+    groups: t.Records,
+) -> tuple[t.Records, t.Records]:
     cfg, area = project.config(root)
     manifest = project.local(area, "metadata/implementations.json")
     check(
@@ -173,7 +185,7 @@ def resolve(root, rows, checks, groups):
     return targets, paths
 
 
-def outside(data, region):
+def outside(data: bytes, region: list[str]) -> tuple[bytes, bytes]:
     start, end = (s.encode() for s in region)
     head, _, rest = data.partition(start)
     _, sep, tail = rest.partition(end)
@@ -183,7 +195,13 @@ def outside(data, region):
     return head, tail
 
 
-def inventory(root, area, targets, paths, patch):
+def inventory(
+    root: t.Path,
+    area: t.Path,
+    targets: t.Records,
+    paths: t.Records,
+    patch: t.Patch,
+) -> tuple[t.Path, bytes | None, bytes, t.Records]:
     receipt = project.local(area, "metadata/provenance/implementations.json")
     before = outputs.read(receipt)
     old = records.parse(receipt, before) if before is not None else {}

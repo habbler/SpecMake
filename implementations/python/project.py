@@ -1,14 +1,23 @@
 """Portable project layout, explicit source discovery and trace queries."""
+
+from __future__ import annotations
+
+if __package__:
+    from . import contracts as t
+else:
+    import contracts as t
 import json
-from pathlib import Path
 import re
-try:
+import sys
+from pathlib import Path
+
+if sys.version_info >= (3, 11):
     import tomllib
-except ImportError:
+else:
     import tomli as tomllib
 
 
-def local(root, name):
+def local(root: t.Path, name: str) -> t.Path:
     if not isinstance(name, str) or not name or Path(name).is_absolute() or ".." in Path(name).parts:
         raise ValueError(f"invalid project path {name!r}")
     path = root / name
@@ -17,7 +26,7 @@ def local(root, name):
     return path
 
 
-def config(root):
+def config(root: t.Path) -> tuple[t.Record, t.Path]:
     data = tomllib.loads(local(root, "specmake.toml").read_text("utf8"))
     project = data["project"]
     if project["schema"] != 1 or not isinstance(project["name"], str) or not project["name"].strip():
@@ -28,7 +37,7 @@ def config(root):
     return data, workspace
 
 
-def initialize(root, existing):
+def initialize(root: t.Path, existing: bool) -> None:
     if not root.is_dir():
         raise ValueError("create the project directory first")
     if not existing and any(p.name != ".git" for p in root.iterdir()):
@@ -53,7 +62,7 @@ def initialize(root, existing):
             out.write(contents)
 
 
-def sources(root, data):
+def sources(root: t.Path, data: t.Record) -> t.Iterator[tuple[str | None, t.Path]]:
     paths = set()
     for pattern in data["sources"]["sections"]:
         local(root, pattern)
@@ -68,7 +77,7 @@ def sources(root, data):
         yield key, local(root, name)
 
 
-def discover(root):
+def discover(root: t.Path) -> None:
     data, workspace = config(root)
     known = {p for _, p in sources(root, data)}
     for path in sorted(root.rglob("*")):
@@ -83,8 +92,8 @@ def discover(root):
         print("candidate", rel.as_posix())
 
 
-def trace(rows, key, reverse):
-    graph = {r["id"]: [] for r in rows}
+def trace(rows: t.Rows, key: str, reverse: bool) -> list[list[str]]:
+    graph: dict[str, list[str]] = {r["id"]: [] for r in rows}
     if key not in graph:
         raise ValueError(f"unknown artifact {key}")
     for row in rows:
@@ -103,9 +112,9 @@ def trace(rows, key, reverse):
     return list(paths.values())
 
 
-def closure(rows, roots):
+def closure(rows: t.Rows, roots: t.Iterable[str]) -> t.Records:
     """Observe every reachable prerequisite, including edges, once even in cycles."""
-    graph = {r["id"]: r for r in rows}
+    graph: t.Records = {r["id"]: r for r in rows}
     pending = list(roots)
     found = {}
     while pending:

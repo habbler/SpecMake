@@ -1,30 +1,39 @@
 """Explicit project validators. No subprocess is started during indexing or reporting."""
 
+from __future__ import annotations
+
 import json
 import shlex
 import subprocess
 import sys
 
 if __package__:
-    from . import receipts, records, revalidation, comparison
-    from . import project, outputs
+    from . import comparison as comparison
+    from . import contracts as t
+    from . import outputs, project, receipts, records
+    from . import revalidation as revalidation
 else:
-    import receipts, records, revalidation, comparison
-    import project, outputs
+    import comparison as comparison
+    import contracts as t
+    import outputs
+    import project
+    import receipts
+    import records
+    import revalidation as revalidation
 
 
-def encode(value):
+def encode(value: object) -> bytes:
     return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False) + "\n").encode()
 
 
-def inspect(root, rows):
+def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None, t.Records]:
     cfg, area = project.config(root)
     path = project.local(area, "metadata/provenance/validators.json")
     original = outputs.read(path)
     saved = records.parse(path, original) if original is not None else {}
     policy = project.local(area, "metadata/implementations.json")
     policy_bytes = outputs.read(policy)
-    checks = {}
+    checks: t.Checks = {}
     for name, spec in cfg.get("validators", {}).items():
         if not isinstance(spec, dict) or set(spec) - revalidation.FIELDS - {
             "command",
@@ -80,7 +89,7 @@ def inspect(root, rows):
         receipt = saved.get(name, {})
         if not isinstance(receipt, dict):
             raise ValueError(f"invalid receipt {name}")
-        state = (
+        state: t.Receipt = (
             "missing"
             if not receipt
             else "stale"
@@ -97,13 +106,21 @@ def inspect(root, rows):
             unmatched=unmatched,
         )
         if differential:
-            checks[name].update(comparison=policy_data, protected=protected, observed=sorted(files))
+            checks[name]["comparison"] = policy_data
+            checks[name]["protected"] = protected
+            checks[name]["observed"] = sorted(files)
     if any(revalidation.FIELDS.intersection(c["spec"]) for c in checks.values()):
         checks = revalidation.bind(root, rows, checks, saved)
     return checks, path, original, saved
 
 
-def verify(root, index, subject=None, affected=False, capture=False):
+def verify(
+    root: t.Path,
+    index: t.Index,
+    subject: str | None = None,
+    affected: bool = False,
+    capture: bool = False,
+) -> int:
     checks, path, original, saved = inspect(root, index(root))
     selected = {n for n, c in checks.items() if not subject or subject in c["scope"]}
     if not selected:
@@ -115,7 +132,7 @@ def verify(root, index, subject=None, affected=False, capture=False):
                 selected.add(parent)
                 pending.append(parent)
     failed = False
-    completed = {}
+    completed: dict[str, t.Status] = {}
     for name, c in checks.items():
         if name not in selected:
             continue
@@ -143,11 +160,11 @@ def verify(root, index, subject=None, affected=False, capture=False):
                 print(name, error, file=sys.stderr)
         else:
             try:
-                options = dict(stdout=subprocess.PIPE, stderr=subprocess.PIPE) if capture else {}
-                if "claim" in c:
-                    options.update(input=encode(c["values"]), stdout=subprocess.PIPE)
                 run = subprocess.run(
-                    c["cmd"], cwd=root, timeout=c["timeout"], shell=False, check=False, **options
+                    c["cmd"], cwd=root, timeout=c["timeout"], shell=False, check=False,
+                    input=encode(c["values"]) if "claim" in c else None,
+                    stdout=subprocess.PIPE if capture or "claim" in c else None,
+                    stderr=subprocess.PIPE if capture else None,
                 )
                 code = run.returncode
                 if "claim" in c:

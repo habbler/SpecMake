@@ -1,21 +1,43 @@
 """Index and check a SpecMake project. Python 3.10+."""
+
+from __future__ import annotations
+
 import argparse
 import difflib
 import json
 import os
-from urllib.parse import quote
-from pathlib import Path
 import re
 import sqlite3
+from pathlib import Path
+from urllib.parse import quote
 
 if __package__:
-    from . import records
-    from . import project, obligations, github_issues, development, verification, outputs, agents, revisions
+    from . import (
+        agents,
+        development,
+        github_issues,
+        obligations,
+        outputs,
+        project,
+        records,
+        revisions,
+        verification,
+    )
+    from . import contracts as t
     from .handbook import render_site
 else:
+    import agents
+    import contracts as t
+    import github_issues
+    import obligations
+    import outputs
+    import project
     import records
-    import project, obligations, github_issues, development, verification, outputs, agents, revisions
+    import revisions
+    import verification
     from handbook import render_site
+
+    import development
 
 ROOT = Path(__file__).resolve().parents[2]
 HEADING = re.compile(rb"^## ([A-Z]+-[0-9]+) ([^\r\n]+)", re.M)
@@ -24,11 +46,11 @@ HEADING = re.compile(rb"^## ([A-Z]+-[0-9]+) ([^\r\n]+)", re.M)
 digest = outputs.sha
 
 
-def encode(value):
+def encode(value: object) -> bytes:
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
 
 
-def fragments(path, data):
+def fragments(path: str, data: bytes) -> t.Iterator[t.Fragment]:
     headings = list(HEADING.finditer(data))
     for i, match in enumerate(headings):
         start = match.start()
@@ -36,7 +58,7 @@ def fragments(path, data):
         yield region(match[1].decode(), match[2].decode(), path, data, start, end)
 
 
-def region(key, title, path, data, start, end):
+def region(key: str, title: str, path: str, data: bytes, start: int, end: int) -> t.Fragment:
     body = data[start:end]
     text = body.decode()
     return (key, title, path, start, end, data.count(b"\n", 0, start) + 1,
@@ -44,7 +66,11 @@ def region(key, title, path, data, start, end):
             data[end:].decode()[:48], digest(body))
 
 
-def workflows(root, links, texts=None):
+def workflows(
+    root: t.Path,
+    links: dict[str, list[str]],
+    texts: t.Strings | None = None,
+) -> t.Iterator[t.Fragment]:
     """Read the repository's deliberately small, single-line frontmatter subset."""
     for folder in sorted((root / ".agents/skills").glob("*")):
         if folder.name.startswith("specmake-") and not (folder / "contract.json").exists():
@@ -87,7 +113,12 @@ def workflows(root, links, texts=None):
                      instructions, 0, len(instructions))
 
 
-def index(root, texts=None, interventions=None, locations=None):
+def index(
+    root: t.Path,
+    texts: t.Strings | None = None,
+    interventions: t.Records | None = None,
+    locations: t.Records | None = None,
+) -> t.Rows:
     root = root.resolve()
     cfg, area = project.config(root)
     revisions.require_merged(root)
@@ -147,7 +178,7 @@ def index(root, texts=None, interventions=None, locations=None):
         db.close()
 
 
-def render(fmt, rows, title, prefix):
+def render(fmt: str, rows: t.Rows, title: str, prefix: str) -> bytes:
     if fmt == "json":
         return encode(rows)
     if fmt != "markdown":
@@ -160,13 +191,13 @@ def render(fmt, rows, title, prefix):
     return ("\n".join(lines) + "\n").encode()
 
 
-def plan(root):
+def plan(root: t.Path) -> outputs.Batch:
     root = root.resolve()
     cfg, area = project.config(root)
     prefix = Path(os.path.relpath(root, area / "documentation")).as_posix()
-    texts = {}
-    groups = {}
-    locations = {}
+    texts: t.Strings = {}
+    groups: t.Records = {}
+    locations: t.Records = {}
     rows = index(root, texts, groups, locations)
     destinations = set()
     changes = outputs.Batch()
@@ -195,6 +226,7 @@ def plan(root):
         if not valid or name in destinations:
             raise ValueError(f"invalid or conflicting output {name}")
         if target["format"] == "semantic-explorer":
+            assert graph is not None
             graph["assurance"] = semantic.observations.assurance(graph,assessment["requirements"])
             publication = semantic.vocabulary.load(project.local(root,target["manifest"]))
             data = ("\n".join(semantic.explorer.render(graph,publication))+"\n").encode()
@@ -204,6 +236,7 @@ def plan(root):
                 from . import function_coverage
             else:
                 import function_coverage
+            assert graph is not None
             data = function_coverage.render(root, graph, target, assessment)
             pages = True
         elif pages:
@@ -229,7 +262,7 @@ def plan(root):
     return changes
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -240,27 +273,27 @@ def main():
     repair_cmd = commands.add_parser("repair", help="inspect ownership or validate a trusted patch directory")
     repair_cmd.add_argument("operation", choices=("plan", "preview", "apply"))
     repair_cmd.add_argument("directory", nargs="?", type=Path)
-    repair_cmd.add_argument("--accept", metavar="DIGEST")
+    repair_cmd.add_argument("--accept", type=t.RepairToken, metavar="DIGEST")
     trial = commands.add_parser("trial", help="run trusted validators on a trusted replacement in a temporary copy")
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
-    graph = commands.add_parser("graph", help="inspect the semantic projection")
-    graph.add_argument("action", choices=("schema","snapshot","impact","explain","show","pairs","changes","explore","gaps","assess","why","reads","python","find","brief"))
-    graph.add_argument("key", nargs="?")
-    graph.add_argument("destination", nargs="?")
-    graph.add_argument("--at", metavar="REV")
-    graph.add_argument("--since", metavar="REV")
-    graph.add_argument("--text", action="store_true")
-    graph.add_argument("--reverse", action="store_true")
-    graph.add_argument("--depth", type=int)
-    graph.add_argument("--limit", type=int, help="matches or paths per direction for find and brief (default 20)")
-    graph.add_argument("--relation", action="append", default=[])
-    graph.add_argument("--standing", choices=("accepted","proposed","rejected","deferred","superseded","all"), default="accepted")
-    graph.add_argument("--target")
-    graph.add_argument("--cold", action="store_true")
-    graph.add_argument("--stats", action="store_true", help="print projection reuse counts on stderr")
-    graph.add_argument("--audit", action="store_true")
+    graph_parser = commands.add_parser("graph", help="inspect the semantic projection")
+    graph_parser.add_argument("action", choices=("schema","snapshot","impact","explain","show","pairs","changes","explore","gaps","assess","why","reads","python","find","brief"))
+    graph_parser.add_argument("key", nargs="?")
+    graph_parser.add_argument("destination", nargs="?")
+    graph_parser.add_argument("--at", metavar="REV")
+    graph_parser.add_argument("--since", metavar="REV")
+    graph_parser.add_argument("--text", action="store_true")
+    graph_parser.add_argument("--reverse", action="store_true")
+    graph_parser.add_argument("--depth", type=int)
+    graph_parser.add_argument("--limit", type=int, help="matches or paths per direction for find and brief (default 20)")
+    graph_parser.add_argument("--relation", action="append", default=[])
+    graph_parser.add_argument("--standing", choices=("accepted","proposed","rejected","deferred","superseded","all"), default="accepted")
+    graph_parser.add_argument("--target")
+    graph_parser.add_argument("--cold", action="store_true")
+    graph_parser.add_argument("--stats", action="store_true", help="print projection reuse counts on stderr")
+    graph_parser.add_argument("--audit", action="store_true")
     anchor = commands.add_parser("anchor", help="preview a UTF-8 byte-range anchor")
     anchor.add_argument("path")
     anchor.add_argument("start", type=int)
@@ -268,7 +301,7 @@ def main():
     commands.add_parser("plan").add_argument("--diff", action="store_true")
     review = commands.add_parser("review", help="inspect or accept a requirement's contract and checks")
     review.add_argument("requirement")
-    review.add_argument("--accept", metavar="DIGEST")
+    review.add_argument("--accept", type=t.ReviewToken, metavar="DIGEST")
     review.add_argument("--reason")
     commands.add_parser("revalidate", help="plan property checks and review decisions without executing validators")
     verify = commands.add_parser("verify")
@@ -291,6 +324,8 @@ def main():
     publish = ops.add_parser("publish")
     publish.add_argument("group")
     publish.add_argument("--repo", required=True)
+    groups: t.Records
+    locations: t.Records
     args = parser.parse_args()
     root = args.project.resolve()
     try:
@@ -312,9 +347,10 @@ def main():
             return repair.run(root, index, args.source, args.candidate, args.accept)
         if args.command in ("graph","anchor"):
             if __package__:
-                from . import semantic, regions
+                from . import regions, semantic
             else:
-                import semantic, regions
+                import regions
+                import semantic
             if args.command == "anchor":
                 print(encode(regions.anchor(root,args.path,args.start,args.end)).decode(), end="")
             else:
@@ -375,7 +411,8 @@ def main():
             graph = rows + list(groups.values())
             aliases = {f"github:{n}": k for k, n in bindings.items()}
             key = getattr(args, "artifact", None)
-            key = aliases.get(key, key)
+            if key is not None:
+                key = aliases.get(key, key)
             if args.command in ("issues", "unresolved"):
                 reachable = {p[-1] for p in project.trace(graph, key, True)} if key else None
                 for k, g in groups.items():
@@ -388,9 +425,10 @@ def main():
                             continue
                     print(k, g["state"], f"{repo}#{bindings[k]}" if k in bindings else "-", g["title"])
                 return 0
+            assert key is not None
             reverse = args.command == "impact"
             if reverse and key in groups:
-                paths = {}
+                paths: dict[str, list[str]] = {}
                 for ref in groups[key]["depends"]:
                     for route in project.trace(graph, ref, True):
                         end = route[-1]
@@ -433,13 +471,13 @@ def main():
                     from . import semantic
                 else:
                     import semantic
-                graph = semantic.snapshot(root, rows, audit=True, locations=locations)
-                for key,node in graph["nodes"].items():
+                snapshot = semantic.snapshot(root, rows, audit=True, locations=locations)
+                for key,node in snapshot["nodes"].items():
                     if node.get("resolution") in ("conflicting","ambiguous"):
                         failures=True
                         print("Conflicting semantic identity",key)
-                for gap in graph["gaps"]:
-                    if graph["edges"][gap["edge"]]["standing"] == "accepted":
+                for gap in snapshot["gaps"]:
+                    if snapshot["edges"][gap["edge"]]["standing"] == "accepted":
                         print("Unresolved semantic link", gap)
                         failures = True
             for key, claim in assessment["requirements"].items():
@@ -456,10 +494,11 @@ def main():
                 if __package__:
                     from . import controlled, ownership
                 else:
-                    import controlled, ownership
+                    import controlled
+                    import ownership
                 model = controlled.inspect(root, index)
-                _, old, new, _ = ownership.inventory(root, area, model["targets"], model["outputs"], {})
-                if old != new or model["missing"] or any(x["blockers"] for x in model["outputs"].values()):
+                _, prior_ownership, ownership_bytes, _ = ownership.inventory(root, area, model["targets"], model["outputs"], {})
+                if prior_ownership != ownership_bytes or model["missing"] or any(x["blockers"] for x in model["outputs"].values()):
                     print("Implementation ownership needs review · inspect with specmake repair plan")
                     failures = True
             test_record = area / "metadata/provenance/tests.json"

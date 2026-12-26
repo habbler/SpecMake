@@ -1,24 +1,28 @@
 """Materialize tracked regular files from Git objects, without checkout or filters."""
 
+from __future__ import annotations
+
+import re
+import subprocess
+import tempfile
 from contextlib import contextmanager
 from pathlib import Path
-import subprocess
-import re
-import tempfile
 
 if __package__:
+    from . import contracts as t
     from .vocabulary import check
 else:
+    import contracts as t
     from vocabulary import check
 
 
 @contextmanager
-def tree(root, revision):
+def tree(root: t.Path, revision: str | None) -> t.Iterator[tuple[t.Path, str]]:
     if revision is None:
         yield root, "worktree"
         return
 
-    def git(*args):
+    def git(*args: str) -> bytes:
         p = subprocess.run(["git", *args], cwd=root, capture_output=True)
         check(
             p.returncode == 0,
@@ -37,6 +41,7 @@ def tree(root, revision):
         with subprocess.Popen(
             ["git", "cat-file", "--batch"], cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE
         ) as blobs:
+            assert blobs.stdin is not None and blobs.stdout is not None
             try:
                 for entry in entries:
                     if not entry:
@@ -79,7 +84,7 @@ def tree(root, revision):
         yield base, commit
 
 
-def require_merged(root):
+def require_merged(root: t.Path) -> None:
     """Git may report a clean textual merge while duplicate IDs remain in different files."""
     if not any((p / ".git").exists() for p in (root, *root.parents)):
         return
@@ -97,7 +102,7 @@ def require_merged(root):
     check(not paths, f"unresolved Git merge {sorted(paths)}")
 
 
-def check_markers(path, data):
+def check_markers(path: t.Path, data: bytes) -> None:
     if b"<<<<<<<" not in data:
         return
     state = 0

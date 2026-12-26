@@ -1,86 +1,86 @@
 {
   "FR-04": {
-    "inputs": "16de89aef3cf7962999b110297d6c2b3ee0ee0f36e9b18008a32197330db389d",
-    "reason": "The existing posting, stale preview and rollback tests pass. Query fixtures use temporary projects and leave the repair controller unchanged."
+    "inputs": "f5fca34080befc8fbfec5a23b780464c6a052e273922bc7722b90732ef6192ef",
+    "reason": "Typed patch maps retain file bytes. A vanished input or candidate is rejected explicitly. The two-file posting control, omissions, unavailable check and rollback pass."
   },
   "FR-05": {
-    "inputs": "51e85d919a1c433545f19e86a2c77102382808bbb21bca35641d136d56b0d9b9",
-    "reason": "The target and ownership controls pass. Target filtering of graph changes is tested independently of file ownership."
+    "inputs": "9bf1fc1c63291bbd8d442e5442cac46fe7bfe37e3410ca8f60180826d6118080",
+    "reason": "The reviewed region begins after the annotated review_state signature and ends at the next assess declaration. The ownership-only apply passed both checks and the second plan is empty. Conflict, sharing and retirement controls pass."
   },
   "FR-06": {
-    "inputs": "408f142559bb1e96744929e61794ab13d4ea38cf3e528c5e081d44abdbcbbb98",
-    "reason": "The comparison controls and disagreement handling pass. New query expectations are literal values independent of graph evaluation."
+    "inputs": "7b26c8bfed73c15b898daca8e35bfef62bd2840fc55953ba990173e520362cd7",
+    "reason": "The comparison adapter requires a selected comparison check and retains the allowed, disagreement and missing-observation cases. Command output remains bytes for the semantic verdict."
   },
   "FR-07": {
-    "inputs": "380b0f5b4b67c0591430f1780d0c71cd8d2334caa2e61460c3cf33eb6a1c6bfe",
-    "reason": "The receipt, revision and conflict recovery controls pass. The new missing provider case also checks recovery of a previously complete lookup."
+    "inputs": "a7e5e66a8dc2c88acce0abf8ea10a8a9cbae1dfe6f56116084ca62b9eab82ff4",
+    "reason": "The recovery, revision, receipt and conflict tests pass. Explicit Git stream checks reflect the configured pipes and do not widen the tracking scope."
   },
   "FR-09": {
-    "inputs": "c5736a329383275208b211721fde0e7c42589f61e071dc76593a37916d1fc458",
-    "reason": "Greenfield and existing project adoption pass. New scenarios use the same initialization API and require no project changes."
+    "inputs": "587b3588b60d71c0220f52b68f424714910a2d8d06937ead1c83aa4bee58700f",
+    "reason": "Adoption, existing project and path escape controls pass. The tomllib and tomli branches are checked against 3.12 and 3.10 respectively. The installed CLI loads."
   },
   "FR-10": {
-    "inputs": "1a304e4b0fcc3a6dd92e17292a45df8a59e0f98d61ae5f0d7296b157e9176089",
-    "reason": "Offline publish-once, blocker and reconciliation checks pass. No GitHub lifecycle logic or issue references changed."
+    "inputs": "e1cf7999f8281c47749a5fbab691156f920a79dadcc3c175817cc20872d26749",
+    "reason": "Offline tracker publication and reconciliation tests pass. Creation now rejects a non-object reply. No live tracker requests were used for this review."
   },
   "FR-11": {
-    "inputs": "9e6bf3d15bd21f893aa0c434c651bde954d549b327d1b6147b7e1da123cddde5",
-    "reason": "The mapping, stale evidence and independent review tests pass. Three linked propagation examples extend the in-progress FR-27 subset."
+    "inputs": "320d65c0f1e17ca36ae0229d1252f43ec1f2997f2a1bbd7e61cccb3c13ec54a5",
+    "reason": "Mapping, missing evidence, status and stale review controls pass. FR-27 remains in progress and the separate type check is not inferred from unit success."
   },
   "FR-12": {
-    "inputs": "bd414e98b14a6201a8878c7cc593f5b41542b35da000e2e2633741b79a0d4831",
-    "reason": "The one-cent and stale review controls pass. Query observations do not renew acceptance."
+    "inputs": "a4dec5e814e9bdb0940b6f20119bf7be238c909558c827e248743fbab626ee14",
+    "reason": "Review and repair tokens have distinct static roles. Old, blank and stale decisions and the one-cent case pass. A successful rerun remains separate from review."
   },
   "FR-13": {
-    "inputs": "bc4190ef81b0ae68587aa09c9e271f401466cbe57794343e48f3de60684e01fb",
-    "reason": "Protected mixed outputs, concurrent edits and rollback checks pass. No write policy changed."
+    "inputs": "5eb7da2822a230114b4682b6d8acaaec727a1354ad3bf3aa4eb0fac0b948358a",
+    "reason": "Batch records paths and byte content, including absent originals. Protected writes, rollback and concurrent changes still pass."
   },
   "FR-14": {
-    "inputs": "78517e009923e494ffcb57ddde3ab89e6db33fd6811414295c3e6cdd46397016",
-    "reason": "Pack installation and sync controls pass. Query and replay tests introduce no agent bundle dependency."
+    "inputs": "d8826af60f356d66dad94408ab9ed2d6d1b6ae7042097132abfec0e4e0330318",
+    "reason": "Pack installation and sync controls pass. The installed wheel carries the marker and the existing guide resources. No runtime type checker is required."
   },
   "FR-15": {
-    "inputs": "c7c1dad5dd49bf4985846601a695b7bcec1d9dfeebafb8042962d8053b77dfc9",
-    "reason": "The profile fixture and binding audit accept three new test declarations and existing relation signatures."
+    "inputs": "b2c80899ff242d123254eb0a76e9664082799f48ddbdea4046af8c6ed61585fe",
+    "reason": "The registry anchor resolves against the annotated declaration. The profile test still rejects invalid schema and hierarchy extensions."
   },
   "FR-16": {
-    "inputs": "72925cf62e7e5f220e7a886964d7b7a6448f910943d9af361051d09645367653",
-    "reason": "Roundtrip and scope controls pass. No previous edge changed and each new test has separate domain and correctness links."
+    "inputs": "e4d5c7a2de6c4213986e5085e854b66b9c051067814f8dcef5244550e70dca14",
+    "reason": "Import, profile, scope and round trip tests pass. No authored relation changed. Typed access to dangling endpoints still reports gaps."
   },
   "FR-17": {
-    "inputs": "3907249d8b0b0a36282f5bdee8c66be18fad8d3429e6cf31d667f12a6423579b",
-    "reason": "External and recovery tests pass. The three new method declarations resolve to unique locations."
+    "inputs": "8d2de70ba783e6e67b9540c03550283b428a04196eb65da3137a095bcaeed420",
+    "reason": "External anchor, recovery and lineage tests pass. The registry quotation now matches its stable declaration prefix and parameter context."
   },
   "FR-18": {
-    "inputs": "85e166cb0b5125c3c52f9f3f670671942ce3a22fcfc79c61ab7c2abac689cc89",
-    "reason": "Deleting the contract edge preserves both endpoints, reports the orphan and schedules only the affected consumer. The unrelated target remains empty."
+    "inputs": "93bbfcb5fac6d298f9f61ee12242cec609887f05fb99c9c5ef301cd0dc484e34",
+    "reason": "Scope, revision, witness and deletion cases pass. The pairs command retains its JSON list output and the other reports retain revision metadata."
   },
   "FR-19": {
-    "inputs": "2b33e654c415373c5a8d0b0f62bac6edd7ac134aa266004119a2ddba35220a0a",
-    "reason": "Retirement produces a known empty membership. An incomplete provider changes an absent lookup to unknown, then recovery restores false. Both transitions schedule the consumer."
+    "inputs": "af9f942231fb1a04b7a1d3e4169da6ee4b136e507f57c6353e08ed9036ab2aab",
+    "reason": "The known and unknown observation alternatives carry different fields. Branch equality, retirement, collections, incomplete absence and signature controls pass."
   },
   "FR-20": {
-    "inputs": "257734adec55793e76877f04212708be82ef14e0a08278bac9f564eadf7ac17c",
-    "reason": "The new removal, retirement and failed lookup histories compare warm and cold snapshots at each step. Existing integrity and conflict controls pass."
+    "inputs": "d06ec9675b246781514c7ea3bff76dc9c6ffc007c61e6e7462b4da5169905e24",
+    "reason": "Warm and cold, diamond, conflict and integrity controls pass. The normalized graph still returns a JSON object and cache inputs remain unchanged."
   },
   "FR-21": {
-    "inputs": "54fcac3cc61124f45ce19ac1c361ac78b3744faf707b16c9785d09fa20fe813c",
-    "reason": "The existing scope, rebinding and span checks pass. An unmatched provider glob now has an explicit negative read regression."
+    "inputs": "5f3638be437967f7ec23714320335088c787404cbf395d93cbbdad809a1656ac",
+    "reason": "The visitor signatures distinguish imports, nested scopes and AST aliases. Rebinding, deferred calls, malformed syntax and byte offset controls pass."
   },
   "FR-23": {
-    "inputs": "581b981f4e5ffc80f99922ba26febad0c3f615c6b145bca86cd9b0905c1751fc",
-    "reason": "The switch, premise, unavailable and disagreement cases pass. The propagation checks do not change the stored receipt protocol."
+    "inputs": "853b98be6e142b29e331205193ccafa27ac42f80f290745d4dcb153ed7a805dc",
+    "reason": "Typed check records separate validator status and optional semantic data. Premise, timeout, switching and witness cases pass with the same stored evidence format."
   },
   "FR-24": {
-    "inputs": "30f9980b4ba0db7fdb4a38e2f6fc3b4730ef5a68bfe63271431407976cfd4160",
-    "reason": "The workspace, candidate and staged side effect cases still pass. No repair inputs or write guards changed."
+    "inputs": "2105567e3de3e0b1ceb466181f49ad4965809247776e9281e2cde12b9c6c3a26",
+    "reason": "Preview and application use a repair token distinct from review approval. Stage guard, external candidate, workspace race, rollback and convergence cases pass."
   },
   "FR-25": {
-    "inputs": "c832c855f58b98f4a8e2c57d37344b3fa10ea7248f79b917c9208c456b047105",
-    "reason": "The proposal, receipt and scoped witness tests pass. Target-specific removal now has a separate query regression."
+    "inputs": "5fc3475bbd8efdec3a5eb15c0e0d02da2bfe119437f21c999687d6fe9c8bfd86",
+    "reason": "Scope, proposal, receipt, revision and exploration tests pass. No new query side effects or approval operations were introduced."
   },
   "FR-26": {
-    "inputs": "d378405beea8ad9b410041fd9f17889efa7e2a8a92df74f4f79e2ac2bfb3f2fe",
-    "reason": "The direct binding audit and frozen-controller drill pass. The three new test declarations resolve to reviewed requirements and the engine inventory is unchanged."
+    "inputs": "bf744b6605323e4f4dfa777ff6f4581b339c2caa413ed1fedade5a91183c76bf",
+    "reason": "The direct audit resolves 103 of 182 definitions including the new protocol declaration in the inventory. All 129 tests and both validators pass. The isolated drill still repairs a stale approval and protects the oracle."
   }
 }

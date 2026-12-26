@@ -1,15 +1,20 @@
 """Install portable SpecMake procedures without replacing project guidance."""
 
+from __future__ import annotations
+
 import json
 from pathlib import Path
 
 if __package__:
+    from . import contracts as t
     from . import outputs, project
 else:
-    import outputs, project
+    import contracts as t
+    import outputs
+    import project
 
 
-def run(root, operation):
+def run(root: t.Path, operation: str) -> int:
     cfg, area = project.config(root)
     options = cfg.get("agents", {})
     pack = json.loads(Path(__file__).with_name("workflows.json").read_text("utf8"))
@@ -49,7 +54,12 @@ def run(root, operation):
     return 0
 
 
-def procedures(pack, advice, language, config):
+def procedures(
+    pack: t.Record,
+    advice: str,
+    language: str,
+    config: str,
+) -> t.Iterator[tuple[str, bytes]]:
     """A null entry uses the reviewed repository guide in both distributions."""
     for key, entry in pack["workflows"].items():
         name = "specmake-" + key

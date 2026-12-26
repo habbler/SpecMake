@@ -1,25 +1,29 @@
 """Inputs to reusable projections. Never cache reachability or validation verdicts."""
 
+from __future__ import annotations
+
 import json
 
 if __package__:
+    from . import contracts as t
     from . import outputs
 else:
+    import contracts as t
     import outputs
 
 
-def canonical(value):
+def canonical(value: object) -> str:
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
 
 
-def checksum(token, text):
+def checksum(token: str, text: str) -> str:
     return outputs.sha((token + "\n" + text).encode())
 
 
 class Memo:
     """Verify inputs and stored bytes together, and prune absent entries on success."""
 
-    def __init__(self, db, version, cold, stats):
+    def __init__(self, db: t.Connection, version: str, cold: bool, stats: dict[str, int]) -> None:
         self.db = db
         self.version = version
         self.stats = stats
@@ -36,15 +40,16 @@ class Memo:
         )
         if cold:
             db.execute("DELETE FROM memo")
-        self.used = set()
+        self.used: set[str] = set()
 
-    def get(self, key, inputs, compute):
+    def get(self, key: str, inputs: object, compute: t.Callable[[], t.Record]) -> t.Record:
         self.used.add(key)
         token = canonical([self.version, key, inputs])
         seal, text = self.previous.get(key, (None, ""))
         if seal is not None and checksum(token, text) == seal:
             self.stats["reused"] += 1
-            return json.loads(text)
+            cached: t.Record = json.loads(text)
+            return cached
         result = compute()
         self.stats["recomputed"] += 1
         text = canonical(result)
@@ -53,13 +58,19 @@ class Memo:
         )
         return result
 
-    def finish(self):
+    def finish(self) -> None:
         self.db.executemany(
             "DELETE FROM memo WHERE id=?", [(key,) for key in self.previous.keys() - self.used]
         )
 
 
-def declared(root, rows, declarations, import_nodes, memo):
+def declared(
+    root: t.Path,
+    rows: t.Rows,
+    declarations: t.Records,
+    import_nodes: t.Callable[[t.Path, t.Rows, t.Records], t.Records],
+    memo: Memo,
+) -> t.Records:
     """External regions depend on all matching files, including future matches."""
     sources = {r["id"]: r for r in rows}
     nodes = {}
@@ -67,7 +78,7 @@ def declared(root, rows, declarations, import_nodes, memo):
         row = sources.get(key)
         extra = {key: declarations[key]} if key in declarations else {}
 
-        def create():
+        def create() -> t.Record:
             return import_nodes(root, [row] if row else [], extra)[key]
 
         if isinstance(extra.get(key), dict) and "regions" in extra[key]:
@@ -78,7 +89,7 @@ def declared(root, rows, declarations, import_nodes, memo):
     return nodes
 
 
-def evidence(assessment, groups):
+def evidence(assessment: t.Record, groups: t.Records) -> t.Record:
     return dict(
         obligations={
             k: dict(state=g["state"], fingerprint=g["fingerprint"], resolution=g["resolution"])

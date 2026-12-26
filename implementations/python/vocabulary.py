@@ -1,8 +1,10 @@
 """Versioned, additive ontology. No project imports or dynamic dispatch."""
 
+from __future__ import annotations
+
+import re
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
-import re
 
 PROFILE = Path(__file__).with_name("ontology") / "semantic-index.json"
 if not PROFILE.exists():  # source checkout
@@ -10,21 +12,23 @@ if not PROFILE.exists():  # source checkout
 
 
 if __package__:
+    from . import contracts as t
     from .records import load as load
 else:
+    import contracts as t
     from records import load as load
 
 
-def check(condition, message):
+def check(condition: object, message: str) -> None:
     if not condition:
         raise ValueError(message)
 
 
-def name(value):
+def name(value: object) -> bool:
     return isinstance(value, str) and bool(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_.:-]*", value))
 
 
-def registry(extension=None):
+def registry(extension: t.Record | None = None) -> t.Record:
     spec = load(PROFILE)
     if extension is None:
         extension = {"version": "1"}
@@ -46,7 +50,7 @@ def registry(extension=None):
                 errors.append(f"{field}.{key}: expected namespace.name")
             else:
                 spec[field][key] = value
-    graph = {}
+    graph: dict[str, list[str]] = {}
     for kind, parent in parents.items():
         if kind == "Entity" and parent is None:
             graph[kind] = []
@@ -71,7 +75,7 @@ def registry(extension=None):
     return spec
 
 
-def subtype(schema, child, parent):
+def subtype(schema: t.Record, child: str, parent: str) -> bool:
     while child is not None:
         if child == parent:
             return True
@@ -79,9 +83,11 @@ def subtype(schema, child, parent):
     return False
 
 
-def validate(schema, nodes, edges):
+def validate(schema: t.Record, nodes: t.Records, edges: t.Rows) -> t.Rows:
     """Reject malformed assertions. Dangling identities remain explicit gaps."""
-    seen, errors, gaps = set(), [], []
+    seen: set[str] = set()
+    errors: list[str] = []
+    gaps: t.Rows = []
     for key, node in nodes.items():
         kind = node.get("kind")
         if not name(key) or not name(kind) or kind not in schema["parents"]:
@@ -120,20 +126,20 @@ def validate(schema, nodes, edges):
         ):
             errors.append(f"{label}: incomplete provider basis")
         for side in ("source", "target"):
-            node = nodes.get(edge[side])
-            if not node or (
-                node.get("resolution", "resolved") != "resolved"
-                and not (node.get("resolution") == "retired" and rel["role"] == "history")
+            endpoint = nodes.get(edge[side])
+            if not endpoint or (
+                endpoint.get("resolution", "resolved") != "resolved"
+                and not (endpoint.get("resolution") == "retired" and rel["role"] == "history")
             ):
                 gaps.append(
                     dict(
                         edge=edge["id"],
                         endpoint=edge[side],
-                        reason=node["resolution"] if node else "missing",
+                        reason=endpoint["resolution"] if endpoint else "missing",
                     )
                 )
-            if node and name(node["kind"]) and node["kind"] in schema["parents"]:
-                if not subtype(schema, node["kind"], rel[side]):
+            if endpoint and name(endpoint["kind"]) and endpoint["kind"] in schema["parents"]:
+                if not subtype(schema, endpoint["kind"], rel[side]):
                     errors.append(f"{label}: {side} {edge[side]} requires {rel[side]}")
     check(not errors, "\n".join(errors))
     return gaps

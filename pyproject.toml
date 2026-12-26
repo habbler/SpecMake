@@ -20,9 +20,17 @@ packages = ["specmake", "specmake.ontology", "specmake.exploration", "specmake.r
 package-dir = {specmake = "implementations/python", "specmake.ontology" = "ontology", "specmake.exploration" = ".agents/skills/specmake-explore", "specmake.repairs" = ".agents/skills/specmake-repair", "specmake.guides" = ".agents/skills"}
 
 [tool.setuptools.package-data]
-specmake = ["handbook.html", "coverage.html", "workflows.json"]
+specmake = ["py.typed", "handbook.html", "coverage.html", "workflows.json"]
 "specmake.ontology" = ["semantic-index.json"]
 "specmake.exploration" = ["SKILL.md"]
 
 "specmake.repairs" = ["SKILL.md"]
 "specmake.guides" = ["design/SKILL.md", "formalize/SKILL.md", "generate-tests/SKILL.md", "architecture-review/SKILL.md", "verify/SKILL.md"]
+
+[tool.mypy]
+strict = true
+files = ["implementations/python"]
+explicit_package_bases = true
+cache_dir = ".build/mypy"
+python_version = "3.12"
+always_true = ["__package__"]

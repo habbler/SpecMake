@@ -1,0 +1,3 @@
+mypy==2.5.0
+# Required when checking the Python 3.10 import branch on newer interpreters.
+tomli==2.5.0

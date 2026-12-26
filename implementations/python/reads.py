@@ -1,18 +1,22 @@
 """Pure, versioned read expressions. Only the selected branch is observed."""
 
-from fnmatch import fnmatchcase
-from graphlib import TopologicalSorter, CycleError
+from __future__ import annotations
 
+from fnmatch import fnmatchcase
+from graphlib import CycleError, TopologicalSorter
 
 if __package__:
-    from . import vocabulary, observations
+    from . import contracts as t
+    from . import observations, vocabulary
     from .vocabulary import check, name
 else:
-    import vocabulary, observations
+    import contracts as t
+    import observations
+    import vocabulary
     from vocabulary import check, name
 
 
-def dependencies(expr, schema):
+def dependencies(expr: t.Record, schema: t.Record) -> set[str]:
     check(isinstance(expr, dict), "expected a read expression")
     keys = set(expr)
     if keys == {"if", "equals", "then", "else"}:
@@ -38,7 +42,7 @@ def dependencies(expr, schema):
     return set()
 
 
-def evaluate(config, graph, schema):
+def evaluate(config: t.Record, graph: t.Record, schema: t.Record) -> dict[str, t.Query]:
     queries = config.get("reads", {})
     env = config.get("environment", {})
     check(
@@ -61,8 +65,8 @@ def evaluate(config, graph, schema):
         deps = dependencies(definition["select"], schema)
         check(deps <= queries.keys(), f"{key}: unknown queries {sorted(deps - queries.keys())}")
         schedule[key] = sorted(deps)
-    for key, deps in schedule.items():
-        for dep in deps:
+    for key, prerequisites in schedule.items():
+        for dep in prerequisites:
             check(
                 queries[dep]["target"] in ("*", queries[key]["target"]),
                 f"{key}: incompatible target for {dep}",
@@ -73,12 +77,12 @@ def evaluate(config, graph, schema):
         raise ValueError(f"cyclic read definitions {exc.args[1]}") from exc
 
     by_kind = {}
-    results = {}
+    results: dict[str, t.Query] = {}
     for key in order:
         definition = queries[key]
-        active = []
+        active: list[t.ActiveRead] = []
 
-        def value(expr):
+        def value(expr: t.Record) -> t.Observation:
             if "if" in expr:
                 condition = value(expr["if"])
                 if condition["state"] != "known":
@@ -89,7 +93,8 @@ def evaluate(config, graph, schema):
                     ]
                 )
             unknown = None
-            result = None
+            result: object = None
+            observed: t.Observation
             if "query" in expr:
                 other = results[expr["query"]]
                 observed = other["output"]
@@ -145,7 +150,7 @@ def evaluate(config, graph, schema):
     return results
 
 
-def paths(node):
+def paths(node: t.Record) -> t.Iterator[str]:
     if node.get("path"):
         yield node["path"]
     if node.get("location"):

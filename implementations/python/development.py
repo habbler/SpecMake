@@ -1,22 +1,29 @@
 """One offline assessment shared by the terminal, Markdown and Pages."""
-from collections import Counter
+
+from __future__ import annotations
+
 import hashlib
-from html import escape
 import json
+from collections import Counter
+from html import escape
 from urllib.parse import quote
 
 if __package__:
-    from . import records
-    from . import github_issues, project, verification, outputs
+    from . import contracts as t
+    from . import github_issues, outputs, project, records, verification
 else:
+    import contracts as t
+    import github_issues
+    import outputs
+    import project
     import records
-    import github_issues, project, verification, outputs
+    import verification
 
 
 STAGES = ("proposed", "accepted", "in progress", "implemented", "verified", "released")
 
 
-def evidence_files(root, config):
+def evidence_files(root: t.Path, config: t.Record) -> t.Strings:
     observed = {}
     patterns = set(config.get("evidence_inputs", []))
     if config.get("test_links") == "semantic":
@@ -30,16 +37,16 @@ def evidence_files(root, config):
     return observed
 
 
-def inputs(root, config, rows, files=None):
+def inputs(root: t.Path, config: t.Record, rows: t.Rows, files: t.Strings | None = None) -> str:
     """Fingerprint the declared verification boundary, excluding derived reports."""
     roots = [r["id"] for r in rows if r["id"].startswith(("FR-", "AC-"))]
-    observed = project.closure(rows, roots)
+    observed: t.Record = project.closure(rows, roots)
     observed.update(evidence_files(root, config) if files is None else files)
     data = json.dumps([config, observed], sort_keys=True).encode()
     return hashlib.sha256(data).hexdigest()
 
 
-def review_store(area):
+def review_store(area: t.Path) -> tuple[t.Path, bytes | None, t.Records]:
     path = project.local(area, "metadata/provenance/reviews.json")
     original = outputs.read(path)
     saved = records.parse(path,original) if original is not None else {}
@@ -48,11 +55,17 @@ def review_store(area):
     return path, original, saved
 
 
-def review(root, index, key, accept=None, reason=None):
+def review(
+    root: t.Path,
+    index: t.Index,
+    key: str,
+    accept: t.ReviewToken | None = None,
+    reason: str | None = None,
+) -> int:
     """Preview a claim or record a decision for exactly the previewed inputs."""
     _, area = project.config(root)
     path, original, saved = review_store(area)
-    groups = {}
+    groups: t.Records = {}
     rows = index(root, interventions=groups)
     data = assess(root, rows, groups)
     claim = data["requirements"].get(key)
@@ -78,7 +91,7 @@ def review(root, index, key, accept=None, reason=None):
     return 0
 
 
-def review_state(decision, token):
+def review_state(decision: object, token: t.ReviewToken) -> t.Review:
     if decision is None:
         return "missing"
     if not isinstance(decision, dict):
@@ -89,7 +102,14 @@ def review_state(decision, token):
     return "stale"
 
 
-def assess(root, rows, groups, checks=None, *, graph=None):
+def assess(
+    root: t.Path,
+    rows: t.Rows,
+    groups: t.Records,
+    checks: t.Checks | None = None,
+    *,
+    graph: t.Record | None = None,
+) -> t.Record:
     cfg, area = project.config(root)
     repo, bindings = github_issues.settings(cfg, area, groups)
     path = project.local(area, "metadata/development.json")
@@ -106,14 +126,15 @@ def assess(root, rows, groups, checks=None, *, graph=None):
     keys = sorted(k for k in ids if k.startswith("FR-"))
     specs = config.get("requirements", {})
     inventory = None
-    by_requirement = {key: [] for key in keys}
+    by_requirement: dict[str, list[str]] = {key: [] for key in keys}
     if "test_links" in config:
         if config["test_links"] != "semantic" or any(len(v) != 3 for v in specs.values()):
             raise ValueError("semantic test links require stage, scope and cases only")
         if __package__:
-            from . import semantic, function_coverage
+            from . import function_coverage, semantic
         else:
-            import semantic, function_coverage
+            import function_coverage
+            import semantic
         if graph is None:
             graph = semantic.snapshot(root, rows)
         inventory = function_coverage.test_inventory(root, graph)
@@ -135,8 +156,8 @@ def assess(root, rows, groups, checks=None, *, graph=None):
                     else "passed" if record.get("result") == "passed" and set(tests) <= passed else "incomplete")
         mapped = [n for n, c in checks.items() if key in c["scope"] and c.get("requirement", key) == key]
         if mapped:
-            states = [checks[n]["state"] for n in mapped]
-            verdict = next((v for v in states if v != "passed"), "passed")
+            validator_states = [checks[n]["state"] for n in mapped]
+            verdict = next((v for v in validator_states if v != "passed"), "passed")
             if not tests or verdict != "passed":
                 evidence = verdict
             tests = list(tests) + ["validator:" + n for n in mapped]
@@ -147,8 +168,8 @@ def assess(root, rows, groups, checks=None, *, graph=None):
             contract = project.closure(rows, [key, *cases])
             validators = {n: checks[n]["fingerprint"] for n in mapped}
             subjects = sorted(set(contract).union(*(checks[n]["scope"] for n in mapped)))
-            token = outputs.sha(verification.encode([specs[key], contract, validators,
-                                                     files if specs[key][3] else {}]))
+            token = t.ReviewToken(outputs.sha(verification.encode([specs[key], contract, validators,
+                                                     files if specs[key][3] else {}])))
             decision = review_state(reviews.get(key), token)
             if not ready or decision != "current":
                 stage = "review required"
@@ -182,7 +203,7 @@ def assess(root, rows, groups, checks=None, *, graph=None):
                 passes=len(passed), paths={k: v["path"] for k, v in ids.items()})
 
 
-def summary(data):
+def summary(data: t.Record) -> list[str]:
     req, work = data["requirements"], data["work"]
     stages = Counter(v["stage"] for v in req.values())
     states = Counter(v["state"] for v in work.values())
@@ -197,7 +218,7 @@ def summary(data):
               if r["review"] in ("missing", "stale"))]
 
 
-def tables(data):
+def tables(data: t.Record) -> t.Iterator[tuple[str, list[str], list[t.Sequence[str]]]]:
     req = data["requirements"]
     yield "Milestones", ["Milestone", "State", "Gates", "Exit criterion", "Work"], [
         [title, state, gates, criterion, " ".join(keys)]
@@ -217,7 +238,7 @@ def tables(data):
     yield "Delivered changes", ["Commit", "Capability"], list(data["history"].items())
 
 
-def console(data, command):
+def console(data: t.Record, command: str) -> None:
     print(*summary(data), sep="\n")
     for title, headers, rows in tables(data):
         if command == "coverage" and title != "Test coverage":
@@ -232,12 +253,12 @@ def console(data, command):
                 print(" | ".join(row))
 
 
-def report(data, html=False):
+def report(data: t.Record, html: bool = False) -> str:
     base = f"https://github.com/{data['repo']}" if data["repo"] else ""
-    def clean(s):
+    def clean(s: str) -> str:
         return escape(s).replace("|", "&#124;").replace("\n", " ")
 
-    def link(token):
+    def link(token: str) -> str:
         url = ""
         label = token
         if token in data["paths"]:

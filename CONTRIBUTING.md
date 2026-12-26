@@ -4,6 +4,19 @@ Start with a change to intent or a failing example. Preserve IDs when moving cla
 
 For a new report target copy targets/catalog.json to a new name and choose a unique output. Change its format and destination together. To retire it, remove the definition, build and review any remaining output before deleting it. A new implementation language needs an adapter and shared acceptance cases. Merely declaring a report does not supply an implementation.
 
+## Check Python types
+
+Use Python 3.12 in a development environment at the repository root.
+
+```sh
+python3 -m pip install -r requirements-typing.txt
+python3 tools/check_types.py
+```
+
+This checks every module in `implementations/python` with strict mypy for the Python 3.10 and 3.12 targets, then checks two intentional mistakes in [the negative fixture](tests/typing/invalid.py). A missing checker, a new engine error or a missing expected diagnostic fails the command. Keep new engine modules in scope. Use `python3 -m mypy` for the default 3.12 pass alone. Run the ordinary test and evidence sequence separately.
+
+The type checker is a development dependency. Installed packages publish annotations through `py.typed`. See [the boundary review](documentation/engine-audit.md#engine-wide-type-checking) for what the checks establish.
+
 ## Milestones and exit criteria
 
 Read the [generated development report](documentation/status.md) for milestones, requirements, verification and outstanding decisions. The [live issue list](https://github.com/habbler/SpecMake/issues) tracks discussions separately. Work predating the issue tracker appears under delivered changes.

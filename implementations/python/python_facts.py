@@ -1,22 +1,29 @@
 """Static observations only. Never import or execute the inspected project."""
 
+from __future__ import annotations
+
 import ast
-from collections import defaultdict
 import re
 import sys
+from collections import defaultdict
 
 if __package__:
-    from . import regions, outputs, python_bindings as bindings
+    from . import contracts as t
+    from . import outputs, regions
+    from . import python_bindings as bindings
 else:
-    import regions, outputs, python_bindings as bindings
+    import contracts as t
+    import outputs
+    import python_bindings as bindings
+    import regions
 
 VERSION = "ast-4-" + sys.implementation.cache_tag
 
 
-def extract(path, raw):
+def extract(path: str, raw: bytes) -> t.Record:
     module = path[:-3].replace("/", ".").removesuffix(".__init__")
     package = module if path.endswith("/__init__.py") else module.rpartition(".")[0]
-    facts = dict(
+    facts: t.Record = dict(
         module=module, nodes={}, imports=[], calls=[], diagnostics=[], digest=outputs.sha(raw)
     )
     if not all(name.isascii() and name.isidentifier() for name in module.split(".")):
@@ -31,8 +38,9 @@ def extract(path, raw):
     lines = [3 if raw.startswith(b"\xef\xbb\xbf") else 0]
     lines.extend(m.end() for m in re.finditer(rb"\r\n?|\n", raw))
 
-    def position(node):
+    def position(node: ast.expr | ast.stmt | ast.alias) -> t.Record:
         start = lines[node.lineno - 1] + node.col_offset
+        assert node.end_lineno is not None and node.end_col_offset is not None
         end = lines[node.end_lineno - 1] + node.end_col_offset
         loc = regions.span(path, raw, start, end)
         loc.update(line=node.lineno, column=len(raw[lines[node.lineno - 1] : start].decode()) + 1)
@@ -42,10 +50,10 @@ def extract(path, raw):
         owner = module
         generator_depth = 0
 
-        def __init__(self):
+        def __init__(self) -> None:
             self.scopes = [bindings.Scope(tree, module, package)]
 
-        def add(self, key, kind, loc, **extra):
+        def add(self, key: str, kind: str, loc: t.Record, **extra: object) -> None:
             if not key.isascii():
                 facts["diagnostics"].append(f"{path}: unsupported Unicode identifier {key}")
                 return
@@ -64,7 +72,7 @@ def extract(path, raw):
                 **extra,
             )
 
-        def visit_Import(self, node):
+        def visit_Import(self, node: ast.Import | ast.ImportFrom) -> None:
             for name, value, base, alias in bindings.imports(node, package):
                 facts["imports"].append(
                     dict(
@@ -81,7 +89,12 @@ def extract(path, raw):
 
         visit_ImportFrom = visit_Import
 
-        def definition(self, node, kind, **extra):
+        def definition(
+            self,
+            node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef,
+            kind: str,
+            **extra: object,
+        ) -> None:
             # Decorators, defaults and bases are evaluated outside the new scope.
             for field, value in ast.iter_fields(node):
                 if field == "body":
@@ -98,7 +111,7 @@ def extract(path, raw):
                 self.visit(stmt)
             self.owner, self.scopes = previous
 
-        def visit_FunctionDef(self, node):
+        def visit_FunctionDef(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
             signature = (
                 type(node).__name__,
                 ast.dump(node.args),
@@ -111,10 +124,10 @@ def extract(path, raw):
 
         visit_AsyncFunctionDef = visit_FunctionDef
 
-        def visit_ClassDef(self, node):
+        def visit_ClassDef(self, node: ast.ClassDef) -> None:
             self.definition(node, "Type")
 
-        def assertion(self, node, method):
+        def assertion(self, node: ast.Assert | ast.Call, method: str) -> None:
             self.add(
                 f"{self.owner}:assert:{node.lineno}:{node.col_offset}",
                 "Assertion",
@@ -123,11 +136,11 @@ def extract(path, raw):
                 method=method,
             )
 
-        def visit_Assert(self, node):
+        def visit_Assert(self, node: ast.Assert) -> None:
             self.assertion(node, "assert")
             self.generic_visit(node)
 
-        def visit_Lambda(self, node):
+        def visit_Lambda(self, node: ast.Lambda) -> None:
             self.visit(node.args)
             previous = self.scopes
             self.scopes = [s for s in previous if not isinstance(s.parent_node, ast.ClassDef)]
@@ -135,12 +148,15 @@ def extract(path, raw):
             self.visit(node.body)
             self.scopes = previous
 
-        def visit_GeneratorExp(self, node):
+        def visit_GeneratorExp(
+            self,
+            node: ast.GeneratorExp | ast.ListComp | ast.SetComp | ast.DictComp,
+        ) -> None:
             self.generator_depth += 1
             self.generic_visit(node)
             self.generator_depth -= 1
 
-        def visit_Call(self, node):
+        def visit_Call(self, node: ast.Call) -> None:
             if (
                 isinstance(node.func, ast.Attribute)
                 and isinstance(node.func.value, ast.Name)
@@ -180,7 +196,15 @@ def extract(path, raw):
     return facts
 
 
-def suggestion(facts, owner, relation, target, loc, spelling, method):
+def suggestion(
+    facts: t.Record,
+    owner: str,
+    relation: str,
+    target: str,
+    loc: t.Record,
+    spelling: str,
+    method: str,
+) -> t.Record:
     return dict(
         id=f"{relation.removesuffix('s')}:{owner}:{loc['start']}",
         source=owner,
@@ -201,7 +225,12 @@ def suggestion(facts, owner, relation, target, loc, spelling, method):
     )
 
 
-def link(files, nodes, diagnostics, coverage):
+def link(
+    files: t.Records,
+    nodes: t.Records,
+    diagnostics: list[str],
+    coverage: t.Record,
+) -> t.Iterator[t.Record]:
     """Relink unchanged callers against the current set of parsed definitions."""
     definitions = {}
     modules = {}

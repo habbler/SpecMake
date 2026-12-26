@@ -1,27 +1,33 @@
 """Differential checks against executable contracts. Only explicit commands run code."""
 
+from __future__ import annotations
+
 import json
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 if __package__:
+    from . import contracts as t
     from . import outputs, project, records
     from .revalidation import digest
     from .vocabulary import check
 else:
-    import outputs, project, records
+    import contracts as t
+    import outputs
+    import project
+    import records
     from revalidation import digest
     from vocabulary import check
 
 
-def canonical(value):
+def canonical(value: object) -> bytes:
     # Keep booleans, integers, floats and strings distinct, including nested values.
     return json.dumps(value, sort_keys=True, allow_nan=False, ensure_ascii=False).encode()
 
 
-def cases(items):
+def cases(items: t.Records) -> t.Records:
     check(isinstance(items, dict) and items, "expected nonempty cases keyed by ID")
     for key, item in items.items():
         check(
@@ -39,10 +45,10 @@ def cases(items):
     return items
 
 
-def load(root, spec, files):
+def load(root: t.Path, spec: t.Record, files: t.Strings) -> tuple[t.Record, list[str]]:
     """Fingerprint the manifest and each explicitly identified adapter dependency."""
 
-    def read(rel):
+    def read(rel: str) -> tuple[str, bytes]:
         path = project.local(root, rel)
         key = path.relative_to(root).as_posix()
         data = path.read_bytes()
@@ -113,7 +119,7 @@ def load(root, spec, files):
     return policy, sorted(protected)
 
 
-def invoke(root, adapter, request, deadline):
+def invoke(root: t.Path, adapter: t.Record, request: t.Record, deadline: float) -> t.Record:
     cmd = [sys.executable if a == "{python}" else a for a in adapter["command"]]
     remaining = deadline - time.monotonic()
     check(remaining > 0, "comparison timed out")
@@ -126,7 +132,7 @@ def invoke(root, adapter, request, deadline):
     return reply
 
 
-def normalize(adapter, reply):
+def normalize(adapter: t.Record, reply: t.Record) -> object:
     check(set(reply) == {"observation"}, "expected one observation")
     raw = reply["observation"]
     if "normalize" not in adapter:
@@ -137,11 +143,11 @@ def normalize(adapter, reply):
     raise ValueError("unmapped observation")
 
 
-def run(root, c, fixture=None):
+def run(root: t.Path, c: t.Check, fixture: t.Record | None = None) -> t.Record:
     """Return one independent observation per target and case, with no checkout writes."""
     policy = c["comparison"]
     deadline = time.monotonic() + c["timeout"]
-    report = dict(
+    report: t.Record = dict(
         inputs=c["fingerprint"],
         versions={
             n: a["version"] for n, a in [("oracle", policy["oracle"]), *policy["targets"].items()]
@@ -178,8 +184,8 @@ def run(root, c, fixture=None):
     for key, item in sorted(suite.items()):
         allowed = {canonical(x) for x in item["allowed"]}
         actual = {}
-        failed = []
-        references = []
+        failed: list[str] = []
+        references: list[str] = []
         for name, adapter in sorted(policy["targets"].items()):
             try:
                 value = normalize(
@@ -219,14 +225,16 @@ def run(root, c, fixture=None):
     return report
 
 
-def compare(root, index, name, replay):
+def compare(root: t.Path, index: t.Index, name: str, replay: str | None) -> int:
     if __package__:
-        from . import verification, revalidation
+        from . import revalidation, verification
     else:
-        import verification, revalidation
+        import revalidation
+        import verification
     checks, _, _, saved = verification.inspect(root, index(root))
-    c = checks.get(name, {})
-    check("comparison" in c, "select a comparison validator")
+    c = checks.get(name)
+    if c is None or "comparison" not in c:
+        raise ValueError("select a comparison validator")
     reasons = revalidation.blocked(c, checks)
     check(not reasons, f"blocked: {reasons}")
     fixture = None

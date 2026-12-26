@@ -11,10 +11,10 @@
         "python"
       ],
       "region": [
-        "def review_state(decision, token):",
-        "def assess(root, rows, groups, checks=None, *, graph=None):"
+        "def review_state(decision: object, token: t.ReviewToken) -> t.Review:",
+        "def assess("
       ],
-      "sha256": "92f45698ae1deed65e2686c93bf3909bf12b7547fe610339b26b98c4eb4f43c2",
+      "sha256": "ec43f14728c2f174ab15667ac402d7e52f67266b535ac76e16d17ad4dd8cb94b",
       "subjects": [
         "AC-04",
         "AC-21",

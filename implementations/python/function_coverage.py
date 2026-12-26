@@ -1,17 +1,22 @@
 """Join reviewed requirement links to Python declarations for local and public reports."""
 
+from __future__ import annotations
+
 import ast
+import re
 from collections import Counter
 from html import escape
 from pathlib import Path
-import re
 from string import Template
 from urllib.parse import quote
 
 if __package__:
+    from . import contracts as t
     from . import project, python_facts
 else:
-    import project, python_facts
+    import contracts as t
+    import project
+    import python_facts
 
 
 CORE = {
@@ -21,7 +26,7 @@ CORE = {
 }
 
 
-def audit(root, graph):
+def audit(root: t.Path, graph: t.Record) -> t.Record:
     by_span = {}
     inventory = {}
     errors = []
@@ -69,9 +74,10 @@ def audit(root, graph):
     )
 
 
-def test_inventory(root, graph):
+def test_inventory(root: t.Path, graph: t.Record) -> t.Records:
     """Match accepted checks to exact unittest declarations without importing test code."""
-    tests, starts = {}, {}
+    tests: t.Records = {}
+    starts: dict[tuple[str, int], str] = {}
     for file in sorted((root / "tests/python").glob("test*.py")):
         path = file.relative_to(root).as_posix()
         raw = project.local(root, path).read_bytes()
@@ -116,17 +122,22 @@ def test_inventory(root, graph):
         ):
             raise ValueError(f"{edge['id']}: unresolved test or requirement")
         span = declarations[0]
-        name = starts.get((span["path"], span["start"]))
-        if not name:
+        linked_name = starts.get((span["path"], span["start"]))
+        if not linked_name:
             raise ValueError(f"{edge['id']}: anchor does not start a test")
-        if dest not in tests[name]["requirements"]:
-            tests[name]["requirements"].append(dest)
+        if dest not in tests[linked_name]["requirements"]:
+            tests[linked_name]["requirements"].append(dest)
     return tests
 
 
-def symbol_rows(inventory, repo, allowed, ids):
+def symbol_rows(
+    inventory: t.Records,
+    repo: str,
+    allowed: set[str],
+    ids: set[str],
+) -> tuple[str, t.Counter[str]]:
     lines = []
-    counts = Counter()
+    counts: Counter[str] = Counter()
     for key, row in sorted(inventory.items()):
         path = row["path"]
         if path not in allowed:
@@ -150,7 +161,11 @@ def symbol_rows(inventory, repo, allowed, ids):
     return "\n".join(lines), counts
 
 
-def requirement_rows(requirements, functions, tests):
+def requirement_rows(
+    requirements: t.Records,
+    functions: t.Records,
+    tests: t.Records,
+) -> tuple[str, int]:
     counts = [
         Counter(req for row in items.values() for req in row["requirements"])
         for items in (functions, tests)
@@ -175,7 +190,7 @@ def requirement_rows(requirements, functions, tests):
     return "\n".join(lines), passing
 
 
-def render(root, graph, target, assessment):
+def render(root: t.Path, graph: t.Record, target: t.Record, assessment: t.Record) -> bytes:
     """Export public identifiers, locations and evidence states only."""
     repo = target.get("repository")
     if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
@@ -219,7 +234,7 @@ def render(root, graph, target, assessment):
         ),
     ]:
         if view == "requirements":
-            body, linked, counts = req_rows, passing, {}
+            body, linked, counts = req_rows, passing, Counter[str]()
             headers = ["Requirement", "Implementation", "Unit tests", "Evidence"]
             yes, no = "Supported", "Gaps"
         else:

@@ -7,13 +7,14 @@
     }
   },
   "coverage": {
-    "sha256": "8f5f0d428f7ea4f6bc83ce6f2d93170bdd28a7a5e0f6dcc97f7311a38ce3d223",
+    "sha256": "2d238e2a4d0dd47a4ecf87e94e8d244b0527cb04994c18d1a8fdd8bc209cbc05",
     "target": {
       "format": "specification-coverage",
       "modules": [
         "implementations/python/agents.py",
         "implementations/python/brief.py",
         "implementations/python/comparison.py",
+        "implementations/python/contracts.py",
         "implementations/python/controlled.py",
         "implementations/python/development.py",
         "implementations/python/explorer.py",
@@ -69,7 +70,7 @@
     }
   },
   "github-pages": {
-    "sha256": "68230278e9981b06a2f122be76d9ab46a0d86000698a47b3083efa75b7de51fe",
+    "sha256": "0597ce7c9e83efebbfc8537954fdeda778c34a3a329442fc693d6fda1c275742",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -84,7 +85,7 @@
     }
   },
   "status": {
-    "sha256": "2ef366290e7bd4321907a65a8a961261d4942ecb36746d7c497a4e67872dc3d7",
+    "sha256": "6f050a4a12fa9c5341c449c4cc0430becff6fd794380545db7681bb88c57f3bb",
     "target": {
       "format": "development",
       "output": "status.md"

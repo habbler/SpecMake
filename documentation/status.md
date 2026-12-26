@@ -68,7 +68,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) Bound a repair by affected claims | verified | Stage an allowlisted multi-file repair with independent checks, protected regions, counterexamples and an empty second plan. | — |
 | [FR-25](https://github.com/habbler/SpecMake/blob/main/specifications/functional/questions.md) Answer questions from scoped evidence | verified | Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review. | — |
 | [FR-26](https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md) Apply the engineering workflow to SpecMake | verified | Audit direct implementation and test links, show verification evidence, compare three core decisions and repair a stale approval in isolation. | [OBL-09](https://github.com/habbler/SpecMake/issues/9) |
-| [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) Make engine decisions independently checkable | in progress | Typed stored verdicts and a measured fault baseline. Independent histories, wider typed boundaries and shrinking remain open. | [OBL-17](https://github.com/habbler/SpecMake/issues/11) |
+| [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) Make engine decisions independently checkable | in progress | Strict engine typing, typed read and verdict interfaces and 19 fault checks. Independent histories and shrinking remain open. | [OBL-17](https://github.com/habbler/SpecMake/issues/11) |
 
 ## Outstanding work
 

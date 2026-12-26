@@ -1,22 +1,29 @@
 """Preview and apply one trusted proposal per invocation. Copies are not sandboxes."""
 
+from __future__ import annotations
+
 import contextlib
 import difflib
 import io
 import json
-from pathlib import Path
 import shutil
 import tempfile
+from pathlib import Path
 
 if __package__:
+    from . import contracts as t
     from . import outputs, ownership, project, verification
     from .vocabulary import check
 else:
-    import outputs, ownership, project, verification
+    import contracts as t
+    import outputs
+    import ownership
+    import project
+    import verification
     from vocabulary import check
 
 
-def ignore(directory, names):
+def ignore(directory: str | t.Path, names: t.Iterable[str]) -> list[str]:
     return [
         n
         for n in names
@@ -26,10 +33,10 @@ def ignore(directory, names):
     ]
 
 
-def snapshot(root):
+def snapshot(root: t.Path) -> t.Strings:
     files = {}
 
-    def scan(folder):
+    def scan(folder: t.Path) -> None:
         children = list(folder.iterdir())
         omitted = ignore(folder, [p.name for p in children])
         for path in children:
@@ -39,15 +46,18 @@ def snapshot(root):
                 scan(path)
             else:
                 check(path.is_file(), f"unsupported input {path}")
-                files[path.relative_to(root).as_posix()] = outputs.sha(outputs.read(path))
+                data = outputs.read(path)
+                if data is None:
+                    raise ValueError(f"input disappeared: {path}")
+                files[path.relative_to(root).as_posix()] = outputs.sha(data)
 
     scan(root)
     return files
 
 
-def proposal(root, folder, paths):
-    changes = {}
-    diffs = {}
+def proposal(root: t.Path, folder: t.Path | None, paths: t.Records) -> tuple[t.Patch, t.Strings]:
+    changes: t.Patch = {}
+    diffs: t.Strings = {}
     if folder is None:
         return changes, diffs
     folder = folder.resolve()
@@ -63,10 +73,14 @@ def proposal(root, folder, paths):
         check(file.is_file() and rel in paths, f"protected or undeclared candidate {rel}")
         before = outputs.read(ownership.destination(root, rel))
         after = outputs.read(file)
+        if after is None:
+            raise ValueError(f"candidate disappeared: {rel}")
         if before == after:
             continue
         region = paths[rel]["region"]
         if region:
+            if before is None:
+                raise ValueError(f"missing protected destination: {rel}")
             check(
                 ownership.outside(before, region) == ownership.outside(after, region),
                 f"protected region changed in {rel}",
@@ -83,9 +97,9 @@ def proposal(root, folder, paths):
     return changes, diffs
 
 
-def inspect(root, index):
-    groups = {}
-    texts = {}
+def inspect(root: t.Path, index: t.Index) -> t.Record:
+    groups: t.Records = {}
+    texts: t.Strings = {}
     rows = index(root, texts=texts, interventions=groups)
     checks = verification.inspect(root, rows)[0]
     targets, paths = ownership.resolve(root, rows, checks, groups)
@@ -103,7 +117,7 @@ def inspect(root, index):
     )
 
 
-def run_checks(stage, index):
+def run_checks(stage: t.Path, index: t.Index) -> tuple[int, t.Strings]:
     # Keep stdout machine readable even for validators that log to stdout.
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         rc = verification.verify(stage, index, capture=True)
@@ -111,26 +125,32 @@ def run_checks(stage, index):
     return rc, {k: c["state"] for k, c in checks.items()}
 
 
-def validate(root, index, plan, patch, base):
+def validate(
+    root: t.Path,
+    index: t.Index,
+    plan: t.Record,
+    patch: t.Patch,
+    base: t.Strings,
+) -> t.Record:
     _, area = project.config(root)
     evidence = (area / "metadata/provenance/validators.json").relative_to(root).as_posix()
-    result = {}
+    result: t.Record = {}
     with tempfile.TemporaryDirectory() as tmp:
 
-        def copy(name):
+        def copy(name: str) -> t.Path:
             stage = Path(tmp).resolve() / name
             check(not stage.is_relative_to(root), "temporary directory inside project")
             shutil.copytree(root, stage, ignore=ignore)
             check(snapshot(stage) == base and inspect(stage, index) == plan, "staged inputs differ")
             return stage
 
-        def variant(name, files):
+        def variant(name: str, files: t.Patch) -> t.Path:
             stage = copy(name)
             for rel, data in files.items():
                 outputs.replace(ownership.destination(stage, rel), data)
             return stage
 
-        def checked(stage):
+        def checked(stage: t.Path) -> tuple[int, t.Strings]:
             # A failing control is evidence too. Guard it like the complete candidate.
             expected = snapshot(stage)
             result = run_checks(stage, index)
@@ -172,7 +192,13 @@ def validate(root, index, plan, patch, base):
     return result
 
 
-def run(root, index, folder=None, accept=None, execute=False):
+def run(
+    root: t.Path,
+    index: t.Index,
+    folder: t.Path | None = None,
+    accept: t.RepairToken | None = None,
+    execute: bool = False,
+) -> int:
     _, area = project.config(root)
     plan = inspect(root, index)
     base = snapshot(root)
@@ -198,7 +224,7 @@ def run(root, index, folder=None, accept=None, execute=False):
     check(plan["validators"], "no validators")
     blockers = {rel: item["blockers"] for rel, item in plan["outputs"].items() if item["blockers"]}
     check(not blockers, f"unresolved obligations: {blockers}")
-    token = outputs.sha(verification.encode(plan))
+    token = t.RepairToken(outputs.sha(verification.encode(plan)))
     check(accept is None or accept == token, "stale repair preview")
     if batch:
         inputs = {k: plan[k] for k in ("targets", "outputs", "validators", "missing", "cases")}

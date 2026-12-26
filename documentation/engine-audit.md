@@ -4,18 +4,28 @@
 
 This is the 11.1 audit of the [Python engine at 5b046e3](https://github.com/habbler/SpecMake/tree/5b046e3dcd91f771f2c831bb35aec263f4d5eff5/implementations/python). Line numbers below refer to that revision. [FR-27](../specifications/functional/engine-correctness.md) and [FM-11](../specifications/formal/engine-correctness.md) describe the proposed destination. The audit records current behavior. It does not settle the requirement or OBL-17.
 
+## Engine-wide type checking
+
+The rollout covers all 30 Python files in the engine, including the six audited modules, CLI, package entry points and adapters. All 182 function and method definitions in this revision have annotated parameters (apart from the implicit receiver) and return types. The count includes the index callback protocol. The implementation audit counts its declaration as unlinked.
+
+Run the [development check](../CONTRIBUTING.md#check-python-types) from the root. The command uses strict mypy 2.5.0 with 3.10 and 3.12 as static targets, on a Python 3.12 host. We retained the checker used for the receipt experiment. The same Python environment installs it and the TOML fallback. No checker runs during ordinary SpecMake operations. We did not benchmark competing checkers.
+
+| Boundary | What the checker sees |
+|---|---|
+| [Shared interfaces](../implementations/python/contracts.py) | The index callback accepts a project path and named output maps. Read observations distinguish a known value from an unknown reason. Checks carry command, scope, fingerprint and state, with extra fields for bound claims and comparisons. |
+| [Review](../implementations/python/development.py) and [repair](../implementations/python/controlled.py) | Distinct review and repair token types prevent accidental substitution in typed calls. They remain strings in JSON and CLI usage. Freshness comparisons still run at execution time. |
+| [File writes](../implementations/python/outputs.py) | A destination is a path. Proposed content is bytes. A prior value can also be absent. Repair rejects an input or proposed file that vanishes during collection. |
+| [Negative checks](../tests/typing/invalid.py) | The checker must reject a repair token passed to review and an unknown validator protocol. The script checks the diagnostic category and implicated types, so an unavailable checker or unrelated failure cannot satisfy the fixture. |
+
+**Limits.** The configuration checks package imports. The standalone script selects alternative imports at runtime and is exercised by the CLI tests. Open JSON records still allow dynamic values through `Record`. Argparse, SQLite, provider data and external commands require runtime validation. For example, a token read from arbitrary JSON can have the correct static type and still refer to an obsolete proposal. The type checker cannot replace the stale-preview test. Tests, development tools and user projects are outside the engine typing target. Checking a Python version statically does not execute its interpreter.
+
 ## Follow-up · first typed decision
 
 The original counterexample below is fixed. With the new engine its output is `passed unknown 0 0`. The current inconsistent receipt is ineligible for reuse and the successful rerun replaces it. The original observation and fault table remain pinned to the baseline.
 
 [receipts.decide](../implementations/python/receipts.py) owns the shared verdict rule. The protocol is a literal type. External result and exit code enter as objects and undergo exact runtime checks. The immutable decision includes the state and a reason. The adapters project the state into the existing API. They still own freshness, active reads, witness structure, comparison details and writes. The reason is internal. These checks do not authenticate stored evidence.
 
-Strict checking covered this module only, using development-only mypy 2.5.0 with the Python 3.10 target. Run from the repository root with mypy installed. The second command must fail with an argument type diagnostic.
-
-```sh
-python3 -m mypy --strict --python-version 3.10 implementations/python/receipts.py
-python3 -m mypy --strict --python-version 3.10 -c 'from implementations.python.receipts import decide; decide("other", "passed", 0)'
-```
+The initial experiment covered only receipts.py. The engine-wide check below supersedes that experiment.
 
 [Adoption tests](../tests/python/test_adoption.py) cover missing codes, contradictions, rerun and validator version changes. [Receipt tests](../tests/python/test_receipts.py) distinguish command failure from semantic disagreement, check Boolean exit codes and reject equal expected and actual values from a live checker. The repeated-decision check guards file opens and subprocess execution only. This leaves broader effect checks and generated histories open.
 

@@ -1,14 +1,19 @@
 """Repository-local text anchors. A weak match never becomes a binding."""
 
+from __future__ import annotations
+
 if __package__:
-    from . import project, outputs
+    from . import contracts as t
+    from . import outputs, project
     from .vocabulary import check
 else:
-    import project, outputs
+    import contracts as t
+    import outputs
+    import project
     from vocabulary import check
 
 
-def span(path, raw, start, end):
+def span(path: str, raw: bytes, start: int, end: int) -> t.Record:
     before = raw[:start]
     return dict(
         path=path,
@@ -20,7 +25,7 @@ def span(path, raw, start, end):
     )
 
 
-def anchor(root, path, start, end):
+def anchor(root: t.Path, path: str, start: int, end: int) -> t.Record:
     raw = project.local(root, path).read_bytes()
     check(0 <= start < end <= len(raw), "invalid UTF-8 byte interval")
     return dict(
@@ -33,7 +38,7 @@ def anchor(root, path, start, end):
     )
 
 
-def resolve(root, regions):
+def resolve(root: t.Path, regions: t.Rows) -> t.Record:
     check(isinstance(regions, list) and regions, "regions must be a nonempty array")
     result, keys = [], set()
     for r in regions:
