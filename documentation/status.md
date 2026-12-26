@@ -2,7 +2,7 @@
 
 26 requirements · 5 in progress, 21 verified
 
-2 open · 0 blocked · 0 stale · 13 resolved obligations
+3 open · 0 blocked · 0 stale · 13 resolved obligations
 
 Test record passed · 118 passing tests on current inputs
 
@@ -74,6 +74,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 |---|---|---|---|---|
 | OBL-14 | Choose a safe explorer export | open | — | internal |
 | OBL-15 | Replace the bootstrap after independent engine comparison | open | — | internal |
+| [OBL-16](https://github.com/habbler/SpecMake/issues/10) | Evaluate ANVIL as an optional Shen verifier and oracle for dependency closure | open | — | [#10](https://github.com/habbler/SpecMake/issues/10) |
 
 ## Resolved work
 

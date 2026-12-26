@@ -1,0 +1,16 @@
+{
+  "title": "Evaluate ANVIL as an optional Shen verifier and oracle for dependency closure",
+  "kind": "experiment",
+  "question": "Can ANVIL establish useful laws about a Shen model of FM-10 closure and help detect defects in the Python engine at a reasonable cost?",
+  "links": {
+    "proposal": ["ARCH-15", "ARCH-16"]
+  },
+  "cases": {
+    "anvil-baseline": "Pin the toolchain and reproduce a successful verification and a shrunk counterexample.",
+    "anvil-laws": "Model closure independently. Record the status and assumptions of each law. Challenge leastness with an implementation that returns every node.",
+    "anvil-comparison": "Replay the four existing closure examples and bounded generated cases through the Python adapter. Retain a failing fixture for a deliberate defect.",
+    "anvil-evidence": "Separate model verification from Python conformance. Check manifest replay, missing laws, changed imports, tool changes and unavailable execution.",
+    "anvil-decision": "Compare cost and defect detection with the Python baseline. Record an adopt, restrict or defer decision with reproducible evidence."
+  },
+  "escalate": true
+}

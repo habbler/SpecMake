@@ -775,6 +775,31 @@
     "title": "Simulating incremental changes"
   },
   {
+    "depends": [
+      "ARCH-11",
+      "ARCH-12",
+      "ARCH-13",
+      "FM-10",
+      "FR-06"
+    ],
+    "digest": "ee3cf64a65dc5134c1f5f97afb9eb422d0d06f35fd94781e8eb609ea81b765ec",
+    "id": "ARCH-15",
+    "path": "architecture/anvil.md",
+    "title": "ANVIL as an optional Shen verification backend"
+  },
+  {
+    "depends": [
+      "AC-26",
+      "ARCH-14",
+      "ARCH-15",
+      "FM-03"
+    ],
+    "digest": "8a3b1fb0d8f2df744995e4d930e2445288df54af5d6a3adb90dbf05ca392dd8c",
+    "id": "ARCH-16",
+    "path": "architecture/anvil.md",
+    "title": "A falsifiable closure experiment"
+  },
+  {
     "depends": [],
     "digest": "1162ec62f773aa80a7cc456fb85449746f865203dcd2331e62634d001b15bad1",
     "id": "BR-01",
