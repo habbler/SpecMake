@@ -20,6 +20,8 @@ The [read-only workflow](.agents/skills/specmake-explore/SKILL.md) uses local gr
 
 [See how SpecMake checks itself](documentation/self-hosting.md). Inspect unlinked engine functions, compare three decisions with executable contracts and try a repair drill in a disposable copy.
 
+[Formal specifications, arity and conformance claims](architecture/formal-specifications.md) · [Proposed simulation experiment](https://habbler.github.io/SpecMake/#ARCH-14)
+
 [Compare an implementation with an executable specification](documentation/comparison.md). Try `specmake compare balance` in the [ledger example](examples/differential/). Add a historical reference or further targets only when useful.
 
 [Try controlled repair](documentation/controlled-repair.md) with the [posting example](examples/posting/). Preview a two-file patch, preserve shared work and confirm that the next plan has no writes.

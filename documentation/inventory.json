@@ -721,6 +721,60 @@
     "title": "Migration without loss"
   },
   {
+    "depends": [
+      "ARCH-06",
+      "ARCH-07",
+      "FM-01",
+      "FM-02",
+      "FM-03",
+      "FM-10"
+    ],
+    "digest": "ec7bb3ce58dc1e332f8d2d2de36da9adac668010714480ba7b18cd21007cad48",
+    "id": "ARCH-11",
+    "path": "architecture/formal-specifications.md",
+    "title": "Formal specifications and their representations"
+  },
+  {
+    "depends": [
+      "ARCH-11",
+      "FM-04",
+      "FR-20",
+      "ONT-01",
+      "ONT-02"
+    ],
+    "digest": "01d355f901b66946b3fd03717758a5f16702459008b9f383bae422fffae6376a",
+    "id": "ARCH-12",
+    "path": "architecture/formal-specifications.md",
+    "title": "Arity and traceability"
+  },
+  {
+    "depends": [
+      "ARCH-09",
+      "ARCH-12",
+      "FM-09",
+      "FR-23"
+    ],
+    "digest": "245e693b72d20d405340b450b63e01138247a0864fe6d174836a603cd9a1c9b8",
+    "id": "ARCH-13",
+    "path": "architecture/formal-specifications.md",
+    "title": "Scoped conformance claims"
+  },
+  {
+    "depends": [
+      "AC-18",
+      "ARCH-13",
+      "FM-01",
+      "FM-03",
+      "FM-07",
+      "FM-08",
+      "FR-20"
+    ],
+    "digest": "aa0d25a304fb418a07e04d94d9179517d5e8147b0dd89e6f149a4f3d103fb1e9",
+    "id": "ARCH-14",
+    "path": "architecture/formal-specifications.md",
+    "title": "Simulating incremental changes"
+  },
+  {
     "depends": [],
     "digest": "1162ec62f773aa80a7cc456fb85449746f865203dcd2331e62634d001b15bad1",
     "id": "BR-01",

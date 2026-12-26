@@ -71,6 +71,10 @@ Generated from identified sections. Edit the sources.
 | ARCH-08 | [Query and plan boundary](../architecture/semantic-index.md) | ADR-09, ADR-12, ARCH-06, ARCH-07, FM-08, FR-18, FR-19, FR-20 |
 | ARCH-09 | [Evidence and publication](../architecture/semantic-index.md) | ADR-13, ADR-15, ADR-16, ARCH-08, FR-22, FR-23, FR-24 |
 | ARCH-10 | [Migration without loss](../architecture/semantic-index.md) | ADR-03, ARCH-06, FR-16 |
+| ARCH-11 | [Formal specifications and their representations](../architecture/formal-specifications.md) | ARCH-06, ARCH-07, FM-01, FM-02, FM-03, FM-10 |
+| ARCH-12 | [Arity and traceability](../architecture/formal-specifications.md) | ARCH-11, FM-04, FR-20, ONT-01, ONT-02 |
+| ARCH-13 | [Scoped conformance claims](../architecture/formal-specifications.md) | ARCH-09, ARCH-12, FM-09, FR-23 |
+| ARCH-14 | [Simulating incremental changes](../architecture/formal-specifications.md) | AC-18, ARCH-13, FM-01, FM-03, FM-07, FM-08, FR-20 |
 | BR-01 | [Preserve engineering decisions](../specifications/business/intent.md) |  |
 | BR-02 | [Support several implementations](../specifications/business/intent.md) |  |
 | BR-03 | [Keep the project recoverable](../specifications/business/intent.md) |  |
