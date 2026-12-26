@@ -1,12 +1,13 @@
 {
   "id": "SK-09",
   "name": "architecture-review",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "ARCH-01",
     "ADR-01",
-    "FM-03"
+    "FM-03",
+    "ARCH-12"
   ],
   "inputs": [
     "candidate diff",
@@ -15,11 +16,14 @@
   ],
   "outputs": [
     "prioritized findings",
-    "counterexamples"
+    "counterexamples",
+    "interaction risks"
   ],
   "validators": [
     "change simulation",
-    "ownership audit"
+    "ownership audit",
+    "type agreement",
+    "failure recovery"
   ],
   "preserves": [
     "working tree",

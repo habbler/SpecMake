@@ -1,12 +1,15 @@
 {
   "id": "SK-02",
   "name": "formalize",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FM-01",
     "FM-02",
-    "FM-03"
+    "FM-03",
+    "ARCH-11",
+    "ARCH-12",
+    "ARCH-13"
   ],
   "inputs": [
     "approved clauses",
@@ -14,11 +17,15 @@
   ],
   "outputs": [
     "formal predicate",
-    "counterexample"
+    "counterexample",
+    "representation choice",
+    "assurance limits"
   ],
   "validators": [
     "boundary evaluation",
-    "consistency with source"
+    "consistency with source",
+    "non-vacuous witness",
+    "independent oracle scope"
   ],
   "preserves": [
     "approved meaning",

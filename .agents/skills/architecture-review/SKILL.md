@@ -1,12 +1,17 @@
 ---
 name: architecture-review
-description: Review SpecMake for knowledge duplication, information leakage, bypassed boundaries and excessive coupling.
+description: Review module boundaries, typed contracts, interactions and failure recovery for coupling, information leakage, duplicated policy and avoidable complexity. Read only.
 ---
 
-Read the adjacent [contract](contract.json) and apply the repository's AGENTS.md.
+# Review a system through changes
 
-Review without editing. Trace one representative change from specification through parser, scheduler, adapter and publisher where implemented. Identify which module owns each decision and which callers must know its representation.
+Leave the working tree unchanged. Read project instructions, any adjacent contract, the relevant requirements and one real execution path. Distinguish current defects from planned capabilities. Cite observed evidence and mark inferred interactions.
 
-Try a second change, such as a new target or moving a clause. Locate duplicated policy, special-case bypasses, hidden I/O, cache-only authority and leaking target assumptions. Similar-looking independent test oracles may be intentional. Avoid merging them into the implementation merely to reduce repetition.
+1. Choose a representative rule change and a second independent change such as adding a target or replacing storage. Trace callers, public interface, domain owner, adapters and effects. List which components must change and why. Look for policy repeated in several modules, dependencies in both directions, representation leakage, hidden I/O, cache-only authority and bypasses around the owner.
+2. Compare the producer's and consumer's types. Check parameter roles, units, optionality, collection order, error variants, compatibility and validation of untrusted data. Look for states the interface accepts that the domain forbids. Check exhaustiveness when a new state is added. A well-typed amount in the wrong currency remains a bug.
+3. Replay a success and an interrupted interaction on paper. Identify who commits, who can observe partial state, who retries and who reconciles an unknown outcome. Try a duplicate message, out-of-order callback or concurrent update where applicable. If two components assume the other performs rollback, describe the exact failing sequence.
+4. Ask what could be removed. Prefer an existing type, checker or function over an extra service, adapter or dependency unless it buys a named guarantee. Keep a second implementation when its independence catches shared mistakes. Identical production and oracle logic can hide the same bug.
 
-For each finding give severity, file and line, violated obligation, concrete failure scenario and smallest corrective boundary. Separate missing future capabilities from current regressions.
+For Python inspect broad dictionaries, unchecked casts, mutable defaults and unvalidated external records at the boundary. For Haskell inspect partial matches and where effects escape the domain. For ABAP inspect released interfaces, shared DDIC semantics and transaction ownership. Apply equivalent checks in the project's own language.
+
+Report findings by severity with path and line, violated clause, shortest counterexample, affected callers, smallest corrective boundary and a regression check. If no defect is established, state the paths examined and gaps. Do not prescribe a split just because a module is large.

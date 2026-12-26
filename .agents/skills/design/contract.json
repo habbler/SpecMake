@@ -1,12 +1,13 @@
 {
   "id": "SK-04",
   "name": "design",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "ARCH-01",
     "ARCH-03",
-    "ADR-01"
+    "ADR-01",
+    "ARCH-12"
   ],
   "inputs": [
     "functional clauses",
@@ -15,11 +16,15 @@
   ],
   "outputs": [
     "decision record",
-    "interface contract"
+    "interface contract",
+    "typed boundary map",
+    "success and recovery traces"
   ],
   "validators": [
     "alternative comparison",
-    "dependency direction"
+    "dependency direction",
+    "interaction failure",
+    "second client or target"
   ],
   "preserves": [
     "shared semantics",

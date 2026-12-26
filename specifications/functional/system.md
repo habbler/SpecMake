@@ -60,4 +60,4 @@ Preview diffs without editing tracked files. Treat existing authored and externa
 
 ## FR-14 Install project agent workflows
 
-An installed package supplies portable agent procedures without copying the framework checkout. Compose them with selected language guidance and existing project conventions. Preserve existing instructions and unrelated skills. Detect edits during synchronization. The external agent performs implementation work under review.
+An installed package supplies portable agent procedures without copying the framework checkout. Compose them with selected language guidance and existing project conventions. Share the full procedures for decomposition, typed interfaces and interactions, selection of formal representations, independent counterexamples and proportionate verification. Keep the default workflow usable without specialized checkers. Preserve existing instructions and unrelated skills. Detect edits during synchronization. The external agent performs implementation work under review.

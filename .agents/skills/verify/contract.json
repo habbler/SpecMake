@@ -1,14 +1,15 @@
 {
   "id": "SK-07",
   "name": "verify",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FM-01",
     "RULE-01",
     "FR-07",
     "FR-12",
-    "AC-10"
+    "AC-10",
+    "ARCH-13"
   ],
   "inputs": [
     "claim",
@@ -17,12 +18,15 @@
   ],
   "outputs": [
     "evidence report",
-    "outstanding obligations"
+    "outstanding obligations",
+    "risk-based check selection"
   ],
   "validators": [
     "subject identity",
     "independent checks",
-    "freshness"
+    "freshness",
+    "assurance level",
+    "missing evidence"
   ],
   "preserves": [
     "working tree",

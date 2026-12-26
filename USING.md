@@ -116,6 +116,32 @@ Try this request in the Greenfield project with an agent that supports repositor
 
 > Use $specmake-impact-analysis to trace BR-01. Use $specmake-generate-tests to show whether splitting a positive debit into two positive lines of the same total preserves acceptance. Keep the existing contract and run the affected validators.
 
+### Designing and checking a system
+
+The following procedures use the same instructions here and in consumer projects. In the SpecMake repository omit the `specmake-` prefix for these five names. Start with the procedure that fits the question. A documentation fix rarely needs all five.
+
+| Ask the agent to use | Expected result |
+|---|---|
+| `$specmake-design` | Owners of decisions and state, typed operations, a success trace and a failure or recovery trace |
+| `$specmake-formalize` | A justified choice of types, predicate, relation, decision table, invariant, transition, temporal property or refinement with witnesses |
+| `$specmake-generate-tests` | Independent examples, properties, reproducible histories and a fault that challenges the checks |
+| `$specmake-verify` | A scoped evidence report with costs, assumptions, unsupported claims and remaining risks |
+| `$specmake-architecture-review` | Read-only findings about coupling, duplicated decisions, type mismatches and interactions |
+
+For example, try these prompts against a project that accepts a request ID and supports retries.
+
+> Use $specmake-design to trace a payment that commits but loses its reply. Show the owner of the duplicate check, the types crossing each boundary and what the caller may safely do. Keep this a proposal.
+
+> Use $specmake-formalize to specify the retry rule. Distinguish a repeated ID with the same payload from a repeated ID with a changed amount. Leave any unapproved outcome open.
+
+> Use $specmake-generate-tests to challenge the approved rule. Show a short failing history for a version that commits twice and a control with two distinct IDs. Use a disposable fixture.
+
+> Use $specmake-verify to explain exactly which checks would fail for that fault. Use $specmake-architecture-review to look for other paths that bypass the decision owner.
+
+If deduplication is promised, repeating the original command must preserve the effect count. A new request for the same amount can legitimately add a second effect. A test that bans equal payments would enforce the wrong rule. A type checker can distinguish account and request IDs. Detecting the duplicate effect requires a behavioral check.
+
+Use the existing language profile or `generic` for another stack. A Python project can start with type annotations, runtime input validation, `unittest` and small enumerations. In ABAP, use typed methods and table-driven ABAP Unit cases. In Haskell, use algebraic data types and existing property tests. Document the equivalent local conventions in the project guide. A checker, Hypothesis, CrossHair or a proof tool is an optional project choice. Installing these workflows adds no such dependency.
+
 ### Verification boundary
 
 - Review validator commands before running them. They run as your user in the project root without a sandbox. Prefer argument arrays. A string is split with POSIX quoting and no shell expansion. The exact argument {python} selects the active interpreter. Never put secrets in command arguments. The command definition is recorded in Git.

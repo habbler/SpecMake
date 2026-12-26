@@ -107,7 +107,7 @@
     "depends": [
       "FR-14"
     ],
-    "digest": "abb659a77469db92545fae177f703995c32b8ac64c4699b2890d32b71da77423",
+    "digest": "fa2ca52b482742aa5b844d1796f301211a2ad4cebab05bff57b8b9c470af8891",
     "id": "AC-12",
     "path": "tests/abstract/acceptance.md",
     "title": "Reusable workflows"
@@ -1126,7 +1126,7 @@
     "depends": [
       "BR-04"
     ],
-    "digest": "7088ed2fe2a462159002983022bd951a886ca409f27e0f324b06688258377c38",
+    "digest": "3d05a4051455d8b2bce0a90de0c1f480bbae2baa3bad6393bb118a22deb4b67a",
     "id": "FR-14",
     "path": "specifications/functional/system.md",
     "title": "Install project agent workflows"
@@ -1646,7 +1646,7 @@
     "depends": [
       "SK-02"
     ],
-    "digest": "7bffcadabc8259150cccf571022ff4a8df968bf4fe9371c2f96c44eb79ef9323",
+    "digest": "d99426d306020717b465afca2e7a82f8b698b567b441851c584a558b32c813f4",
     "id": "PROC-02",
     "path": ".agents/skills/formalize/SKILL.md",
     "title": "formalize"
@@ -1664,7 +1664,7 @@
     "depends": [
       "SK-04"
     ],
-    "digest": "f9964e81f43e3a76c12a67cd71b4c0e156a9ed3a296dfad80329130cb88d5d45",
+    "digest": "feaa52b40569234538da84a78d028029c7695ee9d6143d09c30f47db8be08d6b",
     "id": "PROC-04",
     "path": ".agents/skills/design/SKILL.md",
     "title": "design"
@@ -1682,7 +1682,7 @@
     "depends": [
       "SK-06"
     ],
-    "digest": "920917e4ef3810cc169bc6f70dc9f7ccfd155d0dbd854c465037eb3deb29fde8",
+    "digest": "fc67e07d5fe8960a194366754d4d4958a7a31d721edd4a6d911b024565a52288",
     "id": "PROC-06",
     "path": ".agents/skills/generate-tests/SKILL.md",
     "title": "generate-tests"
@@ -1691,7 +1691,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "6f3aee0496816b2cd1ce7fe2d21ac35164d782a1c41fb560e90f4411ab7b53a5",
+    "digest": "2babfbca999bf20638863a1eddbd10f74ad9a4c0525a6555a8e32540ce055bdb",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -1709,7 +1709,7 @@
     "depends": [
       "SK-09"
     ],
-    "digest": "da8b313415f8c21d17e27c724381a92b382331b76ca23044aab27f97a6a45f70",
+    "digest": "c8e515342f6491aabd6615a1197de94d42f759f084718c29fa289b4f00aff0c2",
     "id": "PROC-09",
     "path": ".agents/skills/architecture-review/SKILL.md",
     "title": "architecture-review"
@@ -1849,12 +1849,15 @@
   },
   {
     "depends": [
+      "ARCH-11",
+      "ARCH-12",
+      "ARCH-13",
       "FM-01",
       "FM-02",
       "FM-03",
       "RULE-03"
     ],
-    "digest": "11de04fb74994b59e5ce7fb78fdd5318d3945b4478ca8880ee5a2b2dbd807af8",
+    "digest": "636c98d00981117b549f789cd1f86cdb0c175a54d7a99d43c0f47795ec886a00",
     "id": "SK-02",
     "path": ".agents/skills/formalize/contract.json",
     "title": "formalize contract"
@@ -1876,9 +1879,10 @@
       "ADR-01",
       "ARCH-01",
       "ARCH-03",
+      "ARCH-12",
       "RULE-03"
     ],
-    "digest": "efd25c79d5200404efd12f9dcfed229ee9d3a44917a8933c925ccb3280d470a8",
+    "digest": "f5299c2ae9d2930d2ca2dc6545596fe1c8011fb25d838356a77e99290ab8debc",
     "id": "SK-04",
     "path": ".agents/skills/design/contract.json",
     "title": "design contract"
@@ -1898,11 +1902,12 @@
   {
     "depends": [
       "AC-03",
+      "ARCH-14",
       "FR-06",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "540fa26c14015538df9438f463bc57ba7da808a80b31d943f3bcaf58b02e7299",
+    "digest": "6543f50831240ca3495623e702e7b4e30a7fbcb9f86ab8e6b30f04935a7e3e4f",
     "id": "SK-06",
     "path": ".agents/skills/generate-tests/contract.json",
     "title": "generate-tests contract"
@@ -1910,13 +1915,14 @@
   {
     "depends": [
       "AC-10",
+      "ARCH-13",
       "FM-01",
       "FR-07",
       "FR-12",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "4b9ced74e3a5d9d5cfb0d238bf09760bda08a7c572a56e3acd625fd824ecffde",
+    "digest": "888558981a37ce474b0d35c6ed7c74a18234249e01934da02b61d9ca6aa1faba",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"
@@ -1941,10 +1947,11 @@
     "depends": [
       "ADR-01",
       "ARCH-01",
+      "ARCH-12",
       "FM-03",
       "RULE-03"
     ],
-    "digest": "2acf2c4ddebd47dd9590df7e1535a02c038f1107b8c58b57dfd304e50660f91e",
+    "digest": "ce05078ff0470cffa7060c9fc86e7726a924f1738b30e0d8c56f72435bd18a59",
     "id": "SK-09",
     "path": ".agents/skills/architecture-review/contract.json",
     "title": "architecture-review contract"

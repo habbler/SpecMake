@@ -342,7 +342,7 @@ git diff</pre>
 <div class="links">Used by <a href="#AC-11">AC-11</a> <a href="#FR-24">FR-24</a> <a href="#INV-11">INV-11</a> <a href="#NFR-06">NFR-06</a> <a href="#SK-08">SK-08</a></div>
 </article>
 <article id="FR-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-14">FR-14</a><h3>Install project agent workflows</h3>
-<p>An installed package supplies portable agent procedures without copying the framework checkout. Compose them with selected language guidance and existing project conventions. Preserve existing instructions and unrelated skills. Detect edits during synchronization. The external agent performs implementation work under review.</p>
+<p>An installed package supplies portable agent procedures without copying the framework checkout. Compose them with selected language guidance and existing project conventions. Share the full procedures for decomposition, typed interfaces and interactions, selection of formal representations, independent counterexamples and proportionate verification. Keep the default workflow usable without specialized checkers. Preserve existing instructions and unrelated skills. Detect edits during synchronization. The external agent performs implementation work under review.</p>
 <div class="links">Depends on <a href="#BR-04">BR-04</a></div>
 <div class="links">Used by <a href="#AC-12">AC-12</a> <a href="#FR-25">FR-25</a></div>
 </article>
@@ -576,7 +576,7 @@ simulation/              scenarios, generators and engine adapters
 metadata/semantic.json   identities, anchors and reviewed relations
 metadata/provenance/     evidence and review records</pre>
 <div class="links">Depends on <a href="#ARCH-06">ARCH-06</a> <a href="#ARCH-07">ARCH-07</a> <a href="#FM-01">FM-01</a> <a href="#FM-02">FM-02</a> <a href="#FM-03">FM-03</a> <a href="#FM-10">FM-10</a></div>
-<div class="links">Used by <a href="#ARCH-12">ARCH-12</a> <a href="#ARCH-15">ARCH-15</a></div>
+<div class="links">Used by <a href="#ARCH-12">ARCH-12</a> <a href="#ARCH-15">ARCH-15</a> <a href="#SK-02">SK-02</a></div>
 </article>
 <article id="ARCH-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-12">ARCH-12</a><h3>Arity and traceability</h3>
 <p>Proposal for review. Arity counts argument positions in one definition. Cardinality describes how many artifacts may participate across links. A binary graph edge can connect a four-argument predicate to a requirement.</p>
@@ -597,7 +597,7 @@ validRepair   : State × Change × State × Policy → Bool</pre>
 <p>For example, a proposed invariant for FR-20 could formalize incremental equivalence. A Python oracle could implement the invariant check while a production indexer implements the indexing behavior required by FR-20. A property test could verify the invariant and separately check the indexer. Keep the existing direct test-to-requirement links where warranted. A path through an invariant does not establish a reviewed direct link.</p>
 <p>Record the covered clause, target and assumptions when a link is partial. A requirement may need several predicates, and one invariant may constrain multiple requirements. Report a missing formalization when policy requires one. A test of an internal helper may legitimately have no such obligation. Ordinary tests remain checks unless their expected behavior is explicitly adopted as a specification.</p>
 <div class="links">Depends on <a href="#ARCH-11">ARCH-11</a> <a href="#FM-04">FM-04</a> <a href="#FR-20">FR-20</a> <a href="#ONT-01">ONT-01</a> <a href="#ONT-02">ONT-02</a></div>
-<div class="links">Used by <a href="#ARCH-13">ARCH-13</a> <a href="#ARCH-15">ARCH-15</a></div>
+<div class="links">Used by <a href="#ARCH-13">ARCH-13</a> <a href="#ARCH-15">ARCH-15</a> <a href="#SK-02">SK-02</a> <a href="#SK-04">SK-04</a> <a href="#SK-09">SK-09</a></div>
 </article>
 <article id="ARCH-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-13">ARCH-13</a><h3>Scoped conformance claims</h3>
 <p>Proposal for review. A direct edge is sufficient for a statement such as “test T verifies requirement R”. Use a claim ID when the truth of a statement depends on a particular combination of participants. Keep binary storage and attach each participant to that same claim by role.</p>
@@ -621,7 +621,7 @@ C1.observation     = normalized-index@v1
 run-42 justifies C1</pre>
 <p>Keep authored links in <code>metadata/semantic.json</code> and execution receipts under <code>metadata/provenance/</code>. A separate claim file would require explicit loader support. Do not duplicate the same assertion in two manifests. Validate role types, bindings, context and evidence freshness before reusing a result. Changing the observation policy makes the earlier run insufficient for the new claim. Unknown evidence cannot establish a pass. Review remains a separate decision under FM-09.</p>
 <div class="links">Depends on <a href="#ARCH-09">ARCH-09</a> <a href="#ARCH-12">ARCH-12</a> <a href="#FM-09">FM-09</a> <a href="#FR-23">FR-23</a></div>
-<div class="links">Used by <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-15">ARCH-15</a></div>
+<div class="links">Used by <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-15">ARCH-15</a> <a href="#SK-02">SK-02</a> <a href="#SK-07">SK-07</a></div>
 </article>
 <article id="ARCH-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-14">ARCH-14</a><h3>Simulating incremental changes</h3>
 <p>Proposed first experiment for FR-20. Start with FM-01 state, the FM-03 equivalence invariant and the proposed observation and propagation rules in FM-07 and FM-08. Compare an independent full recomputation with the actual incremental engine after every change, including the initial state.</p>
@@ -640,7 +640,7 @@ run-42 justifies C1</pre>
 <ol><li>Model a small graph with immutable Python values and a simple full scan. Avoid importing production resolution, invalidation or scheduling code into the oracle.</li><li>Replay the history above through a disposable project and the model. Reuse the comparison runner for finite histories by treating a history as one input and its observation sequence as the result.</li><li>Add generated sequences and shrinking with a state-machine tool such as Hypothesis. Cover moves, deletions, dependency switches, target retirement, review invalidation, cache loss and repeated repairs as their rules are modeled.</li><li>Save the smallest reproducible counterexample with the initial state, edits, target, versions, assumptions and first differing observation. Replay the saved history without relying on a random seed alone.</li></ol>
 <p>The first milestone succeeds when the reviewed history passes, a deliberately stale read set is detected at step 1, and its minimized history reproduces the failure. Report the explored bounds. For liveness properties over all schedules, finite sampled runs are insufficient. Consider bounded model checking or a separate proof with explicit fairness assumptions.</p>
 <div class="links">Depends on <a href="#AC-18">AC-18</a> <a href="#ARCH-13">ARCH-13</a> <a href="#FM-01">FM-01</a> <a href="#FM-03">FM-03</a> <a href="#FM-07">FM-07</a> <a href="#FM-08">FM-08</a> <a href="#FR-20">FR-20</a></div>
-<div class="links">Used by <a href="#ARCH-16">ARCH-16</a></div>
+<div class="links">Used by <a href="#ARCH-16">ARCH-16</a> <a href="#SK-06">SK-06</a></div>
 </article>
 <article id="ARCH-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/anvil.md">Source ↗</a><a class="id" href="#ARCH-15">ARCH-15</a><h3>ANVIL as an optional Shen verification backend</h3>
 <p>Proposed experiment, tracked by OBL-16. Can a Shen model of dependency closure find faults in the Python engine and supply reusable evidence for a named law? The assessment below comes from reading ANVIL revision <code>9787c2f</code>. We have not run it or adopted it as a dependency. The existing Python oracle and normal SpecMake build remain independent of ANVIL.</p>
@@ -959,7 +959,7 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Used by <a href="#SK-08">SK-08</a></div>
 </article>
 <article id="AC-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/acceptance.md">Source ↗</a><a class="id" href="#AC-12">AC-12</a><h3>Reusable workflows</h3>
-<p>Install the package into a clean environment. Add the sixteen portable workflows to a project with an existing AGENTS.md. Verify synchronization, profile updates and drift detection. A local workflow edit must survive. Keep legacy business behaviour and unresolved proposals intact.</p>
+<p>Install the package into a clean environment. Install the complete portable workflow pack in a project with an existing AGENTS.md. Compare the design, formalization, test generation, verification and architecture review procedures with their repository sources. Exercise both generic and language-specific guidance. Verify synchronization, profile updates and drift detection. A local workflow edit must survive. Keep legacy business behaviour and unresolved proposals intact.</p>
 <div class="links">Depends on <a href="#FR-14">FR-14</a></div>
 <div class="links">Used by <a href="#AC-24">AC-24</a></div>
 </article>
@@ -1052,10 +1052,27 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Depends on <a href="#SK-01">SK-01</a></div>
 </article>
 <article id="PROC-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/formalize/SKILL.md">Source ↗</a><a class="id" href="#PROC-02">PROC-02</a><h3>formalize</h3>
-<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
-<p>Read specifications/formal/model.md. Define the domain, units, preconditions, state and observable result. Bind each quantified variable. State what an absent value, failure and unknown result mean. Link the formal clause to the source ID.</p>
-<p>Evaluate a satisfying witness, a violating witness and a boundary by hand or with an available checker. For a tolerance limit compare equality with strict inequality. If both fit the wording, request a decision before choosing one.</p>
-<p>Return the predicate, assumptions, examples and proof status. Do not call mathematical prose a machine-checked proof.</p>
+<p># Choose the simplest checkable statement</p>
+<p>Read project instructions, any adjacent contract, the governing clause and its examples. State the disputed question in ordinary language. If two readings predict different results, give the smallest distinguishing input and leave the choice open. Never promote current implementation behavior to a requirement by default.</p>
+<p>## Match the representation to the question</p>
+<div class="scroll"><table>
+<tr><th>Question</th><th>Form</th><th>Example check</th></tr>
+<tr><td>What values can cross an interface?</td><td>Types, schemas and predicates</td><td>Amount is a whole number of cents in a named currency</td></tr>
+<tr><td>Which result is required?</td><td>Mathematical function or decision table</td><td>Each permitted input has one result, including boundary ties</td></tr>
+<tr><td>Can several answers be right?</td><td>Relation or precondition and postcondition</td><td>A chosen route is valid and has minimum cost, even with ties</td></tr>
+<tr><td>What must always hold?</td><td>Invariant over reachable states</td><td>Total posted debit equals total posted credit</td></tr>
+<tr><td>What can happen next?</td><td>Initial states, guarded transitions and effects</td><td>Repeating a committed request leaves balances unchanged</td></tr>
+<tr><td>How do two executions relate?</td><td>Algebraic or metamorphic law</td><td>Normalizing twice gives the same value as once</td></tr>
+<tr><td>What must eventually happen?</td><td>Temporal property with progress assumptions</td><td>Under fair scheduling every pending item eventually receives a decision</td></tr>
+<tr><td>Does a target implement the model?</td><td>Refinement through an observation function</td><td>Every observable implementation step is permitted by the model</td></tr>
+</table></div>
+<p>Use a small table, equation or pure function when sufficient. Choose a state model for history-dependent behavior. Use a solver, model checker or proof assistant only when the extra assurance justifies its dependencies. A finite history alone cannot establish unbounded progress.</p>
+<p>## Write and challenge the contract</p>
+<ol><li>Give each definition an identity. Name and type each argument position, bind quantified variables, specify units, range, assumptions, initial state and environment. Distinguish the arity of one definition from the number of requirements it supports.</li><li>Define permitted observations, errors, absent data and unknowns. State which ordering, precision and effects are observable. For a relation check membership in the allowed set. For deterministic results compare canonical observations. Explain any information discarded by normalization.</li><li>Derive a passing example, a violation and a boundary independently of production code. Challenge a plausible wrong rule that passes the first example. Check that the assumptions admit a witness and that the contract constrains the result.</li><li>For an executable oracle prefer a small independent calculation, exhaustive enumeration on tiny inputs or a full recomputation. Keep production optimizations and decision helpers out of the oracle. If both paths share a parser or predicate, report the common failure risk.</li></ol>
+<p>For a proposed inclusive tolerance, <code>accept(d, c, t) ⇔ |d − c| ≤ t</code> has three integer arguments in cents, with nonnegative t and equal currencies assumed. At t = 1, (100,100) passes, (100,101) distinguishes inclusive from strict, and (100,102) fails. A Python oracle can use <code>abs(d - c) &lt;= t</code> on validated integers. A fixed-width target must also define overflow behavior. A truth table may be easier than code for a handful of discrete cases.</p>
+<p>## Deliver the result</p>
+<p>Return the original clause ID, precise definition, assumptions, witnesses, unresolved cases and evidence level. Separate reasoning, observed examples, bounded search and machine-checked proof. Name any unproved premises. Keep ordinary tests as checks unless explicitly adopted as specifications.</p>
+<p>When editing, store definitions once in native files. Use the project&#x27;s IDs, stable source anchors and consumer-to-prerequisite trace links. Where typed relations are supported, a specification formalizes intent, an implementation implements a contract and a test verifies its subject. Allow multiple links in both directions. State the covered portion, target and version. Keep proposed links separate from reviewed ones. Do not configure a new backend just to write a clause.</p>
 <div class="links">Depends on <a href="#SK-02">SK-02</a></div>
 </article>
 <article id="PROC-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/impact-analysis/SKILL.md">Source ↗</a><a class="id" href="#PROC-03">PROC-03</a><h3>impact-analysis</h3>
@@ -1066,10 +1083,25 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Depends on <a href="#SK-03">SK-03</a></div>
 </article>
 <article id="PROC-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/design/SKILL.md">Source ↗</a><a class="id" href="#PROC-04">PROC-04</a><h3>design</h3>
-<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
-<p>Read architecture/decisions and architecture/patterns. Identify the invariant, its owner and the minimum interface callers need. Compare at least two viable designs on the same change scenario, including a failure or recovery case.</p>
-<p>Describe inputs, outputs, failure modes, ownership and migration cost. Test the proposal against a second target. A shared business predicate need not imply a shared transaction model.</p>
-<p>Record the decision, rejected alternative, counterexample and conditions for revisiting it. Link affected requirements and mark superseded decisions explicitly.</p>
+<p># Design from a change and a failure</p>
+<p>Respect project instructions and any adjacent skill contract. Read the relevant requirements, existing decisions and one real caller. State the target, assumptions and proposed change. Keep proposals separate from accepted decisions. For design-only requests leave implementation files untouched.</p>
+<p>## Find the boundaries</p>
+<ol><li>Walk one successful request and one failure from input to visible effects. Name the business decisions, state, external calls and people or systems affected.</li><li>Assign one owner to each invariant and mutable fact. Group decisions that change together. Hide storage, wire encoding and vendor details behind the smallest useful interface. Prefer pure domain decisions, immutable inputs and explicit effects where they simplify recovery.</li><li>Compare two plausible decompositions against the same rule change, adapter replacement and failure. Count callers that would change, dependencies added, and places that could disagree. Try a second target or client. A function inside one module is a legitimate boundary. A separately deployed service needs a reason such as independent scaling or authority.</li><li>Draw the dependency directions and the order of calls separately. Flag cycles, callbacks that bypass the owner, and callers that must reconstruct a private decision. Keep a single owner of production policy while preserving independent test expectations.</li></ol>
+<p>## Specify each crossing</p>
+<p>Use a typed signature in the local language or a checked schema at a process boundary. In a dynamic language pair annotations or tagged records with validation at entry. Make implicit inputs such as clock, policy version, permissions and transaction context visible. For each crossing fill in only the applicable fields.</p>
+<div class="scroll"><table>
+<tr><th>Contract</th><th>Record</th></tr>
+<tr><td>Identity</td><td>Requirement ID, provider, consumers, operation and version</td></tr>
+<tr><td>Inputs</td><td>Named roles in order, distinct ID types, units, ranges, cardinality, missing versus null and preconditions</td></tr>
+<tr><td>Outcomes</td><td>Success data, rejection reasons, unavailable or indeterminate outcomes, guarantees and invariants</td></tr>
+<tr><td>Effects</td><td>State read or written, transaction owner, ordering, concurrency, retries, deduplication and recovery</td></tr>
+<tr><td>Compatibility</td><td>Valid old and new messages, migration owner and a breaking example</td></tr>
+</table></div>
+<p>A type describes shape and permitted variants. Put rules such as conservation of value and exactly when a retry is safe in explicit predicates or transition laws. Show each participant&#x27;s view of a timeout after commit.</p>
+<p>## Example and handoff</p>
+<p>For a payment request, separate deciding whether a transfer is allowed from committing it. A possible interface is <code>post(RequestId, AccountId, AccountId, Money) -&gt; Posted(Receipt) | Rejected(Reason) | OutcomeUnknown(RequestId)</code>. Name the two account roles debit and credit. If reversal of positions would be dangerous, use named fields or distinct wrappers. If the agreed policy guarantees deduplication, a lost reply permits lookup or retry with the same ID and payload. Without that guarantee, require reconciliation before retry. Never invent the policy.</p>
+<p>In Python use keyword-only parameters, distinct <code>NewType</code> IDs, frozen records and a tagged union where useful. Check external data at runtime. In Haskell use newtypes and sum types. In ABAP use typed method parameters, DDIC domains and explicit result or exception contracts. For other stacks use their idioms and existing checkers. Avoid extra wrappers that convey no enforceable distinction.</p>
+<p>Return the boundary map, typed contracts, a short numbered interaction trace for success and recovery, and a decision with the rejected alternative and a condition for revisiting it. Identify one test per risky interaction. Link decisions to their governing clauses and preserve superseded history. Send ambiguous behavior to a decision with two distinguishing outcomes.</p>
 <div class="links">Depends on <a href="#SK-04">SK-04</a></div>
 </article>
 <article id="PROC-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/implement/SKILL.md">Source ↗</a><a class="id" href="#PROC-05">PROC-05</a><h3>implement</h3>
@@ -1080,19 +1112,37 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Depends on <a href="#SK-05">SK-05</a></div>
 </article>
 <article id="PROC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/SKILL.md">Source ↗</a><a class="id" href="#PROC-06">PROC-06</a><h3>generate-tests</h3>
-<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
-<p>Start with specifications and tests/abstract/acceptance.md. Derive expected observations before consulting implementation details. Partition valid, invalid and unknown inputs. Include a smallest distinguishing case, a stable control and an edge case.</p>
-<p>Map cases to tests/python or the requested adapter. Use isolated temporary workspaces for edits. Show that a plausible faulty version fails, using an old revision, an isolated mutation or explicit reasoning labelled as such. Avoid deriving expected output by invoking the code under test.</p>
-<p>Return the case-to-clause mapping, executable results and missing coverage. Keep changes to reviewed oracle values visible.</p>
+<p># Find the smallest observable failure</p>
+<p>Read project instructions, any adjacent contract and the accepted rule before examining implementation details. Use the project&#x27;s runner and existing dependencies first. Record the test budget and target. Work only in a trusted environment. Keep real external effects out of generated runs.</p>
+<p>## Select the least expensive useful check</p>
+<ol><li>Write a stable control, the smallest distinguishing boundary and an invalid or unknown case. Derive expected results from the clause. Preserve existing assertions and expose changes to oracle values for review.</li><li>Choose a property that rules out a plausible fault. Try conservation, idempotence, a round trip, monotonicity, an input transformation or agreement with an independent reference. Check for vacuity. A constant function can be idempotent and wrong.</li><li>Enumerate small finite domains first. For larger domains generate structurally valid cases, biased toward boundaries, duplicates, empty collections and aliases. Generate malformed inputs separately. Count rejected cases and check that important branches actually run.</li><li>Where history matters, model initial state, actions, preconditions and observable results. Advance both model and implementation after every action. Compare at each step, including failed actions. Reset mutable state between sequences. Control clocks, randomness and I/O. Use a fresh full recomputation when checking an incremental algorithm.</li><li>On failure remove actions, shrink values and simplify structures while preserving valid preconditions and the same discrepancy. Reproduce in a clean fixture. Save the minimal case in the project&#x27;s ordinary regression suite with the requirement ID. Preserve the seed and tool versions as secondary aids.</li></ol>
+<p>## Challenge the test</p>
+<p>Run the unchanged baseline first. In a disposable copy introduce one plausible fault such as changing an inclusive bound, skipping an invalidation or allowing a second commit. Keep tests, oracle and approval records unchanged. Prefer an existing faulty revision when available. Run the same check. Count detection only if the expected assertion fails for the intended reason. Separate survived, equivalent, invalid and inconclusive mutations. Do not edit the live implementation to demonstrate a fault.</p>
+<p>For a conditional read, set A and B to 7, read A, switch to B, then change B to 8. A cache that keeps A because the value stayed 7 must fail. Check the read set immediately after the switch if observable. Otherwise check the next result. A test that examines only the value before B changes cannot detect this defect.</p>
+<p>## Adapt to the project</p>
+<p>Python can start with <code>unittest</code> and <code>itertools.product</code>. If already available or approved, use Hypothesis strategies and <code>@given</code> for shrinking or a rule-based state machine for histories. Try CrossHair with an SMT solver only for deterministic, constraint-heavy code where ordinary generation misses a branch. Replay solver witnesses concretely. Keep optional tools out of runtime dependencies.</p>
+<p>Haskell projects can use existing QuickCheck generators and shrinkers. ABAP Unit can replay a table of inputs and expected observations with test doubles. In other stacks use the native test runner and a simple loop over cases before adding libraries. For nondeterministic outcomes check an allowed relation. Comparing one exact output can reject valid alternatives.</p>
+<p>Return a clause-to-case map, the property in plain words, commands, explored bounds, first divergent observation, expected and actual results, minimized reproducer, mutation outcomes and remaining gaps. Label thought experiments as unexecuted. Store approved test links once using the project&#x27;s trace convention. A successful search establishes only the cases exercised.</p>
 <div class="links">Depends on <a href="#SK-06">SK-06</a></div>
 </article>
 <article id="PROC-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/verify/SKILL.md">Source ↗</a><a class="id" href="#PROC-07">PROC-07</a><h3>verify</h3>
-<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
-<p>Identify the exact subject, revision, assumptions and expected observable. Run check before any rebuild so drift remains visible. Run relevant tests and inspect changes to assertions, oracles and dependencies. For recovery claims repeat with an isolated cache in a temporary copy.</p>
-<p>Classify each obligation as pass, fail or unknown. A checker timeout, missing tool or skipped target remains unknown. Matching reports alone cannot validate a repair algorithm.</p>
-<p>Return claim ID, subject, commands, results, limitations and a minimal reproducer for failures. Do not repair a review subject or manufacture a passing receipt.</p>
-<p>For projects with trusted validator commands, use specmake verify ID or specmake verify --affected when a receipt update is intended. In a read-only review use check and inspect the receipts instead.</p>
-<p>Inspect pending contract reviews with specmake review FR-ID. Compare the intended behavior, boundary cases and test assertions. A passing run cannot renew a contract decision. Leave acceptance to a separate review.</p>
+<p># Assess correctness for a specific claim</p>
+<p>Read project instructions and any adjacent contract. Identify the clause, revision, target, assumptions, key failure and acceptable cost. Inspect the diff, changed tests and expected values. In read-only mode inspect existing evidence and run only permitted non-writing checks. Do not repair the subject or approve a claim during assessment.</p>
+<p>## Choose checks by failure mode</p>
+<div class="scroll"><table>
+<tr><th>Risk</th><th>Start with</th><th>Escalate when justified</th></tr>
+<tr><td>Swapped IDs, missing fields, impossible states</td><td>Typed interfaces, tagged outcomes, exhaustive matches, runtime validation at ingress</td><td>Stronger domain types or checked schemas for repeated errors</td></tr>
+<tr><td>Wrong rule or boundary</td><td>Independent examples on both sides</td><td>Generated properties or a small reference calculation</td></tr>
+<tr><td>Stale cache, ordering, retries</td><td>Replay an edit or event history against a fresh model</td><td>Stateful generation and shrinking</td></tr>
+<tr><td>Weak test suite</td><td>Challenge one assertion with an isolated realistic mutation</td><td>Broader mutation runs if survivors expose gaps</td></tr>
+<tr><td>Rare arithmetic branch</td><td>Small bounded enumeration</td><td>Optional SMT-assisted search on a deterministic predicate</td></tr>
+<tr><td>Critical invariant over unbounded inputs</td><td>State the quantifiers and assumptions</td><td>Independent proof or model checking with explicit bounds</td></tr>
+</table></div>
+<p>Use the least costly combination that addresses the actual risk. Prefer simple modules, explicit effects and the existing toolchain. Justify any new dependency with a missed fault or assurance requirement, maintenance cost and fallback. An ordinary unit test may settle a fixed regression. An unbounded safety claim can require substantially stronger evidence.</p>
+<p>For Python start at public interfaces with typed signatures and the configured Pyright or mypy checks. Prefer frozen records for immutable values, distinct ID types and exhaustive variants where useful. Annotations alone do not validate JSON. In Haskell use compiler warnings, domain types and exhaustive patterns. In ABAP use typed signatures, syntax checks, ATC and ABAP Unit where available. In other languages use equivalent compiler, schema and test facilities. Record missing access. Keep development tools optional unless the project already requires them.</p>
+<p>## Check and explain the evidence</p>
+<p>Run <code>specmake check</code> before rebuilding so drift remains visible. Inspect validator scope and commands first. In a trusted checkout, when receipt updates are intended, use <code>specmake verify ID</code> or <code>specmake verify --affected</code>. Repeat recovery checks with an isolated cache in a temporary copy. Check applicability after input, target, dependency or tool changes. Use <code>specmake review FR-ID</code> with the actual requirement ID to inspect pending reviews. Keep acceptance separate from reruns.</p>
+<p>For each claim give the observation, command or existing receipt, scope, outcome and limitation. Separate a type check, sampled test, bounded exhaustive check and proof. Include expected versus actual values and the shortest replay for failures. A missing tool, timeout or skipped target remains unknown. A passing alternative does not discharge a required missing check. Explain what new evidence would change the verdict.</p>
 <div class="links">Depends on <a href="#SK-07">SK-07</a></div>
 </article>
 <article id="PROC-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/SKILL.md">Source ↗</a><a class="id" href="#PROC-08">PROC-08</a><h3>manage-target</h3>
@@ -1104,10 +1154,11 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Depends on <a href="#SK-08">SK-08</a></div>
 </article>
 <article id="PROC-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/architecture-review/SKILL.md">Source ↗</a><a class="id" href="#PROC-09">PROC-09</a><h3>architecture-review</h3>
-<p>Read the adjacent contract and apply the repository&#x27;s AGENTS.md.</p>
-<p>Review without editing. Trace one representative change from specification through parser, scheduler, adapter and publisher where implemented. Identify which module owns each decision and which callers must know its representation.</p>
-<p>Try a second change, such as a new target or moving a clause. Locate duplicated policy, special-case bypasses, hidden I/O, cache-only authority and leaking target assumptions. Similar-looking independent test oracles may be intentional. Avoid merging them into the implementation merely to reduce repetition.</p>
-<p>For each finding give severity, file and line, violated obligation, concrete failure scenario and smallest corrective boundary. Separate missing future capabilities from current regressions.</p>
+<p># Review a system through changes</p>
+<p>Leave the working tree unchanged. Read project instructions, any adjacent contract, the relevant requirements and one real execution path. Distinguish current defects from planned capabilities. Cite observed evidence and mark inferred interactions.</p>
+<ol><li>Choose a representative rule change and a second independent change such as adding a target or replacing storage. Trace callers, public interface, domain owner, adapters and effects. List which components must change and why. Look for policy repeated in several modules, dependencies in both directions, representation leakage, hidden I/O, cache-only authority and bypasses around the owner.</li><li>Compare the producer&#x27;s and consumer&#x27;s types. Check parameter roles, units, optionality, collection order, error variants, compatibility and validation of untrusted data. Look for states the interface accepts that the domain forbids. Check exhaustiveness when a new state is added. A well-typed amount in the wrong currency remains a bug.</li><li>Replay a success and an interrupted interaction on paper. Identify who commits, who can observe partial state, who retries and who reconciles an unknown outcome. Try a duplicate message, out-of-order callback or concurrent update where applicable. If two components assume the other performs rollback, describe the exact failing sequence.</li><li>Ask what could be removed. Prefer an existing type, checker or function over an extra service, adapter or dependency unless it buys a named guarantee. Keep a second implementation when its independence catches shared mistakes. Identical production and oracle logic can hide the same bug.</li></ol>
+<p>For Python inspect broad dictionaries, unchecked casts, mutable defaults and unvalidated external records at the boundary. For Haskell inspect partial matches and where effects escape the domain. For ABAP inspect released interfaces, shared DDIC semantics and transaction ownership. Apply equivalent checks in the project&#x27;s own language.</p>
+<p>Report findings by severity with path and line, violated clause, shortest counterexample, affected callers, smallest corrective boundary and a regression check. If no defect is established, state the paths examined and gaps. Do not prescribe a split just because a module is large.</p>
 <div class="links">Depends on <a href="#SK-09">SK-09</a></div>
 </article>
 <article id="PROC-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/maintain-traceability/SKILL.md">Source ↗</a><a class="id" href="#PROC-10">PROC-10</a><h3>maintain-traceability</h3>
@@ -1190,13 +1241,13 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Used by <a href="#PROC-01">PROC-01</a></div>
 </article>
 <article id="SK-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/formalize/contract.json">Source ↗</a><a class="id" href="#SK-02">SK-02</a><h3>formalize contract</h3>
-<p>Contract version 1</p><dl>
+<p>Contract version 2</p><dl>
 <dt>Inputs</dt><dd>approved clauses · domain assumptions</dd>
-<dt>Outputs</dt><dd>formal predicate · counterexample</dd>
-<dt>Validators</dt><dd>boundary evaluation · consistency with source</dd>
+<dt>Outputs</dt><dd>formal predicate · counterexample · representation choice · assurance limits</dd>
+<dt>Validators</dt><dd>boundary evaluation · consistency with source · non-vacuous witness · independent oracle scope</dd>
 <dt>Preserves</dt><dd>approved meaning · explicit unknowns</dd>
 </dl>
-<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FM-02">FM-02</a> <a href="#FM-03">FM-03</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Depends on <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-12">ARCH-12</a> <a href="#ARCH-13">ARCH-13</a> <a href="#FM-01">FM-01</a> <a href="#FM-02">FM-02</a> <a href="#FM-03">FM-03</a> <a href="#RULE-03">RULE-03</a></div>
 <div class="links">Used by <a href="#PROC-02">PROC-02</a></div>
 </article>
 <article id="SK-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/impact-analysis/contract.json">Source ↗</a><a class="id" href="#SK-03">SK-03</a><h3>impact-analysis contract</h3>
@@ -1210,13 +1261,13 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Used by <a href="#PROC-03">PROC-03</a></div>
 </article>
 <article id="SK-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/design/contract.json">Source ↗</a><a class="id" href="#SK-04">SK-04</a><h3>design contract</h3>
-<p>Contract version 1</p><dl>
+<p>Contract version 2</p><dl>
 <dt>Inputs</dt><dd>functional clauses · existing decisions · target constraints</dd>
-<dt>Outputs</dt><dd>decision record · interface contract</dd>
-<dt>Validators</dt><dd>alternative comparison · dependency direction</dd>
+<dt>Outputs</dt><dd>decision record · interface contract · typed boundary map · success and recovery traces</dd>
+<dt>Validators</dt><dd>alternative comparison · dependency direction · interaction failure · second client or target</dd>
 <dt>Preserves</dt><dd>shared semantics · decision history</dd>
 </dl>
-<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="#ARCH-01">ARCH-01</a> <a href="#ARCH-03">ARCH-03</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="#ARCH-01">ARCH-01</a> <a href="#ARCH-03">ARCH-03</a> <a href="#ARCH-12">ARCH-12</a> <a href="#RULE-03">RULE-03</a></div>
 <div class="links">Used by <a href="#PROC-04">PROC-04</a></div>
 </article>
 <article id="SK-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/implement/contract.json">Source ↗</a><a class="id" href="#SK-05">SK-05</a><h3>implement contract</h3>
@@ -1230,23 +1281,23 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Used by <a href="#PROC-05">PROC-05</a></div>
 </article>
 <article id="SK-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/contract.json">Source ↗</a><a class="id" href="#SK-06">SK-06</a><h3>generate-tests contract</h3>
-<p>Contract version 1</p><dl>
+<p>Contract version 2</p><dl>
 <dt>Inputs</dt><dd>approved predicate · test strategy · target adapter</dd>
-<dt>Outputs</dt><dd>abstract cases · executable tests</dd>
-<dt>Validators</dt><dd>boundary cases · mutation sensitivity</dd>
+<dt>Outputs</dt><dd>abstract cases · executable tests · replayable counterexample or search bounds</dd>
+<dt>Validators</dt><dd>boundary cases · mutation sensitivity · replay and shrinking · oracle independence</dd>
 <dt>Preserves</dt><dd>independent oracle · existing assertions</dd>
 </dl>
-<div class="links">Depends on <a href="#AC-03">AC-03</a> <a href="#FR-06">FR-06</a> <a href="#RULE-01">RULE-01</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Depends on <a href="#AC-03">AC-03</a> <a href="#ARCH-14">ARCH-14</a> <a href="#FR-06">FR-06</a> <a href="#RULE-01">RULE-01</a> <a href="#RULE-03">RULE-03</a></div>
 <div class="links">Used by <a href="#PROC-06">PROC-06</a></div>
 </article>
 <article id="SK-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/verify/contract.json">Source ↗</a><a class="id" href="#SK-07">SK-07</a><h3>verify contract</h3>
-<p>Contract version 2</p><dl>
+<p>Contract version 3</p><dl>
 <dt>Inputs</dt><dd>claim · candidate revision · checker context</dd>
-<dt>Outputs</dt><dd>evidence report · outstanding obligations</dd>
-<dt>Validators</dt><dd>subject identity · independent checks · freshness</dd>
+<dt>Outputs</dt><dd>evidence report · outstanding obligations · risk-based check selection</dd>
+<dt>Validators</dt><dd>subject identity · independent checks · freshness · assurance level · missing evidence</dd>
 <dt>Preserves</dt><dd>working tree · scope of claim</dd>
 </dl>
-<div class="links">Depends on <a href="#AC-10">AC-10</a> <a href="#FM-01">FM-01</a> <a href="#FR-07">FR-07</a> <a href="#FR-12">FR-12</a> <a href="#RULE-01">RULE-01</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Depends on <a href="#AC-10">AC-10</a> <a href="#ARCH-13">ARCH-13</a> <a href="#FM-01">FM-01</a> <a href="#FR-07">FR-07</a> <a href="#FR-12">FR-12</a> <a href="#RULE-01">RULE-01</a> <a href="#RULE-03">RULE-03</a></div>
 <div class="links">Used by <a href="#PROC-07">PROC-07</a></div>
 </article>
 <article id="SK-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/contract.json">Source ↗</a><a class="id" href="#SK-08">SK-08</a><h3>manage-target contract</h3>
@@ -1260,13 +1311,13 @@ anvil verify --check-manifest closure.json</pre>
 <div class="links">Used by <a href="#PROC-08">PROC-08</a></div>
 </article>
 <article id="SK-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/architecture-review/contract.json">Source ↗</a><a class="id" href="#SK-09">SK-09</a><h3>architecture-review contract</h3>
-<p>Contract version 1</p><dl>
+<p>Contract version 2</p><dl>
 <dt>Inputs</dt><dd>candidate diff · architecture decisions · dependency paths</dd>
-<dt>Outputs</dt><dd>prioritized findings · counterexamples</dd>
-<dt>Validators</dt><dd>change simulation · ownership audit</dd>
+<dt>Outputs</dt><dd>prioritized findings · counterexamples · interaction risks</dd>
+<dt>Validators</dt><dd>change simulation · ownership audit · type agreement · failure recovery</dd>
 <dt>Preserves</dt><dd>working tree · independent checks</dd>
 </dl>
-<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="#ARCH-01">ARCH-01</a> <a href="#FM-03">FM-03</a> <a href="#RULE-03">RULE-03</a></div>
+<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="#ARCH-01">ARCH-01</a> <a href="#ARCH-12">ARCH-12</a> <a href="#FM-03">FM-03</a> <a href="#RULE-03">RULE-03</a></div>
 <div class="links">Used by <a href="#PROC-09">PROC-09</a></div>
 </article>
 <article id="SK-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/maintain-traceability/contract.json">Source ↗</a><a class="id" href="#SK-10">SK-10</a><h3>maintain-traceability contract</h3>

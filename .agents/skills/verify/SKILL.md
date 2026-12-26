@@ -1,16 +1,29 @@
 ---
 name: verify
-description: Audit a SpecMake claim or patch and report what evidence actually establishes.
+description: Assess practical correctness and evidence for a requirement or patch. Choose proportionate type checks, independent tests and stronger verification, and explain what remains unknown.
 ---
 
-Read the adjacent [contract](contract.json) and apply the repository's AGENTS.md.
+# Assess correctness for a specific claim
 
-Identify the exact subject, revision, assumptions and expected observable. Run check before any rebuild so drift remains visible. Run relevant tests and inspect changes to assertions, oracles and dependencies. For recovery claims repeat with an isolated cache in a temporary copy.
+Read project instructions and any adjacent contract. Identify the clause, revision, target, assumptions, key failure and acceptable cost. Inspect the diff, changed tests and expected values. In read-only mode inspect existing evidence and run only permitted non-writing checks. Do not repair the subject or approve a claim during assessment.
 
-Classify each obligation as pass, fail or unknown. A checker timeout, missing tool or skipped target remains unknown. Matching reports alone cannot validate a repair algorithm.
+## Choose checks by failure mode
 
-Return claim ID, subject, commands, results, limitations and a minimal reproducer for failures. Do not repair a review subject or manufacture a passing receipt.
+| Risk | Start with | Escalate when justified |
+|---|---|---|
+| Swapped IDs, missing fields, impossible states | Typed interfaces, tagged outcomes, exhaustive matches, runtime validation at ingress | Stronger domain types or checked schemas for repeated errors |
+| Wrong rule or boundary | Independent examples on both sides | Generated properties or a small reference calculation |
+| Stale cache, ordering, retries | Replay an edit or event history against a fresh model | Stateful generation and shrinking |
+| Weak test suite | Challenge one assertion with an isolated realistic mutation | Broader mutation runs if survivors expose gaps |
+| Rare arithmetic branch | Small bounded enumeration | Optional SMT-assisted search on a deterministic predicate |
+| Critical invariant over unbounded inputs | State the quantifiers and assumptions | Independent proof or model checking with explicit bounds |
 
-For projects with trusted validator commands, use specmake verify ID or specmake verify --affected when a receipt update is intended. In a read-only review use check and inspect the receipts instead.
+Use the least costly combination that addresses the actual risk. Prefer simple modules, explicit effects and the existing toolchain. Justify any new dependency with a missed fault or assurance requirement, maintenance cost and fallback. An ordinary unit test may settle a fixed regression. An unbounded safety claim can require substantially stronger evidence.
 
-Inspect pending contract reviews with specmake review FR-ID. Compare the intended behavior, boundary cases and test assertions. A passing run cannot renew a contract decision. Leave acceptance to a separate review.
+For Python start at public interfaces with typed signatures and the configured Pyright or mypy checks. Prefer frozen records for immutable values, distinct ID types and exhaustive variants where useful. Annotations alone do not validate JSON. In Haskell use compiler warnings, domain types and exhaustive patterns. In ABAP use typed signatures, syntax checks, ATC and ABAP Unit where available. In other languages use equivalent compiler, schema and test facilities. Record missing access. Keep development tools optional unless the project already requires them.
+
+## Check and explain the evidence
+
+Run `specmake check` before rebuilding so drift remains visible. Inspect validator scope and commands first. In a trusted checkout, when receipt updates are intended, use `specmake verify ID` or `specmake verify --affected`. Repeat recovery checks with an isolated cache in a temporary copy. Check applicability after input, target, dependency or tool changes. Use `specmake review FR-ID` with the actual requirement ID to inspect pending reviews. Keep acceptance separate from reruns.
+
+For each claim give the observation, command or existing receipt, scope, outcome and limitation. Separate a type check, sampled test, bounded exhaustive check and proof. Include expected versus actual values and the shortest replay for failures. A missing tool, timeout or skipped target remains unknown. A passing alternative does not discharge a required missing check. Explain what new evidence would change the verdict.

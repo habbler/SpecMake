@@ -1,12 +1,13 @@
 {
   "id": "SK-06",
   "name": "generate-tests",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-06",
     "RULE-01",
-    "AC-03"
+    "AC-03",
+    "ARCH-14"
   ],
   "inputs": [
     "approved predicate",
@@ -15,11 +16,14 @@
   ],
   "outputs": [
     "abstract cases",
-    "executable tests"
+    "executable tests",
+    "replayable counterexample or search bounds"
   ],
   "validators": [
     "boundary cases",
-    "mutation sensitivity"
+    "mutation sensitivity",
+    "replay and shrinking",
+    "oracle independence"
   ],
   "preserves": [
     "independent oracle",

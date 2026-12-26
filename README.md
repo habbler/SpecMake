@@ -80,6 +80,8 @@ Expect the [handbook](docs/index.html), the [inventory](documentation/inventory.
 
 ## Agent-assisted development
 
+[Design typed interfaces, formalize rules and find counterexamples](USING.md#designing-and-checking-a-system). Install the shared procedures with `specmake agents init`, or refresh an existing installation with `specmake agents sync`.
+
 [AGENTS.md](AGENTS.md) defines project conventions. The [seventeen repository skills](.agents/skills) cover specification, formalization, impact analysis, design, implementation, test generation, verification, target management, architecture review, traceability and issue workflows. Each has a [versioned contract](rules/agent-workflows.md). For example, ask Codex to run `$impact-analysis` on a proposed FR-02 change before editing the resolver. The Python bootstrap remains usable without an agent.
 
 ## GitHub Pages

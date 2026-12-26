@@ -14,8 +14,10 @@ readme = "README.md"
 specmake = "specmake.specmake:main"
 
 [tool.setuptools]
-packages = ["specmake", "specmake.ontology", "specmake.exploration", "specmake.repairs"]
-package-dir = {specmake = "implementations/python", "specmake.ontology" = "ontology", "specmake.exploration" = ".agents/skills/specmake-explore", "specmake.repairs" = ".agents/skills/specmake-repair"}
+# Only ship the explicitly listed data, including the portable Markdown guides.
+include-package-data = false
+packages = ["specmake", "specmake.ontology", "specmake.exploration", "specmake.repairs", "specmake.guides"]
+package-dir = {specmake = "implementations/python", "specmake.ontology" = "ontology", "specmake.exploration" = ".agents/skills/specmake-explore", "specmake.repairs" = ".agents/skills/specmake-repair", "specmake.guides" = ".agents/skills"}
 
 [tool.setuptools.package-data]
 specmake = ["handbook.html", "coverage.html", "workflows.json"]
@@ -23,3 +25,4 @@ specmake = ["handbook.html", "coverage.html", "workflows.json"]
 "specmake.exploration" = ["SKILL.md"]
 
 "specmake.repairs" = ["SKILL.md"]
+"specmake.guides" = ["design/SKILL.md", "formalize/SKILL.md", "generate-tests/SKILL.md", "architecture-review/SKILL.md", "verify/SKILL.md"]

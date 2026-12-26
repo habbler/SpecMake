@@ -50,9 +50,20 @@ def run(root, operation):
 
 
 def procedures(pack, advice, language, config):
-    """Use one source for the native and installed exploration workflow."""
-    for key, (description, procedure) in pack["workflows"].items():
+    """A null entry uses the reviewed repository guide in both distributions."""
+    for key, entry in pack["workflows"].items():
         name = "specmake-" + key
+        if entry is None:
+            source = Path(__file__).with_name("guides") / key / "SKILL.md"
+            if not source.exists():
+                source = Path(__file__).resolve().parents[2] / ".agents/skills" / key / "SKILL.md"
+            header, separator, procedure = source.read_text("utf8").partition("\n---\n")
+            prefix = f"---\nname: {key}\ndescription: "
+            if not separator or not header.startswith(prefix) or not procedure.strip():
+                raise ValueError(f"invalid workflow guide {key}")
+            description, procedure = header[len(prefix):], procedure.strip()
+        else:
+            description, procedure = entry
         raw = (
             f"---\nname: {name}\ndescription: {description}\n---\n\n"
             f"{pack['common']}\n\n{advice}\n\n{procedure}\n"

@@ -48,4 +48,4 @@ Edit one generated file before planning and again after planning. No unrelated f
 
 ## AC-12 Reusable workflows
 
-Install the package into a clean environment. Add the sixteen portable workflows to a project with an existing AGENTS.md. Verify synchronization, profile updates and drift detection. A local workflow edit must survive. Keep legacy business behaviour and unresolved proposals intact.
+Install the package into a clean environment. Install the complete portable workflow pack in a project with an existing AGENTS.md. Compare the design, formalization, test generation, verification and architecture review procedures with their repository sources. Exercise both generic and language-specific guidance. Verify synchronization, profile updates and drift detection. A local workflow edit must survive. Keep legacy business behaviour and unresolved proposals intact.

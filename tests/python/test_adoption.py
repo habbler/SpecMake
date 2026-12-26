@@ -203,8 +203,23 @@ class Adoption(unittest.TestCase):
         skills = self.root / ".agents/skills"
         self.assertEqual(len(list(skills.glob("*/SKILL.md"))), 17)
         self.assertIn("repair preview", (skills / "specmake-repair/SKILL.md").read_text())
+        guides = ("design", "formalize", "generate-tests", "verify", "architecture-review")
+        for key in guides:
+            original = (specmake.ROOT / ".agents/skills" / key / "SKILL.md").read_text()
+            installed = (skills / f"specmake-{key}/SKILL.md").read_text()
+            self.assertTrue(installed.startswith(f"---\nname: specmake-{key}\n"))
+            self.assertTrue(installed.endswith(original.split("\n---\n", 1)[1].strip() + "\n"))
+            self.assertIn("AGENTS.md", installed)
+            self.assertIn("project's Python environment", installed)
         skill = skills / "specmake-implement/SKILL.md"
         self.assertIn("Python", skill.read_text())
+        self.config.write_text(self.config.read_text().replace('language="python"', 'language="generic"'))
+        self.assertEqual(self.cli("agents", "check"), 1)
+        self.assertEqual(self.cli("agents", "sync"), 0)
+        self.assertEqual(self.cli("agents", "check"), 0)
+        skill = skills / "specmake-design/SKILL.md"
+        self.assertIn("own toolchain", skill.read_text())
+        self.assertIn("typed signature", skill.read_text())
         skill.write_text("user change")
         self.assertEqual(self.cli("agents", "check"), 1)
         with self.assertRaisesRegex(ValueError, "edited"):
