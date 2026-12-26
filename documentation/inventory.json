@@ -271,6 +271,17 @@
   },
   {
     "depends": [
+      "FR-08",
+      "FR-26",
+      "RULE-04"
+    ],
+    "digest": "bbe8cb853e1e2ae549ff2dd294e7d74a50f807ccbb358b2f3244646128654893",
+    "id": "AC-27",
+    "path": "tests/abstract/coverage.md",
+    "title": "Specification coverage"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",

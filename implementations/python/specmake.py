@@ -175,13 +175,16 @@ def plan(root):
     original_receipt = outputs.read(previous)
     old = records.parse(previous,original_receipt) if original_receipt is not None else {}
     receipts = {}
-    for file in sorted(project.local(area, "targets").glob("*.json")):
-        target = records.load(file)
+    targets = [(file, records.load(file)) for file in sorted(project.local(area, "targets").glob("*.json"))]
+    has_coverage = any(t["format"] == "specification-coverage" for _, t in targets)
+    for file, target in targets:
         name = target["output"]
         pages = target["format"] == "github-pages"
         valid = name == "docs/index.html" if pages else re.fullmatch(r"[a-z0-9_-]+\.(md|json)", name)
         if target["format"] == "semantic-explorer":
             valid = name == "docs/trace.html"
+        if target["format"] == "specification-coverage":
+            valid = name == "docs/coverage.html"
         if not valid or name in destinations:
             raise ValueError(f"invalid or conflicting output {name}")
         if target["format"] == "semantic-explorer":
@@ -194,10 +197,19 @@ def plan(root):
             publication = semantic.vocabulary.load(project.local(root,target["manifest"]))
             data = ("\n".join(semantic.explorer.render(graph,publication))+"\n").encode()
             pages = True
+        elif target["format"] == "specification-coverage":
+            if __package__:
+                from . import function_coverage, semantic
+            else:
+                import function_coverage, semantic
+            graph = semantic.snapshot(root, rows, locations=locations, audit=True)
+            data = function_coverage.render(root, graph, rows, target)
+            pages = True
         elif pages:
             section = development.report(assessment, html=True) if (area / "metadata/development.json").exists() else ""
             data = render_site(root, rows, texts, target["repository"], section,
-                               template_path=target.get("template"), example_path=target.get("example"))
+                               template_path=target.get("template"), example_path=target.get("example"),
+                               coverage=has_coverage)
         elif target["format"] == "development" and name.endswith(".md"):
             data = development.report(assessment).encode()
         else:

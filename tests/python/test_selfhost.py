@@ -37,3 +37,37 @@ class SelfHosting(unittest.TestCase):
         self.assertEqual(result["checks"]["before"]["core"], "failed")
         self.assertEqual(result["checks"]["after"], {"bindings": "passed", "core": "passed"})
         self.assertEqual(result["second_writes"], [])
+
+    def test_coverage(self):
+        import re
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "project"
+            shutil.copytree(selfhost.ROOT, root, ignore=selfhost.controlled.ignore)
+            report = selfhost.audit(root)
+            html = (root / "docs/coverage.html").read_text("utf8")
+            self.assertIn('href="coverage.html"', (root / "docs/index.html").read_text("utf8"))
+            rows = re.findall(r'<tr data-module="([^"]+)" data-status="([^"]+)">(.*?)</tr>', html)
+            self.assertEqual(len(rows), report["total"])
+            seen = set()
+            for module, status, row in rows:
+                name = module + "." + re.search(r"<code>(.*?)</code>", row)[1]
+                seen.add(name)
+                entry = report["functions"][name]
+                self.assertEqual(status, "linked" if entry["requirements"] else "unlinked")
+                self.assertIn(f'/blob/main/{entry["path"]}#L{entry["line"]}"', row)
+                self.assertEqual(
+                    re.findall(r"index.html#(FR-\d+)", row), sorted(entry["requirements"])
+                )
+            self.assertEqual(seen, set(report["functions"]))
+            path = root / "implementations/python/private.py"
+            path.write_text("def helper():\n    return 'secret-sentinel'\n")
+            with self.assertRaisesRegex(ValueError, "review coverage publication"):
+                selfhost.specmake.plan(root)
+            target = root / "targets/coverage.json"
+            settings = json.loads(target.read_text())
+            settings["modules"].append("implementations/python/private.py")
+            target.write_text(json.dumps(settings))
+            page = selfhost.specmake.plan(root)[root / "docs/coverage.html"]
+            self.assertIn(b"private.py:1", page)
+            self.assertNotIn(b"secret-sentinel", page)

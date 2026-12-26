@@ -30,6 +30,7 @@ Generated from identified sections. Edit the sources.
 | AC-24 | [Answer without altering the project](../tests/abstract/questions.md) | AC-12, AC-16, FR-25 |
 | AC-25 | [Independent outcomes and replay](../tests/abstract/differential.md) | AC-04, EX-01, FM-03, FR-06 |
 | AC-26 | [Exercise the framework against itself](../tests/abstract/self-hosting.md) | AC-22, AC-25, FM-10 |
+| AC-27 | [Specification coverage](../tests/abstract/coverage.md) | FR-08, FR-26, RULE-04 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |

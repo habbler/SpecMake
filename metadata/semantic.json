@@ -5,6 +5,8 @@
     "contract": {"consumer":"CoreContracts","target":"python","version":"1","select":{"node":"FM-10","property":"content@1"}}
   },
   "nodes": {
+    "function_coverage.render": {"kind":"Function","regions":[{"path":"implementations/python/function_coverage.py","role":"declaration","ordinal":0,"text":"def render(","prefix":"\n"}]},
+    "function_coverage.audit": {"kind":"Function","regions":[{"path":"implementations/python/function_coverage.py","role":"declaration","ordinal":0,"text":"def audit(","prefix":"\n"}]},
     "REGISTRY-01": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def registry(extension=None):","suffix":"\n    spec ="}]},
     "SUITE-01": {"kind":"Test","regions":[{"path":"tests/python/test_semantic.py","role":"declaration","ordinal":0,"text":"def test_profile(self):","prefix":"\n    "}]},
     "CoreContracts": {"kind":"Claim","properties":{"requirement":"FR-26"}},
@@ -105,6 +107,8 @@
     "vocabulary.subtype": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def subtype(","prefix":"\n"}]}
   },
   "edges": [
+    {"id":"implements-function_coverage.render","source":"function_coverage.render","target":"FR-08","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-27"}},
+    {"id":"implements-function_coverage.audit","source":"function_coverage.audit","target":"FR-26","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-27"}},
     {"id":"profile-implementation","source":"REGISTRY-01","target":"FR-15","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-17"}},
     {"id":"profile-regression","source":"SUITE-01","target":"FR-15","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-13"}},
     {"id":"implements-agents.run","source":"agents.run","target":"FR-14","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-30"}},

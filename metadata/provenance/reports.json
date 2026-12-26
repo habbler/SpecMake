@@ -1,9 +1,46 @@
 {
   "catalog": {
-    "sha256": "33ec655a1373e5fd7ec578e9c79fb00d290d21818ba8dd9a2d19f2e084b2a127",
+    "sha256": "31bdcdc3871966e631c61c31d9c79e2ba8554e438d2d9441280a3d7a7d997355",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
+    }
+  },
+  "coverage": {
+    "sha256": "905f056d4af07ecb27785908dd50b9d660106a6e88cd99bdf9548509b586c300",
+    "target": {
+      "format": "specification-coverage",
+      "modules": [
+        "implementations/python/agents.py",
+        "implementations/python/brief.py",
+        "implementations/python/comparison.py",
+        "implementations/python/controlled.py",
+        "implementations/python/development.py",
+        "implementations/python/explorer.py",
+        "implementations/python/function_coverage.py",
+        "implementations/python/github_issues.py",
+        "implementations/python/handbook.py",
+        "implementations/python/incremental.py",
+        "implementations/python/obligations.py",
+        "implementations/python/observations.py",
+        "implementations/python/outputs.py",
+        "implementations/python/ownership.py",
+        "implementations/python/project.py",
+        "implementations/python/python_bindings.py",
+        "implementations/python/python_facts.py",
+        "implementations/python/reads.py",
+        "implementations/python/records.py",
+        "implementations/python/regions.py",
+        "implementations/python/repair.py",
+        "implementations/python/revalidation.py",
+        "implementations/python/revisions.py",
+        "implementations/python/semantic.py",
+        "implementations/python/specmake.py",
+        "implementations/python/verification.py",
+        "implementations/python/vocabulary.py"
+      ],
+      "output": "docs/coverage.html",
+      "repository": "habbler/SpecMake"
     }
   },
   "explorer": {
@@ -15,7 +52,7 @@
     }
   },
   "github-pages": {
-    "sha256": "9e2f7d1c08e43a31e44343b28be9645b0899710a7b6fa9d546bb075a0f7396f9",
+    "sha256": "04cd9f9214341fb579b09cd8c8ce646a446101685569339af707c78c976d4a26",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -23,14 +60,14 @@
     }
   },
   "inventory": {
-    "sha256": "da37b2df4862017d819bcc37636c2551b99b6fb51626a0157bf81bd524f7907b",
+    "sha256": "5096fb9897b6b298fec9d3fa3f85c78fb1ec185ec5a5dd94ea1e42b7a41047a0",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "2f7817f487bc04ccc82c3a585fb1461de1ff486da792a3f733e4e1baab1827f1",
+    "sha256": "eda6f4f92330e13e279d65d2cb8e49564bbb9e26cb186487ba6431b50b5509fc",
     "target": {
       "format": "development",
       "output": "status.md"

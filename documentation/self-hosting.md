@@ -4,6 +4,10 @@ SpecMake 0.14 uses its existing Python engine to develop the same repository. Th
 
 ## Inspect the implementation
 
+[Browse the coverage table](https://habbler.github.io/SpecMake/coverage.html) or [show only unlinked functions](https://habbler.github.io/SpecMake/coverage.html#status=unlinked). Filter by module and search for function names or requirement IDs. Copy the URL to share a filtered view. Open docs/coverage.html locally for the same table. Source links follow main on GitHub, and requirement links open the generated handbook.
+
+The [coverage target](../targets/coverage.json) uses the same audit as the CLI. Its publication list authorizes all function names and locations within the listed modules. Review new names before publishing. A function in an unlisted module stops the build until its module is reviewed. The report excludes function bodies and anchor text. Rebuild through the normal plan, build and check workflow.
+
 Run from the framework root.
 
 ```sh

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specification coverage · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--muted:#496167;--line:#d5dfda;--teal:#08675e;--paper:#fbfaf6;--gold:#a6530b}
+body{margin:0 auto;padding:0 4vw 4rem;max-width:1220px;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+header,header div,.overview,form,.tools,fieldset,.summary{display:flex;align-items:center;gap:14px}
+header,.overview,.summary{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+a{color:var(--teal);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.overview{margin:42px 0 34px;gap:36px}
+h1{font-size:clamp(30px,4vw,47px);letter-spacing:-.05em;line-height:1.12;margin:0 0 12px}
+p{margin:0;color:var(--muted);max-width:64ch}
+.meter{flex:0 0 290px;font-size:14px;color:var(--muted)}
+strong{font-size:28px;letter-spacing:-1px;color:var(--ink)}
+.bar{height:9px;border-radius:20px;overflow:hidden;background:#eccda9;margin:6px 0 9px}
+.bar div{height:100%;width:$percent%;background:var(--teal)}
+form{align-items:stretch;flex-direction:column;gap:17px}
+fieldset{padding:0;margin:0;gap:4px;border:0;min-width:0}
+button,input,select{font:inherit;color:inherit;border:1px solid #bacbc5;border-radius:7px;background:white;padding:10px 13px}
+button,select{cursor:pointer}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button span{font-size:13px;font-weight:650;margin-left:6px;opacity:.85}
+.tools{flex-wrap:wrap;font-size:15px;gap:10px}
+input{flex:1;min-width:230px}
+select{max-width:100%}
+:focus-visible{outline:3px solid #347fc4;outline-offset:3px}
+.summary{font-size:14px;color:var(--muted);margin:18px 0 9px}
+table{width:100%;border-spacing:0;border:1px solid var(--line);border-radius:9px;background:white;font-size:14px;text-align:left;table-layout:fixed}
+thead th{background:#e8efeb;color:#375455;font-size:12px;letter-spacing:.045em;text-transform:uppercase;position:sticky;top:0}
+th,td{padding:12px 16px;overflow-wrap:anywhere}
+th:first-child{width:38%}th:nth-child(2){width:27%}th:nth-child(3){width:17%}
+tbody th,td{border-top:1px solid var(--line)}
+tbody tr:hover{background:#f4f9f6}
+code,td a{font:14px/1.5 ui-monospace,monospace}
+td:last-child a{font-weight:bold;white-space:nowrap}
+.linked,.unlinked{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:5px}
+.linked{color:#075c50;background:#e1f3ea}.unlinked{color:#8c4406;background:#fff0d9}
+#empty{text-align:center;padding:30px;max-width:none}
+footer{margin-top:24px;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+.overview{align-items:stretch;flex-direction:column;margin:26px 0;gap:16px}.meter{flex:auto}
+header{height:62px}header div a:last-child{display:none}
+fieldset button{flex:1;font-size:14px;padding:9px 3px}button span{margin-left:2px}
+input{flex-basis:100%}select{flex:1;min-width:0}
+table,tbody{display:block}thead{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+tbody tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px;gap:6px 10px}
+tr+tr{border-top:1px solid var(--line)}
+tbody th,td{border:0;padding:0}tbody th:first-child{width:auto}td:nth-child(3){grid-area:1/2}
+td:last-child{text-align:right}td a,code{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><a href="index.html" class="brand"><b aria-hidden="true">⌘</b>SpecMake</a>
+<div><a href="index.html">Handbook</a><a href="https://github.com/$repo">GitHub ↗</a></div></header>
+<main>
+<div class="overview">
+<div><h1>Specification coverage</h1>
+<p>Python functions with a direct, accepted link to a requirement. An unlinked helper may still be covered through its caller.</p></div>
+<div class="meter">
+<div class="summary"><strong>$percent%</strong> $linked of $total linked</div>
+<div class="bar" aria-hidden="true"><div></div></div>
+<div>Includes methods and nested functions</div>
+</div></div>
+<form id="filters" hidden>
+<fieldset aria-label="Coverage status">
+<button type="button" value="all" aria-pressed="true">All <span>$total</span></button>
+<button type="button" value="linked" aria-pressed="false">Linked <span>$linked</span></button>
+<button type="button" value="unlinked" aria-pressed="false">Unlinked <span>$unlinked</span></button>
+</fieldset>
+<div class="tools">
+<input type="search" aria-label="Search functions, modules or requirements" placeholder="Search function, module or FR-03…" id="query">
+<select id="module" aria-label="Module"><option value="">All modules</option>$options</select>
+<button type="reset">Reset</button>
+</div>
+</form>
+<div class="summary"><output id="count" aria-live="polite">$total functions</output>
+<a href="https://github.com/$repo/blob/main/documentation/self-hosting.md">How links are checked ↗</a></div>
+<table aria-label="Functions and direct specification links">
+<thead><tr><th scope="col">Function</th><th scope="col">Source on GitHub ↗</th><th scope="col">Status</th><th scope="col">Requirements</th></tr></thead>
+<tbody>
+$rows
+</tbody>
+</table>
+<p id="empty" hidden>No matching functions. Try another search or reset the filters.</p>
+</main>
+<footer>Source links follow the main branch. Direct links measure traceability, not test coverage or correctness.</footer>
+<script>
+const form=document.querySelector('#filters'), query=document.querySelector('#query'), moduleSelect=document.querySelector('#module');
+const buttons=[...form.querySelectorAll('fieldset button')], rows=[...document.querySelectorAll('tbody tr')];
+const terms=rows.map(row=>[row.dataset.module+'.'+row.cells[0].textContent,row.cells[1].textContent,row.cells[3].textContent].join(' ').toLowerCase());
+let mode='all';
+function filter(write=true){
+  const needle=query.value.trim().toLowerCase();
+  let total=0;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===mode)));
+  rows.forEach((row,i)=>{
+    row.hidden=(mode!=='all' && mode!==row.dataset.status) ||
+      (moduleSelect.value && moduleSelect.value!==row.dataset.module) || !terms[i].includes(needle);
+    if(!row.hidden) total++;
+  });
+  document.querySelector('#count').textContent=total+' of '+rows.length+' functions';
+  document.querySelector('#empty').hidden=total!==0;
+  if(write){
+    const params=new URLSearchParams();
+    if(mode!=='all') params.set('status',mode);
+    if(moduleSelect.value) params.set('module',moduleSelect.value);
+    if(query.value) params.set('q',query.value);
+    history.replaceState(null,'','#'+params.toString());
+  }
+}
+function restore(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  mode=buttons.some(b=>b.value===p.get('status'))?p.get('status'):'all';
+  query.value=p.get('q')||'';
+  moduleSelect.value=p.get('module')||'';
+  if(moduleSelect.selectedIndex<0) moduleSelect.selectedIndex=0;
+  filter(false);
+}
+form.onsubmit=e=>e.preventDefault();
+form.onreset=e=>{e.preventDefault();mode='all';moduleSelect.value='';query.value='';filter()};
+buttons.forEach(b=>b.onclick=()=>{mode=b.value;filter()});
+query.oninput=moduleSelect.onchange=()=>filter();
+window.addEventListener('hashchange',restore);
+restore();
+form.hidden=false;
+</script>
+</body></html>

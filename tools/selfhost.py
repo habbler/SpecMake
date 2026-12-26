@@ -11,65 +11,17 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from implementations.python import controlled, python_facts, semantic, specmake, verification
+from implementations.python import controlled, function_coverage, semantic, specmake, verification
 
 
-CORE = {
-    "project.closure": "FR-03",
-    "development.review_state": "FR-12",
-    "github_issues.reconcile": "FR-10",
-}
+CORE = function_coverage.CORE
 
 
 def audit(root):
     locations = {}
     rows = specmake.index(root, locations=locations)
     graph = semantic.snapshot(root, rows, locations=locations, audit=True)
-    by_span = {}
-    inventory = {}
-    errors = []
-    for file in sorted((root / "implementations/python").rglob("*.py")):
-        path = file.relative_to(root).as_posix()
-        facts = python_facts.extract(path, file.read_bytes())
-        errors.extend(facts["diagnostics"])
-        for key, node in facts["nodes"].items():
-            if node["kind"] != "Function":
-                continue
-            loc = node["location"]
-            short = key.removeprefix("implementations.python.")
-            by_span[path, loc["start"]] = short
-            inventory[short] = dict(path=path, line=loc["line"], requirements=[])
-    for edge in graph["edges"].values():
-        if edge["relation"] != "implements" or edge["standing"] != "accepted":
-            continue
-        node = graph["nodes"].get(edge["source"], {})
-        if node.get("kind") != "Function":
-            continue
-        dest = edge["target"]
-        if (
-            node.get("resolution") != "resolved"
-            or graph["nodes"].get(dest, {}).get("kind") != "Requirement"
-        ):
-            errors.append(f"{edge['id']}: unresolved function or requirement")
-            continue
-        for region in node["regions"]:
-            span = region["selected"]
-            name = by_span.get((span["path"], span["start"]))
-            if not name:
-                errors.append(f"{edge['id']}: anchor does not start a function")
-            else:
-                inventory[name]["requirements"].append(dest)
-    for name, requirement in CORE.items():
-        if requirement not in inventory.get(name, {}).get("requirements", []):
-            errors.append(f"missing core link {name} -> {requirement}")
-    gaps = sorted(k for k, v in inventory.items() if not v["requirements"])
-    return dict(
-        total=len(inventory),
-        linked=len(inventory) - len(gaps),
-        unlinked=gaps,
-        functions=inventory,
-        errors=errors,
-    )
+    return function_coverage.audit(root, graph)
 
 
 def drill(root):

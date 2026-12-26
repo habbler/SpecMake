@@ -66,7 +66,7 @@ def body(row, raw):
         yield "<pre><code>" + escape(raw) + "</code></pre>"
 
 
-def render_site(root, rows, texts, repo, development="", *, template_path=None, example_path=None):
+def render_site(root, rows, texts, repo, development="", *, template_path=None, example_path=None, coverage=False):
     if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("invalid Pages repository")
     url = "https://github.com/" + repo
@@ -107,5 +107,6 @@ def render_site(root, rows, texts, repo, development="", *, template_path=None, 
         if example.startswith("# "):
             example = example.partition("\n")[2]
     return template.substitute(repo=url, development=development,
+                               coveragelink='<a href="coverage.html">Specification coverage</a>' if coverage else "",
                                statuslink='<a href="#development">Development status</a>' if development else "", topics="\n".join(topics), count=len(rows),
                                articles="\n".join(articles), example="\n".join(blocks(example))).encode()

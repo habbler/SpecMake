@@ -1,86 +1,86 @@
 {
   "FR-04": {
-    "inputs": "8fba931468998c27b43f8c09ed44b044b1353f8d28bf1b791a0be8060f79e4e6",
-    "reason": "Omission checks still require a distinguishing failure. The engine drill also exercises a separate candidate and leaves no second write."
+    "inputs": "8c53a6b9eac6f1b2cdae839f276da183af0b6b521809faacf56046c832404b4b",
+    "reason": "The coverage build runs a static audit. Repair tests still require a failed control and protect against obsolete and unavailable attempts."
   },
   "FR-05": {
-    "inputs": "bb478622dac339fc16efc67da0f468246d3668a1ae85e1842e1dac8bd96d5674",
-    "reason": "The original path conflict and retirement cases pass. The sole framework output has explicit ownership limited to the review function region."
+    "inputs": "b8b0cf23fe16812e39e83c02a5e2893097908712c20ce0fbca0a386a34de953c",
+    "reason": "The new report uses an exclusive destination, the existing target collision gate and guarded receipt. Shared ownership and retirement tests pass."
   },
   "FR-06": {
-    "inputs": "8a056be20d75e433d2b01323a4ef904d806854f0ec40490c790098db26d82b3a",
-    "reason": "Shared errors, allowed differences and reference behavior remain covered. FM-10 also runs an independent executable contract against three engine operations."
+    "inputs": "2e53980a950f60af5aafb3c9975730164af819b69909324afc6313caf3d6c19c",
+    "reason": "The reported function links make no conformance claim. Differential evidence still distinguishes permitted differences and shared errors."
   },
   "FR-07": {
-    "inputs": "50798fd29211c244179a9c90b17732afdb76b56a86f199cedd54398d788fcbd0",
-    "reason": "Revision, shallow clone and cache-loss fixtures reconstruct evidence, including the native engine checks in the bootstrap recovery test."
+    "inputs": "ce6eb4465b6803eba9bd5657fe8435e35605ef069d75f9a51306d4b70711dad9",
+    "reason": "Cache deletion reproduces the new coverage page along with other reports. Branch, shallow and conflict recovery cases pass."
   },
   "FR-09": {
-    "inputs": "1bd3da68256d893f28944217921f7a46297c969cc6aaf9bfadcee994ff55db84",
-    "reason": "New and existing project fixtures pass with no required self-hosting configuration in consumer projects."
+    "inputs": "79cce515af72b8dbb0864fdef7d2dd27dd40e38616e44aaf4d0e6458288fbb63",
+    "reason": "New and existing project fixtures pass. The coverage page is opt-in and does not impose a new target on consumer projects."
   },
   "FR-10": {
-    "inputs": "8c2ea5fe31fdad8efeb9f452a23f9f75eecb66201ee6d583ab56deb85b1a77ee",
-    "reason": "FM-10 adds the eight uniquely bound tracker combinations. Existing reconciliation tests still cover conflicts and protected publication."
+    "inputs": "deded9538363d267901bc95ac2ffcaf7176f4563c65ed6de276822fa8683951c",
+    "reason": "Tracker reconciliation and guarded publication fixtures are unchanged. Coverage rendering uses the local graph without remote tracker operations."
   },
   "FR-11": {
-    "inputs": "2d8047a284fa0a8ead58f6986f6c71697de63d12fe4b787d8bf9a70711b69980",
-    "reason": "The current blocker and stage tests preserve independent review gates. Replacement and current self-hosting have separate milestones and scopes."
+    "inputs": "053fd88d03973ff270d216bd0f550555a049e3d2143c37bca08aa3a6150804d3",
+    "reason": "The handbook navigation now links to coverage. Existing status projections and active blocker regression cases still agree."
   },
   "FR-12": {
-    "inputs": "3cae880b5fd3eccfd3b9e9ccc8cf70a6b6a20b437f823e733247920223960f4c",
-    "reason": "The original one-cent regression remains valid. The engine drill fails when the token comparison is removed and accepts only the restored check."
+    "inputs": "8dba5de49f13915cc2649175511d09cfd13a8b4d184455ef4cabf99087da540c",
+    "reason": "Passing evidence leaves decisions stale until separately reviewed, including for the shared audit change. The one-cent cases remain covered."
   },
   "FR-13": {
-    "inputs": "04c55160a5469794149854d9da349e309135f9b7ba176fca039b1286b355ff53",
-    "reason": "Mixed report ownership and rollback tests pass. The engine output policy protects everything outside the selected review decision body."
+    "inputs": "881c4c2473e8bd93c1e34eb2672dbf116d8c86886c5dcc6f948e2672d00c57d9",
+    "reason": "The coverage target uses the shared guarded output batch. Mixed, concurrent, protected and rollback report cases pass."
   },
   "FR-14": {
-    "inputs": "9444aeffee602969e5e809960d47599d1dbc70f7d97198aecc175db7c40f0442",
-    "reason": "Portable workflow installation and edited guidance protection remain covered. Self-hosting guidance stays local to the framework."
+    "inputs": "c1d7f2fbdb1bfb4b4c2f52f71535170d382f56991f696941e53206fd03ed3f14",
+    "reason": "Sync and installation remain covered. The new template is packaged separately from managed agent guidance."
   },
   "FR-15": {
-    "inputs": "09b7a3a33d7ab6226ef4604290da8b4ce10fd1ec0d1e6a9444955b2d2de0e841",
-    "reason": "The profile suite still rejects invalid declarations. The root graph validates the additional Function declarations and implementation edges under schema 1."
+    "inputs": "3ae3cff5ca803ef13e4567130ba892f9e70826787f44493737f943509a198c09",
+    "reason": "The profile still rejects malformed extensions. Both new function declarations use existing accepted implementation relations."
   },
   "FR-16": {
-    "inputs": "f56afae5ec33b058a03f4f286a157b68539ba0e3bea1dc48d215633542ee027a",
-    "reason": "The expanded authored edges coexist with imported prerequisites. Round-trip and scoped link tests preserve provenance and standing."
+    "inputs": "939deabbaf21b9b191118c6414fdb14a4a2ba2f4bea8a7be271036374ce27781",
+    "reason": "The coverage projection reads accepted implements edges and leaves legacy and typed graph links unchanged. Round-trip and scoped link fixtures pass."
   },
   "FR-17": {
-    "inputs": "4d437a32ea3bd3662d3f8c915b965f59c9726171bb501f18185dde1d57157e50",
-    "reason": "The identity tests cover relocation and ambiguity. Direct anchors in the engine are also checked against actual declaration offsets."
+    "inputs": "2038195677da0b6261328f4ca5712015edd10cc3094aac41496d4304eca99707",
+    "reason": "The shared audit joins resolved declaration spans to exact source offsets. Ambiguity, relocation and multi-region tests remain valid."
   },
   "FR-18": {
-    "inputs": "fa91be0dd726a3daf749bbf5b56a6cafbadd103df510bb85ef8cb8128830b051",
-    "reason": "Bounded paths and revision tests pass. The root explain query follows project.closure to FR-03 on the accepted Python implementation edge."
+    "inputs": "c055a5a8c3b4f3b270636d6e9a694a352210a337acce2458ce5a0216be7e3373",
+    "reason": "Scoped witnesses and historical decisions are unchanged. The new filtered table does not replace bounded graph queries."
   },
   "FR-19": {
-    "inputs": "f0ce484f16709da72f68068eaf310d7c56d967e420313b223bd4240b3843ed35",
-    "reason": "Named query scope and active-branch tests pass. The core validator observes FM-10 through a versioned content selector."
+    "inputs": "36b31a5c89dfa12c4f14c0db00172c3c533cc1cb4b9e7a46109caf3a0d8185fd",
+    "reason": "Branch, collection and signature cases still pass. Coverage looks up current source lines separately from the semantic content selectors."
   },
   "FR-20": {
-    "inputs": "219c5bdca2eb047ed7aa03327764d4b8f673900224351da93c4c7f4ff90842fe",
-    "reason": "Cold versus warm, conflict and integrity replays remain current. The engine audit uses an audited snapshot after indexing."
+    "inputs": "822f4dfc519edf6e6872c60ffa51c0e31c31cb8f123fe6723480795d2cc2ebda",
+    "reason": "Warm and cold recovery tests pass. The new table is deterministic across rebuilds without the disposable index."
   },
   "FR-21": {
-    "inputs": "be4324bb1a24fed8a324bbee0843c56c82aa77fa93381a4fafd2f38108d44fc1",
-    "reason": "The static provider detects a newly introduced helper without executing it. Shadowing, rebinding and dynamic uncertainty retain their original cases."
+    "inputs": "a8c9b8957ed580cc3f417368d900065c27199cf0d13aee1a111f6e1abaa052f7",
+    "reason": "Static extraction still passes the non-execution and rebinding cases. All 176 source locations were also checked against Python declarations."
   },
   "FR-23": {
-    "inputs": "e022345fb8ae2270da1f8b207a6198f8022a4caee17adc4841ca85da1cfc8945",
-    "reason": "Missing, stale, inconclusive and unsupported evidence stays distinct. The core validator reuses the established property protocol."
+    "inputs": "e8ff06ae01938256644663accb396a010a0dcbcf86f1bbfd505c86384f9ded1d",
+    "reason": "Property validation still distinguishes unsupported, unknown and failed evidence. The two native validators passed with the shared audit."
   },
   "FR-24": {
-    "inputs": "716d4f549b96ce71624f2eb207bb897b236c13a1715ac1d408b021214a5d236f",
-    "reason": "The marked engine region admits the restored function and rejects the proposed oracle edit. Controlled repair still passes stale, unavailable and rollback tests."
+    "inputs": "ea91ba27b6e34aaf30fce39a811e98476704454c53288d3e70537fa261672539",
+    "reason": "The staged repair tests still protect the independent checker and report no second writes. The shared audit also ran successfully during the drill."
   },
   "FR-25": {
-    "inputs": "6fa72d050587232de760cd67508364fc76d49084d484aba300f2ca53601c1236",
-    "reason": "Scoped questions retain read-only evidence and explicit uncertainty. Unlinked functions are reported without inferred implementation assertions."
+    "inputs": "1463c643556224e1023939fd6f34042d2d79b594f82e3315652ecb314822559e",
+    "reason": "Agent exploration retains scoped read-only evidence. The new table publishes names, lines and direct links without private excerpts."
   },
   "FR-26": {
-    "inputs": "be295ae66af847c4a1890b624ee7a398068f888e53d3686341931b18ba1d76e2",
-    "reason": "AC-26 exposes an unlinked helper and a removed mandatory binding. All 17 FM-10 cases passed. The isolated mutation produced the old-review witness, protected the oracle and converged to no writes. Coverage remains partial."
+    "inputs": "01e7d269e55599f77d450eb4f5c1cea19bae8445dcffd2f37c7d4e553846f8da",
+    "reason": "AC-27 matches all 176 rows to the audit, with 98 linked and 78 unlinked. A new unlisted module stops generation and approved names exclude source bodies. Audit and mutation drill pass."
   }
 }

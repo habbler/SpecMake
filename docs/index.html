@@ -54,6 +54,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <small>Guide</small>
 <a href="#start">Overview</a>
 <a href="#development">Development status</a>
+<a href="coverage.html">Specification coverage</a>
 <a href="#example">A change in practice</a>
 <a href="#try">Run the bootstrap</a>
 <a href="#search">Search the handbook</a>
@@ -91,7 +92,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <section id="development"><h2>SpecMake development status</h2>
 <p>26 requirements · 5 in progress, 21 verified</p>
 <p>2 open · 0 blocked · 0 stale · 13 resolved obligations</p>
-<p>Test record passed · 116 passing tests on current inputs</p>
+<p>Test record passed · 117 passing tests on current inputs</p>
 <p>Validator bindings · passed</p>
 <p>Validator core · passed</p>
 <p>26 of 26 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
@@ -198,7 +199,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="#FR-23">FR-23</a></td><td><a href="#AC-21">AC-21</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_assurance</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_property_reads</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py">test_one_cent</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_boundary</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_switch</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_oracle</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_support</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py">test_unknown</a> validator:bindings</td></tr>
 <tr><td><a href="#FR-24">FR-24</a></td><td><a href="#AC-22">AC-22</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_trial</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_one_cent</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_protected</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_posting</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_blocker</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_obsolete</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_unavailable</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_rollback</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_during_checks</a> validator:bindings</td></tr>
 <tr><td><a href="#FR-25">FR-25</a></td><td><a href="#AC-24">AC-24</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_scoped_witnesses</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_proposals</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_receipt_and_open_decision</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_revision</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_sync</a></td></tr>
-<tr><td><a href="#FR-26">FR-26</a></td><td><a href="#AC-26">AC-26</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_audit</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_drill</a> validator:bindings validator:core</td></tr>
+<tr><td><a href="#FR-26">FR-26</a></td><td><a href="#AC-26">AC-26</a> <a href="#AC-27">AC-27</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_coverage</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_audit</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_drill</a> validator:bindings validator:core</td></tr>
 </table></div>
 <h3>Delivered changes</h3>
 <div class="scroll"><table><tr><th>Commit</th><th>Capability</th></tr>
@@ -239,7 +240,7 @@ git diff</pre>
 <p>Read the <a href="https://github.com/habbler/SpecMake/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="https://github.com/habbler/SpecMake/blob/main/targets/github-pages.json">target that generated this page</a>.</p>
 </section>
 <section id="search"><h2>Reference</h2>
-<label for="query">Search 199 entries by ID, title or text</label>
+<label for="query">Search 200 entries by ID, title or text</label>
 <input id="query" type="search" placeholder="Try FR-02 or tolerance" autocomplete="off">
 <div id="results" aria-live="polite"></div><noscript>Use browser Find to search the entries below.</noscript>
 </section>
@@ -310,7 +311,7 @@ git diff</pre>
 <article id="FR-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-08">FR-08</a><h3>Report and review</h3>
 <p>Provide machine-readable and human-readable plans with artifact IDs, targets, old and new observations, decisions and reasons. Distinguish proposed, accepted and rejected edits. A failed batch leaves the accepted revision usable. Review includes changed tests, weakened assumptions and orphaned dependencies.</p>
 <div class="links">Depends on <a href="#BR-01">BR-01</a> <a href="#BR-04">BR-04</a></div>
-<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ARCH-01">ARCH-01</a> <a href="#FR-10">FR-10</a> <a href="#FR-11">FR-11</a> <a href="#FR-18">FR-18</a> <a href="#FR-22">FR-22</a> <a href="#RULE-04">RULE-04</a> <a href="#SK-01">SK-01</a></div>
+<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#AC-27">AC-27</a> <a href="#ARCH-01">ARCH-01</a> <a href="#FR-10">FR-10</a> <a href="#FR-11">FR-11</a> <a href="#FR-18">FR-18</a> <a href="#FR-22">FR-22</a> <a href="#RULE-04">RULE-04</a> <a href="#SK-01">SK-01</a></div>
 </article>
 <article id="FR-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-09">FR-09</a><h3>Adopt a project without moving its sources</h3>
 <p>The same installed command operates on its own checkout and independent projects. New projects start with a configuration, trace map and two report targets. Existing projects keep their layout and commands. Initialization must reject a collision before writing. File discovery offers candidates for explicit inclusion. Reading files must not execute them. Preserve the distinction between observed behaviour, inferred intent, proposals, accepted specifications and evidence for a particular claim.</p>
@@ -403,7 +404,7 @@ git diff</pre>
 <article id="FR-26"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md">Source ↗</a><a class="id" href="#FR-26">FR-26</a><h3>Apply the engineering workflow to SpecMake</h3>
 <p>Maintain direct, reviewed links between engine functions and governing requirements. Inventory the Python implementation and list functions without direct links. Fail an audit when a required binding is lost or ambiguous. Exercise dependency closure, review freshness and tracker reconciliation against independent executable contracts. Demonstrate rejection and controlled correction of an obsolete approval in an isolated copy using an unchanged driver. Require no writes on the second plan. Keep the approved version, tests and oracle outside candidate authority.</p>
 <div class="links">Depends on <a href="#BR-04">BR-04</a> <a href="#FR-06">FR-06</a> <a href="#FR-17">FR-17</a> <a href="#FR-24">FR-24</a></div>
-<div class="links">Used by <a href="#ADR-30">ADR-30</a> <a href="#FM-10">FM-10</a></div>
+<div class="links">Used by <a href="#AC-27">AC-27</a> <a href="#ADR-30">ADR-30</a> <a href="#FM-10">FM-10</a></div>
 </article>
 </section>
 <section id="group-FM"><h2>Formal model</h2>
@@ -776,7 +777,7 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
 <p>The github-pages format exclusively owns docs/index.html. Consumer projects may provide a trusted HTML template and optional Markdown example. Render whole source files as escaped code. The target specifies the source repository as owner/name. Render the indexed bodies, IDs, titles, prerequisites, reverse trace links, the worked posting example and the trusted handbook template into one UTF-8 page. Escape repository text. The renderer supports simple paragraphs, ordered lists, tables, inline code and indented code blocks. No general Markdown engine is required. The handbook distinguishes current behaviour from proposed capabilities.</p>
 <p>The empty docs/.nojekyll marker is tracked deployment configuration. Publishing is separate from generation. Select Deploy from a branch, main, /docs in GitHub Pages settings. Only publish material suitable for public readers. For a private project with confidential specifications, keep the page local or use access-controlled hosting.</p>
 <div class="links">Depends on <a href="#BR-04">BR-04</a> <a href="#FR-05">FR-05</a> <a href="#FR-08">FR-08</a></div>
-<div class="links">Used by <a href="#AC-06">AC-06</a> <a href="#SK-08">SK-08</a></div>
+<div class="links">Used by <a href="#AC-06">AC-06</a> <a href="#AC-27">AC-27</a> <a href="#SK-08">SK-08</a></div>
 </article>
 <article id="RULE-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/rules/generators/reports.md">Source ↗</a><a class="id" href="#RULE-05">RULE-05</a><h3>Development report</h3>
 <p>Render the requirement matrix, milestone gates, issue links, resolved and outstanding work, decision questions and test mappings from the same offline assessment as the CLI. The development target writes a Markdown file under documentation. The handbook embeds the assessment when project metadata is present. Use the reviewed lifecycle and evidence policy in CONTRIBUTING.md. Do not query GitHub, run tests or modify the test record during a report build.</p>
@@ -913,6 +914,10 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
 <p>Use an unchanged controller against a disposable checkout. Introduce a mutation that accepts a stale review. Require a recorded disagreement on old-review, reject a protected edit, then preview and apply the original function in the copy. Require the complete comparison to pass, an empty second plan and unchanged original sources and receipts. Keep contract approval independent of the drill.</p>
 <div class="links">Depends on <a href="#AC-22">AC-22</a> <a href="#AC-25">AC-25</a> <a href="#FM-10">FM-10</a></div>
 <div class="links">Used by <a href="#ADR-30">ADR-30</a></div>
+</article>
+<article id="AC-27"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/coverage.md">Source ↗</a><a class="id" href="#AC-27">AC-27</a><h3>Specification coverage</h3>
+<p>Compare the public function table against the self-hosting audit. Include each Python function, method and nested function once with its declaration line and direct accepted requirement IDs. Show functions without direct links explicitly. Preserve a readable table without JavaScript. Combine status, module and text filters and restore them from a shared URL. A new module outside the publication list must require review. Do not publish code excerpts, anchor context or private diagnostic text.</p>
+<div class="links">Depends on <a href="#FR-08">FR-08</a> <a href="#FR-26">FR-26</a> <a href="#RULE-04">RULE-04</a></div>
 </article>
 </section>
 <section id="group-PROC"><h2>Agent procedures</h2>

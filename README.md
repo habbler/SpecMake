@@ -1,5 +1,7 @@
 # SpecMake
 
+[Specification coverage](https://habbler.github.io/SpecMake/coverage.html) · [Unlinked functions](https://habbler.github.io/SpecMake/coverage.html#status=unlinked)
+
 **[Development status and roadmap](documentation/status.md)** · [Open work](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
 
 [Use SpecMake in a new or existing project](USING.md) · [Greenfield](https://github.com/habbler/SpecMake_test_Greenfield) · [Brownfield](https://github.com/habbler/SpecMake_test_Brownfield)

@@ -18,7 +18,7 @@ packages = ["specmake", "specmake.ontology", "specmake.exploration", "specmake.r
 package-dir = {specmake = "implementations/python", "specmake.ontology" = "ontology", "specmake.exploration" = ".agents/skills/specmake-explore", "specmake.repairs" = ".agents/skills/specmake-repair"}
 
 [tool.setuptools.package-data]
-specmake = ["handbook.html", "workflows.json"]
+specmake = ["handbook.html", "coverage.html", "workflows.json"]
 "specmake.ontology" = ["semantic-index.json"]
 "specmake.exploration" = ["SKILL.md"]
 
