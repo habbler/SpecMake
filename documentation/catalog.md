@@ -29,6 +29,7 @@ Generated from identified sections. Edit the sources.
 | AC-23 | [M0 design review](../tests/abstract/semantic-index.md) | BR-05, BR-06, EX-01, EX-02, EX-03, EX-04 |
 | AC-24 | [Answer without altering the project](../tests/abstract/questions.md) | AC-12, AC-16, FR-25 |
 | AC-25 | [Independent outcomes and replay](../tests/abstract/differential.md) | AC-04, EX-01, FM-03, FR-06 |
+| AC-26 | [Exercise the framework against itself](../tests/abstract/self-hosting.md) | AC-22, AC-25, FM-10 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -58,6 +59,7 @@ Generated from identified sections. Edit the sources.
 | ADR-27 | [Stage reviewed proposals against independent checks](../architecture/decisions/controlled-repair.md) | AC-03, AC-22, FM-02, FR-04, FR-24, RULE-03 |
 | ADR-28 | [Compose implementation targets by relevant dimensions](../architecture/decisions/controlled-repair.md) | AC-04, ARCH-03, FR-05 |
 | ADR-29 | [Compare each target against an executable contract](../architecture/decisions/differential-verification.md) | AC-25, ADR-26, FM-03, FR-06, RULE-01 |
+| ADR-30 | [Exercise the current engine before considering replacement](../architecture/decisions/self-hosting.md) | AC-26, ADR-02, FR-26 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -87,6 +89,7 @@ Generated from identified sections. Edit the sources.
 | FM-07 | [Classify observations conservatively](../specifications/formal/validity.md) | FM-01, FM-06, FR-19 |
 | FM-08 | [Recompute to a safe stopping point](../specifications/formal/validity.md) | FM-05, FM-07, FR-20, FR-23 |
 | FM-09 | [Separate applicability from acceptance](../specifications/formal/validity.md) | FM-01, FR-12, FR-23, RULE-01 |
+| FM-10 | [Observable engine decisions](../specifications/formal/self-hosting.md) | FR-03, FR-10, FR-12, FR-26 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -112,6 +115,7 @@ Generated from identified sections. Edit the sources.
 | FR-23 | [Revalidate and justify each cutoff](../specifications/functional/change-management.md) | FR-06, FR-12, FR-19, FR-20, UC-01, UC-05, UC-08, UC-09, UC-12 |
 | FR-24 | [Bound a repair by affected claims](../specifications/functional/change-management.md) | FR-04, FR-05, FR-13, FR-23, UC-01, UC-08, UC-12 |
 | FR-25 | [Answer questions from scoped evidence](../specifications/functional/questions.md) | FR-12, FR-14, FR-18, FR-19, FR-21 |
+| FR-26 | [Apply the engineering workflow to SpecMake](../specifications/functional/self-hosting.md) | BR-04, FR-06, FR-17, FR-24 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |

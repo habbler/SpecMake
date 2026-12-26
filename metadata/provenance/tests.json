@@ -1,5 +1,5 @@
 {
-  "inputs": "8b8c7162caa3a7843cf37b2a214fa8a5259d13bb24728b38c2cc0d7d5890b14c",
+  "inputs": "cb7bcd0ce85cf6b0c5570fc4374e9aab3754a2bf2e87417141d1b356088f8619",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -92,6 +92,8 @@
     "test_revalidation.Revalidation.test_support",
     "test_revalidation.Revalidation.test_switch",
     "test_revalidation.Revalidation.test_unknown",
+    "test_selfhost.SelfHosting.test_audit",
+    "test_selfhost.SelfHosting.test_drill",
     "test_semantic.Graph.test_assurance",
     "test_semantic.Graph.test_external",
     "test_semantic.Graph.test_import",

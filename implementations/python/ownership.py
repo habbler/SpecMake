@@ -61,7 +61,7 @@ def destination(root, rel):
     check(
         Path(rel).as_posix() == rel
         and len(Path(rel).parts) > 1
-        and Path(rel).parts[0] in ("src", "lib", "config", "generated")
+        and Path(rel).parts[0] in ("src", "lib", "config", "generated", "implementations")
         and not any(p.startswith(".") or p == "__pycache__" for p in Path(rel).parts)
         and "\\" not in rel
         and not rel.endswith(".pyc")

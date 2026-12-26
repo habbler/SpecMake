@@ -171,4 +171,6 @@ Use [controlled repair](documentation/controlled-repair.md) in 0.12 for trusted 
 
 Use [specification-driven comparison](documentation/comparison.md) in 0.13 to generate abstract cases from a contract, check current or replacement implementations and replay individual disagreements.
 
-See the [0.13 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.
+See [SpecMake checking its own engine](documentation/self-hosting.md) for a complete in-repository example of auditing, executable contracts and staged repair.
+
+See the [0.14 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.

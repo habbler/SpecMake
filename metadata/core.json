@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "oracle": {
+    "version": "1",
+    "command": ["{python}", "-I", "-B", "tools/core_contract.py"],
+    "files": ["tools/core_contract.py"]
+  },
+  "targets": {
+    "engine": {
+      "version": "1",
+      "command": ["{python}", "-I", "-B", "tools/core_adapter.py"],
+      "files": ["tools/core_adapter.py", "implementations/python/project.py", "implementations/python/development.py", "implementations/python/github_issues.py"]
+    }
+  },
+  "examples": {
+    "diamond": {"input": ["closure", {"a":["b","c"],"b":["d"],"c":["d"],"d":[],"x":[]},["a"]], "allowed":[["a","b","c","d"]]},
+    "old-review": {"input":["review","old","Approved"],"allowed":["stale"]},
+    "premature": {"input":["issue","open","closed"],"allowed":["closed-unresolved"]}
+  }
+}

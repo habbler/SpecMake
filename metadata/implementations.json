@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "targets": {
+    "python": {"dimensions": {"language": "python", "architecture": "cli", "persistence": "sqlite"}}
+  },
+  "outputs": {
+    "review-decision": {
+      "path": "implementations/python/development.py",
+      "owners": ["python"],
+      "axes": ["language", "architecture"],
+      "validators": ["core"],
+      "region": ["def review_state(decision, token):", "def assess(root, rows, groups, checks=None):"]
+    }
+  }
+}

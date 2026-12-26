@@ -11,9 +11,10 @@ Read the [generated development report](documentation/status.md) for milestones,
 ## Updating the development report
 
 1. Edit [development.json](metadata/development.json) when scope changes. Its requirement entries contain a reviewed lifecycle stage, scope note, acceptance IDs and exact unittest IDs. Add open work under metadata/obligations and maintain [reviewed issue bindings](metadata/github.json). Each milestone declares a name, exit criterion, obligation IDs and requirement IDs.
-2. Run the following sequence from the framework root. Inspect the plan before overwriting generated outputs. The first build lets recovery tests run against up-to-date files. The explicit recorder runs this framework’s tests and writes the test record. The second build projects that evidence into the reports.
+2. Run the following sequence from the framework root. Inspect the plan before overwriting generated outputs. Inspect the [self-hosting audit and repair drill](documentation/self-hosting.md). The first build lets recovery tests run against up-to-date files. The explicit recorder runs this framework’s tests and writes the test record. The second build projects that evidence into the reports.
 
 ```sh
+python3 implementations/python/specmake.py verify --affected
 python3 implementations/python/specmake.py plan
 python3 implementations/python/specmake.py build
 python3 tools/record_checks.py

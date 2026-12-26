@@ -260,6 +260,17 @@
   },
   {
     "depends": [
+      "AC-22",
+      "AC-25",
+      "FM-10"
+    ],
+    "digest": "94c1c9edee94a5815ffcd9e0ec845d2340d6f57d99da94ef4ba901423ca1ec61",
+    "id": "AC-26",
+    "path": "tests/abstract/self-hosting.md",
+    "title": "Exercise the framework against itself"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -572,6 +583,17 @@
   },
   {
     "depends": [
+      "AC-26",
+      "ADR-02",
+      "FR-26"
+    ],
+    "digest": "589f38daf850e0bd46243cbac469fe82646c83e709db3f6b9f2efdbd997dd4a0",
+    "id": "ADR-30",
+    "path": "architecture/decisions/self-hosting.md",
+    "title": "Exercise the current engine before considering replacement"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],
@@ -875,6 +897,18 @@
   },
   {
     "depends": [
+      "FR-03",
+      "FR-10",
+      "FR-12",
+      "FR-26"
+    ],
+    "digest": "c91e44d6533a47b624bce97b562274d191bb58a6a27ddc8fd176d1b3e8cd0b8c",
+    "id": "FM-10",
+    "path": "specifications/formal/self-hosting.md",
+    "title": "Observable engine decisions"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -1155,6 +1189,18 @@
     "id": "FR-25",
     "path": "specifications/functional/questions.md",
     "title": "Answer questions from scoped evidence"
+  },
+  {
+    "depends": [
+      "BR-04",
+      "FR-06",
+      "FR-17",
+      "FR-24"
+    ],
+    "digest": "9d1135c64015d3e53f727278fd96727a125fe9cf3bd5aa5cdf63872e7d14c5a2",
+    "id": "FR-26",
+    "path": "specifications/functional/self-hosting.md",
+    "title": "Apply the engineering workflow to SpecMake"
   },
   {
     "depends": [

@@ -14,7 +14,9 @@ A Make-like system for keeping requirements, formal specifications, implementati
 
 The [read-only workflow](.agents/skills/specmake-explore/SKILL.md) uses local graph queries to cite paths, source locations and evidence. Try `specmake graph find vocabulary` and `specmake graph brief FR-15` directly. [Setup and examples](USING.md#ask-questions-about-a-project).
 
-## Semantic index · 0.13
+## Semantic index · 0.14
+
+[See how SpecMake checks itself](documentation/self-hosting.md). Inspect unlinked engine functions, compare three decisions with executable contracts and try a repair drill in a disposable copy.
 
 [Compare an implementation with an executable specification](documentation/comparison.md). Try `specmake compare balance` in the [ledger example](examples/differential/). Add a historical reference or further targets only when useful.
 

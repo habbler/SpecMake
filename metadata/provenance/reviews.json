@@ -1,82 +1,86 @@
 {
   "FR-04": {
-    "inputs": "a9001cb860d0a30e9074b8f9a8f40149fe416f385b3119246432d1a096bd75c8",
-    "reason": "Omission, stale preview and rollback tests preserve valid work. The comparison policy adds protected oracle paths to the repair guard."
+    "inputs": "8fba931468998c27b43f8c09ed44b044b1353f8d28bf1b791a0be8060f79e4e6",
+    "reason": "Omission checks still require a distinguishing failure. The engine drill also exercises a separate candidate and leaves no second write."
   },
   "FR-05": {
-    "inputs": "5e643d4fb127266088a3b692925a50d2d4fd96064507681da429d66266c4b283",
-    "reason": "Ownership and conflict cases still protect shared and retired files. Declared comparison inputs now count towards validator coverage."
+    "inputs": "bb478622dac339fc16efc67da0f468246d3668a1ae85e1842e1dac8bd96d5674",
+    "reason": "The original path conflict and retirement cases pass. The sole framework output has explicit ownership limited to the review function region."
   },
   "FR-06": {
-    "inputs": "47d7b908be39cb1e8ad7dfc399deed9e40d5d1ae20c5a2a0cb854cc118a77a1c",
-    "reason": "AC-25 verifies 14 generated cases with one target, shared wrong answers, permitted divergence, reference-only mismatches and replay after a correction. Unavailable checks stay unknown. This is finite evidence."
+    "inputs": "8a056be20d75e433d2b01323a4ef904d806854f0ec40490c790098db26d82b3a",
+    "reason": "Shared errors, allowed differences and reference behavior remain covered. FM-10 also runs an independent executable contract against three engine operations."
   },
   "FR-07": {
-    "inputs": "96b1a846213d198367e25dbb7ae81bbcd3c4ac5dbcfe401eb71262f170cb3fc0",
-    "reason": "Cache recovery, shallow histories, conflict and stale receipt tests retain the reconstruction boundary with the new example present."
+    "inputs": "50798fd29211c244179a9c90b17732afdb76b56a86f199cedd54398d788fcbd0",
+    "reason": "Revision, shallow clone and cache-loss fixtures reconstruct evidence, including the native engine checks in the bootstrap recovery test."
   },
   "FR-09": {
-    "inputs": "88a26c43b056444d3b5e5129ee888ffedc384c269db7239e7332c02f5dc5aae0",
-    "reason": "Independent project adoption and path safety remain covered. The new comparison configuration is opt-in and was exercised in a separate workspace."
+    "inputs": "1bd3da68256d893f28944217921f7a46297c969cc6aaf9bfadcee994ff55db84",
+    "reason": "New and existing project fixtures pass with no required self-hosting configuration in consumer projects."
   },
   "FR-10": {
-    "inputs": "45ef48f9718a5e49ee776d75d82ca2d5e373227679d199145fa5f941387afbf1",
-    "reason": "Offline binding, conflict and guarded publication fixtures still separate local evidence from remote issue state. Resolving OBL-08 removes the last blocker of OBL-09."
+    "inputs": "8c2ea5fe31fdad8efeb9f452a23f9f75eecb66201ee6d583ab56deb85b1a77ee",
+    "reason": "FM-10 adds the eight uniquely bound tracker combinations. Existing reconciliation tests still cover conflicts and protected publication."
   },
   "FR-11": {
-    "inputs": "d8f0f62a83aee774c3c09d649960d49df651e0723e8595c1bed87245dc7f2bac",
-    "reason": "Mapped evidence, approval freshness and blocker regression cases pass. The comparison milestone includes FR-06 as an independent gate."
+    "inputs": "2d8047a284fa0a8ead58f6986f6c71697de63d12fe4b787d8bf9a70711b69980",
+    "reason": "The current blocker and stage tests preserve independent review gates. Replacement and current self-hosting have separate milestones and scopes."
   },
   "FR-12": {
-    "inputs": "f836a163cb6404c37c37579969fa25c534a8750a8b36432376a0218b5cf473d8",
-    "reason": "Old passing ledger tests cannot renew approval. Comparison source edits invalidate evidence and the race fixture discards results for a moving input."
+    "inputs": "3cae880b5fd3eccfd3b9e9ccc8cf70a6b6a20b437f823e733247920223960f4c",
+    "reason": "The original one-cent regression remains valid. The engine drill fails when the token comparison is removed and accepts only the restored check."
   },
   "FR-13": {
-    "inputs": "ac48ae17c2f6752075250f4b00522f6ebd0ea0d29ed95d75301f5ae7f21f824c",
-    "reason": "The existing mixed-output, protected edit and rollback cases still exercise guarded publication. Comparison receipts use the same batch guard."
+    "inputs": "04c55160a5469794149854d9da349e309135f9b7ba176fca039b1286b355ff53",
+    "reason": "Mixed report ownership and rollback tests pass. The engine output policy protects everything outside the selected review decision body."
   },
   "FR-14": {
-    "inputs": "bd3d59a3796c9c0bd2c177556aa92f540db024001abd9e628018471c48979d1d",
-    "reason": "Agent installation and synchronization tests still protect local guidance. The comparison feature adds no external workflow dependency."
+    "inputs": "9444aeffee602969e5e809960d47599d1dbc70f7d97198aecc175db7c40f0442",
+    "reason": "Portable workflow installation and edited guidance protection remain covered. Self-hosting guidance stays local to the framework."
   },
   "FR-15": {
-    "inputs": "c0a588337d1913af159ddc6878a660e7a38269766b4b6d94572c7b30ded60840",
-    "reason": "Vocabulary schema validation is unchanged. The differential validator uses an existing Claim with versioned observations."
+    "inputs": "09b7a3a33d7ab6226ef4604290da8b4ce10fd1ec0d1e6a9444955b2d2de0e841",
+    "reason": "The profile suite still rejects invalid declarations. The root graph validates the additional Function declarations and implementation edges under schema 1."
   },
   "FR-16": {
-    "inputs": "ba814d4858d9a90ea6f2023df92df089c38cfe2ac20998fdb020d4938031c1f0",
-    "reason": "Import, round-trip and scoped link fixtures preserve native and legacy assertions independently of the comparison policy."
+    "inputs": "f56afae5ec33b058a03f4f286a157b68539ba0e3bea1dc48d215633542ee027a",
+    "reason": "The expanded authored edges coexist with imported prerequisites. Round-trip and scoped link tests preserve provenance and standing."
   },
   "FR-17": {
-    "inputs": "469a89ee5e311799e7be6c5bdb36e936fdf0fb44c0e7210e98455243f7467010",
-    "reason": "UTF-8 relocation and lineage cases distinguish ambiguity and conflicting bindings from successful multi-region recovery."
+    "inputs": "4d437a32ea3bd3662d3f8c915b965f59c9726171bb501f18185dde1d57157e50",
+    "reason": "The identity tests cover relocation and ambiguity. Direct anchors in the engine are also checked against actual declaration offsets."
   },
   "FR-18": {
-    "inputs": "70c0cdfdb349b619d95df133fae2c0068dfdb8fa3e467097642486ce3c5eaf5f",
-    "reason": "Scope, historical decisions and location queries retain their bounded evidence behavior. The comparison CLI is a separate execution path."
+    "inputs": "fa91be0dd726a3daf749bbf5b56a6cafbadd103df510bb85ef8cb8128830b051",
+    "reason": "Bounded paths and revision tests pass. The root explain query follows project.closure to FR-03 on the accepted Python implementation edge."
   },
   "FR-19": {
-    "inputs": "64faf639ed7d3e3380987954590b70580b0c78683ccc414eaf15627c7897824e",
-    "reason": "Conditional and collection reads still track active inputs. The example oracle consumes the declared limit projection."
+    "inputs": "f0ce484f16709da72f68068eaf310d7c56d967e420313b223bd4240b3843ed35",
+    "reason": "Named query scope and active-branch tests pass. The core validator observes FM-10 through a versioned content selector."
   },
   "FR-20": {
-    "inputs": "99e9f79e23c46b936d661fb047604d5b84167496d662788059ea2ae1f0f21bde",
-    "reason": "Revision replay, diamond edits, conflict handling and cache checks preserve warm and cold equivalence. Comparison relies on the audited property snapshot."
+    "inputs": "219c5bdca2eb047ed7aa03327764d4b8f673900224351da93c4c7f4ff90842fe",
+    "reason": "Cold versus warm, conflict and integrity replays remain current. The engine audit uses an audited snapshot after indexing."
   },
   "FR-21": {
-    "inputs": "92afcfdcc321c5d0b2536a43906dc20cd044eee50670851a9c39bc071756727f",
-    "reason": "Static tests retain sentinel, shadowing, import and dynamic-dispatch uncertainty. Indexing the comparison declaration does not execute its adapters."
+    "inputs": "be4324bb1a24fed8a324bbee0843c56c82aa77fa93381a4fafd2f38108d44fc1",
+    "reason": "The static provider detects a newly introduced helper without executing it. Shadowing, rebinding and dynamic uncertainty retain their original cases."
   },
   "FR-23": {
-    "inputs": "e79feb7e7b4896b852653560f66dc2d5903b83493a87e157c96a43d89d236c7d",
-    "reason": "M9 boundary, branch, oracle and circular support cases pass. Incomplete comparison summaries are unknown and changed implementations require a recheck."
+    "inputs": "e022345fb8ae2270da1f8b207a6198f8022a4caee17adc4841ca85da1cfc8945",
+    "reason": "Missing, stale, inconclusive and unsupported evidence stays distinct. The core validator reuses the established property protocol."
   },
   "FR-24": {
-    "inputs": "9df42a710fc9f82566e9d79f0d02de4a2f505c7d919978e4a1032202f3bfaa6f",
-    "reason": "Marked regions, failure recovery and no-op replanning remain covered. The new protected fixture rejects a writable executable oracle."
+    "inputs": "716d4f549b96ce71624f2eb207bb897b236c13a1715ac1d408b021214a5d236f",
+    "reason": "The marked engine region admits the restored function and rejects the proposed oracle edit. Controlled repair still passes stale, unavailable and rollback tests."
   },
   "FR-25": {
-    "inputs": "59b701cea028586980983ccd5ce999a3b7293c7350db2ccdae0b04cf1090a94d",
-    "reason": "Scoped read-only questions still distinguish proposals and outstanding work. Comparison and replay execute only by explicit invocation."
+    "inputs": "6fa72d050587232de760cd67508364fc76d49084d484aba300f2ca53601c1236",
+    "reason": "Scoped questions retain read-only evidence and explicit uncertainty. Unlinked functions are reported without inferred implementation assertions."
+  },
+  "FR-26": {
+    "inputs": "be295ae66af847c4a1890b624ee7a398068f888e53d3686341931b18ba1d76e2",
+    "reason": "AC-26 exposes an unlinked helper and a removed mandatory binding. All 17 FM-10 cases passed. The isolated mutation produced the old-review witness, protected the oracle and converged to no writes. Coverage remains partial."
   }
 }

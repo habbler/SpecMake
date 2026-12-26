@@ -1,0 +1,19 @@
+{
+  "title": "Replace the bootstrap after independent engine comparison",
+  "kind": "development",
+  "question": "When a replacement is justified, apply BR-04 and FM-03 to an independent engine. Keep the existing engine until it reproduces the same engineering conclusions.",
+  "links": {
+    "migration_decisions": [
+      "ADR-02",
+      "ADR-30"
+    ]
+  },
+  "cases": {
+    "work-15-1": "Replay identical change histories through both engines on both example projects.",
+    "work-15-2": "Compare normalized plans, evidence and unresolved work. Document fallback and migration."
+  },
+  "escalate": false,
+  "blocked_by": [
+    "OBL-09"
+  ]
+}

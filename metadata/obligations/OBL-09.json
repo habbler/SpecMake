@@ -1,22 +1,32 @@
 {
-  "title": "Replace the bootstrap after independent engine comparison",
+  "title": "Apply SpecMake systematically to its own engine",
   "kind": "development",
-  "question": "Define the replacement gate for self-hosting. Keep the existing bootstrap until the new engine reproduces the same engineering conclusions.",
+  "question": "Use reviewed function links, executable contracts and controlled repair on the existing Python engine. Defer independent engine replacement to OBL-15.",
   "links": {
     "scope": [
       "BR-04",
-      "ADR-02",
-      "FM-03"
+      "FR-26",
+      "FM-10",
+      "AC-26"
     ]
   },
   "cases": {
-    "work-9-1": "Replay identical change histories through both engines on both example projects.",
-    "work-9-2": "Compare normalized plans, evidence and unresolved work. Document fallback and migration."
+    "self-links": "Report bound and unlinked engine functions and detect lost core bindings.",
+    "self-contract": "Compare the three FM-10 operations independently.",
+    "self-repair": "Detect and repair a stale approval mutation in isolation with a clean second plan."
   },
   "escalate": true,
   "blocked_by": [
     "OBL-02",
     "OBL-05",
     "OBL-08"
-  ]
+  ],
+  "resolution": {
+    "OBL-09": "cd5be17951fe09646aca79099350c3c3abf84b8b542b1e1cb92dc333b9474230",
+    "AC-26": "c5b2698c59ececc7230143c348b841d9081a66cd5f79c20db6eee25df33bb269",
+    "ADR-30": "5e4449c93d98c7c65e84b95d428a74551b66270451567aedc39db944c8126e49",
+    "BR-04": "a1941e1e87a07f59c0b20584e918057bf6abf43e225aedbbd684f534772f22f1",
+    "FM-10": "76d4941b7fa6ad46aff0fd6493f8e12548730c01fea339173e37bd7290c122d7",
+    "FR-26": "4b06360a1c4b486250ba87154c0fe3f49b97f85331f7cd643585b757cef30e29"
+  }
 }

@@ -19,6 +19,10 @@ For read-only questions about requirements, dependencies, validation or open dec
 - Derive expected results from approved rules. Identify weakened assertions or changed assumptions explicitly. Distinguish a passing test from a proof and an unavailable check from a pass.
 - Git owns accepted state. Keep .build disposable. Do not edit generated reports or receipts by hand. Inspect local report edits before building. Avoid publishing secrets, private conversations or temporary model context.
 
+## Maintain the engine
+
+Run `python3 tools/selfhost.py audit` for direct function links and gaps. Review new behavior against its governing requirement and add an independent case. Follow [self-hosting](documentation/self-hosting.md) for the frozen-controller drill and the deliberately narrow repair boundary.
+
 ## Check the result
 
 Run from the root with Python 3.10+.

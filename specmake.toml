@@ -9,3 +9,21 @@ sections = ["specifications/**/*.md", "architecture/**/*.md", "rules/**/*.md", "
 
 [github]
 repository = "habbler/SpecMake"
+
+[validators.core]
+kind = "differential"
+comparison = "metadata/core.json"
+claim = "CoreContracts"
+target = "python"
+version = "1"
+assumptions = ["Unique artifact IDs and defined prerequisites", "Locally bound issues", "Independent finite inputs"]
+subjects = ["FR-26", "FM-10", "AC-26"]
+inputs = ["implementations/python/**/*.py", "metadata/semantic.json"]
+timeout = 60
+
+[validators.bindings]
+kind = "test"
+version = "1"
+command = ["{python}", "-B", "tools/selfhost.py", "audit", "--summary"]
+subjects = ["FR-26", "AC-26"]
+inputs = ["implementations/python/**/*.py", "tools/selfhost.py", "metadata/semantic.json", "ontology/semantic-index.json"]
