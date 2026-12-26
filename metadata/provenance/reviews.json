@@ -1,86 +1,86 @@
 {
   "FR-04": {
-    "inputs": "f5fca34080befc8fbfec5a23b780464c6a052e273922bc7722b90732ef6192ef",
-    "reason": "Typed patch maps retain file bytes. A vanished input or candidate is rejected explicitly. The two-file posting control, omissions, unavailable check and rollback pass."
+    "inputs": "4d6d72499712e7fc274b1b2dc5f3ab24113df0a02cc525a9d0c4b5905249afbb",
+    "reason": "The existing replacement controls pass. A new staged posting history checks that an intervening note edit prevents a stale write."
   },
   "FR-05": {
-    "inputs": "9bf1fc1c63291bbd8d442e5442cac46fe7bfe37e3410ca8f60180826d6118080",
-    "reason": "The reviewed region begins after the annotated review_state signature and ends at the next assess declaration. The ownership-only apply passed both checks and the second plan is empty. Conflict, sharing and retirement controls pass."
+    "inputs": "7ac5b4a3029afc1a19dced17a36e05228c17abf20baf171b5f7e0962ff520730",
+    "reason": "Ownership, collision and retirement tests pass. Only the coverage target gains a test source and its output remains under the same owner."
   },
   "FR-06": {
-    "inputs": "7b26c8bfed73c15b898daca8e35bfef62bd2840fc55953ba990173e520362cd7",
-    "reason": "The comparison adapter requires a selected comparison check and retains the allowed, disagreement and missing-observation cases. Command output remains bytes for the semantic verdict."
+    "inputs": "8cd2762350a51470c66518a3f50c25b1f24e9cc05756c5776b3a3a73c1184cd0",
+    "reason": "Finite case generation, disagreement and replay controls pass. New history checks compare observable decisions against model values separately from project contracts."
   },
   "FR-07": {
-    "inputs": "a7e5e66a8dc2c88acce0abf8ea10a8a9cbae1dfe6f56116084ca62b9eab82ff4",
-    "reason": "The recovery, revision, receipt and conflict tests pass. Explicit Git stream checks reflect the configured pipes and do not widen the tracking scope."
+    "inputs": "ec9aa2273af67e27038abda3e580bc76db577c5878049f735d9875b59fba8070",
+    "reason": "Existing clone and recovery controls pass. The new history adapters keep all disposable projects outside the source checkout."
   },
   "FR-09": {
-    "inputs": "587b3588b60d71c0220f52b68f424714910a2d8d06937ead1c83aa4bee58700f",
-    "reason": "Adoption, existing project and path escape controls pass. The tomllib and tomli branches are checked against 3.12 and 3.10 respectively. The installed CLI loads."
+    "inputs": "0488da0fa9e53515fd67fc8383844b86f0a442176fd7d8afa995e33e861c1694",
+    "reason": "Adoption tests pass and both generated claim fixtures initialize isolated projects using the existing API."
   },
   "FR-10": {
-    "inputs": "e1cf7999f8281c47749a5fbab691156f920a79dadcc3c175817cc20872d26749",
-    "reason": "Offline tracker publication and reconciliation tests pass. Creation now rejects a non-object reply. No live tracker requests were used for this review."
+    "inputs": "686dc92a770d8a09fafb6204f45a6bdcd7c72ab463600b4e642740908a23cad4",
+    "reason": "Offline reconciliation and publication controls pass. No issue bindings or GitHub publication paths changed."
   },
   "FR-11": {
-    "inputs": "320d65c0f1e17ca36ae0229d1252f43ec1f2997f2a1bbd7e61cccb3c13ec54a5",
-    "reason": "Mapping, missing evidence, status and stale review controls pass. FR-27 remains in progress and the separate type check is not inferred from unit success."
+    "inputs": "d6d58ffcf08780b4338313152d372f853ac3a98c640f0cc7919772781c4cc444",
+    "reason": "Four new declarations have explicit links. Development checks still separate an in-progress scope from the verified claims."
   },
   "FR-12": {
-    "inputs": "a4dec5e814e9bdb0940b6f20119bf7be238c909558c827e248743fbab626ee14",
-    "reason": "Review and repair tokens have distinct static roles. Old, blank and stale decisions and the one-cent case pass. A successful rerun remains separate from review."
+    "inputs": "730b9078ef536ff5d694835c1b1415d5c57a9b0bc14289017fa8e8fbe3aa3676",
+    "reason": "The new approval history covers a rejected review, a changed contract, successful rerun and fresh review. E1 reveals obsolete approval at step three."
   },
   "FR-13": {
-    "inputs": "5eb7da2822a230114b4682b6d8acaaec727a1354ad3bf3aa4eb0fac0b948358a",
-    "reason": "Batch records paths and byte content, including absent originals. Protected writes, rollback and concurrent changes still pass."
+    "inputs": "285d6c644d6649f31040f8c13a27ec4ee92028bd332bea843fc8a8f87364116c",
+    "reason": "Mixed content and rollback controls pass. The report changes are confined to generated coverage, trace and development outputs and their provenance."
   },
   "FR-14": {
-    "inputs": "d8826af60f356d66dad94408ab9ed2d6d1b6ae7042097132abfec0e4e0330318",
-    "reason": "Pack installation and sync controls pass. The installed wheel carries the marker and the existing guide resources. No runtime type checker is required."
+    "inputs": "44aa99a0cbec91aa67fbdd3995fbc28e59a5f3384e29f55e9fc1f3ba49ec261c",
+    "reason": "Pack installation and sync checks pass. No agent procedure depends on the optional generator."
   },
   "FR-15": {
-    "inputs": "b2c80899ff242d123254eb0a76e9664082799f48ddbdea4046af8c6ed61585fe",
-    "reason": "The registry anchor resolves against the annotated declaration. The profile test still rejects invalid schema and hierarchy extensions."
+    "inputs": "707e884f9266ca4a39fa8ccde43ae8ca02e76b1932bcbc7baaa2ef3bfc74d202",
+    "reason": "Schema and binding validation accept the four added Test nodes and eight verifies links. Invalid candidate controls still pass."
   },
   "FR-16": {
-    "inputs": "e4d5c7a2de6c4213986e5085e854b66b9c051067814f8dcef5244550e70dca14",
-    "reason": "Import, profile, scope and round trip tests pass. No authored relation changed. Typed access to dangling endpoints still reports gaps."
+    "inputs": "e860d25e31d6c14311da9f70022548f2d21f053353828aa3c5e76b42a7aa1d5d",
+    "reason": "Old edges and nodes are preserved. Each new declaration has two authored links with accepted standing and case provenance."
   },
   "FR-17": {
-    "inputs": "8d2de70ba783e6e67b9540c03550283b428a04196eb65da3137a095bcaeed420",
-    "reason": "External anchor, recovery and lineage tests pass. The registry quotation now matches its stable declaration prefix and parameter context."
+    "inputs": "a33b1926c82b1264785ac3fc6d8746bbf8fa2011bff40e553ee0ff7de06884d2",
+    "reason": "Four new declarations bind by quotation with context. Existing ambiguous region, movement and lineage cases still pass."
   },
   "FR-18": {
-    "inputs": "93bbfcb5fac6d298f9f61ee12242cec609887f05fb99c9c5ef301cd0dc484e34",
-    "reason": "Scope, revision, witness and deletion cases pass. The pairs command retains its JSON list output and the other reports retain revision metadata."
+    "inputs": "3b73568f6127d46e1cb4d49da9119e9247715f27fe62bbf5051cc96fb8ba7a8e",
+    "reason": "Both query directions match fixed-point distances on all 512 three-node directed graphs. The scoped control also distinguishes two targets."
   },
   "FR-19": {
-    "inputs": "af9f942231fb1a04b7a1d3e4169da6ee4b136e507f57c6353e08ed9036ab2aab",
-    "reason": "The known and unknown observation alternatives carry different fields. Branch equality, retirement, collections, incomplete absence and signature controls pass."
+    "inputs": "290dec296ee118d24942665d3824bf32bebc95030b9be826ef4b0d12fafe402a",
+    "reason": "The equal-value branch switch changes the saved reads immediately. Removal, incomplete lookup and recovery agree with recomputation at each prefix."
   },
   "FR-20": {
-    "inputs": "d06ec9675b246781514c7ea3bff76dc9c6ffc007c61e6e7462b4da5169905e24",
-    "reason": "Warm and cold, diamond, conflict and integrity controls pass. The normalized graph still returns a JSON object and cache inputs remain unchanged."
+    "inputs": "d5ee6c78ac514523d2c0ed68252359b0647aa17252504db0c9bef06a9bb3d63b",
+    "reason": "Existing warm and cold projections and conflict recovery pass. The new property adapters exercise indexing without changing reuse policy."
   },
   "FR-21": {
-    "inputs": "5f3638be437967f7ec23714320335088c787404cbf395d93cbbdad809a1656ac",
-    "reason": "The visitor signatures distinguish imports, nested scopes and AST aliases. Rebinding, deferred calls, malformed syntax and byte offset controls pass."
+    "inputs": "3978deef861d36e6caf357fd5402fa9ac40f30b207a8689aba40bf5b29d8f3dc",
+    "reason": "The existing Python scope and span controls pass. Test inventory resolves four more cases without changing engine definitions."
   },
   "FR-23": {
-    "inputs": "853b98be6e142b29e331205193ccafa27ac42f80f290745d4dcb153ed7a805dc",
-    "reason": "Typed check records separate validator status and optional semantic data. Premise, timeout, switching and witness cases pass with the same stored evidence format."
+    "inputs": "2bffaf132a6e7ea05450f409aa771d5fe59af7c3acf5a3bc1985279327cc2bfa",
+    "reason": "The property validator refreshes equal-result reads without another execution. Incomplete coverage blocks validation and preserves the prior reads."
   },
   "FR-24": {
-    "inputs": "2105567e3de3e0b1ceb466181f49ad4965809247776e9281e2cde12b9c6c3a26",
-    "reason": "Preview and application use a repair token distinct from review approval. Stage guard, external candidate, workspace race, rollback and convergence cases pass."
+    "inputs": "0c9c75aed8d99eaf265309106cd895e0c1b5a8fb5b4fa5bf2f000ae8d75b4583",
+    "reason": "The posting history rejects stale acceptance without changing project bytes, accepts the new preview and leaves an empty plan. The external checker here is simulated. Existing real staging tests pass."
   },
   "FR-25": {
-    "inputs": "5fc3475bbd8efdec3a5eb15c0e0d02da2bfe119437f21c999687d6fe9c8bfd86",
-    "reason": "Scope, proposal, receipt, revision and exploration tests pass. No new query side effects or approval operations were introduced."
+    "inputs": "5e4dae4e0716d634318d3ca3b358d5df9b0cb080c40598b358280e1c75c432fc",
+    "reason": "The scoped exploration and receipt checks pass. Forward and reverse graph distances now have independent target-specific controls."
   },
   "FR-26": {
-    "inputs": "bf744b6605323e4f4dfa777ff6f4581b339c2caa413ed1fedade5a91183c76bf",
-    "reason": "The direct audit resolves 103 of 182 definitions including the new protocol declaration in the inventory. All 129 tests and both validators pass. The isolated drill still repairs a stale approval and protects the oracle."
+    "inputs": "827017be2e58bec694c529a9ba50dc94a5c0c49672fdf0a081ba711d81b801a4",
+    "reason": "The direct binding audit and frozen-controller drill pass. Four added tests have reviewed domain and AC-28 links, with no change to the engine inventory."
   }
 }

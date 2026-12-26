@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "fault": "P1",
+  "contract": "FM-11",
+  "target": "python",
+  "engine_revision": "ce1993a09f67f6fe43c063beb1cdf36a2cc86f0a",
+  "assumption": "Equal branches, complete provider and passing validator",
+  "replay": "python3 tools/property_checks.py --replay",
+  "domain": "propagation",
+  "initial": {
+    "A": 7,
+    "B": 7,
+    "switch": true,
+    "complete": true
+  },
+  "actions": [
+    [
+      "switch",
+      false
+    ]
+  ],
+  "step": 1,
+  "expected": {
+    "output": 7,
+    "reads": [
+      "switch",
+      "exists:B",
+      "B"
+    ],
+    "saved": [
+      "switch",
+      "exists:B",
+      "B"
+    ],
+    "blocked": false,
+    "executed": false,
+    "diagnostic": false,
+    "recheck": false
+  },
+  "actual": {
+    "output": 7,
+    "reads": [
+      "switch",
+      "exists:B",
+      "B"
+    ],
+    "saved": [
+      "switch",
+      "exists:A",
+      "A"
+    ],
+    "blocked": false,
+    "executed": false,
+    "diagnostic": false,
+    "recheck": false
+  }
+}

@@ -38,6 +38,7 @@
     "tests/python/test_controlled.py",
     "tests/python/test_development.py",
     "tests/python/test_exploration.py",
+    "tests/python/test_histories.py",
     "tests/python/test_incremental.py",
     "tests/python/test_obligations.py",
     "tests/python/test_projects.py",

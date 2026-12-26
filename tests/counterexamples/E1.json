@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "fault": "E1",
+  "contract": "FM-11",
+  "target": "python",
+  "engine_revision": "ce1993a09f67f6fe43c063beb1cdf36a2cc86f0a",
+  "assumption": "One requirement with a single validator and content-bound review",
+  "replay": "python3 tools/property_checks.py --replay",
+  "domain": "evidence",
+  "initial": {
+    "revision": "original",
+    "receipt": null,
+    "approval": null
+  },
+  "actions": [
+    "pass",
+    "approve",
+    "edit"
+  ],
+  "step": 3,
+  "expected": {
+    "evidence": "stale",
+    "review": "stale",
+    "rejected": false,
+    "verified": false
+  },
+  "actual": {
+    "evidence": "stale",
+    "review": "current",
+    "rejected": false,
+    "verified": false
+  }
+}

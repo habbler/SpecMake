@@ -17,6 +17,10 @@ This checks every module in `implementations/python` with strict mypy for the Py
 
 The type checker is a development dependency. Installed packages publish annotations through `py.typed`. See [the boundary review](documentation/engine-audit.md#engine-wide-type-checking) for what the checks establish.
 
+## Check engine properties
+
+Run `python3 tools/property_checks.py --replay` for the three saved counterexamples. See [property testing](documentation/property-testing.md) for generation, shrinking and scope.
+
 ## Milestones and exit criteria
 
 Read the [generated development report](documentation/status.md) for milestones, requirements, verification and outstanding decisions. The [live issue list](https://github.com/habbler/SpecMake/issues) tracks discussions separately. Work predating the issue tracker appears under delivered changes.

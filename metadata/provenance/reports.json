@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "2d238e2a4d0dd47a4ecf87e94e8d244b0527cb04994c18d1a8fdd8bc209cbc05",
+    "sha256": "b752d04fd19fc847ba5d915dddf279f4e085b246e34497780c9faf4f375431f0",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -46,6 +46,7 @@
         "tests/python/test_controlled.py",
         "tests/python/test_development.py",
         "tests/python/test_exploration.py",
+        "tests/python/test_histories.py",
         "tests/python/test_incremental.py",
         "tests/python/test_obligations.py",
         "tests/python/test_projects.py",
@@ -70,7 +71,7 @@
     }
   },
   "github-pages": {
-    "sha256": "0597ce7c9e83efebbfc8537954fdeda778c34a3a329442fc693d6fda1c275742",
+    "sha256": "3a2e89ee400fac5bde8b0ec983c21615768327b8ef5a18df88c205178937aecc",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -85,7 +86,7 @@
     }
   },
   "status": {
-    "sha256": "6f050a4a12fa9c5341c449c4cc0430becff6fd794380545db7681bb88c57f3bb",
+    "sha256": "7edcfd86cdf479c980f7109a0a80c0ee6f6d95f0ba240d225bcdd0eae69fdc0c",
     "target": {
       "format": "development",
       "output": "status.md"

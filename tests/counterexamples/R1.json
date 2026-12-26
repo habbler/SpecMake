@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "fault": "R1",
+  "contract": "FM-11",
+  "target": "python",
+  "engine_revision": "ce1993a09f67f6fe43c063beb1cdf36a2cc86f0a",
+  "assumption": "Posting proposal and an unrelated tracked workspace edit",
+  "replay": "python3 tools/property_checks.py --replay",
+  "domain": "repair",
+  "initial": {
+    "applied": false,
+    "edits": 0,
+    "preview": null
+  },
+  "actions": [
+    "preview",
+    "edit",
+    "apply"
+  ],
+  "step": 3,
+  "expected": {
+    "applied": false,
+    "rejected": true,
+    "edits": 1,
+    "writes": [
+      "config/limit.json",
+      "metadata/provenance/implementations.json",
+      "src/fixed.py"
+    ]
+  },
+  "actual": {
+    "applied": true,
+    "rejected": false,
+    "edits": 1,
+    "writes": []
+  }
+}
