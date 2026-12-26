@@ -1,8 +1,8 @@
 # SpecMake development status
 
-26 requirements · 5 in progress, 21 verified
+27 requirements · 5 in progress, 1 proposed, 21 verified
 
-3 open · 0 blocked · 0 stale · 13 resolved obligations
+4 open · 0 blocked · 0 stale · 13 resolved obligations
 
 Test record passed · 118 passing tests on current inputs
 
@@ -10,7 +10,7 @@ Validator bindings · passed
 
 Validator core · passed
 
-26 of 26 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+26 of 27 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -35,6 +35,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | M10 · Controlled repair | complete | 3/3 | Preserve protected work and obtain a clean second plan after AC-22. | [OBL-05](https://github.com/habbler/SpecMake/issues/5) [OBL-07](https://github.com/habbler/SpecMake/issues/7) [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) |
 | Specification-driven comparison | complete | 3/3 | Check one or more targets against independent allowed outcomes and replay disagreements. | [OBL-07](https://github.com/habbler/SpecMake/issues/7) [OBL-08](https://github.com/habbler/SpecMake/issues/8) [FR-06](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
 | Self-hosting | complete | 2/2 | Audit direct bindings, check [FM-10](https://github.com/habbler/SpecMake/blob/main/specifications/formal/self-hosting.md) and demonstrate isolated repair. | [OBL-09](https://github.com/habbler/SpecMake/issues/9) [FR-26](https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md) |
+| Practical engine correctness | planned | 0/2 | Meet [AC-28](https://github.com/habbler/SpecMake/blob/main/tests/abstract/engine-correctness.md) and reproduce detection of three isolated faults without new runtime dependencies. | [OBL-17](https://github.com/habbler/SpecMake/issues/11) [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) |
 | Engine replacement | deferred | 0/1 | Compare an independent engine on both project histories before migration. | OBL-15 |
 
 ## Requirements
@@ -67,6 +68,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) Bound a repair by affected claims | verified | Stage an allowlisted multi-file repair with independent checks, protected regions, counterexamples and an empty second plan. | — |
 | [FR-25](https://github.com/habbler/SpecMake/blob/main/specifications/functional/questions.md) Answer questions from scoped evidence | verified | Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review. | — |
 | [FR-26](https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md) Apply the engineering workflow to SpecMake | verified | Audit direct implementation and test links, show verification evidence, compare three core decisions and repair a stale approval in isolation. | [OBL-09](https://github.com/habbler/SpecMake/issues/9) |
+| [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) Make engine decisions independently checkable | proposed | Apply typed, pure decision boundaries, independent models, generated histories and measured fault detection to the Python engine. | [OBL-17](https://github.com/habbler/SpecMake/issues/11) |
 
 ## Outstanding work
 
@@ -75,6 +77,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | OBL-14 | Choose a safe explorer export | open | — | internal |
 | OBL-15 | Replace the bootstrap after independent engine comparison | open | — | internal |
 | [OBL-16](https://github.com/habbler/SpecMake/issues/10) | Evaluate ANVIL as an optional Shen verifier and oracle for dependency closure | open | — | [#10](https://github.com/habbler/SpecMake/issues/10) |
+| [OBL-17](https://github.com/habbler/SpecMake/issues/11) | Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests | open | — | [#11](https://github.com/habbler/SpecMake/issues/11) |
 
 ## Resolved work
 
@@ -130,6 +133,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) | [AC-22](https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md) | passed | current | [test_blocker](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_during_checks](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_obsolete](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_one_cent](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_posting](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_protected](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_rollback](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_unavailable](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_trial](https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py) validator:bindings |
 | [FR-25](https://github.com/habbler/SpecMake/blob/main/specifications/functional/questions.md) | [AC-24](https://github.com/habbler/SpecMake/blob/main/tests/abstract/questions.md) | passed | current | [test_proposals](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_receipt_and_open_decision](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_revision](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_scoped_witnesses](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) [test_sync](https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py) |
 | [FR-26](https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md) | [AC-26](https://github.com/habbler/SpecMake/blob/main/tests/abstract/self-hosting.md) [AC-27](https://github.com/habbler/SpecMake/blob/main/tests/abstract/coverage.md) | passed | current | [test_audit](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) [test_coverage](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) [test_drill](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) [test_verification_links](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) validator:bindings validator:core |
+| [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) | [AC-28](https://github.com/habbler/SpecMake/blob/main/tests/abstract/engine-correctness.md) | unmapped | — | — |
 
 ## Delivered changes
 

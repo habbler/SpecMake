@@ -1,0 +1,19 @@
+{
+  "title": "Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests",
+  "kind": "development",
+  "question": "Apply the practical correctness approach to SpecMake itself. Focus first on dependency propagation, evidence validity and repair planning. Keep the normal runtime dependency-light.",
+  "links": {
+    "requirement": ["FR-27"],
+    "contract": ["FM-11"],
+    "acceptance": ["AC-28"],
+    "plan": ["PLAN-11"]
+  },
+  "cases": {
+    "engine-boundaries": "Map owners, typed inputs and outcomes, success, failure and retry paths. Isolate pure decisions from I/O and check immutable inputs and exhaustive handling.",
+    "engine-types": "Introduce scoped strict type checking with a failing negative fixture and runtime validation at external boundaries.",
+    "engine-reference": "Build independent executable expectations and compare each prefix of generated histories. Shrink a discrepancy and replay it without the generator.",
+    "engine-mutants": "Measure detection before and after for a stale read set, obsolete approval and stale repair preview. Require an intended failure for each in isolated copies.",
+    "engine-report": "Report check-by-fault results, surviving or inconclusive cases, cost and dependencies. Keep existing interfaces, tests and accepted evidence intact."
+  },
+  "escalate": true
+}

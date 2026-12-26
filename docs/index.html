@@ -90,12 +90,12 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Git stores accepted inputs, outputs and evidence. The index is disposable. Each reference entry below links to its source, its prerequisites and the entries that use it. Follow <a href="#FR-02">FR-02</a> to see how a relocation requirement connects to a design and a test scenario.</p>
 </section>
 <section id="development"><h2>SpecMake development status</h2>
-<p>26 requirements · 5 in progress, 21 verified</p>
-<p>3 open · 0 blocked · 0 stale · 13 resolved obligations</p>
+<p>27 requirements · 5 in progress, 1 proposed, 21 verified</p>
+<p>4 open · 0 blocked · 0 stale · 13 resolved obligations</p>
 <p>Test record passed · 118 passing tests on current inputs</p>
 <p>Validator bindings · passed</p>
 <p>Validator core · passed</p>
-<p>26 of 26 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
+<p>26 of 27 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
 <p>Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.</p>
 <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen">Open issues</a> · <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed">Closed issues</a>
 <h3>Milestones</h3>
@@ -116,6 +116,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td>M10 · Controlled repair</td><td>complete</td><td>3/3</td><td>Preserve protected work and obtain a clean second plan after AC-22.</td><td><a href="https://github.com/habbler/SpecMake/issues/5">OBL-05</a> <a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a> <a href="#FR-24">FR-24</a></td></tr>
 <tr><td>Specification-driven comparison</td><td>complete</td><td>3/3</td><td>Check one or more targets against independent allowed outcomes and replay disagreements.</td><td><a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a> <a href="https://github.com/habbler/SpecMake/issues/8">OBL-08</a> <a href="#FR-06">FR-06</a></td></tr>
 <tr><td>Self-hosting</td><td>complete</td><td>2/2</td><td>Audit direct bindings, check <a href="#FM-10">FM-10</a> and demonstrate isolated repair.</td><td><a href="https://github.com/habbler/SpecMake/issues/9">OBL-09</a> <a href="#FR-26">FR-26</a></td></tr>
+<tr><td>Practical engine correctness</td><td>planned</td><td>0/2</td><td>Meet <a href="#AC-28">AC-28</a> and reproduce detection of three isolated faults without new runtime dependencies.</td><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a> <a href="#FR-27">FR-27</a></td></tr>
 <tr><td>Engine replacement</td><td>deferred</td><td>0/1</td><td>Compare an independent engine on both project histories before migration.</td><td>OBL-15</td></tr>
 </table></div>
 <h3>Requirements</h3>
@@ -146,12 +147,14 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="#FR-24">FR-24</a> Bound a repair by affected claims</td><td>verified</td><td>Stage an allowlisted multi-file repair with independent checks, protected regions, counterexamples and an empty second plan.</td><td>—</td></tr>
 <tr><td><a href="#FR-25">FR-25</a> Answer questions from scoped evidence</td><td>verified</td><td>Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review.</td><td>—</td></tr>
 <tr><td><a href="#FR-26">FR-26</a> Apply the engineering workflow to SpecMake</td><td>verified</td><td>Audit direct implementation and test links, show verification evidence, compare three core decisions and repair a stale approval in isolation.</td><td><a href="https://github.com/habbler/SpecMake/issues/9">OBL-09</a></td></tr>
+<tr><td><a href="#FR-27">FR-27</a> Make engine decisions independently checkable</td><td>proposed</td><td>Apply typed, pure decision boundaries, independent models, generated histories and measured fault detection to the Python engine.</td><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a></td></tr>
 </table></div>
 <h3>Outstanding work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
 <tr><td>OBL-14</td><td>Choose a safe explorer export</td><td>open</td><td>—</td><td>internal</td></tr>
 <tr><td>OBL-15</td><td>Replace the bootstrap after independent engine comparison</td><td>open</td><td>—</td><td>internal</td></tr>
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/10">OBL-16</a></td><td>Evaluate ANVIL as an optional Shen verifier and oracle for dependency closure</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/10">#10</a></td></tr>
+<tr><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a></td><td>Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/11">#11</a></td></tr>
 </table></div>
 <h3>Resolved work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -201,6 +204,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="#FR-24">FR-24</a></td><td><a href="#AC-22">AC-22</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_blocker</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_during_checks</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_obsolete</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_one_cent</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_posting</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_protected</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_rollback</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_unavailable</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py">test_trial</a> validator:bindings</td></tr>
 <tr><td><a href="#FR-25">FR-25</a></td><td><a href="#AC-24">AC-24</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_proposals</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_receipt_and_open_decision</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_revision</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_scoped_witnesses</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py">test_sync</a></td></tr>
 <tr><td><a href="#FR-26">FR-26</a></td><td><a href="#AC-26">AC-26</a> <a href="#AC-27">AC-27</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_audit</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_coverage</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_drill</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py">test_verification_links</a> validator:bindings validator:core</td></tr>
+<tr><td><a href="#FR-27">FR-27</a></td><td><a href="#AC-28">AC-28</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
 </table></div>
 <h3>Delivered changes</h3>
 <div class="scroll"><table><tr><th>Commit</th><th>Capability</th></tr>
@@ -241,7 +245,7 @@ git diff</pre>
 <p>Read the <a href="https://github.com/habbler/SpecMake/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="https://github.com/habbler/SpecMake/blob/main/targets/github-pages.json">target that generated this page</a>.</p>
 </section>
 <section id="search"><h2>Reference</h2>
-<label for="query">Search 206 entries by ID, title or text</label>
+<label for="query">Search 210 entries by ID, title or text</label>
 <input id="query" type="search" placeholder="Try FR-02 or tolerance" autocomplete="off">
 <div id="results" aria-live="polite"></div><noscript>Use browser Find to search the entries below.</noscript>
 </section>
@@ -260,12 +264,12 @@ git diff</pre>
 </article>
 <article id="BR-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/intent.md">Source ↗</a><a class="id" href="#BR-04">BR-04</a><h3>Apply the system to itself</h3>
 <p>Develop SpecMake using the same artifact model it provides. The initial trusted program is small enough to inspect and run offline. The project should be able to replace that program with a different implementation by comparing their results on the same fixtures.</p>
-<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ADR-02">ADR-02</a> <a href="#BR-06">BR-06</a> <a href="#FR-08">FR-08</a> <a href="#FR-09">FR-09</a> <a href="#FR-14">FR-14</a> <a href="#FR-26">FR-26</a> <a href="#RULE-03">RULE-03</a> <a href="#RULE-04">RULE-04</a></div>
+<div class="links">Used by <a href="#AC-05">AC-05</a> <a href="#ADR-02">ADR-02</a> <a href="#BR-06">BR-06</a> <a href="#FR-08">FR-08</a> <a href="#FR-09">FR-09</a> <a href="#FR-14">FR-14</a> <a href="#FR-26">FR-26</a> <a href="#FR-27">FR-27</a> <a href="#RULE-03">RULE-03</a> <a href="#RULE-04">RULE-04</a></div>
 </article>
 <article id="BR-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#BR-05">BR-05</a><h3>Explain the effect of a change</h3>
 <p>Proposed. A maintainer deciding whether to merge a change needs to know which claims could be wrong, what evidence remains useful and what to do next. For a ledger tolerance edit, distinguish the balance oracle from the rule that amounts must be positive. If the boundary is unknown, show the uncertainty and the broader checks required. Minimizing work comes after avoiding missed effects.</p>
 <div class="links">Depends on <a href="#BR-01">BR-01</a> <a href="#BR-03">BR-03</a></div>
-<div class="links">Used by <a href="#AC-23">AC-23</a> <a href="#UC-01">UC-01</a> <a href="#UC-03">UC-03</a> <a href="#UC-05">UC-05</a> <a href="#UC-08">UC-08</a> <a href="#UC-09">UC-09</a> <a href="#UC-11">UC-11</a> <a href="#UC-12">UC-12</a> <a href="#UC-15">UC-15</a></div>
+<div class="links">Used by <a href="#AC-23">AC-23</a> <a href="#FR-27">FR-27</a> <a href="#UC-01">UC-01</a> <a href="#UC-03">UC-03</a> <a href="#UC-05">UC-05</a> <a href="#UC-08">UC-08</a> <a href="#UC-09">UC-09</a> <a href="#UC-11">UC-11</a> <a href="#UC-12">UC-12</a> <a href="#UC-15">UC-15</a></div>
 </article>
 <article id="BR-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#BR-06">BR-06</a><h3>Keep existing artifacts independently usable</h3>
 <p>Proposed. A team adopting SpecMake should be able to trace a line of existing code to intent without editing that file or committing a second copy of its contents. A project may use its own specification language, compiler and documentation tools. Existing inline IDs remain valid. A disconnected clone should still explain accepted decisions even when an optional provider is unavailable.</p>
@@ -406,7 +410,14 @@ git diff</pre>
 <p>Maintain direct, reviewed links between engine functions and governing requirements. Inventory the Python implementation and list functions without direct links. Fail an audit when a required binding is lost or ambiguous. Exercise dependency closure, review freshness and tracker reconciliation against independent executable contracts. Demonstrate rejection and controlled correction of an obsolete approval in an isolated copy using an unchanged driver. Require no writes on the second plan. Keep the approved version, tests and oracle outside candidate authority.</p>
 <p>Inventory Python unit tests independently of implementation functions. Use accepted Python Test-to-Requirement verifies links as the single source for the framework&#x27;s test assignments and evidence assessment. Show direct implementation and test links, gaps and current verification evidence per requirement. Treat unit tests as checks unless separately adopted as specifications. Never infer intent from names, calls or a passing run.</p>
 <div class="links">Depends on <a href="#BR-04">BR-04</a> <a href="#FR-06">FR-06</a> <a href="#FR-17">FR-17</a> <a href="#FR-24">FR-24</a></div>
-<div class="links">Used by <a href="#AC-27">AC-27</a> <a href="#ADR-30">ADR-30</a> <a href="#FM-10">FM-10</a></div>
+<div class="links">Used by <a href="#AC-27">AC-27</a> <a href="#ADR-30">ADR-30</a> <a href="#FM-10">FM-10</a> <a href="#FR-27">FR-27</a></div>
+</article>
+<article id="FR-27"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md">Source ↗</a><a class="id" href="#FR-27">FR-27</a><h3>Make engine decisions independently checkable</h3>
+<p>Implement incrementally in the existing Python engine. A developer must be able to identify who owns a decision, what inputs it used, why it produced a result and how to reproduce a disagreement. Start with dependency propagation, evidence validity and repair planning. Preserve the public CLI, existing project formats and supported Python versions. Keep ordinary use and replay of saved cases free of new runtime dependencies.</p>
+<ol><li>Give each decision one production owner and a typed interface. Name the roles, units, preconditions, returned alternatives, errors and permitted effects. Validate external records on entry. Represent distinct identities and mutually exclusive states explicitly. Check the handling of each alternative. Check types strictly in the migrated modules and document any remaining unchecked boundaries.</li><li>Keep domain values immutable across those boundaries. Compute decisions as pure functions of explicit inputs. Confine necessary mutation to a local calculation or an adapter with a named owner. Keep file access, SQLite, clocks, Git, subprocesses and publication outside the decision itself. Describe how adapters interact on success, failure and retry.</li><li>Derive a small executable reference model from the governing rules. Check production observations against independent expectations after each action. Exercise boundary properties and generated stateful histories. Shrink failures into deterministic, readable regression cases.</li><li>Measure detection of realistic faults in isolated copies. Report which check detected each fault, why it failed and what escaped. Keep an unmodified control. Preserve the original checkout, accepted expectations, independent checkers, receipts and reviews.</li><li>Prefer existing infrastructure and the smallest check that distinguishes a fault. Record the benefit, maintenance cost and fallback for any new tool. Keep specialist type, generation and solver tools development-only. A missing required check remains unknown. Passing examples alone cannot establish general correctness.</li></ol>
+<p>Existing function links, the finite FM-10 oracle, AC-26 repair drill and reusable skills are starting points. Acceptance requires the engine-specific evidence in AC-28.</p>
+<div class="links">Depends on <a href="#BR-04">BR-04</a> <a href="#BR-05">BR-05</a> <a href="#FR-26">FR-26</a> <a href="#NFR-01">NFR-01</a> <a href="#NFR-03">NFR-03</a> <a href="#NFR-05">NFR-05</a></div>
+<div class="links">Used by <a href="#FM-11">FM-11</a> <a href="#PLAN-11">PLAN-11</a></div>
 </article>
 </section>
 <section id="group-FM"><h2>Formal model</h2>
@@ -419,7 +430,7 @@ git diff</pre>
   AND for all d in D, observe(d.query,S,T) = d</pre>
 <p>All required prerequisite claims must also be current. Evaluate this recursively over an acyclic justification graph. Reject circular self-justification. Missing observations or an unsupported receipt version imply unknown. A current passing test proves only that test under its recorded conditions.</p>
 <div class="links">Depends on <a href="#FR-03">FR-03</a> <a href="#FR-06">FR-06</a></div>
-<div class="links">Used by <a href="#ARCH-02">ARCH-02</a> <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-14">ARCH-14</a> <a href="#FM-04">FM-04</a> <a href="#FM-07">FM-07</a> <a href="#FM-09">FM-09</a> <a href="#INV-07">INV-07</a> <a href="#SK-02">SK-02</a> <a href="#SK-07">SK-07</a></div>
+<div class="links">Used by <a href="#ARCH-02">ARCH-02</a> <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-14">ARCH-14</a> <a href="#FM-04">FM-04</a> <a href="#FM-07">FM-07</a> <a href="#FM-09">FM-09</a> <a href="#FM-11">FM-11</a> <a href="#INV-07">INV-07</a> <a href="#SK-02">SK-02</a> <a href="#SK-07">SK-07</a></div>
 </article>
 <article id="FM-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-02">FM-02</a><h3>Repair relation</h3>
 <p>Let R(x,y) mean output y satisfies the required constraints for input x. For an edit to x&#x27;, retain y if R(x&#x27;,y) is established. Otherwise search for z satisfying R(x&#x27;,z) minimizing a project-defined cost over interface breakage, lost decisions, edit size, complexity and performance. Hard constraints dominate cost. This is a specification of preference, with no promise of global optimization. If no candidate can be verified, return diagnostics and preserve y. A generator may be nondeterministic. Its accepted output is a new versioned input to subsequent checks.</p>
@@ -429,7 +440,7 @@ git diff</pre>
 <article id="FM-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-03">FM-03</a><h3>Invariants</h3>
 <ol><li>Reindex(checkout, empty cache) and reindex(checkout, warm cache) yield identical normalized identities, observations and outstanding obligations for the same environment.</li><li>If a recomputation leaves a consumed projection unchanged, that edge alone causes no downstream work. Update its read set even if its value stays equal.</li><li>For live target roots L and retired roots X, retirement candidates are Reach(X) minus Reach(L), restricted to owned outputs with unchanged recorded bytes. References outside the target graph count as live roots.</li><li>A relocation preserving bytes and logical context cannot invalidate a content-only consumer. A location consumer observes the new path and span.</li><li>For each abstract case a and target t in scope, normalize(t,run(t,a)) belongs to Allowed(a). Agreement alone is insufficient. Report divergence separately where Allowed permits multiple results.</li><li>Applying an accepted plan twice to unchanged inputs produces no second patch. Replaying a plan requires exact base observations and write preconditions.</li></ol>
 <div class="links">Depends on <a href="#FR-05">FR-05</a> <a href="#FR-07">FR-07</a></div>
-<div class="links">Used by <a href="#AC-25">AC-25</a> <a href="#ADR-29">ADR-29</a> <a href="#ARCH-03">ARCH-03</a> <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-16">ARCH-16</a> <a href="#INV-01">INV-01</a> <a href="#INV-08">INV-08</a> <a href="#INV-09">INV-09</a> <a href="#INV-10">INV-10</a> <a href="#SK-02">SK-02</a> <a href="#SK-09">SK-09</a></div>
+<div class="links">Used by <a href="#AC-25">AC-25</a> <a href="#ADR-29">ADR-29</a> <a href="#ARCH-03">ARCH-03</a> <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-16">ARCH-16</a> <a href="#FM-11">FM-11</a> <a href="#INV-01">INV-01</a> <a href="#INV-08">INV-08</a> <a href="#INV-09">INV-09</a> <a href="#INV-10">INV-10</a> <a href="#SK-02">SK-02</a> <a href="#SK-09">SK-09</a></div>
 </article>
 <article id="FM-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/graph.md">Source ↗</a><a class="id" href="#FM-04">FM-04</a><h3>Snapshot and well-formed edges</h3>
 <p>Proposed. For checkout S, environment E, target T and ontology version O, let G(S,E,T,O) be a finite directed multigraph. V maps persistent IDs to entity records. K maps each record to a kind in O. P maps (subject, property, version, T) to a typed observation. A maps assertion IDs to origin, standing and basis. Each edge has its own ID, also a key in A. Parallel edges may observe different properties.</p>
@@ -472,7 +483,7 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
           and no unresolved premise needed by e</pre>
 <p>Stop only along that edge. Another incoming change may still require work. A diamond with one unchanged arm and one changed arm must reconsider its join. For recursive structural components, accumulate a finite set of pending IDs until stable. For non-monotone execution cycles without a declared evaluator, return unknown and an obligation. A justification cycle cannot establish a claim. Use a configured retry bound for unstable providers. On exhaustion preserve the prior accepted tree and return unknown.</p>
 <div class="links">Depends on <a href="#FM-05">FM-05</a> <a href="#FM-07">FM-07</a> <a href="#FR-20">FR-20</a> <a href="#FR-23">FR-23</a></div>
-<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#ARCH-08">ARCH-08</a> <a href="#ARCH-14">ARCH-14</a> <a href="#INV-01">INV-01</a> <a href="#INV-08">INV-08</a> <a href="#PLAN-06">PLAN-06</a></div>
+<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#ARCH-08">ARCH-08</a> <a href="#ARCH-14">ARCH-14</a> <a href="#FM-11">FM-11</a> <a href="#INV-01">INV-01</a> <a href="#INV-08">INV-08</a> <a href="#PLAN-06">PLAN-06</a></div>
 </article>
 <article id="FM-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/validity.md">Source ↗</a><a class="id" href="#FM-09">FM-09</a><h3>Separate applicability from acceptance</h3>
 <p>Proposed. For a claim c at snapshot s, let R be the required evidence set under its assurance policy. Let B be its blocking obligations. An acceptance decision refers to the current review boundary defined by FR-12. For a verified or released claim require:</p>
@@ -483,7 +494,7 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
                 and no unresolved contradictory witness applies</pre>
 <p>A failing distinguishing case refutes the scoped claim. Missing proof, a validator timeout or an out-of-date review leaves eligibility unestablished. A fresh pass on an old exact-balance test cannot approve a different tolerance. This predicate governs promotion. It does not purport to decide equivalence of arbitrary programs.</p>
 <div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FR-12">FR-12</a> <a href="#FR-23">FR-23</a> <a href="#RULE-01">RULE-01</a></div>
-<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#ARCH-13">ARCH-13</a> <a href="#INV-06">INV-06</a> <a href="#INV-07">INV-07</a> <a href="#INV-13">INV-13</a> <a href="#PLAN-09">PLAN-09</a></div>
+<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#ARCH-13">ARCH-13</a> <a href="#FM-11">FM-11</a> <a href="#INV-06">INV-06</a> <a href="#INV-07">INV-07</a> <a href="#INV-13">INV-13</a> <a href="#PLAN-09">PLAN-09</a></div>
 </article>
 <article id="FM-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/self-hosting.md">Source ↗</a><a class="id" href="#FM-10">FM-10</a><h3>Observable engine decisions</h3>
 <p>On a finite graph with unique IDs and defined prerequisites, closure is the least set containing the roots and closed under prerequisite edges. Its observable ID sequence is sorted and duplicate free. Cycles terminate and disconnected nodes remain absent.</p>
@@ -491,7 +502,30 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
 <p>For a unique local binding and one matching issue without competing markers, linked means that the discussion is closed exactly when the obligation is resolved. A closed discussion with unresolved work yields closed-unresolved. A resolved obligation with an open discussion yields review-closure.</p>
 <p>The independent executable cases are in tools/core_contract.py. Test results establish these observations only for the exercised inputs.</p>
 <div class="links">Depends on <a href="#FR-03">FR-03</a> <a href="#FR-10">FR-10</a> <a href="#FR-12">FR-12</a> <a href="#FR-26">FR-26</a></div>
-<div class="links">Used by <a href="#AC-26">AC-26</a> <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-15">ARCH-15</a></div>
+<div class="links">Used by <a href="#AC-26">AC-26</a> <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-15">ARCH-15</a> <a href="#FM-11">FM-11</a></div>
+</article>
+<article id="FM-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/engine-correctness.md">Source ↗</a><a class="id" href="#FM-11">FM-11</a><h3>Decisions, observations and fault detection</h3>
+<p>Proposed contract for FR-27. Fix the contract version, target and explicit environment. Let S be an immutable domain snapshot, A a typed action, and D(S,A) a decision containing the next logical state, observations and proposed effects, or a tagged rejection or unknown outcome with a reason. Effects describe intentions. A separate executor validates write preconditions and performs authorized effects.</p>
+<pre>S_before = value(S) before D
+value(S) after D = S_before
+D(S,A) = D(copy(S),A) under the same explicit inputs
+external_writes(D) = ∅</pre>
+<p>An alias to a mutable child is part of the input. Freezing only the outer record does not establish preservation. Internal work lists are permissible when they cannot escape or change the caller&#x27;s state. Rejected, unresolved or stale proposals must authorize no writes.</p>
+<p>For each declared finite history h, apply the same external actions to an engine and an independent model, each starting from its own copy of the initial fixture. Let E(p) denote the warm engine observation after prefix p. Let M(p) be the allowed observations computed from the rules and independent model state. Include the empty prefix.</p>
+<pre>for every p in prefixes(h), normalize(E(p)) ∈ M(p)</pre>
+<p>Compare actual reads including negative reads, values, evidence applicability, review eligibility, planned writes and rejection reasons as relevant to the action. Preserve observable order and distinguish known absence from failed lookup. Normalize only declared incidental differences. A missing model answer makes the comparison inconclusive. The model must not call the production selector, validity predicate or planner to compute its expected answer. A cold run of the same algorithm is a useful additional check.</p>
+<div class="scroll"><table>
+<tr><th>Domain</th><th>Required observation</th><th>Fault that must be distinguishable</th></tr>
+<tr><td>Propagation</td><td>Replace the read set after recomputation even if the value is equal</td><td>Retain the former branch on equal output</td></tr>
+<tr><td>Evidence</td><td>A changed review input invalidates the old decision, even after a passing rerun</td><td>Accept any nonblank previous approval</td></tr>
+<tr><td>Repair</td><td>A changed base invalidates a preview. Reapplying an already satisfied plan proposes no further edits</td><td>Ignore the base check or repeat a completed write</td></tr>
+</table></div>
+<p>For each check c and isolated, single-change mutant m, require c to pass on the unmodified baseline under the same conditions. Count a detection only when the mutant violates the intended assertion or produces the targeted static diagnostic. Record a concrete witness. A timeout, broken fixture, missing checker or unrelated crash is inconclusive. A surviving applicable mutant is a gap until independently explained. Require justification for equivalence within the stated domain.</p>
+<pre>detected(c,m) = baseline_pass(c) AND intended_failure(c,m)
+detected_any(m) = exists c with detected(c,m)</pre>
+<p>Report per-check results and the number of distinct detected faults. For comparable non-equivalent mutants with conclusive results, report detected and surviving counts with their denominator. Report invalid, equivalent and inconclusive cases separately. An empty denominator has no score. A passing run over a finite set is evidence only for that set.</p>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FM-03">FM-03</a> <a href="#FM-08">FM-08</a> <a href="#FM-09">FM-09</a> <a href="#FM-10">FM-10</a> <a href="#FR-27">FR-27</a></div>
+<div class="links">Used by <a href="#AC-28">AC-28</a> <a href="#PLAN-11">PLAN-11</a></div>
 </article>
 </section>
 <section id="group-ARCH"><h2>Architecture</h2>
@@ -499,7 +533,7 @@ Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
 <p>The repository adapter reads an immutable snapshot plus a working-tree overlay. Parsers emit fragments. The resolver binds IDs. The index supplies typed reads to the scheduler. Rules receive a read interface, existing output and target context. They return observations, proposed patches and diagnostics. Only the publisher writes accepted changes. Validators read the proposed snapshot. Neither generators nor validators move Git refs.</p>
 <p>Keep a trace graph (implements, refines, verifies, documents, constrains) separate from the directed graph of computation reads. Trace cycles can be useful. Scheduling a cycle requires a declared fixed point over a bounded domain or an explicit diagnostic. Store consumer, producer, projection, query version, observed digest and origin. Reverse indexes answer impact questions. A query node represents membership, including an empty result.</p>
 <div class="links">Depends on <a href="#FR-01">FR-01</a> <a href="#FR-08">FR-08</a></div>
-<div class="links">Used by <a href="#SK-04">SK-04</a> <a href="#SK-09">SK-09</a></div>
+<div class="links">Used by <a href="#PLAN-11">PLAN-11</a> <a href="#SK-04">SK-04</a> <a href="#SK-09">SK-09</a></div>
 </article>
 <article id="ARCH-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/patterns/pipeline.md">Source ↗</a><a class="id" href="#ARCH-02">ARCH-02</a><h3>Planning and execution</h3>
 <p>Start with requested target roots. Recursively validate prior reads against the new snapshot. For a changed read, recompute its producer first. Compare the consumed projection, such as a signature instead of a body. Stop propagation at equality. Re-evaluate the consumer when necessary, replacing dynamic reads atomically. Capture negative lookups and environment inputs. Treat untracked I/O as uncacheable. Use content as the safe fallback where no trustworthy semantic projection exists.</p>
@@ -597,7 +631,7 @@ validRepair   : State × Change × State × Policy → Bool</pre>
 <p>For example, a proposed invariant for FR-20 could formalize incremental equivalence. A Python oracle could implement the invariant check while a production indexer implements the indexing behavior required by FR-20. A property test could verify the invariant and separately check the indexer. Keep the existing direct test-to-requirement links where warranted. A path through an invariant does not establish a reviewed direct link.</p>
 <p>Record the covered clause, target and assumptions when a link is partial. A requirement may need several predicates, and one invariant may constrain multiple requirements. Report a missing formalization when policy requires one. A test of an internal helper may legitimately have no such obligation. Ordinary tests remain checks unless their expected behavior is explicitly adopted as a specification.</p>
 <div class="links">Depends on <a href="#ARCH-11">ARCH-11</a> <a href="#FM-04">FM-04</a> <a href="#FR-20">FR-20</a> <a href="#ONT-01">ONT-01</a> <a href="#ONT-02">ONT-02</a></div>
-<div class="links">Used by <a href="#ARCH-13">ARCH-13</a> <a href="#ARCH-15">ARCH-15</a> <a href="#SK-02">SK-02</a> <a href="#SK-04">SK-04</a> <a href="#SK-09">SK-09</a></div>
+<div class="links">Used by <a href="#ARCH-13">ARCH-13</a> <a href="#ARCH-15">ARCH-15</a> <a href="#PLAN-11">PLAN-11</a> <a href="#SK-02">SK-02</a> <a href="#SK-04">SK-04</a> <a href="#SK-09">SK-09</a></div>
 </article>
 <article id="ARCH-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-13">ARCH-13</a><h3>Scoped conformance claims</h3>
 <p>Proposal for review. A direct edge is sufficient for a statement such as “test T verifies requirement R”. Use a claim ID when the truth of a statement depends on a particular combination of participants. Keep binary storage and attach each participant to that same claim by role.</p>
@@ -621,7 +655,7 @@ C1.observation     = normalized-index@v1
 run-42 justifies C1</pre>
 <p>Keep authored links in <code>metadata/semantic.json</code> and execution receipts under <code>metadata/provenance/</code>. A separate claim file would require explicit loader support. Do not duplicate the same assertion in two manifests. Validate role types, bindings, context and evidence freshness before reusing a result. Changing the observation policy makes the earlier run insufficient for the new claim. Unknown evidence cannot establish a pass. Review remains a separate decision under FM-09.</p>
 <div class="links">Depends on <a href="#ARCH-09">ARCH-09</a> <a href="#ARCH-12">ARCH-12</a> <a href="#FM-09">FM-09</a> <a href="#FR-23">FR-23</a></div>
-<div class="links">Used by <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-15">ARCH-15</a> <a href="#SK-02">SK-02</a> <a href="#SK-07">SK-07</a></div>
+<div class="links">Used by <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-15">ARCH-15</a> <a href="#PLAN-11">PLAN-11</a> <a href="#SK-02">SK-02</a> <a href="#SK-07">SK-07</a></div>
 </article>
 <article id="ARCH-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-14">ARCH-14</a><h3>Simulating incremental changes</h3>
 <p>Proposed first experiment for FR-20. Start with FM-01 state, the FM-03 equivalence invariant and the proposed observation and propagation rules in FM-07 and FM-08. Compare an independent full recomputation with the actual incremental engine after every change, including the initial state.</p>
@@ -640,7 +674,7 @@ run-42 justifies C1</pre>
 <ol><li>Model a small graph with immutable Python values and a simple full scan. Avoid importing production resolution, invalidation or scheduling code into the oracle.</li><li>Replay the history above through a disposable project and the model. Reuse the comparison runner for finite histories by treating a history as one input and its observation sequence as the result.</li><li>Add generated sequences and shrinking with a state-machine tool such as Hypothesis. Cover moves, deletions, dependency switches, target retirement, review invalidation, cache loss and repeated repairs as their rules are modeled.</li><li>Save the smallest reproducible counterexample with the initial state, edits, target, versions, assumptions and first differing observation. Replay the saved history without relying on a random seed alone.</li></ol>
 <p>The first milestone succeeds when the reviewed history passes, a deliberately stale read set is detected at step 1, and its minimized history reproduces the failure. Report the explored bounds. For liveness properties over all schedules, finite sampled runs are insufficient. Consider bounded model checking or a separate proof with explicit fairness assumptions.</p>
 <div class="links">Depends on <a href="#AC-18">AC-18</a> <a href="#ARCH-13">ARCH-13</a> <a href="#FM-01">FM-01</a> <a href="#FM-03">FM-03</a> <a href="#FM-07">FM-07</a> <a href="#FM-08">FM-08</a> <a href="#FR-20">FR-20</a></div>
-<div class="links">Used by <a href="#ARCH-16">ARCH-16</a> <a href="#SK-06">SK-06</a></div>
+<div class="links">Used by <a href="#AC-28">AC-28</a> <a href="#ARCH-16">ARCH-16</a> <a href="#SK-06">SK-06</a></div>
 </article>
 <article id="ARCH-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/anvil.md">Source ↗</a><a class="id" href="#ARCH-15">ARCH-15</a><h3>ANVIL as an optional Shen verification backend</h3>
 <p>Proposed experiment, tracked by OBL-16. Can a Shen model of dependency closure find faults in the Python engine and supply reusable evidence for a named law? The assessment below comes from reading ANVIL revision <code>9787c2f</code>. We have not run it or adopted it as a dependency. The existing Python oracle and normal SpecMake build remain independent of ANVIL.</p>
@@ -986,7 +1020,7 @@ anvil verify --check-manifest closure.json</pre>
 <article id="AC-17"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md">Source ↗</a><a class="id" href="#AC-17">AC-17</a><h3>Projection precision</h3>
 <p>Proposed. Move an unchanged clause. Only location readers should change from this move. Change a predicate body while preserving its type. Reconsider the balance claim and retain any separately established signature claim. Change the selector version. Disallow reuse until compatibility is established. Replace a conditional read by a different input with the same value and verify the next edit follows the new edge.</p>
 <div class="links">Depends on <a href="#FR-19">FR-19</a> <a href="#INV-08">INV-08</a></div>
-<div class="links">Used by <a href="#ADR-22">ADR-22</a> <a href="#EX-03">EX-03</a> <a href="#PLAN-05">PLAN-05</a></div>
+<div class="links">Used by <a href="#AC-28">AC-28</a> <a href="#ADR-22">ADR-22</a> <a href="#EX-03">EX-03</a> <a href="#PLAN-05">PLAN-05</a></div>
 </article>
 <article id="AC-18"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md">Source ↗</a><a class="id" href="#AC-18">AC-18</a><h3>Rebuild comparison</h3>
 <p>Proposed. Repeat each EX-04 edit against the previous cache and against empty storage. Compare normalized identities, edge sets, observations, explanations, pending work and plans. Repeat after a branch switch and a merge introducing duplicate bindings. Keep the conflict visible. Corrupt the cache version and expect a rebuild. Record scale measurements under NFR-04.</p>
@@ -1006,12 +1040,12 @@ anvil verify --check-manifest closure.json</pre>
 <article id="AC-21"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md">Source ↗</a><a class="id" href="#AC-21">AC-21</a><h3>Revalidation boundaries</h3>
 <p>Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 101. Change the checker version, simulate a timeout and remove the only independent premise of a two-claim cycle. None can establish eligibility. Re-establish one property with an adequate checker and confirm only its branch stops.</p>
 <div class="links">Depends on <a href="#FR-23">FR-23</a> <a href="#INV-06">INV-06</a> <a href="#INV-07">INV-07</a> <a href="#INV-13">INV-13</a></div>
-<div class="links">Used by <a href="#ADR-26">ADR-26</a> <a href="#EX-01">EX-01</a> <a href="#PLAN-09">PLAN-09</a></div>
+<div class="links">Used by <a href="#AC-28">AC-28</a> <a href="#ADR-26">ADR-26</a> <a href="#EX-01">EX-01</a> <a href="#PLAN-09">PLAN-09</a></div>
 </article>
 <article id="AC-22"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md">Source ↗</a><a class="id" href="#AC-22">AC-22</a><h3>Protected repair</h3>
 <p>Stage a change for EX-01. Fail the old implementation on 99. Reject a proposal dropping the failing assertion. Change the destination after preview, then simulate an unavailable required checker. Each must preserve the accepted version. On a clean base validate an aligned patch and replan. Require zero changes on the second plan.</p>
 <div class="links">Depends on <a href="#FR-24">FR-24</a> <a href="#INV-10">INV-10</a> <a href="#INV-11">INV-11</a></div>
-<div class="links">Used by <a href="#AC-26">AC-26</a> <a href="#ADR-27">ADR-27</a> <a href="#EX-01">EX-01</a> <a href="#PLAN-10">PLAN-10</a> <a href="#SK-17">SK-17</a></div>
+<div class="links">Used by <a href="#AC-26">AC-26</a> <a href="#AC-28">AC-28</a> <a href="#ADR-27">ADR-27</a> <a href="#EX-01">EX-01</a> <a href="#PLAN-10">PLAN-10</a> <a href="#SK-17">SK-17</a></div>
 </article>
 <article id="AC-23"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/semantic-index.md">Source ↗</a><a class="id" href="#AC-23">AC-23</a><h3>M0 design review</h3>
 <p>Proposed. Walk each UC to a proposed FR, an acceptance scenario and a milestone. For each invariant identify a counterexample. Compare the four examples with the model, classify reuse decisions and record disputed readings. Require a reviewed decision artifact before closing OBL-10. Passing bootstrap tests alone cannot close this review.</p>
@@ -1035,12 +1069,27 @@ anvil verify --check-manifest closure.json</pre>
 <p>Compare the three FM-10 operations on a diamond with a disconnected node, cycles, duplicate roots, missing and stale decisions, and the full four-by-two obligation and issue state matrix. Fail a missing core function binding. Add an unlinked helper and expose it in the inventory without guessing its intent.</p>
 <p>Use an unchanged controller against a disposable checkout. Introduce a mutation that accepts a stale review. Require a recorded disagreement on old-review, reject a protected edit, then preview and apply the original function in the copy. Require the complete comparison to pass, an empty second plan and unchanged original sources and receipts. Keep contract approval independent of the drill.</p>
 <div class="links">Depends on <a href="#AC-22">AC-22</a> <a href="#AC-25">AC-25</a> <a href="#FM-10">FM-10</a></div>
-<div class="links">Used by <a href="#ADR-30">ADR-30</a> <a href="#ARCH-16">ARCH-16</a></div>
+<div class="links">Used by <a href="#AC-28">AC-28</a> <a href="#ADR-30">ADR-30</a> <a href="#ARCH-16">ARCH-16</a></div>
 </article>
 <article id="AC-27"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/coverage.md">Source ↗</a><a class="id" href="#AC-27">AC-27</a><h3>Specification coverage</h3>
 <p>Compare the public function table against the self-hosting audit. Include each Python function, method and nested function once with its declaration line and direct accepted requirement IDs. Show functions without direct links explicitly. Preserve a readable table without JavaScript. Combine status, module and text filters and restore them from a shared URL. A new module outside the publication list must require review. Do not publish code excerpts, anchor context or private diagnostic text.</p>
 <p>Compare the static unit test list with unittest discovery. Include unlinked tests, exclude helpers, preserve many-to-many links and keep SUITE-01. A proposed link must not count. An ambiguous declaration must block publication. Reject competing assignments and unreviewed test modules. From every requirement show both direct counts, links to the matching rows, evidence and review state. A link alone cannot establish passing evidence. Changing a test invalidates prior evidence.</p>
 <div class="links">Depends on <a href="#FR-08">FR-08</a> <a href="#FR-26">FR-26</a> <a href="#RULE-04">RULE-04</a></div>
+</article>
+<article id="AC-28"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/engine-correctness.md">Source ↗</a><a class="id" href="#AC-28">AC-28</a><h3>Demonstrate practical fault detection</h3>
+<p>Planned acceptance cases for FR-27. Record revision, tools, target, commands, declared bounds, baseline results and assumptions. Run the existing suite and both core validators before and after the change. Use disposable fixtures for mutations and replay. No production fault or changed expected result may remain in the checkout.</p>
+<div class="scroll"><table>
+<tr><th>Case</th><th>Action and distinguishing control</th><th>Required evidence</th></tr>
+<tr><td>Typed boundaries</td><td>Run the selected strict checker on migrated interfaces. In a negative fixture swap incompatible ID roles or omit an outcome. Pass a malformed external record separately.</td><td>Clean positive check, intended diagnostic and explicit runtime rejection. List unchecked exceptions.</td></tr>
+<tr><td>Pure decisions</td><td>Repeat a decision with equal snapshots, including a shared nested value. Deny external I/O during the decision. Exercise the real adapter separately.</td><td>Same result, unchanged inputs and no attempted external effects. Identify the owner of the actual write and the failure path.</td></tr>
+<tr><td>Propagation</td><td>Start with A and B equal to 7, read A, switch to B, then change B to 8. Also try removing B and a failed lookup.</td><td>Observe the new read set at the switch and 8 at the next step. Distinguish absence from unknown. Kill the stale-read mutant.</td></tr>
+<tr><td>Evidence</td><td>Approve a passing claim, change a reviewed input and rerun successfully. Compare with unchanged inputs and with a separate fresh review.</td><td>Prior review is stale only in the changed case. Rerunning cannot renew it. Kill the obsolete-approval mutant.</td></tr>
+<tr><td>Repair</td><td>Preview a write, edit the base, then attempt the stale preview. In a clean control apply a valid preview and plan again.</td><td>No stale write, a successful control and an empty second plan. Kill the missing-base-check mutant.</td></tr>
+</table></div>
+<p>Generate bounded variations of the histories, including empty sequences and repeated actions. Compare each prefix with the independent model. Shrink a detected failure by removing actions and simplifying data while preserving the same discrepancy and valid preconditions. Save the initial state, actions, first divergent observation, expected and actual results and replay command. Replay in a clean checkout without the generator or original seed. Confirm that the fixture passes on the correct version and detects the isolated defect.</p>
+<p>Publish a fault-by-check table for the three behavioral mutants. Require detection of all three by an intended check. Show which were already caught by the baseline suite and which required additional checks. Simulate an unavailable checker and confirm it earns no detection credit. Record the time and added dependencies alongside the results. Keep surviving or unexplained faults visible for review.</p>
+<div class="links">Depends on <a href="#AC-17">AC-17</a> <a href="#AC-21">AC-21</a> <a href="#AC-22">AC-22</a> <a href="#AC-26">AC-26</a> <a href="#ARCH-14">ARCH-14</a> <a href="#FM-11">FM-11</a></div>
+<div class="links">Used by <a href="#PLAN-11">PLAN-11</a></div>
 </article>
 </section>
 <section id="group-PROC"><h2>Agent procedures</h2>
@@ -1482,7 +1531,7 @@ anvil verify --check-manifest closure.json</pre>
 <article id="NFR-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-01">NFR-01</a><h3>Reproducibility</h3>
 <p>Proposed. Under fixed inputs, versions and environment, demand zero differences in normalized graph, observations, obligations and plan between cold and warm runs after every edit in EX-04. Ignore cache internals only. Exercise AC-18.</p>
 <div class="links">Depends on <a href="#FR-07">FR-07</a> <a href="#UC-10">UC-10</a></div>
-<div class="links">Used by <a href="#ADR-06">ADR-06</a> <a href="#ADR-23">ADR-23</a> <a href="#INV-01">INV-01</a></div>
+<div class="links">Used by <a href="#ADR-06">ADR-06</a> <a href="#ADR-23">ADR-23</a> <a href="#FR-27">FR-27</a> <a href="#INV-01">INV-01</a></div>
 </article>
 <article id="NFR-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-02">NFR-02</a><h3>Non-invasive adoption</h3>
 <p>Proposed. During indexing, querying and planning, require zero changes to tracked inputs and no execution of project code. Rebuild offline with only the declared dependencies. Verify by tree comparison and a sentinel import. Exercise AC-19.</p>
@@ -1492,7 +1541,7 @@ anvil verify --check-manifest closure.json</pre>
 <article id="NFR-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-03">NFR-03</a><h3>Explainability</h3>
 <p>Proposed. Every emitted invalidation and inferred link must have a retrievable witness or an explicit unresolved diagnostic. Check all records in the four worked examples. Never hide a traversal limit. Exercise AC-16.</p>
 <div class="links">Depends on <a href="#UC-09">UC-09</a> <a href="#UC-14">UC-14</a></div>
-<div class="links">Used by <a href="#AC-16">AC-16</a> <a href="#INV-04">INV-04</a> <a href="#INV-12">INV-12</a></div>
+<div class="links">Used by <a href="#AC-16">AC-16</a> <a href="#FR-27">FR-27</a> <a href="#INV-04">INV-04</a> <a href="#INV-12">INV-12</a></div>
 </article>
 <article id="NFR-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-04">NFR-04</a><h3>Performance accounting</h3>
 <p>Proposed. Measure elapsed time, peak memory, bytes read, recomputed nodes and executed checks for cold, warm and one-leaf edits at 100, 1,000 and 10,000 nodes. Report median and p95 over 30 measured runs with machine and cache conditions. Require zero executed validators on unchanged current inputs in affected-only mode. Latency budgets await measurements. Exercise AC-18.</p>
@@ -1502,7 +1551,7 @@ anvil verify --check-manifest closure.json</pre>
 <article id="NFR-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-05">NFR-05</a><h3>Portability and extension</h3>
 <p>Proposed. A project can disable one optional provider and still inspect accepted facts. A new vocabulary extension must not require edits to core source. Test with two profiles and a missing provider. Exercise AC-13.</p>
 <div class="links">Depends on <a href="#ADR-02">ADR-02</a> <a href="#UC-13">UC-13</a></div>
-<div class="links">Used by <a href="#AC-13">AC-13</a> <a href="#ADR-07">ADR-07</a></div>
+<div class="links">Used by <a href="#AC-13">AC-13</a> <a href="#ADR-07">ADR-07</a> <a href="#FR-27">FR-27</a></div>
 </article>
 <article id="NFR-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-06">NFR-06</a><h3>Safe publication</h3>
 <p>Proposed. Public projections include only explicitly publishable fields. Escape untrusted text. Search, navigation and serialized data must expose zero occurrences of a private sentinel. Every visible internal link resolves offline. Exercise AC-20.</p>
@@ -1678,6 +1727,12 @@ anvil verify --check-manifest closure.json</pre>
 <article id="PLAN-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-10">PLAN-10</a><h3>M10 Controlled repair</h3>
 <p>Requires M9. Deliverable — Staging, target ownership and recovery. Exit — Preserve protected work and obtain a clean second plan after AC-22. Track OBL-05, OBL-07.</p>
 <div class="links">Depends on <a href="#AC-22">AC-22</a> <a href="#ARCH-09">ARCH-09</a> <a href="#PLAN-09">PLAN-09</a></div>
+</article>
+<article id="PLAN-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/engine-correctness.md">Source ↗</a><a class="id" href="#PLAN-11">PLAN-11</a><h3>Practical correctness of the Python engine</h3>
+<p>Planned under FR-27 and OBL-17. Use the existing Python implementation. Deliver in small changes with measurable outcomes. No language migration or mandatory verification service is proposed.</p>
+<ol><li>Map decision owners and interactions. Start with reads.evaluate, revalidation.receipt_state, development.review_state and controlled.inspect. Trace their callers through execution and recovery. Identify which operations should remain adapters. Capture the existing results and run the fault cases against today&#x27;s checks before changing them.</li><li>Move one decision at a time behind an explicit typed boundary. Use simple immutable values, distinct IDs where interchange is dangerous, and exhaustive outcomes. Try one development checker such as Pyright on the selected modules. Document the command, version, scope and any exceptions. Retain the original external representation through adapters.</li><li>Extend the independent cases behind FM-10 and the comparison runner where practical. Implement the ARCH-14 branch-switch experiment first. Add evidence and repair histories. Start with small exhaustive domains. Evaluate Hypothesis for generation and shrinking where it saves work. Keep saved regressions runnable with the standard library.</li><li>Extend the AC-26 drill with isolated faults in all three domains. Compare detection before and after, explain each surviving fault and report the maintenance cost. Consider an SMT-assisted search only for a specific deterministic branch that simpler checks cannot reach. Larger verification backends remain separate experiments.</li></ol>
+<p>Exit when AC-28 has reproducible evidence, the reviewed coverage scope is documented, the unchanged engine passes and the deliberate faults are detected. Check for an empty second repair plan and unchanged original files. Keep the implementation and test mappings open until reviewed code exists.</p>
+<div class="links">Depends on <a href="#AC-28">AC-28</a> <a href="#ARCH-01">ARCH-01</a> <a href="#ARCH-12">ARCH-12</a> <a href="#ARCH-13">ARCH-13</a> <a href="#FM-11">FM-11</a> <a href="#FR-27">FR-27</a></div>
 </article>
 </section>
 <section id="group-EX"><h2>Worked histories</h2>

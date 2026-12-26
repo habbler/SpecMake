@@ -2,6 +2,7 @@
   "evidence_inputs": ["implementations/python/**/*.py", "implementations/python/workflows.json", ".agents/skills/*/SKILL.md", ".agents/skills/*/contract.json", "implementations/python/*.html", "tests/python/*.py", "tools/record_checks.py", "tools/core_contract.py", "tools/core_adapter.py", "tools/selfhost.py", "metadata/core.json", "targets/coverage.json", "metadata/implementations.json", "ontology/semantic-index.json", "metadata/semantic.json", "specmake.toml", "pyproject.toml", "examples/posting/project/*.toml", "examples/posting/project/*.md", "examples/posting/project/**/*.py", "examples/posting/project/**/*.json", "examples/posting/candidate/src/*.py", "examples/posting/candidate/config/*.json", "examples/differential/*.py", "examples/differential/specmake.toml", "examples/differential/rules.md", "examples/differential/*.json", "examples/differential/metadata/*.json", "examples/differential/metadata/dependencies/*.json", "examples/revalidation/*.py", "examples/revalidation/specmake.toml", "examples/revalidation/rules.md", "examples/revalidation/metadata/*.json", "examples/revalidation/metadata/dependencies/*.json"],
   "test_links": "semantic",
   "requirements": {
+    "FR-27": ["proposed", "Apply typed, pure decision boundaries, independent models, generated histories and measured fault detection to the Python engine.", ["AC-28"]],
     "FR-15": ["verified", "Validate schema 1, additive kinds, signatures and invalid candidates before graph publication.", ["AC-13"]],
     "FR-16": ["verified", "Preserve legacy pairs, distinct typed edges, provenance and standing with explicit gaps.", ["AC-14"]],
     "FR-17": ["verified", "Resolve UTF-8 region sets by quotation and context. Ambiguity blocks binding. Record explicit split lineage.", ["AC-15"]],
@@ -47,6 +48,7 @@
     ["M10 · Controlled repair", "Preserve protected work and obtain a clean second plan after AC-22.", ["OBL-05", "OBL-07"], ["FR-24"]],
     ["Specification-driven comparison", "Check one or more targets against independent allowed outcomes and replay disagreements.", ["OBL-07","OBL-08"], ["FR-06"]],
     ["Self-hosting", "Audit direct bindings, check FM-10 and demonstrate isolated repair.", ["OBL-09"], ["FR-26"]],
+    ["Practical engine correctness", "Meet AC-28 and reproduce detection of three isolated faults without new runtime dependencies.", ["OBL-17"], ["FR-27"]],
     ["Engine replacement", "Compare an independent engine on both project histories before migration.", ["OBL-15"], []]
   ],
   "decisions": {

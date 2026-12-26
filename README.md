@@ -10,6 +10,8 @@ A Make-like system for keeping requirements, formal specifications, implementati
 
 **0.5 · Contract review.** [Review a requirement](USING.md#contract-review) independently of a passing test run. [Set up validators and reusable workflows](USING.md#agent-assisted-development). SpecMake already indexes its own requirements and generates a catalog, inventory, development report and handbook. A person or agent can supply a repair candidate. Proof checking and automatic synthesis remain design goals.
 
+[Planned improvements to Python engine correctness](architecture/engine-correctness.md) · [Issue #11](https://github.com/habbler/SpecMake/issues/11)
+
 ## Ask SpecMake a question
 
 > $specmake-explore Which tests support FR-15, and what remains unverified?

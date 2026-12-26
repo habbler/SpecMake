@@ -282,6 +282,20 @@
   },
   {
     "depends": [
+      "AC-17",
+      "AC-21",
+      "AC-22",
+      "AC-26",
+      "ARCH-14",
+      "FM-11"
+    ],
+    "digest": "a1609415a69d53836e819b42b758b97acf619f67a314cc75610ae792d9c5e432",
+    "id": "AC-28",
+    "path": "tests/abstract/engine-correctness.md",
+    "title": "Demonstrate practical fault detection"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -999,6 +1013,20 @@
   },
   {
     "depends": [
+      "FM-01",
+      "FM-03",
+      "FM-08",
+      "FM-09",
+      "FM-10",
+      "FR-27"
+    ],
+    "digest": "b93ad2c108caaeff3d27d98d1b790264a5e245e454f6330dc41a926c0efcb0a4",
+    "id": "FM-11",
+    "path": "specifications/formal/engine-correctness.md",
+    "title": "Decisions, observations and fault detection"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -1291,6 +1319,20 @@
     "id": "FR-26",
     "path": "specifications/functional/self-hosting.md",
     "title": "Apply the engineering workflow to SpecMake"
+  },
+  {
+    "depends": [
+      "BR-04",
+      "BR-05",
+      "FR-26",
+      "NFR-01",
+      "NFR-03",
+      "NFR-05"
+    ],
+    "digest": "1c7e67717bc8540bb78e74e8a4a4a9fd104b80b732a3be35221e91968a304d90",
+    "id": "FR-27",
+    "path": "specifications/functional/engine-correctness.md",
+    "title": "Make engine decisions independently checkable"
   },
   {
     "depends": [
@@ -1632,6 +1674,20 @@
     "id": "PLAN-10",
     "path": "architecture/semantic-roadmap.md",
     "title": "M10 Controlled repair"
+  },
+  {
+    "depends": [
+      "AC-28",
+      "ARCH-01",
+      "ARCH-12",
+      "ARCH-13",
+      "FM-11",
+      "FR-27"
+    ],
+    "digest": "0804a7605901d91e510a98af881cd3fd2bcc19bd3cfcff76cd09c630cfa1c0a6",
+    "id": "PLAN-11",
+    "path": "architecture/engine-correctness.md",
+    "title": "Practical correctness of the Python engine"
   },
   {
     "depends": [
