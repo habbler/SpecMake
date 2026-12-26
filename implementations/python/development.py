@@ -18,7 +18,11 @@ STAGES = ("proposed", "accepted", "in progress", "implemented", "verified", "rel
 
 def evidence_files(root, config):
     observed = {}
-    for pattern in config.get("evidence_inputs", []):
+    patterns = set(config.get("evidence_inputs", []))
+    if config.get("test_links") == "semantic":
+        _, area = project.config(root)
+        patterns.update(["tests/python/test*.py", (area / "metadata/semantic.json").relative_to(root).as_posix()])
+    for pattern in sorted(patterns):
         project.local(root, pattern)
         for file in sorted(root.glob(pattern)):
             name = file.relative_to(root).as_posix()
@@ -85,7 +89,7 @@ def review_state(decision, token):
     return "stale"
 
 
-def assess(root, rows, groups, checks=None):
+def assess(root, rows, groups, checks=None, *, graph=None):
     cfg, area = project.config(root)
     repo, bindings = github_issues.settings(cfg, area, groups)
     path = project.local(area, "metadata/development.json")
@@ -101,11 +105,27 @@ def assess(root, rows, groups, checks=None):
     ids = {r["id"]: r for r in rows}
     keys = sorted(k for k in ids if k.startswith("FR-"))
     specs = config.get("requirements", {})
+    inventory = None
+    by_requirement = {key: [] for key in keys}
+    if "test_links" in config:
+        if config["test_links"] != "semantic" or any(len(v) != 3 for v in specs.values()):
+            raise ValueError("semantic test links require stage, scope and cases only")
+        if __package__:
+            from . import semantic, function_coverage
+        else:
+            import semantic, function_coverage
+        if graph is None:
+            graph = semantic.snapshot(root, rows)
+        inventory = function_coverage.test_inventory(root, graph)
+        for name, entry in sorted(inventory.items()):
+            for key in entry["requirements"]:
+                by_requirement[key].append(name)
+        specs = {key: [*value, by_requirement[key]] for key, value in specs.items()}
     if specs.keys() - set(keys):
         raise ValueError(f"unknown requirements {sorted(specs.keys() - set(keys))}")
     requirements = {}
     for key in keys:
-        stage, scope, cases, tests = specs.get(key, ("unmapped", "Needs review", [], []))
+        stage, scope, cases, tests = specs.get(key, ("unmapped", "Needs review", [], by_requirement[key]))
         if (key in specs and stage not in STAGES) or any(
                 k not in ids or not k.startswith("AC-") for k in cases):
             raise ValueError(f"invalid stage or acceptance reference for {key}")
@@ -155,7 +175,7 @@ def assess(root, rows, groups, checks=None):
             state = "deferred"
         milestones.append([title, state, f"{done}/{total}", exit_test, work + criteria])
     decisions = {k: v for k, v in config.get("decisions", {}).items() if groups[k]["state"] != "resolved"}
-    return dict(validator_subjects={n: sorted(c["scope"]) for n,c in checks.items()},
+    return dict(test_inventory=inventory, validator_subjects={n: sorted(c["scope"]) for n,c in checks.items()},
                 validators={n: c["state"] for n, c in checks.items()}, name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
                 work=groups, milestones=milestones, decisions=decisions, history=config.get("history", {}),
                 suite=("missing" if not record else "stale" if not current else record["result"]),

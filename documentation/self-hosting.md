@@ -21,6 +21,21 @@ The audit joins function locations from the Python extractor with accepted decla
 
 When introducing a new decision, review the governing requirement, add a Function node with a stable ID and distinguishing declaration anchor, and link it with an authored implements edge. Inspect the graph and rerun the audit. Missing or ambiguous declared bindings fail the audit. Three required decision links are also checked for removal. New functions without a mapping remain visible without silently assigning intent.
 
+## Inspect unit tests and requirements
+
+[Unit tests](https://habbler.github.io/SpecMake/coverage.html#view=tests) lists each unittest method once. [Unlinked tests](https://habbler.github.io/SpecMake/coverage.html#view=tests&status=unlinked) includes checks of internal mechanics. Leave these unassigned when they express no requirement. A passing run alone gives a test no authority to define intended behaviour.
+
+[Requirements](https://habbler.github.io/SpecMake/coverage.html#view=requirements) lists direct implementation and test counts. Select a count to see the corresponding declarations. Supported means at least one of each and passing evidence for the mapped checks, including any required validators. Review is a separate decision. Partial implementation can still pass every mapped example. See [development status](status.md) for the scope of each claim.
+
+The framework opts into semantic test links in [development.json](../metadata/development.json). To map a check, add a stable Test ID with a declaration region in [semantic.json](../metadata/semantic.json). Use a distinctive declaration quotation and context starting at the def keyword. Add an accepted verifies edge for each reviewed requirement, with Python target and a basis for the decision. Reuse the same node for multiple requirements. For example, SUITE-01 binds test_semantic.Graph.test_profile to FR-15 through profile-regression.
+
+```sh
+specmake graph impact FR-15 --relation verifies --target python --depth 1
+specmake coverage
+```
+
+The report parses tests/python/test*.py without running tests. It uses test-prefixed methods of direct unittest.TestCase or TestCase subclasses in top-level classes. The suite compares this inventory with actual discovery. Dynamically assembled suites and inherited methods would require another adapter. Ambiguous or missing accepted declarations block the build. New test modules require publication review in [coverage.json](../targets/coverage.json). Follow the [evidence refresh procedure](../CONTRIBUTING.md#updating-the-development-report) after changing tests or links.
+
 ## Challenge the implementation
 
 ```sh

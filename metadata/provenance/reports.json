@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "905f056d4af07ecb27785908dd50b9d660106a6e88cd99bdf9548509b586c300",
+    "sha256": "2283007774b8e3dcb27e1ff982a9481cafa343897a9bacd1d7d353c7b27ca197",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -37,7 +37,22 @@
         "implementations/python/semantic.py",
         "implementations/python/specmake.py",
         "implementations/python/verification.py",
-        "implementations/python/vocabulary.py"
+        "implementations/python/vocabulary.py",
+        "tests/python/test_adoption.py",
+        "tests/python/test_bootstrap.py",
+        "tests/python/test_comparison.py",
+        "tests/python/test_controlled.py",
+        "tests/python/test_development.py",
+        "tests/python/test_exploration.py",
+        "tests/python/test_incremental.py",
+        "tests/python/test_obligations.py",
+        "tests/python/test_projects.py",
+        "tests/python/test_python_provider.py",
+        "tests/python/test_queries.py",
+        "tests/python/test_revalidation.py",
+        "tests/python/test_selfhost.py",
+        "tests/python/test_semantic.py",
+        "tests/python/test_workflows.py"
       ],
       "output": "docs/coverage.html",
       "repository": "habbler/SpecMake"
@@ -52,7 +67,7 @@
     }
   },
   "github-pages": {
-    "sha256": "04cd9f9214341fb579b09cd8c8ce646a446101685569339af707c78c976d4a26",
+    "sha256": "6e2c8a5840b878347fa97e0ba541bf5334c212488c09993567c1d25af3b32f4e",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -60,14 +75,14 @@
     }
   },
   "inventory": {
-    "sha256": "5096fb9897b6b298fec9d3fa3f85c78fb1ec185ec5a5dd94ea1e42b7a41047a0",
+    "sha256": "1b78289d2f2164e1931dead8aef14e3be561c0952040aae8f66a5a9c31cc1068",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "eda6f4f92330e13e279d65d2cb8e49564bbb9e26cb186487ba6431b50b5509fc",
+    "sha256": "24d9e8e4c4f0d7adf35439ba1025d9d9906c14ffd1c73bd288ae7244e2bd8c38",
     "target": {
       "format": "development",
       "output": "status.md"

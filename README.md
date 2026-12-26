@@ -1,6 +1,6 @@
 # SpecMake
 
-[Specification coverage](https://habbler.github.io/SpecMake/coverage.html) · [Unlinked functions](https://habbler.github.io/SpecMake/coverage.html#status=unlinked)
+[Specification coverage](https://habbler.github.io/SpecMake/coverage.html) · [Unlinked functions](https://habbler.github.io/SpecMake/coverage.html#status=unlinked) · [Unit tests](https://habbler.github.io/SpecMake/coverage.html#view=tests) · [Unlinked tests](https://habbler.github.io/SpecMake/coverage.html#view=tests&status=unlinked) · [Requirements](https://habbler.github.io/SpecMake/coverage.html#view=requirements)
 
 **[Development status and roadmap](documentation/status.md)** · [Open work](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
 

@@ -21,7 +21,7 @@ p{margin:0;color:var(--muted);max-width:64ch}
 .meter{flex:0 0 290px;font-size:14px;color:var(--muted)}
 strong{font-size:28px;letter-spacing:-1px;color:var(--ink)}
 .bar{height:9px;border-radius:20px;overflow:hidden;background:#eccda9;margin:6px 0 9px}
-.bar div{height:100%;width:55.7%;background:var(--teal)}
+.bar div{height:100%;background:var(--teal)}
 form{align-items:stretch;flex-direction:column;gap:17px}
 fieldset{padding:0;margin:0;gap:4px;border:0;min-width:0}
 button,input,select{font:inherit;color:inherit;border:1px solid #bacbc5;border-radius:7px;background:white;padding:10px 13px}
@@ -44,7 +44,7 @@ code,td a{font:14px/1.5 ui-monospace,monospace}
 td:last-child a{font-weight:bold;white-space:nowrap}
 .linked,.unlinked{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:5px}
 .linked{color:#075c50;background:#e1f3ea}.unlinked{color:#8c4406;background:#fff0d9}
-#empty{text-align:center;padding:30px;max-width:none}
+.empty{text-align:center;padding:30px;max-width:none}
 footer{margin-top:24px;color:var(--muted);font-size:14px}
 [hidden]{display:none!important}
 @media(max-width:760px){
@@ -58,37 +58,43 @@ tr+tr{border-top:1px solid var(--line)}
 tbody th,td{border:0;padding:0}tbody th:first-child{width:auto}td:nth-child(3){grid-area:1/2}
 td:last-child{text-align:right}td a,code{font-size:13px}
 }
+main{padding-top:32px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;border-bottom:1px solid var(--line)}
+nav a{font-weight:600;padding:10px 6px;font-size:clamp(13px,3vw,16px)}
+nav a[aria-current]{color:var(--ink);border-bottom:3px solid var(--teal)}
+h2{margin:0 0 6px;font-size:25px;letter-spacing:-.03em}
+.overview{margin:24px 0}
+#requirements th:nth-child(2){width:21%}
+#requirements td:last-child{font-size:13px}
+@media(max-width:760px){#requirements tbody tr{grid-template-columns:1fr 1fr}
+#requirements tbody th{grid-column:1/-1}#requirements td:nth-child(3){grid-area:auto;text-align:right}
+#requirements td:last-child{grid-column:1/-1;text-align:left}#requirements br{display:none}
+#requirements span{margin-right:8px}}
 </style>
 </head>
 <body>
 <header><a href="index.html" class="brand"><b aria-hidden="true">⌘</b>SpecMake</a>
 <div><a href="index.html">Handbook</a><a href="https://github.com/habbler/SpecMake">GitHub ↗</a></div></header>
 <main>
-<div class="overview">
-<div><h1>Specification coverage</h1>
-<p>Python functions with a direct, accepted link to a requirement. An unlinked helper may still be covered through its caller.</p></div>
-<div class="meter">
-<div class="summary"><strong>55.7%</strong> 98 of 176 linked</div>
-<div class="bar" aria-hidden="true"><div></div></div>
-<div>Includes methods and nested functions</div>
-</div></div>
-<form id="filters" hidden>
+<h1>Specification coverage</h1>
+<p>Explore direct, accepted requirement links and recorded checks.</p>
+<nav aria-label="Coverage views"><a href="#view=functions">Implementation</a><a href="#view=tests">Unit tests</a><a href="#view=requirements">Requirements</a></nav>
+<section id="functions">
+<div class="overview"><div><h2>Implementation</h2><p>Methods and nested functions count individually. A helper may be covered through its caller.</p></div>
+<div class="meter"><div class="summary"><strong>56.4%</strong> 101 of 179 linked</div>
+<div class="bar" aria-hidden="true"><div style="width:56.4%"></div></div></div></div>
+<form hidden>
 <fieldset aria-label="Coverage status">
-<button type="button" value="all" aria-pressed="true">All <span>176</span></button>
-<button type="button" value="linked" aria-pressed="false">Linked <span>98</span></button>
-<button type="button" value="unlinked" aria-pressed="false">Unlinked <span>78</span></button>
+<button type="button" value="all">All <span>179</span></button>
+<button type="button" value="linked">Linked <span>101</span></button>
+<button type="button" value="unlinked">Unlinked <span>78</span></button>
 </fieldset>
-<div class="tools">
-<input type="search" aria-label="Search functions, modules or requirements" placeholder="Search function, module or FR-03…" id="query">
-<select id="module" aria-label="Module"><option value="">All modules</option><option value="agents">agents (2)</option><option value="brief">brief (3)</option><option value="comparison">comparison (8)</option><option value="controlled">controlled (10)</option><option value="development">development (12)</option><option value="explorer">explorer (2)</option><option value="function_coverage">function_coverage (2)</option><option value="github_issues">github_issues (6)</option><option value="handbook">handbook (4)</option><option value="incremental">incremental (8)</option><option value="obligations">obligations (4)</option><option value="observations">observations (11)</option><option value="outputs">outputs (7)</option><option value="ownership">ownership (7)</option><option value="project">project (7)</option><option value="python_bindings">python_bindings (15)</option><option value="python_facts">python_facts (15)</option><option value="reads">reads (4)</option><option value="records">records (3)</option><option value="regions">regions (3)</option><option value="repair">repair (2)</option><option value="revalidation">revalidation (8)</option><option value="revisions">revisions (4)</option><option value="semantic">semantic (13)</option><option value="specmake">specmake (8)</option><option value="verification">verification (3)</option><option value="vocabulary">vocabulary (5)</option></select>
-<button type="reset">Reset</button>
-</div>
-</form>
-<div class="summary"><output id="count" aria-live="polite">176 functions</output>
+<div class="tools"><input type="search" aria-label="Search functions" placeholder="Search functions or FR-03…">
+<select aria-label="Module" ><option value="">All modules</option><option value="agents">agents (2)</option><option value="brief">brief (3)</option><option value="comparison">comparison (8)</option><option value="controlled">controlled (10)</option><option value="development">development (12)</option><option value="explorer">explorer (2)</option><option value="function_coverage">function_coverage (5)</option><option value="github_issues">github_issues (6)</option><option value="handbook">handbook (4)</option><option value="incremental">incremental (8)</option><option value="obligations">obligations (4)</option><option value="observations">observations (11)</option><option value="outputs">outputs (7)</option><option value="ownership">ownership (7)</option><option value="project">project (7)</option><option value="python_bindings">python_bindings (15)</option><option value="python_facts">python_facts (15)</option><option value="reads">reads (4)</option><option value="records">records (3)</option><option value="regions">regions (3)</option><option value="repair">repair (2)</option><option value="revalidation">revalidation (8)</option><option value="revisions">revisions (4)</option><option value="semantic">semantic (13)</option><option value="specmake">specmake (8)</option><option value="verification">verification (3)</option><option value="vocabulary">vocabulary (5)</option></select>
+<button type="reset">Reset</button></div></form>
+<div class="summary"><output aria-live="polite">179 functions</output>
 <a href="https://github.com/habbler/SpecMake/blob/main/documentation/self-hosting.md">How links are checked ↗</a></div>
-<table aria-label="Functions and direct specification links">
-<thead><tr><th scope="col">Function</th><th scope="col">Source on GitHub ↗</th><th scope="col">Status</th><th scope="col">Requirements</th></tr></thead>
-<tbody>
+<table aria-label="Implementation coverage"><thead><tr><th scope="col">Function</th><th scope="col">Source on GitHub ↗</th><th scope="col">Status</th><th scope="col">Requirements</th></tr></thead><tbody>
 <tr data-module="agents" data-status="linked"><th scope="row"><code>procedures</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/agents.py#L52">agents.py:52</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-14">FR-14</a></td></tr>
 <tr data-module="agents" data-status="linked"><th scope="row"><code>run</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/agents.py#L12">agents.py:12</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-14">FR-14</a></td></tr>
 <tr data-module="brief" data-status="unlinked"><th scope="row"><code>describe</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/brief.py#L11">brief.py:11</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
@@ -112,22 +118,25 @@ td:last-child{text-align:right}td a,code{font-size:13px}
 <tr data-module="controlled" data-status="linked"><th scope="row"><code>validate</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/controlled.py#L114">controlled.py:114</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-04">FR-04</a></td></tr>
 <tr data-module="controlled" data-status="unlinked"><th scope="row"><code>validate.copy</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/controlled.py#L120">controlled.py:120</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
 <tr data-module="controlled" data-status="unlinked"><th scope="row"><code>validate.variant</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/controlled.py#L127">controlled.py:127</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>assess</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L88">development.py:88</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>console</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L200">development.py:200</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>assess</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L92">development.py:92</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>console</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L220">development.py:220</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
 <tr data-module="development" data-status="unlinked"><th scope="row"><code>evidence_files</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L19">development.py:19</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>inputs</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L29">development.py:29</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>report</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L215">development.py:215</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
-<tr data-module="development" data-status="unlinked"><th scope="row"><code>report.clean</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L217">development.py:217</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
-<tr data-module="development" data-status="unlinked"><th scope="row"><code>report.link</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L220">development.py:220</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>review</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L47">development.py:47</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>review_state</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L77">development.py:77</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
-<tr data-module="development" data-status="unlinked"><th scope="row"><code>review_store</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L38">development.py:38</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>summary</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L165">development.py:165</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
-<tr data-module="development" data-status="linked"><th scope="row"><code>tables</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L180">development.py:180</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>inputs</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L33">development.py:33</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>report</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L235">development.py:235</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="development" data-status="unlinked"><th scope="row"><code>report.clean</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L237">development.py:237</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="development" data-status="unlinked"><th scope="row"><code>report.link</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L240">development.py:240</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>review</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L51">development.py:51</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>review_state</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L81">development.py:81</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="development" data-status="unlinked"><th scope="row"><code>review_store</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L42">development.py:42</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>summary</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L185">development.py:185</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="development" data-status="linked"><th scope="row"><code>tables</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/development.py#L200">development.py:200</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
 <tr data-module="explorer" data-status="linked"><th scope="row"><code>render</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/explorer.py#L12">explorer.py:12</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-22">FR-22</a></td></tr>
 <tr data-module="explorer" data-status="unlinked"><th scope="row"><code>render.link</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/explorer.py#L35">explorer.py:35</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
-<tr data-module="function_coverage" data-status="linked"><th scope="row"><code>audit</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/function_coverage.py#L22">function_coverage.py:22</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-26">FR-26</a></td></tr>
-<tr data-module="function_coverage" data-status="linked"><th scope="row"><code>render</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/function_coverage.py#L70">function_coverage.py:70</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
+<tr data-module="function_coverage" data-status="linked"><th scope="row"><code>audit</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/function_coverage.py#L24">function_coverage.py:24</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-26">FR-26</a></td></tr>
+<tr data-module="function_coverage" data-status="linked"><th scope="row"><code>render</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/function_coverage.py#L178">function_coverage.py:178</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
+<tr data-module="function_coverage" data-status="linked"><th scope="row"><code>requirement_rows</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/function_coverage.py#L153">function_coverage.py:153</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="function_coverage" data-status="linked"><th scope="row"><code>symbol_rows</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/function_coverage.py#L127">function_coverage.py:127</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
+<tr data-module="function_coverage" data-status="linked"><th scope="row"><code>test_inventory</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/function_coverage.py#L72">function_coverage.py:72</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-26">FR-26</a></td></tr>
 <tr data-module="github_issues" data-status="unlinked"><th scope="row"><code>api</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/github_issues.py#L45">github_issues.py:45</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
 <tr data-module="github_issues" data-status="linked"><th scope="row"><code>draft</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/github_issues.py#L31">github_issues.py:31</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-10">FR-10</a></td></tr>
 <tr data-module="github_issues" data-status="unlinked"><th scope="row"><code>marker</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/github_issues.py#L27">github_issues.py:27</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
@@ -252,7 +261,7 @@ td:last-child{text-align:right}td a,code{font-size:13px}
 <tr data-module="specmake" data-status="unlinked"><th scope="row"><code>encode</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L27">specmake.py:27</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
 <tr data-module="specmake" data-status="linked"><th scope="row"><code>fragments</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L31">specmake.py:31</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-01">FR-01</a></td></tr>
 <tr data-module="specmake" data-status="linked"><th scope="row"><code>index</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L90">specmake.py:90</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-01">FR-01</a></td></tr>
-<tr data-module="specmake" data-status="unlinked"><th scope="row"><code>main</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L231">specmake.py:231</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="specmake" data-status="unlinked"><th scope="row"><code>main</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L232">specmake.py:232</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
 <tr data-module="specmake" data-status="linked"><th scope="row"><code>plan</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L163">specmake.py:163</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
 <tr data-module="specmake" data-status="linked"><th scope="row"><code>region</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L39">specmake.py:39</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-02">FR-02</a></td></tr>
 <tr data-module="specmake" data-status="linked"><th scope="row"><code>render</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/specmake.py#L150">specmake.py:150</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
@@ -265,49 +274,238 @@ td:last-child{text-align:right}td a,code{font-size:13px}
 <tr data-module="vocabulary" data-status="linked"><th scope="row"><code>registry</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/vocabulary.py#L27">vocabulary.py:27</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-15">FR-15</a></td></tr>
 <tr data-module="vocabulary" data-status="linked"><th scope="row"><code>subtype</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/vocabulary.py#L74">vocabulary.py:74</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-15">FR-15</a></td></tr>
 <tr data-module="vocabulary" data-status="linked"><th scope="row"><code>validate</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/implementations/python/vocabulary.py#L82">vocabulary.py:82</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-15">FR-15</a></td></tr>
-</tbody>
-</table>
-<p id="empty" hidden>No matching functions. Try another search or reset the filters.</p>
+</tbody></table>
+<p class="empty" hidden>No matches. Try another search or reset the filters.</p>
+</section>
+<section id="tests">
+<div class="overview"><div><h2>Unit tests</h2><p>Each test counts once, even when it verifies several requirements. Helpers are excluded.</p></div>
+<div class="meter"><div class="summary"><strong>88.1%</strong> 104 of 118 linked</div>
+<div class="bar" aria-hidden="true"><div style="width:88.1%"></div></div></div></div>
+<form hidden>
+<fieldset aria-label="Coverage status">
+<button type="button" value="all">All <span>118</span></button>
+<button type="button" value="linked">Linked <span>104</span></button>
+<button type="button" value="unlinked">Unlinked <span>14</span></button>
+</fieldset>
+<div class="tools"><input type="search" aria-label="Search tests" placeholder="Search tests or FR-03…">
+<select aria-label="Module" ><option value="">All modules</option><option value="test_adoption">test_adoption (12)</option><option value="test_bootstrap">test_bootstrap (13)</option><option value="test_comparison">test_comparison (7)</option><option value="test_controlled">test_controlled (12)</option><option value="test_development">test_development (9)</option><option value="test_exploration">test_exploration (5)</option><option value="test_incremental">test_incremental (5)</option><option value="test_obligations">test_obligations (7)</option><option value="test_projects">test_projects (4)</option><option value="test_python_provider">test_python_provider (7)</option><option value="test_queries">test_queries (5)</option><option value="test_revalidation">test_revalidation (5)</option><option value="test_selfhost">test_selfhost (4)</option><option value="test_semantic">test_semantic (16)</option><option value="test_workflows">test_workflows (7)</option></select>
+<button type="reset">Reset</button></div></form>
+<div class="summary"><output aria-live="polite">118 tests</output>
+<a href="https://github.com/habbler/SpecMake/blob/main/documentation/self-hosting.md">How links are checked ↗</a></div>
+<table aria-label="Unit tests coverage"><thead><tr><th scope="col">Test</th><th scope="col">Source on GitHub ↗</th><th scope="col">Status</th><th scope="col">Requirements</th></tr></thead><tbody>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_agent_pack</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L196">test_adoption.py:196</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-14">FR-14</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_edited_and_concurrent</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L149">test_adoption.py:149</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-13">FR-13</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_input_race</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L215">test_adoption.py:215</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_mixed</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L163">test_adoption.py:163</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-13">FR-13</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_obligation</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L126">test_adoption.py:126</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_one_cent</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L89">test_adoption.py:89</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a> <a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_protected</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L177">test_adoption.py:177</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-13">FR-13</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_review_boundary</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L118">test_adoption.py:118</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_rollback</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L185">test_adoption.py:185</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-13">FR-13</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_unknown</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L143">test_adoption.py:143</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_upstream</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L56">test_adoption.py:56</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="test_adoption" data-status="linked"><th scope="row"><code>Adoption.test_validate</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py#L39">test_adoption.py:39</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-12">FR-12</a></td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_body</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L42">test_bootstrap.py:42</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_conflict</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L76">test_bootstrap.py:76</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-05">FR-05</a></td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_duplicate</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L53">test_bootstrap.py:53</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-01">FR-01</a></td></tr>
+<tr data-module="test_bootstrap" data-status="unlinked"><th scope="row"><code>Bootstrap.test_edited_report</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L63">test_bootstrap.py:63</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_handbook</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L82">test_bootstrap.py:82</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
+<tr data-module="test_bootstrap" data-status="unlinked"><th scope="row"><code>Bootstrap.test_handbook_only</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L94">test_bootstrap.py:94</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_bootstrap" data-status="unlinked"><th scope="row"><code>Bootstrap.test_missing</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L58">test_bootstrap.py:58</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_move</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L31">test_bootstrap.py:31</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-01">FR-01</a> <a href="index.html#FR-02">FR-02</a></td></tr>
+<tr data-module="test_bootstrap" data-status="unlinked"><th scope="row"><code>Bootstrap.test_pages_destination</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L99">test_bootstrap.py:99</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_project_handbook</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L105">test_bootstrap.py:105</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a></td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_recover</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L26">test_bootstrap.py:26</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-07">FR-07</a></td></tr>
+<tr data-module="test_bootstrap" data-status="linked"><th scope="row"><code>Bootstrap.test_targets</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L67">test_bootstrap.py:67</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-05">FR-05</a></td></tr>
+<tr data-module="test_bootstrap" data-status="unlinked"><th scope="row"><code>Bootstrap.test_title</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_bootstrap.py#L48">test_bootstrap.py:48</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_comparison" data-status="linked"><th scope="row"><code>Comparison.test_allowed</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_comparison.py#L120">test_comparison.py:120</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a></td></tr>
+<tr data-module="test_comparison" data-status="linked"><th scope="row"><code>Comparison.test_inconclusive</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_comparison.py#L136">test_comparison.py:136</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a></td></tr>
+<tr data-module="test_comparison" data-status="linked"><th scope="row"><code>Comparison.test_protected</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_comparison.py#L179">test_comparison.py:179</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a></td></tr>
+<tr data-module="test_comparison" data-status="linked"><th scope="row"><code>Comparison.test_replacement</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_comparison.py#L106">test_comparison.py:106</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a></td></tr>
+<tr data-module="test_comparison" data-status="linked"><th scope="row"><code>Comparison.test_scope</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_comparison.py#L160">test_comparison.py:160</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a></td></tr>
+<tr data-module="test_comparison" data-status="linked"><th scope="row"><code>Comparison.test_shared_error</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_comparison.py#L77">test_comparison.py:77</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a></td></tr>
+<tr data-module="test_comparison" data-status="linked"><th scope="row"><code>Comparison.test_single</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_comparison.py#L55">test_comparison.py:55</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_blocker</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L234">test_controlled.py:234</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_conflicts</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L165">test_controlled.py:165</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-05">FR-05</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_during_checks</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L255">test_controlled.py:255</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-04">FR-04</a> <a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_generate</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L193">test_controlled.py:193</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-05">FR-05</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_obsolete</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L91">test_controlled.py:91</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-04">FR-04</a> <a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_one_cent</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L209">test_controlled.py:209</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_owners</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L138">test_controlled.py:138</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-05">FR-05</a> <a href="index.html#FR-08">FR-08</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_posting</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L48">test_controlled.py:48</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-04">FR-04</a> <a href="index.html#FR-08">FR-08</a> <a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_protected</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L74">test_controlled.py:74</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_rollback</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L121">test_controlled.py:121</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-04">FR-04</a> <a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_unavailable</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L103">test_controlled.py:103</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-04">FR-04</a> <a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_controlled" data-status="linked"><th scope="row"><code>Controlled.test_unnecessary</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py#L182">test_controlled.py:182</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-04">FR-04</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_acceptance_and_mapping</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L54">test_development.py:54</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_active_blockers</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L77">test_development.py:77</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_blocker</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L103">test_development.py:103</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_deferred</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L131">test_development.py:131</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_missing</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L124">test_development.py:124</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_record_refresh_cannot_approve</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L40">test_development.py:40</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_released_needs_review</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L113">test_development.py:113</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_stale</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L95">test_development.py:95</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_development" data-status="linked"><th scope="row"><code>Development.test_views</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_development.py#L67">test_development.py:67</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-11">FR-11</a></td></tr>
+<tr data-module="test_exploration" data-status="linked"><th scope="row"><code>Exploration.test_proposals</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py#L77">test_exploration.py:77</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-25">FR-25</a></td></tr>
+<tr data-module="test_exploration" data-status="linked"><th scope="row"><code>Exploration.test_receipt_and_open_decision</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py#L98">test_exploration.py:98</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-25">FR-25</a></td></tr>
+<tr data-module="test_exploration" data-status="linked"><th scope="row"><code>Exploration.test_revision</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py#L127">test_exploration.py:127</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-25">FR-25</a></td></tr>
+<tr data-module="test_exploration" data-status="linked"><th scope="row"><code>Exploration.test_scoped_witnesses</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py#L51">test_exploration.py:51</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-25">FR-25</a></td></tr>
+<tr data-module="test_exploration" data-status="linked"><th scope="row"><code>Exploration.test_sync</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_exploration.py#L153">test_exploration.py:153</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-14">FR-14</a> <a href="index.html#FR-25">FR-25</a></td></tr>
+<tr data-module="test_incremental" data-status="linked"><th scope="row"><code>Replay.test_conflicting_inputs</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py#L295">test_incremental.py:295</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-07">FR-07</a> <a href="index.html#FR-20">FR-20</a></td></tr>
+<tr data-module="test_incremental" data-status="linked"><th scope="row"><code>Replay.test_diamond</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py#L89">test_incremental.py:89</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-20">FR-20</a></td></tr>
+<tr data-module="test_incremental" data-status="linked"><th scope="row"><code>Replay.test_git_conflict</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py#L272">test_incremental.py:272</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-07">FR-07</a> <a href="index.html#FR-20">FR-20</a></td></tr>
+<tr data-module="test_incremental" data-status="linked"><th scope="row"><code>Replay.test_integrity</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py#L146">test_incremental.py:146</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-20">FR-20</a></td></tr>
+<tr data-module="test_incremental" data-status="linked"><th scope="row"><code>Replay.test_revisions</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_incremental.py#L209">test_incremental.py:209</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-01">FR-01</a> <a href="index.html#FR-02">FR-02</a> <a href="index.html#FR-07">FR-07</a> <a href="index.html#FR-20">FR-20</a></td></tr>
+<tr data-module="test_obligations" data-status="linked"><th scope="row"><code>Obligations.test_blockers</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py#L59">test_obligations.py:59</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-10">FR-10</a></td></tr>
+<tr data-module="test_obligations" data-status="unlinked"><th scope="row"><code>Obligations.test_duplicate_case</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py#L71">test_obligations.py:71</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_obligations" data-status="linked"><th scope="row"><code>Obligations.test_group_recovery</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py#L37">test_obligations.py:37</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-07">FR-07</a></td></tr>
+<tr data-module="test_obligations" data-status="unlinked"><th scope="row"><code>Obligations.test_invalid_ref</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py#L76">test_obligations.py:76</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_obligations" data-status="linked"><th scope="row"><code>Obligations.test_publish_once</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py#L93">test_obligations.py:93</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-10">FR-10</a></td></tr>
+<tr data-module="test_obligations" data-status="linked"><th scope="row"><code>Obligations.test_receipt</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py#L44">test_obligations.py:44</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a> <a href="index.html#FR-07">FR-07</a></td></tr>
+<tr data-module="test_obligations" data-status="linked"><th scope="row"><code>Obligations.test_reconciliation</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_obligations.py#L82">test_obligations.py:82</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-07">FR-07</a> <a href="index.html#FR-10">FR-10</a></td></tr>
+<tr data-module="test_projects" data-status="linked"><th scope="row"><code>Projects.test_escape</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py#L55">test_projects.py:55</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-09">FR-09</a></td></tr>
+<tr data-module="test_projects" data-status="linked"><th scope="row"><code>Projects.test_existing</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py#L33">test_projects.py:33</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-03">FR-03</a> <a href="index.html#FR-09">FR-09</a></td></tr>
+<tr data-module="test_projects" data-status="linked"><th scope="row"><code>Projects.test_new</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py#L23">test_projects.py:23</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-09">FR-09</a></td></tr>
+<tr data-module="test_projects" data-status="linked"><th scope="row"><code>Projects.test_tracker_round_trip</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_projects.py#L61">test_projects.py:61</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-10">FR-10</a></td></tr>
+<tr data-module="test_python_provider" data-status="linked"><th scope="row"><code>PythonProvider.test_conditional_and_deferred</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py#L123">test_python_provider.py:123</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_python_provider" data-status="linked"><th scope="row"><code>PythonProvider.test_dynamic_and_nested</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py#L145">test_python_provider.py:145</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_python_provider" data-status="linked"><th scope="row"><code>PythonProvider.test_lambda_scope</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py#L201">test_python_provider.py:201</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_python_provider" data-status="linked"><th scope="row"><code>PythonProvider.test_missing_scope</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py#L195">test_python_provider.py:195</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_python_provider" data-status="linked"><th scope="row"><code>PythonProvider.test_parse_recovery</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py#L166">test_python_provider.py:166</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_python_provider" data-status="linked"><th scope="row"><code>PythonProvider.test_rebinding</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py#L95">test_python_provider.py:95</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_python_provider" data-status="linked"><th scope="row"><code>PythonProvider.test_sentinel_and_spans</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_python_provider.py#L47">test_python_provider.py:47</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_queries" data-status="linked"><th scope="row"><code>Queries.test_collection</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py#L162">test_queries.py:162</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-03">FR-03</a> <a href="index.html#FR-19">FR-19</a></td></tr>
+<tr data-module="test_queries" data-status="linked"><th scope="row"><code>Queries.test_history</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py#L81">test_queries.py:81</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-08">FR-08</a> <a href="index.html#FR-18">FR-18</a></td></tr>
+<tr data-module="test_queries" data-status="linked"><th scope="row"><code>Queries.test_scope</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py#L104">test_queries.py:104</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-18">FR-18</a></td></tr>
+<tr data-module="test_queries" data-status="linked"><th scope="row"><code>Queries.test_signature</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py#L180">test_queries.py:180</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-03">FR-03</a> <a href="index.html#FR-19">FR-19</a></td></tr>
+<tr data-module="test_queries" data-status="linked"><th scope="row"><code>Queries.test_switch</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py#L133">test_queries.py:133</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-03">FR-03</a> <a href="index.html#FR-19">FR-19</a></td></tr>
+<tr data-module="test_revalidation" data-status="linked"><th scope="row"><code>Revalidation.test_boundary</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py#L67">test_revalidation.py:67</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a> <a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_revalidation" data-status="linked"><th scope="row"><code>Revalidation.test_oracle</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py#L95">test_revalidation.py:95</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a> <a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_revalidation" data-status="linked"><th scope="row"><code>Revalidation.test_support</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py#L126">test_revalidation.py:126</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_revalidation" data-status="linked"><th scope="row"><code>Revalidation.test_switch</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py#L149">test_revalidation.py:149</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-03">FR-03</a> <a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_revalidation" data-status="linked"><th scope="row"><code>Revalidation.test_unknown</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_revalidation.py#L109">test_revalidation.py:109</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-06">FR-06</a> <a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_selfhost" data-status="linked"><th scope="row"><code>SelfHosting.test_audit</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py#L11">test_selfhost.py:11</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-26">FR-26</a></td></tr>
+<tr data-module="test_selfhost" data-status="linked"><th scope="row"><code>SelfHosting.test_coverage</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py#L49">test_selfhost.py:49</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-26">FR-26</a></td></tr>
+<tr data-module="test_selfhost" data-status="linked"><th scope="row"><code>SelfHosting.test_drill</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py#L38">test_selfhost.py:38</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-26">FR-26</a></td></tr>
+<tr data-module="test_selfhost" data-status="linked"><th scope="row"><code>SelfHosting.test_verification_links</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py#L91">test_selfhost.py:91</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-26">FR-26</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_assurance</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L301">test_semantic.py:301</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_external</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L133">test_semantic.py:133</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-02">FR-02</a> <a href="index.html#FR-17">FR-17</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_import</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L111">test_semantic.py:111</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-16">FR-16</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_lineage</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L352">test_semantic.py:352</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-01">FR-01</a> <a href="index.html#FR-17">FR-17</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_locations</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L319">test_semantic.py:319</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-18">FR-18</a> <a href="index.html#FR-19">FR-19</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_multi_region_recovery</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L387">test_semantic.py:387</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-01">FR-01</a> <a href="index.html#FR-02">FR-02</a> <a href="index.html#FR-07">FR-07</a> <a href="index.html#FR-17">FR-17</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_profile</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L68">test_semantic.py:68</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-15">FR-15</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_property_reads</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L179">test_semantic.py:179</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-19">FR-19</a> <a href="index.html#FR-23">FR-23</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_provider_relink</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L330">test_semantic.py:330</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-16">FR-16</a> <a href="index.html#FR-20">FR-20</a> <a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_public</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L248">test_semantic.py:248</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-22">FR-22</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_queries</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L169">test_semantic.py:169</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-18">FR-18</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_roundtrip</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L371">test_semantic.py:371</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-16">FR-16</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_scope_and_version</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L408">test_semantic.py:408</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-16">FR-16</a> <a href="index.html#FR-18">FR-18</a> <a href="index.html#FR-19">FR-19</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_static</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L217">test_semantic.py:217</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-21">FR-21</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_trial</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L264">test_semantic.py:264</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-24">FR-24</a></td></tr>
+<tr data-module="test_semantic" data-status="linked"><th scope="row"><code>Graph.test_warm_cold</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_semantic.py#L199">test_semantic.py:199</a></td><td><span class="linked">Linked</span></td><td><a href="index.html#FR-20">FR-20</a></td></tr>
+<tr data-module="test_workflows" data-status="unlinked"><th scope="row"><code>Workflows.test_bad_version</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_workflows.py#L54">test_workflows.py:54</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_workflows" data-status="unlinked"><th scope="row"><code>Workflows.test_dependency_chain</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_workflows.py#L27">test_workflows.py:27</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_workflows" data-status="unlinked"><th scope="row"><code>Workflows.test_duplicate</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_workflows.py#L49">test_workflows.py:49</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_workflows" data-status="unlinked"><th scope="row"><code>Workflows.test_edited_procedure</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_workflows.py#L32">test_workflows.py:32</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_workflows" data-status="unlinked"><th scope="row"><code>Workflows.test_missing_checks</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_workflows.py#L59">test_workflows.py:59</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_workflows" data-status="unlinked"><th scope="row"><code>Workflows.test_missing_requirement</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_workflows.py#L44">test_workflows.py:44</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+<tr data-module="test_workflows" data-status="unlinked"><th scope="row"><code>Workflows.test_name</code></th><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_workflows.py#L39">test_workflows.py:39</a></td><td><span class="unlinked">Unlinked</span></td><td>—</td></tr>
+</tbody></table>
+<p class="empty" hidden>No matches. Try another search or reset the filters.</p>
+</section>
+<section id="requirements">
+<div class="overview"><div><h2>Requirements</h2><p>Both direct links and passing evidence are required here. Review and lifecycle decisions are separate.</p></div>
+<div class="meter"><div class="summary"><strong>100.0%</strong> 26 of 26 supported</div>
+<div class="bar" aria-hidden="true"><div style="width:100.0%"></div></div></div></div>
+<form hidden>
+<fieldset aria-label="Coverage status">
+<button type="button" value="all">All <span>26</span></button>
+<button type="button" value="linked">Supported <span>26</span></button>
+<button type="button" value="unlinked">Gaps <span>0</span></button>
+</fieldset>
+<div class="tools"><input type="search" aria-label="Search requirements" placeholder="Search requirements or FR-03…">
+<select aria-label="Module" hidden><option value="">All modules</option></select>
+<button type="reset">Reset</button></div></form>
+<div class="summary"><output aria-live="polite">26 requirements</output>
+<a href="https://github.com/habbler/SpecMake/blob/main/documentation/self-hosting.md">How links are checked ↗</a></div>
+<table aria-label="Requirements coverage"><thead><tr><th scope="col">Requirement</th><th scope="col">Implementation</th><th scope="col">Unit tests</th><th scope="col">Evidence</th></tr></thead><tbody>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-01">FR-01</a> Identify fragments</th><td><a href="#view=functions&amp;q=FR-01">3 functions</a></td><td><a href="#view=tests&amp;q=FR-01">5 tests</a></td><td><span class="linked">passed</span><br>Review —</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-02">FR-02</a> Relocate safely</th><td><a href="#view=functions&amp;q=FR-02">3 functions</a></td><td><a href="#view=tests&amp;q=FR-02">4 tests</a></td><td><span class="linked">passed</span><br>Review —</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-03">FR-03</a> Track the actual inputs</th><td><a href="#view=functions&amp;q=FR-03">3 functions</a></td><td><a href="#view=tests&amp;q=FR-03">5 tests</a></td><td><span class="linked">passed</span><br>Review —</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-04">FR-04</a> Validate before editing</th><td><a href="#view=functions&amp;q=FR-04">2 functions</a></td><td><a href="#view=tests&amp;q=FR-04">6 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-05">FR-05</a> Manage target lifetimes</th><td><a href="#view=functions&amp;q=FR-05">4 functions</a></td><td><a href="#view=tests&amp;q=FR-05">5 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-06">FR-06</a> Verify claims</th><td><a href="#view=functions&amp;q=FR-06">6 functions</a></td><td><a href="#view=tests&amp;q=FR-06">11 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-07">FR-07</a> Recover across revisions</th><td><a href="#view=functions&amp;q=FR-07">2 functions</a></td><td><a href="#view=tests&amp;q=FR-07">8 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-08">FR-08</a> Report and review</th><td><a href="#view=functions&amp;q=FR-08">6 functions</a></td><td><a href="#view=tests&amp;q=FR-08">6 tests</a></td><td><span class="linked">passed</span><br>Review —</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-09">FR-09</a> Adopt a project without moving its sources</th><td><a href="#view=functions&amp;q=FR-09">3 functions</a></td><td><a href="#view=tests&amp;q=FR-09">3 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-10">FR-10</a> Track unresolved engineering obligations</th><td><a href="#view=functions&amp;q=FR-10">7 functions</a></td><td><a href="#view=tests&amp;q=FR-10">4 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-11">FR-11</a> Report development status</th><td><a href="#view=functions&amp;q=FR-11">6 functions</a></td><td><a href="#view=tests&amp;q=FR-11">9 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-12">FR-12</a> Verify changes across declared dependencies</th><td><a href="#view=functions&amp;q=FR-12">5 functions</a></td><td><a href="#view=tests&amp;q=FR-12">7 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-13">FR-13</a> Preserve authored content during generation</th><td><a href="#view=functions&amp;q=FR-13">2 functions</a></td><td><a href="#view=tests&amp;q=FR-13">4 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-14">FR-14</a> Install project agent workflows</th><td><a href="#view=functions&amp;q=FR-14">3 functions</a></td><td><a href="#view=tests&amp;q=FR-14">2 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-15">FR-15</a> Validate a versioned vocabulary</th><td><a href="#view=functions&amp;q=FR-15">3 functions</a></td><td><a href="#view=tests&amp;q=FR-15">1 test</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-16">FR-16</a> Keep typed assertions distinct</th><td><a href="#view=functions&amp;q=FR-16">3 functions</a></td><td><a href="#view=tests&amp;q=FR-16">4 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-17">FR-17</a> Bind external identities to regions</th><td><a href="#view=functions&amp;q=FR-17">1 function</a></td><td><a href="#view=tests&amp;q=FR-17">3 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-18">FR-18</a> Query a bounded graph</th><td><a href="#view=functions&amp;q=FR-18">4 functions</a></td><td><a href="#view=tests&amp;q=FR-18">5 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-19">FR-19</a> Declare what a dependency consumes</th><td><a href="#view=functions&amp;q=FR-19">5 functions</a></td><td><a href="#view=tests&amp;q=FR-19">6 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-20">FR-20</a> Maintain an equivalent incremental index</th><td><a href="#view=functions&amp;q=FR-20">5 functions</a></td><td><a href="#view=tests&amp;q=FR-20">7 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-21">FR-21</a> Extract Python observations</th><td><a href="#view=functions&amp;q=FR-21">6 functions</a></td><td><a href="#view=tests&amp;q=FR-21">9 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-22">FR-22</a> Inspect one revision offline</th><td><a href="#view=functions&amp;q=FR-22">1 function</a></td><td><a href="#view=tests&amp;q=FR-22">1 test</a></td><td><span class="linked">passed</span><br>Review —</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-23">FR-23</a> Revalidate and justify each cutoff</th><td><a href="#view=functions&amp;q=FR-23">7 functions</a></td><td><a href="#view=tests&amp;q=FR-23">8 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-24">FR-24</a> Bound a repair by affected claims</th><td><a href="#view=functions&amp;q=FR-24">7 functions</a></td><td><a href="#view=tests&amp;q=FR-24">9 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-25">FR-25</a> Answer questions from scoped evidence</th><td><a href="#view=functions&amp;q=FR-25">2 functions</a></td><td><a href="#view=tests&amp;q=FR-25">5 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+<tr data-status="linked"><th scope="row"><a href="index.html#FR-26">FR-26</a> Apply the engineering workflow to SpecMake</th><td><a href="#view=functions&amp;q=FR-26">2 functions</a></td><td><a href="#view=tests&amp;q=FR-26">4 tests</a></td><td><span class="linked">passed</span><br>Review current</td></tr>
+</tbody></table>
+<p class="empty" hidden>No matches. Try another search or reset the filters.</p>
+</section>
 </main>
-<footer>Source links follow the main branch. Direct links measure traceability, not test coverage or correctness.</footer>
+<footer>Source links follow the main branch. Direct links measure traceability. Passing checks establish only the cases exercised.</footer>
 <script>
-const form=document.querySelector('#filters'), query=document.querySelector('#query'), moduleSelect=document.querySelector('#module');
-const buttons=[...form.querySelectorAll('fieldset button')], rows=[...document.querySelectorAll('tbody tr')];
-const terms=rows.map(row=>[row.dataset.module+'.'+row.cells[0].textContent,row.cells[1].textContent,row.cells[3].textContent].join(' ').toLowerCase());
-let mode='all';
-function filter(write=true){
-  const needle=query.value.trim().toLowerCase();
-  let total=0;
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===mode)));
-  rows.forEach((row,i)=>{
-    row.hidden=(mode!=='all' && mode!==row.dataset.status) ||
-      (moduleSelect.value && moduleSelect.value!==row.dataset.module) || !terms[i].includes(needle);
-    if(!row.hidden) total++;
-  });
-  document.querySelector('#count').textContent=total+' of '+rows.length+' functions';
-  document.querySelector('#empty').hidden=total!==0;
-  if(write){
-    const params=new URLSearchParams();
-    if(mode!=='all') params.set('status',mode);
-    if(moduleSelect.value) params.set('module',moduleSelect.value);
-    if(query.value) params.set('q',query.value);
-    history.replaceState(null,'','#'+params.toString());
-  }
-}
+const sections=[...document.querySelectorAll('main section')];
 function restore(){
   const p=new URLSearchParams(location.hash.slice(1));
-  mode=buttons.some(b=>b.value===p.get('status'))?p.get('status'):'all';
+  const section=sections.find(s=>s.id===p.get('view'))||sections[0];
+  sections.forEach(s=>s.hidden=s!==section);
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash==='#view='+section.id) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  const form=section.querySelector('form'),query=form.querySelector('input'),moduleSelect=form.querySelector('select');
+  const buttons=[...form.querySelectorAll('fieldset button')],rows=[...section.querySelectorAll('tbody tr')];
+  const terms=rows.map(row=>[(row.dataset.module||'')+'.'+row.cells[0].textContent,...[...row.cells].slice(1).map(c=>c.textContent)].join(' ').toLowerCase());
+  let mode=buttons.some(b=>b.value===p.get('status'))?p.get('status'):'all';
   query.value=p.get('q')||'';
   moduleSelect.value=p.get('module')||'';
   if(moduleSelect.selectedIndex<0) moduleSelect.selectedIndex=0;
+  function filter(write=true){
+    const needle=query.value.trim().toLowerCase();
+    let total=0;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===mode)));
+    rows.forEach((row,i)=>{
+      row.hidden=(mode!=='all' && mode!==row.dataset.status) ||
+        (moduleSelect.value && moduleSelect.value!==row.dataset.module) || !terms[i].includes(needle);
+      if(!row.hidden) total++;
+    });
+    section.querySelector('output').textContent=total+' of '+rows.length+' '+section.id;
+    section.querySelector('.empty').hidden=total!==0;
+    if(write){
+      const params=new URLSearchParams();
+      if(section.id!=='functions') params.set('view',section.id);
+      if(mode!=='all') params.set('status',mode);
+      if(moduleSelect.value) params.set('module',moduleSelect.value);
+      if(query.value) params.set('q',query.value);
+      history.replaceState(null,'','#'+params.toString());
+    }
+  }
+  form.onsubmit=e=>e.preventDefault();
+  form.onreset=e=>{e.preventDefault();mode='all';moduleSelect.value='';query.value='';filter()};
+  buttons.forEach(b=>b.onclick=()=>{mode=b.value;filter()});
+  query.oninput=moduleSelect.onchange=()=>filter();
   filter(false);
+  form.hidden=false;
 }
-form.onsubmit=e=>e.preventDefault();
-form.onreset=e=>{e.preventDefault();mode='all';moduleSelect.value='';query.value='';filter()};
-buttons.forEach(b=>b.onclick=()=>{mode=b.value;filter()});
-query.oninput=moduleSelect.onchange=()=>filter();
 window.addEventListener('hashchange',restore);
 restore();
-form.hidden=false;
 </script>
 </body></html>

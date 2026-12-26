@@ -10,7 +10,7 @@ Read the [generated development report](documentation/status.md) for milestones,
 
 ## Updating the development report
 
-1. Edit [development.json](metadata/development.json) when scope changes. Its requirement entries contain a reviewed lifecycle stage, scope note, acceptance IDs and exact unittest IDs. Add open work under metadata/obligations and maintain [reviewed issue bindings](metadata/github.json). Each milestone declares a name, exit criterion, obligation IDs and requirement IDs.
+1. Edit [development.json](metadata/development.json) when scope changes. Its requirement entries contain a reviewed lifecycle stage, scope note and acceptance IDs. The framework uses "test_links": "semantic". Assign tests once with accepted verifies links in [semantic.json](metadata/semantic.json), as described in [self-hosting](documentation/self-hosting.md#inspect-unit-tests-and-requirements). Projects without this option retain their fourth field of explicit test IDs. Add open work under metadata/obligations and maintain [reviewed issue bindings](metadata/github.json). Each milestone declares a name, exit criterion, obligation IDs and requirement IDs.
 2. Run the following sequence from the framework root. Inspect the plan before overwriting generated outputs. Inspect the [self-hosting audit and repair drill](documentation/self-hosting.md). The first build lets recovery tests run against up-to-date files. The explicit recorder runs this framework’s tests and writes the test record. The second build projects that evidence into the reports.
 
 ```sh

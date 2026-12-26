@@ -21,7 +21,7 @@ p{margin:0;color:var(--muted);max-width:64ch}
 .meter{flex:0 0 290px;font-size:14px;color:var(--muted)}
 strong{font-size:28px;letter-spacing:-1px;color:var(--ink)}
 .bar{height:9px;border-radius:20px;overflow:hidden;background:#eccda9;margin:6px 0 9px}
-.bar div{height:100%;width:$percent%;background:var(--teal)}
+.bar div{height:100%;background:var(--teal)}
 form{align-items:stretch;flex-direction:column;gap:17px}
 fieldset{padding:0;margin:0;gap:4px;border:0;min-width:0}
 button,input,select{font:inherit;color:inherit;border:1px solid #bacbc5;border-radius:7px;background:white;padding:10px 13px}
@@ -44,7 +44,7 @@ code,td a{font:14px/1.5 ui-monospace,monospace}
 td:last-child a{font-weight:bold;white-space:nowrap}
 .linked,.unlinked{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:5px}
 .linked{color:#075c50;background:#e1f3ea}.unlinked{color:#8c4406;background:#fff0d9}
-#empty{text-align:center;padding:30px;max-width:none}
+.empty{text-align:center;padding:30px;max-width:none}
 footer{margin-top:24px;color:var(--muted);font-size:14px}
 [hidden]{display:none!important}
 @media(max-width:760px){
@@ -58,81 +58,75 @@ tr+tr{border-top:1px solid var(--line)}
 tbody th,td{border:0;padding:0}tbody th:first-child{width:auto}td:nth-child(3){grid-area:1/2}
 td:last-child{text-align:right}td a,code{font-size:13px}
 }
+main{padding-top:32px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;border-bottom:1px solid var(--line)}
+nav a{font-weight:600;padding:10px 6px;font-size:clamp(13px,3vw,16px)}
+nav a[aria-current]{color:var(--ink);border-bottom:3px solid var(--teal)}
+h2{margin:0 0 6px;font-size:25px;letter-spacing:-.03em}
+.overview{margin:24px 0}
+#requirements th:nth-child(2){width:21%}
+#requirements td:last-child{font-size:13px}
+@media(max-width:760px){#requirements tbody tr{grid-template-columns:1fr 1fr}
+#requirements tbody th{grid-column:1/-1}#requirements td:nth-child(3){grid-area:auto;text-align:right}
+#requirements td:last-child{grid-column:1/-1;text-align:left}#requirements br{display:none}
+#requirements span{margin-right:8px}}
 </style>
 </head>
 <body>
 <header><a href="index.html" class="brand"><b aria-hidden="true">⌘</b>SpecMake</a>
 <div><a href="index.html">Handbook</a><a href="https://github.com/$repo">GitHub ↗</a></div></header>
 <main>
-<div class="overview">
-<div><h1>Specification coverage</h1>
-<p>Python functions with a direct, accepted link to a requirement. An unlinked helper may still be covered through its caller.</p></div>
-<div class="meter">
-<div class="summary"><strong>$percent%</strong> $linked of $total linked</div>
-<div class="bar" aria-hidden="true"><div></div></div>
-<div>Includes methods and nested functions</div>
-</div></div>
-<form id="filters" hidden>
-<fieldset aria-label="Coverage status">
-<button type="button" value="all" aria-pressed="true">All <span>$total</span></button>
-<button type="button" value="linked" aria-pressed="false">Linked <span>$linked</span></button>
-<button type="button" value="unlinked" aria-pressed="false">Unlinked <span>$unlinked</span></button>
-</fieldset>
-<div class="tools">
-<input type="search" aria-label="Search functions, modules or requirements" placeholder="Search function, module or FR-03…" id="query">
-<select id="module" aria-label="Module"><option value="">All modules</option>$options</select>
-<button type="reset">Reset</button>
-</div>
-</form>
-<div class="summary"><output id="count" aria-live="polite">$total functions</output>
-<a href="https://github.com/$repo/blob/main/documentation/self-hosting.md">How links are checked ↗</a></div>
-<table aria-label="Functions and direct specification links">
-<thead><tr><th scope="col">Function</th><th scope="col">Source on GitHub ↗</th><th scope="col">Status</th><th scope="col">Requirements</th></tr></thead>
-<tbody>
-$rows
-</tbody>
-</table>
-<p id="empty" hidden>No matching functions. Try another search or reset the filters.</p>
+<h1>Specification coverage</h1>
+<p>Explore direct, accepted requirement links and recorded checks.</p>
+<nav aria-label="Coverage views"><a href="#view=functions">Implementation</a><a href="#view=tests">Unit tests</a><a href="#view=requirements">Requirements</a></nav>
+$sections
 </main>
-<footer>Source links follow the main branch. Direct links measure traceability, not test coverage or correctness.</footer>
+<footer>Source links follow the main branch. Direct links measure traceability. Passing checks establish only the cases exercised.</footer>
 <script>
-const form=document.querySelector('#filters'), query=document.querySelector('#query'), moduleSelect=document.querySelector('#module');
-const buttons=[...form.querySelectorAll('fieldset button')], rows=[...document.querySelectorAll('tbody tr')];
-const terms=rows.map(row=>[row.dataset.module+'.'+row.cells[0].textContent,row.cells[1].textContent,row.cells[3].textContent].join(' ').toLowerCase());
-let mode='all';
-function filter(write=true){
-  const needle=query.value.trim().toLowerCase();
-  let total=0;
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===mode)));
-  rows.forEach((row,i)=>{
-    row.hidden=(mode!=='all' && mode!==row.dataset.status) ||
-      (moduleSelect.value && moduleSelect.value!==row.dataset.module) || !terms[i].includes(needle);
-    if(!row.hidden) total++;
-  });
-  document.querySelector('#count').textContent=total+' of '+rows.length+' functions';
-  document.querySelector('#empty').hidden=total!==0;
-  if(write){
-    const params=new URLSearchParams();
-    if(mode!=='all') params.set('status',mode);
-    if(moduleSelect.value) params.set('module',moduleSelect.value);
-    if(query.value) params.set('q',query.value);
-    history.replaceState(null,'','#'+params.toString());
-  }
-}
+const sections=[...document.querySelectorAll('main section')];
 function restore(){
   const p=new URLSearchParams(location.hash.slice(1));
-  mode=buttons.some(b=>b.value===p.get('status'))?p.get('status'):'all';
+  const section=sections.find(s=>s.id===p.get('view'))||sections[0];
+  sections.forEach(s=>s.hidden=s!==section);
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash==='#view='+section.id) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  const form=section.querySelector('form'),query=form.querySelector('input'),moduleSelect=form.querySelector('select');
+  const buttons=[...form.querySelectorAll('fieldset button')],rows=[...section.querySelectorAll('tbody tr')];
+  const terms=rows.map(row=>[(row.dataset.module||'')+'.'+row.cells[0].textContent,...[...row.cells].slice(1).map(c=>c.textContent)].join(' ').toLowerCase());
+  let mode=buttons.some(b=>b.value===p.get('status'))?p.get('status'):'all';
   query.value=p.get('q')||'';
   moduleSelect.value=p.get('module')||'';
   if(moduleSelect.selectedIndex<0) moduleSelect.selectedIndex=0;
+  function filter(write=true){
+    const needle=query.value.trim().toLowerCase();
+    let total=0;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===mode)));
+    rows.forEach((row,i)=>{
+      row.hidden=(mode!=='all' && mode!==row.dataset.status) ||
+        (moduleSelect.value && moduleSelect.value!==row.dataset.module) || !terms[i].includes(needle);
+      if(!row.hidden) total++;
+    });
+    section.querySelector('output').textContent=total+' of '+rows.length+' '+section.id;
+    section.querySelector('.empty').hidden=total!==0;
+    if(write){
+      const params=new URLSearchParams();
+      if(section.id!=='functions') params.set('view',section.id);
+      if(mode!=='all') params.set('status',mode);
+      if(moduleSelect.value) params.set('module',moduleSelect.value);
+      if(query.value) params.set('q',query.value);
+      history.replaceState(null,'','#'+params.toString());
+    }
+  }
+  form.onsubmit=e=>e.preventDefault();
+  form.onreset=e=>{e.preventDefault();mode='all';moduleSelect.value='';query.value='';filter()};
+  buttons.forEach(b=>b.onclick=()=>{mode=b.value;filter()});
+  query.oninput=moduleSelect.onchange=()=>filter();
   filter(false);
+  form.hidden=false;
 }
-form.onsubmit=e=>e.preventDefault();
-form.onreset=e=>{e.preventDefault();mode='all';moduleSelect.value='';query.value='';filter()};
-buttons.forEach(b=>b.onclick=()=>{mode=b.value;filter()});
-query.oninput=moduleSelect.onchange=()=>filter();
 window.addEventListener('hashchange',restore);
 restore();
-form.hidden=false;
 </script>
 </body></html>

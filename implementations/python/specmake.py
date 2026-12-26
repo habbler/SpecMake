@@ -168,7 +168,6 @@ def plan(root):
     groups = {}
     locations = {}
     rows = index(root, texts, groups, locations)
-    assessment = development.assess(root, rows, groups)
     destinations = set()
     changes = outputs.Batch()
     previous = project.local(area, "metadata/provenance/reports.json")
@@ -177,6 +176,14 @@ def plan(root):
     receipts = {}
     targets = [(file, records.load(file)) for file in sorted(project.local(area, "targets").glob("*.json"))]
     has_coverage = any(t["format"] == "specification-coverage" for _, t in targets)
+    graph = None
+    if has_coverage or any(t["format"] == "semantic-explorer" for _, t in targets):
+        if __package__:
+            from . import semantic
+        else:
+            import semantic
+        graph = semantic.snapshot(root, rows, locations=locations, audit=has_coverage)
+    assessment = development.assess(root, rows, groups, graph=graph)
     for file, target in targets:
         name = target["output"]
         pages = target["format"] == "github-pages"
@@ -188,22 +195,16 @@ def plan(root):
         if not valid or name in destinations:
             raise ValueError(f"invalid or conflicting output {name}")
         if target["format"] == "semantic-explorer":
-            if __package__:
-                from . import semantic
-            else:
-                import semantic
-            graph = semantic.snapshot(root, rows, locations=locations)
             graph["assurance"] = semantic.observations.assurance(graph,assessment["requirements"])
             publication = semantic.vocabulary.load(project.local(root,target["manifest"]))
             data = ("\n".join(semantic.explorer.render(graph,publication))+"\n").encode()
             pages = True
         elif target["format"] == "specification-coverage":
             if __package__:
-                from . import function_coverage, semantic
+                from . import function_coverage
             else:
-                import function_coverage, semantic
-            graph = semantic.snapshot(root, rows, locations=locations, audit=True)
-            data = function_coverage.render(root, graph, rows, target)
+                import function_coverage
+            data = function_coverage.render(root, graph, target, assessment)
             pages = True
         elif pages:
             section = development.report(assessment, html=True) if (area / "metadata/development.json").exists() else ""

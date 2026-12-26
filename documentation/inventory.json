@@ -275,7 +275,7 @@
       "FR-26",
       "RULE-04"
     ],
-    "digest": "bbe8cb853e1e2ae549ff2dd294e7d74a50f807ccbb358b2f3244646128654893",
+    "digest": "39a563e21fbbe6cb28f68a0c0f6a4ad5fa0165fca821c0c7f65b339ed4edbe45",
     "id": "AC-27",
     "path": "tests/abstract/coverage.md",
     "title": "Specification coverage"
@@ -598,7 +598,7 @@
       "ADR-02",
       "FR-26"
     ],
-    "digest": "589f38daf850e0bd46243cbac469fe82646c83e709db3f6b9f2efdbd997dd4a0",
+    "digest": "2359cebfc6c7778368f8678a9495302397a3d5e23604263a99be3486e9cfd23e",
     "id": "ADR-30",
     "path": "architecture/decisions/self-hosting.md",
     "title": "Exercise the current engine before considering replacement"
@@ -1208,7 +1208,7 @@
       "FR-17",
       "FR-24"
     ],
-    "digest": "9d1135c64015d3e53f727278fd96727a125fe9cf3bd5aa5cdf63872e7d14c5a2",
+    "digest": "cbb9048cf512860d48f749727f34d68b4567c46977a6746b47f4d261ab1bdbb2",
     "id": "FR-26",
     "path": "specifications/functional/self-hosting.md",
     "title": "Apply the engineering workflow to SpecMake"

@@ -12,9 +12,9 @@
       ],
       "region": [
         "def review_state(decision, token):",
-        "def assess(root, rows, groups, checks=None):"
+        "def assess(root, rows, groups, checks=None, *, graph=None):"
       ],
-      "sha256": "97c42a2367f963dfbec447520181bee0c182c0d1e83c35d7b4e8def3eddbbadb",
+      "sha256": "92f45698ae1deed65e2686c93bf3909bf12b7547fe610339b26b98c4eb4f43c2",
       "subjects": [
         "AC-04",
         "AC-21",

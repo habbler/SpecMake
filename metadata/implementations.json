@@ -9,7 +9,7 @@
       "owners": ["python"],
       "axes": ["language", "architecture"],
       "validators": ["core"],
-      "region": ["def review_state(decision, token):", "def assess(root, rows, groups, checks=None):"]
+      "region": ["def review_state(decision, token):", "def assess(root, rows, groups, checks=None, *, graph=None):"]
     }
   }
 }
