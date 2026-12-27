@@ -1,16 +1,16 @@
 # SpecMake development status
 
-44 requirements · 2 implemented, 6 in progress, 7 proposed, 29 verified
+44 requirements · 3 implemented, 6 in progress, 6 proposed, 29 verified
 
 7 open · 6 blocked · 0 stale · 21 resolved obligations
 
-Test record passed · 163 passing tests on current inputs
+Test record passed · 177 passing tests on current inputs
 
 Validator bindings · passed
 
 Validator core · passed
 
-37 of 44 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+38 of 44 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -91,7 +91,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-35](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) Detect possible relevance omissions | verified | Compare ownership, dependencies, processes, interfaces, text and history. | OBL-25 |
 | [FR-36](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) Review and invalidate relevance decisions | verified | Invalidate decisions when evidence changes. | OBL-26 |
 | [FR-37](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) Enforce relevance review before commit | verified | Compare staged and CI decisions against the same base. | OBL-27 |
-| [FR-38](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Query ontology definitions as knowledge | proposed | Project definitions as stable typed facts without duplicate authority. | OBL-28 |
+| [FR-38](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Query ontology definitions as knowledge | implemented | Project definitions as stable typed facts without duplicate authority. | OBL-28 |
 | [FR-39](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Integrate the system model and relevance | proposed | Unify architecture and generalized relevance with legacy parity. | OBL-29 |
 | [FR-40](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Discover typed capabilities and compose plans | proposed | Discover typed capabilities and plan without granting effects. | OBL-30 |
 | [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Evaluate declared inference and constraint rules | proposed | Evaluate finite scoped rules with witnesses and explicit unknowns. | OBL-31 |
@@ -190,7 +190,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-35](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) | [AC-36](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-review.md) | passed | current | [test_framework_omissions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) [test_independent_signals](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) [test_recorded_history](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) |
 | [FR-36](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) | [AC-37](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-review.md) | passed | current | [test_disposition_freshness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) |
 | [FR-37](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) | [AC-38](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-review.md) | passed | current | [test_incremental_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) |
-| [FR-38](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-39](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | unmapped | — | — |
+| [FR-38](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-39](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | — | [test_assertion_identity_does_not_collide_with_ordinary_node](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_authority_boundary_instances_cannot_modify_registry](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_claim_revalidation_with_projected_definitions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_collection_scopes_preserve_legacy_members](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_every_schema_recheck_has_schema_traversal_witness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_historical_profile_interpretation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_invalid_candidate_preserves_prior_generation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_partial_snapshot_gaps_preserved_in_schema_inspection](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_reorder_invariance](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_roundtrip_and_query_interface](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_schema_aware_queries_and_invalidation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_targeted_invalidation_on_endpoint_change](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_tracked_reads_and_generalized_schema_recheck_property](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) [test_unsupported_builtin_role_rejected_preserving_prior_generation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_reflective_registry.py) |
 | [FR-39](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-40](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | unmapped | — | — |
 | [FR-40](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-41](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | unmapped | — | — |
 | [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-42](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | unmapped | — | — |

@@ -402,7 +402,7 @@
     "depends": [
       "FM-22"
     ],
-    "digest": "d30d975207cc49d41aab5fc7aaae0e8ab047bb1e67062e37517ee9ae952b25bc",
+    "digest": "ed581f42ff3c80edc44e362acbb73809bc0ab717d9cab87f12aac612eb9b771d",
     "id": "AC-39",
     "path": "tests/abstract/reflective-ontology.md",
     "title": "Inspect the vocabulary without duplicating it"
@@ -1421,7 +1421,7 @@
     "depends": [
       "FR-38"
     ],
-    "digest": "0e89a92930c0842eb7f24062a104450e43bfb964dacb6b4f6fe6372b489b75d9",
+    "digest": "cb17c599ffa95d412576a2356be65d593c95c1e45ec5f85eec438a7a4f4f2e51",
     "id": "FM-22",
     "path": "specifications/formal/reflective-ontology.md",
     "title": "Reflective registry projection"

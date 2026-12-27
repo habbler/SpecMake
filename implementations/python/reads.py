@@ -29,10 +29,11 @@ def dependencies(expr: t.Record, schema: t.Record) -> set[str]:
         scope = expr["members"]
         check(
             isinstance(scope, dict)
-            and set(scope) <= {"kind", "path"}
+            and set(scope) <= {"kind", "path", "scope"}
             and name(scope.get("kind"))
             and scope["kind"] in schema["parents"]
-            and isinstance(scope.get("path", "*"), str),
+            and isinstance(scope.get("path", "*"), str)
+            and scope.get("scope", "instances") in ("instances", "definitions", "all"),
             "invalid membership selector",
         )
     elif not (
@@ -48,7 +49,9 @@ def evaluate(config: t.Record, graph: t.Record, schema: t.Record) -> dict[str, t
     check(
         isinstance(queries, dict) and isinstance(env, dict), "reads and environment must be objects"
     )
-    nodes = graph["nodes"]
+    reg_nodes = vocabulary.registry_nodes(graph)
+    instance_nodes: t.Records = graph["nodes"]
+    nodes, _ = vocabulary.view(graph)
     schedule = {}
     for key, definition in queries.items():
         check(
@@ -108,14 +111,23 @@ def evaluate(config: t.Record, graph: t.Record, schema: t.Record) -> dict[str, t
             elif "members" in expr:
                 scope = expr["members"]
                 kind = scope["kind"]
-                if kind not in by_kind:
-                    by_kind[kind] = [
+                member_scope = scope.get("scope", "instances")
+                cache_key = (member_scope, kind)
+                if cache_key not in by_kind:
+                    pool = (
+                        instance_nodes
+                        if member_scope == "instances"
+                        else reg_nodes
+                        if member_scope == "definitions"
+                        else nodes
+                    )
+                    by_kind[cache_key] = [
                         (k, n)
-                        for k, n in nodes.items()
+                        for k, n in pool.items()
                         if vocabulary.subtype(schema, n["kind"], kind)
                         and n.get("resolution") != "retired"
                     ]
-                candidates = by_kind[kind]
+                candidates = by_kind[cache_key]
                 result = sorted(
                     k
                     for k, n in candidates
@@ -126,7 +138,8 @@ def evaluate(config: t.Record, graph: t.Record, schema: t.Record) -> dict[str, t
                 ):
                     unknown = "incomplete collection"
             else:
-                node = nodes.get(expr.get("node", expr.get("exists")))
+                target_key = expr.get("node", expr.get("exists"))
+                node = nodes.get(target_key) if isinstance(target_key, str) else None
                 if "exists" in expr and not node and not graph["diagnostics"]:
                     result = False
                 elif node is None or node.get("resolution", "resolved") != "resolved":

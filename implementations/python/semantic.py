@@ -98,6 +98,10 @@ def import_nodes(root: t.Path, rows: t.Rows, declarations: t.Records) -> t.Recor
     }
     for key, desc in declarations.items():
         check(
+            not key.startswith("ontology:"),
+            f"nodes.{key}: ontology: is reserved for registry definitions",
+        )
+        check(
             isinstance(desc, dict)
             and not set(desc) - {"kind", "regions", "title", "properties", "retired"},
             f"nodes.{key}: invalid declaration",
@@ -129,6 +133,14 @@ def import_nodes(root: t.Path, rows: t.Rows, declarations: t.Records) -> t.Recor
     return nodes
 
 
+def all_nodes(graph: t.Record, *, include_schema: bool = False) -> t.Records:
+    return vocabulary.view(graph, include_schema=include_schema)[0]
+
+
+def all_edges(graph: t.Record, *, include_schema: bool = False) -> t.Records:
+    return vocabulary.view(graph, include_schema=include_schema)[1]
+
+
 def build(
     root: t.Path,
     rows: t.Rows,
@@ -137,12 +149,21 @@ def build(
     schema: t.Record,
     memo: incremental.Memo | None = None,
     unmatched: t.Iterable[str] = (),
+    extension_path: str = "metadata/semantic.json",
+    base_spec: t.Record | None = None,
+    profile_meta: t.Record | None = None,
 ) -> t.Record:
     declarations = data.get("nodes", {})
     nodes = (
         incremental.declared(root, rows, declarations, import_nodes, memo)
         if memo
         else import_nodes(root, rows, declarations)
+    )
+    registry = vocabulary.project(
+        schema,
+        base_spec=base_spec,
+        profile_meta=profile_meta,
+        extension_path=extension_path,
     )
     diagnostics = [f"no Python files matched {pattern}" for pattern in unmatched]
     coverage: t.Record = {}
@@ -151,6 +172,8 @@ def build(
     for e in data.get("edges", []):
         if isinstance(e, dict) and str(e.get("id", "")).startswith("legacy:"):
             raise ValueError("legacy: is reserved for imported edges")
+        if isinstance(e, dict) and str(e.get("id", "")).startswith("ontology:"):
+            raise ValueError("ontology: is reserved for registry edges")
     # Retain a prior disposition only for the identical provider observation.
     decided = {e["id"]: e for e in edges if isinstance(e, dict) and isinstance(e.get("id"), str)}
     for call in suggestions:
@@ -167,7 +190,7 @@ def build(
         coverage[call["basis"]["locator"]["path"]]["edges"].append(call["id"])
     for report in coverage.values():
         report["edges"].sort()
-    gaps = vocabulary.validate(schema, nodes, edges)
+    gaps = vocabulary.validate(schema, {**registry["nodes"], **nodes}, edges)
     # A provider observation cannot authorize a different revision or target.
     for e in data.get("edges", []):
         if (
@@ -183,6 +206,7 @@ def build(
     graph: t.Record = dict(
         version=VERSION,
         vocabulary=digest(schema),
+        registry=registry,
         nodes=nodes,
         edges={e["id"]: e for e in sorted(edges, key=lambda e: e["id"])},
         gaps=gaps,
@@ -246,6 +270,7 @@ def snapshot(
     audit: bool = False,
     locations: t.Records | None = None,
     stats: dict[str, int] | None = None,
+    historical: bool = False,
 ) -> t.Record:
     """Publish facts, nodes and edges in one transaction. Never trust a cached edge."""
     if stats is None:
@@ -255,14 +280,18 @@ def snapshot(
         rows = [dict(row, location=locations[row["id"]]) for row in rows]
     _, area = project.config(root)
     data = read_config(area)
-    schema = vocabulary.registry(data.get("vocabulary"))
+    base_spec, profile_meta = vocabulary.resolve_profile(root, historical=historical)
+    schema = vocabulary.registry(data.get("vocabulary"), base_spec=base_spec)
+    extension_path = project.local(area, "metadata/semantic.json").relative_to(root).as_posix()
     path = project.local(area, ".build/semantic.sqlite")
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path)
     try:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS meta (id TEXT PRIMARY KEY,value TEXT)")
-        version = digest(["projection-2", VERSION, python_facts.VERSION, schema, KINDS])
+        version = digest(
+            ["projection-5", VERSION, python_facts.VERSION, schema, KINDS, extension_path, profile_meta]
+        )
         reset = cold or db.execute("SELECT value FROM meta WHERE id='version'").fetchone() != (
             version,
         )
@@ -292,7 +321,18 @@ def snapshot(
                     clean[rel] = python_facts.extract(rel, raw)
             if not matched:
                 unmatched.append(pattern)
-        result = build(root, rows, data, files, schema, memo, unmatched)
+        result = build(
+            root,
+            rows,
+            data,
+            files,
+            schema,
+            memo,
+            unmatched,
+            extension_path=extension_path,
+            base_spec=base_spec,
+            profile_meta=profile_meta,
+        )
         memo.finish()
         db.executemany(
             "INSERT OR REPLACE INTO meta VALUES (?,?)",
@@ -312,7 +352,19 @@ def snapshot(
         if audit:
             check(
                 canonical(result)
-                == canonical(build(root, rows, data, clean, schema, unmatched=unmatched)),
+                == canonical(
+                    build(
+                        root,
+                        rows,
+                        data,
+                        clean,
+                        schema,
+                        unmatched=unmatched,
+                        extension_path=extension_path,
+                        base_spec=base_spec,
+                        profile_meta=profile_meta,
+                    )
+                ),
                 "warm and cold graph differ, retry with --cold",
             )
         if result["generation"] == "partial":
@@ -340,16 +392,18 @@ def query(
     relations: t.Iterable[str] = (),
     standing: str = "accepted",
     target: str | None = None,
+    include_schema: bool = False,
 ) -> t.Record:
-    check(key in graph["nodes"], f"unknown identity {key}")
+    nodes, edges = vocabulary.view(graph, include_schema=include_schema)
+    check(key in nodes, f"unknown identity {key}")
     check(depth is None or depth >= 0, "negative depth")
     adjacency = defaultdict(list)
-    incomplete = {g["edge"] for g in graph["gaps"]}
+    incomplete = vocabulary.incomplete_edges(graph, nodes, edges)
     reasons = set(graph["diagnostics"])
-    if graph["nodes"][key].get("resolution", "resolved") in ("missing", "conflicting", "ambiguous"):
+    if nodes[key].get("resolution", "resolved") in ("missing", "conflicting", "ambiguous"):
         reasons.add("unresolved seed")
     excluded = defaultdict(list)
-    for eid, e in sorted(graph["edges"].items()):
+    for eid, e in sorted(edges.items()):
         start = e["target" if reverse else "source"]
 
         def omit(reason: str) -> None:
@@ -380,17 +434,22 @@ def query(
         node = queue.popleft()
         for edge, other in adjacency[node]:
             if edge in incomplete:
-                reasons.add(f"unresolved edge {edge}")
+                reasons.add(incomplete[edge])
             elif other not in paths:
                 if depth is not None and len(paths[node]) >= depth:
                     reasons.add("depth limit")
                 else:
                     paths[other] = paths[node] + [edge]
                     queue.append(other)
+    for reached_id in paths:
+        ureason = nodes[reached_id].get("properties", {}).get("unknown_reason@1")
+        if isinstance(ureason, str):
+            reasons.add(ureason)
     return dict(
         excluded={k: excluded[k] for k in paths if excluded[k]},
         witnesses={
-            eid: witness(graph, eid) for eid in sorted({i for path in paths.values() for i in path})
+            eid: witness(graph, eid, include_schema=include_schema, view_data=(nodes, edges))
+            for eid in sorted({i for path in paths.values() for i in path})
         },
         seed=key,
         paths=paths,
@@ -404,11 +463,20 @@ def query(
     )
 
 
-def witness(graph: t.Record, eid: str) -> t.Record:
-    edge = graph["edges"][eid]
+def witness(
+    graph: t.Record,
+    eid: str,
+    *,
+    include_schema: bool = False,
+    view_data: tuple[t.Records, t.Records] | None = None,
+) -> t.Record:
+    nodes, edges = (
+        view_data if view_data is not None else vocabulary.view(graph, include_schema=include_schema)
+    )
+    edge = edges[eid]
     return dict(
         edge,
-        observation=observations.projection(graph["nodes"].get(edge["target"]), edge["property"]),
+        observation=observations.projection(nodes.get(edge["target"]), edge["property"]),
     )
 
 
@@ -431,7 +499,9 @@ def collect(
     action: str,
 ) -> tuple[t.Record, t.Record, t.Records]:
     _, area = project.config(root)
-    schema = vocabulary.registry(read_config(area).get("vocabulary"))
+    historical = ref != "worktree"
+    base_spec, _ = vocabulary.resolve_profile(root, historical=historical)
+    schema = vocabulary.registry(read_config(area).get("vocabulary"), base_spec=base_spec)
     if action == "schema":
         return {}, schema, {}
     locations: t.Records = {}
@@ -439,7 +509,15 @@ def collect(
     texts: t.Strings | None = {} if action == "find" else None
     rows = index(root, locations=locations, interventions=groups, texts=texts)
     stats: dict[str, int] = {}
-    graph = snapshot(root, rows, cold=args.cold, audit=args.audit, locations=locations, stats=stats)
+    graph = snapshot(
+        root,
+        rows,
+        cold=args.cold,
+        audit=args.audit,
+        locations=locations,
+        stats=stats,
+        historical=historical,
+    )
     if getattr(args, "stats", False):
         print(
             canonical(dict(revision=ref, generation=graph["generation"], **stats)), file=sys.stderr
@@ -471,6 +549,11 @@ def run(root: t.Path, index: t.Index, args: t.Namespace) -> None:
         "--limit requires find or brief and a positive count",
     )
     tracing = action in ("impact", "explain", "why", "brief")
+    include_schema = bool(getattr(args, "schema", False))
+    check(
+        not include_schema or tracing,
+        "--schema requires impact, explain, why or brief",
+    )
     check(
         tracing or (not args.relation and args.depth is None and args.standing == "accepted"),
         "relation, depth and standing filters require impact, explain, why or brief",
@@ -500,6 +583,7 @@ def run(root: t.Path, index: t.Index, args: t.Namespace) -> None:
             standing=args.standing,
             target=args.target,
             limit=args.limit or 20,
+            include_schema=include_schema,
         )
     elif action == "python":
         check("python" in graph, "configure python paths in metadata/semantic.json")
@@ -545,10 +629,12 @@ def run(root: t.Path, index: t.Index, args: t.Namespace) -> None:
         print(json.dumps(pairs, ensure_ascii=False, sort_keys=True, indent=2))
         return
     elif action == "show":
-        check(key in graph["nodes"], f"unknown identity {key}")
+        nodes = all_nodes(graph)
+        edges = all_edges(graph)
+        check(key in nodes, f"unknown identity {key}")
         result = dict(
-            node=graph["nodes"][key],
-            edges=[e for e in graph["edges"].values() if key in (e["source"], e["target"])],
+            node=nodes[key],
+            edges=[e for e in edges.values() if key in (e["source"], e["target"])],
         )
     elif action in ("impact", "explain", "why"):
         check(set(args.relation) <= schema["relations"].keys(), "unknown relation")
@@ -560,10 +646,11 @@ def run(root: t.Path, index: t.Index, args: t.Namespace) -> None:
             relations=args.relation,
             target=args.target,
             standing=args.standing,
+            include_schema=include_schema,
         )
         if action == "why":
             dest = args.destination
-            check(dest in graph["nodes"], f"unknown destination {dest}")
+            check(dest in all_nodes(graph, include_schema=include_schema), f"unknown destination {dest}")
             path = result["paths"].get(dest)
             result.update(
                 destination=dest,

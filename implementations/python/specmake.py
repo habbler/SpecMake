@@ -312,6 +312,7 @@ def main() -> int:
     graph_parser.add_argument("--cold", action="store_true")
     graph_parser.add_argument("--stats", action="store_true", help="print projection reuse counts on stderr")
     graph_parser.add_argument("--audit", action="store_true")
+    graph_parser.add_argument("--schema", action="store_true", help="include derived schema dependency links")
     anchor = commands.add_parser("anchor", help="preview a UTF-8 byte-range anchor")
     anchor.add_argument("path")
     anchor.add_argument("start", type=int)

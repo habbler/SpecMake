@@ -6,9 +6,11 @@ from collections import Counter
 
 if __package__:
     from . import contracts as t
+    from . import vocabulary
     from .vocabulary import check
 else:
     import contracts as t
+    import vocabulary
     from vocabulary import check
 
 
@@ -16,18 +18,23 @@ def describe(node: t.Record) -> t.Record:
     item: t.Record = {k: node[k] for k in ("kind", "title", "resolution") if k in node}
     locations = [node.get("location")] + [r.get("selected") for r in node.get("regions", [])]
     item["locations"] = [
-        {k: loc[k] for k in ("path", "line", "start", "end") if k in loc}
+        {k: loc[k] for k in ("path", "line", "start", "end", "pointer") if k in loc}
         for loc in locations
         if loc
     ]
     return item
 
 
+def _nodes(graph: t.Record, *, include_schema: bool = False) -> t.Records:
+    return vocabulary.view(graph, include_schema=include_schema)[0]
+
+
 def find(graph: t.Record, words: str, limit: int) -> t.Record:
     check(words and words.strip(), "supply an ID or title fragment")
     term = words.casefold().strip()
+    nodes = _nodes(graph)
     hits = []
-    for key, node in graph["nodes"].items():
+    for key, node in nodes.items():
         fields = [
             ("exact ID", key if key.casefold() == term else ""),
             ("ID", key),
@@ -41,9 +48,7 @@ def find(graph: t.Record, words: str, limit: int) -> t.Record:
                 break
     hits.sort()
     return dict(
-        matches={
-            k: dict(describe(graph["nodes"][k]), matched=field) for _, k, field in hits[:limit]
-        },
+        matches={k: dict(describe(nodes[k]), matched=field) for _, k, field in hits[:limit]},
         omitted=max(0, len(hits) - limit),
         generation=graph["generation"],
         diagnostics=len(graph["diagnostics"]),
@@ -61,6 +66,7 @@ def summarize(
     standing: str,
     target: str | None,
     limit: int,
+    include_schema: bool = False,
 ) -> t.Record:
     depth = 1 if depth is None else depth
     visible = {key}
@@ -76,6 +82,7 @@ def summarize(
             relations=relations,
             standing=standing,
             target=target,
+            include_schema=include_schema,
         )
         paths = trace["paths"]
         # A breadth-first prefix includes every intermediate vertex of a retained path.
@@ -98,7 +105,8 @@ def summarize(
                 }
                 witnesses[eid]["scope"] = e["context"].get("target", "*")
     evidence = graph["brief_evidence"]
-    nodes = {k: describe(graph["nodes"][k]) for k in sorted(visible)}
+    all_graph_nodes = _nodes(graph, include_schema=include_schema)
+    nodes = {k: describe(all_graph_nodes[k]) for k in sorted(visible)}
     for k, item in nodes.items():
         req = evidence["requirements"].get(k)
         if req:

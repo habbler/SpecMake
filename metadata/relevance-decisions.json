@@ -280,7 +280,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "bffd93053bbed8637929c2c5c08bfd9ef61fac71b2d201513e2cd972bb6241c8",
+    "fingerprint": "3f1e9f7f9b6b7b512e6a6b69a64b7f3c8530216c096b9b0074c04566278ca4b4",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -300,7 +300,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "a758239be37e21999f2d8ed7cfb931f33ec08308db1fb64ae60e98370952865e",
+    "fingerprint": "25b26224e5e9d49801405bd5c1153bc279f07252bffdfb61d7580a6203174a70",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -320,7 +320,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "e561aad08b7bd83a6295c43c82a85a50155d4e0fa6ea96fc73cde64e9f710e7e",
+    "fingerprint": "0e044d4c5d102a8038578d8c3e87f57126584fa0ebfb492f9cc98b53e12ec7cf",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -355,7 +355,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "6a96a1911c966a12793c5e1ddc0812c2a62e063afe0f7683878a00cdf9e2dcb5",
+    "fingerprint": "91ef7fa9ff16a8084695be296a776476f7c015bcfb3097cb1a7d14568bc5a7f0",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -375,7 +375,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "d9ea0975503a791929e63d356b60ae17b5fc8f074029a18583f920ff592ba1cd",
+    "fingerprint": "6ac30fc772bbd68d1fe99d7b501bba35121ae7b7ae2ec73ba556b5e1feea0311",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -412,6 +412,16 @@
   "FR-38:dependency:FR-18": {
     "fingerprint": "335ab2f58fc3cf4c068ccbb8073ea739fb3da5a6a335de10b75c6995d5c73e32",
     "reason": "Reflective definitions use the existing scoped query interface; ordinary instance queries need not alter the registry projection.",
+    "state": "intentional"
+  },
+  "FR-38:implements:Validators": {
+    "fingerprint": "993490877c9ac3987d2bac3cfb10bfd6515b28540c592ebbe44b55c234718ed5",
+    "reason": "Claim binding consumes the resolved profile and shared read-only node view. Validator planning and cutoff policy belong to FR-23, while registry projection belongs to Vocabulary and Graph.",
+    "state": "intentional"
+  },
+  "FR-38:implements:Workspace": {
+    "fingerprint": "586d6fa0d8c737503a333a1c0486d14a729fbc1be26a58dd27aac6dddfc7b7cd",
+    "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
   "FR-39:dependency:FR-30": {
