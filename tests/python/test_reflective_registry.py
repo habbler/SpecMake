@@ -1,10 +1,13 @@
 """Independent acceptance tests for FR-38 / FM-22 / AC-39 reflective registry."""
 
 import contextlib
+import copy
 import io
 import json
 from pathlib import Path
+import shutil
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -88,11 +91,35 @@ class ReflectiveRegistry(unittest.TestCase):
         self.assertEqual(reg["ontology"], "specmake")
         self.assertEqual(reg["version"], "1")
         self.assertTrue(reg["digest"])
+        self.assertEqual(reg["profile"]["origin"], "installed")
+        self.assertFalse(reg["profile"]["reinterpreted"])
+        self.assertTrue(reg["profile"]["digest"])
+        self.assertTrue(reg["profile"]["interpreter"])
 
         # Independent parse of the authoritative profile plus extension.
         base = json.loads(vocabulary.PROFILE.read_text("utf8"))
         expected_parents = dict(base["parents"], **self.data["vocabulary"]["parents"])
         expected_relations = dict(base["relations"], **self.data["vocabulary"]["relations"])
+
+        # Independent edge derivation for every parent and ordered endpoint link.
+        expected_links = {}
+        for k, parent in expected_parents.items():
+            if parent is not None:
+                expected_links[f"ontology:parent:{k}"] = (
+                    vocabulary.kind_id(k),
+                    vocabulary.kind_id(parent),
+                )
+        for r, sig in expected_relations.items():
+            expected_links[f"ontology:source:{r}"] = (
+                vocabulary.relation_id(r),
+                vocabulary.kind_id(sig["source"]),
+            )
+            expected_links[f"ontology:target:{r}"] = (
+                vocabulary.relation_id(r),
+                vocabulary.kind_id(sig["target"]),
+            )
+        actual_links = {eid: (e["source"], e["target"]) for eid, e in reg["edges"].items()}
+        self.assertEqual(actual_links, expected_links)
 
         # Decode round-trip: decode(R(S)) == normalize(S).
         schema = vocabulary.registry(self.data["vocabulary"])
@@ -101,7 +128,15 @@ class ReflectiveRegistry(unittest.TestCase):
         self.assertEqual(decoded["parents"], expected_parents)
         self.assertEqual(decoded["relations"], expected_relations)
 
-        # Inspect every projected kind and relation through ordinary graph queries.
+        # Mutation: swapping two distinct endpoint links while keeping definition@1 intact must fail.
+        mutated = copy.deepcopy(reg)
+        src_edge = mutated["edges"]["ontology:source:money.denominated_in"]
+        tgt_edge = mutated["edges"]["ontology:target:money.denominated_in"]
+        src_edge["target"], tgt_edge["target"] = tgt_edge["target"], src_edge["target"]
+        with self.assertRaisesRegex(ValueError, "endpoint link"):
+            vocabulary.decode(mutated)
+
+        # Inspect projected kinds and relations through ordinary graph queries.
         currency_id = vocabulary.kind_id("money.Currency")
         rel_id = vocabulary.relation_id("money.denominated_in")
         shown_kind = self.cli("graph", "show", currency_id)
@@ -202,6 +237,7 @@ class ReflectiveRegistry(unittest.TestCase):
         self.assertEqual(first, second)
 
     def test_targeted_invalidation_on_endpoint_change(self):
+        self.data["vocabulary"]["parents"]["money.Stablecoin"] = "money.Currency"
         self.data["vocabulary"]["relations"]["money.approved_by"] = {
             "source": "Artifact",
             "target": "Decision",
@@ -209,9 +245,12 @@ class ReflectiveRegistry(unittest.TestCase):
         }
         self.data["nodes"].update(
             {
-                "Affected": {"kind": "Artifact", "title": "Affected consumer"},
+                "ReadConsumer": {"kind": "Artifact", "title": "Tracked read consumer"},
+                "EdgeConsumer": {"kind": "Artifact", "title": "Explicit edge consumer"},
+                "RoleReader": {"kind": "Artifact", "title": "Role-only consumer"},
                 "Unrelated": {"kind": "Artifact", "title": "Unrelated consumer"},
                 "ADR-01": {"kind": "Decision", "title": "Approval"},
+                "USDC": {"kind": "money.Stablecoin", "title": "USD Coin"},
             }
         )
         rel_changed = vocabulary.relation_id("money.denominated_in")
@@ -219,13 +258,14 @@ class ReflectiveRegistry(unittest.TestCase):
         self.data["edges"].extend(
             [
                 edge("kept-rel", "Unrelated", "ADR-01", "money.approved_by", "title@1"),
-                edge("reads-changed-rel", "Affected", rel_changed, "depends_on", "endpoints@1"),
+                edge("reads-changed-rel", "EdgeConsumer", rel_changed, "depends_on", "endpoints@1"),
+                edge("reads-role-only", "RoleReader", rel_changed, "depends_on", "role@1"),
                 edge("reads-kept-rel", "Unrelated", rel_kept, "depends_on", "endpoints@1"),
             ]
         )
         self.data["reads"] = {
             "affected_read": {
-                "consumer": "Affected",
+                "consumer": "ReadConsumer",
                 "target": "*",
                 "version": "1",
                 "select": {"node": rel_changed, "property": "target_type@1"},
@@ -244,17 +284,43 @@ class ReflectiveRegistry(unittest.TestCase):
             },
         }
         before = self.snapshot(audit=True)
-        # Change only money.denominated_in's target type from money.Currency to Constraint.
-        self.data["vocabulary"]["relations"]["money.denominated_in"]["target"] = "Constraint"
-        after = self.snapshot(audit=True)
-        schema_after = vocabulary.registry(self.data["vocabulary"])
-        plan = observations.compare(before, after, schema_after)
 
+        # 1. Endpoint type change: ReadConsumer, EdgeConsumer, FR-01 affected; Unrelated and RoleReader untouched.
+        self.data["vocabulary"]["relations"]["money.denominated_in"]["target"] = "Constraint"
+        after_endpoint = self.snapshot(audit=True)
+        plan = observations.compare(
+            before, after_endpoint, vocabulary.registry(self.data["vocabulary"])
+        )
         self.assertIn(rel_changed, plan["changed"])
-        self.assertIn("Affected", plan["recheck"])
+        self.assertIn("ReadConsumer", plan["recheck"])
+        self.assertIn("EdgeConsumer", plan["recheck"])
         self.assertIn("FR-01", plan["recheck"])
+        self.assertNotIn("RoleReader", plan["recheck"])
         self.assertNotIn("Unrelated", plan["recheck"])
         self.assertFalse(plan["wider_check_required"])
+
+        # 2. Relation role change: RoleReader and FR-01 affected; Unrelated untouched.
+        self.data["vocabulary"]["relations"]["money.denominated_in"]["role"] = "read"
+        after_role = self.snapshot(audit=True)
+        role_plan = observations.compare(
+            after_endpoint, after_role, vocabulary.registry(self.data["vocabulary"])
+        )
+        self.assertIn("RoleReader", role_plan["recheck"])
+        self.assertIn("FR-01", role_plan["recheck"])
+        self.assertNotIn("Unrelated", role_plan["recheck"])
+
+        # 3. Ancestor kind change: changing money.Currency parent affects assertion using its subtype.
+        self.data["edges"].append(edge("uses-usdc", "FR-01", "USDC", "depends_on", "title@1"))
+        before_ancestor = self.snapshot(audit=True)
+        self.data["vocabulary"]["relations"]["money.denominated_in"]["target"] = "Entity"
+        self.data["vocabulary"]["parents"]["money.Currency"] = "Entity"
+        after_ancestor = self.snapshot(audit=True)
+        anc_plan = observations.compare(
+            before_ancestor, after_ancestor, vocabulary.registry(self.data["vocabulary"])
+        )
+        self.assertIn("FR-01", anc_plan["recheck"])
+        self.assertTrue(any(item["edge"] == "uses-usdc" for item in anc_plan["recheck"]["FR-01"]))
+        self.assertNotIn("Unrelated", anc_plan["recheck"])
 
     def test_invalid_candidate_preserves_prior_generation(self):
         valid = self.snapshot(audit=True)
@@ -263,7 +329,6 @@ class ReflectiveRegistry(unittest.TestCase):
             nodes_before = dict(db.execute("SELECT id, value FROM nodes"))
             edges_before = dict(db.execute("SELECT id, value FROM edges"))
 
-        # Duplicate kind and inheritance cycle must both fail without replacing prior generation.
         for bad_parents in (
             {"Entity": "Constraint"},
             {"money.A": "money.B", "money.B": "money.A"},
@@ -276,13 +341,11 @@ class ReflectiveRegistry(unittest.TestCase):
                 self.assertEqual(dict(db.execute("SELECT id, value FROM nodes")), nodes_before)
                 self.assertEqual(dict(db.execute("SELECT id, value FROM edges")), edges_before)
 
-        # Restoring valid schema reproduces the exact valid snapshot.
         self.data["vocabulary"]["parents"] = {"money.Currency": "Constraint"}
         self.assertEqual(self.snapshot(audit=True), valid)
 
     def test_authority_boundary_instances_cannot_modify_registry(self):
         valid = self.snapshot()
-        # Ordinary instance attempting to shadow a registry ID is rejected.
         self.data["nodes"][vocabulary.kind_id("money.Currency")] = {
             "kind": "EntityKind",
             "title": "Hijacked",
@@ -292,13 +355,11 @@ class ReflectiveRegistry(unittest.TestCase):
             self.snapshot()
         del self.data["nodes"][vocabulary.kind_id("money.Currency")]
 
-        # Ordinary edge attempting to use reserved ontology: prefix is rejected.
         self.data["edges"].append(edge("ontology:fake", "FR-01", "BR-01"))
         with self.assertRaisesRegex(ValueError, "ontology:"):
             self.snapshot()
         self.data["edges"].pop()
 
-        # Ordinary instance of EntityKind cannot alter the registry or subtype hierarchy.
         self.data["nodes"]["SpoofKind"] = {
             "kind": "EntityKind",
             "title": "money.Currency",
@@ -310,6 +371,113 @@ class ReflectiveRegistry(unittest.TestCase):
             after["registry"]["nodes"][vocabulary.kind_id("money.Currency")]["properties"]["parent@1"],
             "Constraint",
         )
+
+    def test_collection_scopes_preserve_legacy_members(self):
+        self.data["nodes"]["SpoofKind"] = {"kind": "EntityKind", "title": "Ordinary node"}
+        self.data["reads"] = {
+            "default_entities": {
+                "consumer": "FR-01",
+                "target": "*",
+                "version": "1",
+                "select": {"members": {"kind": "Entity"}},
+            },
+            "path_entities": {
+                "consumer": "FR-01",
+                "target": "*",
+                "version": "1",
+                "select": {"members": {"kind": "Entity", "path": "specmake-data/specifications/*"}},
+            },
+            "def_kinds": {
+                "consumer": "FR-01",
+                "target": "*",
+                "version": "1",
+                "select": {"members": {"kind": "EntityKind", "scope": "definitions"}},
+            },
+            "all_kinds": {
+                "consumer": "FR-01",
+                "target": "*",
+                "version": "1",
+                "select": {"members": {"kind": "EntityKind", "scope": "all"}},
+            },
+        }
+        graph = self.snapshot(audit=True)
+        # Default scope preserves legacy instance universe without built-in definitions.
+        self.assertEqual(
+            graph["reads"]["default_entities"]["output"]["value"],
+            ["BR-01", "EUR", "FR-01", "SpoofKind"],
+        )
+        self.assertEqual(
+            graph["reads"]["path_entities"]["output"]["value"],
+            ["BR-01", "FR-01"],
+        )
+        # Definition scope returns exactly projected EntityKind definitions, excluding SpoofKind.
+        expected_def_kinds = sorted(
+            k for k, n in graph["registry"]["nodes"].items() if n["kind"] == "EntityKind"
+        )
+        self.assertEqual(graph["reads"]["def_kinds"]["output"]["value"], expected_def_kinds)
+        self.assertNotIn("SpoofKind", graph["reads"]["def_kinds"]["output"]["value"])
+        self.assertEqual(
+            graph["reads"]["all_kinds"]["output"]["value"],
+            sorted(expected_def_kinds + ["SpoofKind"]),
+        )
+
+    def test_schema_aware_queries_and_invalidation(self):
+        req_id = vocabulary.kind_id("Requirement")
+        rel_id = vocabulary.relation_id("money.denominated_in")
+
+        # Legacy queries preserve existing paths without implicit schema links.
+        legacy_why = self.cli("graph", "why", "FR-01", req_id)
+        self.assertFalse(legacy_why["found"])
+        legacy_impact = self.cli("graph", "impact", rel_id)
+        self.assertNotIn("uses-eur", legacy_impact["paths"])
+
+        # Explicit --schema traversal exposes instance -> kind and assertion -> relation links.
+        schema_why = self.cli("graph", "why", "FR-01", req_id, "--schema")
+        self.assertTrue(schema_why["found"])
+        schema_impact = self.cli("graph", "impact", rel_id, "--schema")
+        self.assertIn("uses-eur", schema_impact["paths"])
+        self.assertIn("FR-01", schema_impact["paths"])
+        schema_brief = self.cli("graph", "brief", rel_id, "--schema")
+        self.assertIn("uses-eur", schema_brief["impact"]["paths"])
+
+    def test_historical_profile_interpretation(self):
+        # Place a versioned profile in the project tree and commit two revisions with different signatures.
+        profile_dest = self.root / "ontology/semantic-index.json"
+        profile_dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(vocabulary.PROFILE, profile_dest)
+        self.data["nodes"]["DOC-01"] = {"kind": "Documentation", "title": "Guide"}
+        self.data["edges"].append(edge("doc-link", "DOC-01", "FR-01", "documents", "title@1"))
+        self.path.write_text(json.dumps(self.data))
+
+        def git(*args):
+            subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
+
+        git("init", "-q")
+        git("add", ".")
+        git("-c", "user.name=Fixture", "-c", "user.email=test@example.invalid", "commit", "-qm", "rev1")
+
+        # Rev 2 changes built-in relation `documents` target from Entity to Artifact; facts stay unchanged.
+        profile_data = json.loads(profile_dest.read_text("utf8"))
+        profile_data["relations"]["documents"]["target"] = "Artifact"
+        profile_dest.write_text(json.dumps(profile_data, indent=2) + "\n", "utf8")
+        git("add", "ontology/semantic-index.json")
+        git("-c", "user.name=Fixture", "-c", "user.email=test@example.invalid", "commit", "-qm", "rev2")
+
+        rev1 = self.cli("graph", "snapshot", "--at", "HEAD~1")
+        rev2 = self.cli("graph", "snapshot", "--at", "HEAD")
+        doc_rel = vocabulary.relation_id("documents")
+        self.assertEqual(rev1["registry"]["profile"]["origin"], "tree")
+        self.assertFalse(rev1["registry"]["profile"]["reinterpreted"])
+        self.assertEqual(rev2["registry"]["profile"]["origin"], "tree")
+        self.assertFalse(rev2["registry"]["profile"]["reinterpreted"])
+        self.assertNotEqual(rev1["registry"]["profile"]["digest"], rev2["registry"]["profile"]["digest"])
+        self.assertEqual(rev1["registry"]["nodes"][doc_rel]["properties"]["target_type@1"], "Entity")
+        self.assertEqual(rev2["registry"]["nodes"][doc_rel]["properties"]["target_type@1"], "Artifact")
+
+        diff = self.cli("graph", "changes", "--since", "HEAD~1", "--at", "HEAD")
+        self.assertIn(doc_rel, diff["changed"])
+        self.assertIn("DOC-01", diff["recheck"])
+        self.assertNotIn("FR-01", diff["recheck"])
 
 
 if __name__ == "__main__":

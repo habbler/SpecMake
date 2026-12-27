@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
+import sys
+from collections import defaultdict, deque
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
@@ -31,8 +34,36 @@ def name(value: object) -> bool:
     return isinstance(value, str) and bool(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_.:-]*", value))
 
 
-def registry(extension: t.Record | None = None) -> t.Record:
+def resolve_profile(
+    root: Path | None = None,
+    *,
+    historical: bool = False,
+) -> tuple[t.Record, t.Record]:
+    """Resolve the active ontology profile once and record its provenance."""
+    candidate = root / "ontology/semantic-index.json" if root is not None else None
+    if candidate is not None and candidate.is_file():
+        spec = load(candidate)
+        meta: t.Record = {
+            "path": "ontology/semantic-index.json",
+            "origin": "tree",
+            "reinterpreted": False,
+            "digest": _digest(spec),
+            "interpreter": sys.version.split()[0],
+        }
+        return spec, meta
     spec = load(PROFILE)
+    meta = {
+        "path": "ontology/semantic-index.json",
+        "origin": "installed",
+        "reinterpreted": historical,
+        "digest": _digest(spec),
+        "interpreter": sys.version.split()[0],
+    }
+    return spec, meta
+
+
+def registry(extension: t.Record | None = None, *, base_spec: t.Record | None = None) -> t.Record:
+    spec = copy.deepcopy(base_spec) if base_spec is not None else load(PROFILE)
     if extension is None:
         extension = {"version": "1"}
     check(
@@ -186,6 +217,8 @@ def normalize(schema: t.Record) -> t.Record:
 def project(
     schema: t.Record,
     *,
+    base_spec: t.Record | None = None,
+    profile_meta: t.Record | None = None,
     base_path: str = "ontology/semantic-index.json",
     extension_path: str = "metadata/semantic.json",
 ) -> t.Record:
@@ -193,7 +226,12 @@ def project(
     norm = normalize(schema)
     version = norm["version"]
     schema_digest = _digest(norm)
-    base_spec = load(PROFILE)
+    if base_spec is None or profile_meta is None:
+        loaded_spec, loaded_meta = resolve_profile()
+        if base_spec is None:
+            base_spec = loaded_spec
+        if profile_meta is None:
+            profile_meta = loaded_meta
     base_parents = base_spec["parents"]
     base_relations = base_spec["relations"]
     nodes: t.Records = {}
@@ -302,24 +340,28 @@ def project(
         "ontology": ONTOLOGY,
         "version": version,
         "digest": schema_digest,
+        "profile": dict(profile_meta),
         "nodes": {k: nodes[k] for k in sorted(nodes)},
         "edges": {k: edges[k] for k in sorted(edges)},
     }
 
 
 def decode(projection: t.Record) -> t.Record:
-    """Reconstruct normalized schema declarations from a reflective registry projection."""
+    """Reconstruct normalized schema declarations and verify projected graph links."""
     check(
         isinstance(projection, dict)
         and isinstance(projection.get("ontology"), str)
         and isinstance(projection.get("version"), str)
-        and isinstance(projection.get("nodes"), dict),
+        and isinstance(projection.get("nodes"), dict)
+        and isinstance(projection.get("edges"), dict),
         "malformed registry projection",
     )
     ontology = projection["ontology"]
     version = projection["version"]
+    proj_edges = projection["edges"]
     parents: dict[str, str | None] = {}
     relations: dict[str, dict[str, str]] = {}
+    expected_edges: set[str] = set()
     for nid, node in sorted(projection["nodes"].items()):
         definition = node.get("properties", {}).get("definition@1")
         check(isinstance(definition, dict), f"{nid}: missing definition@1")
@@ -332,7 +374,19 @@ def decode(projection: t.Record) -> t.Record:
                 and definition.get("identity") == [ontology, version, "kind", kind_name],
                 f"{nid}: mismatched kind identity",
             )
-            parents[kind_name] = definition["parent"]
+            parent = definition["parent"]
+            parents[kind_name] = parent
+            if parent is not None:
+                eid = f"ontology:parent:{kind_name}"
+                expected_edges.add(eid)
+                link = proj_edges.get(eid)
+                check(
+                    isinstance(link, dict)
+                    and link.get("source") == nid
+                    and link.get("target") == kind_id(parent, version, ontology)
+                    and link.get("relation") == "depends_on",
+                    f"{eid}: parent link does not match definition",
+                )
         elif node.get("kind") == "RelationKind":
             check(category == "relation", f"{nid}: expected relation definition")
             rel_name = definition["name"]
@@ -348,11 +402,143 @@ def decode(projection: t.Record) -> t.Record:
                 "target": endpoints["target"],
                 "role": definition["role"],
             }
+            for side in ("source", "target"):
+                eid = f"ontology:{side}:{rel_name}"
+                expected_edges.add(eid)
+                link = proj_edges.get(eid)
+                check(
+                    isinstance(link, dict)
+                    and link.get("source") == nid
+                    and link.get("target") == kind_id(endpoints[side], version, ontology)
+                    and link.get("relation") == "depends_on",
+                    f"{eid}: {side} endpoint link does not match definition",
+                )
         else:
             raise ValueError(f"{nid}: unexpected registry node kind {node.get('kind')}")
+    check(set(proj_edges) == expected_edges, "unexpected or missing registry edges")
     return {
         "ontology": ontology,
         "version": version,
         "parents": {k: parents[k] for k in sorted(parents)},
         "relations": {k: relations[k] for k in sorted(relations)},
     }
+
+
+def registry_nodes(graph: t.Record) -> t.Records:
+    reg = graph.get("registry")
+    if isinstance(reg, dict) and isinstance(reg.get("nodes"), dict):
+        return dict(reg["nodes"])
+    return {}
+
+
+def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t.Records]:
+    """Return a shared read-only graph view, optionally deriving schema dependency links."""
+    reg = graph.get("registry")
+    reg_nodes = registry_nodes(graph)
+    reg_edges: t.Records = (
+        dict(reg["edges"])
+        if isinstance(reg, dict) and isinstance(reg.get("edges"), dict)
+        else {}
+    )
+    nodes: t.Records = {**reg_nodes, **graph["nodes"]}
+    edges: t.Records = {**reg_edges, **graph["edges"]}
+    if not include_schema or not isinstance(reg, dict) or not reg_nodes:
+        return nodes, edges
+    ontology = reg["ontology"]
+    version = reg["version"]
+    rev = reg.get("digest", "")
+    for nid, node in graph["nodes"].items():
+        kid = kind_id(node["kind"], version, ontology)
+        if kid in reg_nodes:
+            eid = f"ontology:instance:{nid}"
+            edges[eid] = {
+                "id": eid,
+                "source": nid,
+                "target": kid,
+                "relation": "depends_on",
+                "property": "definition@1",
+                "context": {},
+                "origin": "inferred",
+                "standing": "accepted",
+                "basis": {
+                    "provider": "vocabulary",
+                    "version": version,
+                    "revision": rev,
+                    "locator": node.get("location", {"path": "metadata/semantic.json"}),
+                },
+            }
+    for aid, assertion in graph["edges"].items():
+        rid = relation_id(assertion["relation"], version, ontology)
+        if rid not in reg_nodes:
+            continue
+        if aid not in nodes:
+            nodes[aid] = {
+                "kind": "Assertion",
+                "title": aid,
+                "properties": {
+                    "edge@1": aid,
+                    "relation@1": assertion["relation"],
+                    "source@1": assertion["source"],
+                    "target@1": assertion["target"],
+                },
+            }
+        rel_eid = f"ontology:assertion:{aid}"
+        edges[rel_eid] = {
+            "id": rel_eid,
+            "source": aid,
+            "target": rid,
+            "relation": "depends_on",
+            "property": "definition@1",
+            "context": assertion.get("context", {}),
+            "origin": "inferred",
+            "standing": assertion.get("standing", "accepted"),
+            "basis": {
+                "provider": "vocabulary",
+                "version": version,
+                "revision": rev,
+                "locator": reg_nodes[rid].get("location", {"path": "ontology/semantic-index.json"}),
+            },
+        }
+        src_eid = f"ontology:assertion_source:{aid}"
+        edges[src_eid] = {
+            "id": src_eid,
+            "source": assertion["source"],
+            "target": aid,
+            "relation": "depends_on",
+            "property": "whole@1",
+            "context": assertion.get("context", {}),
+            "origin": "inferred",
+            "standing": assertion.get("standing", "accepted"),
+            "basis": {
+                "provider": "vocabulary",
+                "version": version,
+                "revision": rev,
+                "locator": reg_nodes[rid].get("location", {"path": "ontology/semantic-index.json"}),
+            },
+        }
+    return nodes, edges
+
+
+def schema_dependents(graph: t.Record, seeds: set[str]) -> set[str]:
+    """Find all definitions, instances and assertion IDs reachable via schema links from seeds."""
+    if not seeds:
+        return set()
+    _, edges = view(graph, include_schema=True)
+    reverse_adj: dict[str, list[str]] = defaultdict(list)
+    for eid, e in edges.items():
+        if not eid.startswith("ontology:") or e.get("standing") in (
+            "rejected",
+            "superseded",
+            "deferred",
+        ):
+            continue
+        reverse_adj[e["target"]].append(e["source"])
+    reached = set(seeds)
+    queue = deque(sorted(seeds))
+    while queue:
+        current = queue.popleft()
+        for dependent in reverse_adj.get(current, ()):
+            if dependent not in reached:
+                reached.add(dependent)
+                queue.append(dependent)
+    return reached

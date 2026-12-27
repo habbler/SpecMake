@@ -6,9 +6,11 @@ from collections import Counter
 
 if __package__:
     from . import contracts as t
+    from . import vocabulary
     from .vocabulary import check
 else:
     import contracts as t
+    import vocabulary
     from vocabulary import check
 
 
@@ -23,11 +25,8 @@ def describe(node: t.Record) -> t.Record:
     return item
 
 
-def _nodes(graph: t.Record) -> t.Records:
-    reg = graph.get("registry")
-    if isinstance(reg, dict) and isinstance(reg.get("nodes"), dict):
-        return {**reg["nodes"], **graph["nodes"]}
-    return graph["nodes"]
+def _nodes(graph: t.Record, *, include_schema: bool = False) -> t.Records:
+    return vocabulary.view(graph, include_schema=include_schema)[0]
 
 
 def find(graph: t.Record, words: str, limit: int) -> t.Record:
@@ -67,6 +66,7 @@ def summarize(
     standing: str,
     target: str | None,
     limit: int,
+    include_schema: bool = False,
 ) -> t.Record:
     depth = 1 if depth is None else depth
     visible = {key}
@@ -82,6 +82,7 @@ def summarize(
             relations=relations,
             standing=standing,
             target=target,
+            include_schema=include_schema,
         )
         paths = trace["paths"]
         # A breadth-first prefix includes every intermediate vertex of a retained path.
@@ -104,7 +105,7 @@ def summarize(
                 }
                 witnesses[eid]["scope"] = e["context"].get("target", "*")
     evidence = graph["brief_evidence"]
-    all_graph_nodes = _nodes(graph)
+    all_graph_nodes = _nodes(graph, include_schema=include_schema)
     nodes = {k: describe(all_graph_nodes[k]) for k in sorted(visible)}
     for k, item in nodes.items():
         req = evidence["requirements"].get(k)

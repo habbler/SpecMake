@@ -99,10 +99,10 @@ def compare(
         and before_reg.get("ontology") == after_reg.get("ontology")
         and before_reg.get("version") == after_reg.get("version")
     )
-    old_reg: t.Records = before_reg["nodes"] if has_registry else {}
-    new_reg: t.Records = after_reg["nodes"] if has_registry else {}
-    old = {**old_reg, **before["nodes"]} if has_registry else before["nodes"]
-    new = {**new_reg, **after["nodes"]} if has_registry else after["nodes"]
+    old_reg: t.Records = vocabulary.registry_nodes(before) if has_registry else {}
+    new_reg: t.Records = vocabulary.registry_nodes(after) if has_registry else {}
+    old: t.Records = vocabulary.view(before)[0] if has_registry else before["nodes"]
+    new: t.Records = vocabulary.view(after)[0] if has_registry else after["nodes"]
     left, right = before["edges"], after["edges"]
     delta = {}
     pending: dict[str, t.Rows] = {}
@@ -118,33 +118,27 @@ def compare(
         if has_registry
         else set()
     )
-    reg_ontology = before_reg["ontology"] if has_registry else vocabulary.ONTOLOGY
-    reg_version = before_reg["version"] if has_registry else "1"
+    affected_schema = (
+        vocabulary.schema_dependents(before, changed_defs)
+        | vocabulary.schema_dependents(after, changed_defs)
+        if changed_defs
+        else set()
+    )
 
-    def kind_lineage(reg_nodes: t.Records, kind_name: str | None) -> set[str]:
-        seen: set[str] = set()
-        current = kind_name
-        while isinstance(current, str):
-            nid = vocabulary.kind_id(current, reg_version, reg_ontology)
-            if nid in seen:
-                break
-            seen.add(nid)
-            node = reg_nodes.get(nid)
-            if not node:
-                break
-            current = node.get("properties", {}).get("parent@1")
-        return seen
-
-    def schema_affected(e: t.Record) -> bool:
+    def schema_affected(eid: str, e: t.Record) -> bool:
         if not changed_defs:
             return False
-        rel_nid = vocabulary.relation_id(e["relation"], reg_version, reg_ontology)
-        if rel_nid in changed_defs:
+        if eid in affected_schema:
             return True
         for side in (e["source"], e["target"]):
-            for reg_nodes, node_map in ((old_reg, old), (new_reg, new)):
+            for reg, node_map in ((before_reg, old), (after_reg, new)):
                 node = node_map.get(side)
-                if node and (kind_lineage(reg_nodes, node.get("kind")) & changed_defs):
+                if (
+                    isinstance(reg, dict)
+                    and node
+                    and vocabulary.kind_id(node["kind"], reg["version"], reg["ontology"])
+                    in affected_schema
+                ):
                     return True
         return False
     for key in sorted(old.keys() | new.keys()):
@@ -256,10 +250,10 @@ def compare(
                     not same(a, b)
                     or e["source"] in delta
                     or e["target"] in delta
-                    or schema_affected(e)
+                    or schema_affected(eid, e)
                 ):
                     for key in (e["source"], e["target"]):
-                        mark(key, eid, "schema definition changed" if schema_affected(e) else "review relationship")
+                        mark(key, eid, "schema definition changed" if schema_affected(eid, e) else "review relationship")
                 continue
             u, v = e["source"], e["target"]
             reads[v].append((u, eid))
@@ -269,7 +263,7 @@ def compare(
                 mark(u, eid, "read set changed")
             elif uncertain or role is None:
                 mark(u, eid, "vocabulary changed or unknown")
-            elif schema_affected(e):
+            elif schema_affected(eid, e):
                 mark(u, eid, "schema definition changed")
             else:
                 x, y = (projection(g.get(v), e["property"]) for g in (old, new))
