@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "nodes": {
+    "FR-01": {"properties":{"relevancy":[{"requirement":"FR-01"}]}},
+    "FR-02": {"properties":{"relevancy":[{"requirement":"FR-02"}]}},
+    "FR-03": {"properties":{"relevancy":[{"requirement":"FR-03"}]}},
+    "FM-01": {"properties":{"relevancy":[{"component":"Accounting","process":"Cancel"}]}},
+    "FM-02": {"properties":{"relevancy":[{"process":"Validate"}]}},
+    "reverse": {"kind":"Function","regions":[{"path":"posting.py","role":"declaration","ordinal":0,"prefix":"\n","text":"def reverse(amount):"}]}
+  },
+  "edges": [
+    {"id":"reverse-amount","source":"reverse","target":"FM-01","relation":"implements","standing":"accepted","origin":"authored","property":"whole@1","context":{"target":"python"},"basis":{"decision":"FM-01"}}
+  ]
+}
