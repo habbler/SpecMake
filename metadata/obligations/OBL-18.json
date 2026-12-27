@@ -1,0 +1,13 @@
+{
+  "title": "Enforce traceability before committing engine changes",
+  "kind": "development",
+  "question": "Can an engine feature pass with only example requirements or unrelated tests?",
+  "cases": {
+    "commit-unlinked": "Reject a new helper even if the global inventory accepts legacy gaps.",
+    "commit-index": "Use staged evidence only, preserve the working tree and report missing links.",
+    "commit-reuse": "Permit a repair under an existing contract with current evidence."
+  },
+  "links": {"requirement":["FR-28"],"contract":["FM-12"],"acceptance":["AC-29"]},
+  "targets": ["python"],
+  "escalate": false
+}

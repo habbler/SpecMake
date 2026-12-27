@@ -5,6 +5,7 @@
   "modules": [
     "implementations/python/agents.py",
     "implementations/python/brief.py",
+    "implementations/python/change_gate.py",
     "implementations/python/comparison.py",
     "implementations/python/contracts.py",
     "implementations/python/controlled.py",
@@ -34,6 +35,7 @@
     "implementations/python/vocabulary.py",
     "tests/python/test_adoption.py",
     "tests/python/test_bootstrap.py",
+    "tests/python/test_change_gate.py",
     "tests/python/test_comparison.py",
     "tests/python/test_controlled.py",
     "tests/python/test_development.py",

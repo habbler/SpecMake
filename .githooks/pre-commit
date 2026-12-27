@@ -1,0 +1,21 @@
+#!/bin/sh
+# Git passes no arguments. CI supplies the base SHA explicitly.
+set -eu
+base=$(git rev-parse --verify --end-of-options "${1-HEAD}^{commit}")
+if git diff --cached --quiet --no-ext-diff "$base" -- implementations/python; then
+    exit 0
+fi
+tree=$(git write-tree)
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+# Reject unsupported entries before materializing the staged engine.
+git ls-tree -r "$tree" > "$snapshot/entries"
+if grep -Ev '^(100644|100755) blob ' "$snapshot/entries" >&2; then
+    echo "FR-28 requires regular tracked files" >&2
+    exit 1
+fi
+mkdir "$snapshot/project"
+git checkout-index --all --prefix="$snapshot/project/"
+python3 -B "$snapshot/project/implementations/python/change_gate.py" "$base"
+python3 -B "$snapshot/project/implementations/python/specmake.py" --project "$snapshot/project" check
+test "$(git write-tree)" = "$tree" || { echo "Index changed during check" >&2; exit 1; }

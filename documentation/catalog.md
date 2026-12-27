@@ -32,6 +32,7 @@ Generated from identified sections. Edit the sources.
 | AC-26 | [Exercise the framework against itself](../tests/abstract/self-hosting.md) | AC-22, AC-25, FM-10 |
 | AC-27 | [Specification coverage](../tests/abstract/coverage.md) | FR-08, FR-26, RULE-04 |
 | AC-28 | [Demonstrate practical fault detection](../tests/abstract/engine-correctness.md) | AC-17, AC-21, AC-22, AC-26, ARCH-14, FM-11 |
+| AC-29 | [Separate change evidence from inventory coverage](../tests/abstract/commit-check.md) | AC-26, FM-12 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -62,6 +63,7 @@ Generated from identified sections. Edit the sources.
 | ADR-28 | [Compose implementation targets by relevant dimensions](../architecture/decisions/controlled-repair.md) | AC-04, ARCH-03, FR-05 |
 | ADR-29 | [Compare each target against an executable contract](../architecture/decisions/differential-verification.md) | AC-25, ADR-26, FM-03, FR-06, RULE-01 |
 | ADR-30 | [Exercise the current engine before considering replacement](../architecture/decisions/self-hosting.md) | AC-26, ADR-02, FR-26 |
+| ADR-31 | [Check the Git index before creating an engine commit](../architecture/decisions/commit-check.md) | AC-29, ADR-30, FM-12, FR-28 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -99,6 +101,7 @@ Generated from identified sections. Edit the sources.
 | FM-09 | [Separate applicability from acceptance](../specifications/formal/validity.md) | FM-01, FR-12, FR-23, RULE-01 |
 | FM-10 | [Observable engine decisions](../specifications/formal/self-hosting.md) | FR-03, FR-10, FR-12, FR-26 |
 | FM-11 | [Decisions, observations and fault detection](../specifications/formal/engine-correctness.md) | FM-01, FM-03, FM-08, FM-09, FM-10, FR-27 |
+| FM-12 | [Admission of an engine change](../specifications/formal/commit-check.md) | FM-10, FR-28 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -126,6 +129,7 @@ Generated from identified sections. Edit the sources.
 | FR-25 | [Answer questions from scoped evidence](../specifications/functional/questions.md) | FR-12, FR-14, FR-18, FR-19, FR-21 |
 | FR-26 | [Apply the engineering workflow to SpecMake](../specifications/functional/self-hosting.md) | BR-04, FR-06, FR-17, FR-24 |
 | FR-27 | [Make engine decisions independently checkable](../specifications/functional/engine-correctness.md) | BR-04, BR-05, FR-26, NFR-01, NFR-03, NFR-05 |
+| FR-28 | [Enforce engine change traceability before commit](../specifications/functional/commit-check.md) | FR-04, FR-06, FR-10, FR-26 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |

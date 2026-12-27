@@ -4,6 +4,20 @@ Start with a change to intent or a failing example. Preserve IDs when moving cla
 
 For a new report target copy targets/catalog.json to a new name and choose a unique output. Change its format and destination together. To retire it, remove the definition, build and review any remaining output before deleting it. A new implementation language needs an adapter and shared acceptance cases. Merely declaring a report does not supply an implementation.
 
+## Check staged engine changes
+
+In a trusted checkout inspect `git config --get core.hooksPath` and any existing local pre-commit hook. If there is no competing hook, enable the versioned hook once per clone. With an existing hook manager, chain `sh .githooks/pre-commit` and propagate its exit status instead of replacing existing checks.
+
+```sh
+git config --local core.hooksPath .githooks
+git diff --cached --stat
+sh .githooks/pre-commit
+```
+
+The check runs before a local commit. It uses the staged engine and evidence, so stage the complete reviewed change including generated files. It does not rerun or approve the suite. Follow the evidence refresh sequence below first. Only use the hook on code you trust. Git clones do not enable hooks automatically. CI compares the merge result with the PR base or the main push with its previous tip. A push check cannot undo a direct push. For API writes run the hook locally on the exact candidate first.
+
+[FR-28](specifications/functional/commit-check.md) and [FM-12](specifications/formal/commit-check.md) apply to Python engine sources. Link function declarations with accepted Python implements edges and tests with verifies edges. Map each requirement to an AC that depends on its governing FM, which depends on that FR. New FRs need an obligation. For a deletion or a module-only syntax change without changed functions, map the relative file path to its governing FR in metadata/module-requirements.json. Review mixed module and function edits manually too. Reuse an existing contract for a repair when it covers the behavior. A structural match cannot establish that the chosen rule is the right one.
+
 ## Check Python types
 
 Use Python 3.12 in a development environment at the repository root.

@@ -1,18 +1,19 @@
 {
   "catalog": {
-    "sha256": "44dc8aa1d28388218be1c463bff523e58a0d56fade6158c09905b3643a56e1cf",
+    "sha256": "787d81af4642ef499a76d50a4417bb521dccd24c33a2c793079267f133e99ebc",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "coverage": {
-    "sha256": "b752d04fd19fc847ba5d915dddf279f4e085b246e34497780c9faf4f375431f0",
+    "sha256": "0929b76cfca5cb0d3318dcf28b304315e66b5bef84a368f2fe1e3546dee32e91",
     "target": {
       "format": "specification-coverage",
       "modules": [
         "implementations/python/agents.py",
         "implementations/python/brief.py",
+        "implementations/python/change_gate.py",
         "implementations/python/comparison.py",
         "implementations/python/contracts.py",
         "implementations/python/controlled.py",
@@ -42,6 +43,7 @@
         "implementations/python/vocabulary.py",
         "tests/python/test_adoption.py",
         "tests/python/test_bootstrap.py",
+        "tests/python/test_change_gate.py",
         "tests/python/test_comparison.py",
         "tests/python/test_controlled.py",
         "tests/python/test_development.py",
@@ -71,7 +73,7 @@
     }
   },
   "github-pages": {
-    "sha256": "3a2e89ee400fac5bde8b0ec983c21615768327b8ef5a18df88c205178937aecc",
+    "sha256": "662e4eabc3a178b3fa4061422a372130d262d155582f0da89d214a1591b26e9b",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -79,14 +81,14 @@
     }
   },
   "inventory": {
-    "sha256": "235a02bb49110c4d3be2794ba68d48db0a0212c97b64e2c4f0055e5511e4ef6f",
+    "sha256": "7c5c6061948b112e16589b715fd6ef844cf9c63b39ce02d83882cab1f89311d0",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "7edcfd86cdf479c980f7109a0a80c0ee6f6d95f0ba240d225bcdd0eae69fdc0c",
+    "sha256": "3c6d79a04a63e7d486bdb3158c2c258f6cf7c218f76b958171728c5935954502",
     "target": {
       "format": "development",
       "output": "status.md"

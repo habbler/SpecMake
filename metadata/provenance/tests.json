@@ -1,5 +1,5 @@
 {
-  "inputs": "497e4570b606ce7eae19b0ab12bbe3e99f98e109fe5440422201847e0f2f8d5e",
+  "inputs": "52d2418a8ca37e3d69e848ef40f6896753fd3e9a5930546aae9428e00dfa1b56",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -28,6 +28,10 @@
     "test_bootstrap.Bootstrap.test_recover",
     "test_bootstrap.Bootstrap.test_targets",
     "test_bootstrap.Bootstrap.test_title",
+    "test_change_gate.ChangeGate.test_binding_standing",
+    "test_change_gate.ChangeGate.test_change_boundary",
+    "test_change_gate.ChangeGate.test_contract_witness",
+    "test_change_gate.ChangeGate.test_staged_only",
     "test_comparison.Comparison.test_allowed",
     "test_comparison.Comparison.test_inconclusive",
     "test_comparison.Comparison.test_protected",
