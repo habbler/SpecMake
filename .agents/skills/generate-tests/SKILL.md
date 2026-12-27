@@ -3,6 +3,8 @@ name: generate-tests
 description: Derive independent examples, property tests, stateful simulations and mutation checks from a contract. Use to find, shrink and explain reproducible counterexamples.
 ---
 
+Classify new acceptance cases and link tests to the subjects they actually verify. Use the relevancy brief and refresh it when scope changes. If unavailable, explain the gap and broaden review.
+
 # Find the smallest observable failure
 
 Read project instructions, any adjacent contract and the accepted rule before examining implementation details. Use the project's runner and existing dependencies first. Record the test budget and target. Work only in a trusted environment. Keep real external effects out of generated runs.

@@ -3,7 +3,7 @@ name = "SpecMake"
 schema = 1
 workspace = "."
 workflows = true
-framework_hook_sha256 = "0581dfc7bcf64f87bb0cdf80f3dc0f1a23ab7912dca1f295debc8c66a117cc31"
+framework_hook_sha256 = "633ee13445ce1a4e3b6f4a8ad27e1a1814071805900496759e8b80ed2a5af5db"
 
 [sources]
 sections = ["specifications/**/*.md", "architecture/**/*.md", "rules/**/*.md", "tests/abstract/**/*.md"]
@@ -28,3 +28,7 @@ version = "1"
 command = ["{python}", "-B", "tools/selfhost.py", "audit", "--summary"]
 subjects = ["FR-26", "AC-26"]
 inputs = ["implementations/python/**/*.py", "tools/selfhost.py", "metadata/semantic.json", "ontology/semantic-index.json"]
+
+[relevance]
+mode = "complete"
+views = "documentation/system-views.md"

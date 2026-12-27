@@ -1,24 +1,28 @@
 {
   "id": "SK-15",
   "name": "prepare-pull-request",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-10",
     "ADR-04",
-    "AC-08"
+    "AC-08",
+    "FM-17"
   ],
   "inputs": [
     "reviewed diff",
-    "issue bindings"
+    "issue bindings",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "pull request draft",
-    "check summary"
+    "check summary",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "scope review",
-    "resolution status"
+    "resolution status",
+    "Summarize changes in scope, diagrams, test selection and remaining gaps from the final revision."
   ],
   "preserves": [
     "accepted intent",

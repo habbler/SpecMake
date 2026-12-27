@@ -1,24 +1,28 @@
 {
   "id": "SK-14",
   "name": "reconcile-issues",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-10",
     "ADR-04",
-    "AC-08"
+    "AC-08",
+    "FM-17"
   ],
   "inputs": [
     "Git bindings",
-    "tracker snapshot"
+    "tracker snapshot",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "reconciliation report",
-    "proposed binding corrections"
+    "proposed binding corrections",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "repository identity",
-    "marker uniqueness"
+    "marker uniqueness",
+    "Report gaps in the linked scope separately from tracker state. Keep reconciliation read-only."
   ],
   "preserves": [
     "accepted intent",

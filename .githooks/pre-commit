@@ -2,9 +2,6 @@
 # Git passes no arguments. CI supplies the base SHA explicitly.
 set -eu
 base=$(git rev-parse --verify --end-of-options "${1-HEAD}^{commit}")
-if git diff --cached --quiet --no-ext-diff "$base" -- implementations/python; then
-    exit 0
-fi
 tree=$(git write-tree)
 snapshot=$(mktemp -d)
 trap 'rm -rf "$snapshot"' EXIT
@@ -17,5 +14,7 @@ fi
 mkdir "$snapshot/project"
 git checkout-index --all --prefix="$snapshot/project/"
 python3 -B "$snapshot/project/implementations/python/change_gate.py" "$base"
-python3 -B "$snapshot/project/implementations/python/specmake.py" --project "$snapshot/project" check
+if ! git diff --cached --quiet --no-ext-diff "$base" -- implementations/python; then
+    python3 -B "$snapshot/project/implementations/python/specmake.py" --project "$snapshot/project" check
+fi
 test "$(git write-tree)" = "$tree" || { echo "Index changed during check" >&2; exit 1; }

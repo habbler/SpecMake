@@ -3,6 +3,8 @@ name: verify
 description: Assess practical correctness and evidence for a requirement or patch. Choose proportionate type checks, independent tests and stronger verification, and explain what remains unknown.
 ---
 
+Compare the static test preview with the brief and explain unlinked tests and fallback before any authorized run. Use the relevancy brief and refresh it when scope changes. If unavailable, explain the gap and broaden review.
+
 # Assess correctness for a specific claim
 
 Read project instructions and any adjacent contract. Identify the clause, revision, target, assumptions, key failure and acceptable cost. Inspect the diff, changed tests and expected values. In read-only mode inspect existing evidence and run only permitted non-writing checks. Do not repair the subject or approve a claim during assessment.

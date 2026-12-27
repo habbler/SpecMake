@@ -90,18 +90,33 @@ def enforce(root: Path, operation: str) -> int:
     return 0
 
 
-def run(root: Path) -> int:
+def run(root: Path, base: str | None = None) -> int:
     """Run the project check on the index, including before the first commit."""
     if not (root / ".git").exists() or Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root:
         raise ValueError("run hooks from the Git project root")
     if framework(root):
-        return subprocess.run(["sh", ".githooks/pre-commit"], cwd=root).returncode
+        return subprocess.run(["sh", ".githooks/pre-commit", *([] if base is None else [base])], cwd=root).returncode
     tree = git(root, "write-tree")
     if any(not entry.startswith(("100644 blob ", "100755 blob "))
            for entry in git(root, "ls-tree", "-rz", tree).split("\0") if entry):
         raise ValueError("staged check requires regular tracked files")
     with tempfile.TemporaryDirectory() as tmp:
         git(root, "checkout-index", "--all", "--prefix=" + Path(tmp).resolve().as_posix() + "/")
+        candidate = Path(tmp).resolve()
+        if "relevance" in project.config(candidate)[0]:
+            if __package__:
+                from . import relevance_gate, revisions, specmake
+            else:
+                import relevance_gate
+                import revisions
+                import specmake
+            if base is None and subprocess.run(["git", "rev-parse", "--verify", "--quiet", "HEAD"],
+                                               cwd=root, stdout=subprocess.DEVNULL).returncode == 0:
+                base = "HEAD"
+            with revisions.tree(root, base) as (previous, _):
+                errors = relevance_gate.violations(candidate, specmake.index, previous if base else None)
+            if errors:
+                raise ValueError("\n".join(errors))
         result = subprocess.run([*launcher(), "--project", tmp, "check"], cwd=root)
     if git(root, "write-tree") != tree:
         raise ValueError("index changed during staged check")

@@ -3,6 +3,8 @@ name: formalize
 description: Turn requirements into precise domains, executable predicates, allowed outcomes, transition systems, invariants or refinement laws. Use when selecting a formalism or defining an independent oracle.
 ---
 
+Check the formal clause against feasible triples and show a case outside its scope. Use the relevancy brief and refresh it when scope changes. If unavailable, explain the gap and broaden review.
+
 # Choose the simplest checkable statement
 
 Read project instructions, any adjacent contract, the governing clause and its examples. State the disputed question in ordinary language. If two readings predict different results, give the smallest distinguishing input and leave the choice open. Never promote current implementation behavior to a requirement by default.

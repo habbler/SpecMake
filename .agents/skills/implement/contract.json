@@ -1,25 +1,29 @@
 {
   "id": "SK-05",
   "name": "implement",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-04",
     "FM-02",
-    "ARCH-02"
+    "ARCH-02",
+    "FM-17"
   ],
   "inputs": [
     "contract",
     "existing implementation",
-    "target context"
+    "target context",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "minimal patch",
-    "validation results"
+    "validation results",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "distinguishing case",
-    "regression suite"
+    "regression suite",
+    "Trace the brief to the code before editing and reselect after changes to interfaces or scope."
   ],
   "preserves": [
     "passing behaviour",

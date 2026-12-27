@@ -1,24 +1,28 @@
 {
   "id": "SK-12",
   "name": "resolve-issue",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-10",
     "ADR-04",
-    "AC-08"
+    "AC-08",
+    "FM-17"
   ],
   "inputs": [
     "bound issue",
-    "accepted decision"
+    "accepted decision",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "proposed patch",
-    "resolution receipt"
+    "resolution receipt",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "acceptance cases",
-    "evidence freshness"
+    "evidence freshness",
+    "Check the final scope against the decision and review the affected tests before recording a resolution."
   ],
   "preserves": [
     "accepted intent",

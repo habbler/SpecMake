@@ -2,6 +2,14 @@
 
 SpecMake maintains consistency between specifications, implementations, tests and documentation across targets. Read README.md and CONTRIBUTING.md for the runnable subset. The Markdown, JSON, development and GitHub Pages targets run today. For a trusted implementation candidate, use the controlled repair workflow in documentation/controlled-repair.md. General scheduling and automatic synthesis remain design work.
 
+## Prepare the change brief
+
+Before design or implementation, use `python3 implementations/python/specmake.py relevance change.json` with a project-relative scope file. For example, {"scope":[{"requirement":"FR-30"}]} selects a declared branch. Use the actual IDs and preserve process/component pairings. Report the revision and local edits, selectors, throughout and partial matches, prerequisites, source and test locations, unknowns and graph gaps. Recompute after scope, model, link or source changes. If selection is unavailable, state why and broaden review with impact, explain and source inspection. Read-only work must use existing inputs and report gaps without edits.
+
+For authorized authoring, classify added and changed clauses via properties.relevancy in workspace metadata/semantic.json, remove retired references, maintain metadata/relevance.json and refresh affected views with `python3 implementations/python/specmake.py relevance --views`. Preview Python tests with `python3 implementations/python/specmake.py test --change change.json --list` without executing project code. Explain additional tests, uncovered IDs and full discovery fallback. Execute only when authorized and trusted. Keep focused results separate from full-suite receipts and acceptance.
+
+Use metadata/context-compilation.json for a worked selection. Follow [the adoption workflow](documentation/relevance.md) and review [both diagrams](documentation/system-views.md). The hook checks complete framework classification independently of Python changes.
+
 ## Answer project questions
 
 For read-only questions about requirements, dependencies, validation or open decisions, follow [.agents/skills/specmake-explore/SKILL.md](.agents/skills/specmake-explore/SKILL.md) and its adjacent contract. Use the local CLI, cite the revision and supporting IDs, and qualify incomplete results. Keep investigation separate from edits and acceptance.

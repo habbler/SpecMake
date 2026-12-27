@@ -731,6 +731,20 @@
   },
   {
     "depends": [
+      "AC-33",
+      "AC-34",
+      "AC-35",
+      "FM-16",
+      "FM-17",
+      "FM-18"
+    ],
+    "digest": "71f67e2e68c2752656f30035f49ee2c806224b94dcc6108ebd198a2a4e597526",
+    "id": "ADR-34",
+    "path": "architecture/decisions/relevance-adoption.md",
+    "title": "Share the model and compare classification gaps by identity"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],
@@ -1160,7 +1174,7 @@
       "FM-10",
       "FR-28"
     ],
-    "digest": "20a8528684ba88db41d8d78902db84ecefa180e22a9eb349149cc6ac07556640",
+    "digest": "374681537ef0522758bd257038abd9cd7f0987342e27029b438fbe98b99ad6b9",
     "id": "FM-12",
     "path": "specifications/formal/commit-check.md",
     "title": "Admission of an engine change"
@@ -1974,7 +1988,7 @@
     "depends": [
       "SK-01"
     ],
-    "digest": "2f0ff5f8cb8aab02e89ecd554ee21e2afa5dbfd236e3d6b9cf16a24042f83240",
+    "digest": "9e59f167897416f613a2b57f942455eb4d5527b8567251328297bf25f623c172",
     "id": "PROC-01",
     "path": ".agents/skills/specify/SKILL.md",
     "title": "specify"
@@ -1983,7 +1997,7 @@
     "depends": [
       "SK-02"
     ],
-    "digest": "d99426d306020717b465afca2e7a82f8b698b567b441851c584a558b32c813f4",
+    "digest": "4e450030f1647d8395fecfc09ff16546ab9b006acbd6c5a4f6446f556e9f3e34",
     "id": "PROC-02",
     "path": ".agents/skills/formalize/SKILL.md",
     "title": "formalize"
@@ -1992,7 +2006,7 @@
     "depends": [
       "SK-03"
     ],
-    "digest": "b63345465767dd0b418530debc2090193cefab8e49a47c8d77fcc01f257cc367",
+    "digest": "786df2887add9ffb22cced61e4adcd58b77f4a73ea0b9284634105e3aa15d7a5",
     "id": "PROC-03",
     "path": ".agents/skills/impact-analysis/SKILL.md",
     "title": "impact-analysis"
@@ -2001,7 +2015,7 @@
     "depends": [
       "SK-04"
     ],
-    "digest": "feaa52b40569234538da84a78d028029c7695ee9d6143d09c30f47db8be08d6b",
+    "digest": "9d7bdc9324676bf6ee968ce6320bddc95195a952d913fd75b40b609d4de2a2ec",
     "id": "PROC-04",
     "path": ".agents/skills/design/SKILL.md",
     "title": "design"
@@ -2010,7 +2024,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "3ebfa6ed3dfea645a58afd346b599bb2dfdfe3867004426edaac61350c645041",
+    "digest": "4ec057317617c4ef8ea3648165de4bef8b23d6b009d44eedcdbead911bb09385",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"
@@ -2019,7 +2033,7 @@
     "depends": [
       "SK-06"
     ],
-    "digest": "fc67e07d5fe8960a194366754d4d4958a7a31d721edd4a6d911b024565a52288",
+    "digest": "681af17b01979442dd71355fe1400d9e547d1d3280dfe599ffdf0e344d77b0e7",
     "id": "PROC-06",
     "path": ".agents/skills/generate-tests/SKILL.md",
     "title": "generate-tests"
@@ -2028,7 +2042,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "2babfbca999bf20638863a1eddbd10f74ad9a4c0525a6555a8e32540ce055bdb",
+    "digest": "f5ab399f91ba358d2013fdfbe90b9e9fcecc7c91cb50bfeb02a7ebed500896f5",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -2037,7 +2051,7 @@
     "depends": [
       "SK-08"
     ],
-    "digest": "83519cd5b97114c5cf5497bdc02e5c2038d184ddc15eb9e78fd77bf615eab867",
+    "digest": "adaa80d7085eb3a751c89e51baa6519f98a50a7ede7dabe66fdaf87de4f04e7c",
     "id": "PROC-08",
     "path": ".agents/skills/manage-target/SKILL.md",
     "title": "manage-target"
@@ -2046,7 +2060,7 @@
     "depends": [
       "SK-09"
     ],
-    "digest": "c8e515342f6491aabd6615a1197de94d42f759f084718c29fa289b4f00aff0c2",
+    "digest": "aedb75007be8c2f2eebd26f39ea09cd2374830db8cced5682aa7fad6823f479e",
     "id": "PROC-09",
     "path": ".agents/skills/architecture-review/SKILL.md",
     "title": "architecture-review"
@@ -2055,7 +2069,7 @@
     "depends": [
       "SK-10"
     ],
-    "digest": "f6cba77e65b93cd314d64c28ee6dc1abd427634abe74c17add1999377fd7d22f",
+    "digest": "d4d656788b987971f1db2d8f203cb2657f6203ee846c5bec8e4c11ac8b99d10a",
     "id": "PROC-10",
     "path": ".agents/skills/maintain-traceability/SKILL.md",
     "title": "maintain-traceability"
@@ -2064,7 +2078,7 @@
     "depends": [
       "SK-11"
     ],
-    "digest": "26c4c8fc7023a05a99d25724e384d19dd8bb19b5a385ef92a8caee5183d1c6c7",
+    "digest": "e2c547842f06cc664c6f69f4f3f69dc8840a0f88bdc0b84fa80e1a9421a499de",
     "id": "PROC-11",
     "path": ".agents/skills/triage-issue/SKILL.md",
     "title": "triage-issue"
@@ -2073,7 +2087,7 @@
     "depends": [
       "SK-12"
     ],
-    "digest": "86261d34f058f4d97bcb23d6b801ca060a9e7b3992ffb34eeb16378f12459476",
+    "digest": "54535dd8374fb632e2bf8fc35c9c7ce93d39f3cfe6621e9d4627219d7dd62d77",
     "id": "PROC-12",
     "path": ".agents/skills/resolve-issue/SKILL.md",
     "title": "resolve-issue"
@@ -2082,7 +2096,7 @@
     "depends": [
       "SK-13"
     ],
-    "digest": "f0b0d6de5197d21661d1d3ad49542294d90f39b269fd3f04f974e8fe38a056e6",
+    "digest": "b7e4b5a7734f05301e08906277c66c908a1528cabbe3edb2cb0fcecab6ca0d4e",
     "id": "PROC-13",
     "path": ".agents/skills/request-decision/SKILL.md",
     "title": "request-decision"
@@ -2091,7 +2105,7 @@
     "depends": [
       "SK-14"
     ],
-    "digest": "1396f8bc28a1c65917d6132f5fe7984e22001f27a2c75a9dfca7283a609fa5bb",
+    "digest": "6340f2879dedb1bff297f686f2675a07893eb05e982e5c119f9d93f904eab20e",
     "id": "PROC-14",
     "path": ".agents/skills/reconcile-issues/SKILL.md",
     "title": "reconcile-issues"
@@ -2100,7 +2114,7 @@
     "depends": [
       "SK-15"
     ],
-    "digest": "b956d3b53d34e70afe6c59ea4af4cfb41550b9d020fe866cecfdfd69378be98f",
+    "digest": "f9d0850aed2d346265b62834035ebddae033cc7dfeb8b3ccba94a2833dd38091",
     "id": "PROC-15",
     "path": ".agents/skills/prepare-pull-request/SKILL.md",
     "title": "prepare-pull-request"
@@ -2109,7 +2123,7 @@
     "depends": [
       "SK-16"
     ],
-    "digest": "438eef22b8727bfa666c4d953611babd46d705bb8874cc976081fe43212e5da4",
+    "digest": "410d22b63ad86ba8b5d23b2d7538d6268ab375d1c3b3a99c72d256d5014a2d1f",
     "id": "PROC-16",
     "path": ".agents/skills/specmake-explore/SKILL.md",
     "title": "specmake-explore"
@@ -2118,7 +2132,7 @@
     "depends": [
       "SK-17"
     ],
-    "digest": "953af148c506a90654b7a58bdac55d867a7d42669ac66a0d5b7774fd01d8b007",
+    "digest": "3e78a9a67bc400b8d5c548dacd385d84ea5ce2d6dcffbe52e36fd9d102eb7d9a",
     "id": "PROC-17",
     "path": ".agents/skills/specmake-repair/SKILL.md",
     "title": "specmake-repair"
@@ -2176,10 +2190,11 @@
   {
     "depends": [
       "BR-01",
+      "FM-17",
       "FR-08",
       "RULE-03"
     ],
-    "digest": "cc207c8f4c88ac0a0e2381d64c8bfe713affa99243c714e4c5b01e91d41f85cb",
+    "digest": "8f16be41303f48f95ea45a14f48e148ca1882d828040cc482fe95b4451ecf39f",
     "id": "SK-01",
     "path": ".agents/skills/specify/contract.json",
     "title": "specify contract"
@@ -2192,9 +2207,10 @@
       "FM-01",
       "FM-02",
       "FM-03",
+      "FM-17",
       "RULE-03"
     ],
-    "digest": "636c98d00981117b549f789cd1f86cdb0c175a54d7a99d43c0f47795ec886a00",
+    "digest": "6899762929310f29df376f735c8713d5bb40c6a4a3d2843e190832832e4d8fe2",
     "id": "SK-02",
     "path": ".agents/skills/formalize/contract.json",
     "title": "formalize contract"
@@ -2203,10 +2219,11 @@
     "depends": [
       "ARCH-02",
       "ARCH-03",
+      "FM-17",
       "FR-03",
       "RULE-03"
     ],
-    "digest": "d7b9a67ae0a978cfad8c2ed86660f4e8785ff364e5eff76404d5dda72abbf142",
+    "digest": "9a7760c17f3be78ad60cf5b98728aad6492705c07958e6678efd6f38f3b4ad73",
     "id": "SK-03",
     "path": ".agents/skills/impact-analysis/contract.json",
     "title": "impact-analysis contract"
@@ -2217,9 +2234,10 @@
       "ARCH-01",
       "ARCH-03",
       "ARCH-12",
+      "FM-17",
       "RULE-03"
     ],
-    "digest": "f5299c2ae9d2930d2ca2dc6545596fe1c8011fb25d838356a77e99290ab8debc",
+    "digest": "d00620335b6ccf50f0dcbdd0e2a13a13339d77b6b089b64680ecb9e97446d3da",
     "id": "SK-04",
     "path": ".agents/skills/design/contract.json",
     "title": "design contract"
@@ -2228,10 +2246,11 @@
     "depends": [
       "ARCH-02",
       "FM-02",
+      "FM-17",
       "FR-04",
       "RULE-03"
     ],
-    "digest": "ae450892785cf33633d552cec834091824ae0b2476bb48118b544720c4f3cd75",
+    "digest": "415b31246879c2689a6e2e8e87b1fa8d8168701393beca2810ba07879e797555",
     "id": "SK-05",
     "path": ".agents/skills/implement/contract.json",
     "title": "implement contract"
@@ -2240,11 +2259,12 @@
     "depends": [
       "AC-03",
       "ARCH-14",
+      "FM-17",
       "FR-06",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "6543f50831240ca3495623e702e7b4e30a7fbcb9f86ab8e6b30f04935a7e3e4f",
+    "digest": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
     "id": "SK-06",
     "path": ".agents/skills/generate-tests/contract.json",
     "title": "generate-tests contract"
@@ -2254,12 +2274,13 @@
       "AC-10",
       "ARCH-13",
       "FM-01",
+      "FM-17",
       "FR-07",
       "FR-12",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "888558981a37ce474b0d35c6ed7c74a18234249e01934da02b61d9ca6aa1faba",
+    "digest": "31e4d0e737bd1ba0056b5b984e5ded0f5934970ec542e3ae7e1dba9933936c18",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"
@@ -2269,13 +2290,14 @@
       "AC-04",
       "AC-11",
       "ARCH-03",
+      "FM-17",
       "FR-05",
       "FR-13",
       "RULE-03",
       "RULE-04",
       "RULE-05"
     ],
-    "digest": "a543f767b71193654f9f8dece9834bc94576310be103da5209b9e557b13c5a3d",
+    "digest": "e08d17fe492040d777af03c6bd7e50fe17212e2bb90cbf27c5a270c6e1cc24d7",
     "id": "SK-08",
     "path": ".agents/skills/manage-target/contract.json",
     "title": "manage-target contract"
@@ -2286,9 +2308,10 @@
       "ARCH-01",
       "ARCH-12",
       "FM-03",
+      "FM-17",
       "RULE-03"
     ],
-    "digest": "ce05078ff0470cffa7060c9fc86e7726a924f1738b30e0d8c56f72435bd18a59",
+    "digest": "49c523a58aae895660cf50a928f28ad0aebf14b15b107e5e4743a5ee499d3936",
     "id": "SK-09",
     "path": ".agents/skills/architecture-review/contract.json",
     "title": "architecture-review contract"
@@ -2297,10 +2320,11 @@
     "depends": [
       "ARCH-04",
       "ARCH-05",
+      "FM-17",
       "FR-01",
       "RULE-03"
     ],
-    "digest": "cd1fdb74ba0103e6fa357dd8c009ffe0d512b1f19edb98b028f55e85f5f69ea0",
+    "digest": "28518db1e771b625f826f8f09744342f7549c16885a0d366e75431c7e2b772ef",
     "id": "SK-10",
     "path": ".agents/skills/maintain-traceability/contract.json",
     "title": "maintain-traceability contract"
@@ -2309,10 +2333,11 @@
     "depends": [
       "AC-08",
       "ADR-04",
+      "FM-17",
       "FR-10",
       "RULE-03"
     ],
-    "digest": "3b1df10bba1c7a093e0a2024995b73c9c27d002d5aaf1ef1f1def231c58471bf",
+    "digest": "200d9eeaf17e8676b389b3aec50ed0f354b26bd7d2b9407a99dbefb67dec36c8",
     "id": "SK-11",
     "path": ".agents/skills/triage-issue/contract.json",
     "title": "triage-issue contract"
@@ -2321,10 +2346,11 @@
     "depends": [
       "AC-08",
       "ADR-04",
+      "FM-17",
       "FR-10",
       "RULE-03"
     ],
-    "digest": "7faa0fbe1d637558439f760045a2d361448d62fe1c2d1ef42a200381b7426bc3",
+    "digest": "22ab978c5b2162663d186012cf35ac2d2c2323e68c7b6eade33b10a7743c088b",
     "id": "SK-12",
     "path": ".agents/skills/resolve-issue/contract.json",
     "title": "resolve-issue contract"
@@ -2333,10 +2359,11 @@
     "depends": [
       "AC-08",
       "ADR-04",
+      "FM-17",
       "FR-10",
       "RULE-03"
     ],
-    "digest": "5d340b9134284c638fb97267c7d574e998cd94473419e4782a97fce1bd17ec08",
+    "digest": "3d1363d088b0a67483706fca6acfee70245dee2e863b36fe63d95851f3f2c2e3",
     "id": "SK-13",
     "path": ".agents/skills/request-decision/contract.json",
     "title": "request-decision contract"
@@ -2345,10 +2372,11 @@
     "depends": [
       "AC-08",
       "ADR-04",
+      "FM-17",
       "FR-10",
       "RULE-03"
     ],
-    "digest": "fb89edd7ccfb44ea48976530f45981cf7235444387f61fdcfd61d037318b84f9",
+    "digest": "aff01e958b98717ce05df5e760b77a60f1be2e135916010c5a7de53b0fa89c2a",
     "id": "SK-14",
     "path": ".agents/skills/reconcile-issues/contract.json",
     "title": "reconcile-issues contract"
@@ -2357,10 +2385,11 @@
     "depends": [
       "AC-08",
       "ADR-04",
+      "FM-17",
       "FR-10",
       "RULE-03"
     ],
-    "digest": "45a4dac1e7c0e045a27d9b4e34b62ecd8ff9a09b9dc303baf55f0596b12d65a2",
+    "digest": "349e607ad3738d5319c2cdcc55f5b5e0482be7bfa4f3361f9f764ad130d11329",
     "id": "SK-15",
     "path": ".agents/skills/prepare-pull-request/contract.json",
     "title": "prepare-pull-request contract"
@@ -2368,13 +2397,14 @@
   {
     "depends": [
       "AC-24",
+      "FM-17",
       "FR-18",
       "FR-19",
       "FR-21",
       "FR-25",
       "RULE-03"
     ],
-    "digest": "e15fd37660124432da184efe4a97c278c5406258110c13db0f8ed06081bbfc91",
+    "digest": "b1b008a01293216c682101b7c097efae4a6b24fd16ca00e6ffa562e50b275bf2",
     "id": "SK-16",
     "path": ".agents/skills/specmake-explore/contract.json",
     "title": "specmake-explore contract"
@@ -2383,13 +2413,14 @@
     "depends": [
       "AC-22",
       "FM-02",
+      "FM-17",
       "FR-04",
       "FR-05",
       "FR-23",
       "FR-24",
       "RULE-03"
     ],
-    "digest": "b7c4c72e3de65f0e8438cd4307046088a6144c55e746c4b2398a81e2cec2f332",
+    "digest": "ff592068413d8134a486458055898f48dbadf059b2992b3682c71666c52d6923",
     "id": "SK-17",
     "path": ".agents/skills/specmake-repair/contract.json",
     "title": "specmake-repair contract"

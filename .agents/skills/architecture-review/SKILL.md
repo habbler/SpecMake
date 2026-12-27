@@ -3,6 +3,8 @@ name: architecture-review
 description: Review module boundaries, typed contracts, interactions and failure recovery for coupling, information leakage, duplicated policy and avoidable complexity. Read only.
 ---
 
+Compare process participants, guards and directed payload types with the brief. Report discrepancies without repairs. Use the relevancy brief and refresh it when scope changes. If unavailable, explain the gap and broaden review.
+
 # Review a system through changes
 
 Leave the working tree unchanged. Read project instructions, any adjacent contract, the relevant requirements and one real execution path. Distinguish current defects from planned capabilities. Cite observed evidence and mark inferred interactions.

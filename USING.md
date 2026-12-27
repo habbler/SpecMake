@@ -17,6 +17,8 @@ Run `specmake plan`, inspect the destinations, then run `specmake build` and `sp
 
 See [change context and focused tests](documentation/relevance.md) for scope files, verification links and fallback behavior. Preview with `specmake test FR-01 --list` or `specmake test --change change.json --list`. Remove `--list` only in a trusted checkout.
 
+See [staged relevance coverage](documentation/relevance.md#enable-staged-coverage-checks-in-another-project) for optional incremental or complete coverage.
+
 ## Git hooks
 
 At a Git root, `specmake init` and `init --existing` install an executable local pre-commit launcher in an unused default hook slot. Projects outside Git continue to work. A clone needs its own setup. Use the same SpecMake environment for installation and checks.
@@ -109,6 +111,8 @@ For example, in the Greenfield ledger, `specmake graph brief SRC-01 --depth 4` r
 The [public trace](https://habbler.github.io/SpecMake/trace.html) is a separate, filtered publication. A local brief can contain private paths, titles, diagnostics and test names. Do not publish it as a public export.
 
 ## Agent-assisted development
+
+Each installed guide includes its operational contract. Prepare the [change brief](documentation/relevance.md#work-on-specmake-itself) before design or implementation. Refresh it after source or selector edits and include unknowns and the static test preview in review. Use the existing inputs for read-only work.
 
 In a new or adopted project, add the following sections to specmake.toml. This example assumes that TEST-01 maps to a test file and links to the implementation and requirement through the trace graph. Omit subjects to include every indexed artifact. Omit guidance if there is no local guide.
 

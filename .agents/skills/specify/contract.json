@@ -1,25 +1,29 @@
 {
   "id": "SK-01",
   "name": "specify",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "BR-01",
-    "FR-08"
+    "FR-08",
+    "FM-17"
   ],
   "inputs": [
     "request",
-    "existing clauses"
+    "existing clauses",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "business rule",
     "functional requirement",
-    "acceptance example"
+    "acceptance example",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "unique IDs",
     "observable outcome",
-    "scope boundary"
+    "scope boundary",
+    "Classify each new requirement and distinguish an unknown scope from a justified universal rule."
   ],
   "preserves": [
     "existing IDs",

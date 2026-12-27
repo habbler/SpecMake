@@ -10,6 +10,46 @@ python3 -m unittest discover -s tests/python -p test_relevance.py -v
 
 The first command produces Markdown for an agent or a Mermaid viewer. The second returns machine-readable entries, matching contexts, selectors, prerequisite edge IDs, accepted evidence, diagnostics and diagram source. The command uses the usual disposable index and semantic caches. It writes no decisions.
 
+## Work on SpecMake itself
+
+Start with the [framework model](../metadata/relevance.json), [classifications](../metadata/semantic.json) and [component and process diagrams](system-views.md). For a context compiler change, run from the repository root.
+
+```sh
+python3 implementations/python/specmake.py relevance metadata/context-compilation.json
+python3 implementations/python/specmake.py test --change metadata/context-compilation.json --list
+```
+
+Record the revision and any local edits separately from the command output. Give the agent the selectors, throughout and partial matches, prerequisites, source and test locations, and remaining gaps. The example covers FR-30, FM-14 and AC-31. For a change that also affects focused execution, use this project-relative change file instead.
+
+```json
+{"scope":[{"requirement":"FR-30"},{"requirement":"FR-31"}]}
+```
+
+Recompile before design or implementation and whenever the change, graph or model changes. FR-31, FM-15 and AC-32 now apply to part of the change. The static preview adds focused execution checks. Missing verification links can still require full discovery. To run just the directly linked Python tests for these two requirements in a trusted checkout, use `python3 implementations/python/specmake.py test FR-30 FR-31`. That narrower run omits prerequisite coverage.
+
+For a new clause, add its selectors in the same change. Update containment, feasible combinations, typed flows and guarded transitions where applicable. Review both views, keep IDs on moves and retire dangling references. To regenerate the published file safely, inspect existing edits first and use a temporary file.
+
+```sh
+tmp=$(mktemp) && python3 implementations/python/specmake.py relevance --views > "$tmp" &&
+  cp "$tmp" documentation/system-views.md && rm "$tmp"
+```
+
+Read-only inquiries use an existing change file and report unknowns without repairs. Only disposable indexes may change. Without a usable model or matching revision, disclose the gap and inspect the wider dependency graph, sources and tests. Never infer that an omitted item is independent.
+
+## Enable staged coverage checks in another project
+
+The framework requires complete coverage of all indexed FR, NFR, FM, INV and AC sections, including planned work. Other projects opt in via specmake.toml. The views path is workspace-relative and optional for consumers.
+
+```toml
+[relevance]
+mode = "incremental"
+views = "documentation/system-views.md"
+```
+
+Use `complete` to disallow missing classifications. In incremental mode, only IDs already unclassified at the comparison revision may remain unclassified. Moving a clause keeps its ID. Repairing a gap cannot offset a new one. With no baseline, all IDs need classifications. Both modes reject invalid declarations, unknown or empty selectors, broken hierarchies and stale configured views. For an explicit universal selector include a nonempty `relevancy_reason` alongside `relevancy` in the node's properties. A structurally valid but misleading classification still needs review.
+
+Install the [project hook](../USING.md#git-hooks). Use `specmake hooks run` locally and `specmake hooks run --base "$BASE"` in CI with the checked-out candidate in the index and a trusted comparison commit available locally. Generate the configured file with `specmake relevance --views` and stage the reviewed result. The ordinary report check alone does not compare classification gaps against Git.
+
 ## Describe the system once
 
 See [the example model](../examples/relevance/metadata/relevance.json). Put metadata/relevance.json in the configured workspace. Each axis maps a label to its parent or null. Use indexed IDs for the requirement axis. A context names one feasible combination of requirement, process and component. List only combinations that exist. A parent includes every context assigned to a descendant. A context assigned directly to a parent does not implicitly belong to any child.

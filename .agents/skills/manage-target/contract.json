@@ -1,7 +1,7 @@
 {
   "id": "SK-08",
   "name": "manage-target",
-  "version": 4,
+  "version": 5,
   "requires": [
     "RULE-03",
     "FR-05",
@@ -10,21 +10,25 @@
     "RULE-04",
     "RULE-05",
     "FR-13",
-    "AC-11"
+    "AC-11",
+    "FM-17"
   ],
   "inputs": [
     "target definitions",
     "ownership graph",
-    "current outputs"
+    "current outputs",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "target diff",
-    "retirement preview"
+    "retirement preview",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "compatibility",
     "destination uniqueness",
-    "surviving owners"
+    "surviving owners",
+    "Check published views against the model and inspect ownership before replacing any output."
   ],
   "preserves": [
     "shared outputs",

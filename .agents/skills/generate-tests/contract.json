@@ -1,29 +1,33 @@
 {
   "id": "SK-06",
   "name": "generate-tests",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-06",
     "RULE-01",
     "AC-03",
-    "ARCH-14"
+    "ARCH-14",
+    "FM-17"
   ],
   "inputs": [
     "approved predicate",
     "test strategy",
-    "target adapter"
+    "target adapter",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "abstract cases",
     "executable tests",
-    "replayable counterexample or search bounds"
+    "replayable counterexample or search bounds",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "boundary cases",
     "mutation sensitivity",
     "replay and shrinking",
-    "oracle independence"
+    "oracle independence",
+    "Classify new acceptance cases and link tests to the subjects they actually verify."
   ],
   "preserves": [
     "independent oracle",

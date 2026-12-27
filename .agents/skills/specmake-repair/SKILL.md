@@ -3,6 +3,8 @@ name: specmake-repair
 description: Prepare a minimal SpecMake implementation repair, validate it in isolation and apply only an authorized preview.
 ---
 
+Compare the candidate with the selected scope and protected owners. Report classification changes separately from the authorized repair. Use the relevancy brief and refresh it when scope changes. If unavailable, explain the gap and broaden review.
+
 # Prepare a controlled repair
 
 Use the project root and its AGENTS.md. Inspect current edits. Run `specmake revalidate` and `specmake repair plan`. Identify the accepted rule, counterexample, owners, protected sections and reviewers. Stop for unresolved intent. If the project has no implementation manifest, propose the narrowest mapping separately. Never expand permissions to make a candidate pass.

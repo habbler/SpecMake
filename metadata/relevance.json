@@ -1,0 +1,487 @@
+{
+  "requirement": {
+    "FR-01": null,
+    "FR-02": null,
+    "FR-03": null,
+    "FR-04": null,
+    "FR-05": null,
+    "FR-06": null,
+    "FR-07": null,
+    "FR-08": null,
+    "FR-09": null,
+    "FR-10": null,
+    "FR-11": null,
+    "FR-12": null,
+    "FR-13": null,
+    "FR-14": null,
+    "FR-15": null,
+    "FR-16": null,
+    "FR-17": "FR-02",
+    "FR-18": null,
+    "FR-19": "FR-03",
+    "FR-20": "FR-07",
+    "FR-21": "FR-01",
+    "FR-22": "FR-18",
+    "FR-23": "FR-12",
+    "FR-24": "FR-04",
+    "FR-25": "FR-18",
+    "FR-26": null,
+    "FR-27": "FR-26",
+    "FR-28": null,
+    "FR-29": null,
+    "FR-30": null,
+    "FR-31": null,
+    "FR-32": null,
+    "FR-33": "FR-14",
+    "FR-34": null
+  },
+  "component": {
+    "SpecMake": null,
+    "Sources": "SpecMake",
+    "Context": "SpecMake",
+    "Evidence": "SpecMake",
+    "Delivery": "SpecMake",
+    "Workspace": "Sources",
+    "Index": "Sources",
+    "Vocabulary": "Sources",
+    "Anchors": "Sources",
+    "Python": "Sources",
+    "Graph": "Context",
+    "Queries": "Context",
+    "Compiler": "Context",
+    "Workflows": "Context",
+    "Validators": "Evidence",
+    "Runner": "Evidence",
+    "Repair": "Evidence",
+    "Audit": "Evidence",
+    "Reports": "Delivery",
+    "Obligations": "Delivery",
+    "Status": "Delivery",
+    "Admission": "Delivery",
+    "Hooks": "Delivery"
+  },
+  "process": {
+    "Development": null,
+    "Adopt": "Development",
+    "Recover": "Adopt",
+    "Understand": "Development",
+    "Change": "Development",
+    "Review": "Development",
+    "Configure": "Adopt",
+    "Guide": "Adopt",
+    "Discover": "Understand",
+    "Locate": "Understand",
+    "Link": "Understand",
+    "Explore": "Understand",
+    "Compile": "Understand",
+    "Decide": "Change",
+    "Project": "Change",
+    "Validate": "Change",
+    "Repair": "Change",
+    "Execute": "Review",
+    "Verify": "Review",
+    "Revalidate": "Review",
+    "Assess": "Review",
+    "Protect": "Review",
+    "Publish": "Review",
+    "Commit": "Review"
+  },
+  "contexts": {
+    "work-1": {
+      "requirement": "FR-01",
+      "component": "Index",
+      "process": "Discover"
+    },
+    "work-2": {
+      "requirement": "FR-02",
+      "component": "Anchors",
+      "process": "Locate"
+    },
+    "work-3": {
+      "requirement": "FR-03",
+      "component": "Graph",
+      "process": "Link"
+    },
+    "work-4": {
+      "requirement": "FR-04",
+      "component": "Repair",
+      "process": "Validate"
+    },
+    "work-5": {
+      "requirement": "FR-05",
+      "component": "Reports",
+      "process": "Publish"
+    },
+    "work-6": {
+      "requirement": "FR-06",
+      "component": "Validators",
+      "process": "Verify"
+    },
+    "work-7": {
+      "requirement": "FR-07",
+      "component": "Index",
+      "process": "Recover"
+    },
+    "work-8": {
+      "requirement": "FR-08",
+      "component": "Reports",
+      "process": "Publish"
+    },
+    "work-9": {
+      "requirement": "FR-09",
+      "component": "Workspace",
+      "process": "Configure"
+    },
+    "work-10": {
+      "requirement": "FR-10",
+      "component": "Obligations",
+      "process": "Decide"
+    },
+    "work-11": {
+      "requirement": "FR-11",
+      "component": "Status",
+      "process": "Assess"
+    },
+    "work-12": {
+      "requirement": "FR-12",
+      "component": "Validators",
+      "process": "Verify"
+    },
+    "work-13": {
+      "requirement": "FR-13",
+      "component": "Reports",
+      "process": "Protect"
+    },
+    "work-14": {
+      "requirement": "FR-14",
+      "component": "Workflows",
+      "process": "Guide"
+    },
+    "work-15": {
+      "requirement": "FR-15",
+      "component": "Vocabulary",
+      "process": "Discover"
+    },
+    "work-16": {
+      "requirement": "FR-16",
+      "component": "Graph",
+      "process": "Link"
+    },
+    "work-17": {
+      "requirement": "FR-17",
+      "component": "Anchors",
+      "process": "Locate"
+    },
+    "work-18": {
+      "requirement": "FR-18",
+      "component": "Queries",
+      "process": "Explore"
+    },
+    "work-19": {
+      "requirement": "FR-19",
+      "component": "Graph",
+      "process": "Project"
+    },
+    "work-20": {
+      "requirement": "FR-20",
+      "component": "Index",
+      "process": "Recover"
+    },
+    "work-21": {
+      "requirement": "FR-21",
+      "component": "Python",
+      "process": "Discover"
+    },
+    "work-22": {
+      "requirement": "FR-22",
+      "component": "Queries",
+      "process": "Explore"
+    },
+    "work-23": {
+      "requirement": "FR-23",
+      "component": "Validators",
+      "process": "Revalidate"
+    },
+    "work-24": {
+      "requirement": "FR-24",
+      "component": "Repair",
+      "process": "Repair"
+    },
+    "work-25": {
+      "requirement": "FR-25",
+      "component": "Queries",
+      "process": "Explore"
+    },
+    "work-26": {
+      "requirement": "FR-26",
+      "component": "Audit",
+      "process": "Assess"
+    },
+    "work-27": {
+      "requirement": "FR-27",
+      "component": "Audit",
+      "process": "Verify"
+    },
+    "work-28": {
+      "requirement": "FR-28",
+      "component": "Admission",
+      "process": "Commit"
+    },
+    "work-29": {
+      "requirement": "FR-29",
+      "component": "Hooks",
+      "process": "Configure"
+    },
+    "work-30": {
+      "requirement": "FR-30",
+      "component": "Compiler",
+      "process": "Compile"
+    },
+    "work-31": {
+      "requirement": "FR-31",
+      "component": "Runner",
+      "process": "Execute"
+    },
+    "work-32": {
+      "requirement": "FR-32",
+      "component": "Compiler",
+      "process": "Project"
+    },
+    "work-33": {
+      "requirement": "FR-33",
+      "component": "Workflows",
+      "process": "Guide"
+    },
+    "work-34": {
+      "requirement": "FR-34",
+      "component": "Admission",
+      "process": "Commit"
+    },
+    "work-30-peer": {
+      "requirement": "FR-30",
+      "component": "Graph",
+      "process": "Compile"
+    },
+    "work-31-peer": {
+      "requirement": "FR-31",
+      "component": "Compiler",
+      "process": "Execute"
+    },
+    "work-32-peer": {
+      "requirement": "FR-32",
+      "component": "Reports",
+      "process": "Publish"
+    },
+    "work-33-peer": {
+      "requirement": "FR-33",
+      "component": "Workflows",
+      "process": "Compile"
+    },
+    "work-34-peer": {
+      "requirement": "FR-34",
+      "component": "Hooks",
+      "process": "Commit"
+    }
+  },
+  "flows": [
+    [
+      "Workspace",
+      "Index",
+      "TOML",
+      "Project configuration"
+    ],
+    [
+      "Index",
+      "Graph",
+      "Python",
+      "Artifact rows"
+    ],
+    [
+      "Vocabulary",
+      "Graph",
+      "JSON",
+      "Kind registry"
+    ],
+    [
+      "Anchors",
+      "Graph",
+      "Python",
+      "Resolved regions"
+    ],
+    [
+      "Python",
+      "Graph",
+      "AST",
+      "Observations"
+    ],
+    [
+      "Graph",
+      "Queries",
+      "Python",
+      "Snapshot"
+    ],
+    [
+      "Graph",
+      "Compiler",
+      "Python",
+      "Typed edges"
+    ],
+    [
+      "Compiler",
+      "Workflows",
+      "CLI",
+      "Change brief"
+    ],
+    [
+      "Compiler",
+      "Runner",
+      "Python",
+      "Selected IDs"
+    ],
+    [
+      "Runner",
+      "Validators",
+      "unittest",
+      "Test results"
+    ],
+    [
+      "Repair",
+      "Validators",
+      "CLI",
+      "Candidate tree"
+    ],
+    [
+      "Audit",
+      "Status",
+      "JSON",
+      "Coverage"
+    ],
+    [
+      "Obligations",
+      "Status",
+      "JSON",
+      "Decisions"
+    ],
+    [
+      "Validators",
+      "Status",
+      "JSON",
+      "Receipts"
+    ],
+    [
+      "Status",
+      "Reports",
+      "Python",
+      "Assessment"
+    ],
+    [
+      "Hooks",
+      "Admission",
+      "Git",
+      "Staged tree"
+    ],
+    [
+      "Compiler",
+      "Admission",
+      "Python",
+      "Scope diagnostics"
+    ]
+  ],
+  "steps": [
+    [
+      "Configure",
+      "Guide",
+      "Ready"
+    ],
+    [
+      "Guide",
+      "Discover",
+      "Request"
+    ],
+    [
+      "Discover",
+      "Locate",
+      "Regions"
+    ],
+    [
+      "Locate",
+      "Link",
+      "Resolved"
+    ],
+    [
+      "Link",
+      "Explore",
+      "Question"
+    ],
+    [
+      "Link",
+      "Compile",
+      "Change"
+    ],
+    [
+      "Compile",
+      "Decide",
+      "Unclear"
+    ],
+    [
+      "Decide",
+      "Compile",
+      "Scope revised"
+    ],
+    [
+      "Compile",
+      "Project",
+      "Selected"
+    ],
+    [
+      "Project",
+      "Validate",
+      "Candidate"
+    ],
+    [
+      "Validate",
+      "Repair",
+      "Violation"
+    ],
+    [
+      "Repair",
+      "Validate",
+      "Recheck"
+    ],
+    [
+      "Validate",
+      "Execute",
+      "Trusted"
+    ],
+    [
+      "Execute",
+      "Verify",
+      "Selected checks"
+    ],
+    [
+      "Verify",
+      "Revalidate",
+      "Evidence"
+    ],
+    [
+      "Revalidate",
+      "Assess",
+      "Current"
+    ],
+    [
+      "Assess",
+      "Protect",
+      "Reports"
+    ],
+    [
+      "Protect",
+      "Publish",
+      "Clean"
+    ],
+    [
+      "Publish",
+      "Commit",
+      "Staged"
+    ]
+  ]
+}

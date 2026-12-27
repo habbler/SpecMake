@@ -1,26 +1,30 @@
 {
   "id": "SK-10",
   "name": "maintain-traceability",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-01",
     "ARCH-04",
-    "ARCH-05"
+    "ARCH-05",
+    "FM-17"
   ],
   "inputs": [
     "old and new fragments",
     "text anchors",
-    "trace links"
+    "trace links",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "binding decisions",
-    "trace diff"
+    "trace diff",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "ID uniqueness",
     "context agreement",
-    "dangling links"
+    "dangling links",
+    "Audit selectors for moved, split and retired IDs. Check the refreshed component and process views."
   ],
   "preserves": [
     "stable identities",

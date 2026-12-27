@@ -54,6 +54,16 @@ def run(root: t.Path, operation: str) -> int:
     return 0
 
 
+def portable_contract(key: str) -> str:
+    """Expose the operational contract without installing foreign graph IDs."""
+    folder = Path(__file__).with_name("guides")
+    if not folder.exists():
+        folder = Path(__file__).resolve().parents[2] / ".agents/skills"
+    data = json.loads((folder / key / "contract.json").read_text("utf8"))
+    fields = ("inputs", "outputs", "validators", "preserves")
+    return "\n".join(f"- **{field.title()}** — {', '.join(data[field])}" for field in fields)
+
+
 def procedures(
     pack: t.Record,
     advice: str,
@@ -76,7 +86,8 @@ def procedures(
             description, procedure = entry
         raw = (
             f"---\nname: {name}\ndescription: {description}\n---\n\n"
-            f"{pack['common']}\n\n{advice}\n\n{procedure}\n"
+            f"{pack['common']}\n\n{advice}\n\n{pack['relevance']}\n\n"
+            f"{portable_contract(key)}\n\n{procedure}\n"
         ).encode()
         yield name, raw
     for folder, name in (("exploration", "specmake-explore"), ("repairs", "specmake-repair")):
@@ -86,4 +97,5 @@ def procedures(
         context = f"Project profile is {language}."
         if config:
             context += f" Read local guidance in {config}."
+        context += "\n\n" + pack["relevance"] + "\n\n" + portable_contract(name)
         yield name, (source.read_text("utf8") + "\n" + context + "\n").encode()

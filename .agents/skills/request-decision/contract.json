@@ -1,24 +1,28 @@
 {
   "id": "SK-13",
   "name": "request-decision",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-10",
     "ADR-04",
-    "AC-08"
+    "AC-08",
+    "FM-17"
   ],
   "inputs": [
     "conflicting observations",
-    "affected artifacts"
+    "affected artifacts",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "decision options",
-    "issue preview"
+    "issue preview",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "counterexamples",
-    "duplicate review"
+    "duplicate review",
+    "Show which feasible combinations distinguish the alternatives. Leave uncertain classifications open."
   ],
   "preserves": [
     "accepted intent",

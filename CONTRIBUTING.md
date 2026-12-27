@@ -6,6 +6,8 @@ For a new report target copy targets/catalog.json to a new name and choose a uni
 
 ## Check staged engine changes
 
+FR-34 and FM-18 check complete framework relevancy on every staged tree, including metadata-only edits. Follow [the framework example](documentation/relevance.md#work-on-specmake-itself) to classify clauses and regenerate the published views. FR-28 separately checks Python changes.
+
 In a trusted checkout inspect `git config --get core.hooksPath` and any existing local pre-commit hook. If there is no competing hook, enable the versioned hook once per clone. For an existing hook manager use [explicit integration and registration](USING.md#existing-hook-managers). The framework dispatches `specmake hooks run` to the versioned FR-28 gate.
 
 ```sh

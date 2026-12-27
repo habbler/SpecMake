@@ -1,25 +1,29 @@
 {
   "id": "SK-03",
   "name": "impact-analysis",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-03",
     "ARCH-02",
-    "ARCH-03"
+    "ARCH-03",
+    "FM-17"
   ],
   "inputs": [
     "change set",
     "trace graph",
-    "target definitions"
+    "target definitions",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "impact report",
-    "unknown dependencies"
+    "unknown dependencies",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "reverse reachability",
-    "projection comparison"
+    "projection comparison",
+    "Compare scope with reverse impact paths. Report unknown classifications without edits."
   ],
   "preserves": [
     "working tree",

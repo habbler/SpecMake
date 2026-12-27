@@ -3,6 +3,8 @@ name: implement
 description: Generate or repair a SpecMake implementation for an approved requirement while preserving valid behaviour.
 ---
 
+Trace the brief to the code before editing and reselect after changes to interfaces or scope. Use the relevancy brief and refresh it when scope changes. If unavailable, explain the gap and broaden review.
+
 Read the adjacent [contract](contract.json) and apply the repository's AGENTS.md.
 
 When developing SpecMake itself, follow the mandatory framework steps in AGENTS.md first. Identify the FR, FM and AC in the framework index. If a necessary rule is missing, specify it before writing code. Verify the staged change with the repository hook before publication.

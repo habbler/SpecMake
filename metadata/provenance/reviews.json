@@ -1,94 +1,106 @@
 {
   "FR-04": {
-    "inputs": "8f88c63e563e95f8da782b64cad61e7314533478320c9c5935411bd2e10b85b4",
-    "reason": "The fixture now reconstructs the inputs to repair review. No replacement guard or assertion about failed, obsolete or unnecessary repairs changed."
+    "inputs": "0a893c7734c2f351286bed7f84e76bdb94f890cc1c3083d7fe705f3917454c58",
+    "reason": "Scope guidance is advisory during repair. The existing replacement, ownership and obsolete-candidate checks still distinguish an authorized edit from an unnecessary write."
   },
   "FR-05": {
-    "inputs": "133ec8a5dabd414a3d20fdb08332cc811c6d358cdbceb5abbb3a8b30a4d3892f",
-    "reason": "The recovery fixture restores the complete example set. Target sharing, ownership and collision controls still apply to unchanged target descriptors."
+    "inputs": "5b82bb71e533af2de7aed33d6a4b27fbc14957e45a90199d651c65aa2efac851",
+    "reason": "The published model is an explicitly checked projection. It adds no report writer or ownership exception. Collision, sharing and target retirement cases remain applicable."
   },
   "FR-06": {
-    "inputs": "00e7a84c40e7d393f44c237b057f60a9e6c352c9ac60cf4ac926992276ad5cde",
-    "reason": "The new observations distinguish diagnostic runs from suite certification. Comparison, unknown outcome and independent oracle checks retain the same expected outcomes."
+    "inputs": "be38f4f9725f1abeb58dbfdbeea86812b316261eba814063fce41badc0b17528",
+    "reason": "Focused checks remain diagnostic. None of the validator, protected replacement or independent oracle cases has changed its expected evidence."
   },
   "FR-07": {
-    "inputs": "cccab5f695032a1a852fcab3dcc8994ae52d5a9e8c845dfc86a840d2772d7fbf",
-    "reason": "Six bootstrap cases exposed missing hook and example inputs in the copy. The repaired test now compares every declared evidence hash before checking the plan on both sides of cache deletion. All original assertions remain."
+    "inputs": "8bd3ecdd64cd587c69872549eb09bd5993d360a5102955102e6309a39dda1447",
+    "reason": "Historical tree reads now supply a comparison base. Conflict, cache recovery and revision cases still exercise the same recovery rules."
   },
   "FR-09": {
-    "inputs": "60a7256a9e604129e03c4db1fa6e576e55be3d59a4a352406a20b1b624a1f2d3",
-    "reason": "Restoring the billing example to a disposable fixture does not change independent project initialization, path containment or adoption expectations."
+    "inputs": "c0dc45862463e388a9e17cea4f87867ef721b877634fd80e1f5d3a72f2f96bbd",
+    "reason": "The coverage opt-in leaves the default workspace layout and existing-source adoption unchanged. Path escape checks remain in force."
   },
   "FR-10": {
-    "inputs": "60d904392ba930f087ad506f07f8275330177d0b248eca8eff9e535121516408",
-    "reason": "OBL-20 and OBL-21 have distinct observed examples and a shared decision. Both resolved offline. Reconciliation identifies them as internal and leaves tracker bindings unchanged."
+    "inputs": "b4656cb4085ad66863223de70d50482e881bf30d62d54e7ecbeccde9895bc88b",
+    "reason": "The three new groups use normal local receipts. Blockers, reconciliation and duplicate-publication controls still apply with no new tracker operation."
   },
   "FR-11": {
-    "inputs": "bb2db4ab4c033d5691e7140cce84c824baa1022f21d8dca0cd09f80980bd992e",
-    "reason": "The report distinguishes resolved obligations from missing acceptance reviews. The development view still requires current passing evidence and the matching decision for verified status."
+    "inputs": "e81fd75f2696a7dedd4651a60c11acf7e03c96e6dad4cfc3c2b6bdc90a7aa02a",
+    "reason": "Relevance adoption adds a milestone and requirement mappings. Existing blocker and stale-evidence controls continue to require a decision separate from execution."
   },
   "FR-12": {
-    "inputs": "2ff75beb58007aad51e2e8094879a7a30504d0e81bbb6f17930de53fa263658f",
-    "reason": "A change to the test fixture invalidated the shared fingerprint. Existing upstream, unknown and receipt cases continue to enforce independent execution and review."
+    "inputs": "9c11aabfbd732ea9b53b3d3bd0de65b772f7496a60269c98ae4383789b704ce5",
+    "reason": "Model inputs are now in the shared test fingerprint. Upstream invalidation, review freshness and input race checks still govern certification."
   },
   "FR-13": {
-    "inputs": "1f4ef7a174511d7cbd273ec1fb4b09bdd35088f4c42675c1d4b45d66aaa2bed6",
-    "reason": "The edited-report and target controls retain their original expected write sets. Restoring complete inputs removed unrelated drift without relaxing conflict detection."
+    "inputs": "d8fa3defb0ebd4eef3c1d6a56410b39a17ff58cde5949ce227da7af2e12a1091",
+    "reason": "No output conflict guard changed. The new views command emits stdout and the caller separately reviews replacements. Existing rollback and mixed text cases remain relevant."
   },
   "FR-14": {
-    "inputs": "44660e5c61924bc2dddbf642a181685dd2f2dcdcf6d4bb071dfe6f53df82e035",
-    "reason": "The hook is copied as evidence, without Git activation in the fixture. The portable workflow installation and synchronization contract remains independent."
+    "inputs": "8285d0faedff81e5f63294c027b94fc21fc1c9446fc489a1ebd21b574385dbe5",
+    "reason": "All 17 installed guides carry portable inputs and checks. The agent pack and sync cases still protect local guidance, managed edits and language profiles."
   },
   "FR-15": {
-    "inputs": "d0195e0500e6fe9825643525391345f013867c20d11781b0340a8e6fd18fadf6",
-    "reason": "EX-05 and EX-06 use the existing Example kind. The vocabulary and invalid-profile controls are unchanged."
+    "inputs": "991527d43fed7fb25628a55b5c39cbb5ce9b27a33d6b652fd793e0b9b9d19649",
+    "reason": "Relevancy uses the existing node properties field. Vocabulary version and malformed-profile cases remain unchanged."
   },
   "FR-16": {
-    "inputs": "f20c985c78eac8ee1a1e762be766c0cbe94da347d5e97196a7c3175637238f75",
-    "reason": "The two new example dependencies retain consumer-to-prerequisite direction. No accepted assertion, scope or standing was changed."
+    "inputs": "1d4ca9c0cbe06b4722a8d02571f809e11a93bc887e016f64014568a25e45cc56",
+    "reason": "The added declarations use accepted Python implementation and verification links. Import, typed edge identity and standing tests still cover the same representation."
   },
   "FR-17": {
-    "inputs": "521fc0c5ad7a2b40de6aa7f868208cc89c08e17ae30d75d5cf6f6a8b35d790a0",
-    "reason": "Adding an assertion moved the recovery declaration. Its stable anchor still resolves. Existing ambiguity and relocation cases retain the intended boundary."
+    "inputs": "fa95e873666b473f7bd7a5e6c0b50e48a8031fa63c801e806e10fb09da3bbb1a",
+    "reason": "New declaration anchors resolved in the bindings audit. Region ambiguity, relocation and explicit lineage semantics are unchanged."
   },
   "FR-18": {
-    "inputs": "fc72be5cecbe8dd3adb208d404b90088c075ac83f046ce0d0009a5c1ac99a90b",
-    "reason": "The added example-to-case traces are ordinary dependencies. Scope filters, witness ordering and historical edge behavior remain covered by the same cases."
+    "inputs": "7772fc4c493acb31d122635d5d0cd2d0f5b9ae888be4587faf8ad8e922916168",
+    "reason": "Applicability is separate from reachability. Existing bounded query, revision and removed-edge witnesses still cover graph traversal."
   },
   "FR-19": {
-    "inputs": "ea24bf2365fcc7245421ee17c2514eba7754c0e23b84036e7c2dc49a8cae3266",
-    "reason": "Comparing declared inputs in the recovery test does not alter property selection. Branch, absence, location and membership expectations are unchanged."
+    "inputs": "c390c3d0084639b46d86a0b7893b3516b09d8e622ade6588388f5589b3f2cf4f",
+    "reason": "A relevance selector chooses contexts, without changing declared property reads. Collection, absence and branch switch cases remain applicable."
   },
   "FR-20": {
-    "inputs": "eb4fe84276c32de19a15544ae133e0fa8b6dc09f9b78eda1126a234f5220af75",
-    "reason": "The new recovery copy starts with complete source inputs and no disposable cache. The existing warm and cold projections remain independently compared."
+    "inputs": "fa3309932dfe0a48288753c163cb209cb78425200d1e8d6df9cb75b0faf9593c",
+    "reason": "Coverage is computed from a fresh source inventory. The cache implementation is unchanged and the warm/cold and integrity cases retain their original oracle."
   },
   "FR-21": {
-    "inputs": "9001b1d377b6b933375482f91d8436fb33655fd4328b14c79dc89d3e2af32b0b",
-    "reason": "The modified test declaration is still discovered statically. No extraction logic changed and the import sentinel and scope controls remain independent."
+    "inputs": "6c584a10bcb5439e126b0b0cfa2b9192b33174d3c495a88738a09340888fc6f0",
+    "reason": "Focused previews use static inventory. No Python extraction logic or import behavior changed. Sentinel and rebinding cases still apply."
   },
   "FR-23": {
-    "inputs": "2070b62587cad7a01951411f13fef3478d59361820d61c2dab18d0cf4a6c2049",
-    "reason": "The fixture failure distinguished stale inputs from changed semantics. No receipt retention, premise or independent approval rule changed."
+    "inputs": "463a72603345c0be269c39c4264420ac2f366dbf466f1275918a0c0d5e7b144c",
+    "reason": "Comparing classified IDs adds no validation cutoff. Existing witness equality, changed inputs and unknown observations remain covered."
   },
   "FR-24": {
-    "inputs": "805b1e1152b6de26d3e73e2c85f8a9446509d235b100e1092b4b7f2e983cd2c2",
-    "reason": "The fixture correction is confined to recovery tests. Protected output, obsolete preview and rollback expectations in controlled repair remain intact."
+    "inputs": "879dc55cc1c486457af4d955020ac6709b17683d882fc423fd2e9948358d0fc5",
+    "reason": "Repair guidance explicitly separates scope edits from authorized candidates. Protected paths, trial outcomes, rollback and stale previews retain their existing checks."
   },
   "FR-25": {
-    "inputs": "720f48cb9acbbf27ef18602233a399e66350766839d3bd7c7f1bf41e5c505b8d",
-    "reason": "Acceptance observations are indexed artifacts. Existing read-only exploration and scoped evidence checks still exercise the same paths and revision rules."
+    "inputs": "63990cebc8fe74e1c2b738b3ada6fc0a5bc89adf95f9ed5cef6a78900c94c7c3",
+    "reason": "The exploration guide requires existing inputs and discloses gaps. Revision, witness and sync checks still exercise read-only behavior. The installation case also checks the unknown clause."
   },
   "FR-26": {
-    "inputs": "4e874807fac4f03897d3dfd270c0275a39902e2576ca15497bc5b5b371d250da",
-    "reason": "The recovery control still maps to FR-07 and now verifies evidence parity. Direct function and test inventories, the core comparison and isolated repair checks remain independent."
+    "inputs": "4b53b5cbd0006040162aac125d42833ca6967e912b6fe6b51f8b7fc83fea3b69",
+    "reason": "The audit includes the new gate module and test inventory. The coverage, binding and frozen repair drill cases retain their original expectations. Historical unlinked functions remain visible."
   },
   "FR-30": {
-    "inputs": "c201d6cbaae3b4436602e034775d194eb4d71d38e4aa5c29547e78be7bf610ef",
-    "reason": "AC-31 and EX-05 establish the two-row cancellation scope, inherited and partial clauses, preserved pairings, separate prerequisite status and visible unknowns. Inspected both diagrams and implementation locations. Invalid selectors and cycles are rejected. Coverage is limited to declared contexts."
+    "inputs": "455e937d323b3e725fd4ea59849dc9c8c864843dcb5bb11ddcf97188173b65cd",
+    "reason": "The complete views command reuses the brief renderer. Correlated selectors, partial matches, prerequisites, cycles and billing diagram checks still distinguish the scope rules."
   },
   "FR-31": {
-    "inputs": "97cb27357f2d6884244af42924ca80b8ae3f442db1886d46015064afbc1fed6c",
-    "reason": "AC-32 and EX-06 distinguish three selected checks from five discovered tests. The unrelated issuing fault fails on explicit selection. Missing or ineligible links trigger fallback. Static listing avoids imports, empty runs fail and focused runs preserve the suite receipt."
+    "inputs": "1b7ad1d95f05f3b13e6768d2e5cd36404ab519bdb550e3a465c70b1514f15f6a",
+    "reason": "The execution and inventory algorithms are unchanged. Static selection, coverage fallback and focused failure controls still protect full-suite receipts."
+  },
+  "FR-32": {
+    "inputs": "b3c1bc4c62b6928aca70fc4c6cb3f4581b89bc2fae410602d31418188e86d70a",
+    "reason": "AC-33 enumerates source headings independently, compares both published diagrams to the renderer and checks the compiler scope against code, tests and a disjoint hook clause."
+  },
+  "FR-33": {
+    "inputs": "4285d4e7ffe1a1c55740314e6b70f7a371cff2cf2f8135c831a64dc9ca92fd1b",
+    "reason": "AC-34 exercises expansion from compilation to execution, additional linked tests, unknowns without tracked edits and contract parity across the installed guides. Agent judgment remains subject to review."
+  },
+  "FR-34": {
+    "inputs": "ed2b34081bafb141dc223752f4133634156c644ed334e20e43e296320a440c32",
+    "reason": "AC-35 exercises real staged and explicit-base checks, unstaged repairs, malformed models, stale views, moves and equal-count gap substitution. Structural checks cannot determine intended meaning."
   }
 }

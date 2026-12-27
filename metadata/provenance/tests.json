@@ -1,5 +1,5 @@
 {
-  "inputs": "ef2139a330c45f114ae4d44c37a554bc465c2fc763107976133ef5cea018f0d4",
+  "inputs": "64455f8e19cf8421574496b05b90ff0b330dbb261f2e38b08ff4ed1e86272a8a",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -121,6 +121,12 @@
     "test_relevance.RelevanceTests.test_prerequisite_is_not_implicit_scope",
     "test_relevance.RelevanceTests.test_static_selection",
     "test_relevance.RelevanceTests.test_union_preserves_pairings",
+    "test_relevance_adoption.Adoption.test_expand_brief",
+    "test_relevance_adoption.Adoption.test_framework_coverage",
+    "test_relevance_adoption.Adoption.test_incremental_identity",
+    "test_relevance_adoption.Adoption.test_installed_contracts",
+    "test_relevance_adoption.Adoption.test_invalid_models",
+    "test_relevance_adoption.Adoption.test_staged_relevance",
     "test_revalidation.Revalidation.test_boundary",
     "test_revalidation.Revalidation.test_oracle",
     "test_revalidation.Revalidation.test_support",

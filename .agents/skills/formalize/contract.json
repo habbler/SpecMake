@@ -1,7 +1,7 @@
 {
   "id": "SK-02",
   "name": "formalize",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FM-01",
@@ -9,23 +9,27 @@
     "FM-03",
     "ARCH-11",
     "ARCH-12",
-    "ARCH-13"
+    "ARCH-13",
+    "FM-17"
   ],
   "inputs": [
     "approved clauses",
-    "domain assumptions"
+    "domain assumptions",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "formal predicate",
     "counterexample",
     "representation choice",
-    "assurance limits"
+    "assurance limits",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "boundary evaluation",
     "consistency with source",
     "non-vacuous witness",
-    "independent oracle scope"
+    "independent oracle scope",
+    "Check the formal clause against feasible triples and show a case outside its scope."
   ],
   "preserves": [
     "approved meaning",

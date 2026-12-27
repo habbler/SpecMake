@@ -3,6 +3,8 @@ name: design
 description: Decompose a system or feature into responsibilities, typed interfaces and interactions. Use when deciding boundaries, state ownership or how a change crosses modules.
 ---
 
+Compare the brief with both diagrams before choosing boundaries. Identify typed flows and process guards affected by the design. Use the relevancy brief and refresh it when scope changes. If unavailable, explain the gap and broaden review.
+
 # Design from a change and a failure
 
 Respect project instructions and any adjacent skill contract. Read the relevant requirements, existing decisions and one real caller. State the target, assumptions and proposed change. Keep proposals separate from accepted decisions. For design-only requests leave implementation files untouched.

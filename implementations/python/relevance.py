@@ -207,6 +207,18 @@ def brief(root: t.Path, path: str, graph: t.Record, texts: t.Strings) -> t.Recor
 
 
 def run(root: t.Path, index: t.Index, args: t.Namespace) -> int:
-    result = brief(root, args.change, *snapshot(root, index))
+    graph, texts = snapshot(root, index)
+    if args.views:
+        if args.json:
+            raise ValueError("--views produces Markdown only")
+        if __package__:
+            from . import relevance_gate
+        else:
+            import relevance_gate
+        _, area = project.config(root)
+        model = records.load(project.local(area, "metadata/relevance.json"))
+        print(relevance_gate.views(model, Lattice(model, graph["nodes"])), end="")
+        return 0
+    result = brief(root, args.change, graph, texts)
     print(json.dumps(result, indent=2, sort_keys=True) if args.json else markdown(result))
     return 0

@@ -1,10 +1,38 @@
 {
   "id": "SK-16",
   "name": "specmake-explore",
-  "version": 1,
-  "requires": ["RULE-03", "FR-25", "FR-18", "FR-19", "FR-21", "AC-24"],
-  "inputs": ["project question", "artifact or search terms", "revision and filters"],
-  "outputs": ["answer with source and edge references", "limits and open decisions"],
-  "validators": ["identity and revision", "query parity", "evidence freshness", "no tracked changes"],
-  "preserves": ["source files", "review and execution receipts", "uncertainty", "publication boundary"]
+  "version": 2,
+  "requires": [
+    "RULE-03",
+    "FR-25",
+    "FR-18",
+    "FR-19",
+    "FR-21",
+    "AC-24",
+    "FM-17"
+  ],
+  "inputs": [
+    "project question",
+    "artifact or search terms",
+    "revision and filters",
+    "revision, relevancy model and change selectors when available"
+  ],
+  "outputs": [
+    "answer with source and edge references",
+    "limits and open decisions",
+    "change brief with evidence locations and gaps, or broader review with limits"
+  ],
+  "validators": [
+    "identity and revision",
+    "query parity",
+    "evidence freshness",
+    "no tracked changes",
+    "For a scoped inquiry use an existing change file at the requested revision. Report unknown classifications without writes or test execution."
+  ],
+  "preserves": [
+    "source files",
+    "review and execution receipts",
+    "uncertainty",
+    "publication boundary"
+  ]
 }

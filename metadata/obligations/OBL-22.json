@@ -19,5 +19,12 @@
   "targets": [
     "python"
   ],
-  "escalate": false
+  "escalate": false,
+  "resolution": {
+    "OBL-22": "51818279f9cd58b125d09207ab2065281e0be6d0bcd9f4635492628807fe0011",
+    "AC-33": "3c315c62fdc6a5f4b03167b719d92703627f1e5af23bdbc17793b59a5ff03a87",
+    "ADR-34": "9a33533964018f31bd620173e367d3da2db9c119a42eb66a0c79d2e3361d2574",
+    "FM-16": "7989dc4de05cd324fc1171c97e470e5dfad31beebb5c6a06b0015fe5b77f4e70",
+    "FR-32": "fd2af5daba3e58c339d55e2fdff0088568c56b10e8037b8fa93319eaba0f2947"
+  }
 }

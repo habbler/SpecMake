@@ -72,6 +72,7 @@ Generated from identified sections. Edit the sources.
 | ADR-31 | [Check the Git index before creating an engine commit](../architecture/decisions/commit-check.md) | AC-29, ADR-30, FM-12, FR-28 |
 | ADR-32 | [Use Git's effective pre-commit path](../architecture/decisions/hook-activation.md) | AC-30, ADR-31, FM-13, FR-29 |
 | ADR-33 | [Share a finite model across briefs, views and focused checks](../architecture/decisions/relevance.md) | AC-31, AC-32, FM-14, FM-15, FR-30, FR-31 |
+| ADR-34 | [Share the model and compare classification gaps by identity](../architecture/decisions/relevance-adoption.md) | AC-33, AC-34, AC-35, FM-16, FM-17, FM-18 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -208,23 +209,23 @@ Generated from identified sections. Edit the sources.
 | RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
 | RULE-04 | [GitHub Pages handbook](../rules/generators/reports.md) | BR-04, FR-05, FR-08 |
 | RULE-05 | [Development report](../rules/generators/reports.md) | FR-10, FR-11 |
-| SK-01 | [specify contract](../.agents/skills/specify/contract.json) | BR-01, FR-08, RULE-03 |
-| SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | ARCH-11, ARCH-12, ARCH-13, FM-01, FM-02, FM-03, RULE-03 |
-| SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FR-03, RULE-03 |
-| SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, RULE-03 |
-| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FR-04, RULE-03 |
-| SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FR-06, RULE-01, RULE-03 |
-| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FR-07, FR-12, RULE-01, RULE-03 |
-| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FR-05, FR-13, RULE-03, RULE-04, RULE-05 |
-| SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, RULE-03 |
-| SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FR-01, RULE-03 |
-| SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
-| SK-12 | [resolve-issue contract](../.agents/skills/resolve-issue/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
-| SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
-| SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
-| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FR-10, RULE-03 |
-| SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FR-18, FR-19, FR-21, FR-25, RULE-03 |
-| SK-17 | [specmake-repair contract](../.agents/skills/specmake-repair/contract.json) | AC-22, FM-02, FR-04, FR-05, FR-23, FR-24, RULE-03 |
+| SK-01 | [specify contract](../.agents/skills/specify/contract.json) | BR-01, FM-17, FR-08, RULE-03 |
+| SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | ARCH-11, ARCH-12, ARCH-13, FM-01, FM-02, FM-03, FM-17, RULE-03 |
+| SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FM-17, FR-03, RULE-03 |
+| SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, RULE-03 |
+| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, RULE-03 |
+| SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FM-17, FR-06, RULE-01, RULE-03 |
+| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-07, FR-12, RULE-01, RULE-03 |
+| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-13, RULE-03, RULE-04, RULE-05 |
+| SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, FM-17, RULE-03 |
+| SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FR-01, RULE-03 |
+| SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
+| SK-12 | [resolve-issue contract](../.agents/skills/resolve-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
+| SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
+| SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
+| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
+| SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FM-17, FR-18, FR-19, FR-21, FR-25, RULE-03 |
+| SK-17 | [specmake-repair contract](../.agents/skills/specmake-repair/contract.json) | AC-22, FM-02, FM-17, FR-04, FR-05, FR-23, FR-24, RULE-03 |
 | UC-01 | [What changes with a rule?](../specifications/business/semantic-dependencies.md) | BR-05 |
 | UC-02 | [Why does this line exist?](../specifications/business/semantic-dependencies.md) | BR-06 |
 | UC-03 | [Which requirements lack an implementation?](../specifications/business/semantic-dependencies.md) | BR-05 |

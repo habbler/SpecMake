@@ -1,29 +1,33 @@
 {
   "id": "SK-09",
   "name": "architecture-review",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "ARCH-01",
     "ADR-01",
     "FM-03",
-    "ARCH-12"
+    "ARCH-12",
+    "FM-17"
   ],
   "inputs": [
     "candidate diff",
     "architecture decisions",
-    "dependency paths"
+    "dependency paths",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "prioritized findings",
     "counterexamples",
-    "interaction risks"
+    "interaction risks",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "change simulation",
     "ownership audit",
     "type agreement",
-    "failure recovery"
+    "failure recovery",
+    "Compare process participants, guards and directed payload types with the brief. Report discrepancies without repairs."
   ],
   "preserves": [
     "working tree",

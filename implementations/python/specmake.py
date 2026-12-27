@@ -268,7 +268,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("hooks").add_argument("operation", choices=["install", "status", "register", "run"])
+    hooks = commands.add_parser("hooks")
+    hooks.add_argument("--base", help="trusted comparison commit for hooks run")
+    hooks.add_argument("operation", choices=["install", "status", "register", "run"])
     commands.add_parser("init").add_argument("--existing", action="store_true")
     compare = commands.add_parser("compare", help="run a trusted comparison without updating receipts")
     compare.add_argument("validator")
@@ -286,7 +288,9 @@ def main() -> int:
     tests.add_argument("--change", metavar="SCOPE")
     tests.add_argument("--list", action="store_true", help="select without importing tests")
     relevance_cmd = commands.add_parser("relevance", help="compile scoped context and diagrams")
-    relevance_cmd.add_argument("change", help="project-relative change scope JSON")
+    selection_scope = relevance_cmd.add_mutually_exclusive_group(required=True)
+    selection_scope.add_argument("--views", action="store_true", help="print complete Markdown diagrams")
+    selection_scope.add_argument("change", nargs="?", help="project-relative change scope JSON")
     relevance_cmd.add_argument("--json", action="store_true")
     graph_parser = commands.add_parser("graph", help="inspect the semantic projection")
     graph_parser.add_argument("action", choices=("schema","snapshot","impact","explain","show","pairs","changes","explore","gaps","assess","why","reads","python","find","brief"))
@@ -381,7 +385,9 @@ def main() -> int:
         if args.command == "hooks":
             project.config(root)
             if args.operation == "run":
-                return hook_activation.run(root)
+                return hook_activation.run(root, args.base)
+            if args.base is not None:
+                raise ValueError("--base requires hooks run")
             return hook_activation.enforce(root, args.operation)
         if args.command == "init":
             project.initialize(root, args.existing)

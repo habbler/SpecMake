@@ -7,7 +7,7 @@ from pathlib import Path
 
 if __package__:
     from . import contracts as t
-    from . import development, function_coverage, project, python_facts, records, revisions, semantic, specmake
+    from . import development, function_coverage, project, python_facts, records, relevance_gate, revisions, semantic, specmake
 else:
     import contracts as t
     import development
@@ -15,6 +15,7 @@ else:
     import project
     import python_facts
     import records
+    import relevance_gate
     import revisions
     import semantic
     import specmake
@@ -116,6 +117,7 @@ def run(root: Path, repo: Path, revision: str) -> int:
     with revisions.tree(repo, revision) as (base, commit):
         changes = subjects(base, root)
         errors = violations(base, root, changes) if changes else []
+        errors.extend(relevance_gate.violations(root, specmake.index, base, framework=True))
     print(f"FR-28 against {commit[:12]}: {len(changes)} changed subjects")
     for error in errors:
         print(error, file=sys.stderr)
@@ -126,4 +128,4 @@ if __name__ == "__main__":
     try:
         sys.exit(run(Path(__file__).resolve().parents[2], Path.cwd(), sys.argv[1]))
     except (OSError, ValueError, KeyError) as exc:
-        sys.exit(f"FR-28: {exc}")
+        sys.exit(f"FR-28/FR-34: {exc}")

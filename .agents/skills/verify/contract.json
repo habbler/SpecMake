@@ -1,7 +1,7 @@
 {
   "id": "SK-07",
   "name": "verify",
-  "version": 3,
+  "version": 4,
   "requires": [
     "RULE-03",
     "FM-01",
@@ -9,24 +9,28 @@
     "FR-07",
     "FR-12",
     "AC-10",
-    "ARCH-13"
+    "ARCH-13",
+    "FM-17"
   ],
   "inputs": [
     "claim",
     "candidate revision",
-    "checker context"
+    "checker context",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "evidence report",
     "outstanding obligations",
-    "risk-based check selection"
+    "risk-based check selection",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "subject identity",
     "independent checks",
     "freshness",
     "assurance level",
-    "missing evidence"
+    "missing evidence",
+    "Compare the static test preview with the brief and explain unlinked tests and fallback before any authorized run."
   ],
   "preserves": [
     "working tree",

@@ -1,24 +1,28 @@
 {
   "id": "SK-11",
   "name": "triage-issue",
-  "version": 1,
+  "version": 2,
   "requires": [
     "RULE-03",
     "FR-10",
     "ADR-04",
-    "AC-08"
+    "AC-08",
+    "FM-17"
   ],
   "inputs": [
     "issue URL",
-    "current requirements"
+    "current requirements",
+    "revision, relevancy model and change selectors when available"
   ],
   "outputs": [
     "proposed obligation",
-    "impact paths"
+    "impact paths",
+    "change brief with evidence locations and gaps, or broader review with limits"
   ],
   "validators": [
     "existing bindings",
-    "reproducer"
+    "reproducer",
+    "Identify candidate selectors from the reproducer and flag unclassified clauses without assigning intent."
   ],
   "preserves": [
     "accepted intent",
