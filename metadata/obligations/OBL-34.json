@@ -1,0 +1,26 @@
+{
+  "title": "Independent self-description",
+  "kind": "development",
+  "question": "Compare scoped competency answers and protect independent admission.",
+  "links": {
+    "requirement": [
+      "FR-44"
+    ],
+    "contract": [
+      "FM-28"
+    ],
+    "acceptance": [
+      "AC-45"
+    ]
+  },
+  "cases": {
+    "reflective-44": "Demonstrate AC-45 against independent expected results."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [
+    "OBL-33"
+  ],
+  "escalate": false
+}

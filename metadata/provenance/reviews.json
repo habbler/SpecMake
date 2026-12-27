@@ -1,118 +1,118 @@
 {
   "FR-04": {
-    "inputs": "1b407fbeaadf49581e81abe6b6b0e2c9e8d60688bfd0d140ce89a65cef034be7",
-    "reason": "Scope findings cannot authorize a replacement. The trusted repair checks still reject unnecessary, obsolete and unavailable replacements and exercise rollback."
+    "inputs": "d5c64847df9d71856374c94210b500f2d07c80ebfbe4e16a46754427018c1346",
+    "reason": "No repair operation or write boundary changed; the new admission and learning clauses are proposals. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Scope findings cannot authorize a replacement. The trusted repair checks still reject unnecessary, obsolete and unavailable replacements and exercise rollback."
   },
   "FR-05": {
-    "inputs": "b8e722653407a51b68c0b013d3d3ef8faf69cb7bcc34a2cfcda1658cd8bab4ed",
-    "reason": "The new ownership map describes applicability evidence only. Existing target ownership checks still reject duplicate writers and exercise release and sharing."
+    "inputs": "448e657a9f0b40541e455e104c44e9705b3db34871bd4903630977d74eb997c5",
+    "reason": "No target ownership or writer semantics changed; projected reports add proposed records only. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The new ownership map describes applicability evidence only. Existing target ownership checks still reject duplicate writers and exercise release and sharing."
   },
   "FR-06": {
-    "inputs": "a06ff668c61d7522be38fc6ec05e7dcd3fa79186fd9ec46dbb31e9497bac4582",
-    "reason": "Potential gaps do not count as verification. The existing allowed outcomes, oracle boundaries and inconclusive cases retain independent expected results."
+    "inputs": "9ba1c72cda0d5a09f7854fc207d699c4a90f6aa9ed26dc2bca212161c32a6cbe",
+    "reason": "The new abstract cases have no executable evidence or acceptance; existing independent comparisons are unchanged. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Potential gaps do not count as verification. The existing allowed outcomes, oracle boundaries and inconclusive cases retain independent expected results."
   },
   "FR-07": {
-    "inputs": "fe87ed30262da2e06f04436558b8758530227718fcb8369f6f8d579f53087d4b",
-    "reason": "Historical evidence uses explicit Git snapshots. Cache recovery, revision, conflict and receipt cases still test Git reconstruction independently of recorded observations."
+    "inputs": "373b714bb22807a92660757137ed0dca33a73160d02db4b5536f91103ef82830",
+    "reason": "New obligation records and dependencies are additive; recovery and rebuild fixtures passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Historical evidence uses explicit Git snapshots. Cache recovery, revision, conflict and receipt cases still test Git reconstruction independently of recorded observations."
   },
   "FR-09": {
-    "inputs": "61c43ea6656c732756055f86922d391642df71c37047aea2affb2447eea4c360",
-    "reason": "Consumer review uses the configured workspace. New, existing and escaping project paths keep their original isolation tests."
+    "inputs": "b85b53ec31f433a07a742ab9f57901a0d87bed75b4e34eb8cbfe6aec9ac1dd6f",
+    "reason": "No adoption config, layout, or adapter changed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Consumer review uses the configured workspace. New, existing and escaping project paths keep their original isolation tests."
   },
   "FR-10": {
-    "inputs": "438bc5dfec1364a778b4cf1da7b325ef892a842cc5a45aa83aec06f0f3df25ea",
-    "reason": "The three additional groups use offline decision links. Blocker, reconciliation and single publication cases are unchanged and relevance records trigger no tracker action."
+    "inputs": "f7aa4dbd652d9921b5a0107f3dc0e3091ce9090b84b0cb4d567a88f04eb34d0f",
+    "reason": "Seven local obligations were added with no tracker binding or publication; existing reconciliation and blocker cases passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The three additional groups use offline decision links. Blocker, reconciliation and single publication cases are unchanged and relevance records trigger no tracker action."
   },
   "FR-11": {
-    "inputs": "3000cc241ecf50e6de816e8f37a21a43446c7f20ab9d3696f9ba3ed1d9c6da9e",
-    "reason": "The additional milestone and mapped checks flow through the existing assessment. Blocker, receipt refresh, review and missing evidence cases still prevent premature promotion."
+    "inputs": "ebc08fab3e32fbd8ee2d25a0c2ed8208b790742e4210777019a559fb020c39a5",
+    "reason": "The regenerated status shows all seven new requirements as proposed and unmapped, with downstream blockers rather than promotion. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The additional milestone and mapped checks flow through the existing assessment. Blocker, receipt refresh, review and missing evidence cases still prevent premature promotion."
   },
   "FR-12": {
-    "inputs": "a0109892d7b098d9dc55f06c128bf91dd5e7f322a41838325f43492b03865ee4",
-    "reason": "FR-12 now includes Workspace configuration as well as validator inputs. Upstream invalidation, review boundaries, input races and independent checks retain their original semantics."
+    "inputs": "e82c63672c441ea05e242dfbc837ef92fab85dd1e24ec0b15d47c159844ebdc5",
+    "reason": "No validator or review rule changed; stale reviews were surfaced after the metadata update and execution did not renew them. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: FR-12 now includes Workspace configuration as well as validator inputs. Upstream invalidation, review boundaries, input races and independent checks retain their original semantics."
   },
   "FR-13": {
-    "inputs": "e6f28ea0a018f311e14439f2d09602ea04d0c31f755d18ae9b2375b54a5fbcc1",
-    "reason": "No output writer was added. Review commands emit previews and leave managed destinations subject to the existing protection and rollback checks."
+    "inputs": "f33d22fd3ef6297b2d6957c3500296cd2171e3e762bc40a539e20f57530c1640",
+    "reason": "The plan was inspected and only managed reports regenerated; existing protection and rollback cases passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: No output writer was added. Review commands emit previews and leave managed destinations subject to the existing protection and rollback checks."
   },
   "FR-14": {
-    "inputs": "aabd1b48e25f782125308b17ad4b40b5f935471e1c143b2e626b9db17034da77",
-    "reason": "Updated portable guidance carries the optional review command. Installation, synchronization and conflict checks still exercise profile composition and preservation of local edits."
+    "inputs": "d9e37f28a6e59de8de08f1bf1ac0bdc19dd1f5170e608859d2a9a85f1444633e",
+    "reason": "No portable workflow contracts changed; new capabilities remain a design only. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Updated portable guidance carries the optional review command. Installation, synchronization and conflict checks still exercise profile composition and preservation of local edits."
   },
   "FR-15": {
-    "inputs": "6a6b3c4ee0856b170e03eb0992a7392a4e5036a69fbc97c30d3168edb98a0d83",
-    "reason": "New owners and evidence use separate metadata. Existing schema acceptance and invalid-profile rejection continue to exercise the vocabulary boundary."
+    "inputs": "3071098e87ce6a5826b494f15d7cefaef3ab2dffe45485922be220b2f857fe78",
+    "reason": "The profile and registry interpreter are byte-for-byte unchanged; proposed reflective definitions do not change schema 1. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: New owners and evidence use separate metadata. Existing schema acceptance and invalid-profile rejection continue to exercise the vocabulary boundary."
   },
   "FR-16": {
-    "inputs": "27f0651a72cb17875112fe232acb758fd0f4ac71cb73f8fe5d6a9fe8c5bec6a2",
-    "reason": "The detector reads accepted typed edges. Import, profile, standing and round-trip cases remain unchanged and no inferred edges are published."
+    "inputs": "d4f080525bf89c81595524e7186b4241c81d82486a15f67240e9cb6244a1c791",
+    "reason": "All previous nodes and typed edges remain identical; new trace pairs are additive and validated. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The detector reads accepted typed edges. Import, profile, standing and round-trip cases remain unchanged and no inferred edges are published."
   },
   "FR-17": {
-    "inputs": "c830182b299664e17780b298f5052105e128deee81b9d51f0fb35290b9d85b0b",
-    "reason": "Ownership witnesses use resolved declaration locations. The anchor, lineage and recovery cases still exercise identity stability and reject ambiguous rebinding."
+    "inputs": "3e9a3a5b8e5729b3b98069cbb0799496f9f648d27d7728f5aaca21d8c971efaf",
+    "reason": "No existing anchors or region resolution logic changed; the new sections have unique IDs. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Ownership witnesses use resolved declaration locations. The anchor, lineage and recovery cases still exercise identity stability and reject ambiguous rebinding."
   },
   "FR-18": {
-    "inputs": "5e4cda2db53d3ef892842e49fb1fb965b6c2bc6fdf955156c4946e3249cf22af",
-    "reason": "Separate discrepancy queries leave graph reachability unchanged. Scoped paths, historical revisions, locations and removed edges keep their original query checks."
+    "inputs": "f636c173e7462156c719625d681d8dd35be152d9eb17718949f051435509c54e",
+    "reason": "The new FR-38 is queryable through the existing graph brief with source and prerequisite witnesses; existing query behavior remains unchanged. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Separate discrepancy queries leave graph reachability unchanged. Scoped paths, historical revisions, locations and removed edges keep their original query checks."
   },
   "FR-19": {
-    "inputs": "b324dbb1a66dbacc7d0df3093fed808a2332664554b5d5c72f8bad3b2f016034",
-    "reason": "Review fingerprints are independent of property reads. Branches, missing members, signature changes and propagation cases still exercise selector precision."
+    "inputs": "fae468ef769e0dc7a615b987bf7e098a900657552c4ab1b0b7acc3f0b4685f2f",
+    "reason": "No named read or selector behavior changed; the new definition-read semantics are prospective. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Review fingerprints are independent of property reads. Branches, missing members, signature changes and propagation cases still exercise selector precision."
   },
   "FR-20": {
-    "inputs": "e3b221cc29de91bed11171c465623bd80f208cad57529ae96bdf5858200f96bc",
-    "reason": "The detector reads the semantic snapshot without changing cache behavior. Warm versus cold, history and integrity cases retain their independent expectations."
+    "inputs": "7c31bc73998b5d69cd469be39759b233e9ba315a84a958217ccb1ed2d01570ad",
+    "reason": "Existing cache/revision/cold-vs-warm cases passed; new declarations use the existing index. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The detector reads the semantic snapshot without changing cache behavior. Warm versus cold, history and integrity cases retain their independent expectations."
   },
   "FR-21": {
-    "inputs": "1cdb9780ce592607f8e1fa621ee122851d5e96c0bc2ed27ff8114c2766c72de4",
-    "reason": "The detector consumes static Python syntax for declaration identity. Existing sentinel, shadowing, parse failure and nested scope tests continue to exercise non-executing observation."
+    "inputs": "1161a380e19cf39caf9c608176bf993c303a481c507bf0153f2fbd68c90ca4d6",
+    "reason": "No Python source provider or source module was altered. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The detector consumes static Python syntax for declaration identity. Existing sentinel, shadowing, parse failure and nested scope tests continue to exercise non-executing observation."
   },
   "FR-23": {
-    "inputs": "0d6c97ca3c947fb8abfbd2968461973af703dd598ee293077cef02d80f56cce4",
-    "reason": "Relevance dispositions cannot renew validation. Cutoff and witness controls still distinguish equal observations from missing or changed support."
+    "inputs": "f66f066e9e1ba06e096f1055ef98a88eeb483690042584020e3ad294659690eb",
+    "reason": "No rule interpreter or revalidation policy changed; the new abstract inference cases do not grant cutoff authority. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Relevance dispositions cannot renew validation. Cutoff and witness controls still distinguish equal observations from missing or changed support."
   },
   "FR-24": {
-    "inputs": "8669a80e2fa49cb27839058517c9edc78131831bb66ffcba12f8ab68b43471fe",
-    "reason": "Scope review reports suspected discrepancies independently of repair. Protected writes, staged trials, late edits and independent checks continue to constrain the candidate."
+    "inputs": "4d443e7b5defb23da2397b670a9c73b0d97b220b623827596a52debc7529b379",
+    "reason": "No candidate, oracle, permissions or repair code changed; the new capability execution policy is prospective. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Scope review reports suspected discrepancies independently of repair. Protected writes, staged trials, late edits and independent checks continue to constrain the candidate."
   },
   "FR-25": {
-    "inputs": "9d79cf0a903bd6e1ae44b166047f01bca15795de1a9f098d9de42e1392995730",
-    "reason": "Review is local and read-only. The existing scoped witness, revision, open question and sync tests still distinguish investigation from approval."
+    "inputs": "2b6a8891c092a2e1e4fe8fef10804936f9b59a8d90085ada0037e13a786a467e",
+    "reason": "Read-only graph brief and relevance scope were inspected with no accepted changes caused by those queries. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Review is local and read-only. The existing scoped witness, revision, open question and sync tests still distinguish investigation from approval."
   },
   "FR-26": {
-    "inputs": "e20e4a16cc537ea904b311f1e184bac9a0c8f6f9bcb176ad40fe948311bc8586",
-    "reason": "New source and test declarations are in the static inventory and publication list. The self-hosting audit, independent loader comparison, coverage and frozen drill still exercise their original boundaries."
+    "inputs": "c0cea967c8b1fb477b86cc69006ec3cc4dc049a1f358a757a84d4a4635b27565",
+    "reason": "Binding audit reports 144 linked of 222 functions and no errors; core validator and frozen-controller regression passed; new competency criteria are not yet evidence. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: New source and test declarations are in the static inventory and publication list. The self-hosting audit, independent loader comparison, coverage and frozen drill still exercise their original boundaries."
   },
   "FR-30": {
-    "inputs": "201d492e7f5fb339774344a0691a7858b8ee471faceb665a6a52f835a9b42c76",
-    "reason": "More classified inputs do not change selector semantics. The independent billing example still checks paired combinations, partial matches, prerequisites, diagrams and invalid scopes."
+    "inputs": "87249b23b00f375928459c7abfc98751624dc890bc460194995676b28b086cd6",
+    "reason": "New contexts use existing finite triples and selectors; the recomputed scope has no unclassified items and legacy lattice rows are unchanged. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: More classified inputs do not change selector semantics. The independent billing example still checks paired combinations, partial matches, prerequisites, diagrams and invalid scopes."
   },
   "FR-31": {
-    "inputs": "3b7e1d93331fcb21c5abad4de553bece571770e6a60ca7d6f1b1603ec30cfa27",
-    "reason": "The test command continues to use accepted verification links independently of ownership hints. Static preview, focused failure and fallback controls preserve receipt separation."
+    "inputs": "6cc078612b2788281926f53c1b4fe8a1314cc711fbfb2cb66ce8a6ff0a793530",
+    "reason": "The planned requirements have no executable tests; the preview correctly falls back to full discovery, which passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The test command continues to use accepted verification links independently of ownership hints. Static preview, focused failure and fallback controls preserve receipt separation."
   },
   "FR-32": {
-    "inputs": "6754ebd52dfef90abc1d8dd96869a4f057825fa744e495ca096a59736a360060",
-    "reason": "Every indexed section and workflow now has a scope. The framework coverage and expanded brief cases still compare source headings, both diagrams and linked selectors against independent expectations."
+    "inputs": "302da20902953486e89ce63285d8c19a84c6cd3700ea870661348c6f29926b26",
+    "reason": "New clauses are classified; the regenerated views are identical because existing component/process pairings are reused. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Every indexed section and workflow now has a scope. The framework coverage and expanded brief cases still compare source headings, both diagrams and linked selectors against independent expectations."
   },
   "FR-33": {
-    "inputs": "f4dd2b9282158bc5e48bc2181b463bd592a3c61e04b35d6bc8437986c6fd16a8",
-    "reason": "The traceability guide and distributed instructions now include optional discrepancy review. Contract parity, change expansion and read-only evidence cases remain applicable."
+    "inputs": "850ff9c57e1f9725b48994ba25a8257121db5ace97bf4d0fb1ee7833096080d1",
+    "reason": "Existing workflow instructions are unchanged; both baseline and refreshed scope were compiled and focused selection previewed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The traceability guide and distributed instructions now include optional discrepancy review. Contract parity, change expansion and read-only evidence cases remain applicable."
   },
   "FR-34": {
-    "inputs": "03bf6592796cf25ec46532a0d33a69007379b4c7404830dbed2b1d71438c8ae3",
-    "reason": "BR is included in coverage. Existing index versus worktree, invalid model, stale view and equal-count gap replacement cases continue to enforce structural validity."
+    "inputs": "a90095e8517daed9569afb58afa1c88ddf9b0fa9c76d44529db46d04c96e9edb",
+    "reason": "The complete framework lattice has no unclassified items after additive scope changes; mapped staged-coverage checks passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: BR is included in coverage. Existing index versus worktree, invalid model, stale view and equal-count gap replacement cases continue to enforce structural validity."
   },
   "FR-35": {
-    "inputs": "67de49084118d8ef5cd1768c09ddaab55a93bfd73ea29cd39eedb247e1c04069",
-    "reason": "AC-36 removes known component relationships in memory and checks independent text and history witnesses. Synthetic ownership, interface, process, dependency and repeated Git observations distinguish omissions from automatic propagation."
+    "inputs": "982c6433067fb004cfa74a46bf019627b196d845913459b9224abf7d867ac1a8",
+    "reason": "The independent findings identified new disjoint prerequisite scopes; each was reviewed separately without propagating applicability. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: AC-36 removes known component relationships in memory and checks independent text and history witnesses. Synthetic ownership, interface, process, dependency and repeated Git observations distinguish omissions from automatic propagation."
   },
   "FR-36": {
-    "inputs": "f5dd56d4aeffa44e47e5317f8a5a61d39c2bd8c701df7e6d21a01b2ae94e233d",
-    "reason": "AC-37 covers both dispositions, unchanged data order, unrelated edits and invalidation on source and clause changes. Retained decisions without evidence and malformed reasons cannot silently pass."
+    "inputs": "07cc97a2345a892a260c47158e3af51c7c3d41f93cf757cceaee9d3c37f6bf6e",
+    "reason": "Twenty-four new reviewed, fingerprinted exclusions justify prerequisites rather than applicability; no old decision was changed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: AC-37 covers both dispositions, unchanged data order, unrelated edits and invalidation on source and clause changes. Retained decisions without evidence and malformed reasons cannot silently pass."
   },
   "FR-37": {
-    "inputs": "5a8b60d64f9a52747651fd2933abfaa21fef9fcb1a68f4712d37b933897713d2",
-    "reason": "AC-38 exercises metadata-only changes through the real Git index with default and explicit bases. It distinguishes inherited debt from changed, newly introduced, obsolete and confirmed findings in both coverage policies."
+    "inputs": "3c5c2c0a96e6c57eb41cdf192c496784a7d6ed4ddf1756960d3d3873cd12238b",
+    "reason": "The incremental review control passed and the candidate relevance report contains no unresolved finding; exact staged admission is still required. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: AC-38 exercises metadata-only changes through the real Git index with default and explicit bases. It distinguishes inherited debt from changed, newly introduced, obsolete and confirmed findings in both coverage policies."
   }
 }

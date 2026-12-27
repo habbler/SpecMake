@@ -26,6 +26,10 @@ See [SpecMake’s own component and process diagrams](documentation/system-views
 
 [Compile a change brief and view component and process diagrams](documentation/relevance.md). Preview linked tests with `specmake test FR-30 FR-31 --list`. Remove `--list` to run them without refreshing the full-suite receipt.
 
+## Reflective ontology roadmap
+
+[Assessment and incremental development path](development/reflective-ontology.md) · [Requirements FR-38–FR-44](specifications/functional/reflective-ontology.md) · [Formal model](specifications/formal/reflective-ontology.md) · [Acceptance scenarios](tests/abstract/reflective-ontology.md) · [Architecture](architecture/reflective-ontology.md). Proposed work, not implemented functionality.
+
 ## Semantic index · 0.14
 
 [See how SpecMake checks itself](documentation/self-hosting.md). Inspect unlinked engine functions, compare three decisions with executable contracts and try a repair drill in a disposable copy.

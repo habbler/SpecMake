@@ -1,4 +1,19 @@
 {
+  "BR-07:dependency:BR-04": {
+    "fingerprint": "2fdda307783c8426a8f2fc387944136006074753d8f9214e703c3dc75dd87fd5",
+    "reason": "Self-hosting is a foundation; ordinary development of SpecMake under BR-04 need not involve extending its ontology.",
+    "state": "intentional"
+  },
+  "BR-07:dependency:BR-05": {
+    "fingerprint": "b8d7115a36ad00e3af4513492e7c2e9d381b492ecb79fc72afccc20992ddd043",
+    "reason": "Relevant change context supports learning, but ordinary context reduction need not introduce knowledge types.",
+    "state": "intentional"
+  },
+  "BR-07:dependency:BR-06": {
+    "fingerprint": "061d7fa6b64172623f370dcbe9875153cfef228f96d40b6cccd96b9d5d27dbb0",
+    "reason": "Stable artifact identity supports reflective knowledge; ordinary artifact lookup need not model its own ontology.",
+    "state": "intentional"
+  },
   "FR-01:verifies:Reports": {
     "fingerprint": "0e32b3b613d966cde660ccf8837939262434a7b41eb4fe310c20bf88fadb93b1",
     "reason": "The bootstrap duplicate and move tests inspect fragment identity through generated output. Report layout does not define identity.",
@@ -382,6 +397,111 @@
   "FR-37:dependency:FR-36": {
     "fingerprint": "12076e273e2060344fd83ba3906a6f9cbf2ac5aefdec51ffc5480ded1fa4e3a4",
     "reason": "Admission reads dispositions. Updating a reason can be reviewed before staging.",
+    "state": "intentional"
+  },
+  "FR-38:dependency:FR-15": {
+    "fingerprint": "f675a46f98e3482d62d4032d564089153c5af5c212a32b0d60a1e508b722d9e6",
+    "reason": "Project registry definitions consume the validated schema; validating an existing profile alone does not require reflective projection.",
+    "state": "intentional"
+  },
+  "FR-38:dependency:FR-16": {
+    "fingerprint": "ad3b32c40c2d57a493b93c4bfc6beb87b686942ba1c91f32fc3638f72c0b0ebe",
+    "reason": "Reflection preserves typed assertions; importing a normal edge does not require exposing its type definition as a graph entity.",
+    "state": "intentional"
+  },
+  "FR-38:dependency:FR-18": {
+    "fingerprint": "335ab2f58fc3cf4c068ccbb8073ea739fb3da5a6a335de10b75c6995d5c73e32",
+    "reason": "Reflective definitions use the existing scoped query interface; ordinary instance queries need not alter the registry projection.",
+    "state": "intentional"
+  },
+  "FR-39:dependency:FR-30": {
+    "fingerprint": "889fb9be8045730aae7788af9642b8bcbfb5bfe76b07d7c3df164240fbc17092",
+    "reason": "The unified projection must preserve existing scope compilation; ordinary scope queries do not require a generalized data model.",
+    "state": "intentional"
+  },
+  "FR-39:dependency:FR-32": {
+    "fingerprint": "a1b42eb2b8026f58286078ae006a1bf2fd512b5c06d8f03dd4aa8732177bfc09",
+    "reason": "The framework model supplies a migration fixture; maintaining its current diagram need not change ontology projection.",
+    "state": "intentional"
+  },
+  "FR-39:dependency:FR-38": {
+    "fingerprint": "d96552aaf0d62e89e7a056949e01b8464d01806cdb5e94112df597f2603735bb",
+    "reason": "Model integration consumes the reflective registry; inspecting a definition alone does not require integrating the relevance model.",
+    "state": "intentional"
+  },
+  "FR-40:dependency:FR-14": {
+    "fingerprint": "18aa1bcf50c42e93b4d43e58f4f9530b3aeeefd3a05ab3f5d51754a984f0bfd2",
+    "reason": "Existing workflow contracts provide capability descriptions; installing an ordinary skill does not require planning capabilities.",
+    "state": "intentional"
+  },
+  "FR-40:dependency:FR-24": {
+    "fingerprint": "f7272ce2c3cb2a3fa5e2cb24df26922d5d9e98dddcc5028a809c7f57353e91f4",
+    "reason": "The existing controlled repair boundary constrains effects; a standalone repair need not discover a capability composition.",
+    "state": "intentional"
+  },
+  "FR-40:dependency:FR-39": {
+    "fingerprint": "1d7be7f159366da1aa4821f26675047e383e6e1fc5663319bd96f9d89cc616b9",
+    "reason": "Capabilities use modeled components and context; projecting an interface need not construct a capability plan.",
+    "state": "intentional"
+  },
+  "FR-41:dependency:FR-23": {
+    "fingerprint": "49ebb70832adeea730beb08072420b8c0d276eaf7f1e10e3cf2629f06906a316",
+    "reason": "Rule inference must preserve evidence freshness; revalidating an existing property need not evaluate new declarative rules.",
+    "state": "intentional"
+  },
+  "FR-41:dependency:FR-38": {
+    "fingerprint": "29a0c6672554ed71b08accd31a002f37f804c34df5b91144cb53f94a6a865bcb",
+    "reason": "Rule declarations use reflective signatures; inspecting a plain kind definition need not run inference.",
+    "state": "intentional"
+  },
+  "FR-42:dependency:FR-35": {
+    "fingerprint": "337ade8daebd620ef971df17652c1b6a8e68a7655e5c42d4da278f2fffccc412",
+    "reason": "Relevance omission witnesses are a learning example; finding a relevance omission alone does not require proposing a new ontology type.",
+    "state": "intentional"
+  },
+  "FR-42:dependency:FR-36": {
+    "fingerprint": "4747a8370841dafaadd0eed1569e91fa56ee80e283a6893ab7eb558dcc14a8b5",
+    "reason": "Learning retains explicit dispositions; reviewing an ordinary applicability finding need not learn a new concept.",
+    "state": "intentional"
+  },
+  "FR-42:dependency:FR-39": {
+    "fingerprint": "8dceb1c48c577fad1c31c9f260682bd80664d4f5bcfc8b45c9470723fefcf657",
+    "reason": "Learning can use integrated model observations; generating architecture views does not itself propose ontology revisions.",
+    "state": "intentional"
+  },
+  "FR-42:dependency:FR-41": {
+    "fingerprint": "63471a771ccdddd3f1a83f3bd85a80bcf0076e1412429d7767f72164b6e2287f",
+    "reason": "Learning consumes derivations and counterexamples; evaluating a fixed rule does not require revising the ontology.",
+    "state": "intentional"
+  },
+  "FR-43:dependency:FR-38": {
+    "fingerprint": "2bc8385474ec2eeaabec5cb77e5175ecc80a9a82f50e8657b1572496f393e611",
+    "reason": "Ontology composition relies on defined identities; inspection of a single profile need not resolve multiple imports.",
+    "state": "intentional"
+  },
+  "FR-43:dependency:FR-42": {
+    "fingerprint": "7482e37b08caab3314bb1cb66778b0ba13d8b005c2c2c1c82df419726d239047",
+    "reason": "Mapping revisions use reviewed knowledge evolution; learning an assertion in one ontology need not compose another.",
+    "state": "intentional"
+  },
+  "FR-44:dependency:FR-26": {
+    "fingerprint": "cb345c3b534071bc044374d4f66557aebbbab13597a41da397325c6ad1fafe21",
+    "reason": "The frozen-controller drill is an independent validation precedent; existing self-hosting coverage checks do not prove full self-description.",
+    "state": "intentional"
+  },
+  "FR-44:dependency:FR-37": {
+    "fingerprint": "2adc8aadf5a817a9f8d22d60f8fa2bec62186af87b4c48719bfc94517768b43b",
+    "reason": "Staged admission protects accepted scope; ordinary relevance review need not assess the ontology kernel.",
+    "state": "intentional"
+  },
+  "FR-44:dependency:FR-40": {
+    "fingerprint": "2d40f8228150d02f776e90e5060e13bac0746ff72672ef8a696f4327415b7720",
+    "reason": "Capability and effect descriptions supply self-description questions; planning a capability does not itself assess kernel evolution.",
+    "state": "intentional"
+  },
+  "FR-44:dependency:FR-43": {
+    "fingerprint": "571f9db18dd473fba7cfa3687145c050149c900defb50f6ed9ff62dcf6fc06ed",
+    "reason": "Cross-ontology mappings are part of the final coverage assessment; resolving an import need not run that full assessment.",
     "state": "intentional"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "title": "Model integration",
+  "kind": "development",
+  "question": "Unify architecture and generalized relevance with legacy parity.",
+  "links": {
+    "requirement": [
+      "FR-39"
+    ],
+    "contract": [
+      "FM-23"
+    ],
+    "acceptance": [
+      "AC-40"
+    ]
+  },
+  "cases": {
+    "reflective-39": "Demonstrate AC-40 against independent expected results."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [
+    "OBL-28"
+  ],
+  "escalate": false
+}

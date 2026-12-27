@@ -1,0 +1,26 @@
+{
+  "title": "Ontology learning",
+  "kind": "development",
+  "question": "Propose and revise knowledge using independent evidence.",
+  "links": {
+    "requirement": [
+      "FR-42"
+    ],
+    "contract": [
+      "FM-26"
+    ],
+    "acceptance": [
+      "AC-43"
+    ]
+  },
+  "cases": {
+    "reflective-42": "Demonstrate AC-43 against independent expected results."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [
+    "OBL-31"
+  ],
+  "escalate": false
+}

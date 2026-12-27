@@ -1,0 +1,26 @@
+{
+  "title": "Ontology composition",
+  "kind": "development",
+  "question": "Compose versioned ontologies with explicit scoped mappings.",
+  "links": {
+    "requirement": [
+      "FR-43"
+    ],
+    "contract": [
+      "FM-27"
+    ],
+    "acceptance": [
+      "AC-44"
+    ]
+  },
+  "cases": {
+    "reflective-43": "Demonstrate AC-44 against independent expected results."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [
+    "OBL-32"
+  ],
+  "escalate": false
+}
