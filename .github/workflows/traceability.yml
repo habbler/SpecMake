@@ -14,12 +14,24 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      # FR-26 binds evidence to the exact interpreter build, including compiler and timestamp.
+      - name: Install the interpreter used for the framework receipts
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            'https://releases.astral.sh/github/python-build-standalone/releases/download/20261208/cpython-3.12.16%2B20261208-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz' \
+            --output runtime.tar.gz
+          echo '540c6895268822c90e4e285ce22badfce6846c3b36cf8aef62be97cd081a6b0b  runtime.tar.gz' | sha256sum --check
+          tar -xzf runtime.tar.gz
+          echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
       - name: Check the merge result or pushed tree against its base
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: sh .githooks/pre-commit "$BASE"
+        run: |
+          python3 -VV
+          sh .githooks/pre-commit "$BASE"
+          if git diff --cached --quiet "$BASE" -- implementations/python; then
+            python3 implementations/python/specmake.py check
+          fi
       - name: Exercise commit controls
         run: python3 -m unittest discover -s tests/python -p test_change_gate.py -v

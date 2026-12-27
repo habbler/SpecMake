@@ -14,6 +14,8 @@ git diff --cached --stat
 sh .githooks/pre-commit
 ```
 
+The core validator fingerprints the full interpreter build, including compiler and timestamp. Use the checksum-pinned Linux x86-64 build in [.github/workflows/traceability.yml](.github/workflows/traceability.yml) for reproducible framework receipts. Put its extracted python/bin directory first on PATH in the shell that runs Git. A different build of the same version correctly makes the core receipt stale. Coordinate intentional runtime upgrades with fresh verification and contract review.
+
 The check runs before a local commit. It uses the staged engine and evidence, so stage the complete reviewed change including generated files. It does not rerun or approve the suite. Follow the evidence refresh sequence below first. Only use the hook on code you trust. Git clones do not enable hooks automatically. CI compares the merge result with the PR base or the main push with its previous tip. A push check cannot undo a direct push. For API writes run the hook locally on the exact candidate first.
 
 [FR-28](specifications/functional/commit-check.md) and [FM-12](specifications/formal/commit-check.md) apply to Python engine sources. Link function declarations with accepted Python implements edges and tests with verifies edges. Map each requirement to an AC that depends on its governing FM, which depends on that FR. New FRs need an obligation. For a deletion or a module-only syntax change without changed functions, map the relative file path to its governing FR in metadata/module-requirements.json. Review mixed module and function edits manually too. Reuse an existing contract for a repair when it covers the behavior. A structural match cannot establish that the chosen rule is the right one.
