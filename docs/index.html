@@ -90,8 +90,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Git stores accepted inputs, outputs and evidence. The index is disposable. Each reference entry below links to its source, its prerequisites and the entries that use it. Follow <a href="#FR-02">FR-02</a> to see how a relocation requirement connects to a design and a test scenario.</p>
 </section>
 <section id="development"><h2>SpecMake development status</h2>
-<p>31 requirements · 4 implemented, 6 in progress, 21 verified</p>
-<p>8 open · 0 blocked · 0 stale · 13 resolved obligations</p>
+<p>31 requirements · 2 implemented, 6 in progress, 23 verified</p>
+<p>6 open · 0 blocked · 0 stale · 15 resolved obligations</p>
 <p>Test record passed · 152 passing tests on current inputs</p>
 <p>Validator bindings · passed</p>
 <p>Validator core · passed</p>
@@ -116,7 +116,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td>M10 · Controlled repair</td><td>complete</td><td>3/3</td><td>Preserve protected work and obtain a clean second plan after AC-22.</td><td><a href="https://github.com/habbler/SpecMake/issues/5">OBL-05</a> <a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a> <a href="#FR-24">FR-24</a></td></tr>
 <tr><td>Specification-driven comparison</td><td>complete</td><td>3/3</td><td>Check one or more targets against independent allowed outcomes and replay disagreements.</td><td><a href="https://github.com/habbler/SpecMake/issues/7">OBL-07</a> <a href="https://github.com/habbler/SpecMake/issues/8">OBL-08</a> <a href="#FR-06">FR-06</a></td></tr>
 <tr><td>Hook activation</td><td>planned</td><td>0/2</td><td>Pass staged and hook coexistence controls.</td><td>OBL-19 <a href="#FR-29">FR-29</a></td></tr>
-<tr><td>Relevance and focused tests</td><td>planned</td><td>0/4</td><td>Meet <a href="#AC-31">AC-31</a> and <a href="#AC-32">AC-32</a> on the billing example.</td><td>OBL-20 OBL-21 <a href="#FR-30">FR-30</a> <a href="#FR-31">FR-31</a></td></tr>
+<tr><td>Relevance and focused tests</td><td>complete</td><td>4/4</td><td>Meet <a href="#AC-31">AC-31</a> and <a href="#AC-32">AC-32</a> on the billing example.</td><td>OBL-20 OBL-21 <a href="#FR-30">FR-30</a> <a href="#FR-31">FR-31</a></td></tr>
 <tr><td>Commit traceability</td><td>planned</td><td>0/2</td><td>Pass the staged positive and negative controls in AC-29.</td><td>OBL-18 <a href="#FR-28">FR-28</a></td></tr>
 <tr><td>Self-hosting</td><td>complete</td><td>2/2</td><td>Audit direct bindings, check <a href="#FM-10">FM-10</a> and demonstrate isolated repair.</td><td><a href="https://github.com/habbler/SpecMake/issues/9">OBL-09</a> <a href="#FR-26">FR-26</a></td></tr>
 <tr><td>Practical engine correctness</td><td>in progress</td><td>0/2</td><td>Meet <a href="#AC-28">AC-28</a> and reproduce detection of three isolated faults without new runtime dependencies.</td><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a> <a href="#FR-27">FR-27</a></td></tr>
@@ -153,8 +153,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="#FR-27">FR-27</a> Make engine decisions independently checkable</td><td>in progress</td><td>Strict engine typing, typed read and verdict interfaces and 19 fault checks. Independent bounded histories, graph checks and three minimized fault replays. Effect isolation remains open.</td><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a></td></tr>
 <tr><td><a href="#FR-28">FR-28</a> Enforce engine change traceability before commit</td><td>implemented</td><td>Check staged Python changes against framework requirements, formal clauses, abstract cases and test evidence.</td><td>OBL-18</td></tr>
 <tr><td><a href="#FR-29">FR-29</a> Activate and verify the pre-commit hook</td><td>implemented</td><td>Install and check Git hooks at project roots. External manager delegation needs local review.</td><td>OBL-19</td></tr>
-<tr><td><a href="#FR-30">FR-30</a> Compile the agent&#x27;s context for a change</td><td>implemented</td><td>Compile declared scopes, trace evidence and draw component and process views.</td><td>OBL-20</td></tr>
-<tr><td><a href="#FR-31">FR-31</a> Run focused Python checks</td><td>implemented</td><td>Preview and run linked Python tests without certifying a full suite.</td><td>OBL-21</td></tr>
+<tr><td><a href="#FR-30">FR-30</a> Compile the agent&#x27;s context for a change</td><td>verified</td><td>Compile declared scopes, trace evidence and draw component and process views.</td><td>OBL-20</td></tr>
+<tr><td><a href="#FR-31">FR-31</a> Run focused Python checks</td><td>verified</td><td>Preview and run linked Python tests without certifying a full suite.</td><td>OBL-21</td></tr>
 </table></div>
 <h3>Outstanding work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -164,8 +164,6 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a></td><td>Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/11">#11</a></td></tr>
 <tr><td>OBL-18</td><td>Enforce traceability before committing engine changes</td><td>open</td><td>—</td><td>internal</td></tr>
 <tr><td>OBL-19</td><td>Detect inactive Git enforcement and preserve existing hooks</td><td>open</td><td>—</td><td>internal</td></tr>
-<tr><td>OBL-20</td><td>Select change context from the project&#x27;s applicability model</td><td>open</td><td>—</td><td>internal</td></tr>
-<tr><td>OBL-21</td><td>Run only tests relevant to named artifacts or a change</td><td>open</td><td>—</td><td>internal</td></tr>
 </table></div>
 <h3>Resolved work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -182,6 +180,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td>OBL-11</td><td>Bound vocabulary extension</td><td>resolved</td><td>—</td><td>internal</td></tr>
 <tr><td>OBL-12</td><td>Migrate existing prerequisite edges</td><td>resolved</td><td>—</td><td>internal</td></tr>
 <tr><td>OBL-13</td><td>Select a Python fact provider</td><td>resolved</td><td>—</td><td>internal</td></tr>
+<tr><td>OBL-20</td><td>Select change context from the project&#x27;s applicability model</td><td>resolved</td><td>—</td><td>internal</td></tr>
+<tr><td>OBL-21</td><td>Run only tests relevant to named artifacts or a change</td><td>resolved</td><td>—</td><td>internal</td></tr>
 </table></div>
 <h3>Decisions needed</h3>
 <div class="scroll"><table><tr><th>Work</th><th>Question</th></tr>
@@ -218,8 +218,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="#FR-27">FR-27</a></td><td><a href="#AC-28">AC-28</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py">test_receipt_consistency</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_candidate_edit</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_staged_writes</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py">test_workspace_addition</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py">test_evidence</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py">test_graphs</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py">test_propagation</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py">test_repair</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py">test_incomplete_absence</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py">test_removed_edge</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py">test_retired_member</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_receipts.py">test_claim_receipt</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_receipts.py">test_decisions</a></td></tr>
 <tr><td><a href="#FR-28">FR-28</a></td><td><a href="#AC-29">AC-29</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py">test_binding_standing</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py">test_change_boundary</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py">test_contract_witness</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py">test_staged_only</a></td></tr>
 <tr><td><a href="#FR-29">FR-29</a></td><td><a href="#AC-30">AC-30</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py">test_activation</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py">test_consumer_index</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py">test_framework</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py">test_manager</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py">test_parent</a></td></tr>
-<tr><td><a href="#FR-30">FR-30</a></td><td><a href="#AC-31">AC-31</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_bad_selectors</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_cycle</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_diagrams</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_inheritance_and_evidence</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_partial</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_prerequisite_is_not_implicit_scope</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_union_preserves_pairings</a></td></tr>
-<tr><td><a href="#FR-31">FR-31</a></td><td><a href="#AC-32">AC-32</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_coverage_fallback</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_focused_execution</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_static_selection</a></td></tr>
+<tr><td><a href="#FR-30">FR-30</a></td><td><a href="#AC-31">AC-31</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_bad_selectors</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_cycle</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_diagrams</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_inheritance_and_evidence</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_partial</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_prerequisite_is_not_implicit_scope</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_union_preserves_pairings</a></td></tr>
+<tr><td><a href="#FR-31">FR-31</a></td><td><a href="#AC-32">AC-32</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_coverage_fallback</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_focused_execution</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py">test_static_selection</a></td></tr>
 </table></div>
 <h3>Delivered changes</h3>
 <div class="scroll"><table><tr><th>Commit</th><th>Capability</th></tr>
@@ -260,7 +260,7 @@ git diff</pre>
 <p>Read the <a href="https://github.com/habbler/SpecMake/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="https://github.com/habbler/SpecMake/blob/main/targets/github-pages.json">target that generated this page</a>.</p>
 </section>
 <section id="search"><h2>Reference</h2>
-<label for="query">Search 225 entries by ID, title or text</label>
+<label for="query">Search 227 entries by ID, title or text</label>
 <input id="query" type="search" placeholder="Try FR-02 or tolerance" autocomplete="off">
 <div id="results" aria-live="polite"></div><noscript>Use browser Find to search the entries below.</noscript>
 </section>
@@ -1192,12 +1192,12 @@ anvil verify --check-manifest closure.json</pre>
 <article id="AC-31"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance.md">Source ↗</a><a class="id" href="#AC-31">AC-31</a><h3>Compare a billing brief with known combinations</h3>
 <p>Selecting cancellation within accounting covers reversal and recording. Include the billing parent and cancellation rule, exclude issuing, show the implementation pointer and flag the unclassified retention constraint. Broaden to cancellation and mark reversal partial. Union accounting cancellation and gateway issuing without introducing gateway cancellation. Distinguish prerequisites without classifications. Reject a cycle, an unknown label and an impossible intersection. Check nested blocks, directed typed requests and replies, a rejection branch, step owners and highlighted nodes.</p>
 <div class="links">Depends on <a href="#AC-16">AC-16</a> <a href="#FM-14">FM-14</a></div>
-<div class="links">Used by <a href="#AC-32">AC-32</a> <a href="#ADR-33">ADR-33</a></div>
+<div class="links">Used by <a href="#AC-32">AC-32</a> <a href="#ADR-33">ADR-33</a> <a href="#EX-05">EX-05</a></div>
 </article>
 <article id="AC-32"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance.md">Source ↗</a><a class="id" href="#AC-32">AC-32</a><h3>Separate test execution from certification</h3>
 <p>Make an issuing test fail and show that accounting cancellation still passes. Run the issuing test explicitly and require failure. Select a shared test via several subjects and expect one execution. Cover a formal-only link, partial scope, prerequisites and an unclassified constraint. Remove the only accepted Python link, change its target or propose it instead. Require visible fallback. Reject unknown IDs and an empty suite. Listing must not import tests. Verify the suite receipt bytes survive both passing and failing runs.</p>
 <div class="links">Depends on <a href="#AC-27">AC-27</a> <a href="#AC-31">AC-31</a> <a href="#FM-15">FM-15</a></div>
-<div class="links">Used by <a href="#ADR-33">ADR-33</a></div>
+<div class="links">Used by <a href="#ADR-33">ADR-33</a> <a href="#EX-06">EX-06</a></div>
 </article>
 </section>
 <section id="group-PROC"><h2>Agent procedures</h2>
@@ -1885,6 +1885,16 @@ anvil verify --check-manifest closure.json</pre>
 <p>For the scale trial repeat disjoint copies with unique prefixes, then add a chain joining their D nodes and measure the same leaf edit. A separate pair of mutually justified claims must remain unsupported.</p>
 <div class="links">Depends on <a href="#AC-16">AC-16</a> <a href="#AC-18">AC-18</a></div>
 <div class="links">Used by <a href="#AC-23">AC-23</a></div>
+</article>
+<article id="EX-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-evidence.md">Source ↗</a><a class="id" href="#EX-05">EX-05</a><h3>Accounting cancellation selects two contexts</h3>
+<p>Running <code>specmake --project examples/relevance relevance change.json</code> selected post and record. The brief included FR-01, FR-02 and FM-01, located reverse in posting.py and flagged NFR-01 as unclassified. The highlighted components were Ledger and Journal. The gateway request, receipt, journal event and duplicate rejection remained visible. Expanding to all cancellation made FM-01 partial. The combined issuing and accounting selector excluded gateway cancellation.</p>
+<p>These observations support AC-31 for the declared model. They do not establish completeness of a project&#x27;s context declarations.</p>
+<div class="links">Depends on <a href="#AC-31">AC-31</a></div>
+</article>
+<article id="EX-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-evidence.md">Source ↗</a><a class="id" href="#EX-06">EX-06</a><h3>Select accounting tests independently of issuing</h3>
+<p>Running <code>specmake --project examples/relevance test --change change.json</code> selected test_amount, test_reference and test_retention once each. The shared reference check covered both FR-01 and FR-02. In a disposable copy, breaking issuing left this selection green and failed the explicit FR-03 run. Removing accepted Python coverage triggered full discovery. The no-tests control failed. Static listing tolerated a module that raises on import. The existing suite receipt was unchanged after passing and failing focused runs.</p>
+<p>These observations support AC-32 for Python unittest declarations. A focused pass is not certification of the full suite.</p>
+<div class="links">Depends on <a href="#AC-32">AC-32</a></div>
 </article>
 </section>
 </div>

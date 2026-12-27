@@ -985,6 +985,24 @@
   },
   {
     "depends": [
+      "AC-31"
+    ],
+    "digest": "687fc85fd437a6cc021d47208682ded90ea2b14ee61cbd2c59ac7d41ff5c8419",
+    "id": "EX-05",
+    "path": "tests/abstract/relevance-evidence.md",
+    "title": "Accounting cancellation selects two contexts"
+  },
+  {
+    "depends": [
+      "AC-32"
+    ],
+    "digest": "46609d18b0380a69958a1e923027c428b61e2241c6eab7931668a33751a8a800",
+    "id": "EX-06",
+    "path": "tests/abstract/relevance-evidence.md",
+    "title": "Select accounting tests independently of issuing"
+  },
+  {
+    "depends": [
       "FR-03",
       "FR-06"
     ],

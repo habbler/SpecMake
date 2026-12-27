@@ -4,5 +4,13 @@
   "question":"Can a developer exercise one scope without making a full-suite verification claim?",
   "links":{"requirement":["FR-31"],"contract":["FM-15"],"acceptance":["AC-32"]},
   "cases":{"selection-control":"Distinguish relevant and unrelated failures.","selection-gap":"Explain fallback and reject empty runs.","selection-record":"Retain full-suite evidence unchanged."},
-  "targets":["python"],"escalate":false
+  "targets":["python"],"escalate":false,
+  "resolution": {
+    "OBL-21": "c9e56f4e08f6a44d8844791ba695695dc6d001b0b6ddf454782f160911fbbda1",
+    "AC-32": "f2e9710ff60e2cdba860c9e206ad3a468df8ff5691129176d0415edf4313fe8d",
+    "ADR-33": "246cea267093b927d19a478ae2f04e59f129072fe829bec7db04b98967080fa1",
+    "EX-06": "8393ef2d84f7b89f5a19b8ca382f72f59abf5914bd48b53fdb974f1bb43c7242",
+    "FM-15": "53c7289821271af11961b995779dfaedb3a2e6720c9b34325930f979686a177b",
+    "FR-31": "104a921bb3264a0861f282d0048d878eddca8056005472275cde53c59c807ab0"
+  }
 }

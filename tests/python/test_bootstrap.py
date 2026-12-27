@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 
+from implementations.python import development
 from implementations.python.specmake import ROOT, index, plan
 
 
@@ -15,15 +16,20 @@ class Bootstrap(unittest.TestCase):
         self.root = Path(tmp.name)
         for name in ("specmake.toml", "pyproject.toml"):
             shutil.copy(ROOT / name, self.root)
-        for folder in ("implementations/python", "ontology", "tools", "tests", "docs", "examples/posting", "examples/revalidation", "examples/differential", ".agents/skills", "metadata", "targets", "specifications", "architecture",
+        for folder in ("implementations/python", "ontology", "tools", "tests", "docs", "examples", ".githooks",
+                       ".agents/skills", "metadata", "targets", "specifications", "architecture",
                        "rules", "documentation"):
-            shutil.copytree(ROOT / folder, self.root / folder)
+            shutil.copytree(ROOT / folder, self.root / folder,
+                            ignore=shutil.ignore_patterns(".git", ".build", "__pycache__"))
         self.source = self.root / "specifications/business/intent.md"
 
     def changes(self):
         return {p.name for p in plan(self.root)}
 
     def test_recover(self):
+        config = json.loads((ROOT / "metadata/development.json").read_bytes())
+        self.assertEqual(development.evidence_files(ROOT, config),
+                         development.evidence_files(self.root, config))
         self.assertFalse(self.changes())
         shutil.rmtree(self.root / ".build")
         self.assertFalse(self.changes())

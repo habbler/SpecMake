@@ -95,6 +95,8 @@ Generated from identified sections. Edit the sources.
 | EX-02 | [Brownfield keeps intent open](../tests/abstract/worked-examples.md) | AC-14, AC-16, AC-19 |
 | EX-03 | [SpecMake indexes its own design](../tests/abstract/worked-examples.md) | AC-14, AC-17 |
 | EX-04 | [Synthetic diamond, cycles and missing reads](../tests/abstract/worked-examples.md) | AC-16, AC-18 |
+| EX-05 | [Accounting cancellation selects two contexts](../tests/abstract/relevance-evidence.md) | AC-31 |
+| EX-06 | [Select accounting tests independently of issuing](../tests/abstract/relevance-evidence.md) | AC-32 |
 | FM-01 | [State and observations](../specifications/formal/model.md) | FR-03, FR-06 |
 | FM-02 | [Repair relation](../specifications/formal/model.md) | FR-04 |
 | FM-03 | [Invariants](../specifications/formal/model.md) | FR-05, FR-07 |
