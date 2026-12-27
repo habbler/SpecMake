@@ -1,5 +1,5 @@
 {
-  "inputs": "9635336969eb0b2ba854f97c139c8d9cc35c5d0105bef8cf66742794c1a38c7f",
+  "inputs": "8de5bf375a59a934df38680c0cbffcd7cb6a865436c83885210996af28e94acf",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -117,10 +117,12 @@
     "test_reflective_registry.ReflectiveRegistry.test_every_schema_recheck_has_schema_traversal_witness",
     "test_reflective_registry.ReflectiveRegistry.test_historical_profile_interpretation",
     "test_reflective_registry.ReflectiveRegistry.test_invalid_candidate_preserves_prior_generation",
+    "test_reflective_registry.ReflectiveRegistry.test_partial_snapshot_gaps_preserved_in_schema_inspection",
     "test_reflective_registry.ReflectiveRegistry.test_reorder_invariance",
     "test_reflective_registry.ReflectiveRegistry.test_roundtrip_and_query_interface",
     "test_reflective_registry.ReflectiveRegistry.test_schema_aware_queries_and_invalidation",
     "test_reflective_registry.ReflectiveRegistry.test_targeted_invalidation_on_endpoint_change",
+    "test_reflective_registry.ReflectiveRegistry.test_tracked_reads_and_generalized_schema_recheck_property",
     "test_reflective_registry.ReflectiveRegistry.test_unsupported_builtin_role_rejected_preserving_prior_generation",
     "test_relevance.RelevanceTests.test_bad_selectors",
     "test_relevance.RelevanceTests.test_coverage_fallback",

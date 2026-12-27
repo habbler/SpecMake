@@ -586,6 +586,192 @@ class ReflectiveRegistry(unittest.TestCase):
             "context",
         )
 
+    def test_tracked_reads_and_generalized_schema_recheck_property(self):
+        # Set up context and read relations, inheritance, direct & indirect reads, and conditional branch.
+        self.data["vocabulary"]["parents"].update(
+            {
+                "money.RootA": "Artifact",
+                "money.ChildA": "money.RootA",
+                "money.RootB": "Entity",
+                "money.ChildB": "money.RootB",
+            }
+        )
+        self.data["vocabulary"]["relations"].update(
+            {
+                "money.ctx": {"source": "Entity", "target": "Entity", "role": "context"},
+                "money.rd": {"source": "Entity", "target": "Entity", "role": "read"},
+                "money.alt": {"source": "Entity", "target": "Entity", "role": "read"},
+            }
+        )
+        ctx_rel = vocabulary.relation_id("money.ctx")
+        alt_rel = vocabulary.relation_id("money.alt")
+        self.data["nodes"] = {
+            "A": {"kind": "money.ChildA", "title": "A"},
+            "B": {"kind": "money.ChildB", "title": "B"},
+            "C": {"kind": "money.ChildA", "title": "C"},
+            "D": {"kind": "money.ChildB", "title": "D"},
+            "DirectReader": {"kind": "Artifact", "title": "Direct tracked reader"},
+            "IndirectReader": {"kind": "Artifact", "title": "Indirect tracked reader"},
+            "BranchReader": {"kind": "Artifact", "title": "Conditional branch reader"},
+            "ScopedReader": {"kind": "Artifact", "title": "Python-only reader"},
+            "Unrelated": {"kind": "Artifact", "title": "Unrelated control"},
+        }
+        self.data["edges"] = [
+            edge("ctx-ab", "A", "B", "money.ctx", "title@1"),
+            edge("rd-cd", "C", "D", "money.rd", "title@1"),
+            edge("unrel", "Unrelated", "BR-01", "depends_on", "title@1"),
+        ]
+        self.data["environment"] = {"use_ctx": True}
+        self.data["reads"] = {
+            "direct_ctx": {
+                "consumer": "DirectReader",
+                "target": "*",
+                "version": "1",
+                "select": {"node": ctx_rel, "property": "source_type@1"},
+            },
+            "indirect_ctx": {
+                "consumer": "IndirectReader",
+                "target": "*",
+                "version": "1",
+                "select": {"query": "direct_ctx"},
+            },
+            "branch_read": {
+                "consumer": "BranchReader",
+                "target": "*",
+                "version": "1",
+                "select": {
+                    "if": {"environment": "use_ctx"},
+                    "equals": True,
+                    "then": {"node": ctx_rel, "property": "source_type@1"},
+                    "else": {"node": alt_rel, "property": "source_type@1"},
+                },
+            },
+            "scoped_ctx": {
+                "consumer": "ScopedReader",
+                "target": "python",
+                "version": "1",
+                "select": {"node": ctx_rel, "property": "source_type@1"},
+            },
+        }
+
+        def check_property(before, after, changed_def, expected_recheck, target=None):
+            schema_after = vocabulary.registry(self.data["vocabulary"])
+            plan = observations.compare(before, after, schema_after, target=target)
+            self.assertEqual(set(plan["recheck"]), expected_recheck)
+            self.assertNotIn("Unrelated", plan["recheck"])
+            witnessed = set(
+                semantic.query(
+                    before, changed_def, reverse=True, target=target, include_schema=True
+                )["paths"]
+            ) | set(
+                semantic.query(
+                    after, changed_def, reverse=True, target=target, include_schema=True
+                )["paths"]
+            )
+            self.assertNotIn("Unrelated", witnessed)
+            for consumer in plan["recheck"]:
+                self.assertIn(
+                    consumer,
+                    witnessed,
+                    f"recheck for {consumer} (target={target}) has no witness from {changed_def}",
+                )
+
+        # 1. Endpoint edit on money.ctx (use_ctx=True): BranchReader active on ctx, not alt.
+        b0 = self.snapshot(audit=True)
+        self.assertNotIn(
+            "BranchReader",
+            semantic.query(b0, alt_rel, reverse=True, include_schema=True)["paths"],
+        )
+        self.data["vocabulary"]["relations"]["money.ctx"]["source"] = "Artifact"
+        a0 = self.snapshot(audit=True)
+        # Matching target (python) includes ScopedReader; disjoint target (other) excludes it.
+        check_property(
+            b0,
+            a0,
+            ctx_rel,
+            {"A", "B", "DirectReader", "IndirectReader", "BranchReader", "ScopedReader"},
+            target="python",
+        )
+        check_property(
+            b0,
+            a0,
+            ctx_rel,
+            {"A", "B", "DirectReader", "IndirectReader", "BranchReader"},
+            target="other",
+        )
+
+        # 2. Flip active branch to alt: BranchReader moves from ctx to alt.
+        self.data["environment"]["use_ctx"] = False
+        b1 = self.snapshot(audit=True)
+        self.assertNotIn(
+            "BranchReader",
+            semantic.query(b1, ctx_rel, reverse=True, include_schema=True)["paths"],
+        )
+        self.assertIn(
+            "BranchReader",
+            semantic.query(b1, alt_rel, reverse=True, include_schema=True)["paths"],
+        )
+        self.data["vocabulary"]["relations"]["money.alt"]["source"] = "Artifact"
+        a1 = self.snapshot(audit=True)
+        check_property(b1, a1, alt_rel, {"BranchReader"})
+
+    def test_partial_snapshot_gaps_preserved_in_schema_inspection(self):
+        self.data["vocabulary"]["relations"]["money.ctx"] = {
+            "source": "Entity",
+            "target": "Entity",
+            "role": "context",
+        }
+        ctx_rel = vocabulary.relation_id("money.ctx")
+        virt_id = vocabulary.assertion_id("uses-gap")
+
+        for missing_side, src, dst, existing in (
+            ("source", "Missing", "B", "B"),
+            ("target", "A", "Missing", "A"),
+        ):
+            with self.subTest(missing_side=missing_side):
+                self.data["nodes"] = {existing: {"kind": "Artifact", "title": existing}}
+                self.data["edges"] = [edge("uses-gap", src, dst, "money.ctx", "title@1")]
+                partial = self.snapshot()
+                self.assertEqual(partial["generation"], "partial")
+
+                # General property: every returned path resolves to displayable nodes across
+                # brief, impact, explain, why (with and without --schema), with explicit gap diagnostics.
+                for use_schema in (False, True):
+                    args_extra = ("--schema",) if use_schema else ()
+                    br = self.cli("graph", "brief", ctx_rel, "--depth", "2", *args_extra)
+                    self.assertEqual(br["status"], "partial")
+                    self.assertNotIn("Missing", br["nodes"])
+                    self.assertNotIn("Missing", br["impact"]["paths"])
+
+                    imp = self.cli("graph", "impact", ctx_rel, "--depth", "2", *args_extra)
+                    if use_schema:
+                        self.assertEqual(imp["status"], "partial")
+                    self.assertNotIn("Missing", imp["paths"])
+
+                    exp = self.cli("graph", "explain", existing, "--depth", "2", *args_extra)
+                    self.assertNotIn("Missing", exp["paths"])
+
+                    why = self.cli("graph", "why", existing, ctx_rel, *args_extra)
+                    self.assertIsInstance(why["found"], bool)
+
+                    if use_schema:
+                        self.assertIn(virt_id, br["impact"]["paths"])
+                        self.assertIn(existing, br["impact"]["paths"])
+                        self.assertTrue(
+                            any("uses-gap" in r and "Missing" in r for r in br["reasons"]),
+                            f"expected gap reason mentioning uses-gap and Missing, got {br['reasons']}",
+                        )
+                        self.assertTrue(why["found"])
+
+                # Restoring the missing entity makes the path available and clears the gap.
+                self.data["nodes"]["Missing"] = {"kind": "Artifact", "title": "Restored"}
+                restored = self.snapshot()
+                self.assertEqual(restored["generation"], "complete")
+                br_ok = self.cli("graph", "brief", ctx_rel, "--schema", "--depth", "2")
+                self.assertEqual(br_ok["status"], "complete")
+                self.assertIn("Missing", br_ok["impact"]["paths"])
+                self.assertIn(existing, br_ok["impact"]["paths"])
+
 
 if __name__ == "__main__":
     unittest.main()

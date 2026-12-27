@@ -602,7 +602,11 @@
     "TEST-158": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_assertion_identity_does_not_collide_with_ordinary_node(","prefix":"\n    "}]},
     "TEST-159": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_every_schema_recheck_has_schema_traversal_witness(","prefix":"\n    "}]},
     "TEST-160": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_unsupported_builtin_role_rejected_preserving_prior_generation(","prefix":"\n    "}]},
-    "vocabulary.assertion_id": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def assertion_id(","prefix":"\n"}]}
+    "vocabulary.assertion_id": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def assertion_id(","prefix":"\n"}]},
+    "TEST-161": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_tracked_reads_and_generalized_schema_recheck_property(","prefix":"\n    "}]},
+    "TEST-162": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_partial_snapshot_gaps_preserved_in_schema_inspection(","prefix":"\n    "}]},
+    "vocabulary.read_id": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def read_id(","prefix":"\n"}]},
+    "vocabulary.incomplete_edges": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def incomplete_edges(","prefix":"\n"}]}
   },
   "edges": [
     {"id":"implements-relevance_review.evidence-FR-35","source":"relevance_review.evidence","target":"FR-35","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-35"}},
@@ -1006,6 +1010,10 @@
     {"id":"verifies-TEST-158-FR-38","source":"TEST-158","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
     {"id":"verifies-TEST-159-FR-38","source":"TEST-159","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
     {"id":"verifies-TEST-160-FR-38","source":"TEST-160","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
-    {"id":"implements-vocabulary.assertion_id-FR-38","source":"vocabulary.assertion_id","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}}
+    {"id":"implements-vocabulary.assertion_id-FR-38","source":"vocabulary.assertion_id","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"verifies-TEST-161-FR-38","source":"TEST-161","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"verifies-TEST-162-FR-38","source":"TEST-162","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"implements-vocabulary.read_id-FR-38","source":"vocabulary.read_id","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"implements-vocabulary.incomplete_edges-FR-38","source":"vocabulary.incomplete_edges","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}}
   ]
 }

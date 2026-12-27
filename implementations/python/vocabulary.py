@@ -211,6 +211,10 @@ def assertion_id(edge_id: str) -> str:
     return f"ontology:assertion-instance:{edge_id}"
 
 
+def read_id(query_name: str) -> str:
+    return f"ontology:read:{query_name}"
+
+
 def normalize(schema: t.Record) -> t.Record:
     version = schema["version"]
     return {
@@ -533,6 +537,7 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
                         "standing": standing,
                         "basis": basis,
                     }
+        src_basis = dict(basis, origin_edge=aid)
         src_eid = f"ontology:assertion_source:{aid}"
         edges[src_eid] = {
             "id": src_eid,
@@ -543,7 +548,7 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
             "context": context,
             "origin": "inferred",
             "standing": standing,
-            "basis": basis,
+            "basis": src_basis,
         }
         rel_role = reg_nodes[rid].get("properties", {}).get("role@1")
         if isinstance(rel_role, str) and ROLES.get(rel_role) == "both":
@@ -557,9 +562,125 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
                 "context": context,
                 "origin": "inferred",
                 "standing": standing,
-                "basis": basis,
+                "basis": src_basis,
             }
+    raw_reads = graph.get("reads")
+    if isinstance(raw_reads, dict):
+        for qname, qrec in sorted(raw_reads.items()):
+            if not isinstance(qrec, dict) or not isinstance(qrec.get("definition"), dict):
+                continue
+            qdef = qrec["definition"]
+            consumer = qdef.get("consumer")
+            qtarget = qdef.get("target", "*")
+            if not isinstance(consumer, str) or not isinstance(qtarget, str):
+                continue
+            ctx = {} if qtarget == "*" else {"target": qtarget}
+            qid = read_id(qname)
+            nodes[qid] = {
+                "kind": "Observation",
+                "title": qname,
+                "properties": {
+                    "query@1": qname,
+                    "consumer@1": consumer,
+                    "target@1": qtarget,
+                    "version@1": qdef.get("version", "1"),
+                },
+            }
+            qbasis = {
+                "provider": "vocabulary",
+                "version": version,
+                "revision": rev,
+                "locator": {"path": "metadata/semantic.json", "pointer": f"/reads/{qname}"},
+                "query": qname,
+            }
+            cons_eid = f"ontology:read_consumer:{qname}"
+            edges[cons_eid] = {
+                "id": cons_eid,
+                "source": consumer,
+                "target": qid,
+                "relation": "depends_on",
+                "property": "whole@1",
+                "context": ctx,
+                "origin": "inferred",
+                "standing": "accepted",
+                "basis": qbasis,
+            }
+            for idx, item in enumerate(qrec.get("active", [])):
+                if not isinstance(item, dict) or not isinstance(item.get("selector"), dict):
+                    continue
+                sel = item["selector"]
+                if "node" in sel or "exists" in sel:
+                    target_node = sel.get("node", sel.get("exists"))
+                    prop = sel.get("property", "whole@1")
+                    if isinstance(target_node, str) and isinstance(prop, str) and target_node in nodes:
+                        aeid = f"ontology:read_active:{qname}:{idx}"
+                        edges[aeid] = {
+                            "id": aeid,
+                            "source": qid,
+                            "target": target_node,
+                            "relation": "depends_on",
+                            "property": prop,
+                            "context": ctx,
+                            "origin": "inferred",
+                            "standing": "accepted",
+                            "basis": qbasis,
+                        }
+                elif "query" in sel and isinstance(sel["query"], str):
+                    qeid = f"ontology:read_query:{qname}:{idx}"
+                    edges[qeid] = {
+                        "id": qeid,
+                        "source": qid,
+                        "target": read_id(sel["query"]),
+                        "relation": "depends_on",
+                        "property": "whole@1",
+                        "context": ctx,
+                        "origin": "inferred",
+                        "standing": "accepted",
+                        "basis": qbasis,
+                    }
+                elif "members" in sel and isinstance(sel["members"], dict):
+                    mkind = sel["members"].get("kind")
+                    if isinstance(mkind, str):
+                        mkid = kind_id(mkind, version, ontology)
+                        if mkid in reg_nodes:
+                            meid = f"ontology:read_members:{qname}:{idx}"
+                            edges[meid] = {
+                                "id": meid,
+                                "source": qid,
+                                "target": mkid,
+                                "relation": "depends_on",
+                                "property": "definition@1",
+                                "context": ctx,
+                                "origin": "inferred",
+                                "standing": "accepted",
+                                "basis": qbasis,
+                            }
     return nodes, edges
+
+
+def incomplete_edges(graph: t.Record, nodes: t.Records, edges: t.Records) -> dict[str, str]:
+    """Map incomplete original and derived edges to explicit diagnostic reasons."""
+    result: dict[str, str] = {}
+    gap_by_edge: dict[tuple[str, str], str] = {}
+    for gap in graph.get("gaps", []):
+        eid = gap["edge"]
+        result[eid] = f"unresolved edge {eid}"
+        gap_by_edge[(eid, gap["endpoint"])] = gap["reason"]
+    for eid, edge in edges.items():
+        if eid in result or not eid.startswith("ontology:"):
+            continue
+        basis = edge.get("basis")
+        origin_edge = basis.get("origin_edge") if isinstance(basis, dict) else None
+        if isinstance(origin_edge, str):
+            ep = edge["source"]
+            reason = gap_by_edge.get((origin_edge, ep))
+            if reason is not None:
+                result[eid] = f"unresolved assertion {origin_edge} endpoint {ep} ({reason})"
+                continue
+        missing = [side for side in (edge["source"], edge["target"]) if side not in nodes]
+        if missing:
+            result[eid] = f"unresolved edge {eid} (missing {missing[0]})"
+    return result
 
 
 def schema_dependents(graph: t.Record, seeds: set[str]) -> set[str]:

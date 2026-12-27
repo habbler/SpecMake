@@ -398,7 +398,7 @@ def query(
     check(key in nodes, f"unknown identity {key}")
     check(depth is None or depth >= 0, "negative depth")
     adjacency = defaultdict(list)
-    incomplete = {g["edge"] for g in graph["gaps"]}
+    incomplete = vocabulary.incomplete_edges(graph, nodes, edges)
     reasons = set(graph["diagnostics"])
     if nodes[key].get("resolution", "resolved") in ("missing", "conflicting", "ambiguous"):
         reasons.add("unresolved seed")
@@ -434,7 +434,7 @@ def query(
         node = queue.popleft()
         for edge, other in adjacency[node]:
             if edge in incomplete:
-                reasons.add(f"unresolved edge {edge}")
+                reasons.add(incomplete[edge])
             elif other not in paths:
                 if depth is not None and len(paths[node]) >= depth:
                     reasons.add("depth limit")
