@@ -598,7 +598,11 @@
     "brief._nodes": {"kind":"Function","regions":[{"path":"implementations/python/brief.py","role":"declaration","ordinal":0,"text":"def _nodes(","prefix":"\n"}]},
     "brief.describe": {"kind":"Function","regions":[{"path":"implementations/python/brief.py","role":"declaration","ordinal":0,"text":"def describe(","prefix":"\n"}]},
     "observations.compare.schema_affected": {"kind":"Function","regions":[{"path":"implementations/python/observations.py","role":"declaration","ordinal":0,"text":"def schema_affected(","prefix":"\n    "}]},
-    "reads.evaluate.value": {"kind":"Function","regions":[{"path":"implementations/python/reads.py","role":"declaration","ordinal":0,"text":"def value(","prefix":"\n        "}]}
+    "reads.evaluate.value": {"kind":"Function","regions":[{"path":"implementations/python/reads.py","role":"declaration","ordinal":0,"text":"def value(","prefix":"\n        "}]},
+    "TEST-158": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_assertion_identity_does_not_collide_with_ordinary_node(","prefix":"\n    "}]},
+    "TEST-159": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_every_schema_recheck_has_schema_traversal_witness(","prefix":"\n    "}]},
+    "TEST-160": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_unsupported_builtin_role_rejected_preserving_prior_generation(","prefix":"\n    "}]},
+    "vocabulary.assertion_id": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def assertion_id(","prefix":"\n"}]}
   },
   "edges": [
     {"id":"implements-relevance_review.evidence-FR-35","source":"relevance_review.evidence","target":"FR-35","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-35"}},
@@ -998,6 +1002,10 @@
     {"id":"implements-observations.compare-FR-38","source":"observations.compare","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
     {"id":"implements-observations.compare.schema_affected-FR-38","source":"observations.compare.schema_affected","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
     {"id":"implements-specmake.main-FR-38","source":"specmake.main","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
-    {"id":"implements-reads.evaluate.value-FR-38","source":"reads.evaluate.value","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}}
+    {"id":"implements-reads.evaluate.value-FR-38","source":"reads.evaluate.value","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"verifies-TEST-158-FR-38","source":"TEST-158","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"verifies-TEST-159-FR-38","source":"TEST-159","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"verifies-TEST-160-FR-38","source":"TEST-160","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"implements-vocabulary.assertion_id-FR-38","source":"vocabulary.assertion_id","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}}
   ]
 }

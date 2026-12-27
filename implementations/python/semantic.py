@@ -290,7 +290,7 @@ def snapshot(
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS meta (id TEXT PRIMARY KEY,value TEXT)")
         version = digest(
-            ["projection-4", VERSION, python_facts.VERSION, schema, KINDS, extension_path, profile_meta]
+            ["projection-5", VERSION, python_facts.VERSION, schema, KINDS, extension_path, profile_meta]
         )
         reset = cold or db.execute("SELECT value FROM meta WHERE id='version'").fetchone() != (
             version,
@@ -444,7 +444,7 @@ def query(
     return dict(
         excluded={k: excluded[k] for k in paths if excluded[k]},
         witnesses={
-            eid: witness(graph, eid, include_schema=include_schema)
+            eid: witness(graph, eid, include_schema=include_schema, view_data=(nodes, edges))
             for eid in sorted({i for path in paths.values() for i in path})
         },
         seed=key,
@@ -459,8 +459,16 @@ def query(
     )
 
 
-def witness(graph: t.Record, eid: str, *, include_schema: bool = False) -> t.Record:
-    nodes, edges = vocabulary.view(graph, include_schema=include_schema)
+def witness(
+    graph: t.Record,
+    eid: str,
+    *,
+    include_schema: bool = False,
+    view_data: tuple[t.Records, t.Records] | None = None,
+) -> t.Record:
+    nodes, edges = (
+        view_data if view_data is not None else vocabulary.view(graph, include_schema=include_schema)
+    )
     edge = edges[eid]
     return dict(
         edge,

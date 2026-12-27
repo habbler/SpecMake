@@ -431,14 +431,15 @@ class ReflectiveRegistry(unittest.TestCase):
         legacy_impact = self.cli("graph", "impact", rel_id)
         self.assertNotIn("uses-eur", legacy_impact["paths"])
 
-        # Explicit --schema traversal exposes instance -> kind and assertion -> relation links.
+        # Explicit --schema traversal exposes instance -> kind and injective assertion -> relation links.
+        virt_id = vocabulary.assertion_id("uses-eur")
         schema_why = self.cli("graph", "why", "FR-01", req_id, "--schema")
         self.assertTrue(schema_why["found"])
         schema_impact = self.cli("graph", "impact", rel_id, "--schema")
-        self.assertIn("uses-eur", schema_impact["paths"])
+        self.assertIn(virt_id, schema_impact["paths"])
         self.assertIn("FR-01", schema_impact["paths"])
         schema_brief = self.cli("graph", "brief", rel_id, "--schema")
-        self.assertIn("uses-eur", schema_brief["impact"]["paths"])
+        self.assertIn(virt_id, schema_brief["impact"]["paths"])
 
     def test_historical_profile_interpretation(self):
         # Place a versioned profile in the project tree and commit two revisions with different signatures.
@@ -478,6 +479,112 @@ class ReflectiveRegistry(unittest.TestCase):
         self.assertIn(doc_rel, diff["changed"])
         self.assertIn("DOC-01", diff["recheck"])
         self.assertNotIn("FR-01", diff["recheck"])
+
+    def test_assertion_identity_does_not_collide_with_ordinary_node(self):
+        # Unrelated requirement named "uses" alongside an assertion edge also named "uses".
+        self.data["nodes"]["uses"] = {"kind": "Requirement", "title": "Unrelated requirement"}
+        self.data["edges"] = [edge("uses", "FR-01", "EUR", "money.denominated_in")]
+        rel_id = vocabulary.relation_id("money.denominated_in")
+
+        # Legacy query is unchanged.
+        self.assertNotIn("uses", self.cli("graph", "impact", rel_id)["paths"])
+
+        # Schema impact identifies the injective virtual assertion and consumer FR-01, NOT the requirement "uses".
+        impact = self.cli("graph", "impact", rel_id, "--schema")
+        virt_id = vocabulary.assertion_id("uses")
+        self.assertIn(virt_id, impact["paths"])
+        self.assertIn("FR-01", impact["paths"])
+        self.assertNotIn("uses", impact["paths"])
+        self.assertFalse(self.cli("graph", "why", "uses", rel_id, "--schema")["found"])
+
+    def test_every_schema_recheck_has_schema_traversal_witness(self):
+        # Isolate pure ancestor-parent edits (no relation signature changes) for context and read roles.
+        self.data["vocabulary"]["parents"].update(
+            {
+                "money.RootA": "Entity",
+                "money.ChildA": "money.RootA",
+                "money.RootB": "Entity",
+                "money.ChildB": "money.RootB",
+            }
+        )
+        self.data["vocabulary"]["relations"].update(
+            {
+                "money.ctx": {"source": "Entity", "target": "Entity", "role": "context"},
+                "money.rd": {"source": "Entity", "target": "Entity", "role": "read"},
+            }
+        )
+        self.data["nodes"] = {
+            "A": {"kind": "money.ChildA", "title": "A"},
+            "B": {"kind": "money.ChildB", "title": "B"},
+            "C": {"kind": "money.ChildA", "title": "C"},
+            "D": {"kind": "money.ChildB", "title": "D"},
+            "Unrelated": {"kind": "Artifact", "title": "Unrelated"},
+        }
+        self.data["edges"] = [
+            edge("ctx-ab", "A", "B", "money.ctx", "title@1"),
+            edge("rd-cd", "C", "D", "money.rd", "title@1"),
+            edge("unrel", "Unrelated", "BR-01", "depends_on", "title@1"),
+        ]
+
+        def assert_all_rechecks_witnessed(before, after, changed_def):
+            schema_after = vocabulary.registry(self.data["vocabulary"])
+            plan = observations.compare(before, after, schema_after)
+            self.assertNotIn("Unrelated", plan["recheck"])
+            witnessed = set(
+                semantic.query(before, changed_def, reverse=True, include_schema=True)["paths"]
+            ) | set(
+                semantic.query(after, changed_def, reverse=True, include_schema=True)["paths"]
+            )
+            for consumer in plan["recheck"]:
+                self.assertIn(
+                    consumer,
+                    witnessed,
+                    f"recheck for {consumer} has no schema traversal witness from {changed_def}",
+                )
+            return plan
+
+        # 1. Source ancestor edit: money.RootA parent Entity -> Artifact.
+        b1 = self.snapshot(audit=True)
+        self.data["vocabulary"]["parents"]["money.RootA"] = "Artifact"
+        a1 = self.snapshot(audit=True)
+        p1 = assert_all_rechecks_witnessed(b1, a1, vocabulary.kind_id("money.RootA"))
+        self.assertTrue({"A", "B", "C"} <= set(p1["recheck"]))
+        self.assertNotIn("D", p1["recheck"])
+
+        # 2. Target ancestor edit: money.RootB parent Entity -> Artifact.
+        self.data["vocabulary"]["parents"]["money.RootB"] = "Artifact"
+        a2 = self.snapshot(audit=True)
+        p2 = assert_all_rechecks_witnessed(a1, a2, vocabulary.kind_id("money.RootB"))
+        self.assertTrue({"A", "B", "C"} <= set(p2["recheck"]))
+        self.assertNotIn("D", p2["recheck"])
+
+    def test_unsupported_builtin_role_rejected_preserving_prior_generation(self):
+        profile_dest = self.root / "ontology/semantic-index.json"
+        profile_dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(vocabulary.PROFILE, profile_dest)
+        valid = self.snapshot(audit=True)
+        self.assertEqual(valid["registry"]["profile"]["semantic_version"], semantic.VERSION)
+        with contextlib.closing(sqlite3.connect(self.db)) as db:
+            meta_before = dict(db.execute("SELECT id, value FROM meta"))
+
+        # Unsupported role "typo" on built-in relation must fail with relation name and offending role.
+        bad_profile = json.loads(profile_dest.read_text("utf8"))
+        bad_profile["relations"]["implements"]["role"] = "typo"
+        profile_dest.write_text(json.dumps(bad_profile, indent=2) + "\n", "utf8")
+        with self.assertRaisesRegex(ValueError, r"implements.*typo"):
+            self.snapshot()
+        with contextlib.closing(sqlite3.connect(self.db)) as db:
+            self.assertEqual(dict(db.execute("SELECT id, value FROM meta")), meta_before)
+
+        # Positive control: supported role change on built-in relation succeeds.
+        good_profile = json.loads(profile_dest.read_text("utf8"))
+        good_profile["relations"]["implements"]["role"] = "context"
+        profile_dest.write_text(json.dumps(good_profile, indent=2) + "\n", "utf8")
+        updated = self.snapshot(audit=True)
+        self.assertEqual(
+            updated["registry"]["nodes"][vocabulary.relation_id("implements")]["properties"]["role@1"],
+            "context",
+        )
 
 
 if __name__ == "__main__":

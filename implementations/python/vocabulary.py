@@ -12,6 +12,15 @@ from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
 ONTOLOGY = "specmake"
+SEMANTIC_VERSION = "1"
+ROLES: dict[str, str] = {
+    "read": "source",
+    "candidate": "source",
+    "context": "both",
+    "support": "both",
+    "symmetric": "both",
+    "history": "both",
+}
 PROFILE = Path(__file__).with_name("ontology") / "semantic-index.json"
 if not PROFILE.exists():  # source checkout
     PROFILE = Path(__file__).resolve().parents[2] / "ontology/semantic-index.json"
@@ -48,6 +57,7 @@ def resolve_profile(
             "origin": "tree",
             "reinterpreted": False,
             "digest": _digest(spec),
+            "semantic_version": SEMANTIC_VERSION,
             "interpreter": sys.version.split()[0],
         }
         return spec, meta
@@ -57,6 +67,7 @@ def resolve_profile(
         "origin": "installed",
         "reinterpreted": historical,
         "digest": _digest(spec),
+        "semantic_version": SEMANTIC_VERSION,
         "interpreter": sys.version.split()[0],
     }
     return spec, meta
@@ -72,7 +83,6 @@ def registry(extension: t.Record | None = None, *, base_spec: t.Record | None = 
     )
     check(not set(extension) - {"version", "parents", "relations"}, "unknown vocabulary field")
     parents, relations = spec["parents"], spec["relations"]
-    roles = {r["role"] for r in relations.values()}
     errors = []
     for field in ("parents", "relations"):
         additions = extension.get(field, {})
@@ -101,10 +111,10 @@ def registry(extension: t.Record | None = None, *, base_spec: t.Record | None = 
             not isinstance(rel, dict)
             or set(rel) != {"source", "target", "role"}
             or not all(name(rel[k]) and rel[k] in parents for k in ("source", "target"))
-            or not name(rel["role"])
-            or rel["role"] not in roles
         ):
             errors.append(f"relations.{key}: invalid signature")
+        elif not name(rel["role"]) or rel["role"] not in ROLES:
+            errors.append(f"relations.{key}: unsupported role {rel['role']!r}")
     check(not errors, "\n".join(errors))
     return spec
 
@@ -195,6 +205,10 @@ def kind_id(kind_name: str, version: str = "1", ontology: str = ONTOLOGY) -> str
 
 def relation_id(rel_name: str, version: str = "1", ontology: str = ONTOLOGY) -> str:
     return f"ontology:{ontology}:{version}:relation:{rel_name}"
+
+
+def assertion_id(edge_id: str) -> str:
+    return f"ontology:assertion-instance:{edge_id}"
 
 
 def normalize(schema: t.Record) -> t.Record:
@@ -471,51 +485,80 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
         rid = relation_id(assertion["relation"], version, ontology)
         if rid not in reg_nodes:
             continue
-        if aid not in nodes:
-            nodes[aid] = {
-                "kind": "Assertion",
-                "title": aid,
-                "properties": {
-                    "edge@1": aid,
-                    "relation@1": assertion["relation"],
-                    "source@1": assertion["source"],
-                    "target@1": assertion["target"],
-                },
-            }
+        vid = assertion_id(aid)
+        nodes[vid] = {
+            "kind": "Assertion",
+            "title": aid,
+            "properties": {
+                "edge@1": aid,
+                "relation@1": assertion["relation"],
+                "source@1": assertion["source"],
+                "target@1": assertion["target"],
+            },
+        }
+        basis = {
+            "provider": "vocabulary",
+            "version": version,
+            "revision": rev,
+            "locator": reg_nodes[rid].get("location", {"path": "ontology/semantic-index.json"}),
+        }
+        context = assertion.get("context", {})
+        standing = assertion.get("standing", "accepted")
         rel_eid = f"ontology:assertion:{aid}"
         edges[rel_eid] = {
             "id": rel_eid,
-            "source": aid,
+            "source": vid,
             "target": rid,
             "relation": "depends_on",
             "property": "definition@1",
-            "context": assertion.get("context", {}),
+            "context": context,
             "origin": "inferred",
-            "standing": assertion.get("standing", "accepted"),
-            "basis": {
-                "provider": "vocabulary",
-                "version": version,
-                "revision": rev,
-                "locator": reg_nodes[rid].get("location", {"path": "ontology/semantic-index.json"}),
-            },
+            "standing": standing,
+            "basis": basis,
         }
+        for side in ("source", "target"):
+            ep_node = nodes.get(assertion[side])
+            if isinstance(ep_node, dict) and isinstance(ep_node.get("kind"), str):
+                ep_kid = kind_id(ep_node["kind"], version, ontology)
+                if ep_kid in reg_nodes:
+                    ep_eid = f"ontology:assertion_{side}_kind:{aid}"
+                    edges[ep_eid] = {
+                        "id": ep_eid,
+                        "source": vid,
+                        "target": ep_kid,
+                        "relation": "depends_on",
+                        "property": "definition@1",
+                        "context": context,
+                        "origin": "inferred",
+                        "standing": standing,
+                        "basis": basis,
+                    }
         src_eid = f"ontology:assertion_source:{aid}"
         edges[src_eid] = {
             "id": src_eid,
             "source": assertion["source"],
-            "target": aid,
+            "target": vid,
             "relation": "depends_on",
             "property": "whole@1",
-            "context": assertion.get("context", {}),
+            "context": context,
             "origin": "inferred",
-            "standing": assertion.get("standing", "accepted"),
-            "basis": {
-                "provider": "vocabulary",
-                "version": version,
-                "revision": rev,
-                "locator": reg_nodes[rid].get("location", {"path": "ontology/semantic-index.json"}),
-            },
+            "standing": standing,
+            "basis": basis,
         }
+        rel_role = reg_nodes[rid].get("properties", {}).get("role@1")
+        if isinstance(rel_role, str) and ROLES.get(rel_role) == "both":
+            tgt_eid = f"ontology:assertion_target:{aid}"
+            edges[tgt_eid] = {
+                "id": tgt_eid,
+                "source": assertion["target"],
+                "target": vid,
+                "relation": "depends_on",
+                "property": "whole@1",
+                "context": context,
+                "origin": "inferred",
+                "standing": standing,
+                "basis": basis,
+            }
     return nodes, edges
 
 

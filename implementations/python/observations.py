@@ -125,22 +125,8 @@ def compare(
         else set()
     )
 
-    def schema_affected(eid: str, e: t.Record) -> bool:
-        if not changed_defs:
-            return False
-        if eid in affected_schema:
-            return True
-        for side in (e["source"], e["target"]):
-            for reg, node_map in ((before_reg, old), (after_reg, new)):
-                node = node_map.get(side)
-                if (
-                    isinstance(reg, dict)
-                    and node
-                    and vocabulary.kind_id(node["kind"], reg["version"], reg["ontology"])
-                    in affected_schema
-                ):
-                    return True
-        return False
+    def schema_affected(eid: str) -> bool:
+        return bool(changed_defs and vocabulary.assertion_id(eid) in affected_schema)
     for key in sorted(old.keys() | new.keys()):
         if key not in old or key not in new:
             delta[key] = ["added" if key in new else "removed"]
@@ -245,15 +231,15 @@ def compare(
             role = schema["relations"].get(e["relation"], {}).get("role")
             if e["standing"] in ("rejected", "superseded", "deferred"):
                 continue
-            if role in ("history", "context", "symmetric", "support"):
+            if isinstance(role, str) and vocabulary.ROLES.get(role) == "both":
                 if (
                     not same(a, b)
                     or e["source"] in delta
                     or e["target"] in delta
-                    or schema_affected(eid, e)
+                    or schema_affected(eid)
                 ):
                     for key in (e["source"], e["target"]):
-                        mark(key, eid, "schema definition changed" if schema_affected(eid, e) else "review relationship")
+                        mark(key, eid, "schema definition changed" if schema_affected(eid) else "review relationship")
                 continue
             u, v = e["source"], e["target"]
             reads[v].append((u, eid))
@@ -263,7 +249,7 @@ def compare(
                 mark(u, eid, "read set changed")
             elif uncertain or role is None:
                 mark(u, eid, "vocabulary changed or unknown")
-            elif schema_affected(eid, e):
+            elif schema_affected(eid):
                 mark(u, eid, "schema definition changed")
             else:
                 x, y = (projection(g.get(v), e["property"]) for g in (old, new))
