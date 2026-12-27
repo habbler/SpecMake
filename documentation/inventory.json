@@ -338,6 +338,38 @@
   },
   {
     "depends": [
+      "AC-31",
+      "FM-16"
+    ],
+    "digest": "63f887c4bf2f9b31cd45a4e0d992e2b30485b8d13989ab2d26de1486650aa076",
+    "id": "AC-33",
+    "path": "tests/abstract/relevance-adoption.md",
+    "title": "Select context in the framework checkout"
+  },
+  {
+    "depends": [
+      "AC-32",
+      "AC-33",
+      "FM-17"
+    ],
+    "digest": "0d4a6e1545ba67d8f2098873115162a3d1ed186e558417ec1e6beaedae89a604",
+    "id": "AC-34",
+    "path": "tests/abstract/relevance-adoption.md",
+    "title": "Carry scope across a change"
+  },
+  {
+    "depends": [
+      "AC-29",
+      "AC-33",
+      "FM-18"
+    ],
+    "digest": "cb3148e32e858a2012d51b25e608c0de2fcb1eea84ee73719184c224ee04ca39",
+    "id": "AC-35",
+    "path": "tests/abstract/relevance-adoption.md",
+    "title": "Compare staged and CI verdicts"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1166,6 +1198,38 @@
   },
   {
     "depends": [
+      "FM-14",
+      "FR-32"
+    ],
+    "digest": "ec7ca250708c52fb459082de8f233e7c5b2e7c0e2cb5d36c352c22ffc9ffc355",
+    "id": "FM-16",
+    "path": "specifications/formal/relevance-adoption.md",
+    "title": "Framework coverage and projections"
+  },
+  {
+    "depends": [
+      "FM-15",
+      "FM-16",
+      "FR-33"
+    ],
+    "digest": "2438a6eea3fc3f931e827cb12b0624d9c4b9ad6608249eb4fdcbeb5287737907",
+    "id": "FM-17",
+    "path": "specifications/formal/relevance-adoption.md",
+    "title": "Workflow obligations"
+  },
+  {
+    "depends": [
+      "FM-12",
+      "FM-16",
+      "FR-34"
+    ],
+    "digest": "bbb3cfc2647902689300c078c70c2951072de66592f260b56ed940fda8c4b2d8",
+    "id": "FM-18",
+    "path": "specifications/formal/relevance-adoption.md",
+    "title": "Candidate validity and incremental adoption"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -1517,6 +1581,39 @@
     "id": "FR-31",
     "path": "specifications/functional/relevance.md",
     "title": "Run focused Python checks"
+  },
+  {
+    "depends": [
+      "FR-26",
+      "FR-30"
+    ],
+    "digest": "7f35032915868595560457caa41bb8311a79cb32b117b65849eb022ef3241824",
+    "id": "FR-32",
+    "path": "specifications/functional/relevance-adoption.md",
+    "title": "Model SpecMake's own relevancy lattice"
+  },
+  {
+    "depends": [
+      "FR-14",
+      "FR-25",
+      "FR-31",
+      "FR-32"
+    ],
+    "digest": "eb0271971b8635920b8ecbb962e1ea169fa319d3ae181f492107558d615c26d6",
+    "id": "FR-33",
+    "path": "specifications/functional/relevance-adoption.md",
+    "title": "Use relevancy throughout agent workflows"
+  },
+  {
+    "depends": [
+      "FR-28",
+      "FR-29",
+      "FR-32"
+    ],
+    "digest": "a80b6c8423558afc11bc87a37ba6063c900e84b70403b1c51cea05a77565f951",
+    "id": "FR-34",
+    "path": "specifications/functional/relevance-adoption.md",
+    "title": "Enforce relevancy at commit time"
   },
   {
     "depends": [

@@ -1,0 +1,23 @@
+{
+  "title": "Classify SpecMake and publish its component and process views.",
+  "kind": "development",
+  "question": "Can a framework change select its clauses and evidence from the same model as both diagrams?",
+  "links": {
+    "requirement": [
+      "FR-32"
+    ],
+    "contract": [
+      "FM-16"
+    ],
+    "acceptance": [
+      "AC-33"
+    ]
+  },
+  "cases": {
+    "adopt-32": "Compare framework coverage and both projections."
+  },
+  "targets": [
+    "python"
+  ],
+  "escalate": false
+}

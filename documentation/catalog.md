@@ -36,6 +36,9 @@ Generated from identified sections. Edit the sources.
 | AC-30 | [Exercise the effective hook](../tests/abstract/hook-activation.md) | AC-07, AC-29, FM-13 |
 | AC-31 | [Compare a billing brief with known combinations](../tests/abstract/relevance.md) | AC-16, FM-14 |
 | AC-32 | [Separate test execution from certification](../tests/abstract/relevance.md) | AC-27, AC-31, FM-15 |
+| AC-33 | [Select context in the framework checkout](../tests/abstract/relevance-adoption.md) | AC-31, FM-16 |
+| AC-34 | [Carry scope across a change](../tests/abstract/relevance-adoption.md) | AC-32, AC-33, FM-17 |
+| AC-35 | [Compare staged and CI verdicts](../tests/abstract/relevance-adoption.md) | AC-29, AC-33, FM-18 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -112,6 +115,9 @@ Generated from identified sections. Edit the sources.
 | FM-13 | [Hook state and transitions](../specifications/formal/hook-activation.md) | FM-12, FR-29 |
 | FM-14 | [Applicability lattice](../specifications/formal/relevance.md) | FM-01, FR-30 |
 | FM-15 | [Focused execution](../specifications/formal/relevance.md) | FM-10, FM-14, FR-31 |
+| FM-16 | [Framework coverage and projections](../specifications/formal/relevance-adoption.md) | FM-14, FR-32 |
+| FM-17 | [Workflow obligations](../specifications/formal/relevance-adoption.md) | FM-15, FM-16, FR-33 |
+| FM-18 | [Candidate validity and incremental adoption](../specifications/formal/relevance-adoption.md) | FM-12, FM-16, FR-34 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -143,6 +149,9 @@ Generated from identified sections. Edit the sources.
 | FR-29 | [Activate and verify the pre-commit hook](../specifications/functional/hook-activation.md) | FR-09, FR-28 |
 | FR-30 | [Compile the agent's context for a change](../specifications/functional/relevance.md) | FR-15, FR-16, FR-18, FR-25 |
 | FR-31 | [Run focused Python checks](../specifications/functional/relevance.md) | FR-06, FR-26, FR-30 |
+| FR-32 | [Model SpecMake's own relevancy lattice](../specifications/functional/relevance-adoption.md) | FR-26, FR-30 |
+| FR-33 | [Use relevancy throughout agent workflows](../specifications/functional/relevance-adoption.md) | FR-14, FR-25, FR-31, FR-32 |
+| FR-34 | [Enforce relevancy at commit time](../specifications/functional/relevance-adoption.md) | FR-28, FR-29, FR-32 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |

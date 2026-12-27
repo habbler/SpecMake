@@ -1,0 +1,23 @@
+{
+  "title": "Maintain and consume relevancy in agent workflows.",
+  "kind": "development",
+  "question": "Do repository and installed workflows refresh context as a change evolves?",
+  "links": {
+    "requirement": [
+      "FR-33"
+    ],
+    "contract": [
+      "FM-17"
+    ],
+    "acceptance": [
+      "AC-34"
+    ]
+  },
+  "cases": {
+    "adopt-33": "Expand scope and compare authoring and read-only outcomes."
+  },
+  "targets": [
+    "python"
+  ],
+  "escalate": false
+}

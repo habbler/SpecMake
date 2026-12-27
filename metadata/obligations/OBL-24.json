@@ -1,0 +1,23 @@
+{
+  "title": "Enforce complete or incremental relevancy coverage in Git and CI.",
+  "kind": "development",
+  "question": "Do staged and CI checks reject invalid models and new classification gaps?",
+  "links": {
+    "requirement": [
+      "FR-34"
+    ],
+    "contract": [
+      "FM-18"
+    ],
+    "acceptance": [
+      "AC-35"
+    ]
+  },
+  "cases": {
+    "adopt-34": "Replace one legacy gap with another in a metadata-only change."
+  },
+  "targets": [
+    "python"
+  ],
+  "escalate": false
+}
