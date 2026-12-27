@@ -400,6 +400,69 @@
   },
   {
     "depends": [
+      "FM-22"
+    ],
+    "digest": "d30d975207cc49d41aab5fc7aaae0e8ab047bb1e67062e37517ee9ae952b25bc",
+    "id": "AC-39",
+    "path": "tests/abstract/reflective-ontology.md",
+    "title": "Inspect the vocabulary without duplicating it"
+  },
+  {
+    "depends": [
+      "FM-23"
+    ],
+    "digest": "137394e44dca90873aa7833025b779c194298a7a32a5bfac53854f0f75ef79db",
+    "id": "AC-40",
+    "path": "tests/abstract/reflective-ontology.md",
+    "title": "Model applicability in two domains"
+  },
+  {
+    "depends": [
+      "FM-24"
+    ],
+    "digest": "b7214d740ff440c786432282c79cd18b170aabc97d771bb89636edc77ddb7452",
+    "id": "AC-41",
+    "path": "tests/abstract/reflective-ontology.md",
+    "title": "Plan without implying authority"
+  },
+  {
+    "depends": [
+      "FM-25"
+    ],
+    "digest": "4e821f60064e0cbd40bfdd58fe3e5afa12b316221682fddc35f1ebb6dc7d36b1",
+    "id": "AC-42",
+    "path": "tests/abstract/reflective-ontology.md",
+    "title": "Distinguish derivation, completeness and authorization"
+  },
+  {
+    "depends": [
+      "FM-26"
+    ],
+    "digest": "46b488ffab860d5f208a389c722980dc5a9308a4b679031999bdfd4311986cd0",
+    "id": "AC-43",
+    "path": "tests/abstract/reflective-ontology.md",
+    "title": "Challenge learning with negative examples"
+  },
+  {
+    "depends": [
+      "FM-27"
+    ],
+    "digest": "611e24b7789ddcf8e19070a1862e8801789602341747e2818be9708d38bc019f",
+    "id": "AC-44",
+    "path": "tests/abstract/reflective-ontology.md",
+    "title": "Import and map independent vocabularies"
+  },
+  {
+    "depends": [
+      "FM-28"
+    ],
+    "digest": "021d6a30ef56cb0674b33bedebdc4bd2c67d8ed1d2db8dd3a20d2b1124340b98",
+    "id": "AC-45",
+    "path": "tests/abstract/reflective-ontology.md",
+    "title": "Falsify claims of complete self-description"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -789,6 +852,18 @@
   },
   {
     "depends": [
+      "ADR-17",
+      "ADR-30",
+      "ARCH-17",
+      "FM-28"
+    ],
+    "digest": "578bb92352dc258442adcf8eba6a85c465823473adea06703c16d8634d938e59",
+    "id": "ADR-36",
+    "path": "architecture/reflective-ontology.md",
+    "title": "Bootstrap by vertical slices rather than a replacement engine"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],
@@ -984,6 +1059,21 @@
     "title": "A falsifiable closure experiment"
   },
   {
+    "depends": [
+      "FR-38",
+      "FR-39",
+      "FR-40",
+      "FR-41",
+      "FR-42",
+      "FR-43",
+      "FR-44"
+    ],
+    "digest": "5f2dbf9f5655688a6621a1ba5cf39b15a7796bc8b4cebe6a3a71ce52faf3801f",
+    "id": "ARCH-17",
+    "path": "architecture/reflective-ontology.md",
+    "title": "A minimal, domain-independent knowledge kernel"
+  },
+  {
     "depends": [],
     "digest": "1162ec62f773aa80a7cc456fb85449746f865203dcd2331e62634d001b15bad1",
     "id": "BR-01",
@@ -1031,6 +1121,17 @@
     "id": "BR-06",
     "path": "specifications/business/semantic-dependencies.md",
     "title": "Keep existing artifacts independently usable"
+  },
+  {
+    "depends": [
+      "BR-04",
+      "BR-05",
+      "BR-06"
+    ],
+    "digest": "0de13dc86a5955a7a9c41ad88e2e1a5e19c0501918a8b93fd42e9869d0d663dd",
+    "id": "BR-07",
+    "path": "specifications/business/reflective-ontology.md",
+    "title": "Maintain trustworthy, extensible knowledge"
   },
   {
     "depends": [
@@ -1315,6 +1416,69 @@
     "id": "FM-21",
     "path": "specifications/formal/relevance-review.md",
     "title": "Snapshot admission"
+  },
+  {
+    "depends": [
+      "FR-38"
+    ],
+    "digest": "0e89a92930c0842eb7f24062a104450e43bfb964dacb6b4f6fe6372b489b75d9",
+    "id": "FM-22",
+    "path": "specifications/formal/reflective-ontology.md",
+    "title": "Reflective registry projection"
+  },
+  {
+    "depends": [
+      "FR-39"
+    ],
+    "digest": "a6ac1ae6251b17a7e0f2bf2ffe18ee91c44351c71b9bc07ada4bd3c259611a0f",
+    "id": "FM-23",
+    "path": "specifications/formal/reflective-ontology.md",
+    "title": "Applicability and architecture projection"
+  },
+  {
+    "depends": [
+      "FR-40"
+    ],
+    "digest": "6b9a3b5c8a61f963c9efaecfa27fd7ca590908dc9967840727b590bb7bfd9c8e",
+    "id": "FM-24",
+    "path": "specifications/formal/reflective-ontology.md",
+    "title": "Capability plan contract"
+  },
+  {
+    "depends": [
+      "FR-41"
+    ],
+    "digest": "f777c703793eca8b9434ac9cefc54a2ce9d12a9cb850de2e7df3db109bd9f27a",
+    "id": "FM-25",
+    "path": "specifications/formal/reflective-ontology.md",
+    "title": "Scoped derivations and checks"
+  },
+  {
+    "depends": [
+      "FR-42"
+    ],
+    "digest": "f7ec3d74a0b9aad5986f0ef58f326a09e2832a731032603415dcdbbb5784197a",
+    "id": "FM-26",
+    "path": "specifications/formal/reflective-ontology.md",
+    "title": "Knowledge revision protocol"
+  },
+  {
+    "depends": [
+      "FR-43"
+    ],
+    "digest": "985cfd8431f5988eb2686c8202fba12f9123a92625dc5dc57c8e20aa0356d21d",
+    "id": "FM-27",
+    "path": "specifications/formal/reflective-ontology.md",
+    "title": "Versioned ontology composition"
+  },
+  {
+    "depends": [
+      "FR-44"
+    ],
+    "digest": "a38a13a447f6f9e0dc2a3c80b6d7a4cbff94fb075ab9c1064e645bcd9e288801",
+    "id": "FM-28",
+    "path": "specifications/formal/reflective-ontology.md",
+    "title": "Independent admission and scoped completeness"
   },
   {
     "depends": [
@@ -1735,6 +1899,90 @@
   },
   {
     "depends": [
+      "BR-07",
+      "FR-15",
+      "FR-16",
+      "FR-18"
+    ],
+    "digest": "514442befd7a780ca56dab14179be232c344aab9026e2d438078b80ae4f65f01",
+    "id": "FR-38",
+    "path": "specifications/functional/reflective-ontology.md",
+    "title": "Query ontology definitions as knowledge"
+  },
+  {
+    "depends": [
+      "BR-07",
+      "FR-30",
+      "FR-32",
+      "FR-38"
+    ],
+    "digest": "733e53de0103e85865c6a1dc6b5e2b11d9803b9859cef31607eb16ec9551dc4d",
+    "id": "FR-39",
+    "path": "specifications/functional/reflective-ontology.md",
+    "title": "Integrate the system model and relevance"
+  },
+  {
+    "depends": [
+      "BR-07",
+      "FR-14",
+      "FR-24",
+      "FR-39"
+    ],
+    "digest": "308476a7e73d6f35c8f0f61667a3d44af0ab3584c7c9fd1bf0676fd0a7258fdd",
+    "id": "FR-40",
+    "path": "specifications/functional/reflective-ontology.md",
+    "title": "Discover typed capabilities and compose plans"
+  },
+  {
+    "depends": [
+      "BR-07",
+      "FR-23",
+      "FR-38"
+    ],
+    "digest": "fef6d75de4fe2ce2d0020445b55c4e3c3b307c4659250b4eefaeb5f7d3b44376",
+    "id": "FR-41",
+    "path": "specifications/functional/reflective-ontology.md",
+    "title": "Evaluate declared inference and constraint rules"
+  },
+  {
+    "depends": [
+      "BR-07",
+      "FR-35",
+      "FR-36",
+      "FR-39",
+      "FR-41"
+    ],
+    "digest": "cd15706653c7a936782cf663907ba903069dff0186590056683b9f3706c69609",
+    "id": "FR-42",
+    "path": "specifications/functional/reflective-ontology.md",
+    "title": "Learn and revise ontology knowledge from evidence"
+  },
+  {
+    "depends": [
+      "BR-07",
+      "FR-38",
+      "FR-42"
+    ],
+    "digest": "c5ba860c0ef47572a152b4edbdfda2bfbadd6e6c2709f5a7985299acef0d6090",
+    "id": "FR-43",
+    "path": "specifications/functional/reflective-ontology.md",
+    "title": "Compose independently versioned ontologies"
+  },
+  {
+    "depends": [
+      "BR-07",
+      "FR-26",
+      "FR-37",
+      "FR-40",
+      "FR-43"
+    ],
+    "digest": "0ec7eb0383bcb1a7f91850fd69dca78d72e4120ef95cb5574427f1d616d4a987",
+    "id": "FR-44",
+    "path": "specifications/functional/reflective-ontology.md",
+    "title": "Validate self-description and kernel evolution independently"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -2087,6 +2335,22 @@
     "id": "PLAN-11",
     "path": "architecture/engine-correctness.md",
     "title": "Practical correctness of the Python engine"
+  },
+  {
+    "depends": [
+      "AC-39",
+      "AC-40",
+      "AC-41",
+      "AC-42",
+      "AC-43",
+      "AC-44",
+      "AC-45",
+      "ADR-36"
+    ],
+    "digest": "7a893d4b805329e64d6394b38eea363e225af1f4bba2b9d312a09ae90a0c85f5",
+    "id": "PLAN-12",
+    "path": "architecture/reflective-ontology.md",
+    "title": "Incremental reflective ontology roadmap"
   },
   {
     "depends": [

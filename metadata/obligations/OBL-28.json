@@ -1,0 +1,24 @@
+{
+  "title": "Reflective registry",
+  "kind": "development",
+  "question": "Project definitions as stable typed facts without duplicate authority.",
+  "links": {
+    "requirement": [
+      "FR-38"
+    ],
+    "contract": [
+      "FM-22"
+    ],
+    "acceptance": [
+      "AC-39"
+    ]
+  },
+  "cases": {
+    "reflective-38": "Demonstrate AC-39 against independent expected results."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false
+}

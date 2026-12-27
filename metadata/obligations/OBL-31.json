@@ -1,0 +1,26 @@
+{
+  "title": "Declarative rules",
+  "kind": "development",
+  "question": "Evaluate finite scoped rules with witnesses and explicit unknowns.",
+  "links": {
+    "requirement": [
+      "FR-41"
+    ],
+    "contract": [
+      "FM-25"
+    ],
+    "acceptance": [
+      "AC-42"
+    ]
+  },
+  "cases": {
+    "reflective-41": "Demonstrate AC-42 against independent expected results."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [
+    "OBL-30"
+  ],
+  "escalate": false
+}

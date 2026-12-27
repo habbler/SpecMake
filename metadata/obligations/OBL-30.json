@@ -1,0 +1,26 @@
+{
+  "title": "Typed capabilities",
+  "kind": "development",
+  "question": "Discover typed capabilities and plan without granting effects.",
+  "links": {
+    "requirement": [
+      "FR-40"
+    ],
+    "contract": [
+      "FM-24"
+    ],
+    "acceptance": [
+      "AC-41"
+    ]
+  },
+  "cases": {
+    "reflective-40": "Demonstrate AC-41 against independent expected results."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [
+    "OBL-29"
+  ],
+  "escalate": false
+}

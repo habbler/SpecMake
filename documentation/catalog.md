@@ -42,6 +42,13 @@ Generated from identified sections. Edit the sources.
 | AC-36 | [Discover omissions without inferring applicability](../tests/abstract/relevance-review.md) | AC-33, FM-19 |
 | AC-37 | [Distinguish justification from evidence](../tests/abstract/relevance-review.md) | AC-36, FM-20 |
 | AC-38 | [Compare review states in Git](../tests/abstract/relevance-review.md) | AC-35, FM-21 |
+| AC-39 | [Inspect the vocabulary without duplicating it](../tests/abstract/reflective-ontology.md) | FM-22 |
+| AC-40 | [Model applicability in two domains](../tests/abstract/reflective-ontology.md) | FM-23 |
+| AC-41 | [Plan without implying authority](../tests/abstract/reflective-ontology.md) | FM-24 |
+| AC-42 | [Distinguish derivation, completeness and authorization](../tests/abstract/reflective-ontology.md) | FM-25 |
+| AC-43 | [Challenge learning with negative examples](../tests/abstract/reflective-ontology.md) | FM-26 |
+| AC-44 | [Import and map independent vocabularies](../tests/abstract/reflective-ontology.md) | FM-27 |
+| AC-45 | [Falsify claims of complete self-description](../tests/abstract/reflective-ontology.md) | FM-28 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -77,6 +84,7 @@ Generated from identified sections. Edit the sources.
 | ADR-33 | [Share a finite model across briefs, views and focused checks](../architecture/decisions/relevance.md) | AC-31, AC-32, FM-14, FM-15, FR-30, FR-31 |
 | ADR-34 | [Share the model and compare classification gaps by identity](../architecture/decisions/relevance-adoption.md) | AC-33, AC-34, AC-35, FM-16, FM-17, FM-18 |
 | ADR-35 | [Evidence can challenge a classification](../architecture/decisions/relevance-review.md) | AC-36, AC-37, AC-38, FM-19, FM-20, FM-21 |
+| ADR-36 | [Bootstrap by vertical slices rather than a replacement engine](../architecture/reflective-ontology.md) | ADR-17, ADR-30, ARCH-17, FM-28 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -93,12 +101,14 @@ Generated from identified sections. Edit the sources.
 | ARCH-14 | [Simulating incremental changes](../architecture/formal-specifications.md) | AC-18, ARCH-13, FM-01, FM-03, FM-07, FM-08, FR-20 |
 | ARCH-15 | [ANVIL as an optional Shen verification backend](../architecture/anvil.md) | ARCH-11, ARCH-12, ARCH-13, FM-10, FR-06 |
 | ARCH-16 | [A falsifiable closure experiment](../architecture/anvil.md) | AC-26, ARCH-14, ARCH-15, FM-03 |
+| ARCH-17 | [A minimal, domain-independent knowledge kernel](../architecture/reflective-ontology.md) | FR-38, FR-39, FR-40, FR-41, FR-42, FR-43, FR-44 |
 | BR-01 | [Preserve engineering decisions](../specifications/business/intent.md) |  |
 | BR-02 | [Support several implementations](../specifications/business/intent.md) |  |
 | BR-03 | [Keep the project recoverable](../specifications/business/intent.md) |  |
 | BR-04 | [Apply the system to itself](../specifications/business/intent.md) |  |
 | BR-05 | [Explain the effect of a change](../specifications/business/semantic-dependencies.md) | BR-01, BR-03 |
 | BR-06 | [Keep existing artifacts independently usable](../specifications/business/semantic-dependencies.md) | BR-02, BR-03, BR-04 |
+| BR-07 | [Maintain trustworthy, extensible knowledge](../specifications/business/reflective-ontology.md) | BR-04, BR-05, BR-06 |
 | EX-01 | [Greenfield changes a one-cent boundary](../tests/abstract/worked-examples.md) | AC-21, AC-22 |
 | EX-02 | [Brownfield keeps intent open](../tests/abstract/worked-examples.md) | AC-14, AC-16, AC-19 |
 | EX-03 | [SpecMake indexes its own design](../tests/abstract/worked-examples.md) | AC-14, AC-17 |
@@ -126,6 +136,13 @@ Generated from identified sections. Edit the sources.
 | FM-19 | [Candidate witnesses](../specifications/formal/relevance-review.md) | FM-16, FR-35 |
 | FM-20 | [Decision freshness](../specifications/formal/relevance-review.md) | FM-19, FR-36 |
 | FM-21 | [Snapshot admission](../specifications/formal/relevance-review.md) | FM-20, FR-37 |
+| FM-22 | [Reflective registry projection](../specifications/formal/reflective-ontology.md) | FR-38 |
+| FM-23 | [Applicability and architecture projection](../specifications/formal/reflective-ontology.md) | FR-39 |
+| FM-24 | [Capability plan contract](../specifications/formal/reflective-ontology.md) | FR-40 |
+| FM-25 | [Scoped derivations and checks](../specifications/formal/reflective-ontology.md) | FR-41 |
+| FM-26 | [Knowledge revision protocol](../specifications/formal/reflective-ontology.md) | FR-42 |
+| FM-27 | [Versioned ontology composition](../specifications/formal/reflective-ontology.md) | FR-43 |
+| FM-28 | [Independent admission and scoped completeness](../specifications/formal/reflective-ontology.md) | FR-44 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -163,6 +180,13 @@ Generated from identified sections. Edit the sources.
 | FR-35 | [Detect possible relevance omissions](../specifications/functional/relevance-review.md) | FR-26, FR-32 |
 | FR-36 | [Review and invalidate relevance decisions](../specifications/functional/relevance-review.md) | FR-12, FR-35 |
 | FR-37 | [Enforce relevance review before commit](../specifications/functional/relevance-review.md) | FR-34, FR-36 |
+| FR-38 | [Query ontology definitions as knowledge](../specifications/functional/reflective-ontology.md) | BR-07, FR-15, FR-16, FR-18 |
+| FR-39 | [Integrate the system model and relevance](../specifications/functional/reflective-ontology.md) | BR-07, FR-30, FR-32, FR-38 |
+| FR-40 | [Discover typed capabilities and compose plans](../specifications/functional/reflective-ontology.md) | BR-07, FR-14, FR-24, FR-39 |
+| FR-41 | [Evaluate declared inference and constraint rules](../specifications/functional/reflective-ontology.md) | BR-07, FR-23, FR-38 |
+| FR-42 | [Learn and revise ontology knowledge from evidence](../specifications/functional/reflective-ontology.md) | BR-07, FR-35, FR-36, FR-39, FR-41 |
+| FR-43 | [Compose independently versioned ontologies](../specifications/functional/reflective-ontology.md) | BR-07, FR-38, FR-42 |
+| FR-44 | [Validate self-description and kernel evolution independently](../specifications/functional/reflective-ontology.md) | BR-07, FR-26, FR-37, FR-40, FR-43 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -197,6 +221,7 @@ Generated from identified sections. Edit the sources.
 | PLAN-09 | [M9 Semantic revalidation](../architecture/semantic-roadmap.md) | AC-21, FM-09, PLAN-05, PLAN-06, PLAN-07 |
 | PLAN-10 | [M10 Controlled repair](../architecture/semantic-roadmap.md) | AC-22, ARCH-09, PLAN-09 |
 | PLAN-11 | [Practical correctness of the Python engine](../architecture/engine-correctness.md) | AC-28, ARCH-01, ARCH-12, ARCH-13, FM-11, FR-27 |
+| PLAN-12 | [Incremental reflective ontology roadmap](../architecture/reflective-ontology.md) | AC-39, AC-40, AC-41, AC-42, AC-43, AC-44, AC-45, ADR-36 |
 | PROC-01 | [specify](../.agents/skills/specify/SKILL.md) | SK-01 |
 | PROC-02 | [formalize](../.agents/skills/formalize/SKILL.md) | SK-02 |
 | PROC-03 | [impact-analysis](../.agents/skills/impact-analysis/SKILL.md) | SK-03 |
