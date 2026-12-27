@@ -19,6 +19,8 @@ See [change context and focused tests](documentation/relevance.md) for scope fil
 
 See [staged relevance coverage](documentation/relevance.md#enable-staged-coverage-checks-in-another-project) for optional incremental or complete coverage.
 
+[Review relevance](documentation/relevance.md#review-possible-omissions) with `specmake relevance-review --pending` in projects configured with independent evidence.
+
 ## Git hooks
 
 At a Git root, `specmake init` and `init --existing` install an executable local pre-commit launcher in an unused default hook slot. Projects outside Git continue to work. A clone needs its own setup. Use the same SpecMake environment for installation and checks.

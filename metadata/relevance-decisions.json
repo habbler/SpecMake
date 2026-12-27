@@ -1,0 +1,387 @@
+{
+  "FR-01:verifies:Reports": {
+    "fingerprint": "0e32b3b613d966cde660ccf8837939262434a7b41eb4fe310c20bf88fadb93b1",
+    "reason": "The bootstrap duplicate and move tests inspect fragment identity through generated output. Report layout does not define identity.",
+    "state": "intentional"
+  },
+  "FR-02:dependency:FR-01": {
+    "fingerprint": "9447fad2cefccc5827720ca7e5fedec08e0a7f106e2e0c22e744882d89d4df4c",
+    "reason": "Relocation consumes existing identities. Creating an identity alone does not involve a move.",
+    "state": "intentional"
+  },
+  "FR-02:implements:Workspace": {
+    "fingerprint": "68db4c5d235d07292230340c45ef2a21f8d1377efdf1be385b9ab80ca381b570",
+    "reason": "The shared region helper computes source offsets. Workspace configuration has no relocation policy.",
+    "state": "intentional"
+  },
+  "FR-02:verifies:Reports": {
+    "fingerprint": "79d52e80d53f9279948e8f363e776b471fc5cba0b713409128a819ee2531edf8",
+    "reason": "The bootstrap move fixture observes relocation through report regeneration. It exercises anchor stability rather than a rendering rule.",
+    "state": "intentional"
+  },
+  "FR-03:verifies:Workflows": {
+    "fingerprint": "790763e026f77b8070ef95815ae03ff2bfe27abea9049f4de9421c6df23f0041",
+    "reason": "Receipt and validator-version tests live in the mixed adoption suite. Their input tracking assertions do not concern guide installation.",
+    "state": "intentional"
+  },
+  "FR-04:dependency:FR-03": {
+    "fingerprint": "34250dd2bf42325d86c49d1ff228ada637219c2b37f0da270ceb78cb517b675d",
+    "reason": "A repair needs a current read set. Merely tracking an input does not propose a repair.",
+    "state": "intentional"
+  },
+  "FR-06:verifies:Obligations": {
+    "fingerprint": "912abccdfbd30379d9ea6a358a5c9c1ac01e6a90a56c2c8a445c82eae101caf7",
+    "reason": "The receipt fixture embeds a verdict in a decision. Issue management only consumes that result.",
+    "state": "intentional"
+  },
+  "FR-10:dependency:FR-06": {
+    "fingerprint": "93dd83112eab548c5e529520bda1561ddd976edb6e7a938aa71cc1a9b2c45877",
+    "reason": "An obligation can cite a verdict. Claim comparison is useful without opening a decision.",
+    "state": "intentional"
+  },
+  "FR-10:dependency:FR-07": {
+    "fingerprint": "347f65ed727e3c16c1a6d106fcd88fc04f9999d2451f9d5314b92d090805a48e",
+    "reason": "Recovery restores obligations like other Git inputs. Reconstructing the index need not involve an open question.",
+    "state": "intentional"
+  },
+  "FR-10:dependency:FR-08": {
+    "fingerprint": "b445e32f2392d8801cf4875f7779244aee706e5c218589165afff90acbce62cb",
+    "reason": "The issue adapter uses reviewed output. Most report projections have no tracker lifecycle.",
+    "state": "intentional"
+  },
+  "FR-11:dependency:FR-08": {
+    "fingerprint": "ce6d57410abafc134eaed9f71e4d3666faeb46083e3645fa831d72971a8a8c1b",
+    "reason": "Status is one report consumer. Generating a general plan need not assess milestones.",
+    "state": "intentional"
+  },
+  "FR-11:dependency:FR-10": {
+    "fingerprint": "e3672bacf8ed916240b8efa66921f92f0fff0b133d3fed5b8564f3db0e80f35d",
+    "reason": "Status reads blockers and bindings. Triage can proceed independently of a development report.",
+    "state": "intentional"
+  },
+  "FR-12:history:Workflows": {
+    "fingerprint": "c4b571ce6052f6ffe3211fea198746302163518c03e0370e603b81dbf23690fc",
+    "reason": "The 0.4 release added agent installation alongside validators. The later review change touched their shared adoption test suite. Configuration belongs to Workspace and validator execution does not require installing agents.",
+    "state": "intentional"
+  },
+  "FR-12:verifies:Workflows": {
+    "fingerprint": "9096f1ef54c0ebe3c59039a3c9cadb5f2bab3c82a3c47effc9830d0d477ff19f",
+    "reason": "The adoption suite exercises validator invalidation independently of the agent pack in the same file.",
+    "state": "intentional"
+  },
+  "FR-13:verifies:Workflows": {
+    "fingerprint": "d7722b2a306bce9b0fa4eede583f47872b41acac5ab1d181be60bf52f2bbd40e",
+    "reason": "These adoption fixtures check protected output writes and rollback independently of the guide content.",
+    "state": "intentional"
+  },
+  "FR-15:dependency:FR-01": {
+    "fingerprint": "6bf592eb16b3c25ce2f64b47090f1a4a1406fa5fec2c71ad09b31f43f06d571b",
+    "reason": "Vocabulary validation consumes stable IDs. Identifying a fragment does not change the schema.",
+    "state": "intentional"
+  },
+  "FR-16:dependency:FR-07": {
+    "fingerprint": "f6e89f4131a3dec470b4c9cce6a5661d7dff515d99cf5187bb902ab3a78ba991",
+    "reason": "Typed assertions survive recovery. Restoring a checkout also works for plain untyped dependencies.",
+    "state": "intentional"
+  },
+  "FR-16:dependency:FR-10": {
+    "fingerprint": "5da6de721eb024011a5669e067ceeb66f40dc552656061ccaef1829fb4041983",
+    "reason": "Assertion provenance can reference decisions. An engineering question does not by itself define a graph assertion.",
+    "state": "intentional"
+  },
+  "FR-17:dependency:FR-01": {
+    "fingerprint": "8e4bb7edd7e2943e8467f7dd8fada062f12c0adc37979c3dde0ef127018d541c",
+    "reason": "External anchors reuse fragment identity. An inline heading needs no external region binding.",
+    "state": "intentional"
+  },
+  "FR-18:dependency:FR-08": {
+    "fingerprint": "bc252f49b918b32881624a4ac03499742f4010b34e7f0a16ef6bff964fbb2be2",
+    "reason": "Query answers use report conventions. Rendering a plan need not traverse a bounded graph.",
+    "state": "intentional"
+  },
+  "FR-18:verifies:Audit": {
+    "fingerprint": "79d477771f4581af13802cc9ef0b9cf4a02e9088841d8497eebcaaa665767122",
+    "reason": "The bounded history harness checks graph reachability. Its audit role is the independent oracle.",
+    "state": "intentional"
+  },
+  "FR-19:verifies:Audit": {
+    "fingerprint": "961c8b6459753db490841b22c25756392ffa496c83f7d64d6d08e05b8b077502",
+    "reason": "The propagation history is a reference calculation. The observation rule itself belongs to graph reads.",
+    "state": "intentional"
+  },
+  "FR-20:dependency:FR-03": {
+    "fingerprint": "5e1c8a5cca0cee87f6ba06196aa30211692fd50f2fbcb8c9f3e5ce8964a0a1e2",
+    "reason": "Incremental reuse consumes declared inputs. A cold read need not maintain a cache.",
+    "state": "intentional"
+  },
+  "FR-21:dependency:FR-09": {
+    "fingerprint": "0bb3bbd58a371affdaa89b03db76355feefaf430c654dc9ede9a1c980ba75790",
+    "reason": "Extraction requires project discovery. Other languages can adopt the workspace without Python analysis.",
+    "state": "intentional"
+  },
+  "FR-22:dependency:FR-08": {
+    "fingerprint": "cccfa2a396a2fb28a6e07ba38d2642119a6a582c6ec0c726e485cd322d8d98c8",
+    "reason": "The offline browser uses report output. Text-only review has no browser navigation requirement.",
+    "state": "intentional"
+  },
+  "FR-23:dependency:FR-06": {
+    "fingerprint": "170529925af0bc9c021d05e1d94ef1f490b9bfdf951ff10f34b893c7bcbff2b9",
+    "reason": "Revalidation relies on prior verdicts. Initial verification has no prior cutoff to justify.",
+    "state": "intentional"
+  },
+  "FR-23:dependency:FR-19": {
+    "fingerprint": "f72086ce3278cc4e9b8c78bda637aefbb4f929daa77e52176b7accf97792ae11",
+    "reason": "Read observations feed revalidation. A declared read can exist without a cached verdict.",
+    "state": "intentional"
+  },
+  "FR-23:dependency:FR-20": {
+    "fingerprint": "f1d428c95a2d9fe3e0036024e45d47d03655507e93559f7c3ce8e22482811a36",
+    "reason": "The index supplies deltas. Rebuilding the index alone does not certify reuse.",
+    "state": "intentional"
+  },
+  "FR-23:verifies:Workflows": {
+    "fingerprint": "c45282e988e4a7a4d81b3f3bc3b45403cadbf91a75ef294593ba5d3909da161b",
+    "reason": "The one-cent example checks evidence freshness in an adopted project without using agent procedures.",
+    "state": "intentional"
+  },
+  "FR-24:dependency:FR-05": {
+    "fingerprint": "b5029824340ecfa1a6dc49a91719d40f0f662b4922d363d22e65e151dc57a5a8",
+    "reason": "Repair checks target ownership. Provisioning a target does not authorize a patch.",
+    "state": "intentional"
+  },
+  "FR-24:dependency:FR-13": {
+    "fingerprint": "3f2c64b15161ba828f6b297b25dc6abc0a4f4f48ced162862f5cf949b14a8564",
+    "reason": "Controlled application uses protected writes. Report writes need no repair candidate.",
+    "state": "intentional"
+  },
+  "FR-24:dependency:FR-23": {
+    "fingerprint": "db294aab99d3634bbafdabb0b0de202ff20ce1d7cf13f6e2b236b7e848905c66",
+    "reason": "Repair requires current evidence. A valid reuse decision can leave the implementation untouched.",
+    "state": "intentional"
+  },
+  "FR-24:verifies:Audit": {
+    "fingerprint": "dcc3d3e0b541ce0c4f45a7950d903d55d4f53504c5590420a6482ea054b150e9",
+    "reason": "The repair history supplies independent counterexamples. Audit infrastructure does not own application of a candidate.",
+    "state": "intentional"
+  },
+  "FR-25:dependency:FR-12": {
+    "fingerprint": "54be21f7153cc19e261746dd0e51d7f4953bc34ba4b0d1e31f947932fe2889cc",
+    "reason": "Read-only answers cite existing verification. Running a validator is a separate operation.",
+    "state": "intentional"
+  },
+  "FR-25:dependency:FR-14": {
+    "fingerprint": "f8d20500a4f5fee1090f105f9851ec04d7b71045b97de5b697a40693386b9a58",
+    "reason": "Exploration is one portable guide. Installing other guides need not answer a project question.",
+    "state": "intentional"
+  },
+  "FR-25:dependency:FR-19": {
+    "fingerprint": "a10e7002be0298982a6ac9dc87021d8840242e4db39d73c359e32ab9b5c978a0",
+    "reason": "Queries explain observed reads. Recording a read does not require an agent session.",
+    "state": "intentional"
+  },
+  "FR-25:dependency:FR-21": {
+    "fingerprint": "cc0184048c61cc7c8deaa1863ae29c88f6e747e215764fcc86007a85cc93be9f",
+    "reason": "An answer may cite Python observations. Extraction also serves non-interactive graph consumers.",
+    "state": "intentional"
+  },
+  "FR-26:dependency:FR-06": {
+    "fingerprint": "d770660f7fd29368db8c89cc36697c6c157c9b45964b00940a5dcc0103ef2aa2",
+    "reason": "Self-hosting exercises comparison. Consumer comparisons need no framework audit.",
+    "state": "intentional"
+  },
+  "FR-26:dependency:FR-17": {
+    "fingerprint": "f59f104ac825b551d615d32d9781878c77d58d92c029e53878ad1da3333a6ac3",
+    "reason": "Framework coverage depends on resolved anchors. General anchor resolution has no self-hosting obligation.",
+    "state": "intentional"
+  },
+  "FR-26:dependency:FR-24": {
+    "fingerprint": "39f8e9c488dce47de7ca15187ba31e543c7f50d0c973c20cb39fc720f2c2ae27",
+    "reason": "The frozen-controller drill uses controlled repair. Ordinary consumer repairs do not run the framework drill.",
+    "state": "intentional"
+  },
+  "FR-27:text:Python": {
+    "fingerprint": "4b5337bc2ba6ac060b2440fb71f8d6cd0a670ebc893a29b74192a8ef7a792755",
+    "reason": "Python names the runtime in this requirement. The extraction component has its own static-analysis contract.",
+    "state": "intentional"
+  },
+  "FR-27:verifies:Workflows": {
+    "fingerprint": "f034b9520738dda97577240b58d4c5b15156ca86d61357c7227245a4984f4fb8",
+    "reason": "The adoption receipt test checks a reproducible engine decision independently of workflow installation.",
+    "state": "intentional"
+  },
+  "FR-28:dependency:FR-04": {
+    "fingerprint": "23abfaa964defb5d07c0bee09340e7229cdec2f9382b701cb765ef3fe12abafd",
+    "reason": "Admission reads prior validation evidence. Checking a candidate outside Git need not exercise a hook.",
+    "state": "intentional"
+  },
+  "FR-28:dependency:FR-06": {
+    "fingerprint": "f5c16562d460138592fb5552ac189fc862f04d3bd05c1de7f06cda31f3401a75",
+    "reason": "Admission consumes verdicts. Running a comparison is independent of staging.",
+    "state": "intentional"
+  },
+  "FR-28:dependency:FR-10": {
+    "fingerprint": "2fd14384a551ade610feb73f321f1cfeaf5408a35d15c4ac02c8f0aea18bf07c",
+    "reason": "New engine requirements need obligations. Tracker reconciliation alone has no changed engine declarations.",
+    "state": "intentional"
+  },
+  "FR-28:dependency:FR-26": {
+    "fingerprint": "653e2fb98f546a004813cb5b9660ce531199eb4def8e1ff394bad2aaa6affdec",
+    "reason": "The Python gate reuses the function inventory. An audit can run on a working tree outside a commit.",
+    "state": "intentional"
+  },
+  "FR-28:text:Python": {
+    "fingerprint": "7acb7186c3adbffb09833433c32213ee6ea038b014643f5e93a90287d594d674",
+    "reason": "Python identifies the staged language. The gate compares declarations directly without enabling the optional extraction provider.",
+    "state": "intentional"
+  },
+  "FR-29:dependency:FR-09": {
+    "fingerprint": "d16bab55c6d720c9e25b0dae397f8baa6426f934bce288423993543c5c0d28a9",
+    "reason": "Hook installation uses the project root. Project discovery works outside Git as well.",
+    "state": "intentional"
+  },
+  "FR-29:dependency:FR-28": {
+    "fingerprint": "1f2cc5e861531c9013106b105ad36b0d1d46c50d96c8b26152ec6b2c3a86f44c",
+    "reason": "Activation delegates to the Python gate. Changing the gate predicate need not modify hook registration.",
+    "state": "intentional"
+  },
+  "FR-30:dependency:FR-15": {
+    "fingerprint": "0908068f0505316a557092a7db2ea7afc18bd727b9ab68bdba7f8ab65ed0ec21",
+    "reason": "Compilation consumes vocabulary kinds. Schema extension need not change context selection.",
+    "state": "intentional"
+  },
+  "FR-30:dependency:FR-16": {
+    "fingerprint": "122b7e2ed5fd6f47bf9465c9913816c996e0a7270bf4531627ddf2f12284dae1",
+    "reason": "The brief consumes accepted edges. Graph import alone has no selected change.",
+    "state": "intentional"
+  },
+  "FR-30:dependency:FR-18": {
+    "fingerprint": "7bd857904a47cf5627cae918e54d7620fa9998f8ca86732ebb19f1bf0ce96631",
+    "reason": "Compilation uses reachability. A bounded query can run without a change model.",
+    "state": "intentional"
+  },
+  "FR-30:dependency:FR-25": {
+    "fingerprint": "1b47b5ab719f3f9c52580627decc529951f8c3975c8b8925c76465b8e6267d73",
+    "reason": "A brief supports inquiry. Historical inquiries may use only the graph.",
+    "state": "intentional"
+  },
+  "FR-30:implements:Workspace": {
+    "fingerprint": "bffd93053bbed8637929c2c5c08bfd9ef61fac71b2d201513e2cd972bb6241c8",
+    "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
+    "state": "intentional"
+  },
+  "FR-31:dependency:FR-06": {
+    "fingerprint": "762ea92c2cde4fb4ab873088e849f3e414d22f5d16e13b9f6c37d693f657e415",
+    "reason": "Focused runs use verification links. Full comparisons and independent oracles have their own execution contract.",
+    "state": "intentional"
+  },
+  "FR-31:dependency:FR-26": {
+    "fingerprint": "4d36046672a2af6906ef0fcb40b2a5c2c98d2d29ece0343c8f07673cc6c43b9b",
+    "reason": "Selection reads the test inventory. Auditing coverage need not execute tests.",
+    "state": "intentional"
+  },
+  "FR-31:dependency:FR-30": {
+    "fingerprint": "d60ed5c9f1de6a2d24a65ef528b6b9f3ca8508c86997b4f497ab434997774f16",
+    "reason": "Scoped tests consume the brief. Compiling a read-only brief does not imply execution.",
+    "state": "intentional"
+  },
+  "FR-31:implements:Workspace": {
+    "fingerprint": "a758239be37e21999f2d8ed7cfb931f33ec08308db1fb64ae60e98370952865e",
+    "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
+    "state": "intentional"
+  },
+  "FR-31:text:Python": {
+    "fingerprint": "a014316fa4dd9a147d4cc7a0c0152d6942e82826d62b22c2b68f232f6b374a77",
+    "reason": "Python identifies the unittest runtime. Static test inventory does not require the Python observation provider.",
+    "state": "intentional"
+  },
+  "FR-32:dependency:FR-26": {
+    "fingerprint": "68b96a72530a0909f21b49edfc379f9d9ea69815dc80189bbb1658461e02ff9c",
+    "reason": "The framework model uses audited links. The original controller drill can run independently.",
+    "state": "intentional"
+  },
+  "FR-32:dependency:FR-30": {
+    "fingerprint": "67ca0a95ee0c9a2d32af4776cabeb3dcae16ca038c295210bfde65d634aa2922",
+    "reason": "SpecMake is one model instance. The generic compiler must also handle unrelated project models.",
+    "state": "intentional"
+  },
+  "FR-32:implements:Workspace": {
+    "fingerprint": "e561aad08b7bd83a6295c43c82a85a50155d4e0fa6ea96fc73cde64e9f710e7e",
+    "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
+    "state": "intentional"
+  },
+  "FR-33:dependency:FR-25": {
+    "fingerprint": "f94dc778f3d6bfdb0f6a82a61417636bf9c0993eda61d1137440dad5d0785769",
+    "reason": "Agents reuse read-only inquiry. An individual answer does not update installed workflows.",
+    "state": "intentional"
+  },
+  "FR-33:dependency:FR-31": {
+    "fingerprint": "cbfffc8a8e3d4925d10026944dba958434f406462ef75f949ff00b6298cf810a",
+    "reason": "Agents explain focused selection. Direct CLI execution is independent of agent distribution.",
+    "state": "intentional"
+  },
+  "FR-33:dependency:FR-32": {
+    "fingerprint": "4232d8af137b7fdf76ad754aa74860b1e707c867175b15ef3195c64ca3373453",
+    "reason": "The framework model supplies a worked example. Other projects bring their own selectors and model.",
+    "state": "intentional"
+  },
+  "FR-34:dependency:FR-28": {
+    "fingerprint": "473c49426c2ba1ad5679d0073ddfb92b217ea0cf0c221a3b81874baa268c2c48",
+    "reason": "The model gate shares the staged tree with Python admission. A Python binding check can run on its own.",
+    "state": "intentional"
+  },
+  "FR-34:dependency:FR-29": {
+    "fingerprint": "6d9d80976e77ab708da80805c23c259ec778efb24a590737f848d1f1125130be",
+    "reason": "The gate uses the effective hook. Installation is separate from checking a candidate model.",
+    "state": "intentional"
+  },
+  "FR-34:dependency:FR-32": {
+    "fingerprint": "fedb2205e5b04a5cff3c4c5bec8918089a8cf284f7376a58099bd411037d70a7",
+    "reason": "Complete coverage depends on the declared inventory. A diagram preview needs no admission decision.",
+    "state": "intentional"
+  },
+  "FR-34:implements:Workspace": {
+    "fingerprint": "6a96a1911c966a12793c5e1ddc0812c2a62e063afe0f7683878a00cdf9e2dcb5",
+    "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
+    "state": "intentional"
+  },
+  "FR-34:text:Python": {
+    "fingerprint": "3d73e7a98bcd6fe3ac3bd43f31e947f5e468399dc2cc751e52fe196a7e3065c7",
+    "reason": "Python is explicitly mentioned to describe the limit of the previous filter. No extraction step is required.",
+    "state": "intentional"
+  },
+  "FR-35:dependency:FR-26": {
+    "fingerprint": "8de3ba542df1be0f696e55bba7a77f8df9280173e6926fc3751ea91a18bd762d",
+    "reason": "Review consumes ownership evidence. Function coverage auditing alone has no discrepancy policy.",
+    "state": "intentional"
+  },
+  "FR-35:dependency:FR-32": {
+    "fingerprint": "9c555f478ba0ca2bd98dd3262b4369f6d358457a7d41a335fee327e995b52dae",
+    "reason": "Findings compare declared scopes. Rendering a model does not itself require an evidence review.",
+    "state": "intentional"
+  },
+  "FR-35:implements:Workspace": {
+    "fingerprint": "d9ea0975503a791929e63d356b60ae17b5fc8f074029a18583f920ff592ba1cd",
+    "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
+    "state": "intentional"
+  },
+  "FR-36:dependency:FR-12": {
+    "fingerprint": "534b754a30c57733483ea7de4cd17c4688665b0c993ce604d23aaf4b95d1eab5",
+    "reason": "Review uses freshness principles. Executing a validator does not resolve a relevance discrepancy.",
+    "state": "intentional"
+  },
+  "FR-36:dependency:FR-35": {
+    "fingerprint": "bed1a20e5efd8d6a4cba8e66e7b1af2bfe1e4a6801310cab10a9e3518e9fead6",
+    "reason": "A disposition needs an observed witness. Read-only detection must also work before any decision exists.",
+    "state": "intentional"
+  },
+  "FR-37:dependency:FR-34": {
+    "fingerprint": "7646c2d2f4df51cc32d2bde679f1d10a50ad82062d97413c754fb13898e462f4",
+    "reason": "The review gate follows structural validation. Structural checking is available to consumers without review mode.",
+    "state": "intentional"
+  },
+  "FR-37:dependency:FR-36": {
+    "fingerprint": "12076e273e2060344fd83ba3906a6f9cbf2ac5aefdec51ffc5480ded1fa4e3a4",
+    "reason": "Admission reads dispositions. Updating a reason can be reviewed before staging.",
+    "state": "intentional"
+  }
+}

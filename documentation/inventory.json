@@ -370,6 +370,36 @@
   },
   {
     "depends": [
+      "AC-33",
+      "FM-19"
+    ],
+    "digest": "9332312ae7bb2652120c91644c6ba6746d845c9b1aef00e4bc557b782ad350f5",
+    "id": "AC-36",
+    "path": "tests/abstract/relevance-review.md",
+    "title": "Discover omissions without inferring applicability"
+  },
+  {
+    "depends": [
+      "AC-36",
+      "FM-20"
+    ],
+    "digest": "7822703c9957ab38ef828d73bf33b82669dbc57363800a36189878f85657d5ce",
+    "id": "AC-37",
+    "path": "tests/abstract/relevance-review.md",
+    "title": "Distinguish justification from evidence"
+  },
+  {
+    "depends": [
+      "AC-35",
+      "FM-21"
+    ],
+    "digest": "fc4bb1b08c915d87f7a28f3428d0ac1c743335cae8dab09fe2e3dd44ecc3d8b2",
+    "id": "AC-38",
+    "path": "tests/abstract/relevance-review.md",
+    "title": "Compare review states in Git"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -742,6 +772,20 @@
     "id": "ADR-34",
     "path": "architecture/decisions/relevance-adoption.md",
     "title": "Share the model and compare classification gaps by identity"
+  },
+  {
+    "depends": [
+      "AC-36",
+      "AC-37",
+      "AC-38",
+      "FM-19",
+      "FM-20",
+      "FM-21"
+    ],
+    "digest": "54a15f76d7a87d1baca8ce12e021cab4b34aa22136d8be6f73fa0e9af8d1c105",
+    "id": "ADR-35",
+    "path": "architecture/decisions/relevance-review.md",
+    "title": "Evidence can challenge a classification"
   },
   {
     "depends": [
@@ -1244,6 +1288,36 @@
   },
   {
     "depends": [
+      "FM-16",
+      "FR-35"
+    ],
+    "digest": "ca4fa88639cbd2ec959f2fb6906ec58a333eb4568618bdb09b69dd3177e4bad5",
+    "id": "FM-19",
+    "path": "specifications/formal/relevance-review.md",
+    "title": "Candidate witnesses"
+  },
+  {
+    "depends": [
+      "FM-19",
+      "FR-36"
+    ],
+    "digest": "23531a9cd24cbf354ee46de2da587715e780a26d9c7c343da00ca4758e3f6d9c",
+    "id": "FM-20",
+    "path": "specifications/formal/relevance-review.md",
+    "title": "Decision freshness"
+  },
+  {
+    "depends": [
+      "FM-20",
+      "FR-37"
+    ],
+    "digest": "d33d6d342bc545afcc1a3c8583dfb31484fd47cb3ecd25c3bf56c5b7b0451fb1",
+    "id": "FM-21",
+    "path": "specifications/formal/relevance-review.md",
+    "title": "Snapshot admission"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -1628,6 +1702,36 @@
     "id": "FR-34",
     "path": "specifications/functional/relevance-adoption.md",
     "title": "Enforce relevancy at commit time"
+  },
+  {
+    "depends": [
+      "FR-26",
+      "FR-32"
+    ],
+    "digest": "95a72e5b280de70b47ca86812e6fbf623637380326c8687a5c4c4c6343dc221b",
+    "id": "FR-35",
+    "path": "specifications/functional/relevance-review.md",
+    "title": "Detect possible relevance omissions"
+  },
+  {
+    "depends": [
+      "FR-12",
+      "FR-35"
+    ],
+    "digest": "6a8f95897cf4f605da26ace29d79a1f79bfaf56627b1e6ac6a08d292b2e1055a",
+    "id": "FR-36",
+    "path": "specifications/functional/relevance-review.md",
+    "title": "Review and invalidate relevance decisions"
+  },
+  {
+    "depends": [
+      "FR-34",
+      "FR-36"
+    ],
+    "digest": "32919006812ffc90331f81dc6ded258a3e641a7708908b7cd9b1b867579b97c3",
+    "id": "FR-37",
+    "path": "specifications/functional/relevance-review.md",
+    "title": "Enforce relevance review before commit"
   },
   {
     "depends": [
@@ -2069,7 +2173,7 @@
     "depends": [
       "SK-10"
     ],
-    "digest": "d4d656788b987971f1db2d8f203cb2657f6203ee846c5bec8e4c11ac8b99d10a",
+    "digest": "025d1b290dd9a74e2564606d3861e2b3727e68dc0921c849f6b88041170ca3a5",
     "id": "PROC-10",
     "path": ".agents/skills/maintain-traceability/SKILL.md",
     "title": "maintain-traceability"
@@ -2321,10 +2425,13 @@
       "ARCH-04",
       "ARCH-05",
       "FM-17",
+      "FM-19",
+      "FM-20",
+      "FM-21",
       "FR-01",
       "RULE-03"
     ],
-    "digest": "28518db1e771b625f826f8f09744342f7549c16885a0d366e75431c7e2b772ef",
+    "digest": "2147bdd2f5824cbc788bbd81a17ee96d40ace9a28d593898928b930ec2b56d96",
     "id": "SK-10",
     "path": ".agents/skills/maintain-traceability/contract.json",
     "title": "maintain-traceability contract"

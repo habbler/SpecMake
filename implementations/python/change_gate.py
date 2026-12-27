@@ -117,7 +117,10 @@ def run(root: Path, repo: Path, revision: str) -> int:
     with revisions.tree(repo, revision) as (base, commit):
         changes = subjects(base, root)
         errors = violations(base, root, changes) if changes else []
-        errors.extend(relevance_gate.violations(root, specmake.index, base, framework=True))
+        try:
+            errors.extend(relevance_gate.violations(root, specmake.index, base, framework=True))
+        except (ValueError, KeyError, OSError) as exc:
+            errors.append(f"Relevance: {exc}")
     print(f"FR-28 against {commit[:12]}: {len(changes)} changed subjects")
     for error in errors:
         print(error, file=sys.stderr)

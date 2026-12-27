@@ -1,29 +1,35 @@
 {
   "id": "SK-10",
   "name": "maintain-traceability",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-01",
     "ARCH-04",
     "ARCH-05",
-    "FM-17"
+    "FM-17",
+    "FM-19",
+    "FM-20",
+    "FM-21"
   ],
   "inputs": [
     "old and new fragments",
     "text anchors",
     "trace links",
-    "revision, relevancy model and change selectors when available"
+    "revision, relevancy model and change selectors when available",
+    "independent source owners and reviewed observations when configured"
   ],
   "outputs": [
     "binding decisions",
     "trace diff",
-    "change brief with evidence locations and gaps, or broader review with limits"
+    "change brief with evidence locations and gaps, or broader review with limits",
+    "relevance findings and justified boundary changes"
   ],
   "validators": [
     "ID uniqueness",
     "context agreement",
     "dangling links",
+    "Inspect specmake relevance-review --pending when configured. Recheck each witness before updating a decision.",
     "Audit selectors for moved, split and retired IDs. Check the refreshed component and process views."
   ],
   "preserves": [

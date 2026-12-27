@@ -39,6 +39,9 @@ Generated from identified sections. Edit the sources.
 | AC-33 | [Select context in the framework checkout](../tests/abstract/relevance-adoption.md) | AC-31, FM-16 |
 | AC-34 | [Carry scope across a change](../tests/abstract/relevance-adoption.md) | AC-32, AC-33, FM-17 |
 | AC-35 | [Compare staged and CI verdicts](../tests/abstract/relevance-adoption.md) | AC-29, AC-33, FM-18 |
+| AC-36 | [Discover omissions without inferring applicability](../tests/abstract/relevance-review.md) | AC-33, FM-19 |
+| AC-37 | [Distinguish justification from evidence](../tests/abstract/relevance-review.md) | AC-36, FM-20 |
+| AC-38 | [Compare review states in Git](../tests/abstract/relevance-review.md) | AC-35, FM-21 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -73,6 +76,7 @@ Generated from identified sections. Edit the sources.
 | ADR-32 | [Use Git's effective pre-commit path](../architecture/decisions/hook-activation.md) | AC-30, ADR-31, FM-13, FR-29 |
 | ADR-33 | [Share a finite model across briefs, views and focused checks](../architecture/decisions/relevance.md) | AC-31, AC-32, FM-14, FM-15, FR-30, FR-31 |
 | ADR-34 | [Share the model and compare classification gaps by identity](../architecture/decisions/relevance-adoption.md) | AC-33, AC-34, AC-35, FM-16, FM-17, FM-18 |
+| ADR-35 | [Evidence can challenge a classification](../architecture/decisions/relevance-review.md) | AC-36, AC-37, AC-38, FM-19, FM-20, FM-21 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -119,6 +123,9 @@ Generated from identified sections. Edit the sources.
 | FM-16 | [Framework coverage and projections](../specifications/formal/relevance-adoption.md) | FM-14, FR-32 |
 | FM-17 | [Workflow obligations](../specifications/formal/relevance-adoption.md) | FM-15, FM-16, FR-33 |
 | FM-18 | [Candidate validity and incremental adoption](../specifications/formal/relevance-adoption.md) | FM-12, FM-16, FR-34 |
+| FM-19 | [Candidate witnesses](../specifications/formal/relevance-review.md) | FM-16, FR-35 |
+| FM-20 | [Decision freshness](../specifications/formal/relevance-review.md) | FM-19, FR-36 |
+| FM-21 | [Snapshot admission](../specifications/formal/relevance-review.md) | FM-20, FR-37 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -153,6 +160,9 @@ Generated from identified sections. Edit the sources.
 | FR-32 | [Model SpecMake's own relevancy lattice](../specifications/functional/relevance-adoption.md) | FR-26, FR-30 |
 | FR-33 | [Use relevancy throughout agent workflows](../specifications/functional/relevance-adoption.md) | FR-14, FR-25, FR-31, FR-32 |
 | FR-34 | [Enforce relevancy at commit time](../specifications/functional/relevance-adoption.md) | FR-28, FR-29, FR-32 |
+| FR-35 | [Detect possible relevance omissions](../specifications/functional/relevance-review.md) | FR-26, FR-32 |
+| FR-36 | [Review and invalidate relevance decisions](../specifications/functional/relevance-review.md) | FR-12, FR-35 |
+| FR-37 | [Enforce relevance review before commit](../specifications/functional/relevance-review.md) | FR-34, FR-36 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -218,7 +228,7 @@ Generated from identified sections. Edit the sources.
 | SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-07, FR-12, RULE-01, RULE-03 |
 | SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-13, RULE-03, RULE-04, RULE-05 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, FM-17, RULE-03 |
-| SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FR-01, RULE-03 |
+| SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FM-19, FM-20, FM-21, FR-01, RULE-03 |
 | SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-12 | [resolve-issue contract](../.agents/skills/resolve-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |

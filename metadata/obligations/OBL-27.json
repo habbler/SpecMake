@@ -1,0 +1,30 @@
+{
+  "title": "Enforce relevance review",
+  "kind": "development",
+  "question": "Can a maintainer enforce relevance review?",
+  "links": {
+    "requirement": [
+      "FR-37"
+    ],
+    "contract": [
+      "FM-21"
+    ],
+    "acceptance": [
+      "AC-38"
+    ]
+  },
+  "cases": {
+    "relevance-review-2": "Compare staged and CI decisions against the same base."
+  },
+  "targets": [
+    "python"
+  ],
+  "escalate": false,
+  "resolution": {
+    "OBL-27": "a10c9f2a9729b2fcfc430abb202c048f583a9392bf8156ecf1f64cefcfe75bc5",
+    "AC-38": "5427a9b744994761eb4d353fb9329dbddd18a00c32d46149ff3a0e756c1e7440",
+    "ADR-35": "14082ae06922ab6f551e64fda23d6def06f2816c2171fb2b1dd8ad7db940162c",
+    "FM-21": "0d19769d8a1680f59f8e90f28794a8b563cef1f62d935ac269db2b5311ded8f7",
+    "FR-37": "6c97d08c61803a6522a29b22e277b8f9d9e1b6e92e51bef6be871130d4e46490"
+  }
+}

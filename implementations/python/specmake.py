@@ -287,6 +287,10 @@ def main() -> int:
     tests.add_argument("subjects", nargs="*", metavar="ID")
     tests.add_argument("--change", metavar="SCOPE")
     tests.add_argument("--list", action="store_true", help="select without importing tests")
+    review_scope = commands.add_parser("relevance-review", help="inspect candidate omissions and decisions")
+    review_scope.add_argument("--json", action="store_true")
+    review_scope.add_argument("--pending", action="store_true", help="omit current intentional exclusions")
+    review_scope.add_argument("--history", nargs="+", metavar="COMMIT", help="preview co-change evidence")
     relevance_cmd = commands.add_parser("relevance", help="compile scoped context and diagrams")
     selection_scope = relevance_cmd.add_mutually_exclusive_group(required=True)
     selection_scope.add_argument("--views", action="store_true", help="print complete Markdown diagrams")
@@ -349,6 +353,12 @@ def main() -> int:
             else:
                 import focused
             return focused.run(root, index, args)
+        if args.command == "relevance-review":
+            if __package__:
+                from . import relevance_review
+            else:
+                import relevance_review
+            return relevance_review.run(root, index, args)
         if args.command == "relevance":
             if __package__:
                 from . import relevance

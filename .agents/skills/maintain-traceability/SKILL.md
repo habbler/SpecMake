@@ -12,3 +12,5 @@ Compare old and current IDs, bytes and scope. Consult the diff, exact quotation,
 Separate relocation from content change. Update metadata/dependencies/trace.json in consumer-to-prerequisite order for manual links. Edit the adjacent contract for skill dependencies. Never persist SQLite offsets as the sole binding.
 
 Run plan and inspect the resulting trace. Return old and new locations, supporting evidence, changed links and unresolved cases. The bootstrap does not automatically resolve anonymous text.
+
+Inspect specmake relevance-review --pending when configured. Recheck each witness before updating a decision. Keep unreviewed findings distinct from justified exclusions. Never infer applicability from test ownership alone.

@@ -10,6 +10,8 @@ For authorized authoring, classify added and changed clauses via properties.rele
 
 Use metadata/context-compilation.json for a worked selection. Follow [the adoption workflow](documentation/relevance.md) and review [both diagrams](documentation/system-views.md). The hook checks complete framework classification independently of Python changes.
 
+Before relying on the scope, run `python3 implementations/python/specmake.py relevance-review --pending`. Maintain independent component owners for new Python modules and tests. Review each discrepancy against its witnesses. Correct real omissions, justify deliberate exclusions and remove superseded decisions. Never approve findings during report generation. See [review instructions](documentation/relevance.md#review-possible-omissions).
+
 ## Answer project questions
 
 For read-only questions about requirements, dependencies, validation or open decisions, follow [.agents/skills/specmake-explore/SKILL.md](.agents/skills/specmake-explore/SKILL.md) and its adjacent contract. Use the local CLI, cite the revision and supporting IDs, and qualify incomplete results. Keep investigation separate from edits and acceptance.

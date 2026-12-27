@@ -1,16 +1,16 @@
 # SpecMake development status
 
-34 requirements · 2 implemented, 6 in progress, 26 verified
+37 requirements · 2 implemented, 6 in progress, 29 verified
 
-6 open · 0 blocked · 0 stale · 18 resolved obligations
+6 open · 0 blocked · 0 stale · 21 resolved obligations
 
-Test record passed · 158 passing tests on current inputs
+Test record passed · 163 passing tests on current inputs
 
 Validator bindings · passed
 
 Validator core · passed
 
-34 of 34 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+37 of 37 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -35,6 +35,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | M10 · Controlled repair | complete | 3/3 | Preserve protected work and obtain a clean second plan after AC-22. | [OBL-05](https://github.com/habbler/SpecMake/issues/5) [OBL-07](https://github.com/habbler/SpecMake/issues/7) [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) |
 | Specification-driven comparison | complete | 3/3 | Check one or more targets against independent allowed outcomes and replay disagreements. | [OBL-07](https://github.com/habbler/SpecMake/issues/7) [OBL-08](https://github.com/habbler/SpecMake/issues/8) [FR-06](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
 | Hook activation | planned | 0/2 | Pass staged and hook coexistence controls. | OBL-19 [FR-29](https://github.com/habbler/SpecMake/blob/main/specifications/functional/hook-activation.md) |
+| Relevance review | complete | 6/6 | Challenge scope with independent evidence and gate unresolved findings. | OBL-25 OBL-26 OBL-27 [FR-35](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) [FR-36](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) [FR-37](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) |
 | Relevance adoption | complete | 6/6 | Use the framework model throughout development and check it in Git and CI. | OBL-22 OBL-23 OBL-24 [FR-32](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) [FR-33](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) [FR-34](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) |
 | Relevance and focused tests | complete | 4/4 | Meet [AC-31](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance.md) and [AC-32](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance.md) on the billing example. | OBL-20 OBL-21 [FR-30](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance.md) [FR-31](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance.md) |
 | Commit traceability | planned | 0/2 | Pass the staged positive and negative controls in AC-29. | OBL-18 [FR-28](https://github.com/habbler/SpecMake/blob/main/specifications/functional/commit-check.md) |
@@ -80,6 +81,9 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-32](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) Model SpecMake&#x27;s own relevancy lattice | verified | Classify SpecMake and publish its component and process views. | OBL-22 |
 | [FR-33](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) Use relevancy throughout agent workflows | verified | Maintain and consume relevancy in agent workflows. | OBL-23 |
 | [FR-34](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) Enforce relevancy at commit time | verified | Enforce complete or incremental relevancy coverage in Git and CI. | OBL-24 |
+| [FR-35](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) Detect possible relevance omissions | verified | Compare ownership, dependencies, processes, interfaces, text and history. | OBL-25 |
+| [FR-36](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) Review and invalidate relevance decisions | verified | Invalidate decisions when evidence changes. | OBL-26 |
+| [FR-37](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) Enforce relevance review before commit | verified | Compare staged and CI decisions against the same base. | OBL-27 |
 
 ## Outstanding work
 
@@ -114,6 +118,9 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | OBL-22 | Classify SpecMake and publish its component and process views. | resolved | — | internal |
 | OBL-23 | Maintain and consume relevancy in agent workflows. | resolved | — | internal |
 | OBL-24 | Enforce complete or incremental relevancy coverage in Git and CI. | resolved | — | internal |
+| OBL-25 | Detect potential relevance omissions | resolved | — | internal |
+| OBL-26 | Review relevance evidence | resolved | — | internal |
+| OBL-27 | Enforce relevance review | resolved | — | internal |
 
 ## Decisions needed
 
@@ -159,6 +166,9 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-32](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) | [AC-33](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-adoption.md) | passed | current | [test_expand_brief](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) [test_framework_coverage](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) |
 | [FR-33](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) | [AC-34](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-adoption.md) | passed | current | [test_expand_brief](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) [test_installed_contracts](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) |
 | [FR-34](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md) | [AC-35](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-adoption.md) | passed | current | [test_incremental_identity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) [test_invalid_models](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) [test_staged_relevance](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) |
+| [FR-35](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) | [AC-36](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-review.md) | passed | current | [test_framework_omissions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) [test_independent_signals](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) [test_recorded_history](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) |
+| [FR-36](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) | [AC-37](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-review.md) | passed | current | [test_disposition_freshness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) |
+| [FR-37](https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md) | [AC-38](https://github.com/habbler/SpecMake/blob/main/tests/abstract/relevance-review.md) | passed | current | [test_incremental_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) |
 
 ## Delivered changes
 

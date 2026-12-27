@@ -20,6 +20,8 @@ The [read-only workflow](.agents/skills/specmake-explore/SKILL.md) uses local gr
 
 ## Change context and focused tests
 
+[Review possible scope omissions](documentation/relevance.md#review-possible-omissions) with `python3 implementations/python/specmake.py relevance-review --pending`.
+
 See [SpecMake’s own component and process diagrams](documentation/system-views.md) and [framework change example](documentation/relevance.md#work-on-specmake-itself).
 
 [Compile a change brief and view component and process diagrams](documentation/relevance.md). Preview linked tests with `specmake test FR-30 FR-31 --list`. Remove `--list` to run them without refreshing the full-suite receipt.

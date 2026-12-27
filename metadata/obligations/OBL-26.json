@@ -1,0 +1,30 @@
+{
+  "title": "Review relevance evidence",
+  "kind": "development",
+  "question": "Can a maintainer review relevance evidence?",
+  "links": {
+    "requirement": [
+      "FR-36"
+    ],
+    "contract": [
+      "FM-20"
+    ],
+    "acceptance": [
+      "AC-37"
+    ]
+  },
+  "cases": {
+    "relevance-review-1": "Invalidate decisions when evidence changes."
+  },
+  "targets": [
+    "python"
+  ],
+  "escalate": false,
+  "resolution": {
+    "OBL-26": "d4eb32b0fd19406b222175502220ab84c875bddaf41be62784302395b48e9683",
+    "AC-37": "b379cacfca911e180df560aa6183078d84cbcd1df90b72a116273d21fe292f62",
+    "ADR-35": "14082ae06922ab6f551e64fda23d6def06f2816c2171fb2b1dd8ad7db940162c",
+    "FM-20": "56cabf0a8db86d11d13c3f1736156a5cead5b38f577801f6fafdf1d16d7b6759",
+    "FR-36": "496ec74447641c80beff258933bf25c83a3e6ba8fdeb8ef358405debf3a3655a"
+  }
+}

@@ -51,6 +51,8 @@ flowchart LR
   n18 -->|Python / Assessment| n14
   n8 -->|Git / Staged tree| n0
   n3 -->|Python / Scope diagnostics| n0
+  n7 -->|Python / Declaration owners| n2
+  n2 -->|Python / Relevance findings| n0
 ```
 
 ## Processes and participants
@@ -60,30 +62,30 @@ flowchart TD
   subgraph n7["Development"]
     subgraph n0["Adopt"]
       n5["Configure / Hooks, Workspace"]
-      n11["Guide / Workflows"]
-      n17["Recover / Index"]
+      n11["Guide / Queries, Workflows"]
+      n17["Recover / Graph, Index, Obligations, Reports, Validators, Workspace"]
     end
     subgraph n2["Change"]
-      n6["Decide / Obligations"]
-      n14["Project / Compiler, Graph"]
+      n6["Decide / Audit, Obligations"]
+      n14["Project / Compiler, Graph, Workspace"]
       n18["Repair / Repair"]
-      n22["Validate / Repair"]
+      n22["Validate / Repair, Validators"]
     end
     subgraph n20["Review"]
-      n1["Assess / Audit, Status"]
+      n1["Assess / Admission, Audit, Obligations, Status"]
       n3["Commit / Admission, Hooks"]
       n9["Execute / Compiler, Runner"]
-      n15["Protect / Reports"]
+      n15["Protect / Repair, Reports"]
       n16["Publish / Reports"]
       n19["Revalidate / Validators"]
       n23["Verify / Audit, Validators"]
     end
     subgraph n21["Understand"]
       n4["Compile / Compiler, Graph, Workflows"]
-      n8["Discover / Index, Python, Vocabulary"]
-      n10["Explore / Queries"]
-      n12["Link / Graph"]
-      n13["Locate / Anchors"]
+      n8["Discover / Index, Python, Vocabulary, Workspace"]
+      n10["Explore / Graph, Queries"]
+      n12["Link / Graph, Vocabulary"]
+      n13["Locate / Anchors, Index"]
     end
   end
   n5 -->|Ready| n11
@@ -105,4 +107,8 @@ flowchart TD
   n1 -->|Reports| n15
   n15 -->|Clean| n16
   n16 -->|Staged| n3
+  n1 -->|Scope discrepancy| n6
+  n6 -->|Exclusion reviewed| n1
+  n8 -->|Revision changed| n17
+  n17 -->|Restored| n13
 ```

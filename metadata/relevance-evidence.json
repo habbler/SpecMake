@@ -1,0 +1,324 @@
+{
+  "owners": {
+    "implementations/python/__init__.py": "Workspace",
+    "implementations/python/agents.py": "Workflows",
+    "implementations/python/brief.py": "Queries",
+    "implementations/python/change_gate.py": "Admission",
+    "implementations/python/comparison.py": "Validators",
+    "implementations/python/contracts.py": "Vocabulary",
+    "implementations/python/controlled.py": "Repair",
+    "implementations/python/development.py": "Status",
+    "implementations/python/explorer.py": "Queries",
+    "implementations/python/focused.py": "Runner",
+    "implementations/python/function_coverage.py": "Audit",
+    "implementations/python/github_issues.py": "Obligations",
+    "implementations/python/handbook.py": "Reports",
+    "implementations/python/hook_activation.py": "Hooks",
+    "implementations/python/incremental.py": "Index",
+    "implementations/python/obligations.py": "Obligations",
+    "implementations/python/observations.py": "Graph",
+    "implementations/python/outputs.py": "Reports",
+    "implementations/python/ownership.py": "Reports",
+    "implementations/python/project.py": "Workspace",
+    "implementations/python/python_bindings.py": "Python",
+    "implementations/python/python_facts.py": "Python",
+    "implementations/python/reads.py": "Graph",
+    "implementations/python/receipts.py": "Audit",
+    "implementations/python/records.py": "Vocabulary",
+    "implementations/python/regions.py": "Anchors",
+    "implementations/python/relevance.py": "Compiler",
+    "implementations/python/relevance_gate.py": "Admission",
+    "implementations/python/relevance_review.py": "Audit",
+    "implementations/python/repair.py": "Repair",
+    "implementations/python/revalidation.py": "Validators",
+    "implementations/python/revisions.py": "Index",
+    "implementations/python/semantic.py": "Graph",
+    "implementations/python/specmake.py": "Workspace",
+    "implementations/python/verification.py": "Validators",
+    "implementations/python/vocabulary.py": "Vocabulary",
+    "tests/python/test_adoption.py": "Workflows",
+    "tests/python/test_bootstrap.py": "Reports",
+    "tests/python/test_change_gate.py": "Admission",
+    "tests/python/test_comparison.py": "Validators",
+    "tests/python/test_controlled.py": "Repair",
+    "tests/python/test_development.py": "Status",
+    "tests/python/test_exploration.py": "Queries",
+    "tests/python/test_histories.py": "Audit",
+    "tests/python/test_hook_activation.py": "Hooks",
+    "tests/python/test_incremental.py": "Index",
+    "tests/python/test_obligations.py": "Obligations",
+    "tests/python/test_projects.py": "Workspace",
+    "tests/python/test_python_provider.py": "Python",
+    "tests/python/test_queries.py": "Queries",
+    "tests/python/test_receipts.py": "Audit",
+    "tests/python/test_relevance.py": "Compiler",
+    "tests/python/test_relevance_adoption.py": "Compiler",
+    "tests/python/test_revalidation.py": "Validators",
+    "tests/python/test_selfhost.py": "Audit",
+    "tests/python/test_semantic.py": "Graph",
+    "tests/python/test_workflows.py": "Workflows",
+    "tests/python/test_relevance_review.py": "Audit"
+  },
+  "terms": {
+    "Repair": [
+      "repair planning",
+      "controlled repair"
+    ],
+    "Graph": [
+      "dependency propagation",
+      "semantic graph"
+    ],
+    "Validators": [
+      "evidence validity",
+      "validator results"
+    ],
+    "Reports": [
+      "report development status",
+      "handbook",
+      "report rebuild"
+    ],
+    "Obligations": [
+      "unresolved obligations"
+    ],
+    "Hooks": [
+      "hook activation"
+    ],
+    "Runner": [
+      "focused execution"
+    ],
+    "Workflows": [
+      "agent workflows"
+    ],
+    "Compiler": [
+      "context compilation"
+    ],
+    "Status": [
+      "development status"
+    ]
+  },
+  "history": {
+    "718cb760dea5f5dfd88511852e0e9e8ea82b879d": {
+      "requirements": [
+        "FR-29"
+      ],
+      "paths": [
+        "implementations/python/hook_activation.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_hook_activation.py"
+      ]
+    },
+    "0c7445a7e70fc4d18117774574e15c1cc1ed74d3": {
+      "requirements": [
+        "FR-28"
+      ],
+      "paths": [
+        "implementations/python/change_gate.py",
+        "tests/python/test_change_gate.py"
+      ]
+    },
+    "be26b8d856a4a565bcc5abc684a52a1d5c5c6b07": {
+      "requirements": [
+        "FR-14"
+      ],
+      "paths": [
+        "implementations/python/agents.py",
+        "tests/python/test_adoption.py"
+      ]
+    },
+    "cce6c77025298d4ea09775c28c80f18e1ec7c495": {
+      "requirements": [
+        "FR-26"
+      ],
+      "paths": [
+        "implementations/python/development.py",
+        "implementations/python/function_coverage.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_selfhost.py"
+      ]
+    },
+    "d90e88ee684f075d48e12e2d05a81f63ecf7c100": {
+      "requirements": [
+        "FR-26"
+      ],
+      "paths": [
+        "implementations/python/ownership.py",
+        "tests/python/test_selfhost.py"
+      ]
+    },
+    "10523fbc9736d2c44731239478f213c83d35f19e": {
+      "requirements": [
+        "FR-24"
+      ],
+      "paths": [
+        "implementations/python/agents.py",
+        "implementations/python/controlled.py",
+        "implementations/python/ownership.py",
+        "implementations/python/repair.py",
+        "implementations/python/specmake.py",
+        "implementations/python/verification.py",
+        "tests/python/test_adoption.py",
+        "tests/python/test_controlled.py"
+      ]
+    },
+    "2504589ae61b486ce361fe65a908ee57a794eaf8": {
+      "requirements": [
+        "FR-23"
+      ],
+      "paths": [
+        "implementations/python/development.py",
+        "implementations/python/revalidation.py",
+        "implementations/python/specmake.py",
+        "implementations/python/verification.py",
+        "tests/python/test_bootstrap.py",
+        "tests/python/test_revalidation.py"
+      ]
+    },
+    "162b59c4f5c4698a59346e64ea9a59fd0c7203ae": {
+      "requirements": [
+        "FR-25"
+      ],
+      "paths": [
+        "implementations/python/agents.py",
+        "implementations/python/brief.py",
+        "implementations/python/development.py",
+        "implementations/python/semantic.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_adoption.py",
+        "tests/python/test_development.py",
+        "tests/python/test_exploration.py"
+      ]
+    },
+    "434ddd6d43637142a83dad701ce3ff92ab4f0a78": {
+      "requirements": [
+        "FR-21"
+      ],
+      "paths": [
+        "implementations/python/python_bindings.py",
+        "implementations/python/python_facts.py",
+        "implementations/python/semantic.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_python_provider.py"
+      ]
+    },
+    "44bae8c203d41cd7557142ec0a0b5ca236248539": {
+      "requirements": [
+        "FR-20"
+      ],
+      "paths": [
+        "implementations/python/development.py",
+        "implementations/python/incremental.py",
+        "implementations/python/obligations.py",
+        "implementations/python/observations.py",
+        "implementations/python/python_facts.py",
+        "implementations/python/reads.py",
+        "implementations/python/records.py",
+        "implementations/python/revisions.py",
+        "implementations/python/semantic.py",
+        "implementations/python/specmake.py",
+        "implementations/python/verification.py",
+        "implementations/python/vocabulary.py",
+        "tests/python/test_incremental.py"
+      ]
+    },
+    "a845ca19b490f2d7a18bcf1597f70418ce8b2dc3": {
+      "requirements": [
+        "FR-18",
+        "FR-19"
+      ],
+      "paths": [
+        "implementations/python/observations.py",
+        "implementations/python/reads.py",
+        "implementations/python/revisions.py",
+        "implementations/python/semantic.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_queries.py"
+      ]
+    },
+    "f9fc8aa59a631ca75afb0dca3a56f263f21baf90": {
+      "requirements": [
+        "FR-15",
+        "FR-16",
+        "FR-17"
+      ],
+      "paths": [
+        "implementations/python/explorer.py",
+        "implementations/python/handbook.py",
+        "implementations/python/observations.py",
+        "implementations/python/python_facts.py",
+        "implementations/python/regions.py",
+        "implementations/python/repair.py",
+        "implementations/python/semantic.py",
+        "implementations/python/specmake.py",
+        "implementations/python/vocabulary.py",
+        "tests/python/test_bootstrap.py",
+        "tests/python/test_semantic.py"
+      ]
+    },
+    "615b8bc620f44c82fc647afc169d5916bd2a9e6b": {
+      "requirements": [
+        "FR-12"
+      ],
+      "paths": [
+        "implementations/python/development.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_adoption.py",
+        "tests/python/test_development.py"
+      ]
+    },
+    "78aa4bfce8caa39a3491515f143360cb88cde373": {
+      "requirements": [
+        "FR-12",
+        "FR-13",
+        "FR-14"
+      ],
+      "paths": [
+        "implementations/python/agents.py",
+        "implementations/python/development.py",
+        "implementations/python/obligations.py",
+        "implementations/python/outputs.py",
+        "implementations/python/project.py",
+        "implementations/python/specmake.py",
+        "implementations/python/verification.py",
+        "tests/python/test_adoption.py",
+        "tests/python/test_bootstrap.py"
+      ]
+    },
+    "cb831bf8f9384f8fc1cd95e72ced3546cd12f4ac": {
+      "requirements": [
+        "FR-11"
+      ],
+      "paths": [
+        "implementations/python/development.py",
+        "implementations/python/handbook.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_bootstrap.py",
+        "tests/python/test_development.py"
+      ]
+    },
+    "8e595a07e44d7164da0d1d21e01bb668c1973c59": {
+      "requirements": [
+        "FR-10"
+      ],
+      "paths": [
+        "implementations/python/github_issues.py",
+        "implementations/python/obligations.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_obligations.py",
+        "tests/python/test_projects.py"
+      ]
+    },
+    "97c076b87cac386b82b6bad579841875966d0e38": {
+      "requirements": [
+        "FR-09"
+      ],
+      "paths": [
+        "implementations/python/__init__.py",
+        "implementations/python/project.py",
+        "implementations/python/specmake.py",
+        "tests/python/test_bootstrap.py",
+        "tests/python/test_projects.py",
+        "tests/python/test_workflows.py"
+      ]
+    }
+  }
+}

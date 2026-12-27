@@ -1,106 +1,118 @@
 {
   "FR-04": {
-    "inputs": "0a893c7734c2f351286bed7f84e76bdb94f890cc1c3083d7fe705f3917454c58",
-    "reason": "Scope guidance is advisory during repair. The existing replacement, ownership and obsolete-candidate checks still distinguish an authorized edit from an unnecessary write."
+    "inputs": "1b407fbeaadf49581e81abe6b6b0e2c9e8d60688bfd0d140ce89a65cef034be7",
+    "reason": "Scope findings cannot authorize a replacement. The trusted repair checks still reject unnecessary, obsolete and unavailable replacements and exercise rollback."
   },
   "FR-05": {
-    "inputs": "5b82bb71e533af2de7aed33d6a4b27fbc14957e45a90199d651c65aa2efac851",
-    "reason": "The published model is an explicitly checked projection. It adds no report writer or ownership exception. Collision, sharing and target retirement cases remain applicable."
+    "inputs": "b8e722653407a51b68c0b013d3d3ef8faf69cb7bcc34a2cfcda1658cd8bab4ed",
+    "reason": "The new ownership map describes applicability evidence only. Existing target ownership checks still reject duplicate writers and exercise release and sharing."
   },
   "FR-06": {
-    "inputs": "be38f4f9725f1abeb58dbfdbeea86812b316261eba814063fce41badc0b17528",
-    "reason": "Focused checks remain diagnostic. None of the validator, protected replacement or independent oracle cases has changed its expected evidence."
+    "inputs": "a06ff668c61d7522be38fc6ec05e7dcd3fa79186fd9ec46dbb31e9497bac4582",
+    "reason": "Potential gaps do not count as verification. The existing allowed outcomes, oracle boundaries and inconclusive cases retain independent expected results."
   },
   "FR-07": {
-    "inputs": "8bd3ecdd64cd587c69872549eb09bd5993d360a5102955102e6309a39dda1447",
-    "reason": "Historical tree reads now supply a comparison base. Conflict, cache recovery and revision cases still exercise the same recovery rules."
+    "inputs": "fe87ed30262da2e06f04436558b8758530227718fcb8369f6f8d579f53087d4b",
+    "reason": "Historical evidence uses explicit Git snapshots. Cache recovery, revision, conflict and receipt cases still test Git reconstruction independently of recorded observations."
   },
   "FR-09": {
-    "inputs": "c0dc45862463e388a9e17cea4f87867ef721b877634fd80e1f5d3a72f2f96bbd",
-    "reason": "The coverage opt-in leaves the default workspace layout and existing-source adoption unchanged. Path escape checks remain in force."
+    "inputs": "61c43ea6656c732756055f86922d391642df71c37047aea2affb2447eea4c360",
+    "reason": "Consumer review uses the configured workspace. New, existing and escaping project paths keep their original isolation tests."
   },
   "FR-10": {
-    "inputs": "b4656cb4085ad66863223de70d50482e881bf30d62d54e7ecbeccde9895bc88b",
-    "reason": "The three new groups use normal local receipts. Blockers, reconciliation and duplicate-publication controls still apply with no new tracker operation."
+    "inputs": "438bc5dfec1364a778b4cf1da7b325ef892a842cc5a45aa83aec06f0f3df25ea",
+    "reason": "The three additional groups use offline decision links. Blocker, reconciliation and single publication cases are unchanged and relevance records trigger no tracker action."
   },
   "FR-11": {
-    "inputs": "e81fd75f2696a7dedd4651a60c11acf7e03c96e6dad4cfc3c2b6bdc90a7aa02a",
-    "reason": "Relevance adoption adds a milestone and requirement mappings. Existing blocker and stale-evidence controls continue to require a decision separate from execution."
+    "inputs": "3000cc241ecf50e6de816e8f37a21a43446c7f20ab9d3696f9ba3ed1d9c6da9e",
+    "reason": "The additional milestone and mapped checks flow through the existing assessment. Blocker, receipt refresh, review and missing evidence cases still prevent premature promotion."
   },
   "FR-12": {
-    "inputs": "9c11aabfbd732ea9b53b3d3bd0de65b772f7496a60269c98ae4383789b704ce5",
-    "reason": "Model inputs are now in the shared test fingerprint. Upstream invalidation, review freshness and input race checks still govern certification."
+    "inputs": "a0109892d7b098d9dc55f06c128bf91dd5e7f322a41838325f43492b03865ee4",
+    "reason": "FR-12 now includes Workspace configuration as well as validator inputs. Upstream invalidation, review boundaries, input races and independent checks retain their original semantics."
   },
   "FR-13": {
-    "inputs": "d8fa3defb0ebd4eef3c1d6a56410b39a17ff58cde5949ce227da7af2e12a1091",
-    "reason": "No output conflict guard changed. The new views command emits stdout and the caller separately reviews replacements. Existing rollback and mixed text cases remain relevant."
+    "inputs": "e6f28ea0a018f311e14439f2d09602ea04d0c31f755d18ae9b2375b54a5fbcc1",
+    "reason": "No output writer was added. Review commands emit previews and leave managed destinations subject to the existing protection and rollback checks."
   },
   "FR-14": {
-    "inputs": "8285d0faedff81e5f63294c027b94fc21fc1c9446fc489a1ebd21b574385dbe5",
-    "reason": "All 17 installed guides carry portable inputs and checks. The agent pack and sync cases still protect local guidance, managed edits and language profiles."
+    "inputs": "aabd1b48e25f782125308b17ad4b40b5f935471e1c143b2e626b9db17034da77",
+    "reason": "Updated portable guidance carries the optional review command. Installation, synchronization and conflict checks still exercise profile composition and preservation of local edits."
   },
   "FR-15": {
-    "inputs": "991527d43fed7fb25628a55b5c39cbb5ce9b27a33d6b652fd793e0b9b9d19649",
-    "reason": "Relevancy uses the existing node properties field. Vocabulary version and malformed-profile cases remain unchanged."
+    "inputs": "6a6b3c4ee0856b170e03eb0992a7392a4e5036a69fbc97c30d3168edb98a0d83",
+    "reason": "New owners and evidence use separate metadata. Existing schema acceptance and invalid-profile rejection continue to exercise the vocabulary boundary."
   },
   "FR-16": {
-    "inputs": "1d4ca9c0cbe06b4722a8d02571f809e11a93bc887e016f64014568a25e45cc56",
-    "reason": "The added declarations use accepted Python implementation and verification links. Import, typed edge identity and standing tests still cover the same representation."
+    "inputs": "27f0651a72cb17875112fe232acb758fd0f4ac71cb73f8fe5d6a9fe8c5bec6a2",
+    "reason": "The detector reads accepted typed edges. Import, profile, standing and round-trip cases remain unchanged and no inferred edges are published."
   },
   "FR-17": {
-    "inputs": "fa95e873666b473f7bd7a5e6c0b50e48a8031fa63c801e806e10fb09da3bbb1a",
-    "reason": "New declaration anchors resolved in the bindings audit. Region ambiguity, relocation and explicit lineage semantics are unchanged."
+    "inputs": "c830182b299664e17780b298f5052105e128deee81b9d51f0fb35290b9d85b0b",
+    "reason": "Ownership witnesses use resolved declaration locations. The anchor, lineage and recovery cases still exercise identity stability and reject ambiguous rebinding."
   },
   "FR-18": {
-    "inputs": "7772fc4c493acb31d122635d5d0cd2d0f5b9ae888be4587faf8ad8e922916168",
-    "reason": "Applicability is separate from reachability. Existing bounded query, revision and removed-edge witnesses still cover graph traversal."
+    "inputs": "5e4cda2db53d3ef892842e49fb1fb965b6c2bc6fdf955156c4946e3249cf22af",
+    "reason": "Separate discrepancy queries leave graph reachability unchanged. Scoped paths, historical revisions, locations and removed edges keep their original query checks."
   },
   "FR-19": {
-    "inputs": "c390c3d0084639b46d86a0b7893b3516b09d8e622ade6588388f5589b3f2cf4f",
-    "reason": "A relevance selector chooses contexts, without changing declared property reads. Collection, absence and branch switch cases remain applicable."
+    "inputs": "b324dbb1a66dbacc7d0df3093fed808a2332664554b5d5c72f8bad3b2f016034",
+    "reason": "Review fingerprints are independent of property reads. Branches, missing members, signature changes and propagation cases still exercise selector precision."
   },
   "FR-20": {
-    "inputs": "fa3309932dfe0a48288753c163cb209cb78425200d1e8d6df9cb75b0faf9593c",
-    "reason": "Coverage is computed from a fresh source inventory. The cache implementation is unchanged and the warm/cold and integrity cases retain their original oracle."
+    "inputs": "e3b221cc29de91bed11171c465623bd80f208cad57529ae96bdf5858200f96bc",
+    "reason": "The detector reads the semantic snapshot without changing cache behavior. Warm versus cold, history and integrity cases retain their independent expectations."
   },
   "FR-21": {
-    "inputs": "6c584a10bcb5439e126b0b0cfa2b9192b33174d3c495a88738a09340888fc6f0",
-    "reason": "Focused previews use static inventory. No Python extraction logic or import behavior changed. Sentinel and rebinding cases still apply."
+    "inputs": "1cdb9780ce592607f8e1fa621ee122851d5e96c0bc2ed27ff8114c2766c72de4",
+    "reason": "The detector consumes static Python syntax for declaration identity. Existing sentinel, shadowing, parse failure and nested scope tests continue to exercise non-executing observation."
   },
   "FR-23": {
-    "inputs": "463a72603345c0be269c39c4264420ac2f366dbf466f1275918a0c0d5e7b144c",
-    "reason": "Comparing classified IDs adds no validation cutoff. Existing witness equality, changed inputs and unknown observations remain covered."
+    "inputs": "0d6c97ca3c947fb8abfbd2968461973af703dd598ee293077cef02d80f56cce4",
+    "reason": "Relevance dispositions cannot renew validation. Cutoff and witness controls still distinguish equal observations from missing or changed support."
   },
   "FR-24": {
-    "inputs": "879dc55cc1c486457af4d955020ac6709b17683d882fc423fd2e9948358d0fc5",
-    "reason": "Repair guidance explicitly separates scope edits from authorized candidates. Protected paths, trial outcomes, rollback and stale previews retain their existing checks."
+    "inputs": "8669a80e2fa49cb27839058517c9edc78131831bb66ffcba12f8ab68b43471fe",
+    "reason": "Scope review reports suspected discrepancies independently of repair. Protected writes, staged trials, late edits and independent checks continue to constrain the candidate."
   },
   "FR-25": {
-    "inputs": "63990cebc8fe74e1c2b738b3ada6fc0a5bc89adf95f9ed5cef6a78900c94c7c3",
-    "reason": "The exploration guide requires existing inputs and discloses gaps. Revision, witness and sync checks still exercise read-only behavior. The installation case also checks the unknown clause."
+    "inputs": "9d79cf0a903bd6e1ae44b166047f01bca15795de1a9f098d9de42e1392995730",
+    "reason": "Review is local and read-only. The existing scoped witness, revision, open question and sync tests still distinguish investigation from approval."
   },
   "FR-26": {
-    "inputs": "4b53b5cbd0006040162aac125d42833ca6967e912b6fe6b51f8b7fc83fea3b69",
-    "reason": "The audit includes the new gate module and test inventory. The coverage, binding and frozen repair drill cases retain their original expectations. Historical unlinked functions remain visible."
+    "inputs": "e20e4a16cc537ea904b311f1e184bac9a0c8f6f9bcb176ad40fe948311bc8586",
+    "reason": "New source and test declarations are in the static inventory and publication list. The self-hosting audit, independent loader comparison, coverage and frozen drill still exercise their original boundaries."
   },
   "FR-30": {
-    "inputs": "455e937d323b3e725fd4ea59849dc9c8c864843dcb5bb11ddcf97188173b65cd",
-    "reason": "The complete views command reuses the brief renderer. Correlated selectors, partial matches, prerequisites, cycles and billing diagram checks still distinguish the scope rules."
+    "inputs": "201d492e7f5fb339774344a0691a7858b8ee471faceb665a6a52f835a9b42c76",
+    "reason": "More classified inputs do not change selector semantics. The independent billing example still checks paired combinations, partial matches, prerequisites, diagrams and invalid scopes."
   },
   "FR-31": {
-    "inputs": "1b7ad1d95f05f3b13e6768d2e5cd36404ab519bdb550e3a465c70b1514f15f6a",
-    "reason": "The execution and inventory algorithms are unchanged. Static selection, coverage fallback and focused failure controls still protect full-suite receipts."
+    "inputs": "3b7e1d93331fcb21c5abad4de553bece571770e6a60ca7d6f1b1603ec30cfa27",
+    "reason": "The test command continues to use accepted verification links independently of ownership hints. Static preview, focused failure and fallback controls preserve receipt separation."
   },
   "FR-32": {
-    "inputs": "b3c1bc4c62b6928aca70fc4c6cb3f4581b89bc2fae410602d31418188e86d70a",
-    "reason": "AC-33 enumerates source headings independently, compares both published diagrams to the renderer and checks the compiler scope against code, tests and a disjoint hook clause."
+    "inputs": "6754ebd52dfef90abc1d8dd96869a4f057825fa744e495ca096a59736a360060",
+    "reason": "Every indexed section and workflow now has a scope. The framework coverage and expanded brief cases still compare source headings, both diagrams and linked selectors against independent expectations."
   },
   "FR-33": {
-    "inputs": "4285d4e7ffe1a1c55740314e6b70f7a371cff2cf2f8135c831a64dc9ca92fd1b",
-    "reason": "AC-34 exercises expansion from compilation to execution, additional linked tests, unknowns without tracked edits and contract parity across the installed guides. Agent judgment remains subject to review."
+    "inputs": "f4dd2b9282158bc5e48bc2181b463bd592a3c61e04b35d6bc8437986c6fd16a8",
+    "reason": "The traceability guide and distributed instructions now include optional discrepancy review. Contract parity, change expansion and read-only evidence cases remain applicable."
   },
   "FR-34": {
-    "inputs": "ed2b34081bafb141dc223752f4133634156c644ed334e20e43e296320a440c32",
-    "reason": "AC-35 exercises real staged and explicit-base checks, unstaged repairs, malformed models, stale views, moves and equal-count gap substitution. Structural checks cannot determine intended meaning."
+    "inputs": "03bf6592796cf25ec46532a0d33a69007379b4c7404830dbed2b1d71438c8ae3",
+    "reason": "BR is included in coverage. Existing index versus worktree, invalid model, stale view and equal-count gap replacement cases continue to enforce structural validity."
+  },
+  "FR-35": {
+    "inputs": "67de49084118d8ef5cd1768c09ddaab55a93bfd73ea29cd39eedb247e1c04069",
+    "reason": "AC-36 removes known component relationships in memory and checks independent text and history witnesses. Synthetic ownership, interface, process, dependency and repeated Git observations distinguish omissions from automatic propagation."
+  },
+  "FR-36": {
+    "inputs": "f5dd56d4aeffa44e47e5317f8a5a61d39c2bd8c701df7e6d21a01b2ae94e233d",
+    "reason": "AC-37 covers both dispositions, unchanged data order, unrelated edits and invalidation on source and clause changes. Retained decisions without evidence and malformed reasons cannot silently pass."
+  },
+  "FR-37": {
+    "inputs": "5a8b60d64f9a52747651fd2933abfaa21fef9fcb1a68f4712d37b933897713d2",
+    "reason": "AC-38 exercises metadata-only changes through the real Git index with default and explicit bases. It distinguishes inherited debt from changed, newly introduced, obsolete and confirmed findings in both coverage policies."
   }
 }

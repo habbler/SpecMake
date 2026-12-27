@@ -3,18 +3,19 @@ from __future__ import annotations
 
 if __package__:
     from . import contracts as t
-    from . import project, records, relevance
+    from . import project, records, relevance, relevance_review
 else:
     import contracts as t
     import project
     import records
     import relevance
+    import relevance_review
 
 
 def inventory(root: t.Path, index: t.Index) -> t.Strings:
     """Collect source locations without deriving coverage from the declarations."""
     return {r["id"]: r["path"] for r in index(root)
-            if r["id"].startswith(("FR-", "NFR-", "FM-", "INV-", "AC-"))}
+            if r["id"].startswith(relevance_review.GOVERNED)}
 
 
 def legacy(root: t.Path, index: t.Index) -> set[str]:
@@ -51,13 +52,16 @@ def views(model: t.Record, lattice: relevance.Lattice) -> str:
 def violations(root: t.Path, index: t.Index, base: t.Path | None, *, framework: bool = False) -> list[str]:
     config, area = project.config(root)
     options = config.get("relevance", {})
-    if not isinstance(options, dict) or set(options) - {"mode", "views"}:
+    if not isinstance(options, dict) or set(options) - {"mode", "views", "review"}:
         raise ValueError("specmake.toml: invalid relevance configuration")
     mode = options.get("mode")
     if framework and options != {"mode": "complete", "views": "documentation/system-views.md"}:
         raise ValueError("specmake.toml: framework requires complete coverage and documentation/system-views.md")
     if mode not in ("complete", "incremental"):
         raise ValueError("specmake.toml: expected complete or incremental relevance mode")
+    review = options.get("review", framework)
+    if type(review) is not bool:
+        raise ValueError("specmake.toml: expected boolean relevance.review")
     sources = inventory(root, index)
     graph, _ = relevance.snapshot(root, index)
     nodes = graph["nodes"]
@@ -84,7 +88,7 @@ def violations(root: t.Path, index: t.Index, base: t.Path | None, *, framework: 
             reason = props.get("relevancy_reason")
             if {} in selectors and not (isinstance(reason, str) and reason.strip()):
                 raise ValueError(f"{key}: universal selector requires relevancy_reason")
-            if key not in sources and key.startswith(("FR-", "NFR-", "FM-", "INV-", "AC-")):
+            if key not in sources and key.startswith(relevance_review.GOVERNED):
                 raise ValueError(f"{key}: no indexed clause")
         except ValueError as exc:
             errors.append(f"metadata/semantic.json: {exc}")
@@ -95,4 +99,14 @@ def violations(root: t.Path, index: t.Index, base: t.Path | None, *, framework: 
         target = project.local(area, options["views"])
         if not target.is_file() or target.read_text("utf8") != rendered:
             errors.append(f"{options['views']}: stale views, regenerate with specmake relevance --views")
+    if review and not errors:
+        result = relevance_review.report(root, index, framework)
+        if framework:
+            errors.extend(f"{k}: unclassified indexed artifact" for k in result["unclassified"])
+        previous: t.Records = {}
+        if mode == "incremental" and base is not None:
+            _, old_area = project.config(base)
+            if project.local(old_area, "metadata/relevance-evidence.json").exists():
+                previous = relevance_review.report(base, index)["findings"]
+        errors.extend(relevance_review.violations(result["findings"], previous))
     return sorted(errors)

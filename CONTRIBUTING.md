@@ -4,6 +4,8 @@ Start with a change to intent or a failing example. Preserve IDs when moving cla
 
 For a new report target copy targets/catalog.json to a new name and choose a unique output. Change its format and destination together. To retire it, remove the definition, build and review any remaining output before deleting it. A new implementation language needs an adapter and shared acceptance cases. Merely declaring a report does not supply an implementation.
 
+FR-35 through FR-37 require independent [ownership evidence and relevance review](documentation/relevance.md#review-possible-omissions). Include new modules and tests in the owners map before recording the suite.
+
 ## Check staged engine changes
 
 FR-34 and FM-18 check complete framework relevancy on every staged tree, including metadata-only edits. Follow [the framework example](documentation/relevance.md#work-on-specmake-itself) to classify clauses and regenerate the published views. FR-28 separately checks Python changes.

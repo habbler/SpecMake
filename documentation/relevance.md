@@ -36,9 +36,48 @@ tmp=$(mktemp) && python3 implementations/python/specmake.py relevance --views > 
 
 Read-only inquiries use an existing change file and report unknowns without repairs. Only disposable indexes may change. Without a usable model or matching revision, disclose the gap and inspect the wider dependency graph, sources and tests. Never infer that an omitted item is independent.
 
+## Review possible omissions
+
+Run these commands from the SpecMake checkout. The first is a work list. The second includes intentional boundaries and their reasons. Both inspect the working tree without changing decisions or classifications.
+
+```sh
+python3 implementations/python/specmake.py relevance-review --pending
+python3 implementations/python/specmake.py relevance-review --json
+```
+
+[File ownership and observations](../metadata/relevance-evidence.json) are separate from [applicability](../metadata/relevance.json). For example, FR-27 mentions dependency propagation, evidence validity and repair planning. Removing its Repair coverage produces `FR-27:text:Repair`. FR-11 covers report publication as well as status assessment. The regression tests remove coverage in memory and require the missing relationships to be reported.
+
+| Signal | Evidence and limits |
+|---|---|
+| implements, verifies | An accepted declaration points to a file owned by a component outside the subject scope. Test ownership describes a test area. It cannot establish runtime coverage. |
+| dependency | A direct accepted dependency between requirements has disjoint sets of feasible triples. Prerequisites often legitimately have their own scope. |
+| process | An explicit process selector or a phrase such as `process Execute` excludes a participating component at that step. |
+| interface | A named payload or qualified protocol, for example `via HTTPS`, names a flow with an excluded endpoint. A bare programming language can be ambiguous. |
+| text | A bounded, case-sensitive component label or case-insensitive alias from the terms map occurs in a requirement. |
+| history | At least two distinct recorded commits changed a requirement and files owned by an outside component. Coincidence alone does not establish a dependency. |
+
+### Resolve a finding
+
+1. Inspect the subject and witnesses. Review source ownership independently. For a real omission fix the feasible combinations or selectors and recompile the brief. If repair must wait, record `confirmed` and keep the finding blocking.
+2. For a deliberate exclusion store `intentional` in [the decisions file](../metadata/relevance-decisions.json) under the exact finding ID. Copy its current fingerprint and supply a specific nonblank reason. For example, the CLI dispatches test commands but workspace discovery does not own execution. Never update fingerprints just to clear the gate.
+3. Re-run the preview. Changed evidence makes an existing decision obsolete. Review it again or remove the record when the witness disappears. A disappearing witness with a retained decision also blocks. The digest covers the subject, scope and supporting observations. Resolved Python functions use their static syntax. Other locations fall back to file contents.
+4. Regenerate affected views and stage the reviewed model, evidence and decisions. The hook evaluates the index independently of the working copy. Review the same candidate against the trusted base in CI.
+
+### Enable review in another project
+
+Add `review = true` to the existing `[relevance]` section. Create workspace `metadata/relevance-evidence.json` with three objects, `owners` (project-relative file to component), `terms` (component to alias list) and `history` (commit to requirement IDs and paths). Include every implementation and test file used by accepted links. The framework additionally requires all engine modules and Python test modules to have owners. Decisions are optional until a finding needs a disposition. Incremental mode permits only identical, previously unreviewed findings from the base. Missing evidence, confirmed omissions and obsolete decisions cannot be grandfathered.
+
+Preview co-changes for explicit commits with available first parents and indexable snapshots. For example, the two non-merge commits below introduced the two original Git controls. The command emits a JSON object for review and does not update the evidence file.
+
+```sh
+python3 implementations/python/specmake.py relevance-review --history 0c7445a7 718cb760
+```
+
+Merge reviewed observations into the history object using full commit IDs. Old revisions or paths that no longer resolve need manual review. Only the recorded sample enters the verdict. The initial framework sample contains 17 non-merge commits with requirement and owned file changes. It revealed the connection between FR-12 and Workspace configuration. A separate Workflows signal came from a shared adoption suite and a multi-feature commit. The hook never mines a local clone's history. A clean preview is relative to declared evidence and cannot establish semantic completeness.
+
 ## Enable staged coverage checks in another project
 
-The framework requires complete coverage of all indexed FR, NFR, FM, INV and AC sections, including planned work. Other projects opt in via specmake.toml. The views path is workspace-relative and optional for consumers.
+The framework requires complete coverage of all indexed sections and workflows, including planned work. Projects using the coverage check must classify BR, FR, NFR, FM, INV and AC sections subject to the selected mode. Other projects opt in via specmake.toml. The views path is workspace-relative and optional for consumers.
 
 ```toml
 [relevance]
