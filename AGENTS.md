@@ -8,6 +8,8 @@ For read-only questions about requirements, dependencies, validation or open dec
 
 ## Required before changing framework behavior
 
+Before editing, run `python3 implementations/python/specmake.py hooks status` in the checkout. If inactive, inspect Git's effective hook and follow CONTRIBUTING.md. Install only in an empty local slot. Preserve other managers and register only a reviewed integration. Recheck status before committing. A build warning is not evidence of activation. Never disable checks to resolve a setup problem.
+
 1. Read CONTRIBUTING.md and ISSUES.md. State the governing framework FR, formal specification, acceptance IDs and affected targets. For a new requirement create or reuse a local obligation. Inspect bindings before any separately authorized tracker action.
 2. Write or amend intent, formal rules, abstract cases and trace edges **before** implementation. Document consequential design decisions and alternatives. A repair can reuse existing clauses when they distinguish the defect. Example project requirements cannot govern the framework.
 3. Establish baseline results and demonstrate the gap with a distinguishing case. If the checkout is incomplete, retrieve the missing inputs or report what cannot be checked. Never replace the framework process with an example-only test run.

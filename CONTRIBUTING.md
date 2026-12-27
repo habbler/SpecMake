@@ -6,13 +6,16 @@ For a new report target copy targets/catalog.json to a new name and choose a uni
 
 ## Check staged engine changes
 
-In a trusted checkout inspect `git config --get core.hooksPath` and any existing local pre-commit hook. If there is no competing hook, enable the versioned hook once per clone. With an existing hook manager, chain `sh .githooks/pre-commit` and propagate its exit status instead of replacing existing checks.
+In a trusted checkout inspect `git config --get core.hooksPath` and any existing local pre-commit hook. If there is no competing hook, enable the versioned hook once per clone. For an existing hook manager use [explicit integration and registration](USING.md#existing-hook-managers). The framework dispatches `specmake hooks run` to the versioned FR-28 gate.
 
 ```sh
 git config --local core.hooksPath .githooks
+python3 implementations/python/specmake.py hooks status
 git diff --cached --stat
 sh .githooks/pre-commit
 ```
+
+Alternatively, run `python3 implementations/python/specmake.py hooks install` for an unused default slot. Check the digest in specmake.toml when reviewing a change to the versioned hook. Active Git checkouts must pass hook detection. Temporary staged copies have no Git directory.
 
 The core validator fingerprints the full interpreter build, including compiler and timestamp. Use the checksum-pinned Linux x86-64 build in [.github/workflows/traceability.yml](.github/workflows/traceability.yml) for reproducible framework receipts. Put its extracted python/bin directory first on PATH in the shell that runs Git. A different build of the same version correctly makes the core receipt stale. Coordinate intentional runtime upgrades with fresh verification and contract review.
 

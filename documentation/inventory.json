@@ -306,6 +306,17 @@
   },
   {
     "depends": [
+      "AC-07",
+      "AC-29",
+      "FM-13"
+    ],
+    "digest": "e2e457fff1416decd3c5aa6c021b432f334820d7d403fe8fc51103d9f1bfc5d8",
+    "id": "AC-30",
+    "path": "tests/abstract/hook-activation.md",
+    "title": "Exercise the effective hook"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -638,6 +649,18 @@
     "id": "ADR-31",
     "path": "architecture/decisions/commit-check.md",
     "title": "Check the Git index before creating an engine commit"
+  },
+  {
+    "depends": [
+      "AC-30",
+      "ADR-31",
+      "FM-13",
+      "FR-29"
+    ],
+    "digest": "0d6735efd21dea808b82cfd01cd1f0b0c08147403011d4b0279782d831b5c085",
+    "id": "ADR-32",
+    "path": "architecture/decisions/hook-activation.md",
+    "title": "Use Git's effective pre-commit path"
   },
   {
     "depends": [
@@ -1059,6 +1082,16 @@
   },
   {
     "depends": [
+      "FM-12",
+      "FR-29"
+    ],
+    "digest": "c70a8edd7f389fea90b06b46cb33551b63c5d0283e8c03128789f518039ad88b",
+    "id": "FM-13",
+    "path": "specifications/formal/hook-activation.md",
+    "title": "Hook state and transitions"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -1377,6 +1410,16 @@
     "id": "FR-28",
     "path": "specifications/functional/commit-check.md",
     "title": "Enforce engine change traceability before commit"
+  },
+  {
+    "depends": [
+      "FR-09",
+      "FR-28"
+    ],
+    "digest": "37a9f1e9281e534f6667dfc7df75ac9fe69990064ee762c8233679e26ee39745",
+    "id": "FR-29",
+    "path": "specifications/functional/hook-activation.md",
+    "title": "Activate and verify the pre-commit hook"
   },
   {
     "depends": [

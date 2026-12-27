@@ -1,16 +1,16 @@
 # SpecMake development status
 
-28 requirements · 1 implemented, 6 in progress, 21 verified
+29 requirements · 2 implemented, 6 in progress, 21 verified
 
-5 open · 0 blocked · 0 stale · 13 resolved obligations
+6 open · 0 blocked · 0 stale · 13 resolved obligations
 
-Test record passed · 137 passing tests on current inputs
+Test record passed · 142 passing tests on current inputs
 
 Validator bindings · passed
 
 Validator core · passed
 
-28 of 28 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+29 of 29 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -34,6 +34,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | M9 · Semantic revalidation | complete | 2/2 | Demonstrate safe cutoff, unknown handling and rejection of circular support. | [OBL-06](https://github.com/habbler/SpecMake/issues/6) [FR-23](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) |
 | M10 · Controlled repair | complete | 3/3 | Preserve protected work and obtain a clean second plan after AC-22. | [OBL-05](https://github.com/habbler/SpecMake/issues/5) [OBL-07](https://github.com/habbler/SpecMake/issues/7) [FR-24](https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md) |
 | Specification-driven comparison | complete | 3/3 | Check one or more targets against independent allowed outcomes and replay disagreements. | [OBL-07](https://github.com/habbler/SpecMake/issues/7) [OBL-08](https://github.com/habbler/SpecMake/issues/8) [FR-06](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
+| Hook activation | planned | 0/2 | Pass staged and hook coexistence controls. | OBL-19 [FR-29](https://github.com/habbler/SpecMake/blob/main/specifications/functional/hook-activation.md) |
 | Commit traceability | planned | 0/2 | Pass the staged positive and negative controls in AC-29. | OBL-18 [FR-28](https://github.com/habbler/SpecMake/blob/main/specifications/functional/commit-check.md) |
 | Self-hosting | complete | 2/2 | Audit direct bindings, check [FM-10](https://github.com/habbler/SpecMake/blob/main/specifications/formal/self-hosting.md) and demonstrate isolated repair. | [OBL-09](https://github.com/habbler/SpecMake/issues/9) [FR-26](https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md) |
 | Practical engine correctness | in progress | 0/2 | Meet [AC-28](https://github.com/habbler/SpecMake/blob/main/tests/abstract/engine-correctness.md) and reproduce detection of three isolated faults without new runtime dependencies. | [OBL-17](https://github.com/habbler/SpecMake/issues/11) [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) |
@@ -71,6 +72,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-26](https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md) Apply the engineering workflow to SpecMake | verified | Audit direct implementation and test links, show verification evidence, compare three core decisions and repair a stale approval in isolation. | [OBL-09](https://github.com/habbler/SpecMake/issues/9) |
 | [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) Make engine decisions independently checkable | in progress | Strict engine typing, typed read and verdict interfaces and 19 fault checks. Independent bounded histories, graph checks and three minimized fault replays. Effect isolation remains open. | [OBL-17](https://github.com/habbler/SpecMake/issues/11) |
 | [FR-28](https://github.com/habbler/SpecMake/blob/main/specifications/functional/commit-check.md) Enforce engine change traceability before commit | implemented | Check staged Python changes against framework requirements, formal clauses, abstract cases and test evidence. | OBL-18 |
+| [FR-29](https://github.com/habbler/SpecMake/blob/main/specifications/functional/hook-activation.md) Activate and verify the pre-commit hook | implemented | Install and check Git hooks at project roots. External manager delegation needs local review. | OBL-19 |
 
 ## Outstanding work
 
@@ -81,6 +83,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [OBL-16](https://github.com/habbler/SpecMake/issues/10) | Evaluate ANVIL as an optional Shen verifier and oracle for dependency closure | open | — | [#10](https://github.com/habbler/SpecMake/issues/10) |
 | [OBL-17](https://github.com/habbler/SpecMake/issues/11) | Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests | open | — | [#11](https://github.com/habbler/SpecMake/issues/11) |
 | OBL-18 | Enforce traceability before committing engine changes | open | — | internal |
+| OBL-19 | Detect inactive Git enforcement and preserve existing hooks | open | — | internal |
 
 ## Resolved work
 
@@ -138,6 +141,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-26](https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md) | [AC-26](https://github.com/habbler/SpecMake/blob/main/tests/abstract/self-hosting.md) [AC-27](https://github.com/habbler/SpecMake/blob/main/tests/abstract/coverage.md) | passed | current | [test_audit](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) [test_coverage](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) [test_drill](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) [test_verification_links](https://github.com/habbler/SpecMake/blob/main/tests/python/test_selfhost.py) validator:bindings validator:core |
 | [FR-27](https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md) | [AC-28](https://github.com/habbler/SpecMake/blob/main/tests/abstract/engine-correctness.md) | passed | — | [test_receipt_consistency](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_candidate_edit](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_staged_writes](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_workspace_addition](https://github.com/habbler/SpecMake/blob/main/tests/python/test_controlled.py) [test_evidence](https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py) [test_graphs](https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py) [test_propagation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py) [test_repair](https://github.com/habbler/SpecMake/blob/main/tests/python/test_histories.py) [test_incomplete_absence](https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py) [test_removed_edge](https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py) [test_retired_member](https://github.com/habbler/SpecMake/blob/main/tests/python/test_queries.py) [test_claim_receipt](https://github.com/habbler/SpecMake/blob/main/tests/python/test_receipts.py) [test_decisions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_receipts.py) |
 | [FR-28](https://github.com/habbler/SpecMake/blob/main/specifications/functional/commit-check.md) | [AC-29](https://github.com/habbler/SpecMake/blob/main/tests/abstract/commit-check.md) | passed | — | [test_binding_standing](https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py) [test_change_boundary](https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py) [test_contract_witness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py) [test_staged_only](https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py) |
+| [FR-29](https://github.com/habbler/SpecMake/blob/main/specifications/functional/hook-activation.md) | [AC-30](https://github.com/habbler/SpecMake/blob/main/tests/abstract/hook-activation.md) | passed | — | [test_activation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py) [test_consumer_index](https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py) [test_framework](https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py) [test_manager](https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py) [test_parent](https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py) |
 
 ## Delivered changes
 

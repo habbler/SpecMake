@@ -13,6 +13,27 @@ Debit and credit totals must match exactly.
 
 Run `specmake plan`, inspect the destinations, then run `specmake build` and `specmake check`. Commit the configuration and specmake-data directory. Its SQLite cache is ignored. A clean checkout can rebuild the cache. To add implementation links, follow the next section.
 
+## Git hooks
+
+At a Git root, `specmake init` and `init --existing` install an executable local pre-commit launcher in an unused default hook slot. Projects outside Git continue to work. A clone needs its own setup. Use the same SpecMake environment for installation and checks.
+
+```sh
+specmake hooks install
+specmake hooks status
+```
+
+The consumer hook runs `specmake check` against a temporary copy of staged files, including on the first commit. Stage the generated reports and receipts too. Only regular files are supported in the snapshot. Checks do not install or run existing hooks. Missing or disabled integration fails `check` and causes a warning during `build`. Restore execute permission on a reviewed hook if necessary. Installation never overwrites an existing file or changes the configured hook directory.
+
+### Existing hook managers
+
+Run `git rev-parse --git-path hooks/pre-commit` to locate the effective entry point. Keep the manager and its other checks. For a shell entry point, integrate this standalone line on the executed path before any successful exit. Ensure the installed CLI is on Git's PATH.
+
+```sh
+specmake hooks run || exit $?
+```
+
+Review the script and test it with a staged, deliberately stale report in a disposable copy. Then run `specmake hooks register` and `specmake hooks status`. Registration records a local digest of the entry point and path. Changes require renewed review. A final `exec specmake hooks run` is also supported. Registration recognizes these shell forms only. It cannot prove the path runs, validate downstream scripts or prevent bypass. For the framework itself see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Adopt part of an existing project
 
 Run `specmake init --existing`, then `specmake discover`. This suggests paths only. Keep the existing layout. Under [files] in specmake.toml add a mapping for each chosen file, for example `SRC-01 = "src/ledger.py"`. Paths and section globs are relative to the project root. Add existing requirements directories to sources.sections. The heading form above gives a stable ID. A whole-file ID survives a rename if the mapping is updated.

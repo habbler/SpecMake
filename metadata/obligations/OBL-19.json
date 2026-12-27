@@ -1,0 +1,8 @@
+{
+  "title":"Detect inactive Git enforcement and preserve existing hooks",
+  "kind":"development",
+  "question":"Can a Git project initialize and verify staged work without displacing an existing hook manager?",
+  "cases":{"hook-init":"Install for a fresh Git root and catch removal.","hook-chain":"Keep custom hooks intact and require explicit integration.","hook-snapshot":"Exclude unstaged work and keep non-Git projects usable."},
+  "links":{"requirement":["FR-29"],"contract":["FM-13"],"acceptance":["AC-30"]},
+  "targets":["python"],"escalate":false
+}

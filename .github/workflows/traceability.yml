@@ -29,9 +29,13 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           python3 -VV
+          git config --local core.hooksPath .githooks
+          python3 implementations/python/specmake.py hooks status
           sh .githooks/pre-commit "$BASE"
           if git diff --cached --quiet "$BASE" -- implementations/python; then
             python3 implementations/python/specmake.py check
           fi
       - name: Exercise commit controls
-        run: python3 -m unittest discover -s tests/python -p test_change_gate.py -v
+        run: |
+          python3 -m unittest discover -s tests/python -p test_change_gate.py -v
+          python3 -m unittest discover -s tests/python -p test_hook_activation.py -v
