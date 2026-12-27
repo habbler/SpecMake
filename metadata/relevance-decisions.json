@@ -414,6 +414,11 @@
     "reason": "Reflective definitions use the existing scoped query interface; ordinary instance queries need not alter the registry projection.",
     "state": "intentional"
   },
+  "FR-38:implements:Validators": {
+    "fingerprint": "993490877c9ac3987d2bac3cfb10bfd6515b28540c592ebbe44b55c234718ed5",
+    "reason": "Claim binding consumes the resolved profile and shared read-only node view. Validator planning and cutoff policy belong to FR-23, while registry projection belongs to Vocabulary and Graph.",
+    "state": "intentional"
+  },
   "FR-38:implements:Workspace": {
     "fingerprint": "586d6fa0d8c737503a333a1c0486d14a729fbc1be26a58dd27aac6dddfc7b7cd",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",

@@ -1,5 +1,5 @@
 {
-  "inputs": "8de5bf375a59a934df38680c0cbffcd7cb6a865436c83885210996af28e94acf",
+  "inputs": "f3138c5395273100d6d9727d38f3904fb2fbf1faa79cf87b0971811849a76703",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -113,6 +113,7 @@
     "test_receipts.Receipts.test_equal_witness",
     "test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node",
     "test_reflective_registry.ReflectiveRegistry.test_authority_boundary_instances_cannot_modify_registry",
+    "test_reflective_registry.ReflectiveRegistry.test_claim_revalidation_with_projected_definitions",
     "test_reflective_registry.ReflectiveRegistry.test_collection_scopes_preserve_legacy_members",
     "test_reflective_registry.ReflectiveRegistry.test_every_schema_recheck_has_schema_traversal_witness",
     "test_reflective_registry.ReflectiveRegistry.test_historical_profile_interpretation",

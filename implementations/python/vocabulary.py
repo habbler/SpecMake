@@ -465,7 +465,16 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
     ontology = reg["ontology"]
     version = reg["version"]
     rev = reg.get("digest", "")
+    parents_map: dict[str, str | None] = {}
+    for rnode in reg_nodes.values():
+        if rnode.get("kind") == "EntityKind":
+            rdef = rnode.get("properties", {}).get("definition@1")
+            if isinstance(rdef, dict) and isinstance(rdef.get("name"), str):
+                parent_val = rdef.get("parent")
+                parents_map[rdef["name"]] = parent_val if isinstance(parent_val, str) else None
     for nid, node in graph["nodes"].items():
+        if node.get("resolution") == "retired":
+            continue
         kid = kind_id(node["kind"], version, ontology)
         if kid in reg_nodes:
             eid = f"ontology:instance:{nid}"
@@ -576,15 +585,21 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
                 continue
             ctx = {} if qtarget == "*" else {"target": qtarget}
             qid = read_id(qname)
+            qout = qrec.get("output")
+            qprops: t.Record = {
+                "query@1": qname,
+                "consumer@1": consumer,
+                "target@1": qtarget,
+                "version@1": qdef.get("version", "1"),
+            }
+            if isinstance(qout, dict) and qout.get("state") != "known":
+                qreason = qout.get("reason")
+                detail = qreason if isinstance(qreason, str) and qreason else "unknown"
+                qprops["unknown_reason@1"] = f"unresolved read {qname} ({detail})"
             nodes[qid] = {
                 "kind": "Observation",
                 "title": qname,
-                "properties": {
-                    "query@1": qname,
-                    "consumer@1": consumer,
-                    "target@1": qtarget,
-                    "version@1": qdef.get("version", "1"),
-                },
+                "properties": qprops,
             }
             qbasis = {
                 "provider": "vocabulary",
@@ -609,22 +624,25 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
                 if not isinstance(item, dict) or not isinstance(item.get("selector"), dict):
                     continue
                 sel = item["selector"]
+                obs = item.get("observation")
+                obs_known = isinstance(obs, dict) and obs.get("state") == "known"
                 if "node" in sel or "exists" in sel:
                     target_node = sel.get("node", sel.get("exists"))
                     prop = sel.get("property", "whole@1")
-                    if isinstance(target_node, str) and isinstance(prop, str) and target_node in nodes:
-                        aeid = f"ontology:read_active:{qname}:{idx}"
-                        edges[aeid] = {
-                            "id": aeid,
-                            "source": qid,
-                            "target": target_node,
-                            "relation": "depends_on",
-                            "property": prop,
-                            "context": ctx,
-                            "origin": "inferred",
-                            "standing": "accepted",
-                            "basis": qbasis,
-                        }
+                    if isinstance(target_node, str) and isinstance(prop, str):
+                        if "node" in sel or target_node in nodes or not obs_known:
+                            aeid = f"ontology:read_active:{qname}:{idx}"
+                            edges[aeid] = {
+                                "id": aeid,
+                                "source": qid,
+                                "target": target_node,
+                                "relation": "depends_on",
+                                "property": prop,
+                                "context": ctx,
+                                "origin": "inferred",
+                                "standing": "accepted",
+                                "basis": qbasis,
+                            }
                 elif "query" in sel and isinstance(sel["query"], str):
                     qeid = f"ontology:read_query:{qname}:{idx}"
                     edges[qeid] = {
@@ -655,6 +673,42 @@ def view(graph: t.Record, *, include_schema: bool = False) -> tuple[t.Records, t
                                 "standing": "accepted",
                                 "basis": qbasis,
                             }
+                        extra_targets: set[str] = set()
+                        for cand_kind in parents_map:
+                            cur: str | None = cand_kind
+                            seen_kinds: set[str] = set()
+                            while cur is not None and cur not in seen_kinds:
+                                if cur == mkind:
+                                    sub_kid = kind_id(cand_kind, version, ontology)
+                                    if sub_kid in reg_nodes and sub_kid != mkid:
+                                        extra_targets.add(sub_kid)
+                                    break
+                                seen_kinds.add(cur)
+                                cur = parents_map.get(cur)
+                        if isinstance(obs, dict):
+                            obs_val = obs.get("value")
+                            if isinstance(obs_val, list):
+                                for member_id in obs_val:
+                                    if (
+                                        isinstance(member_id, str)
+                                        and member_id in nodes
+                                        and member_id != mkid
+                                    ):
+                                        extra_targets.add(member_id)
+                        for dep_id in sorted(extra_targets):
+                            dep_prop = "definition@1" if dep_id in reg_nodes else "whole@1"
+                            deid = f"ontology:read_members:{len(qname)}:{qname}:{idx}:{dep_id}"
+                            edges[deid] = {
+                                "id": deid,
+                                "source": qid,
+                                "target": dep_id,
+                                "relation": "depends_on",
+                                "property": dep_prop,
+                                "context": ctx,
+                                "origin": "inferred",
+                                "standing": "accepted",
+                                "basis": qbasis,
+                            }
     return nodes, edges
 
 
@@ -677,9 +731,23 @@ def incomplete_edges(graph: t.Record, nodes: t.Records, edges: t.Records) -> dic
             if reason is not None:
                 result[eid] = f"unresolved assertion {origin_edge} endpoint {ep} ({reason})"
                 continue
-        missing = [side for side in (edge["source"], edge["target"]) if side not in nodes]
-        if missing:
-            result[eid] = f"unresolved edge {eid} (missing {missing[0]})"
+            if edge["source"] in nodes and edge["target"] in nodes:
+                continue
+        read_query = basis.get("query") if isinstance(basis, dict) else None
+        for side in (edge["source"], edge["target"]):
+            if side not in nodes:
+                if isinstance(read_query, str):
+                    result[eid] = f"unresolved read {read_query} endpoint {side} (missing)"
+                else:
+                    result[eid] = f"unresolved edge {eid} (missing {side})"
+                break
+            side_res = nodes[side].get("resolution", "resolved")
+            if side_res != "resolved":
+                if isinstance(read_query, str):
+                    result[eid] = f"unresolved read {read_query} endpoint {side} ({side_res})"
+                else:
+                    result[eid] = f"unresolved edge {eid} ({side} {side_res})"
+                break
     return result
 
 

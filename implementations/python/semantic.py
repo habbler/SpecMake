@@ -441,6 +441,10 @@ def query(
                 else:
                     paths[other] = paths[node] + [edge]
                     queue.append(other)
+    for reached_id in paths:
+        ureason = nodes[reached_id].get("properties", {}).get("unknown_reason@1")
+        if isinstance(ureason, str):
+            reasons.add(ureason)
     return dict(
         excluded={k: excluded[k] for k in paths if excluded[k]},
         witnesses={

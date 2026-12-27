@@ -93,7 +93,9 @@ def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Ch
     )
     graph = semantic.snapshot(root, rows, locations=locations, audit=True)
     _, area = project.config(root)
-    schema = vocabulary.registry(semantic.read_config(area).get("vocabulary"))
+    base_spec, _ = vocabulary.resolve_profile(root)
+    schema = vocabulary.registry(semantic.read_config(area).get("vocabulary"), base_spec=base_spec)
+    all_nodes, _ = vocabulary.view(graph)
     owners = {}
     for key, c in checks.items():
         spec = c["spec"]
@@ -165,7 +167,7 @@ def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Ch
                 else:
                     c["premises"][eid] = parent
             elif u == claim:
-                value = observations.projection(graph["nodes"].get(v), e["property"])
+                value = observations.projection(all_nodes.get(v), e["property"])
                 links[eid] = digest([e, value])
                 if value is None or e["standing"] != "accepted":
                     problems.append(f"uncertain edge {eid}")

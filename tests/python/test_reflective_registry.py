@@ -16,6 +16,7 @@ from unittest.mock import patch
 from implementations.python import (
     observations,
     project,
+    revalidation,
     semantic,
     specmake,
     vocabulary,
@@ -614,6 +615,9 @@ class ReflectiveRegistry(unittest.TestCase):
             "IndirectReader": {"kind": "Artifact", "title": "Indirect tracked reader"},
             "BranchReader": {"kind": "Artifact", "title": "Conditional branch reader"},
             "ScopedReader": {"kind": "Artifact", "title": "Python-only reader"},
+            "MemberReader": {"kind": "Artifact", "title": "Instance membership reader"},
+            "DefReader": {"kind": "Artifact", "title": "Definition membership reader"},
+            "AllReader": {"kind": "Artifact", "title": "Combined membership reader"},
             "Unrelated": {"kind": "Artifact", "title": "Unrelated control"},
         }
         self.data["edges"] = [
@@ -652,6 +656,24 @@ class ReflectiveRegistry(unittest.TestCase):
                 "version": "1",
                 "select": {"node": ctx_rel, "property": "source_type@1"},
             },
+            "art_members": {
+                "consumer": "MemberReader",
+                "target": "*",
+                "version": "1",
+                "select": {"members": {"kind": "Artifact"}},
+            },
+            "def_kinds": {
+                "consumer": "DefReader",
+                "target": "*",
+                "version": "1",
+                "select": {"members": {"kind": "EntityKind", "scope": "definitions"}},
+            },
+            "all_kinds": {
+                "consumer": "AllReader",
+                "target": "*",
+                "version": "1",
+                "select": {"members": {"kind": "EntityKind", "scope": "all"}},
+            },
         }
 
         def check_property(before, after, changed_def, expected_recheck, target=None):
@@ -659,15 +681,17 @@ class ReflectiveRegistry(unittest.TestCase):
             plan = observations.compare(before, after, schema_after, target=target)
             self.assertEqual(set(plan["recheck"]), expected_recheck)
             self.assertNotIn("Unrelated", plan["recheck"])
-            witnessed = set(
-                semantic.query(
-                    before, changed_def, reverse=True, target=target, include_schema=True
-                )["paths"]
-            ) | set(
-                semantic.query(
-                    after, changed_def, reverse=True, target=target, include_schema=True
-                )["paths"]
-            )
+            present = [
+                g for g in (before, after) if changed_def in semantic.all_nodes(g, include_schema=True)
+            ]
+            self.assertTrue(present)
+            witnessed = set()
+            for g in present:
+                witnessed |= set(
+                    semantic.query(
+                        g, changed_def, reverse=True, target=target, include_schema=True
+                    )["paths"]
+                )
             self.assertNotIn("Unrelated", witnessed)
             for consumer in plan["recheck"]:
                 self.assertIn(
@@ -714,6 +738,45 @@ class ReflectiveRegistry(unittest.TestCase):
         self.data["vocabulary"]["relations"]["money.alt"]["source"] = "Artifact"
         a1 = self.snapshot(audit=True)
         check_property(b1, a1, alt_rel, {"BranchReader"})
+
+        # 3. Child-kind parent edit affecting tracked instance-membership read on ancestor kind.
+        self.data["vocabulary"]["relations"]["money.ctx"]["source"] = "Entity"
+        self.data["vocabulary"]["relations"]["money.alt"]["source"] = "Entity"
+        b2 = self.snapshot(audit=True)
+        self.data["vocabulary"]["parents"]["money.RootA"] = "Entity"
+        a2 = self.snapshot(audit=True)
+        check_property(
+            b2,
+            a2,
+            vocabulary.kind_id("money.RootA"),
+            {"A", "B", "C", "MemberReader"},
+        )
+        self.data["vocabulary"]["parents"]["money.RootA"] = "Artifact"
+        a2_back = self.snapshot(audit=True)
+        check_property(
+            a2,
+            a2_back,
+            vocabulary.kind_id("money.RootA"),
+            {"A", "B", "C", "MemberReader"},
+        )
+
+        # 4. Definition addition/removal affecting definition-scoped and combined membership reads.
+        self.data["vocabulary"]["parents"]["money.Account"] = "Entity"
+        a3 = self.snapshot(audit=True)
+        check_property(
+            a2_back,
+            a3,
+            vocabulary.kind_id("money.Account"),
+            {"DefReader", "AllReader"},
+        )
+        del self.data["vocabulary"]["parents"]["money.Account"]
+        a3_removed = self.snapshot(audit=True)
+        check_property(
+            a3,
+            a3_removed,
+            vocabulary.kind_id("money.Account"),
+            {"DefReader", "AllReader"},
+        )
 
     def test_partial_snapshot_gaps_preserved_in_schema_inspection(self):
         self.data["vocabulary"]["relations"]["money.ctx"] = {
@@ -771,6 +834,138 @@ class ReflectiveRegistry(unittest.TestCase):
                 self.assertEqual(br_ok["status"], "complete")
                 self.assertIn("Missing", br_ok["impact"]["paths"])
                 self.assertIn(existing, br_ok["impact"]["paths"])
+
+        # Clean snapshot with a retired tombstone remains complete and excludes retired instance links.
+        self.data["nodes"] = {"OldNode": {"kind": "Requirement", "retired": True}}
+        self.data["edges"] = []
+        self.data["reads"] = {}
+        clean_retired = self.snapshot()
+        self.assertEqual(clean_retired["generation"], "complete")
+        imp_req = self.cli("graph", "impact", vocabulary.kind_id("Requirement"), "--schema")
+        self.assertEqual(imp_req["status"], "complete")
+        self.assertNotIn("OldNode", imp_req["paths"])
+
+        # Partial snapshots from unresolved tracked reads must surface gaps in --schema queries.
+        missing_def = vocabulary.kind_id("money.Missing")
+        req_kind = vocabulary.kind_id("Requirement")
+        for label, select, absent in (
+            ("missing_def", {"node": missing_def, "property": "parent@1"}, missing_def),
+            ("retired_target", {"node": "OldNode", "property": "title@1"}, "OldNode"),
+            ("bad_prop", {"node": req_kind, "property": "typo@1"}, None),
+            ("missing_env", {"environment": "UNSET_VAR"}, None),
+        ):
+            with self.subTest(read_gap=label):
+                self.data["reads"] = {
+                    label: {
+                        "consumer": "FR-01",
+                        "target": "*",
+                        "version": "1",
+                        "select": select,
+                    }
+                }
+                part_read = self.snapshot()
+                self.assertEqual(part_read["generation"], "partial")
+                exp_read = self.cli("graph", "explain", "FR-01", "--depth", "3", "--schema")
+                self.assertEqual(exp_read["status"], "partial")
+                self.assertTrue(
+                    any(label in r for r in exp_read["reasons"]),
+                    f"expected unresolved read reason for {label}, got {exp_read['reasons']}",
+                )
+                if absent is not None:
+                    self.assertNotIn(absent, exp_read["paths"])
+                br_read = self.cli("graph", "brief", "FR-01", "--depth", "2", "--schema")
+                self.assertEqual(br_read["status"], "partial")
+                if absent is not None:
+                    self.assertNotIn(absent, br_read["nodes"])
+                if label == "bad_prop":
+                    imp_bad = self.cli("graph", "impact", req_kind, "--depth", "3", "--schema")
+                    self.assertEqual(imp_bad["status"], "partial")
+                    self.assertIn("FR-01", imp_bad["paths"])
+                    self.assertTrue(any(label in r for r in imp_bad["reasons"]))
+
+    def test_claim_revalidation_with_projected_definitions(self):
+        profile_dest = self.root / "ontology/semantic-index.json"
+        profile_dest.parent.mkdir(parents=True, exist_ok=True)
+        profile_data = json.loads(vocabulary.PROFILE.read_text("utf8"))
+        # Distinguish tree-pinned profile from installed PROFILE by changing `documents` role to `context`.
+        profile_data["relations"]["documents"]["role"] = "context"
+        profile_dest.write_text(json.dumps(profile_data, indent=2) + "\n", "utf8")
+
+        doc_rel = vocabulary.relation_id("documents")
+        self.data["nodes"]["CLM-01"] = {
+            "kind": "Claim",
+            "title": "Schema-bound claim",
+            "properties": {"requirement": "FR-01"},
+        }
+        self.data["edges"].append(
+            {
+                "id": "claim-reads-doc",
+                "source": "CLM-01",
+                "target": doc_rel,
+                "relation": "depends_on",
+                "property": "endpoints@1",
+                "context": {"target": "python"},
+                "standing": "accepted",
+                "origin": "authored",
+                "basis": {"rule": "ac39"},
+            }
+        )
+        self.data["reads"] = {
+            "claim_role": {
+                "consumer": "CLM-01",
+                "target": "python",
+                "version": "1",
+                "select": {"node": doc_rel, "property": "role@1"},
+            }
+        }
+        self.path.write_text(json.dumps(self.data))
+
+        def make_checks():
+            return {
+                "chk": {
+                    "spec": {
+                        "claim": "CLM-01",
+                        "target": "python",
+                        "kind": "test",
+                        "version": "1",
+                        "inputs": ["specmake-data/specifications/*.md"],
+                        "assumptions": ["Pinned ontology profile"],
+                        "subjects": ["FR-01"],
+                        "command": ["true"],
+                    },
+                    "scope": ["FR-01", "BR-01"],
+                    "unmatched": [],
+                    "fingerprint": "validator-v1",
+                }
+            }
+
+        rows = specmake.index(self.root)
+        bound = revalidation.bind(self.root, rows, make_checks(), {})
+        self.assertEqual(bound["chk"]["problems"], [])
+        self.assertEqual(bound["chk"]["state"], "missing")
+        self.assertEqual(bound["chk"]["values"]["claim_role"], "context")
+
+        saved = {
+            "chk": {
+                "inputs": bound["chk"]["fingerprint"],
+                "basis": copy.deepcopy(bound["chk"]["basis"]),
+                "validator": copy.deepcopy(bound["chk"]["spec"]),
+                "active": copy.deepcopy(bound["chk"]["active"]),
+                "result": "passed",
+                "exit_code": 0,
+            }
+        }
+        current = revalidation.bind(self.root, rows, make_checks(), saved)
+        self.assertEqual(current["chk"]["state"], "passed")
+
+        # Edit only the endpoint signature in the tree-pinned profile; receipt must go stale via links & vocabulary.
+        profile_data["relations"]["documents"]["target"] = "Artifact"
+        profile_dest.write_text(json.dumps(profile_data, indent=2) + "\n", "utf8")
+        after = revalidation.bind(self.root, rows, make_checks(), saved)
+        self.assertEqual(after["chk"]["problems"], [])
+        self.assertEqual(after["chk"]["state"], "stale")
+        self.assertNotEqual(after["chk"]["basis"]["links"], saved["chk"]["basis"]["links"])
+        self.assertNotEqual(after["chk"]["basis"]["vocabulary"], saved["chk"]["basis"]["vocabulary"])
 
 
 if __name__ == "__main__":
