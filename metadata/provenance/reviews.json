@@ -1,86 +1,86 @@
 {
   "FR-04": {
-    "inputs": "4d6d72499712e7fc274b1b2dc5f3ab24113df0a02cc525a9d0c4b5905249afbb",
-    "reason": "The existing replacement controls pass. A new staged posting history checks that an intervening note edit prevents a stale write."
+    "inputs": "f3970180a43f740bfb22d861086c5ad54ea87eae8d6d5b6c08d9e6655dcdc6e4",
+    "reason": "AC-03 still requires repair evidence before replacement. The focused runner only launches tests and cannot supply a repair ticket or update the trusted test receipt."
   },
   "FR-05": {
-    "inputs": "7ac5b4a3029afc1a19dced17a36e05228c17abf20baf171b5f7e0962ff520730",
-    "reason": "Ownership, collision and retirement tests pass. Only the coverage target gains a test source and its output remains under the same owner."
+    "inputs": "cbb9a1a2039b605973e0698638fd6cdfb43ec1282fc894b7af90c1a1613c62bc",
+    "reason": "The coverage target adds three reviewed modules with no destination or ownership change. Existing sharing and conflicting-output controls still cover the same lifetimes."
   },
   "FR-06": {
-    "inputs": "8cd2762350a51470c66518a3f50c25b1f24e9cc05756c5776b3a3a73c1184cd0",
-    "reason": "Finite case generation, disagreement and replay controls pass. New history checks compare observable decisions against model values separately from project contracts."
+    "inputs": "4bed34f306360e1b698ea082cf202a503efab7d031c5b5c4344086b0ed56e65f",
+    "reason": "Direct execution of the intentionally broken issuing test fails while the unrelated selection passes. Comparison and oracle controls remain separate from this diagnostic feedback."
   },
   "FR-07": {
-    "inputs": "ec9aa2273af67e27038abda3e580bc76db577c5878049f735d9875b59fba8070",
-    "reason": "Existing clone and recovery controls pass. The new history adapters keep all disposable projects outside the source checkout."
+    "inputs": "4920a10b8a546d53fc93d84fcf33fd2e6a6484fe7085f62ff8c9d126a4e15178",
+    "reason": "The new projections use the existing worktree index and disposable graph. Conflict and revision controls remain independent of brief generation and selected execution."
   },
   "FR-09": {
-    "inputs": "0488da0fa9e53515fd67fc8383844b86f0a442176fd7d8afa995e33e861c1694",
-    "reason": "Adoption tests pass and both generated claim fixtures initialize isolated projects using the existing API."
+    "inputs": "b099e93f7b58cda53fee9fe03c83489533cad28860aff94c836327d1127ea4dd",
+    "reason": "The billing fixture works under a separate project root. Other projects need no new model for ordinary commands or explicit test IDs. Adoption and path controls still apply."
   },
   "FR-10": {
-    "inputs": "686dc92a770d8a09fafb6204f45a6bdcd7c72ab463600b4e642740908a23cad4",
-    "reason": "Offline reconciliation and publication controls pass. No issue bindings or GitHub publication paths changed."
+    "inputs": "2b8baebff28a9221fa9819841eb7c6c242273f525cc3f5f61dbd1b9d3ccab59d",
+    "reason": "Two local groups have distinct cases and declared subjects. Neither changes publication, blockers or the existing tracker bindings."
   },
   "FR-11": {
-    "inputs": "d6d58ffcf08780b4338313152d372f853ac3a98c640f0cc7919772781c4cc444",
-    "reason": "Four new declarations have explicit links. Development checks still separate an in-progress scope from the verified claims."
+    "inputs": "af44ac7ff7f69fdcaaf78154cc113ac1287902ee79ed4b6faa92042b61beec86",
+    "reason": "The two added FRs have separate acceptance mappings and open obligations. The status model continues to derive evidence from the full recorder only."
   },
   "FR-12": {
-    "inputs": "730b9078ef536ff5d694835c1b1415d5c57a9b0bc14289017fa8e8fbe3aa3676",
-    "reason": "The new approval history covers a rejected review, a changed contract, successful rerun and fresh review. E1 reveals obsolete approval at step three."
+    "inputs": "24c742eb8ad32edb813090cf86fb36c6993c1c1dcd5d46d89cc2ee43ca774477",
+    "reason": "Focused passing and failing tests preserve the prior test record. Declared evidence inputs now include the billing model, clauses, implementation and tests."
   },
   "FR-13": {
-    "inputs": "285d6c644d6649f31040f8c13a27ec4ee92028bd332bea843fc8a8f87364116c",
-    "reason": "Mixed content and rollback controls pass. The report changes are confined to generated coverage, trace and development outputs and their provenance."
+    "inputs": "df4247f1af63be03ef020650b6e9593f33eceae6083d45af5d4bb73eda58d967",
+    "reason": "The brief and focused list use stdout. Generated report planning still respects ownership and conflict controls. The new guide is authored separately."
   },
   "FR-14": {
-    "inputs": "44aa99a0cbec91aa67fbdd3995fbc28e59a5f3384e29f55e9fc1f3ba49ec261c",
-    "reason": "Pack installation and sync checks pass. No agent procedure depends on the optional generator."
+    "inputs": "17148f3651ebf303739a4149ac23c59a52477ead2986b45e93f307f55402cc38",
+    "reason": "Focused tests and relevance are CLI commands independent of workflow pack installation and synchronization. The portable workflow checks remain unchanged."
   },
   "FR-15": {
-    "inputs": "707e884f9266ca4a39fa8ccde43ae8ca02e76b1932bcbc7baaa2ef3bfc74d202",
-    "reason": "Schema and binding validation accept the four added Test nodes and eight verifies links. Invalid candidate controls still pass."
+    "inputs": "cd79a7b75a7c699025eaa82bbd374081efdf3128962418cdfd4c7bc14bc670d0",
+    "reason": "Relevancy uses the existing node properties field. The model validates axes and parent references separately. Vocabulary kind and edge constraints are unchanged."
   },
   "FR-16": {
-    "inputs": "e860d25e31d6c14311da9f70022548f2d21f053353828aa3c5e76b42a7aa1d5d",
-    "reason": "Old edges and nodes are preserved. Each new declaration has two authored links with accepted standing and case provenance."
+    "inputs": "3efcacee1b24e974643b7f92b16ab11d3168f3b1ace102edd27b464f3e8aba21",
+    "reason": "New authored edges retain target and standing. Focused selection explicitly excludes proposed and other-target verification links without changing graph import or generic projection."
   },
   "FR-17": {
-    "inputs": "a33b1926c82b1264785ac3fc6d8746bbf8fa2011bff40e553ee0ff7de06884d2",
-    "reason": "Four new declarations bind by quotation with context. Existing ambiguous region, movement and lineage cases still pass."
+    "inputs": "53a7cfa3dc28f4fe54b4b481902cbc48620132656edd847bae974d18049f3a6e",
+    "reason": "Function and test declaration anchors resolve uniquely including the nested diagram visitor. Existing ambiguity and relocation controls continue to guard identity."
   },
   "FR-18": {
-    "inputs": "3b73568f6127d46e1cb4d49da9119e9247715f27fe62bbf5051cc96fb8ba7a8e",
-    "reason": "Both query directions match fixed-point distances on all 512 three-node directed graphs. The scoped control also distinguishes two targets."
+    "inputs": "a8d8b7d657d698dd820cea4b16593bd403f4777e973d9b998719413bf4d96ed9",
+    "reason": "The scope compiler preserves prerequisite edge IDs and source locations. Graph queries retain separate direction, filtering and bounded witness semantics."
   },
   "FR-19": {
-    "inputs": "290dec296ee118d24942665d3824bf32bebc95030b9be826ef4b0d12fafe402a",
-    "reason": "The equal-value branch switch changes the saved reads immediately. Removal, incomplete lookup and recovery agree with recomputation at each prefix."
+    "inputs": "0e1608f9910aa42e6e76739d911c5fa56622eaf3742c7c8e80f34cf9074176dc",
+    "reason": "Relevance is read when a brief is requested and does not change observation selectors. Collection, absence and equal-result branch controls retain their intended scope."
   },
   "FR-20": {
-    "inputs": "d5ee6c78ac514523d2c0ed68252359b0647aa17252504db0c9bef06a9bb3d63b",
-    "reason": "Existing warm and cold projections and conflict recovery pass. The new property adapters exercise indexing without changing reuse policy."
+    "inputs": "3cddcf4a47dda206332a19f04f0f540a6d65384ecfa547ce15c3a61e1bbdd270",
+    "reason": "Brief generation consumes the ordinary semantic snapshot and keeps no separate persistent scope cache. Existing cold and warm projection checks still cover engine reuse."
   },
   "FR-21": {
-    "inputs": "3978deef861d36e6caf357fd5402fa9ac40f30b207a8689aba40bf5b29d8f3dc",
-    "reason": "The existing Python scope and span controls pass. Test inventory resolves four more cases without changing engine definitions."
+    "inputs": "1031cb73096d907ff406a8dbe21916903fe76cc6317bd46a26d31609b0a47128",
+    "reason": "The static listing case uses a test file that raises on import. Selection reads declarations without importing the project while explicit execution runs in a child."
   },
   "FR-23": {
-    "inputs": "2bffaf132a6e7ea05450f409aa771d5fe59af7c3acf5a3bc1985279327cc2bfa",
-    "reason": "The property validator refreshes equal-result reads without another execution. Incomplete coverage blocks validation and preserves the prior reads."
+    "inputs": "3a5034d9d5d904ed80a5782b0f4d95fd463c2e90ae90c22b077b4e811f894473",
+    "reason": "Diagnostic runs issue no replacement validator receipt or approval. Existing oracle, unknown and support checks retain the independent revalidation boundary."
   },
   "FR-24": {
-    "inputs": "0c9c75aed8d99eaf265309106cd895e0c1b5a8fb5b4fa5bf2f000ae8d75b4583",
-    "reason": "The posting history rejects stale acceptance without changing project bytes, accepts the new preview and leaves an empty plan. The external checker here is simulated. Existing real staging tests pass."
+    "inputs": "6885966936acc777442cac8b2aa774dd9ff793bf70e1c63073d549833a7cb063",
+    "reason": "The focused command is separate from the trusted repair controller. Existing stale preview, protected file and staged history tests still apply."
   },
   "FR-25": {
-    "inputs": "5e4dae4e0716d634318d3ca3b358d5df9b0cb080c40598b358280e1c75c432fc",
-    "reason": "The scoped exploration and receipt checks pass. Forward and reverse graph distances now have independent target-specific controls."
+    "inputs": "06f21d42f14809e7efe40994fb12481c5a8454ac860b95a697fcbdc56f27db57",
+    "reason": "The new scope brief is a separate command. Existing graph brief controls still test scoped evidence, revision selection and unresolved decisions without invoking test execution."
   },
   "FR-26": {
-    "inputs": "827017be2e58bec694c529a9ba50dc94a5c0c49672fdf0a081ba711d81b801a4",
-    "reason": "The direct binding audit and frozen-controller drill pass. Four added tests have reviewed domain and AC-28 links, with no change to the engine inventory."
+    "inputs": "1fef3f751fbfb9877807c300b6c89b2a23b1881a9d6c052d8e4e6c7f4e15f448",
+    "reason": "The opt-in inventory extension supports non-FR subjects for focused execution. The default development inventory remains FR-only. All thirteen new functions and ten tests have direct framework links, with no increase in legacy gaps."
   }
 }

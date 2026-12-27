@@ -296,6 +296,48 @@
   },
   {
     "depends": [
+      "AC-26",
+      "FM-12"
+    ],
+    "digest": "546a33d9cbbac1ca37cd40b484bc349d7b939c93aa461931a9259a73bc0cbe0c",
+    "id": "AC-29",
+    "path": "tests/abstract/commit-check.md",
+    "title": "Separate change evidence from inventory coverage"
+  },
+  {
+    "depends": [
+      "AC-07",
+      "AC-29",
+      "FM-13"
+    ],
+    "digest": "e2e457fff1416decd3c5aa6c021b432f334820d7d403fe8fc51103d9f1bfc5d8",
+    "id": "AC-30",
+    "path": "tests/abstract/hook-activation.md",
+    "title": "Exercise the effective hook"
+  },
+  {
+    "depends": [
+      "AC-16",
+      "FM-14"
+    ],
+    "digest": "587f2f783392bfb86cb33fedaddfc6d17c092ec406b5570ca697f32ba9f4df23",
+    "id": "AC-31",
+    "path": "tests/abstract/relevance.md",
+    "title": "Compare a billing brief with known combinations"
+  },
+  {
+    "depends": [
+      "AC-27",
+      "AC-31",
+      "FM-15"
+    ],
+    "digest": "7e2f1b1b31ae6f602b5ca8a38a327df3e160321c0233ba43d4797637887ecd5f",
+    "id": "AC-32",
+    "path": "tests/abstract/relevance.md",
+    "title": "Separate test execution from certification"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -616,6 +658,44 @@
     "id": "ADR-30",
     "path": "architecture/decisions/self-hosting.md",
     "title": "Exercise the current engine before considering replacement"
+  },
+  {
+    "depends": [
+      "AC-29",
+      "ADR-30",
+      "FM-12",
+      "FR-28"
+    ],
+    "digest": "a84a455033d45196f6db65bcb013602321fcfbc0fe3442e9aea208d8b133f5bc",
+    "id": "ADR-31",
+    "path": "architecture/decisions/commit-check.md",
+    "title": "Check the Git index before creating an engine commit"
+  },
+  {
+    "depends": [
+      "AC-30",
+      "ADR-31",
+      "FM-13",
+      "FR-29"
+    ],
+    "digest": "0d6735efd21dea808b82cfd01cd1f0b0c08147403011d4b0279782d831b5c085",
+    "id": "ADR-32",
+    "path": "architecture/decisions/hook-activation.md",
+    "title": "Use Git's effective pre-commit path"
+  },
+  {
+    "depends": [
+      "AC-31",
+      "AC-32",
+      "FM-14",
+      "FM-15",
+      "FR-30",
+      "FR-31"
+    ],
+    "digest": "a79f2b5b10349a92fa089e01b90f7f57c07672672dcebf620046811f93ce79da",
+    "id": "ADR-33",
+    "path": "architecture/decisions/relevance.md",
+    "title": "Share a finite model across briefs, views and focused checks"
   },
   {
     "depends": [
@@ -1027,6 +1107,47 @@
   },
   {
     "depends": [
+      "FM-10",
+      "FR-28"
+    ],
+    "digest": "20a8528684ba88db41d8d78902db84ecefa180e22a9eb349149cc6ac07556640",
+    "id": "FM-12",
+    "path": "specifications/formal/commit-check.md",
+    "title": "Admission of an engine change"
+  },
+  {
+    "depends": [
+      "FM-12",
+      "FR-29"
+    ],
+    "digest": "c70a8edd7f389fea90b06b46cb33551b63c5d0283e8c03128789f518039ad88b",
+    "id": "FM-13",
+    "path": "specifications/formal/hook-activation.md",
+    "title": "Hook state and transitions"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FR-30"
+    ],
+    "digest": "d1f7f896915605610ed9f978a283ed589050871783cf02c55b5cf86e1314f6db",
+    "id": "FM-14",
+    "path": "specifications/formal/relevance.md",
+    "title": "Applicability lattice"
+  },
+  {
+    "depends": [
+      "FM-10",
+      "FM-14",
+      "FR-31"
+    ],
+    "digest": "851e97cbcb882d1eb3be604c65030b1894abd38d051739887725555d108a507d",
+    "id": "FM-15",
+    "path": "specifications/formal/relevance.md",
+    "title": "Focused execution"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -1333,6 +1454,51 @@
     "id": "FR-27",
     "path": "specifications/functional/engine-correctness.md",
     "title": "Make engine decisions independently checkable"
+  },
+  {
+    "depends": [
+      "FR-04",
+      "FR-06",
+      "FR-10",
+      "FR-26"
+    ],
+    "digest": "ffa69d62ff7774c11f06c0a79b01a01edfcdc82f5a8374effa772e17cd3faf4f",
+    "id": "FR-28",
+    "path": "specifications/functional/commit-check.md",
+    "title": "Enforce engine change traceability before commit"
+  },
+  {
+    "depends": [
+      "FR-09",
+      "FR-28"
+    ],
+    "digest": "37a9f1e9281e534f6667dfc7df75ac9fe69990064ee762c8233679e26ee39745",
+    "id": "FR-29",
+    "path": "specifications/functional/hook-activation.md",
+    "title": "Activate and verify the pre-commit hook"
+  },
+  {
+    "depends": [
+      "FR-15",
+      "FR-16",
+      "FR-18",
+      "FR-25"
+    ],
+    "digest": "8458ff5842db21aa7dfcd67f6d35b2f04aa9a0ea648a87f899a304c59f1a31de",
+    "id": "FR-30",
+    "path": "specifications/functional/relevance.md",
+    "title": "Compile the agent's context for a change"
+  },
+  {
+    "depends": [
+      "FR-06",
+      "FR-26",
+      "FR-30"
+    ],
+    "digest": "ebe90d2f1fc46f595fb53ba2a4b8918b3e9ab0d911c0fb046fb8785b8ab9dfdb",
+    "id": "FR-31",
+    "path": "specifications/functional/relevance.md",
+    "title": "Run focused Python checks"
   },
   {
     "depends": [
@@ -1729,7 +1895,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "54b803efe6a2bbbf46f5cdeb9c8c780035fe1efbb3a0654b1ebad7c128b1cb25",
+    "digest": "3ebfa6ed3dfea645a58afd346b599bb2dfdfe3867004426edaac61350c645041",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"

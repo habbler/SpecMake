@@ -1,0 +1,8 @@
+{
+  "title":"Run only tests relevant to named artifacts or a change",
+  "kind":"development",
+  "question":"Can a developer exercise one scope without making a full-suite verification claim?",
+  "links":{"requirement":["FR-31"],"contract":["FM-15"],"acceptance":["AC-32"]},
+  "cases":{"selection-control":"Distinguish relevant and unrelated failures.","selection-gap":"Explain fallback and reject empty runs.","selection-record":"Retain full-suite evidence unchanged."},
+  "targets":["python"],"escalate":false
+}

@@ -14,4 +14,4 @@ The reversal amount equals the negative of the original amount in the same curre
 Reject a second cancellation for the same document before posting.
 
 ## NFR-01 Retention
-Confirm retention policy with the product owner.
+Keep the original billing record intact when processing a cancellation.

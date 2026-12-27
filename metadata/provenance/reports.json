@@ -1,26 +1,29 @@
 {
   "catalog": {
-    "sha256": "44dc8aa1d28388218be1c463bff523e58a0d56fade6158c09905b3643a56e1cf",
+    "sha256": "ad14754d4e76965a6f8f424b73bd91208555f9f1db4654076c2c5ad8e93ef5f1",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "coverage": {
-    "sha256": "b752d04fd19fc847ba5d915dddf279f4e085b246e34497780c9faf4f375431f0",
+    "sha256": "41a70186dc637ccbedec6298342558d0a1dcf688db71ba831401466f76a8661f",
     "target": {
       "format": "specification-coverage",
       "modules": [
         "implementations/python/agents.py",
         "implementations/python/brief.py",
+        "implementations/python/change_gate.py",
         "implementations/python/comparison.py",
         "implementations/python/contracts.py",
         "implementations/python/controlled.py",
         "implementations/python/development.py",
         "implementations/python/explorer.py",
+        "implementations/python/focused.py",
         "implementations/python/function_coverage.py",
         "implementations/python/github_issues.py",
         "implementations/python/handbook.py",
+        "implementations/python/hook_activation.py",
         "implementations/python/incremental.py",
         "implementations/python/obligations.py",
         "implementations/python/observations.py",
@@ -33,6 +36,7 @@
         "implementations/python/receipts.py",
         "implementations/python/records.py",
         "implementations/python/regions.py",
+        "implementations/python/relevance.py",
         "implementations/python/repair.py",
         "implementations/python/revalidation.py",
         "implementations/python/revisions.py",
@@ -42,17 +46,20 @@
         "implementations/python/vocabulary.py",
         "tests/python/test_adoption.py",
         "tests/python/test_bootstrap.py",
+        "tests/python/test_change_gate.py",
         "tests/python/test_comparison.py",
         "tests/python/test_controlled.py",
         "tests/python/test_development.py",
         "tests/python/test_exploration.py",
         "tests/python/test_histories.py",
+        "tests/python/test_hook_activation.py",
         "tests/python/test_incremental.py",
         "tests/python/test_obligations.py",
         "tests/python/test_projects.py",
         "tests/python/test_python_provider.py",
         "tests/python/test_queries.py",
         "tests/python/test_receipts.py",
+        "tests/python/test_relevance.py",
         "tests/python/test_revalidation.py",
         "tests/python/test_selfhost.py",
         "tests/python/test_semantic.py",
@@ -71,7 +78,7 @@
     }
   },
   "github-pages": {
-    "sha256": "3a2e89ee400fac5bde8b0ec983c21615768327b8ef5a18df88c205178937aecc",
+    "sha256": "c8a2600b494e0935399b57f5edc774344ea4d6c71aeeeec20cc722a98faa6150",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -79,14 +86,14 @@
     }
   },
   "inventory": {
-    "sha256": "235a02bb49110c4d3be2794ba68d48db0a0212c97b64e2c4f0055e5511e4ef6f",
+    "sha256": "8004141801f8a6d9e58dd823e61dd8ba222e31eb84aff7af0cda6c50c8a901f0",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "7edcfd86cdf479c980f7109a0a80c0ee6f6d95f0ba240d225bcdd0eae69fdc0c",
+    "sha256": "772c7e392da4de37860a18931ca4ba9d98f3b00af9ae9552386f9bba9ac04a8f",
     "target": {
       "format": "development",
       "output": "status.md"

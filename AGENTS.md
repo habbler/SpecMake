@@ -6,6 +6,16 @@ SpecMake maintains consistency between specifications, implementations, tests an
 
 For read-only questions about requirements, dependencies, validation or open decisions, follow [.agents/skills/specmake-explore/SKILL.md](.agents/skills/specmake-explore/SKILL.md) and its adjacent contract. Use the local CLI, cite the revision and supporting IDs, and qualify incomplete results. Keep investigation separate from edits and acceptance.
 
+## Required before changing framework behavior
+
+Before editing, run `python3 implementations/python/specmake.py hooks status` in the checkout. If inactive, inspect Git's effective hook and follow CONTRIBUTING.md. Install only in an empty local slot. Preserve other managers and register only a reviewed integration. Recheck status before committing. A build warning is not evidence of activation. Never disable checks to resolve a setup problem.
+
+1. Read CONTRIBUTING.md and ISSUES.md. State the governing framework FR, formal specification, acceptance IDs and affected targets. For a new requirement create or reuse a local obligation. Inspect bindings before any separately authorized tracker action.
+2. Write or amend intent, formal rules, abstract cases and trace edges **before** implementation. Document consequential design decisions and alternatives. A repair can reuse existing clauses when they distinguish the defect. Example project requirements cannot govern the framework.
+3. Establish baseline results and demonstrate the gap with a distinguishing case. If the checkout is incomplete, retrieve the missing inputs or report what cannot be checked. Never replace the framework process with an example-only test run.
+4. Bind every changed function and its independent tests to the governing FR in metadata/semantic.json. Update coverage publication, development mappings, shared evidence and generated reports. Keep acceptance decisions separate from test execution.
+5. For this repository run the staged check in CONTRIBUTING.md before committing or publishing, including API writes. If it fails, correct the missing evidence. Do not suppress the hook, weaken a test or claim completion on an unavailable check. Report remaining gaps by ID.
+
 ## Start with the requested change
 
 - Inspect the working tree and relevant clauses. Treat accepted specifications as authoritative. Report ambiguous intent with a distinguishing example. Keep inferred behaviour separate from approved requirements.

@@ -78,3 +78,51 @@ class RelevanceTests(unittest.TestCase):
         result = self.brief([{"process": "Reverse"}])
         self.assertEqual(result["entries"]["FR-01"]["status"], "prerequisite")
         self.assertIn("FR-01", result["unclassified"])
+
+    def focused(self, *args, status=0):
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "implementations/python/specmake.py"),
+             "test", *args], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, status, proc.stderr + proc.stdout)
+        return proc.stdout + proc.stderr
+
+    def test_focused_execution(self):
+        receipt = self.root / "metadata/provenance/tests.json"
+        receipt.parent.mkdir()
+        receipt.write_bytes(b'{"result":"incomplete"}')
+        path = self.root / "tests/python/test_billing.py"
+        path.write_text(path.read_text().replace("issue(2)", "issue(1)"))
+        result = self.focused("--change", "change.json")
+        self.assertIn("Ran 3 tests", result)
+        self.assertIn("test_retention", result)
+        self.assertIn("test_amount", result)
+        self.assertNotIn("test_issue", result)
+        self.assertIn("FAILED", self.focused("FR-03", status=1))
+        self.assertIn("Ran 1 test", self.focused("FR-01", "FR-02"))
+        self.assertEqual(receipt.read_bytes(), b'{"result":"incomplete"}')
+
+    def test_static_selection(self):
+        path = self.root / "tests/python/test_billing.py"
+        path.write_text("raise RuntimeError('imported')\n" + path.read_text())
+        (self.root / "change.json").write_text('{"scope":[{"process":"Cancel"}]}')
+        result = self.focused("--change", "change.json", "--list")
+        self.assertIn("test_duplicate", result)
+        self.assertIn("test_amount", result)
+        self.assertNotIn("test_issue", result)
+        self.assertIn("unknown", self.focused("FR-999", status=2))
+        self.focused("--change", "change.json", "FR-01", status=2)
+
+    def test_coverage_fallback(self):
+        meta = self.root / "metadata/semantic.json"
+        for change in ({"standing":"proposed"}, {"context":{"target":"other"}}):
+            data = json.loads(meta.read_text())
+            edge = next(e for e in data["edges"] if e["target"] == "FR-03")
+            edge.update(standing="accepted", context={"target":"python"})
+            edge.update(change)
+            meta.write_text(json.dumps(data))
+            result = self.focused("FR-03")
+            self.assertIn("full discovery", result)
+            self.assertIn("Ran 5 tests", result)
+        meta.unlink()
+        (self.root / "tests/python/test_billing.py").unlink()
+        self.assertIn("no tests", self.focused("FR-03", status=1))

@@ -4,6 +4,25 @@ Start with a change to intent or a failing example. Preserve IDs when moving cla
 
 For a new report target copy targets/catalog.json to a new name and choose a unique output. Change its format and destination together. To retire it, remove the definition, build and review any remaining output before deleting it. A new implementation language needs an adapter and shared acceptance cases. Merely declaring a report does not supply an implementation.
 
+## Check staged engine changes
+
+In a trusted checkout inspect `git config --get core.hooksPath` and any existing local pre-commit hook. If there is no competing hook, enable the versioned hook once per clone. For an existing hook manager use [explicit integration and registration](USING.md#existing-hook-managers). The framework dispatches `specmake hooks run` to the versioned FR-28 gate.
+
+```sh
+git config --local core.hooksPath .githooks
+python3 implementations/python/specmake.py hooks status
+git diff --cached --stat
+sh .githooks/pre-commit
+```
+
+Alternatively, run `python3 implementations/python/specmake.py hooks install` for an unused default slot. Check the digest in specmake.toml when reviewing a change to the versioned hook. Active Git checkouts must pass hook detection. Temporary staged copies have no Git directory.
+
+The core validator fingerprints the full interpreter build, including compiler and timestamp. Use the checksum-pinned Linux x86-64 build in [.github/workflows/traceability.yml](.github/workflows/traceability.yml) for reproducible framework receipts. Put its extracted python/bin directory first on PATH in the shell that runs Git. A different build of the same version correctly makes the core receipt stale. Coordinate intentional runtime upgrades with fresh verification and contract review.
+
+The check runs before a local commit. It uses the staged engine and evidence, so stage the complete reviewed change including generated files. It does not rerun or approve the suite. Follow the evidence refresh sequence below first. Only use the hook on code you trust. Git clones do not enable hooks automatically. CI compares the merge result with the PR base or the main push with its previous tip. A push check cannot undo a direct push. For API writes run the hook locally on the exact candidate first.
+
+[FR-28](specifications/functional/commit-check.md) and [FM-12](specifications/formal/commit-check.md) apply to Python engine sources. Link function declarations with accepted Python implements edges and tests with verifies edges. Map each requirement to an AC that depends on its governing FM, which depends on that FR. New FRs need an obligation. For a deletion or a module-only syntax change without changed functions, map the relative file path to its governing FR in metadata/module-requirements.json. Review mixed module and function edits manually too. Reuse an existing contract for a repair when it covers the behavior. A structural match cannot establish that the chosen rule is the right one.
+
 ## Check Python types
 
 Use Python 3.12 in a development environment at the repository root.

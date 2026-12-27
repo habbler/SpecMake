@@ -38,7 +38,8 @@ class Lattice:
                 check(parent is None or isinstance(parent, str) and parent in tree,
                       f"unknown parent {parent} in {axis}")
                 if axis == "requirement":
-                    check(key in nodes, f"unknown requirement {key}")
+                    check(key in nodes and nodes[key]["kind"] == "Requirement",
+                          f"unknown requirement {key}")
             TopologicalSorter({k: [] if v is None else [v] for k, v in tree.items()}).prepare()
             members: dict[str, set[str]] = {k: set() for k in tree}
             for name, row in contexts.items():
@@ -190,14 +191,22 @@ def markdown(result: t.Record) -> str:
     return "\n".join(lines)
 
 
-def run(root: t.Path, index: t.Index, args: t.Namespace) -> int:
-    _, area = project.config(root)
-    model = records.load(project.local(area, "metadata/relevance.json"))
-    change = records.load(project.local(root, args.change))
+def snapshot(root: t.Path, index: t.Index) -> tuple[t.Record, t.Strings]:
     texts: t.Strings = {}
     locs: t.Records = {}
     rows = index(root, texts=texts, locations=locs)
     graph = semantic.snapshot(root, rows, locations=locs)
-    result = compile_context(model, change, graph, texts)
+    return graph, texts
+
+
+def brief(root: t.Path, path: str, graph: t.Record, texts: t.Strings) -> t.Record:
+    _, area = project.config(root)
+    model = records.load(project.local(area, "metadata/relevance.json"))
+    change = records.load(project.local(root, path))
+    return compile_context(model, change, graph, texts)
+
+
+def run(root: t.Path, index: t.Index, args: t.Namespace) -> int:
+    result = brief(root, args.change, *snapshot(root, index))
     print(json.dumps(result, indent=2, sort_keys=True) if args.json else markdown(result))
     return 0

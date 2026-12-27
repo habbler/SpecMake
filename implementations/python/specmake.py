@@ -16,6 +16,7 @@ if __package__:
         agents,
         development,
         github_issues,
+        hook_activation,
         obligations,
         outputs,
         project,
@@ -29,6 +30,7 @@ else:
     import agents
     import contracts as t
     import github_issues
+    import hook_activation
     import obligations
     import outputs
     import project
@@ -266,6 +268,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=Path.cwd(), help="project root")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("hooks").add_argument("operation", choices=["install", "status", "register", "run"])
     commands.add_parser("init").add_argument("--existing", action="store_true")
     compare = commands.add_parser("compare", help="run a trusted comparison without updating receipts")
     compare.add_argument("validator")
@@ -278,6 +281,10 @@ def main() -> int:
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
+    tests = commands.add_parser("test", help="preview or run focused Python tests")
+    tests.add_argument("subjects", nargs="*", metavar="ID")
+    tests.add_argument("--change", metavar="SCOPE")
+    tests.add_argument("--list", action="store_true", help="select without importing tests")
     relevance_cmd = commands.add_parser("relevance", help="compile scoped context and diagrams")
     relevance_cmd.add_argument("change", help="project-relative change scope JSON")
     relevance_cmd.add_argument("--json", action="store_true")
@@ -332,6 +339,12 @@ def main() -> int:
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "test":
+            if __package__:
+                from . import focused
+            else:
+                import focused
+            return focused.run(root, index, args)
         if args.command == "relevance":
             if __package__:
                 from . import relevance
@@ -365,9 +378,15 @@ def main() -> int:
             else:
                 semantic.run(root, index, args)
             return 0
+        if args.command == "hooks":
+            project.config(root)
+            if args.operation == "run":
+                return hook_activation.run(root)
+            return hook_activation.enforce(root, args.operation)
         if args.command == "init":
             project.initialize(root, args.existing)
             print("Created specmake.toml and specmake-data/")
+            hook_activation.enforce(root, "init")
             return 0
         if args.command == "agents":
             return agents.run(root, args.operation)
@@ -457,6 +476,7 @@ def main() -> int:
                 return 0
         changes = plan(root)
         if args.command == "build":
+            hook_activation.enforce(root, "build")
             changes.apply()
         for path, data in changes.items():
             label = str(path.relative_to(root))
@@ -473,7 +493,7 @@ def main() -> int:
             locations = {}
             rows = index(root, interventions=groups,locations=locations)
             assessment = development.assess(root, rows, groups)
-            failures = bool(changes)
+            failures = bool(hook_activation.enforce(root, "check")) or bool(changes)
             _, area = project.config(root)
             if project.local(area, "metadata/semantic.json").exists():
                 if __package__:

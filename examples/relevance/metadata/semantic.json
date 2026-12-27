@@ -1,6 +1,11 @@
 {
   "version": "1",
   "nodes": {
+    "billing-issue": {"kind":"Test","regions":[{"path":"tests/python/test_billing.py","role":"declaration","ordinal":0,"text":"def test_issue(","prefix":"\n    "}]},
+    "billing-reference": {"kind":"Test","regions":[{"path":"tests/python/test_billing.py","role":"declaration","ordinal":0,"text":"def test_reference(","prefix":"\n    "}]},
+    "billing-amount": {"kind":"Test","regions":[{"path":"tests/python/test_billing.py","role":"declaration","ordinal":0,"text":"def test_amount(","prefix":"\n    "}]},
+    "billing-duplicate": {"kind":"Test","regions":[{"path":"tests/python/test_billing.py","role":"declaration","ordinal":0,"text":"def test_duplicate(","prefix":"\n    "}]},
+    "billing-retention": {"kind":"Test","regions":[{"path":"tests/python/test_billing.py","role":"declaration","ordinal":0,"text":"def test_retention(","prefix":"\n    "}]},
     "FR-01": {"properties":{"relevancy":[{"requirement":"FR-01"}]}},
     "FR-02": {"properties":{"relevancy":[{"requirement":"FR-02"}]}},
     "FR-03": {"properties":{"relevancy":[{"requirement":"FR-03"}]}},
@@ -9,6 +14,12 @@
     "reverse": {"kind":"Function","regions":[{"path":"posting.py","role":"declaration","ordinal":0,"prefix":"\n","text":"def reverse(amount):"}]}
   },
   "edges": [
+    {"id":"billing-issue-FR-03","source":"billing-issue","target":"FR-03","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"FR-03"}},
+    {"id":"billing-reference-FR-01","source":"billing-reference","target":"FR-01","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"FR-01"}},
+    {"id":"billing-reference-FR-02","source":"billing-reference","target":"FR-02","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"FR-02"}},
+    {"id":"billing-amount-FM-01","source":"billing-amount","target":"FM-01","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"FM-01"}},
+    {"id":"billing-duplicate-FM-02","source":"billing-duplicate","target":"FM-02","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"FM-02"}},
+    {"id":"billing-retention-NFR-01","source":"billing-retention","target":"NFR-01","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"NFR-01"}},
     {"id":"reverse-amount","source":"reverse","target":"FM-01","relation":"implements","standing":"accepted","origin":"authored","property":"whole@1","context":{"target":"python"},"basis":{"decision":"FM-01"}}
   ]
 }
