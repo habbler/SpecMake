@@ -86,6 +86,7 @@ class Check(Command, total=False):
     comparison: Record
     protected: list[str]
     observed: list[str]
+    input_files: Strings
 
 
 Checks = dict[str, Check]

@@ -1,0 +1,27 @@
+{
+  "title": "Scope contract reviews to declared evidence",
+  "kind": "development",
+  "question": "Can an unrelated edit preserve a review without reusing stale execution evidence?",
+  "links": {
+    "requirement": [
+      "FR-12"
+    ],
+    "contract": [
+      "FM-29"
+    ]
+  },
+  "cases": {
+    "review-inputs": "Check selection, fallback and reasoned renewal against AC-10."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false,
+  "resolution": {
+    "OBL-35": "2b122e456d18091de4eb5bb9b38320b98ef0a919b09f943f6d5d5fb63a6a12ae",
+    "AC-10": "4b8d4d6d1c6a4f5264d8d983d5252dd54662ce34ad65f515a4e62cb3d877ff9f",
+    "FM-29": "0fd44f7b652fd68f4d0d28c708feb33e9187f1b207e7ad3557e036fd76efc871",
+    "FR-12": "702531584fa5ab8292de73283b242e3f018f48ba84505e2cf103a48fa8f26e76"
+  }
+}

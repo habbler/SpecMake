@@ -140,3 +140,150 @@ class Development(unittest.TestCase):
         path.write_text(json.dumps(self.config))
         with self.assertRaisesRegex(ValueError, "unknown deferred"):
             self.assess()
+
+
+class ScopedReview(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        project.initialize(self.root, False)
+        area = self.root / "specmake-data"
+        self.meta = area / "metadata"
+        (self.meta / "provenance").mkdir()
+        (self.root / "tests/python").mkdir(parents=True)
+        self.rules = area / "specifications/a.md"
+        self.rules.write_text("## FR-01 First\nA\n## AC-01 Exact\nB\n## FR-02 Second\nC\n## AC-02 Other\nD\n")
+        self.config = dict(test_links="semantic", evidence_inputs=["*.py"],
+                           requirements={f"FR-0{i}": ["verified", str(i), [f"AC-0{i}"]] for i in (1, 2)})
+        self.data = dict(version="1", nodes={}, edges=[])
+        for i in (1, 2):
+            self.node(f"f{i}", f"f{i}.py", "Function", f"def f{i}(): pass\n")
+            self.node(f"T{i}", f"tests/python/test_{i}.py", "Test",
+                      "class Checks(unittest.TestCase):\n    def test_ok(self): pass\n")
+            self.edge(f"f{i}", "implements", f"FR-0{i}")
+            self.edge(f"T{i}", "verifies", f"FR-0{i}")
+        self.sync()
+
+    def node(self, key, path, kind, body):
+        (self.root / path).write_text(body)
+        self.data["nodes"][key] = dict(kind=kind, regions=[dict(
+            path=path, role="declaration", ordinal=0, suffix="\n", text=body[body.index("def "):].strip())])
+
+    def edge(self, src, relation, dest):
+        self.data["edges"].append(dict(id=f"e{len(self.data['edges'])}", source=src, target=dest,
+            relation=relation, property="whole@1", context={}, standing="accepted",
+            origin="authored", basis={"case": "fixture"}))
+
+    def sync(self):
+        (self.meta / "semantic.json").write_text(json.dumps(self.data))
+        (self.meta / "development.json").write_text(json.dumps(self.config))
+        record = dict(inputs=development.inputs(self.root, self.config, specmake.index(self.root)),
+                      passed=[f"test_{i}.Checks.test_ok" for i in (1, 2)], result="passed")
+        (self.meta / "provenance/tests.json").write_text(json.dumps(record))
+
+    def claim(self, key="FR-01"):
+        return development.assess(self.root, specmake.index(self.root), {})["requirements"][key]
+
+    def test_scoped_review(self):
+        # Test ownership alone does not turn an unrelated check into a suite dependency.
+        owners = {"f1.py": "Ledger", "f2.py": "Other", "tests/python/test_2.py": "Ledger"}
+        (self.meta / "relevance-evidence.json").write_text(json.dumps({"owners": owners}))
+        self.config["evidence_inputs"].append("specmake-data/metadata/relevance-evidence.json")
+        self.sync()
+        first, second = self.claim()["token"], self.claim("FR-02")["token"]
+        for path in ("f2.py", "tests/python/test_2.py"):
+            file = self.root / path
+            original = file.read_text()
+            file.write_text(original + "# changed\n")
+            self.assertEqual(self.claim()["token"], first)
+            self.assertNotEqual(self.claim("FR-02")["token"], second)
+            self.assertEqual(self.claim()["evidence"], "stale")
+            file.write_text(original)
+        self.config["requirements"]["FR-02"][1] = "Different"
+        self.data["edges"][3]["basis"]["case"] = "elsewhere"
+        self.sync()
+        self.assertEqual(self.claim()["token"], first)
+        self.assertNotEqual(self.claim("FR-02")["token"], second)
+
+        owners["f2.py"] = "Ledger"
+        (self.meta / "relevance-evidence.json").write_text(json.dumps({"owners": owners}))
+        self.assertNotEqual(self.claim()["token"], first)
+        grouped = self.claim()["token"]
+        (self.root / "f2.py").write_text("def f2(): pass\n# component edit")
+        self.assertNotEqual(self.claim()["token"], grouped)
+
+    def test_review_closure(self):
+        self.node("bridge", "bridge.py", "Function", "def bridge(): pass\n")
+        self.edge("f1", "calls", "bridge")
+        self.edge("bridge", "calls", "f2")
+        self.edge("f2", "calls", "bridge")
+        self.sync()
+        first = self.claim()["token"]
+        (self.root / "f2.py").write_text("def f2(): pass\n# changed")
+        self.assertNotEqual(self.claim()["token"], first)
+        self.data["edges"].pop(0)
+        self.sync()
+        first = self.claim()["token"]
+        (self.root / "tests/python/test_2.py").write_text("class Checks(unittest.TestCase):\n    def test_ok(self): pass\n# edit")
+        self.assertNotEqual(self.claim()["token"], first)
+        self.assertTrue(self.claim()["wider_check_required"])
+
+    def test_review_checklist(self):
+        token = self.claim()["token"]
+        with patch("sys.stdout", new_callable=StringIO):
+            with self.assertRaisesRegex(ValueError, "cite"):
+                development.review(self.root, specmake.index, "FR-01", token, "suite passed")
+            development.review(self.root, specmake.index, "FR-01", token, "AC-01 exact match via test_1.Checks.test_ok")
+        path = self.meta / "provenance/reviews.json"
+        saved = path.read_bytes()
+        (self.root / "f1.py").write_text("def f1(): pass\n# edit")
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.review(self.root, specmake.index, "FR-01")
+        self.assertIn("implementation:f1.py", out.getvalue())
+        self.assertIn("specmake test FR-01", out.getvalue())
+        self.assertEqual(path.read_bytes(), saved)
+        self.sync()
+        self.assertEqual(self.claim()["review"], "stale")
+        with patch("sys.stdout", new_callable=StringIO), self.assertRaises(ValueError):
+            development.review(self.root, specmake.index, "FR-01", token, "AC-01 test_1.Checks.test_ok")
+        decision = json.loads(saved)
+        decision["FR-01"]["inputs"] = self.claim()["token"]
+        path.write_text(json.dumps(decision))
+        self.assertEqual(self.claim()["review"], "stale")
+
+    def test_review_shared_inputs(self):
+        token = self.claim()["token"]
+        for path in ("specmake.toml", "unassigned.py", "tools/record_checks.py", "ontology/semantic-index.json"):
+            file = self.root / path
+            file.parent.mkdir(exist_ok=True)
+            original = file.read_bytes() if file.exists() else None
+            if path.startswith("ontology"):
+                from implementations.python import vocabulary
+                file.write_bytes(vocabulary.PROFILE.read_bytes())
+            else:
+                file.write_bytes((original or b"") + b"\n# shared\n")
+            self.assertNotEqual(token, self.claim()["token"], path)
+            if original is None:
+                file.unlink()
+            else:
+                file.write_bytes(original)
+            self.assertEqual(token, self.claim()["token"])
+        self.data["edges"][0]["basis"]["case"] = "new"
+        self.sync()
+        self.assertNotEqual(token, self.claim()["token"])
+
+    def test_review_baseline_and_validator(self):
+        checks = {"guard": dict(scope={"FR-01": {}}, fingerprint="one", state="passed")}
+        rows = specmake.index(self.root)
+        def token():
+            return development.assess(self.root, rows, {}, checks)["requirements"]["FR-01"]["token"]
+        first = token()
+        checks["guard"]["fingerprint"] = "two"
+        self.assertNotEqual(first, token())
+        path = self.meta / "provenance/reviews.json"
+        path.write_text(json.dumps({"FR-01": {"inputs": "legacy", "reason": "old"}}))
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.review(self.root, specmake.index, "FR-01")
+        self.assertIn("No comparable accepted manifest", out.getvalue())
+        self.assertEqual(self.claim()["review"], "stale")

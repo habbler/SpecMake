@@ -29,11 +29,23 @@ def evidence_files(root: t.Path, config: t.Record) -> t.Strings:
     if config.get("test_links") == "semantic":
         _, area = project.config(root)
         patterns.update(["tests/python/test*.py", (area / "metadata/semantic.json").relative_to(root).as_posix()])
+        # A declared source outside the project globs still affects both receipts.
+        for name in ("specmake.toml", "ontology/semantic-index.json", "tools/record_checks.py"):
+            if project.local(root, name).is_file():
+                patterns.add(name)
+        semantic_path = project.local(area, "metadata/semantic.json")
+        if semantic_path.is_file():
+            for node in records.load(semantic_path).get("nodes", {}).values():
+                for region in node.get("regions", []):
+                    name = region["path"]
+                    if name not in observed and project.local(root, name).is_file():
+                        observed[name] = outputs.sha(project.local(root, name).read_bytes())
     for pattern in sorted(patterns):
         project.local(root, pattern)
         for file in sorted(root.glob(pattern)):
             name = file.relative_to(root).as_posix()
-            observed[name] = outputs.sha(project.local(root, name).read_bytes())
+            if name not in observed:
+                observed[name] = outputs.sha(project.local(root, name).read_bytes())
     return observed
 
 
@@ -44,6 +56,165 @@ def inputs(root: t.Path, config: t.Record, rows: t.Rows, files: t.Strings | None
     observed.update(evidence_files(root, config) if files is None else files)
     data = json.dumps([config, observed], sort_keys=True).encode()
     return hashlib.sha256(data).hexdigest()
+
+
+def review_digest(value: object) -> str:
+    return outputs.sha(verification.encode(value))
+
+
+def review_boundary(
+    root: t.Path, area: t.Path, graph: t.Record, files: t.Strings
+) -> t.Record:
+    """Index the declared evidence once per assessment, without executing project code."""
+    workspace = area.relative_to(root)
+    semantic_path = (workspace / "metadata/semantic.json").as_posix()
+    declarations = records.load(project.local(root, semantic_path)) if semantic_path in files else {}
+    owners_path = (workspace / "metadata/relevance-evidence.json").as_posix()
+    ownership = records.load(project.local(root, owners_path)) if owners_path in files else {}
+    owners = ownership.get("owners", {})
+    paths: dict[str, set[str]] = {}
+    for key, node in graph["nodes"].items():
+        selected = {r["selected"]["path"] for r in node.get("regions", []) if r.get("selected")}
+        if node.get("location", {}).get("path") and node["kind"] in ("Function", "Module", "Test"):
+            selected.add(node["location"]["path"])
+        if selected and node.get("resolution", "resolved") == "resolved":
+            paths[key] = selected
+    links = [e for e in graph["edges"].values()
+             if e["standing"] == "accepted" and e["relation"] in ("implements", "verifies", "calls", "imports")]
+    linked = {p for e in links if e["relation"] in ("implements", "verifies")
+              for p in paths.get(e["source"], set())}
+    shared = dict(files)
+    shared.pop(semantic_path, None)
+    if owners_path in shared:
+        shared[owners_path] = review_digest({k: v for k, v in ownership.items() if k != "owners"})
+    shared[semantic_path] = review_digest({k: v for k, v in declarations.items() if k not in ("nodes", "edges")})
+    coverage: t.Record = {}
+    decisions: t.Record = {}
+    coverage_path = (workspace / "targets/coverage.json").as_posix()
+    if coverage_path in shared:
+        data = records.load(project.local(root, coverage_path))
+        if data.get("format") == "specification-coverage":
+            coverage = {k: data.get(k, []) for k in ("modules", "tests")}
+            shared[coverage_path] = review_digest({k: v for k, v in data.items() if k not in coverage})
+    decision_path = (workspace / "metadata/relevance-decisions.json").as_posix()
+    if decision_path in shared:
+        shared.pop(decision_path)
+        decisions = records.load(project.local(root, decision_path))
+    return dict(paths=paths, linked=linked, edges=links, owners=owners, shared=shared,
+                coverage=coverage, decisions=decisions,
+                declarations=declarations, incomplete=bool(graph["diagnostics"] or graph["gaps"]))
+
+
+def scoped_files(
+    boundary: t.Record, contract: t.Records, files: t.Strings
+) -> tuple[t.Strings, list[str]]:
+    """Close over implementation components and accepted dependencies. Tests use verifies."""
+    edges: t.Rows = boundary["edges"]
+    paths: dict[str, set[str]] = boundary["paths"]
+    owners: t.Strings = boundary["owners"]
+    selected = set(contract)
+    problems = set()
+    if boundary["incomplete"]:
+        problems.add("unresolved semantic bindings")
+    for key in contract:
+        if key.startswith("FR-"):
+            for relation in ("implements", "verifies"):
+                sources = {e["source"] for e in edges if e["target"] == key and e["relation"] == relation}
+                if not sources:
+                    problems.add(f"{key} lacks accepted {relation}")
+                selected.update(sources)
+    while True:
+        before = len(selected)
+        included = {p for k in selected for p in paths.get(k, set())}
+        components = {owners[p] for p in included if p in owners and not p.startswith("tests/")}
+        included.update(p for p, owner in owners.items() if owner in components and not p.startswith("tests/"))
+        selected.update(k for k, ps in paths.items() if ps & included)
+        for e in edges:
+            if e["relation"] in ("calls", "imports") and e["source"] in selected:
+                selected.add(e["target"])
+        if len(selected) == before:
+            break
+    for key in selected - contract.keys():
+        if key not in paths:
+            problems.add(f"{key} lacks a resolved file")
+    for p in included - files.keys():
+        problems.add(f"{p} outside evidence_inputs")
+    if problems:
+        wide = {"shared:" + p: h for p, h in files.items()}
+        wide["shared:fallback"] = review_digest(sorted(problems))
+        return wide, sorted(problems)
+
+    result: t.Strings = {}
+    for p, digest in boundary["shared"].items():
+        # Files without an accepted owner remain global even if they look like modules.
+        if p in boundary["linked"] and p.endswith(".py") and not p.startswith("tools/") and not p.endswith("/__init__.py"):
+            if p not in included:
+                continue
+            category = "test" if p.startswith("tests/") else "implementation"
+        else:
+            category = "shared"
+        result[category + ":" + p] = digest
+    declarations = boundary["declarations"]
+    # Group declaration hashes by source file to keep the stored comparison compact.
+    slices: dict[str, t.Record] = {}
+    for key, node in declarations.get("nodes", {}).items():
+        if key in selected:
+            group = min(paths[key]) if paths.get(key) else "clauses"
+            slices.setdefault(group, {})["node:" + key] = node
+    for edge in declarations.get("edges", []):
+        src = edge["source"]
+        if src in selected or edge["target"] in contract:
+            group = min(paths[src]) if paths.get(src) else "clauses"
+            slices.setdefault(group, {})["edge:" + edge["id"]] = edge
+    for group, entries in slices.items():
+        result["binding:metadata/semantic.json#" + group] = review_digest(entries)
+    result["component:owners"] = review_digest({p: owners[p] for p in included if p in owners})
+    result["component:coverage"] = review_digest({
+        k: sorted(included.intersection(v)) for k, v in boundary["coverage"].items()})
+    result["component:relevance-decisions"] = review_digest({
+        k: v for k, v in boundary["decisions"].items() if k.partition(":")[0] in contract})
+    return result, []
+
+
+def review_citations(reason: str, cases: list[str], checks: list[str]) -> bool:
+    words = {word.strip(".,:;()[]`") for word in reason.split()}
+    return bool(words.intersection(cases) and words.intersection(checks))
+
+
+def review_checklist(key: str, claim: t.Record, prior: t.Record) -> None:
+    manifest = claim["manifest"]
+    previous = prior.get("manifest")
+    if not isinstance(previous, dict) or review_digest(previous) != prior.get("inputs"):
+        print("No comparable accepted manifest. Review the full claim and all mapped checks.")
+        previous = {}
+    changes = {k for k in manifest.keys() | previous.keys() if previous.get(k) != manifest.get(k)}
+    for item in sorted(changes) if previous else []:
+        action = "removed" if item not in manifest else "added" if item not in previous else "changed"
+        print(action, item, str(previous.get(item, "-"))[:12], "->", str(manifest.get(item, "-"))[:12])
+    if not previous:
+        print("Source and test files:", *(k for k in sorted(manifest) if k.startswith(("implementation:", "test:"))))
+    if claim["fallback"]:
+        print("Wider check required:", *claim["fallback"], sep="\n  ")
+    if claim["review"] == "current":
+        print("Review current. Check execution evidence separately.")
+        return
+    print("Review checklist for", key)
+    categories = {k.partition(":")[0] for k in changes}
+    if not previous or categories & {"contract", "mapping"}:
+        print("- Compare old and new rules and expected boundary results. Explain unchanged meaning.")
+    if not previous or categories & {"implementation", "binding", "node", "component"}:
+        print("- Trace changed dependencies. Reproduce the defect before and after, or compare equivalent outputs.")
+    if not previous or categories & {"test", "validator", "binding"}:
+        print("- Inspect changed or removed checks. Confirm an independent case detects a representative fault.")
+    if not previous or "shared" in categories or claim["fallback"]:
+        print("- Check shared inputs and runtime. Run full verification when independence is uncertain.")
+    print("Acceptance cases:", *claim["cases"])
+    if claim["suite_checks"]:
+        print(f"- Preview and run: specmake test {key} --list, specmake test {key}. Refresh the full suite receipt.")
+    if any(n.startswith("validator:") for n in claim["tests"]):
+        print(f"- Run specmake verify {key} and inspect validator scope and inputs.")
+    print("Open blockers:", *claim["blockers"] or ["none"])
+    print("- Leave unresolved claims pending. Explain the observed result and cite a case and a mapped check.")
 
 
 def review_store(area: t.Path) -> tuple[t.Path, bytes | None, t.Records]:
@@ -77,6 +248,8 @@ def review(
     print("Review:", claim["review"], "·", claim["token"])
     if key in saved:
         print("Previous decision:", saved[key].get("reason", "missing"))
+    if claim["manifest"]:
+        review_checklist(key, claim, saved.get(key, {}))
     if accept is None and reason is None:
         return 0
     if accept != claim["token"] or not reason or not reason.strip():
@@ -84,6 +257,10 @@ def review(
     if not claim["ready"]:
         raise ValueError("review requires acceptance cases, passing evidence and no open blockers")
     saved[key] = dict(inputs=accept, reason=reason.strip())
+    if claim["manifest"]:
+        if not review_citations(reason, claim["cases"], claim["tests"]):
+            raise ValueError("cite a mapped acceptance ID and exact check name in the reason")
+        saved[key]["manifest"] = claim["manifest"]
     batch = outputs.Batch()
     batch.add(path, verification.encode(saved), original)
     batch.apply()
@@ -126,6 +303,7 @@ def assess(
     keys = sorted(k for k in ids if k.startswith("FR-"))
     specs = config.get("requirements", {})
     inventory = None
+    boundary = None
     by_requirement: dict[str, list[str]] = {key: [] for key in keys}
     if "test_links" in config:
         if config["test_links"] != "semantic" or any(len(v) != 3 for v in specs.values()):
@@ -138,6 +316,7 @@ def assess(
         if graph is None:
             graph = semantic.snapshot(root, rows)
         inventory = function_coverage.test_inventory(root, graph)
+        boundary = review_boundary(root, area, graph, files)
         for name, entry in sorted(inventory.items()):
             for key in entry["requirements"]:
                 by_requirement[key].append(name)
@@ -163,19 +342,41 @@ def assess(
             tests = list(tests) + ["validator:" + n for n in mapped]
         ready = evidence == "passed" and not active and bool(cases)
         token, subjects, decision = None, [], "—"
+        manifest: t.Strings = {}
+        fallback: list[str] = []
         if stage in ("verified", "released"):
             # Independent of the execution receipt. A rerun cannot update a decision.
             contract = project.closure(rows, [key, *cases])
             validators = {n: checks[n]["fingerprint"] for n in mapped}
             subjects = sorted(set(contract).union(*(checks[n]["scope"] for n in mapped)))
-            token = t.ReviewToken(outputs.sha(verification.encode([specs[key], contract, validators,
-                                                     files if specs[key][3] else {}])))
-            decision = review_state(reviews.get(key), token)
+            if boundary is not None and specs[key][3]:
+                manifest, fallback = scoped_files(boundary, contract, files)
+                manifest["format:semantic-review"] = "1"
+                manifest["mapping:" + key] = review_digest(specs[key])
+                manifest["shared:evidence_inputs"] = review_digest(sorted(config.get("evidence_inputs", [])))
+                manifest.update({"contract:" + k: review_digest(v) for k, v in contract.items()})
+                manifest.update({"validator:" + n: v for n, v in validators.items()})
+                for n in mapped:
+                    for filename, digest in checks[n].get("input_files", {}).items():
+                        manifest[f"validator:{n}:{filename}"] = digest
+                    for subject, value in checks[n]["scope"].items():
+                        manifest[f"validator:{n}:{subject}"] = review_digest(value)
+                token = t.ReviewToken(review_digest(manifest))
+            else:
+                token = t.ReviewToken(review_digest([specs[key], contract, validators,
+                                                     files if specs[key][3] else {}]))
+            prior = reviews.get(key)
+            decision = review_state(prior, token)
+            if manifest and decision == "current" and prior is not None:
+                if prior.get("manifest") != manifest or not review_citations(prior["reason"], cases, tests):
+                    decision = "stale"
             if not ready or decision != "current":
                 stage = "review required"
         requirements[key] = dict(title=ids[key]["title"], stage=stage, scope=scope,
                                  cases=cases, tests=tests, evidence=evidence, related=related,
-                                 review=decision, token=token, subjects=subjects, ready=ready)
+                                 review=decision, token=token, subjects=subjects, ready=ready,
+                                 manifest=manifest, fallback=fallback, wider_check_required=bool(fallback),
+                                 blockers=active, suite_checks=by_requirement[key])
     verification.revalidation.gate(requirements, checks)
     milestones = []
     deferred = config.get("deferred_milestones", [])

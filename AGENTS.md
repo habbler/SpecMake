@@ -33,6 +33,12 @@ Before editing, run `python3 implementations/python/specmake.py hooks status` in
 - Use the relevant workflow in .agents/skills when helpful. Read its adjacent contract.json for scope and checks. Workflows describe operations and do not grant permission to publish, delete or expand scope.
 - For review or planning, report findings without changing tracked files. For implementation, validate existing behaviour first. Preserve passing code, independent tests, unrelated edits and documented decisions. Prefer a deterministic calculation or script where possible.
 
+## When a contract review digest changes
+
+Run `python3 implementations/python/specmake.py review FR-XX` for the actual requirement. Read the prior reason, changed inputs and checklist before deciding. Inspect the diff against the last reviewed inputs. If that baseline is unavailable, inspect the entire claim. Trace changed links and check for weakened assertions. For changed behaviour, record a distinguishing example and the observed old and new results. For a refactor, compare the same independent expectations on both versions. Run the mapped checks and refresh execution evidence separately. A wider check requires examining shared inputs and running full verification.
+
+Leave disagreements, failing checks and incomplete evidence pending. Never bulk-renew digests. For each justified semantic suite decision, cite a listed AC ID and exact mapped check name in the reason and explain the result. Follow USING.md for explicit acceptance, then rebuild and check. Never edit review manifests by hand.
+
 ## Keep the evidence intact
 
 - Preserve IDs through moves. Never silently rebind an ambiguous anchor. Update affected trace links, tests and documentation alongside the source change. Make target-specific decisions in the appropriate adapter.
