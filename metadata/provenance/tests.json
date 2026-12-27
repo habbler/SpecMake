@@ -1,5 +1,5 @@
 {
-  "inputs": "f3138c5395273100d6d9727d38f3904fb2fbf1faa79cf87b0971811849a76703",
+  "inputs": "fc6ea39ba1421e8d943cf75d24eb384808b0969a9abce2c27abff3fab6237235",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -63,6 +63,11 @@
     "test_development.Development.test_released_needs_review",
     "test_development.Development.test_stale",
     "test_development.Development.test_views",
+    "test_development.ScopedReview.test_review_baseline_and_validator",
+    "test_development.ScopedReview.test_review_checklist",
+    "test_development.ScopedReview.test_review_closure",
+    "test_development.ScopedReview.test_review_shared_inputs",
+    "test_development.ScopedReview.test_scoped_review",
     "test_exploration.Exploration.test_proposals",
     "test_exploration.Exploration.test_receipt_and_open_decision",
     "test_exploration.Exploration.test_revision",

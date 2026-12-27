@@ -75,12 +75,12 @@
     "state": "intentional"
   },
   "FR-12:history:Workflows": {
-    "fingerprint": "c4b571ce6052f6ffe3211fea198746302163518c03e0370e603b81dbf23690fc",
+    "fingerprint": "9b9bce54014df1eaf6837a568fb8939e143eca2be4f6ed2b1d5495c3188b0b0a",
     "reason": "The 0.4 release added agent installation alongside validators. The later review change touched their shared adoption test suite. Configuration belongs to Workspace and validator execution does not require installing agents.",
     "state": "intentional"
   },
   "FR-12:verifies:Workflows": {
-    "fingerprint": "9096f1ef54c0ebe3c59039a3c9cadb5f2bab3c82a3c47effc9830d0d477ff19f",
+    "fingerprint": "4965a0411d8a8f5eee95521d5218011ecef01ef2b9c41bc97608bfa8261abb70",
     "reason": "The adoption suite exercises validator invalidation independently of the agent pack in the same file.",
     "state": "intentional"
   },
@@ -180,7 +180,7 @@
     "state": "intentional"
   },
   "FR-25:dependency:FR-12": {
-    "fingerprint": "54be21f7153cc19e261746dd0e51d7f4953bc34ba4b0d1e31f947932fe2889cc",
+    "fingerprint": "83f405bb075a183a032f847a30b57e4669c506da2bd95e6397ca5c142bb2a1d6",
     "reason": "Read-only answers cite existing verification. Running a validator is a separate operation.",
     "state": "intentional"
   },
@@ -380,7 +380,7 @@
     "state": "intentional"
   },
   "FR-36:dependency:FR-12": {
-    "fingerprint": "534b754a30c57733483ea7de4cd17c4688665b0c993ce604d23aaf4b95d1eab5",
+    "fingerprint": "205012c206d395b2c740041397af445d54c529ed1b56ce60ea6454150a86b1cb",
     "reason": "Review uses freshness principles. Executing a validator does not resolve a relevance discrepancy.",
     "state": "intentional"
   },

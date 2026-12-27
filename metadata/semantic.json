@@ -257,6 +257,7 @@
     "AC-07": {"properties":{"relevancy":[{"requirement":"FR-09"}]}},
     "AC-08": {"properties":{"relevancy":[{"requirement":"FR-10"}]}},
     "AC-09": {"properties":{"relevancy":[{"requirement":"FR-11"}]}},
+    "FM-29": {"properties":{"relevancy":[{"requirement":"FR-12"}]}},
     "AC-10": {"properties":{"relevancy":[{"requirement":"FR-12"}]}},
     "AC-11": {"properties":{"relevancy":[{"requirement":"FR-13"}]}},
     "AC-12": {"properties":{"relevancy":[{"requirement":"FR-14"}]}},
@@ -607,9 +608,21 @@
     "TEST-162": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_partial_snapshot_gaps_preserved_in_schema_inspection(","prefix":"\n    "}]},
     "vocabulary.read_id": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def read_id(","prefix":"\n"}]},
     "vocabulary.incomplete_edges": {"kind":"Function","regions":[{"path":"implementations/python/vocabulary.py","role":"declaration","ordinal":0,"text":"def incomplete_edges(","prefix":"\n"}]},
-    "TEST-163": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_claim_revalidation_with_projected_definitions(","prefix":"\n    "}]}
+    "TEST-163": {"kind":"Test","regions":[{"path":"tests/python/test_reflective_registry.py","role":"declaration","ordinal":0,"text":"def test_claim_revalidation_with_projected_definitions(","prefix":"\n    "}]},
+    "development.evidence_files": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def evidence_files(","prefix":"\n"}]},
+    "development.review_digest": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def review_digest(","prefix":"\n"}]},
+    "development.review_boundary": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def review_boundary(","prefix":"\n"}]},
+    "development.scoped_files": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def scoped_files(","prefix":"\n"}]},
+    "development.review_citations": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def review_citations(","prefix":"\n"}]},
+    "development.review_checklist": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def review_checklist(","prefix":"\n"}]},
+    "TEST-164": {"kind":"Test","regions":[{"path":"tests/python/test_development.py","role":"declaration","ordinal":0,"text":"def test_scoped_review(","prefix":"\n    "}]},
+    "TEST-165": {"kind":"Test","regions":[{"path":"tests/python/test_development.py","role":"declaration","ordinal":0,"text":"def test_review_closure(","prefix":"\n    "}]},
+    "TEST-166": {"kind":"Test","regions":[{"path":"tests/python/test_development.py","role":"declaration","ordinal":0,"text":"def test_review_checklist(","prefix":"\n    "}]},
+    "TEST-167": {"kind":"Test","regions":[{"path":"tests/python/test_development.py","role":"declaration","ordinal":0,"text":"def test_review_shared_inputs(","prefix":"\n    "}]},
+    "TEST-168": {"kind":"Test","regions":[{"path":"tests/python/test_development.py","role":"declaration","ordinal":0,"text":"def test_review_baseline_and_validator(","prefix":"\n    "}]}
   },
   "edges": [
+    {"id":"implements-verification.inspect-FR-12","source":"verification.inspect","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
     {"id":"implements-relevance_review.evidence-FR-35","source":"relevance_review.evidence","target":"FR-35","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-35"}},
     {"id":"implements-relevance_review.mentions-FR-35","source":"relevance_review.mentions","target":"FR-35","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-35"}},
     {"id":"implements-relevance_review.history-FR-35","source":"relevance_review.history","target":"FR-35","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-35"}},
@@ -1017,6 +1030,18 @@
     {"id":"implements-vocabulary.read_id-FR-38","source":"vocabulary.read_id","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
     {"id":"implements-vocabulary.incomplete_edges-FR-38","source":"vocabulary.incomplete_edges","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
     {"id":"implements-revalidation.bind-FR-38","source":"revalidation.bind","target":"FR-38","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
-    {"id":"verifies-TEST-163-FR-38","source":"TEST-163","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}}
+    {"id":"verifies-TEST-163-FR-38","source":"TEST-163","target":"FR-38","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"decision":"ADR-36","case":"AC-39"}},
+    {"id":"implements-development.evidence_files-FR-12","source":"development.evidence_files","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"implements-development.review_digest-FR-12","source":"development.review_digest","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"implements-development.review_boundary-FR-12","source":"development.review_boundary","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"implements-development.scoped_files-FR-12","source":"development.scoped_files","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"implements-development.review_citations-FR-12","source":"development.review_citations","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"implements-development.review_checklist-FR-12","source":"development.review_checklist","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"implements-development.assess-FR-12","source":"development.assess","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"verifies-TEST-164-FR-12","source":"TEST-164","target":"FR-12","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"verifies-TEST-165-FR-12","source":"TEST-165","target":"FR-12","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"verifies-TEST-166-FR-12","source":"TEST-166","target":"FR-12","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"verifies-TEST-167-FR-12","source":"TEST-167","target":"FR-12","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
+    {"id":"verifies-TEST-168-FR-12","source":"TEST-168","target":"FR-12","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}}
   ]
 }
