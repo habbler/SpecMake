@@ -48,7 +48,12 @@ def evaluate(config: t.Record, graph: t.Record, schema: t.Record) -> dict[str, t
     check(
         isinstance(queries, dict) and isinstance(env, dict), "reads and environment must be objects"
     )
-    nodes = graph["nodes"]
+    reg = graph.get("registry")
+    nodes = (
+        {**reg["nodes"], **graph["nodes"]}
+        if isinstance(reg, dict) and isinstance(reg.get("nodes"), dict)
+        else graph["nodes"]
+    )
     schedule = {}
     for key, definition in queries.items():
         check(

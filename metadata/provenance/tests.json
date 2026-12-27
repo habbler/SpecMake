@@ -1,5 +1,5 @@
 {
-  "inputs": "a43b6d1e9a3d80d495219df8bbe5871341ef7895bc57e07bd46d6172dbee5d99",
+  "inputs": "db8f7282332f5f0f79345f338fa9ad0bfe4cf98636daf17cbe6863816c83ddac",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -111,6 +111,11 @@
     "test_receipts.Receipts.test_claim_receipt",
     "test_receipts.Receipts.test_decisions",
     "test_receipts.Receipts.test_equal_witness",
+    "test_reflective_registry.ReflectiveRegistry.test_authority_boundary_instances_cannot_modify_registry",
+    "test_reflective_registry.ReflectiveRegistry.test_invalid_candidate_preserves_prior_generation",
+    "test_reflective_registry.ReflectiveRegistry.test_reorder_invariance",
+    "test_reflective_registry.ReflectiveRegistry.test_roundtrip_and_query_interface",
+    "test_reflective_registry.ReflectiveRegistry.test_targeted_invalidation_on_endpoint_change",
     "test_relevance.RelevanceTests.test_bad_selectors",
     "test_relevance.RelevanceTests.test_coverage_fallback",
     "test_relevance.RelevanceTests.test_cycle",

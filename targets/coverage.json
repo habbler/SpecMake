@@ -53,6 +53,7 @@
     "tests/python/test_python_provider.py",
     "tests/python/test_queries.py",
     "tests/python/test_receipts.py",
+    "tests/python/test_reflective_registry.py",
     "tests/python/test_relevance.py",
     "tests/python/test_relevance_adoption.py",
     "tests/python/test_relevance_review.py",

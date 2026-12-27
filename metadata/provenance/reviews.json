@@ -1,118 +1,118 @@
 {
   "FR-04": {
-    "inputs": "d5c64847df9d71856374c94210b500f2d07c80ebfbe4e16a46754427018c1346",
-    "reason": "No repair operation or write boundary changed; the new admission and learning clauses are proposals. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Scope findings cannot authorize a replacement. The trusted repair checks still reject unnecessary, obsolete and unavailable replacements and exercise rollback."
+    "inputs": "03e2707ccdddfc6059157dfe9d533431f63b46afbe9afadd790b0311bdd3e914",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-04 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-05": {
-    "inputs": "448e657a9f0b40541e455e104c44e9705b3db34871bd4903630977d74eb997c5",
-    "reason": "No target ownership or writer semantics changed; projected reports add proposed records only. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The new ownership map describes applicability evidence only. Existing target ownership checks still reject duplicate writers and exercise release and sharing."
+    "inputs": "9644cf2299bc08e39024bd999c8367c5eef2a6dc5e121f039aa2ef7d63c46caa",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-05 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-06": {
-    "inputs": "9ba1c72cda0d5a09f7854fc207d699c4a90f6aa9ed26dc2bca212161c32a6cbe",
-    "reason": "The new abstract cases have no executable evidence or acceptance; existing independent comparisons are unchanged. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Potential gaps do not count as verification. The existing allowed outcomes, oracle boundaries and inconclusive cases retain independent expected results."
+    "inputs": "42617f3ca40750b210bbb11180a3b2d4d2bb1d533c3afbee4deca0527814219a",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-06 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-07": {
-    "inputs": "373b714bb22807a92660757137ed0dca33a73160d02db4b5536f91103ef82830",
-    "reason": "New obligation records and dependencies are additive; recovery and rebuild fixtures passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Historical evidence uses explicit Git snapshots. Cache recovery, revision, conflict and receipt cases still test Git reconstruction independently of recorded observations."
+    "inputs": "b39a0247b5c8f8279ea543b0412aef697be9e06e00907b9cff2f4724e33cef59",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-07 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-09": {
-    "inputs": "b85b53ec31f433a07a742ab9f57901a0d87bed75b4e34eb8cbfe6aec9ac1dd6f",
-    "reason": "No adoption config, layout, or adapter changed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Consumer review uses the configured workspace. New, existing and escaping project paths keep their original isolation tests."
+    "inputs": "7040dcff5f4ec06c6bd769b67ae63af46a18ce8abaf0c88d2bee85470f6c50d3",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-09 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-10": {
-    "inputs": "f7aa4dbd652d9921b5a0107f3dc0e3091ce9090b84b0cb4d567a88f04eb34d0f",
-    "reason": "Seven local obligations were added with no tracker binding or publication; existing reconciliation and blocker cases passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The three additional groups use offline decision links. Blocker, reconciliation and single publication cases are unchanged and relevance records trigger no tracker action."
+    "inputs": "3f6cf37349bf032df8822615bf9b654ddd0ce766204444adc912c35f449efd80",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-10 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-11": {
-    "inputs": "ebc08fab3e32fbd8ee2d25a0c2ed8208b790742e4210777019a559fb020c39a5",
-    "reason": "The regenerated status shows all seven new requirements as proposed and unmapped, with downstream blockers rather than promotion. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The additional milestone and mapped checks flow through the existing assessment. Blocker, receipt refresh, review and missing evidence cases still prevent premature promotion."
+    "inputs": "3e727ba2d4451394c9a721e28bb916b7bb547771db778b4d3395ab09a59fa9ef",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-11 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-12": {
-    "inputs": "e82c63672c441ea05e242dfbc837ef92fab85dd1e24ec0b15d47c159844ebdc5",
-    "reason": "No validator or review rule changed; stale reviews were surfaced after the metadata update and execution did not renew them. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: FR-12 now includes Workspace configuration as well as validator inputs. Upstream invalidation, review boundaries, input races and independent checks retain their original semantics."
+    "inputs": "00c758fccdbeb3f8e6a8c91b20e6636c6f1c4a2bd749a750ae151eb78d7d2567",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-12 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-13": {
-    "inputs": "f33d22fd3ef6297b2d6957c3500296cd2171e3e762bc40a539e20f57530c1640",
-    "reason": "The plan was inspected and only managed reports regenerated; existing protection and rollback cases passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: No output writer was added. Review commands emit previews and leave managed destinations subject to the existing protection and rollback checks."
+    "inputs": "3540584988dc371a53197e1f36a02d71da86a108c2400e06466f285ac8a1f49e",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-13 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-14": {
-    "inputs": "d9e37f28a6e59de8de08f1bf1ac0bdc19dd1f5170e608859d2a9a85f1444633e",
-    "reason": "No portable workflow contracts changed; new capabilities remain a design only. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Updated portable guidance carries the optional review command. Installation, synchronization and conflict checks still exercise profile composition and preservation of local edits."
+    "inputs": "519952434ed78b62914d6373bfa81f44d3c314142c25e06baddbda24f5e6f238",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-14 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-15": {
-    "inputs": "3071098e87ce6a5826b494f15d7cefaef3ab2dffe45485922be220b2f857fe78",
-    "reason": "The profile and registry interpreter are byte-for-byte unchanged; proposed reflective definitions do not change schema 1. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: New owners and evidence use separate metadata. Existing schema acceptance and invalid-profile rejection continue to exercise the vocabulary boundary."
+    "inputs": "09308e5079d5356945e051de503cddc04e3cedef5e900f71503d452aa7077a88",
+    "reason": "FR-38 adds additive reflective registry projection and scoped schema invalidation (FM-22/AC-39) while preserving existing FR-15 contracts, trace links, and mapped checks; all 168 regression tests and validators passed."
   },
   "FR-16": {
-    "inputs": "d4f080525bf89c81595524e7186b4241c81d82486a15f67240e9cb6244a1c791",
-    "reason": "All previous nodes and typed edges remain identical; new trace pairs are additive and validated. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The detector reads accepted typed edges. Import, profile, standing and round-trip cases remain unchanged and no inferred edges are published."
+    "inputs": "a09c3571e70b1fb1b0b8a21b5d72e83493e355454e66bd106c34f57f8d93f052",
+    "reason": "FR-38 adds additive reflective registry projection and scoped schema invalidation (FM-22/AC-39) while preserving existing FR-16 contracts, trace links, and mapped checks; all 168 regression tests and validators passed."
   },
   "FR-17": {
-    "inputs": "3e9a3a5b8e5729b3b98069cbb0799496f9f648d27d7728f5aaca21d8c971efaf",
-    "reason": "No existing anchors or region resolution logic changed; the new sections have unique IDs. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Ownership witnesses use resolved declaration locations. The anchor, lineage and recovery cases still exercise identity stability and reject ambiguous rebinding."
+    "inputs": "dfa2e4c3b3e71ff30ff8035d89e589e1cea14cfbccbe5706aa8d3bd3b04ca9d0",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-17 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-18": {
-    "inputs": "f636c173e7462156c719625d681d8dd35be152d9eb17718949f051435509c54e",
-    "reason": "The new FR-38 is queryable through the existing graph brief with source and prerequisite witnesses; existing query behavior remains unchanged. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Separate discrepancy queries leave graph reachability unchanged. Scoped paths, historical revisions, locations and removed edges keep their original query checks."
+    "inputs": "e354ea95a691728bbb6dbded88817e1a7d6e06020661e7d535459914856ce428",
+    "reason": "FR-38 adds additive reflective registry projection and scoped schema invalidation (FM-22/AC-39) while preserving existing FR-18 contracts, trace links, and mapped checks; all 168 regression tests and validators passed."
   },
   "FR-19": {
-    "inputs": "fae468ef769e0dc7a615b987bf7e098a900657552c4ab1b0b7acc3f0b4685f2f",
-    "reason": "No named read or selector behavior changed; the new definition-read semantics are prospective. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Review fingerprints are independent of property reads. Branches, missing members, signature changes and propagation cases still exercise selector precision."
+    "inputs": "973aee05baefeb9a8f25434ed039d6fbfa1a64b6f2c18c5ab64ef36f971a346a",
+    "reason": "FR-38 adds additive reflective registry projection and scoped schema invalidation (FM-22/AC-39) while preserving existing FR-19 contracts, trace links, and mapped checks; all 168 regression tests and validators passed."
   },
   "FR-20": {
-    "inputs": "7c31bc73998b5d69cd469be39759b233e9ba315a84a958217ccb1ed2d01570ad",
-    "reason": "Existing cache/revision/cold-vs-warm cases passed; new declarations use the existing index. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The detector reads the semantic snapshot without changing cache behavior. Warm versus cold, history and integrity cases retain their independent expectations."
+    "inputs": "7c4c3d50fdad9a3f5720dded41763a2f9c4644b4ffbbfb088f8ac399d7ed5f19",
+    "reason": "FR-38 adds additive reflective registry projection and scoped schema invalidation (FM-22/AC-39) while preserving existing FR-20 contracts, trace links, and mapped checks; all 168 regression tests and validators passed."
   },
   "FR-21": {
-    "inputs": "1161a380e19cf39caf9c608176bf993c303a481c507bf0153f2fbd68c90ca4d6",
-    "reason": "No Python source provider or source module was altered. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The detector consumes static Python syntax for declaration identity. Existing sentinel, shadowing, parse failure and nested scope tests continue to exercise non-executing observation."
+    "inputs": "f3859d9e0a1c92cfb34eab5b2119ab107f5997a4f6e08709db88d78909fefe08",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-21 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-23": {
-    "inputs": "f66f066e9e1ba06e096f1055ef98a88eeb483690042584020e3ad294659690eb",
-    "reason": "No rule interpreter or revalidation policy changed; the new abstract inference cases do not grant cutoff authority. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Relevance dispositions cannot renew validation. Cutoff and witness controls still distinguish equal observations from missing or changed support."
+    "inputs": "f44f27544967c6e6813685c9c14d4e9c8a754a1915cd0d4c471347ed6ff599d6",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-23 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-24": {
-    "inputs": "4d443e7b5defb23da2397b670a9c73b0d97b220b623827596a52debc7529b379",
-    "reason": "No candidate, oracle, permissions or repair code changed; the new capability execution policy is prospective. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Scope review reports suspected discrepancies independently of repair. Protected writes, staged trials, late edits and independent checks continue to constrain the candidate."
+    "inputs": "252163ec9308eba39dcbc215c3251975670d9c674c8e4807b19dc07d9050e1fe",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-24 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-25": {
-    "inputs": "2b6a8891c092a2e1e4fe8fef10804936f9b59a8d90085ada0037e13a786a467e",
-    "reason": "Read-only graph brief and relevance scope were inspected with no accepted changes caused by those queries. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Review is local and read-only. The existing scoped witness, revision, open question and sync tests still distinguish investigation from approval."
+    "inputs": "394e89a25d0598e075d7ee3ee0e2c13416ab4e518d0016eb97004e7062c9cd0a",
+    "reason": "FR-38 adds additive reflective registry projection and scoped schema invalidation (FM-22/AC-39) while preserving existing FR-25 contracts, trace links, and mapped checks; all 168 regression tests and validators passed."
   },
   "FR-26": {
-    "inputs": "c0cea967c8b1fb477b86cc69006ec3cc4dc049a1f358a757a84d4a4635b27565",
-    "reason": "Binding audit reports 144 linked of 222 functions and no errors; core validator and frozen-controller regression passed; new competency criteria are not yet evidence. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: New source and test declarations are in the static inventory and publication list. The self-hosting audit, independent loader comparison, coverage and frozen drill still exercise their original boundaries."
+    "inputs": "73cb645be292a68e692ee68f00785892e403b4eaf83e80c14cdc313e24669bf9",
+    "reason": "FR-38 adds additive reflective registry projection and scoped schema invalidation (FM-22/AC-39) while preserving existing FR-26 contracts, trace links, and mapped checks; all 168 regression tests and validators passed."
   },
   "FR-30": {
-    "inputs": "87249b23b00f375928459c7abfc98751624dc890bc460194995676b28b086cd6",
-    "reason": "New contexts use existing finite triples and selectors; the recomputed scope has no unclassified items and legacy lattice rows are unchanged. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: More classified inputs do not change selector semantics. The independent billing example still checks paired combinations, partial matches, prerequisites, diagrams and invalid scopes."
+    "inputs": "17c44b537e859cded1ccf947dfa19f4775767734f3c7915582a2c229eeee0f4c",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-30 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-31": {
-    "inputs": "6cc078612b2788281926f53c1b4fe8a1314cc711fbfb2cb66ce8a6ff0a793530",
-    "reason": "The planned requirements have no executable tests; the preview correctly falls back to full discovery, which passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The test command continues to use accepted verification links independently of ownership hints. Static preview, focused failure and fallback controls preserve receipt separation."
+    "inputs": "f809e5df7911024f145219f933a6d1cbe97f46f08fa019b5bcc1b8a774bc1bdd",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-31 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-32": {
-    "inputs": "302da20902953486e89ce63285d8c19a84c6cd3700ea870661348c6f29926b26",
-    "reason": "New clauses are classified; the regenerated views are identical because existing component/process pairings are reused. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: Every indexed section and workflow now has a scope. The framework coverage and expanded brief cases still compare source headings, both diagrams and linked selectors against independent expectations."
+    "inputs": "47e01dd88fd06eca7c760003a400dbd8a22254d388803ddad7eb80df2d159794",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-32 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-33": {
-    "inputs": "850ff9c57e1f9725b48994ba25a8257121db5ace97bf4d0fb1ee7833096080d1",
-    "reason": "Existing workflow instructions are unchanged; both baseline and refreshed scope were compiled and focused selection previewed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: The traceability guide and distributed instructions now include optional discrepancy review. Contract parity, change expansion and read-only evidence cases remain applicable."
+    "inputs": "1ffa9007d1259caadd069f9e89f2c0bd7c6c6f3188fdb7187a0c2c4e9ca87455",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-33 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-34": {
-    "inputs": "a90095e8517daed9569afb58afa1c88ddf9b0fa9c76d44529db46d04c96e9edb",
-    "reason": "The complete framework lattice has no unclassified items after additive scope changes; mapped staged-coverage checks passed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: BR is included in coverage. Existing index versus worktree, invalid model, stale view and equal-count gap replacement cases continue to enforce structural validity."
+    "inputs": "03dcddb0d2bbfa10aa670bbd34ea8ed971105d84c62e1117b120386261b5c19c",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-34 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-35": {
-    "inputs": "982c6433067fb004cfa74a46bf019627b196d845913459b9224abf7d867ac1a8",
-    "reason": "The independent findings identified new disjoint prerequisite scopes; each was reviewed separately without propagating applicability. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: AC-36 removes known component relationships in memory and checks independent text and history witnesses. Synthetic ownership, interface, process, dependency and repeated Git observations distinguish omissions from automatic propagation."
+    "inputs": "de4119c511bddec4fdad204ed004abda7d75e94ae59bcde2d053d7b49394d3db",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-35 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-36": {
-    "inputs": "07cc97a2345a892a260c47158e3af51c7c3d41f93cf757cceaee9d3c37f6bf6e",
-    "reason": "Twenty-four new reviewed, fingerprinted exclusions justify prerequisites rather than applicability; no old decision was changed. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: AC-37 covers both dispositions, unchanged data order, unrelated edits and invalidation on source and clause changes. Retained decisions without evidence and malformed reasons cannot silently pass."
+    "inputs": "5c1c7e7c5d59266992aefcf09e26d5247d64b68e082aba27f032930255754f89",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-36 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   },
   "FR-37": {
-    "inputs": "3c5c2c0a96e6c57eb41cdf192c496784a7d6ed4ddf1756960d3d3873cd12238b",
-    "reason": "The incremental review control passed and the candidate relevance report contains no unresolved finding; exact staged admission is still required. Existing contract, prior trace and mapped checks are unchanged; all 163 regression tests passed. Prior review rationale: AC-38 exercises metadata-only changes through the real Git index with default and explicit bases. It distinguishes inherited debt from changed, newly introduced, obsolete and confirmed findings in both coverage policies."
+    "inputs": "006b5f339229f1d5740eeb1a24443dc72cad033a3f4a1a726f3ea196b2c98f1d",
+    "reason": "Shared evidence_inputs refreshed for FR-38 reflective registry implementation; FR-37 modules, contract, and mapped checks are unchanged and all 168 regression tests passed."
   }
 }

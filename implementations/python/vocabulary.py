@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
+ONTOLOGY = "specmake"
 PROFILE = Path(__file__).with_name("ontology") / "semantic-index.json"
 if not PROFILE.exists():  # source checkout
     PROFILE = Path(__file__).resolve().parents[2] / "ontology/semantic-index.json"
@@ -143,3 +146,213 @@ def validate(schema: t.Record, nodes: t.Records, edges: t.Rows) -> t.Rows:
                     errors.append(f"{label}: {side} {edge[side]} requires {rel[side]}")
     check(not errors, "\n".join(errors))
     return gaps
+
+
+def _canonical(value: object) -> str:
+    return json.dumps(
+        value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    )
+
+
+def _digest(value: object) -> str:
+    return hashlib.sha256(_canonical(value).encode("utf8")).hexdigest()
+
+
+def kind_id(kind_name: str, version: str = "1", ontology: str = ONTOLOGY) -> str:
+    return f"ontology:{ontology}:{version}:kind:{kind_name}"
+
+
+def relation_id(rel_name: str, version: str = "1", ontology: str = ONTOLOGY) -> str:
+    return f"ontology:{ontology}:{version}:relation:{rel_name}"
+
+
+def normalize(schema: t.Record) -> t.Record:
+    version = schema["version"]
+    return {
+        "ontology": ONTOLOGY,
+        "version": version,
+        "parents": {k: schema["parents"][k] for k in sorted(schema["parents"])},
+        "relations": {
+            k: {
+                "source": schema["relations"][k]["source"],
+                "target": schema["relations"][k]["target"],
+                "role": schema["relations"][k]["role"],
+            }
+            for k in sorted(schema["relations"])
+        },
+    }
+
+
+def project(
+    schema: t.Record,
+    *,
+    base_path: str = "ontology/semantic-index.json",
+    extension_path: str = "metadata/semantic.json",
+) -> t.Record:
+    """Emit the canonical reflective projection R(S) of a validated schema."""
+    norm = normalize(schema)
+    version = norm["version"]
+    schema_digest = _digest(norm)
+    base_spec = load(PROFILE)
+    base_parents = base_spec["parents"]
+    base_relations = base_spec["relations"]
+    nodes: t.Records = {}
+    edges: t.Records = {}
+    for kind_name, parent in norm["parents"].items():
+        locator = (
+            {"path": base_path, "pointer": f"/parents/{kind_name}"}
+            if kind_name in base_parents
+            else {"path": extension_path, "pointer": f"/vocabulary/parents/{kind_name}"}
+        )
+        definition: t.Record = {
+            "identity": [ONTOLOGY, version, "kind", kind_name],
+            "ontology": ONTOLOGY,
+            "version": version,
+            "category": "kind",
+            "name": kind_name,
+            "parent": parent,
+            "locator": locator,
+        }
+        nid = kind_id(kind_name, version)
+        nodes[nid] = {
+            "kind": "EntityKind",
+            "title": kind_name,
+            "digest": _digest(definition),
+            "location": locator,
+            "properties": {
+                "definition@1": definition,
+                "ontology@1": ONTOLOGY,
+                "version@1": version,
+                "parent@1": parent,
+                "locator@1": locator,
+            },
+        }
+        if parent is not None:
+            eid = f"ontology:parent:{kind_name}"
+            edges[eid] = {
+                "id": eid,
+                "source": nid,
+                "target": kind_id(parent, version),
+                "relation": "depends_on",
+                "property": "definition@1",
+                "context": {},
+                "origin": "extracted",
+                "standing": "accepted",
+                "basis": {
+                    "provider": "vocabulary",
+                    "version": version,
+                    "revision": schema_digest,
+                    "locator": locator,
+                },
+            }
+    for rel_name, rel in norm["relations"].items():
+        locator = (
+            {"path": base_path, "pointer": f"/relations/{rel_name}"}
+            if rel_name in base_relations
+            else {"path": extension_path, "pointer": f"/vocabulary/relations/{rel_name}"}
+        )
+        definition = {
+            "identity": [ONTOLOGY, version, "relation", rel_name],
+            "ontology": ONTOLOGY,
+            "version": version,
+            "category": "relation",
+            "name": rel_name,
+            "endpoint_roles": ["source", "target"],
+            "endpoints": {"source": rel["source"], "target": rel["target"]},
+            "role": rel["role"],
+            "locator": locator,
+        }
+        nid = relation_id(rel_name, version)
+        nodes[nid] = {
+            "kind": "RelationKind",
+            "title": rel_name,
+            "digest": _digest(definition),
+            "location": locator,
+            "properties": {
+                "definition@1": definition,
+                "ontology@1": ONTOLOGY,
+                "version@1": version,
+                "endpoint_roles@1": ["source", "target"],
+                "endpoints@1": {"source": rel["source"], "target": rel["target"]},
+                "source_type@1": rel["source"],
+                "target_type@1": rel["target"],
+                "role@1": rel["role"],
+                "locator@1": locator,
+            },
+        }
+        for side in ("source", "target"):
+            eid = f"ontology:{side}:{rel_name}"
+            edges[eid] = {
+                "id": eid,
+                "source": nid,
+                "target": kind_id(rel[side], version),
+                "relation": "depends_on",
+                "property": "definition@1",
+                "context": {},
+                "origin": "extracted",
+                "standing": "accepted",
+                "basis": {
+                    "provider": "vocabulary",
+                    "version": version,
+                    "revision": schema_digest,
+                    "locator": locator,
+                },
+            }
+    return {
+        "ontology": ONTOLOGY,
+        "version": version,
+        "digest": schema_digest,
+        "nodes": {k: nodes[k] for k in sorted(nodes)},
+        "edges": {k: edges[k] for k in sorted(edges)},
+    }
+
+
+def decode(projection: t.Record) -> t.Record:
+    """Reconstruct normalized schema declarations from a reflective registry projection."""
+    check(
+        isinstance(projection, dict)
+        and isinstance(projection.get("ontology"), str)
+        and isinstance(projection.get("version"), str)
+        and isinstance(projection.get("nodes"), dict),
+        "malformed registry projection",
+    )
+    ontology = projection["ontology"]
+    version = projection["version"]
+    parents: dict[str, str | None] = {}
+    relations: dict[str, dict[str, str]] = {}
+    for nid, node in sorted(projection["nodes"].items()):
+        definition = node.get("properties", {}).get("definition@1")
+        check(isinstance(definition, dict), f"{nid}: missing definition@1")
+        category = definition.get("category")
+        if node.get("kind") == "EntityKind":
+            check(category == "kind", f"{nid}: expected kind definition")
+            kind_name = definition["name"]
+            check(
+                nid == kind_id(kind_name, version, ontology)
+                and definition.get("identity") == [ontology, version, "kind", kind_name],
+                f"{nid}: mismatched kind identity",
+            )
+            parents[kind_name] = definition["parent"]
+        elif node.get("kind") == "RelationKind":
+            check(category == "relation", f"{nid}: expected relation definition")
+            rel_name = definition["name"]
+            check(
+                nid == relation_id(rel_name, version, ontology)
+                and definition.get("identity") == [ontology, version, "relation", rel_name]
+                and definition.get("endpoint_roles") == ["source", "target"],
+                f"{nid}: mismatched relation identity or endpoint roles",
+            )
+            endpoints = definition["endpoints"]
+            relations[rel_name] = {
+                "source": endpoints["source"],
+                "target": endpoints["target"],
+                "role": definition["role"],
+            }
+        else:
+            raise ValueError(f"{nid}: unexpected registry node kind {node.get('kind')}")
+    return {
+        "ontology": ontology,
+        "version": version,
+        "parents": {k: parents[k] for k in sorted(parents)},
+        "relations": {k: relations[k] for k in sorted(relations)},
+    }

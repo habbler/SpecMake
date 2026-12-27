@@ -16,18 +16,26 @@ def describe(node: t.Record) -> t.Record:
     item: t.Record = {k: node[k] for k in ("kind", "title", "resolution") if k in node}
     locations = [node.get("location")] + [r.get("selected") for r in node.get("regions", [])]
     item["locations"] = [
-        {k: loc[k] for k in ("path", "line", "start", "end") if k in loc}
+        {k: loc[k] for k in ("path", "line", "start", "end", "pointer") if k in loc}
         for loc in locations
         if loc
     ]
     return item
 
 
+def _nodes(graph: t.Record) -> t.Records:
+    reg = graph.get("registry")
+    if isinstance(reg, dict) and isinstance(reg.get("nodes"), dict):
+        return {**reg["nodes"], **graph["nodes"]}
+    return graph["nodes"]
+
+
 def find(graph: t.Record, words: str, limit: int) -> t.Record:
     check(words and words.strip(), "supply an ID or title fragment")
     term = words.casefold().strip()
+    nodes = _nodes(graph)
     hits = []
-    for key, node in graph["nodes"].items():
+    for key, node in nodes.items():
         fields = [
             ("exact ID", key if key.casefold() == term else ""),
             ("ID", key),
@@ -41,9 +49,7 @@ def find(graph: t.Record, words: str, limit: int) -> t.Record:
                 break
     hits.sort()
     return dict(
-        matches={
-            k: dict(describe(graph["nodes"][k]), matched=field) for _, k, field in hits[:limit]
-        },
+        matches={k: dict(describe(nodes[k]), matched=field) for _, k, field in hits[:limit]},
         omitted=max(0, len(hits) - limit),
         generation=graph["generation"],
         diagnostics=len(graph["diagnostics"]),
@@ -98,7 +104,8 @@ def summarize(
                 }
                 witnesses[eid]["scope"] = e["context"].get("target", "*")
     evidence = graph["brief_evidence"]
-    nodes = {k: describe(graph["nodes"][k]) for k in sorted(visible)}
+    all_graph_nodes = _nodes(graph)
+    nodes = {k: describe(all_graph_nodes[k]) for k in sorted(visible)}
     for k, item in nodes.items():
         req = evidence["requirements"].get(k)
         if req:

@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "fdde89bedd9704be2001e1d1e70fb90c15d9259b3f11bb8607c2ef529230300a",
+    "sha256": "3fc50a94a120e49af954e975c4a44c43de00a8f2831cbe53edf893a2607784ce",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -61,6 +61,7 @@
         "tests/python/test_python_provider.py",
         "tests/python/test_queries.py",
         "tests/python/test_receipts.py",
+        "tests/python/test_reflective_registry.py",
         "tests/python/test_relevance.py",
         "tests/python/test_relevance_adoption.py",
         "tests/python/test_relevance_review.py",
@@ -82,7 +83,7 @@
     }
   },
   "github-pages": {
-    "sha256": "330ae92b0a12303e703754fb98024a8117cf3a929521c913630bf61975e1a05d",
+    "sha256": "9ad04383ad3b55bb0f1693eeb9f171758e6830e6797fab7477667fc37afa6ae9",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -97,7 +98,7 @@
     }
   },
   "status": {
-    "sha256": "41442e354c8a6f08a17995f96f675ca64536595fd181b2263d1eb62956aba881",
+    "sha256": "f8ad47047ee8c61a421d3dc2cd1f76a94289eb64f1aaf84f9f2ec5137819bb9e",
     "target": {
       "format": "development",
       "output": "status.md"
