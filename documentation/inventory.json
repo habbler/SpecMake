@@ -317,6 +317,27 @@
   },
   {
     "depends": [
+      "AC-16",
+      "FM-14"
+    ],
+    "digest": "587f2f783392bfb86cb33fedaddfc6d17c092ec406b5570ca697f32ba9f4df23",
+    "id": "AC-31",
+    "path": "tests/abstract/relevance.md",
+    "title": "Compare a billing brief with known combinations"
+  },
+  {
+    "depends": [
+      "AC-27",
+      "AC-31",
+      "FM-15"
+    ],
+    "digest": "7e2f1b1b31ae6f602b5ca8a38a327df3e160321c0233ba43d4797637887ecd5f",
+    "id": "AC-32",
+    "path": "tests/abstract/relevance.md",
+    "title": "Separate test execution from certification"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -664,6 +685,20 @@
   },
   {
     "depends": [
+      "AC-31",
+      "AC-32",
+      "FM-14",
+      "FM-15",
+      "FR-30",
+      "FR-31"
+    ],
+    "digest": "a79f2b5b10349a92fa089e01b90f7f57c07672672dcebf620046811f93ce79da",
+    "id": "ADR-33",
+    "path": "architecture/decisions/relevance.md",
+    "title": "Share a finite model across briefs, views and focused checks"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],
@@ -950,6 +985,24 @@
   },
   {
     "depends": [
+      "AC-31"
+    ],
+    "digest": "687fc85fd437a6cc021d47208682ded90ea2b14ee61cbd2c59ac7d41ff5c8419",
+    "id": "EX-05",
+    "path": "tests/abstract/relevance-evidence.md",
+    "title": "Accounting cancellation selects two contexts"
+  },
+  {
+    "depends": [
+      "AC-32"
+    ],
+    "digest": "46609d18b0380a69958a1e923027c428b61e2241c6eab7931668a33751a8a800",
+    "id": "EX-06",
+    "path": "tests/abstract/relevance-evidence.md",
+    "title": "Select accounting tests independently of issuing"
+  },
+  {
+    "depends": [
       "FR-03",
       "FR-06"
     ],
@@ -1089,6 +1142,27 @@
     "id": "FM-13",
     "path": "specifications/formal/hook-activation.md",
     "title": "Hook state and transitions"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FR-30"
+    ],
+    "digest": "d1f7f896915605610ed9f978a283ed589050871783cf02c55b5cf86e1314f6db",
+    "id": "FM-14",
+    "path": "specifications/formal/relevance.md",
+    "title": "Applicability lattice"
+  },
+  {
+    "depends": [
+      "FM-10",
+      "FM-14",
+      "FR-31"
+    ],
+    "digest": "851e97cbcb882d1eb3be604c65030b1894abd38d051739887725555d108a507d",
+    "id": "FM-15",
+    "path": "specifications/formal/relevance.md",
+    "title": "Focused execution"
   },
   {
     "depends": [
@@ -1420,6 +1494,29 @@
     "id": "FR-29",
     "path": "specifications/functional/hook-activation.md",
     "title": "Activate and verify the pre-commit hook"
+  },
+  {
+    "depends": [
+      "FR-15",
+      "FR-16",
+      "FR-18",
+      "FR-25"
+    ],
+    "digest": "8458ff5842db21aa7dfcd67f6d35b2f04aa9a0ea648a87f899a304c59f1a31de",
+    "id": "FR-30",
+    "path": "specifications/functional/relevance.md",
+    "title": "Compile the agent's context for a change"
+  },
+  {
+    "depends": [
+      "FR-06",
+      "FR-26",
+      "FR-30"
+    ],
+    "digest": "ebe90d2f1fc46f595fb53ba2a4b8918b3e9ab0d911c0fb046fb8785b8ab9dfdb",
+    "id": "FR-31",
+    "path": "specifications/functional/relevance.md",
+    "title": "Run focused Python checks"
   },
   {
     "depends": [

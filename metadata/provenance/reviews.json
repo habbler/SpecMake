@@ -1,86 +1,94 @@
 {
   "FR-04": {
-    "inputs": "52f0df6668b4d673bc317aba2e9f8ca195a5a95543db2ccc100862c7b05dc8f5",
-    "reason": "The staged consumer check reports missing outputs without making repairs. Existing replacement, stale preview and rollback cases still distinguish safe repairs."
+    "inputs": "8f88c63e563e95f8da782b64cad61e7314533478320c9c5935411bd2e10b85b4",
+    "reason": "The fixture now reconstructs the inputs to repair review. No replacement guard or assertion about failed, obsolete or unnecessary repairs changed."
   },
   "FR-05": {
-    "inputs": "ac6f7d8a96e3a625a9ce07c6fd65a465e04fd0fa5cced07d2a447191804a586a",
-    "reason": "Hook installation uses an exclusive local file outside generated targets. Coverage adds only the hook module and tests. The shared target collision and ownership rules are unchanged."
+    "inputs": "133ec8a5dabd414a3d20fdb08332cc811c6d358cdbceb5abbb3a8b30a4d3892f",
+    "reason": "The recovery fixture restores the complete example set. Target sharing, ownership and collision controls still apply to unchanged target descriptors."
   },
   "FR-06": {
-    "inputs": "eed688d98b5646c7ef911d6c01e70a02fcde66cea118f219d4b8dfdbe6b28460",
-    "reason": "The launcher propagates the check verdict and keeps the unchecked-application diagnostic. Staged report rejection does not replace comparison evidence or imply proof."
+    "inputs": "00e7a84c40e7d393f44c237b057f60a9e6c352c9ac60cf4ac926992276ad5cde",
+    "reason": "The new observations distinguish diagnostic runs from suite certification. Comparison, unknown outcome and independent oracle checks retain the same expected outcomes."
   },
   "FR-07": {
-    "inputs": "f62ff88c3b7530e0a0ce1bb39800df5f0e976bdd1a610afd0d43239e35fce834",
-    "reason": "Git-local activation is independent of historical snapshots. Recovery and merge tests still cover missing caches and unresolved conflicts without requiring a hook in temporary trees."
+    "inputs": "cccab5f695032a1a852fcab3dcc8994ae52d5a9e8c845dfc86a840d2772d7fbf",
+    "reason": "Six bootstrap cases exposed missing hook and example inputs in the copy. The repaired test now compares every declared evidence hash before checking the plan on both sides of cache deletion. All original assertions remain."
   },
   "FR-09": {
-    "inputs": "096c706c23802a37e1f66b7e19f40eb5bd2a48d8477984dbff2ba70a6934d9c2",
-    "reason": "An installed package initialized an empty Git project and committed its reports. Existing manager files and nested non-Git adoption were preserved. Layout and collision checks still apply."
+    "inputs": "60a7256a9e604129e03c4db1fa6e576e55be3d59a4a352406a20b1b624a1f2d3",
+    "reason": "Restoring the billing example to a disposable fixture does not change independent project initialization, path containment or adoption expectations."
   },
   "FR-10": {
-    "inputs": "9af5f69ed983a3ef0a134fb32995cdf34f5b6571d21cf0fc5085035e72553272",
-    "reason": "OBL-19 has unique cases, explicit subjects and no publication binding. The offline tracker logic and publication controls stay unchanged."
+    "inputs": "60d904392ba930f087ad506f07f8275330177d0b248eca8eff9e535121516408",
+    "reason": "OBL-20 and OBL-21 have distinct observed examples and a shared decision. Both resolved offline. Reconciliation identifies them as internal and leaves tracker bindings unchanged."
   },
   "FR-11": {
-    "inputs": "dc89a28e54e4147572019edb3d1746f202f5546246dc3d6311cbf04a735ddf69",
-    "reason": "The reports expose FR-29 as implemented with an open obligation. Activation diagnostics are checkout-local and do not enter the shared status model."
+    "inputs": "bb2db4ab4c033d5691e7140cce84c824baa1022f21d8dca0cd09f80980bd992e",
+    "reason": "The report distinguishes resolved obligations from missing acceptance reviews. The development view still requires current passing evidence and the matching decision for verified status."
   },
   "FR-12": {
-    "inputs": "94185c2f3d87393cfd44201d9b83ce9eb5cce32c872bc7cdf6a3f30ccbb3d8c9",
-    "reason": "Hook status adds a separate local check. It cannot turn stale suite or validator evidence into a pass. Existing receipt and independent review controls remain necessary."
+    "inputs": "2ff75beb58007aad51e2e8094879a7a30504d0e81bbb6f17930de53fa263658f",
+    "reason": "A change to the test fixture invalidated the shared fingerprint. Existing upstream, unknown and receipt cases continue to enforce independent execution and review."
   },
   "FR-13": {
-    "inputs": "b251e922a393e984c1085d1acf70295bef54bd0ba1433039361445c38560d479",
-    "reason": "Hook inspection only warns on build and leaves report conflict handling intact. Installation uses exclusive creation and leaves an existing manager untouched."
+    "inputs": "1f4ef7a174511d7cbd273ec1fb4b09bdd35088f4c42675c1d4b45d66aaa2bed6",
+    "reason": "The edited-report and target controls retain their original expected write sets. Restoring complete inputs removed unrelated drift without relaxing conflict detection."
   },
   "FR-14": {
-    "inputs": "df6a75a5b9ce93e7a2ff2a5a42fd29fd294f214fad2b9285ae73e8dcb57d5df5",
-    "reason": "The new Git launcher is independent of the portable workflow pack. Existing install and sync controls still preserve local agent instructions."
+    "inputs": "44660e5c61924bc2dddbf642a181685dd2f2dcdcf6d4bb071dfe6f53df82e035",
+    "reason": "The hook is copied as evidence, without Git activation in the fixture. The portable workflow installation and synchronization contract remains independent."
   },
   "FR-15": {
-    "inputs": "76b25c2bd8b11f5e282767fe0bf2d8dc44b3e0ac03a2757ecb6f06322c4cb0e1",
-    "reason": "Hook declarations and tests use existing Function and Test kinds and the accepted Python relation profile. No vocabulary changes were needed."
+    "inputs": "d0195e0500e6fe9825643525391345f013867c20d11781b0340a8e6fd18fadf6",
+    "reason": "EX-05 and EX-06 use the existing Example kind. The vocabulary and invalid-profile controls are unchanged."
   },
   "FR-16": {
-    "inputs": "216f01dbd1cae098775cb0e112720d669b6c5bb24b40f267d2e17250767ae5ae",
-    "reason": "Seven implementation edges and five verifies edges are separate authored assertions. They preserve target, property, direction and standing of all existing links."
+    "inputs": "f20c985c78eac8ee1a1e762be766c0cbe94da347d5e97196a7c3175637238f75",
+    "reason": "The two new example dependencies retain consumer-to-prerequisite direction. No accepted assertion, scope or standing was changed."
   },
   "FR-17": {
-    "inputs": "2ce7e4530cc81e1becc3f8779befc05890e6f12dda270a8d773283f301645b7d",
-    "reason": "The CLI entry point and new hooks resolve by exact declaration context. Ambiguous and multi-region identity controls remain in force."
+    "inputs": "521fc0c5ad7a2b40de6aa7f868208cc89c08e17ae30d75d5cf6f6a8b35d790a0",
+    "reason": "Adding an assertion moved the recovery declaration. Its stable anchor still resolves. Existing ambiguity and relocation cases retain the intended boundary."
   },
   "FR-18": {
-    "inputs": "14f6ff38da5879f144d284766fab3974fa5bbacf2913967571f59e6fb8767b44",
-    "reason": "FR-29 impact includes FM-13, AC-30, ADR-32 and OBL-19. Existing scoped query witnesses and historical edge controls still cover unrelated paths."
+    "inputs": "fc72be5cecbe8dd3adb208d404b90088c075ac83f046ce0d0009a5c1ac99a90b",
+    "reason": "The added example-to-case traces are ordinary dependencies. Scope filters, witness ordering and historical edge behavior remain covered by the same cases."
   },
   "FR-19": {
-    "inputs": "304ae8c31941f2b1704e1a754450be5caa26a5bfcf94f969d065920f2b489d5f",
-    "reason": "Activation is inspected in the current Git root and is not a cached property read. Branch changes, absent members and equal-value reads retain their previous semantics."
+    "inputs": "ea24bf2365fcc7245421ee17c2514eba7754c0e23b84036e7c2dc49a8cae3266",
+    "reason": "Comparing declared inputs in the recovery test does not alter property selection. Branch, absence, location and membership expectations are unchanged."
   },
   "FR-20": {
-    "inputs": "cdee453c4853e0b1696ec0ff98192f08b5c3023986fd75b1dd85e342f4810598",
-    "reason": "The staged consumer snapshot rebuilds in a disposable directory. Existing incremental equivalence and conflict cases still exercise persistent index reuse."
+    "inputs": "eb4fe84276c32de19a15544ae133e0fa8b6dc09f9b78eda1126a234f5220af75",
+    "reason": "The new recovery copy starts with complete source inputs and no disposable cache. The existing warm and cold projections remain independently compared."
   },
   "FR-21": {
-    "inputs": "1c2acfaf0dcb6c35792a9a171d1f93a7aa13db36e0f4b4bbcb9f701f8ce79353",
-    "reason": "Six new module functions have resolved static declarations. Discovery and inventory do not execute the hook. Scope and sentinel controls remain applicable."
+    "inputs": "9001b1d377b6b933375482f91d8436fb33655fd4328b14c79dc89d3e2af32b0b",
+    "reason": "The modified test declaration is still discovered statically. No extraction logic changed and the import sentinel and scope controls remain independent."
   },
   "FR-23": {
-    "inputs": "2711c0ee2eeea084bf54ad78e174714389661e00681bda0bc76fe6d4ad922342",
-    "reason": "Local hook state does not bypass claim support, change the runtime basis or renew a review. The equality and unsupported-premise controls still distinguish retain from recheck."
+    "inputs": "2070b62587cad7a01951411f13fef3478d59361820d61c2dab18d0cf4a6c2049",
+    "reason": "The fixture failure distinguished stale inputs from changed semantics. No receipt retention, premise or independent approval rule changed."
   },
   "FR-24": {
-    "inputs": "16278db2415c8a67b62bbde62465509a29567ebf15e42b8f3db06db6e7fbddf0",
-    "reason": "Hook installation is separate from controlled repair. Protected destinations, intervening edits and obsolete approval cases remain covered by the existing independent controller."
+    "inputs": "805b1e1152b6de26d3e73e2c85f8a9446509d235b100e1092b4b7f2e983cd2c2",
+    "reason": "The fixture correction is confined to recovery tests. Protected output, obsolete preview and rollback expectations in controlled repair remain intact."
   },
   "FR-25": {
-    "inputs": "ca118d011d3809380991456db4c6cbaadde2de936916be88965e85a658c74b89",
-    "reason": "The new commands are separate from graph find and brief. Existing scoped evidence and read-only revision controls still govern exploration."
+    "inputs": "720f48cb9acbbf27ef18602233a399e66350766839d3bd7c7f1bf41e5c505b8d",
+    "reason": "Acceptance observations are indexed artifacts. Existing read-only exploration and scoped evidence checks still exercise the same paths and revision rules."
   },
   "FR-26": {
-    "inputs": "4e7d86dc416f36853994b15373c4b3d0a7454bf0255f88a65ab52eaf2f87f9e0",
-    "reason": "The direct binding audit covers six new hook functions and the existing CLI entry point. Five new test declarations have direct reviewed links. The core oracle and repair boundaries are unchanged."
+    "inputs": "4e874807fac4f03897d3dfd270c0275a39902e2576ca15497bc5b5b371d250da",
+    "reason": "The recovery control still maps to FR-07 and now verifies evidence parity. Direct function and test inventories, the core comparison and isolated repair checks remain independent."
+  },
+  "FR-30": {
+    "inputs": "c201d6cbaae3b4436602e034775d194eb4d71d38e4aa5c29547e78be7bf610ef",
+    "reason": "AC-31 and EX-05 establish the two-row cancellation scope, inherited and partial clauses, preserved pairings, separate prerequisite status and visible unknowns. Inspected both diagrams and implementation locations. Invalid selectors and cycles are rejected. Coverage is limited to declared contexts."
+  },
+  "FR-31": {
+    "inputs": "97cb27357f2d6884244af42924ca80b8ae3f442db1886d46015064afbc1fed6c",
+    "reason": "AC-32 and EX-06 distinguish three selected checks from five discovered tests. The unrelated issuing fault fails on explicit selection. Missing or ineligible links trigger fallback. Static listing avoids imports, empty runs fail and focused runs preserve the suite receipt."
   }
 }

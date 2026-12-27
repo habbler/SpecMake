@@ -39,3 +39,5 @@ jobs:
         run: |
           python3 -m unittest discover -s tests/python -p test_change_gate.py -v
           python3 -m unittest discover -s tests/python -p test_hook_activation.py -v
+      - name: Run relevance and test selection controls
+        run: python3 implementations/python/specmake.py test FR-30 FR-31

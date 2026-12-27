@@ -1,0 +1,16 @@
+{
+  "title":"Select change context from the project's applicability model",
+  "kind":"development",
+  "question":"Can an agent identify applicable requirements, specifications, evidence and system boundaries without treating dataflow as inheritance?",
+  "links":{"requirement":["FR-30"],"contract":["FM-14"],"acceptance":["AC-31"]},
+  "cases":{"scope-pairs":"Keep distinct work combinations correlated.","scope-unknown":"Expose unclassified artifacts and partial matches.","scope-views":"Render block and process views from the same model."},
+  "targets":["python"],"escalate":false,
+  "resolution": {
+    "OBL-20": "09e5b71c58e1ade2f0052ab46061a027fddefc2daffb788cef0126ba0b079cf2",
+    "AC-31": "44cae9aba9c834c0520d73093723e37e97758a0e2b92ee7a10a67b4bcadd7d2e",
+    "ADR-33": "246cea267093b927d19a478ae2f04e59f129072fe829bec7db04b98967080fa1",
+    "EX-05": "32c2338ba36dd3410314014a602218defcecc1db64a0df256940d8d4eb0a040f",
+    "FM-14": "cd3a47a0e4f7731e1e492a0961bc92cbd47a2c7fbc934c9fa9263c801cef320b",
+    "FR-30": "1ca5123e69f66edcc87befa70490335bf5eb3c11934b0aa5f8b52cc8a4d5f9b5"
+  }
+}

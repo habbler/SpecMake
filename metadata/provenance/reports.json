@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "ed24aea8361e2114d0bfd75ad96f0fa9c47fa5bd01f6067fb3e7c2b8ba82a57f",
+    "sha256": "89be5131d1f7209f70378df544026bdc550641748afe76a5ace460064fcaa172",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "coverage": {
-    "sha256": "2c2b5348ca5d0a65055ccd96bf19a5675309a23571fe62e1116b0fe27513c2dc",
+    "sha256": "95aba5aaac190604d22b1d93dfcbc542a258e76a1f1075c78dee12c58583797a",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -19,6 +19,7 @@
         "implementations/python/controlled.py",
         "implementations/python/development.py",
         "implementations/python/explorer.py",
+        "implementations/python/focused.py",
         "implementations/python/function_coverage.py",
         "implementations/python/github_issues.py",
         "implementations/python/handbook.py",
@@ -35,6 +36,7 @@
         "implementations/python/receipts.py",
         "implementations/python/records.py",
         "implementations/python/regions.py",
+        "implementations/python/relevance.py",
         "implementations/python/repair.py",
         "implementations/python/revalidation.py",
         "implementations/python/revisions.py",
@@ -57,6 +59,7 @@
         "tests/python/test_python_provider.py",
         "tests/python/test_queries.py",
         "tests/python/test_receipts.py",
+        "tests/python/test_relevance.py",
         "tests/python/test_revalidation.py",
         "tests/python/test_selfhost.py",
         "tests/python/test_semantic.py",
@@ -75,7 +78,7 @@
     }
   },
   "github-pages": {
-    "sha256": "086c25322e47086842ec69e2d0ccecbd9dd578ab3072e69b5ed48cc5e3ba6f16",
+    "sha256": "019bafb744b472b253b86032d3120d26078c1d2c98b0467c4399f73eb58f96f2",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -83,14 +86,14 @@
     }
   },
   "inventory": {
-    "sha256": "0b55cd55f51f7474843acd731bb15c52944213033e78ce830996d9e63632aaa1",
+    "sha256": "193a3f2652288fa125c629d29681ca4944ae10e05a432770c5a207d5fa2b4297",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "2d2461e307175b769126094d37d3a3dcc554332a129c9c209a791594e7cafffd",
+    "sha256": "09765297985a1c59429dbd589beca86d87d603f2fd82762bde608ff20ad55956",
     "target": {
       "format": "development",
       "output": "status.md"

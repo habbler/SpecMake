@@ -1,0 +1,22 @@
+{
+  "requirement": {"FR-01":null,"FR-02":"FR-01","FR-03":"FR-01"},
+  "component": {"Billing":null,"Gateway":"Billing","Accounting":"Billing","Ledger":"Accounting","Journal":"Accounting"},
+  "process": {"Invoice":null,"Issue":"Invoice","Cancel":"Invoice","Validate":"Cancel","Reverse":"Cancel","Record":"Cancel","Reject":"Cancel"},
+  "contexts": {
+    "issue":{"requirement":"FR-03","component":"Gateway","process":"Issue"},
+    "check":{"requirement":"FR-02","component":"Gateway","process":"Validate"},
+    "reject":{"requirement":"FR-02","component":"Gateway","process":"Reject"},
+    "post":{"requirement":"FR-02","component":"Ledger","process":"Reverse"},
+    "record":{"requirement":"FR-02","component":"Journal","process":"Record"}
+  },
+  "flows": [
+    ["Gateway","Ledger","HTTPS POST","ReversalRequest"],
+    ["Ledger","Gateway","HTTPS response","PostingReceipt"],
+    ["Ledger","Journal","Event bus","ReversalPosted"]
+  ],
+  "steps": [
+    ["Validate","Reverse","Valid"],
+    ["Validate","Reject","Duplicate"],
+    ["Reverse","Record","Posted"]
+  ]
+}

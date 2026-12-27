@@ -1,0 +1,7 @@
+[project]
+name = "Billing example"
+schema = 1
+workspace = "."
+
+[sources]
+sections = ["specifications/*.md"]

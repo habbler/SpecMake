@@ -74,7 +74,9 @@ def audit(root: t.Path, graph: t.Record) -> t.Record:
     )
 
 
-def test_inventory(root: t.Path, graph: t.Record) -> t.Records:
+def test_inventory(
+    root: t.Path, graph: t.Record, *, all_artifacts: bool = False
+) -> t.Records:
     """Match accepted checks to exact unittest declarations without importing test code."""
     tests: t.Records = {}
     starts: dict[tuple[str, int], str] = {}
@@ -108,9 +110,9 @@ def test_inventory(root: t.Path, graph: t.Record) -> t.Records:
             continue
         node = graph["nodes"].get(edge["source"], {})
         dest = edge["target"]
-        if not node and dest.startswith("FR-"):
+        if not node and (all_artifacts or dest.startswith("FR-")):
             raise ValueError(f"{edge['id']}: missing verification source")
-        if node.get("kind") != "Test" or not dest.startswith("FR-"):
+        if node.get("kind") != "Test" or not (all_artifacts or dest.startswith("FR-")):
             continue
         declarations = [
             r["selected"] for r in node.get("regions", []) if r["role"] == "declaration"
@@ -118,7 +120,8 @@ def test_inventory(root: t.Path, graph: t.Record) -> t.Records:
         if (
             node.get("resolution") != "resolved"
             or len(declarations) != 1
-            or graph["nodes"].get(dest, {}).get("kind") != "Requirement"
+            or dest not in graph["nodes"]
+            or (dest.startswith("FR-") and graph["nodes"][dest]["kind"] != "Requirement")
         ):
             raise ValueError(f"{edge['id']}: unresolved test or requirement")
         span = declarations[0]

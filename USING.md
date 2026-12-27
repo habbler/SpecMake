@@ -13,6 +13,10 @@ Debit and credit totals must match exactly.
 
 Run `specmake plan`, inspect the destinations, then run `specmake build` and `specmake check`. Commit the configuration and specmake-data directory. Its SQLite cache is ignored. A clean checkout can rebuild the cache. To add implementation links, follow the next section.
 
+## Test one change
+
+See [change context and focused tests](documentation/relevance.md) for scope files, verification links and fallback behavior. Preview with `specmake test FR-01 --list` or `specmake test --change change.json --list`. Remove `--list` only in a trusted checkout.
+
 ## Git hooks
 
 At a Git root, `specmake init` and `init --existing` install an executable local pre-commit launcher in an unused default hook slot. Projects outside Git continue to work. A clone needs its own setup. Use the same SpecMake environment for installation and checks.

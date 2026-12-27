@@ -281,6 +281,13 @@ def main() -> int:
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
+    tests = commands.add_parser("test", help="preview or run focused Python tests")
+    tests.add_argument("subjects", nargs="*", metavar="ID")
+    tests.add_argument("--change", metavar="SCOPE")
+    tests.add_argument("--list", action="store_true", help="select without importing tests")
+    relevance_cmd = commands.add_parser("relevance", help="compile scoped context and diagrams")
+    relevance_cmd.add_argument("change", help="project-relative change scope JSON")
+    relevance_cmd.add_argument("--json", action="store_true")
     graph_parser = commands.add_parser("graph", help="inspect the semantic projection")
     graph_parser.add_argument("action", choices=("schema","snapshot","impact","explain","show","pairs","changes","explore","gaps","assess","why","reads","python","find","brief"))
     graph_parser.add_argument("key", nargs="?")
@@ -332,6 +339,18 @@ def main() -> int:
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "test":
+            if __package__:
+                from . import focused
+            else:
+                import focused
+            return focused.run(root, index, args)
+        if args.command == "relevance":
+            if __package__:
+                from . import relevance
+            else:
+                import relevance
+            return relevance.run(root, index, args)
         if args.command == "compare":
             return verification.comparison.compare(root, index, args.validator, args.replay)
         if args.command == "repair":
