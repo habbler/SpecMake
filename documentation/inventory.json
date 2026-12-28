@@ -935,7 +935,7 @@
       "ADR-36",
       "FM-28"
     ],
-    "digest": "82e963a0c0322a2bf19e081450db21aed910b8441db77ade766485aebe2f2d47",
+    "digest": "2100c89b9acc3622f56d5651fae047794fdeaf404ef46dc25d1f8ce85ec67acf",
     "id": "ADR-43",
     "path": "architecture/assessment.md",
     "title": "Freeze the question inventory and compare Git snapshots"

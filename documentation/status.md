@@ -1,8 +1,8 @@
 # SpecMake development status
 
-44 requirements · 3 implemented, 6 in progress, 35 verified
+44 requirements · 2 implemented, 6 in progress, 36 verified
 
-7 open · 0 blocked · 0 stale · 28 resolved obligations
+6 open · 0 blocked · 0 stale · 29 resolved obligations
 
 Test record passed · 224 passing tests on current inputs
 
@@ -25,7 +25,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | R4 · Declarative rules | complete | 2/2 | Meet [AC-42](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns. | OBL-31 [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R5 · Ontology learning | complete | 2/2 | Meet [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Propose and revise knowledge using independent evidence. | OBL-32 [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R6 · Ontology composition | complete | 2/2 | Meet [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compose versioned ontologies with explicit scoped mappings. | OBL-33 [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
-| R7 · Independent self-description | planned | 0/2 | Meet [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compare scoped competency answers and protect independent admission. | OBL-34 [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
+| R7 · Independent self-description | complete | 2/2 | Meet [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compare scoped competency answers and protect independent admission. | OBL-34 [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | Bootstrap and adoption | complete | 3/3 | Rebuild reports and inspect independent projects, decisions and status. | [FR-09](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-10](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-11](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
 | 0.4 · Reusable agent-assisted development | complete | 3/3 | Check affected inputs, protect authored work and install portable skills. | [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-13](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-14](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
 | M0 · Design review | complete | 1/1 | Record a disposition for every disputed decision and accept the minimum M1 scope. | OBL-10 |
@@ -97,7 +97,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Evaluate declared inference and constraint rules | verified | Evaluate finite scoped rules with witnesses and explicit unknowns. | OBL-31 |
 | [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Learn and revise ontology knowledge from evidence | verified | Propose and revise knowledge using independent evidence. | OBL-32 |
 | [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Compose independently versioned ontologies | verified | Compose versioned ontologies with explicit scoped mappings. | OBL-33 |
-| [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Validate self-description and kernel evolution independently | implemented | Compare scoped competency answers and protect independent admission. | OBL-34 |
+| [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Validate self-description and kernel evolution independently | verified | Compare scoped competency answers and protect independent admission. | OBL-34 |
 
 ## Outstanding work
 
@@ -109,7 +109,6 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [OBL-17](https://github.com/habbler/SpecMake/issues/11) | Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests | open | — | [#11](https://github.com/habbler/SpecMake/issues/11) |
 | OBL-18 | Enforce traceability before committing engine changes | open | — | internal |
 | OBL-19 | Detect inactive Git enforcement and preserve existing hooks | open | — | internal |
-| OBL-34 | Independent self-description | open | — | internal |
 
 ## Resolved work
 
@@ -142,6 +141,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | OBL-31 | Declarative rules | resolved | — | internal |
 | OBL-32 | Ontology learning | resolved | — | internal |
 | OBL-33 | Ontology composition | resolved | — | internal |
+| OBL-34 | Independent self-description | resolved | — | internal |
 | [OBL-35](https://github.com/habbler/SpecMake/issues/14) | Scope contract reviews to declared evidence | resolved | — | [#14](https://github.com/habbler/SpecMake/issues/14) |
 
 ## Decisions needed
@@ -197,7 +197,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-42](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_cli_isolation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_completeness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_fixed_point](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_invalid_rules](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_mandatory_validator](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_separate_support](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_strata](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_uncertain_solver](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) |
 | [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_history](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_independent_decision](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_invalid_isolation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_no_self_approval](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_other_candidates](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_owner_omission](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_uncommitted_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_unresolved](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) |
 | [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_ambiguity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_cli](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_identity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_imports](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_invalidation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_other_domain](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_scoped_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_types](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) |
-| [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | — | [test_false_support](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_invalid_cli](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_inventory](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_permissions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_protected](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_reviewed_change](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_untrusted_kernel](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) |
+| [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_false_support](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_invalid_cli](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_inventory](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_permissions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_protected](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_reviewed_change](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_untrusted_kernel](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) |
 
 ## Delivered changes
 
