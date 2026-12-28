@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design decisions · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="#group-ADR" aria-current="page">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-ADR"><h2>Design decisions</h2>
+<article id="ADR-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/authority.md">Source ↗</a><a class="id" href="#ADR-01">ADR-01</a><h3>Git owns accepted state</h3>
+<p>A database-first design makes joins easy but requires reliable two-way import, merge and export for ordinary editors. File-only scans avoid cache management but repeatedly parse large trees. Use Git for revisions and a disposable SQLite read model per worktree. The working tree is a proposed revision. No auto-commit on generation.</p>
+<p>Store semantic links and receipts in small mergeable sidecars or explicit inline annotations. Choose one owner per fact. A receipt records output digest, rule, input projections and their observed values, avoiding self-referential commit hashes. A Git blob ID may locate historical text but a shallow checkout must still work. Keep reviewed model outputs because regeneration can be expensive or unavailable. Omit reproducible disposable binaries. Back up referenced external artifacts separately if later introduced.</p>
+<p>On merge, resolve conflicting identities and ownership before regenerating derived views. Never union competing passing receipts without checking their subjects. Recompute affected claims against the merged tree. A missing model prevents regeneration but need not invalidate an independent proof.</p>
+<div class="links">Depends on <a href="fr.html#FR-07">FR-07</a></div>
+<div class="links">Used by <a href="#ADR-05">ADR-05</a> <a href="#ADR-06">ADR-06</a> <a href="arch.html#ARCH-06">ARCH-06</a> <a href="inv.html#INV-05">INV-05</a> <a href="sk.html#SK-04">SK-04</a> <a href="sk.html#SK-09">SK-09</a></div>
+</article>
+<article id="ADR-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/authority.md">Source ↗</a><a class="id" href="#ADR-02">ADR-02</a><h3>Keep the bootstrap replaceable</h3>
+<p>Start with Python standard library and SQLite for indexing and two deterministic reports. This choice does not bind future target languages. Compare Shake&#x27;s typed queries, Salsa&#x27;s early cutoff and PIE&#x27;s persistent scheduling against the acceptance suite before choosing an engine. Evaluate Datalog for collection dependencies, restricted Shen for contracts and an SMT solver for selected obligations. None is a required runtime dependency today.</p>
+<p>A one-way derivation is appropriate for generated reports. Legacy implementations may contain undocumented rules. Import these as proposed specifications with provenance and human review before treating them as authoritative. Explore bidirectional model repair for such projects.</p>
+<div class="links">Depends on <a href="br.html#BR-04">BR-04</a></div>
+<div class="links">Used by <a href="#ADR-11">ADR-11</a> <a href="#ADR-30">ADR-30</a> <a href="nfr.html#NFR-05">NFR-05</a></div>
+</article>
+<article id="ADR-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/authority.md">Source ↗</a><a class="id" href="#ADR-03">ADR-03</a><h3>Project boundary</h3>
+<p>The CLI reads schema 1 from the selected root. A project declares its source globs, stable whole-file IDs, optional skill contracts and output workspace. Keep repository-specific rules in the consumer. Use an isolated specmake-data folder on adoption to avoid naming collisions. SpecMake itself retains its original layout by selecting the root as its workspace. Separate the installed package version from the project schema. Pin consumers to an exact Git revision for reproducible experiments.</p>
+<p>The generic reports cover Markdown sections and explicitly mapped UTF-8 files. The bundled HTML handbook describes SpecMake. Consumer projects can supply their own Pages template and optional example while sharing the index, renderer and verification logic. Language-specific analysis, inferred contracts, automated target creation and model-driven repair remain future work.</p>
+<div class="links">Depends on <a href="fr.html#FR-09">FR-09</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-10">ARCH-10</a></div>
+</article>
+<article id="ADR-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/authority.md">Source ↗</a><a class="id" href="#ADR-04">ADR-04</a><h3>Separate engineering state from tracker state</h3>
+<p>One obligation represents a common resolution for one or more cases. Stable case keys avoid accidental reuse. Each obligation has typed artifact links, optional targets, blockers and an escalation flag. An open group lacks evidence. A blocked group waits for prerequisites. A resolved group has a reviewed receipt matching the definition and selected artifact digests. A stale group has a receipt that no longer matches. Blocked takes precedence. Receipt freshness says nothing about the soundness of the human decision.</p>
+<p>Keep the obligation and accepted evidence in Git. Associate issue numbers through an optional mapping scoped to a repository. SQLite stores disposable details. Live reconciliation reads a snapshot and never edits accepted state. A marker identifies a potential match even after a title edit. A second issue carrying the same marker requires investigation. Closing a discussion cannot silently settle an unanswered policy question.</p>
+<p>For example, the Brownfield fixture groups six differences into balance, type and emptiness questions. A project with ten thousand stale checks should generally recompute them internally and expose only questions that actually need intervention.</p>
+<div class="links">Depends on <a href="fr.html#FR-10">FR-10</a></div>
+<div class="links">Used by <a href="ac.html#AC-08">AC-08</a> <a href="sk.html#SK-11">SK-11</a> <a href="sk.html#SK-12">SK-12</a> <a href="sk.html#SK-13">SK-13</a> <a href="sk.html#SK-14">SK-14</a> <a href="sk.html#SK-15">SK-15</a></div>
+</article>
+<article id="ADR-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-05">ADR-05</a><h3>External semantic links</h3>
+<p>Proposed. Brownfield cannot require changes to vendor files.</p>
+<p>Decision under review. Keep cross-file claims in versioned sidecars and recognize native identifiers.</p>
+<p>Alternative and cost. Mandatory annotations simplify locality but edit every foreign source.</p>
+<p>Reconsideration. Use native references where a compiler already maintains them. Revisit if most bindings duplicate compiler IDs.</p>
+<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="fr.html#FR-17">FR-17</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-06">ARCH-06</a></div>
+</article>
+<article id="ADR-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-06">ADR-06</a><h3>Rebuildable storage</h3>
+<p>Proposed. A clone must reproduce a review without sharing a database.</p>
+<p>Decision under review. Rebuild local SQLite from Git and declared providers. Store accepted decisions separately.</p>
+<p>Alternative and cost. A committed database simplifies startup but obscures merge conflicts and couples schema upgrades.</p>
+<p>Reconsideration. Revisit partial or remote caches when measured rebuild costs exceed an agreed budget.</p>
+<div class="links">Depends on <a href="#ADR-01">ADR-01</a> <a href="fr.html#FR-07">FR-07</a> <a href="nfr.html#NFR-01">NFR-01</a></div>
+<div class="links">Used by <a href="#ADR-23">ADR-23</a> <a href="arch.html#ARCH-06">ARCH-06</a></div>
+</article>
+<article id="ADR-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-07">ADR-07</a><h3>Versioned vocabulary</h3>
+<p>Proposed. A project may add a currency constraint.</p>
+<p>Decision under review. Declare kinds and signatures in a project profile and check extension compatibility.</p>
+<p>Alternative and cost. An enum in core is simpler for a fixed vocabulary but forces releases for domain additions.</p>
+<p>Reconsideration. Keep the initial vocabulary small. Revisit inheritance if two independent domains need incompatible meanings.</p>
+<div class="links">Depends on <a href="fr.html#FR-15">FR-15</a> <a href="nfr.html#NFR-05">NFR-05</a></div>
+<div class="links">Used by <a href="#ADR-17">ADR-17</a> <a href="arch.html#ARCH-06">ARCH-06</a></div>
+</article>
+<article id="ADR-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-08">ADR-08</a><h3>Logical identity before location</h3>
+<p>Proposed. Moving code changes paths, lines and sometimes scope.</p>
+<p>Decision under review. Resolve explicit IDs and external anchors against each revision. Retain relocation evidence.</p>
+<p>Alternative and cost. Path and line alone are cheap but can silently select a sibling after insertion.</p>
+<p>Reconsideration. A generated immutable file can use a content address. Revisit after measuring ambiguous moves.</p>
+<div class="links">Depends on <a href="arch.html#ARCH-04">ARCH-04</a> <a href="fr.html#FR-17">FR-17</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-07">ARCH-07</a></div>
+</article>
+<article id="ADR-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-09">ADR-09</a><h3>Observe properties selectively</h3>
+<p>Proposed. A caller may read only a signature.</p>
+<p>Decision under review. Declare a selector and its version on precise reads. Use whole-artifact reads otherwise.</p>
+<p>Alternative and cost. Whole-file hashes are simpler and safer when extractors cannot establish completeness.</p>
+<p>Reconsideration. Use the coarse path when selectivity saves little work or a property cannot be justified.</p>
+<div class="links">Depends on <a href="fr.html#FR-03">FR-03</a> <a href="fr.html#FR-19">FR-19</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-08">ARCH-08</a></div>
+</article>
+<article id="ADR-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-10">ADR-10</a><h3>Track origin independently of approval</h3>
+<p>Proposed. An inferred call may be accepted later.</p>
+<p>Decision under review. Retain origin and basis when a decision changes its standing.</p>
+<p>Alternative and cost. A single trusted flag loses the distinction between observation and approval.</p>
+<p>Reconsideration. Revisit record size if fine-grained provider provenance dominates the index. Never discard the reproducible basis.</p>
+<div class="links">Depends on <a href="fr.html#FR-16">FR-16</a> <a href="fr.html#FR-21">FR-21</a></div>
+<div class="links">Used by <a href="#ADR-17">ADR-17</a> <a href="arch.html#ARCH-07">ARCH-07</a></div>
+</article>
+<article id="ADR-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-11">ADR-11</a><h3>Isolate extractors</h3>
+<p>Proposed. Projects do not share a programming language.</p>
+<p>Decision under review. Require a common fact interface with declared limits. Start with a Python syntax adapter.</p>
+<p>Alternative and cost. Embedding one parser in the kernel reduces setup for single-language trees but constrains extension.</p>
+<p>Reconsideration. Revisit process isolation for trusted compilers when measured overhead warrants it.</p>
+<div class="links">Depends on <a href="#ADR-02">ADR-02</a> <a href="fr.html#FR-21">FR-21</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-07">ARCH-07</a></div>
+</article>
+<article id="ADR-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-12">ADR-12</a><h3>Conservative uncertainty</h3>
+<p>Proposed. An incomplete graph can make a needed check disappear.</p>
+<p>Decision under review. Fall back to wider checks or defer the decision. Include the missing scope in the explanation.</p>
+<p>Alternative and cost. Assuming no dependents is fast but unsafe when a provider fails.</p>
+<p>Reconsideration. Permit a narrower fallback only after its coverage boundary has independent evidence.</p>
+<div class="links">Depends on <a href="fr.html#FR-20">FR-20</a> <a href="fr.html#FR-23">FR-23</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-08">ARCH-08</a></div>
+</article>
+<article id="ADR-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-13">ADR-13</a><h3>Preserve independent review</h3>
+<p>Proposed. The current 0.5 gate separates test runs from contract review.</p>
+<p>Decision under review. Preserve that gate for property-level claims and expose the exact reviewed premises.</p>
+<p>Alternative and cost. A new pass alone can restore an obsolete oracle. Reviewing every display change adds noise.</p>
+<p>Reconsideration. Narrow review scope if a presentation-only projection can be demonstrated independent of semantics.</p>
+<div class="links">Depends on <a href="fr.html#FR-12">FR-12</a> <a href="fr.html#FR-23">FR-23</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-09">ARCH-09</a></div>
+</article>
+<article id="ADR-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-14">ADR-14</a><h3>Reuse through adapters</h3>
+<p>Proposed. The ledger study found reusable capabilities and differences between cold and incremental results.</p>
+<p>Decision under review. Evaluate SpecD as an optional fact provider, StrictDoc as a staged export and Drasil as an optional model or generator. Pin each evaluated version.</p>
+<p>Alternative and cost. Directly adopting a tool&#x27;s database as authority simplifies integration but ties reconstruction to that provider.</p>
+<p>Reconsideration. Prefer a tool alone for a documentation-only project. Revisit integration after measuring accuracy, maintenance and setup.</p>
+<div class="links">Depends on <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-21">FR-21</a> <a href="fr.html#FR-22">FR-22</a></div>
+<div class="links">Used by <a href="#ADR-20">ADR-20</a> <a href="arch.html#ARCH-07">ARCH-07</a></div>
+</article>
+<article id="ADR-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-15">ADR-15</a><h3>Executable contracts where appropriate</h3>
+<p>Proposed. Some predicates can be executed in their natural language.</p>
+<p>Decision under review. Allow one artifact to serve as formal specification and implementation. Require independent examples and distinguish roles.</p>
+<p>Alternative and cost. Always translating adds another possible semantic mismatch. Reusing the predicate as its own oracle is circular.</p>
+<p>Reconsideration. Separate a reference model when performance or effects require a different implementation.</p>
+<div class="links">Depends on <a href="fr.html#FR-06">FR-06</a> <a href="fr.html#FR-23">FR-23</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-09">ARCH-09</a></div>
+</article>
+<article id="ADR-16"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-index.md">Source ↗</a><a class="id" href="#ADR-16">ADR-16</a><h3>Select targets by semantics</h3>
+<p>Proposed. A project may need a handbook and a proof but only one executable.</p>
+<p>Decision under review. Select the best representation per subsystem and define shared observable contracts. No universal backend or mandatory implementation language.</p>
+<p>Alternative and cost. A common intermediate program can reduce duplication in multi-platform products but may erase domain-specific guarantees.</p>
+<p>Reconsideration. Revisit a shared backend when several real targets share algorithms and their deployment requirements justify translation.</p>
+<div class="links">Depends on <a href="br.html#BR-02">BR-02</a> <a href="fr.html#FR-05">FR-05</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-09">ARCH-09</a></div>
+</article>
+<article id="ADR-17"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-17">ADR-17</a><h3>M0 disposition and release boundary</h3>
+<p>Proceed with an additive index. The AC-23 review compared the 98 proposal records with the earlier 0.5 baseline. All fifteen questions reach acceptance work. All thirteen invariants have distinguishing cases in AC-13 through AC-22. Deleting the incoming edges of a changed producer violates INV-01 even if every node survived. Conversely, equal signatures cannot justify skipping an equality test. A duplicate quotation blocks automatic relocation. A fresh test result cannot resolve the disagreement in EX-01.</p>
+<p>Adopt ADR-05 through ADR-10 for an external, versioned vocabulary with explicit standing. Accept ADR-11 through ADR-13 with conservative queries and independent existing verification. Accept ADR-14 as a comparison policy only. The SpecD experiment rules out relying on its tested incremental results for omissions. Use ADR-15 and ADR-16 to permit native specifications and specialized adapters. Defer a general inference language, a common backend and automatic semantic equivalence. No requirement to generate another programming language follows from this decision.</p>
+<p>M1 accepts a rooted, single-parent kind hierarchy and named relation signatures. A currency constraint needs one parent. Independent concerns can be expressed by separate links. Reject collisions and multiple inheritance until a use case defines conflict resolution. A failed candidate must leave the last usable graph intact. Subsequent milestones can expose advisory results while the conservative 0.5 dependency graph remains authoritative for validation. Revisit this boundary only with differential tests and reviewed evidence of complete reads.</p>
+<div class="links">Depends on <a href="ac.html#AC-23">AC-23</a> <a href="#ADR-07">ADR-07</a> <a href="#ADR-10">ADR-10</a> <a href="ont.html#ONT-01">ONT-01</a> <a href="ont.html#ONT-02">ONT-02</a></div>
+<div class="links">Used by <a href="#ADR-36">ADR-36</a></div>
+</article>
+<article id="ADR-18"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-18">ADR-18</a><h3>Compatibility of typed links</h3>
+<p>A generic dependency survives every import, even alongside several more precise edges. An inferred call has no automatic authority to relax it. A future retirement requires a reviewed, versioned mapping of every prior observation, independent comparison of impact in both directions and a reversible migration. Until that is available there is no automatic retirement. This trades unnecessary checks for preserving existing obligations across upgrades.</p>
+<div class="links">Depends on <a href="ac.html#AC-14">AC-14</a> <a href="arch.html#ARCH-10">ARCH-10</a></div>
+</article>
+<article id="ADR-19"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-19">ADR-19</a><h3>Exact external anchors</h3>
+<p>Use exact UTF-8 quotations with matching supplied context in the declared path or search set. Require a unique supported candidate for every role and ordinal. For an anchor without surrounding context, only the original interval and digest can support an exact unique match. A weak, conflicting, missing or ambiguous binding stays unresolved. A reviewer edits the binding in Git to resolve it. A split uses new IDs and explicit supersedes links to the retired ID. Heuristic similarity and structural symbol matching remain deferred.</p>
+<p>The history-free fixtures move two regions through a Unicode insertion, discard SQLite and compare their content fingerprint. Duplicating one region with matching context must block the binding. A separate split fixture preserves the old tombstone and both successors. The test deliberately uses an ordinary directory without Git history.</p>
+<div class="links">Depends on <a href="ac.html#AC-15">AC-15</a> <a href="arch.html#ARCH-04">ARCH-04</a> <a href="arch.html#ARCH-05">ARCH-05</a></div>
+</article>
+<article id="ADR-20"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-20">ADR-20</a><h3>Static Python suggestions and publication scope</h3>
+<p>Use the standard Python AST for advisory observations. Replay the two Greenfield edits from the comparison study. Re-extract only changed files and reconnect all call sites. In the 0.6 experiment both cold and warm runs preserved the three callers and the two direct requirement links. No conclusion about a newer upstream SpecD release follows. Do not rely on static name matching to resolve runtime dispatch, shadowing or reflection.</p>
+<p>Use a separate, positive publication list for the offline trace. Export only approved IDs, display labels, kinds, link types, standing, endpoints and summary states. Never emit raw source, paths, quotations, review reasons or the rest of the snapshot. Treat the public manifest as reviewed publication content. Defer a general graphical explorer and StrictDoc integration until they can demonstrate the same disclosure boundary.</p>
+<div class="links">Depends on <a href="ac.html#AC-19">AC-19</a> <a href="ac.html#AC-20">AC-20</a> <a href="#ADR-14">ADR-14</a></div>
+<div class="links">Used by <a href="#ADR-24">ADR-24</a></div>
+</article>
+<article id="ADR-21"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-21">ADR-21</a><h3>Inspect a scoped witness and review a graph edit</h3>
+<p>Accept M4 for indexed declarations. Resolve Git revisions once and read their regular blobs in isolation using the installed engine. Preserve legacy pairs. Search breadth first in edge ID order and retain the actual observation at each step. A filtered complete negative answer applies only to its stated scope. A limited search without a witness leaves the destination unknown. For gap analysis require accepted implementation links and allow continuation through formalization and refinement. Show unresolved questions alongside their cases.</p>
+<p>Use one change plan for JSON and text. Keep both versions of each changed edge, including accepted, rejected and deferred dispositions. Flag disappearing assertions and lost accepted links. Test with two commits and a third working state so a query that accidentally uses current metadata fails. The plan describes semantic edits and cannot authorize a source replacement.</p>
+<div class="links">Depends on <a href="ac.html#AC-16">AC-16</a> <a href="fm.html#FM-05">FM-05</a> <a href="fr.html#FR-18">FR-18</a></div>
+</article>
+<article id="ADR-22"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-22">ADR-22</a><h3>Evaluate named observations in dependency order</h3>
+<p>Accept M5 for explicitly declared reads. Compile a finite acyclic schedule over named selectors. Evaluate conditions first and record only the selected inputs, including negative existence, empty membership and declared environment values. Always replace the read set even if the answer stays equal. Changing a definition or its version invalidates the direct consumer. An unavailable observation requires broader checking. The bootstrap retains whole-artifact dependencies and mandatory validators.</p>
+<p>Compare cold and warm plans across an equal-output branch switch, edits to each arm and the first insertion into an empty collection. Distinguish a changed Python body from its stable signature. General incremental scheduling, inference of arbitrary program reads and semantic equivalence remain outside this decision.</p>
+<div class="links">Depends on <a href="ac.html#AC-17">AC-17</a> <a href="fm.html#FM-07">FM-07</a> <a href="fr.html#FR-19">FR-19</a></div>
+</article>
+<article id="ADR-23"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-23">ADR-23</a><h3>Incremental projection and recovery</h3>
+<p>Accept M6 for the schema 1 index. Read the worktree and inspect unresolved Git index entries before indexing. Reject duplicate identities across files and duplicate keys in trace, obligation, semantic and validation records. Git can merge two new files without detecting that they bind the same ID. A successful merge alone gives no authority to reuse a verdict.</p>
+<p>Reuse a declaration or Python parse only when its input, provider, vocabulary and stored value pass the cache check. Resolve external regions afresh, reconnect all consumers and reevaluate collections. Keep local parse results separate from the published graph. A partial candidate returns its own gaps and diagnostics while the previous complete projection remains intact. Derive obligations and validation state from the selected files every time. A path change invalidates a path-sensitive receipt. A change to a Python syntax tree flags possible behavioral impact. Only an explicit observation can establish the declared behavior.</p>
+<p>The differential replay compares graph, read set, evidence, query witnesses and plan after each diamond edit and across real branches. Compare again after resolving the duplicate ID, cloning with depth one and deleting SQLite. An unresolved Git index blocks inspection of the worktree even after someone edits away the conflict markers. Historical queries can still inspect an available commit. The benchmark measures the projection only. Full dependency scheduling, arbitrary semantic equivalence and permission to omit validators remain outside this decision.</p>
+<div class="links">Depends on <a href="ac.html#AC-18">AC-18</a> <a href="#ADR-06">ADR-06</a> <a href="fr.html#FR-07">FR-07</a> <a href="fr.html#FR-20">FR-20</a> <a href="nfr.html#NFR-01">NFR-01</a></div>
+</article>
+<article id="ADR-24"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/semantic-release.md">Source ↗</a><a class="id" href="#ADR-24">ADR-24</a><h3>Scope-aware Python observations</h3>
+<p>Accept M7 for opt-in UTF-8 Python source using the installed interpreter&#x27;s AST. Never load the target modules. Record definition, signature, import, native assertion and call locations. Recognize self.assertX expressions as possible test assertions. Only propose calls to indexed functions. Describe internal module imports separately. Record the provider version and source digest, and require a fresh disposition if a reviewed observation changes.</p>
+<p>Resolve straight-line import aliases in statement order. A parameter hides an outer import. A subsequent direct import in the function can establish a new binding. A conditional import, a late-bound closure with multiple possible targets or a dynamic receiver requires a diagnostic. Report same-name methods as alternatives only. Missing source patterns and incomplete parses must not produce an apparently complete empty scan.</p>
+<p>The regression fixture checks byte ranges against hand-labelled UTF-8 with a byte order mark, CRLF and a multibyte character. A sentinel at module scope would detect execution. The pinned ledger comparison repeated both edits and confirmed the earlier SpecD discrepancies. Keep the provider advisory. Whole-program data flow, import hooks, runtime patching and complete dispatch resolution remain outside this decision.</p>
+<div class="links">Depends on <a href="ac.html#AC-19">AC-19</a> <a href="#ADR-20">ADR-20</a> <a href="arch.html#ARCH-07">ARCH-07</a> <a href="fr.html#FR-21">FR-21</a></div>
+</article>
+<article id="ADR-25"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/agent-exploration.md">Source ↗</a><a class="id" href="#ADR-25">ADR-25</a><h3>Use the existing query engine for agent questions</h3>
+<p>Prioritize a local read-only procedure and bounded evidence over expanding the M8 user interface. Keep the existing public trace and its disclosure rules. Leave FR-22, AC-20 and OBL-14 open. A conversation does not test keyboard navigation, offline public links or safe export. Revisit the graphical interface when repeated visual navigation or publication needs justify it. M9 can proceed independently.</p>
+<p>Use the same graph traversal and evidence assessment as the CLI. Let the model select questions and explain results. It must not infer missing edges or grant approvals. The local brief includes paths, test names and obligation titles and is unsuitable for public export. A skill is guidance, so an operator who needs enforced isolation must also restrict the agent&#x27;s tools.</p>
+<div class="links">Depends on <a href="ac.html#AC-24">AC-24</a> <a href="fr.html#FR-22">FR-22</a> <a href="fr.html#FR-25">FR-25</a></div>
+</article>
+<article id="ADR-26"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/revalidation.md">Source ↗</a><a class="id" href="#ADR-26">ADR-26</a><h3>Revalidate declared observations with independent boundary cases</h3>
+<p>Use an executable Python predicate for the first ledger contract. Over positive integer totals in cents, accept exactly when the absolute difference is at most the approved tolerance. Compare both the predicate and candidate against AC-01&#x27;s literal outcomes at debit 100 and credits 98 through 102. Agreement between two programs alone misses shared mistakes. Keep the amount domain separate.</p>
+<p>Bind each checker to one claim, requirement, target, version, assumptions, files, subject closure and named query definitions. Recompute the queries and compare their outputs. Replace active reads even after an equal result. Reuse execution only on a matching complete basis with grounded support. A conflict, missing input, timeout or unsupported cycle cannot establish eligibility. A changed checker invalidates the approval even when it reports success. Review the adequacy of the tests independently.</p>
+<p>This covers finite tests under declared inputs. It cannot certify every integer pair, discover undeclared inputs or guarantee that a modified checker is honest. For a required universal guarantee, use a separately reviewed proof procedure. Keep existing whole-scope validators and avoid imposing a common implementation language.</p>
+<div class="links">Depends on <a href="ac.html#AC-21">AC-21</a> <a href="fm.html#FM-08">FM-08</a> <a href="fm.html#FM-09">FM-09</a> <a href="fr.html#FR-23">FR-23</a> <a href="rule.html#RULE-01">RULE-01</a></div>
+<div class="links">Used by <a href="#ADR-29">ADR-29</a></div>
+</article>
+<article id="ADR-27"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/controlled-repair.md">Source ↗</a><a class="id" href="#ADR-27">ADR-27</a><h3>Stage reviewed proposals against independent checks</h3>
+<p>Accept one external candidate directory per attempt from a person, deterministic generator or agent. Keep authority in a separately reviewed manifest and acceptance cases. Inspect the base, each existing changed file omitted in turn for multi-file changes, and the complete candidate. Require a failing covering validator on the base and omission for each replacement. Require every final validator to pass. Refuse changes outside the permitted files and marked regions. A missing output can be created only with declared coverage. Retain all passing implementations that lack a distinguishing failure.</p>
+<p>Apply only the reviewed digest after repeating the checks and comparing inputs. Use guarded replacements and best-effort rollback. Leave verification and contract approval separate. Replanning the accepted proposal must yield no writes. This demonstrates file-level necessity under declared checks. The cost of rerunning every omission can be inappropriate for a large repository or a slow hardware test. Staging copies are suitable for trusted local programs only. Hard crash recovery requires Git or a separate backup.</p>
+<div class="links">Depends on <a href="ac.html#AC-03">AC-03</a> <a href="ac.html#AC-22">AC-22</a> <a href="fm.html#FM-02">FM-02</a> <a href="fr.html#FR-04">FR-04</a> <a href="fr.html#FR-24">FR-24</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+</article>
+<article id="ADR-28"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/controlled-repair.md">Source ↗</a><a class="id" href="#ADR-28">ADR-28</a><h3>Compose implementation targets by relevant dimensions</h3>
+<p>Version the schema 1 manifest in Git. Resolve single-parent target overrides and record effective dimensions. Require language, architecture and persistence. Let individual outputs declare the relevant axes including language. Only explicit co-owners with equal projections may share a path. Reject competing writers, incompatible values and circular inheritance. Validate each declared output against an independent test subject or property checker. Changing the manifest conservatively invalidates execution evidence.</p>
+<p>Retiring a target removes its ownership after preview. Show the previous and proposed owners, retain shared files and classify orphan content. Leave physical deletion for separate review. This protects edited files at the cost of possible unused files. Projects requiring immediate removal of obsolete deployed binaries need an explicit deployment cleanup policy. A dimension names an implementation choice. It does not install a database driver or establish runtime compatibility.</p>
+<div class="links">Depends on <a href="ac.html#AC-04">AC-04</a> <a href="arch.html#ARCH-03">ARCH-03</a> <a href="fr.html#FR-05">FR-05</a></div>
+</article>
+<article id="ADR-29"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/differential-verification.md">Source ↗</a><a class="id" href="#ADR-29">ADR-29</a><h3>Compare each target against an executable contract</h3>
+<p>Use a versioned executable specification and one required implementation as the minimum configuration. The oracle consumes declared property reads and independently generates named inputs and nonempty sets of allowed results. Review a small literal sample separately. Reject a missing or contradicted sample as inconclusive. Keep the executable oracle and its declared files separate from the implementation. A passing run establishes conformance for these cases under the recorded assumptions. It supplies neither a universal proof nor an approval.</p>
+<p>Adapters translate a single abstract input to native operations and return one observation. Compare normalized JSON values with type sensitivity. Distinguish shared violations, permitted differences and historical deviations. Only explicitly marked references can disagree without failing the candidate. A missing result from any configured participant is inconclusive. Require an independent review when policy, version, assumptions, source, normalization or participating targets change.</p>
+<p>Save individual divergent cases by digest with the old allowed outcomes, normalized observations and validation fingerprint. Replay a frozen case against current adapters without invoking the current oracle or promoting evidence. Run the full suite separately before accepting a new version. Restrict this interface to independent cases. A stateful history must be encoded as one input including setup and operations. A single event taken from the middle of a transaction can give a misleading result.</p>
+<p>Use JSON and explicit local commands so that neither a second implementation nor a particular programming language is mandatory. The tradeoff is process startup cost. The runner trusts the project, commands and declarations. Reviews must still check shared logic, hidden dependencies and the adequacy of the examples.</p>
+<div class="links">Depends on <a href="ac.html#AC-25">AC-25</a> <a href="#ADR-26">ADR-26</a> <a href="fm.html#FM-03">FM-03</a> <a href="fr.html#FR-06">FR-06</a> <a href="rule.html#RULE-01">RULE-01</a></div>
+</article>
+<article id="ADR-30"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/self-hosting.md">Source ↗</a><a class="id" href="#ADR-30">ADR-30</a><h3>Exercise the current engine before considering replacement</h3>
+<p>Use SpecMake&#x27;s ordinary semantic links, differential validator, ownership policy and repair plan on this repository. An audit records direct requirement coverage at function granularity and identifies gaps for human review. Coverage of a declaration alone cannot certify all its behavior. Use the independent FM-10 contracts for three core decisions. Restrict the initial repair boundary to review_state. An unchanged controller tests the candidate in a separate tree. A repaired engine must still pass the full framework suite before adoption.</p>
+<p>This supersedes the replacement criterion for issue 9. Preserve BR-04 and ADR-02 as long-term constraints. Defer replacement under OBL-15 until a concrete need justifies a second engine. A future migration must replay both sample projects and document discrepancies and fallback. If the current implementation itself is suspect, an independently trusted controller and external review are needed. Self-checks cannot establish the trustworthiness of their own execution environment.</p>
+<p>Use the accepted verifies edges in metadata/semantic.json to assign unittest methods to requirements. Keep acceptance scenarios and lifecycle decisions in metadata/development.json. Derive runner IDs from the anchored declarations. A second hand-maintained list could disagree with the graph. Tests of internal mechanics can remain unlinked. Do not infer direct requirement coverage from the call graph. Other projects may keep explicit runner IDs when static unittest discovery would miss dynamically generated tests.</p>
+<div class="links">Depends on <a href="ac.html#AC-26">AC-26</a> <a href="#ADR-02">ADR-02</a> <a href="fr.html#FR-26">FR-26</a></div>
+<div class="links">Used by <a href="#ADR-31">ADR-31</a> <a href="#ADR-36">ADR-36</a></div>
+</article>
+<article id="ADR-31"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/commit-check.md">Source ↗</a><a class="id" href="#ADR-31">ADR-31</a><h3>Check the Git index before creating an engine commit</h3>
+<p>Use a versioned pre-commit hook and the same check in CI. The hook materializes staged files outside the checkout. The adapter reads the base revision, reuses Python extraction, the semantic inventory and development assessment, and returns diagnostics. SpecMake check owns report and review freshness. The hook never rebuilds tracked reports. Correct missing evidence, stage it and retry.</p>
+<p>A repository-wide zero-gap rule would block repairs for historical debt. A count threshold would let one new gap replace a fixed one. Compare identities and syntax instead. Changes outside functions need file assignments when no function changed. For mixed edits reviewers must also examine module statements, deleted functions and intent. Structural checking cannot judge a misleading mapping. This policy would be inappropriate for a consumer project with another language or lifecycle. Keep it specific to this framework.</p>
+<p>Hooks are local and bypassable. API writes bypass them too. Run the same predicate before direct publication and on pull requests and main pushes. Only repository policy can make a CI result mandatory before a merge.</p>
+<div class="links">Depends on <a href="ac.html#AC-29">AC-29</a> <a href="#ADR-30">ADR-30</a> <a href="fm.html#FM-12">FM-12</a> <a href="fr.html#FR-28">FR-28</a></div>
+<div class="links">Used by <a href="#ADR-32">ADR-32</a></div>
+</article>
+<article id="ADR-32"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/hook-activation.md">Source ↗</a><a class="id" href="#ADR-32">ADR-32</a><h3>Use Git&#x27;s effective pre-commit path</h3>
+<p>Use a private launcher for consumer projects and delegate to the versioned gate in the framework. Git resolves worktree and configured paths. Enabling a directory automatically could activate unrelated scripts. Preserve existing managers and bind an explicit local review to the entry point. Register again after any change. An arbitrary script can branch or call another script, so registration can attest only to the reviewed entry point. Never run unknown code to probe integration.</p>
+<p>The staged copy has no Git metadata. This ends recursion and keeps reports independent of unstaged edits. Checking every enclosing repository would interfere with independent examples and generated snapshots. Local hooks can be bypassed and do not travel with a clone.</p>
+<div class="links">Depends on <a href="ac.html#AC-30">AC-30</a> <a href="#ADR-31">ADR-31</a> <a href="fm.html#FM-13">FM-13</a> <a href="fr.html#FR-29">FR-29</a></div>
+</article>
+<article id="ADR-33"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/relevance.md">Source ↗</a><a class="id" href="#ADR-33">ADR-33</a><h3>Share a finite model across briefs, views and focused checks</h3>
+<p>Represent feasible contexts explicitly to avoid a Cartesian product that includes impossible combinations. Resolve per-axis membership once and use set operations for both clauses and changes. This approach costs model maintenance and would be unsuitable for an unbounded dimension such as all transaction amounts. Scope inference from prose remains a separate decision.</p>
+<p>Keep execution separate from relevance compilation. Reuse the static unittest inventory and the semantic links used for development reports. Allow additional artifact targets only in the focused projection. A disposable runner checks selected IDs without replacing the evidence recorder. A global fingerprint cannot justify reusing an unchanged test&#x27;s last result across arbitrary edits. Use the complete suite for certification.</p>
+<div class="links">Depends on <a href="ac.html#AC-31">AC-31</a> <a href="ac.html#AC-32">AC-32</a> <a href="fm.html#FM-14">FM-14</a> <a href="fm.html#FM-15">FM-15</a> <a href="fr.html#FR-30">FR-30</a> <a href="fr.html#FR-31">FR-31</a></div>
+</article>
+<article id="ADR-34"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/relevance-adoption.md">Source ↗</a><a class="id" href="#ADR-34">ADR-34</a><h3>Share the model and compare classification gaps by identity</h3>
+<p>Use the indexed source inventory for coverage and the same projection for published diagrams and scoped briefs. A second hand-maintained drawing can diverge from the selectors. Keep design sketches separate when they describe a future system. Distribute workflow inputs, outputs and checks inline to avoid installing framework identities into another project&#x27;s index.</p>
+<p>Run the model check on the whole candidate independently of Python admission. Require complete framework coverage. An adopting project can choose incremental coverage against a trusted base. Counting gaps would allow removing one valid classification while repairing another. Neither rule establishes semantic correctness. Review the brief and changed scope with the responsible maintainer.</p>
+<div class="links">Depends on <a href="ac.html#AC-33">AC-33</a> <a href="ac.html#AC-34">AC-34</a> <a href="ac.html#AC-35">AC-35</a> <a href="fm.html#FM-16">FM-16</a> <a href="fm.html#FM-17">FM-17</a> <a href="fm.html#FM-18">FM-18</a></div>
+</article>
+<article id="ADR-35"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/relevance-review.md">Source ↗</a><a class="id" href="#ADR-35">ADR-35</a><h3>Evidence can challenge a classification</h3>
+<p>Keep file ownership and observed co-changes outside the lattice. Test ownership describes a reviewed test area, not measured execution. Shared utilities and cross-boundary integration tests often give false positives. A dependency can be essential evidence without making its producer applicable to every consumer. Require an explicit decision instead of propagating scope. Use versioned observations for history because shallow clones and staged archives have different Git histories. A missing observation is not evidence of independence.</p>
+<div class="links">Depends on <a href="ac.html#AC-36">AC-36</a> <a href="ac.html#AC-37">AC-37</a> <a href="ac.html#AC-38">AC-38</a> <a href="fm.html#FM-19">FM-19</a> <a href="fm.html#FM-20">FM-20</a> <a href="fm.html#FM-21">FM-21</a></div>
+</article>
+<article id="ADR-36"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/reflective-ontology.md">Source ↗</a><a class="id" href="#ADR-36">ADR-36</a><h3>Bootstrap by vertical slices rather than a replacement engine</h3>
+<p>Proposed decision. Keep Python, Git and SQLite initially; extend the existing project by projecting authoritative definitions into the graph, then composing small, independently checkable features. Reuse FR-15 through FR-26 and FR-30 through FR-37 rather than replacing their accepted semantics. Retain the single-parent profile initially and named binary relations; represent typed multi-role statements by reification when a worked case needs it. Make schema, rules, capabilities and evidence inspectable while retaining a finite trusted bootstrap and explicit authorization. Use a finite Datalog-like reference model before considering general rule execution. A general ontology language, unrestricted self-interpreter and automatic synthesis are not prerequisites.</p>
+<p>Alternatives: a parallel ontology database duplicates identity, provenance and migration; a universal interpreter first delays useful evidence; a wholesale Shen-JIT rewrite risks changing current engineering semantics. If the primary need becomes high-performance general reasoning with no software engineering workflow, a separate existing reasoner may be the better owner. Revisit language/provider choice after measured vertical slices, including a second ontology, and compare with the current trusted controller. Consider Shen-JIT for programmable types or a small kernel, and Z3 through a constrained FFI for SMT obligations; neither is selected by this proposal.</p>
+<div class="links">Depends on <a href="#ADR-17">ADR-17</a> <a href="#ADR-30">ADR-30</a> <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-28">FM-28</a></div>
+<div class="links">Used by <a href="#ADR-40">ADR-40</a> <a href="#ADR-41">ADR-41</a> <a href="plan.html#PLAN-12">PLAN-12</a></div>
+</article>
+<article id="ADR-37"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/model-acceptance.md">Source ↗</a><a class="id" href="#ADR-37">ADR-37</a><h3>Bind claim evidence to observable ontology dependencies</h3>
+<p>Accept FR-38 for the Python target under FM-22 and AC-39. Before the fix, changing the documents endpoint from Entity to Artifact expired both the documents and implements receipts. TEST-169 now shows that the control receipt remains current, even with a documents dependency on a different target. Only the affected reader has a target-specific schema path to the changed signature.</p>
+<p>Use the definition closure from schema-aware traversal. Keep interpreter policy global, block reuse on incomplete graphs and preserve explicit validator inputs and premises. A validator interpreting the entire profile must declare that file. The 15 registry tests cover the supported finite profile, including invalid candidates, authority, historical reads, identity and partial traversal.</p>
+<div class="links">Depends on <a href="ac.html#AC-39">AC-39</a> <a href="fm.html#FM-22">FM-22</a></div>
+<div class="links">Used by <a href="#ADR-38">ADR-38</a></div>
+</article>
+<article id="ADR-38"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/model-acceptance.md">Source ↗</a><a class="id" href="#ADR-38">ADR-38</a><h3>Accept a read-only architecture view and finite domain contexts</h3>
+<p>Accept FR-39 for the Python target under FM-23 and AC-40. The implementation at 4418c10 passed all 18 linked registry and model checks. Against the 8b4df95 baseline, all three billing entries and 50 framework entries retained their IDs, statuses, context matches and prerequisite witnesses. Both replays matched diagram sources, unclassified IDs, diagnostics and gaps. Separate revision queries found the original payload only in the earlier revision.</p>
+<p>A direct scan of the two declared German accounting tuples agreed with all nine combinations of omitted or explicit country and principle selectors. The domain gate accepted the classified example. TEST-170 through TEST-172 distinguish impossible, disjoint and unknown scope, verify the directed participants, inspect the guard and preserve framework selection.</p>
+<p>Use an explicit graph overlay so that model links cannot become ordinary prerequisites. Protocol and payload labels remain unverified. Component evidence review and architecture diagrams require an architecture model. These results establish neither interface conformance nor general rule execution.</p>
+<div class="links">Depends on <a href="ac.html#AC-40">AC-40</a> <a href="#ADR-37">ADR-37</a> <a href="fm.html#FM-23">FM-23</a></div>
+</article>
+<article id="ADR-39"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/capability-plans.md">Source ↗</a><a class="id" href="#ADR-39">ADR-39</a><h3>Keep capability planning separate from dispatch</h3>
+<p>Use a finite catalog with one producer per nominal output for FR-40. Its four bindings refer to the existing brief, selection, name conversion and diagnostic runner. The same selection and fallback functions serve the ordinary test command. FM-14 and FM-15 remain the sources of the guarantees. AC-31, AC-32 and AC-41 identify checks to consult. A reference alone proves no result.</p>
+<p>Return the original SK contracts and PROC references for projects with indexed workflows. Their prose labels and unknown effects are insufficient to establish callable signatures. Inferring an executable binding from a workflow name would give project text control over dispatch.</p>
+<p>A complete structural plan can still have pending premises. In particular a TestNames value can be empty, which means full discovery. The caller must independently verify selection freshness, the working directory, trust in the test environment and permission for all effects before invoking any runner. The planner contains no invocation or grant operation. Conservatively include possible writes by project tests. Diagnostic results never certify a suite.</p>
+<p>Bind observations to the operation ID and a version covering its signature and the installed Python implementation. Changing a shared module invalidates evidence conservatively. Only an independent verifier can supply observations for the same invocation and revision. With no such evidence the postcondition is unobserved. Revisit the single-producer policy if two trusted implementations can provide the same type.</p>
+<p>Accept the Python slice of FR-40 at 8f3c17e under FM-24 and AC-41. Seven linked checks passed. Independent replay selected the three expected billing tests. It exercised all eight effect budgets, eight missing or mistyped inputs, a supplied brief and a false refinement. Previews neither imported the instrumented test nor changed the project files. Editing the copied runner invalidated the previous observation. These checks cover planning and evidence comparison only. No execution permissions are issued.</p>
+<div class="links">Depends on <a href="ac.html#AC-41">AC-41</a> <a href="fm.html#FM-14">FM-14</a> <a href="fm.html#FM-15">FM-15</a> <a href="fm.html#FM-24">FM-24</a></div>
+</article>
+<article id="ADR-40"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/scoped-rules.md">Source ↗</a><a class="id" href="#ADR-40">ADR-40</a><h3>Evaluate scoped rules separately from verification</h3>
+<p>For FR-41 use the finite reference semantics of FM-25. Compile typed ground instances, then saturate each stratum before evaluating higher negations. A negative cycle would let absence justify itself, so reject it. A negative premise requires a complete relation in the same scope and no remaining possible support for that tuple.</p>
+<p>Track definite and possible support separately. A timed-out observation can prevent a negative inference even when the relation otherwise claims completeness. Retain the first definite witness per head independently of authored support. An explicit denial conflicting with a supported atom invalidates the scope for decisions. Results remain diagnostic, including a constraint that is clear within one scope.</p>
+<p>Reuse compiled structure only. Recompute conclusions on every evaluation to retract deleted supports and avoid caching stale verdicts. This trades speed for a small implementation and direct comparison with cold evaluation. Reject more than 100,000 ground instances instead of emitting a truncated answer. Large recursive joins may warrant a separate indexed evaluator.</p>
+<p>Keep graph ingestion, solver execution and mandatory checks outside this evaluator. The input describes one accepted snapshot. Callers must establish its provenance and completeness, and must represent unresolved observations explicitly. No rule is allowed to supply a validator receipt or update the graph.</p>
+<p>Accept FR-41 for the Python target at 61060ca under FM-25 and AC-42. All eight linked tests passed. Independent search agreed on reachability for all 512 three-vertex directed graphs, including self-loops. Successive graphs differed by one edge. Warm and cold results matched, and every positive witness referenced a supported tuple. The ownership case distinguished incomplete classification, witnessed violation, timeout, scoped clearance and contradiction. Removing the completeness guard in a disposable copy made the test fail. A derived dependency left the balance validator mandatory and it identified the faulty candidate.</p>
+<div class="links">Depends on <a href="ac.html#AC-42">AC-42</a> <a href="#ADR-36">ADR-36</a> <a href="fm.html#FM-25">FM-25</a></div>
+</article>
+<article id="ADR-41"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/learning.md">Source ↗</a><a class="id" href="#ADR-41">ADR-41</a><h3>Separate proposals from the accepted Git snapshot</h3>
+<p>FR-42 uses the existing historical projection and validators. Read accepted files into a temporary directory, generate owner observations from actual implementation and test links, and compare them alongside external observations. A candidate is tested against the original state in isolation. Chaining unreviewed candidates would let one suggestion validate another. Registry, mapping, classification, rule and capability checks supply structural evidence only.</p>
+<p>Bind each disposition to the exact canonical observation set and the content of the accepted snapshot, excluding its decision ledger. Pin the interpreter profile and installed operation versions as well. This conservative policy can reopen review after an unrelated edit. A changed premise must never silently reuse the old approval.</p>
+<p>The selected Git history is the trust boundary. The project must authenticate maintainers and protect its review files outside SpecMake. The reader checks first-parent append history, prior reviewer authorization and separation from providers. A reviewer label alone cannot authenticate a person. A positive result is eligibility for a separate admission step. The reader never applies a proposal, runs project code or replaces the accepted graph.</p>
+<p>Independent acceptance of remote commit 5e635681d4eba7ef51e7c8936eb0d91bbbec836c (AC-43) used a fresh billing repository. Removing FM-01&#x27;s classification exposed record through Journal ownership and check, issue and reject through the shared Gateway test. Rejection of the latter survived replay. Six duplicate orderings retained the reviewed Currency proposal. Five evidence changes and three witness losses reopened it. Invalid siblings left the prior projection usable and previews changed no files. The eight linked tests passed. In a disposable copy, removing the evidence comparison made test_independent_decision detect stale approval. SpecMake&#x27;s own snapshot yielded 22 proposals, none applied.</p>
+<div class="links">Depends on <a href="ac.html#AC-43">AC-43</a> <a href="#ADR-36">ADR-36</a> <a href="fm.html#FM-26">FM-26</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="arch.html">← Architecture</a><a href="rule.html">Rules and evidence →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="#group-ARCH" aria-current="page">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-ARCH"><h2>Architecture</h2>
+<article id="ARCH-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/patterns/pipeline.md">Source ↗</a><a class="id" href="#ARCH-01">ARCH-01</a><h3>Boundaries</h3>
+<p>The repository adapter reads an immutable snapshot plus a working-tree overlay. Parsers emit fragments. The resolver binds IDs. The index supplies typed reads to the scheduler. Rules receive a read interface, existing output and target context. They return observations, proposed patches and diagnostics. Only the publisher writes accepted changes. Validators read the proposed snapshot. Neither generators nor validators move Git refs.</p>
+<p>Keep a trace graph (implements, refines, verifies, documents, constrains) separate from the directed graph of computation reads. Trace cycles can be useful. Scheduling a cycle requires a declared fixed point over a bounded domain or an explicit diagnostic. Store consumer, producer, projection, query version, observed digest and origin. Reverse indexes answer impact questions. A query node represents membership, including an empty result.</p>
+<div class="links">Depends on <a href="fr.html#FR-01">FR-01</a> <a href="fr.html#FR-08">FR-08</a></div>
+<div class="links">Used by <a href="plan.html#PLAN-11">PLAN-11</a> <a href="sk.html#SK-04">SK-04</a> <a href="sk.html#SK-09">SK-09</a></div>
+</article>
+<article id="ARCH-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/patterns/pipeline.md">Source ↗</a><a class="id" href="#ARCH-02">ARCH-02</a><h3>Planning and execution</h3>
+<p>Start with requested target roots. Recursively validate prior reads against the new snapshot. For a changed read, recompute its producer first. Compare the consumed projection, such as a signature instead of a body. Stop propagation at equality. Re-evaluate the consumer when necessary, replacing dynamic reads atomically. Capture negative lookups and environment inputs. Treat untracked I/O as uncacheable. Use content as the safe fallback where no trustworthy semantic projection exists.</p>
+<p>Rule operations are validate(existing, context), generate(context) and repair(existing, context). Return pass, fail or unknown from validation. Prefer no change on pass. Failures produce diagnostics that guide candidate search. Unknown blocks automatic acceptance. Bound retries and retain a reproducible failing case. A model can propose a patch or candidate dependency. Only approved dependencies become durable. Keep model identifier, prompt template revision, selected inputs and output digest where appropriate. Exclude credentials, private prompts and transient reasoning.</p>
+<p>Plan from a base snapshot. Materialize in a separate worktree, check write ownership, compare expected old bytes, validate the entire proposed change, then present one reviewable diff. If the base changed, replan. Publish by a single Git ref update with an expected parent. Recover from interruption by discarding staging or resuming from the recorded snapshot.</p>
+<div class="links">Depends on <a href="fm.html#FM-01">FM-01</a> <a href="fm.html#FM-02">FM-02</a></div>
+<div class="links">Used by <a href="sk.html#SK-03">SK-03</a> <a href="sk.html#SK-05">SK-05</a></div>
+</article>
+<article id="ARCH-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/patterns/pipeline.md">Source ↗</a><a class="id" href="#ARCH-03">ARCH-03</a><h3>Targets and sharing</h3>
+<p>Resolve component references to immutable definitions. Validate compatibility before any writes. A logical result is identified by rule, subject and relevant target dimensions. Cache variants by complete observed inputs, including the rule version. To reuse a prior dynamic variant, replay its reads against the new target, including the reads that chose the branch. Separate logical identity, content equality and physical ownership.</p>
+<p>A Python hexagonal SQLite target and a Python hexagonal PostgreSQL target may share a pure domain module. A Haskell implementation may share the same abstract cases. ABAP Cloud with RAP and HANA may require a separate transaction model. Do not force a common architecture when only the business contract is common.</p>
+<p>Add by declaring a root and satisfying missing dependencies. Clone by copying dimensions with a new root ID and distinct destination. Change by comparing old and new resolution. Remove by previewing the reachability difference in FM-03. Removing the last owner of a locally edited output requires reconciliation. Never erase history. Reference, production, verification, prototype, documentation, simulation and migration are possible purposes.</p>
+<div class="links">Depends on <a href="fm.html#FM-03">FM-03</a></div>
+<div class="links">Used by <a href="adr.html#ADR-28">ADR-28</a> <a href="sk.html#SK-03">SK-03</a> <a href="sk.html#SK-04">SK-04</a> <a href="sk.html#SK-08">SK-08</a></div>
+</article>
+<article id="ARCH-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/constraints/anchors.md">Source ↗</a><a class="id" href="#ARCH-04">ARCH-04</a><h3>Identity and evidence</h3>
+<p>Use an explicit ID where possible. A qualified symbol is a locator that can change on rename. Store the source snapshot, repository-relative path, zero-based half-open UTF-8 byte interval and one-based line and column for display. Record the convention for columns. Preserve exact bytes for change detection. A separate normalized search representation needs a reversible position map. For several noncontiguous fragments keep separate anchors.</p>
+<p>For short regions cache the quotation, prefix and suffix. For long regions cache independent opening and closing quotations, surrounding context and a content digest. Derive these from a reachable Git blob when possible. Persist compact context for externally attached identities without inline IDs so that shallow clones remain usable. Git history is optional acceleration. Never commit every offset of every heading merely because a line was inserted.</p>
+<div class="links">Depends on <a href="fr.html#FR-01">FR-01</a></div>
+<div class="links">Used by <a href="adr.html#ADR-08">ADR-08</a> <a href="adr.html#ADR-19">ADR-19</a> <a href="fm.html#FM-06">FM-06</a> <a href="sk.html#SK-10">SK-10</a></div>
+</article>
+<article id="ARCH-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/constraints/anchors.md">Source ↗</a><a class="id" href="#ARCH-05">ARCH-05</a><h3>Resolution policy</h3>
+<ol><li>Check the original interval against the digest and identity. Use diff hunks to predict new positions and renames.</li><li>Verify unique explicit IDs globally. Conflicting declarations block the build. Do not fall back to a different explicit ID with identical text.</li><li>For anonymous regions seek exact text. Then pair ordered start and end quotations, constrained by logical scope and surrounding context. Avoid crossing sibling boundaries. Compare parsed symbols and enclosing structures.</li><li>Rank unresolved candidates using text similarity and structural context. A model may suggest a match. Require confirmation for weak or conflicting matches and persist the accepted binding. No candidate means missing, multiple plausible matches mean ambiguous. Splits and merges require explicit lineage.</li><li>Update the index separately from validation. Compare content, location and semantic context independently. A copied paragraph in another scope can have identical text and different meaning.</li></ol>
+<p>The original scanner handles explicit headings and mapped files. The semantic graph also supports external exact quotations under ADR-19. Fuzzy and structural matching remain future work.</p>
+<div class="links">Depends on <a href="fr.html#FR-02">FR-02</a></div>
+<div class="links">Used by <a href="adr.html#ADR-19">ADR-19</a> <a href="fm.html#FM-06">FM-06</a> <a href="sk.html#SK-10">SK-10</a></div>
+</article>
+<article id="ARCH-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-index.md">Source ↗</a><a class="id" href="#ARCH-06">ARCH-06</a><h3>Separate storage from authority</h3>
+<p>Proposed. The project loader reads versioned files, bindings, vocabulary, accepted edge assertions and reviews into a candidate snapshot. A resolver supplies region identities. A validator checks identities, inheritance and signatures before publication. Git retains accepted decisions. SQLite holds a replaceable projection keyed by worktree, revision, target, provider and ontology versions. A failed scan keeps the previous generation distinguishable from the requested one. Readers must see one coherent generation or an explicit failure.</p>
+<div class="links">Depends on <a href="adr.html#ADR-01">ADR-01</a> <a href="adr.html#ADR-05">ADR-05</a> <a href="adr.html#ADR-06">ADR-06</a> <a href="adr.html#ADR-07">ADR-07</a> <a href="fr.html#FR-15">FR-15</a> <a href="fr.html#FR-16">FR-16</a></div>
+<div class="links">Used by <a href="#ARCH-08">ARCH-08</a> <a href="#ARCH-10">ARCH-10</a> <a href="#ARCH-11">ARCH-11</a> <a href="plan.html#PLAN-01">PLAN-01</a></div>
+</article>
+<article id="ARCH-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-index.md">Source ↗</a><a class="id" href="#ARCH-07">ARCH-07</a><h3>Provider boundary</h3>
+<p>Proposed. A provider receives declared files, encoding, grammar version, target and configuration. It returns observations with source spans, candidate relationships, diagnostics and a coverage boundary. It has no authority to write accepted links. The Python provider identifies definitions and calls without importing code. A second provider may consume a proof checker&#x27;s exported declarations. Missing tools, dynamic calls and partial parses return reasons. A failed provider cannot turn stale output into a fresh empty set.</p>
+<div class="links">Depends on <a href="adr.html#ADR-08">ADR-08</a> <a href="adr.html#ADR-10">ADR-10</a> <a href="adr.html#ADR-11">ADR-11</a> <a href="adr.html#ADR-14">ADR-14</a> <a href="fr.html#FR-17">FR-17</a> <a href="fr.html#FR-21">FR-21</a></div>
+<div class="links">Used by <a href="adr.html#ADR-24">ADR-24</a> <a href="#ARCH-08">ARCH-08</a> <a href="#ARCH-11">ARCH-11</a> <a href="plan.html#PLAN-03">PLAN-03</a> <a href="plan.html#PLAN-07">PLAN-07</a></div>
+</article>
+<article id="ARCH-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-index.md">Source ↗</a><a class="id" href="#ARCH-08">ARCH-08</a><h3>Query and plan boundary</h3>
+<p>Proposed. One snapshot interface supplies entity lookup, forward and reverse edges, observation comparison and completeness. The planner consumes those results and emits ordered reasons and proposed work. Compare every incremental plan with an independent clean reconstruction in fixtures. Rebuild on cache mismatch. Expose both plans and block unsafe omissions if a mismatch persists. The explorer reads the same snapshot with publication filters applied before serialization.</p>
+<div class="links">Depends on <a href="adr.html#ADR-09">ADR-09</a> <a href="adr.html#ADR-12">ADR-12</a> <a href="#ARCH-06">ARCH-06</a> <a href="#ARCH-07">ARCH-07</a> <a href="fm.html#FM-08">FM-08</a> <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-19">FR-19</a> <a href="fr.html#FR-20">FR-20</a></div>
+<div class="links">Used by <a href="#ARCH-09">ARCH-09</a> <a href="plan.html#PLAN-04">PLAN-04</a></div>
+</article>
+<article id="ARCH-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-index.md">Source ↗</a><a class="id" href="#ARCH-09">ARCH-09</a><h3>Evidence and publication</h3>
+<p>Proposed. An explicit runner stages outputs and invokes authorized checks. A separate assessor applies policy to each claim. Publication rechecks input and destination fingerprints and refuses conflicts. Keep a recoverable accepted version on failure. For a handbook, observe text and navigation. For an executable predicate, observe domain semantics and interface. Only the observations required by both may be shared. No adapter may rewrite the independent oracle in order to pass.</p>
+<div class="links">Depends on <a href="adr.html#ADR-13">ADR-13</a> <a href="adr.html#ADR-15">ADR-15</a> <a href="adr.html#ADR-16">ADR-16</a> <a href="#ARCH-08">ARCH-08</a> <a href="fr.html#FR-22">FR-22</a> <a href="fr.html#FR-23">FR-23</a> <a href="fr.html#FR-24">FR-24</a></div>
+<div class="links">Used by <a href="#ARCH-13">ARCH-13</a> <a href="plan.html#PLAN-08">PLAN-08</a> <a href="plan.html#PLAN-10">PLAN-10</a></div>
+</article>
+<article id="ARCH-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-index.md">Source ↗</a><a class="id" href="#ARCH-10">ARCH-10</a><h3>Migration without loss</h3>
+<p>Proposed. Start with a read-only import of metadata/dependencies/trace.json and workflow prerequisites. For each existing consumer and prerequisite retain a generic whole-subject read and source locator. Compare forward and reverse reachability, including cycles, against the old CLI. Add precise relations as proposals. Retire a generic read only after reviewed replacement and a clean comparison. Keep one authority per fact. During rollback retain typed metadata in Git and fall back to conservative generic edges. Refuse a downgrade that would silently discard a constraint.</p>
+<div class="links">Depends on <a href="adr.html#ADR-03">ADR-03</a> <a href="#ARCH-06">ARCH-06</a> <a href="fr.html#FR-16">FR-16</a></div>
+<div class="links">Used by <a href="adr.html#ADR-18">ADR-18</a> <a href="plan.html#PLAN-00">PLAN-00</a> <a href="plan.html#PLAN-02">PLAN-02</a></div>
+</article>
+<article id="ARCH-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-11">ARCH-11</a><h3>Formal specifications and their representations</h3>
+<p>Proposal for review. A formal specification defines what observations are permitted. An oracle evaluates that definition for a particular input. A simulator produces a history of inputs and states. A test checks an example or property. These roles can share a file, but each independently reviewed definition needs its own identity.</p>
+<p>SpecMake already has a small example. FM-10 defines closure, review freshness and issue reconciliation. The independent Python oracle in <code>tools/core_contract.py</code> generates 17 cases. The policy in <code>metadata/core.json</code> connects it to <code>tools/core_adapter.py</code>. Run <code>specmake compare core</code> to compare observations. These cases cover three decisions. The general stateful simulator in ARCH-14 remains proposed.</p>
+<p>Choose a representation that fits the rule. The examples below are options. A project can retain a mathematical specification without an executable adapter.</p>
+<div class="scroll"><table>
+<tr><th>Form</th><th>SpecMake example</th><th>Possible representation</th></tr>
+<tr><td>Data model</td><td>Revisions, targets and observations in FM-01</td><td>Algebraic data types or immutable records</td></tr>
+<tr><td>Predicate</td><td>Is a receipt current under its assumptions?</td><td>Python, Shen or Lean</td></tr>
+<tr><td>Function</td><td>Least prerequisite closure in FM-10</td><td>Haskell or pure Python</td></tr>
+<tr><td>Relation</td><td>Which repairs satisfy FM-02?</td><td>Logic program or SMT constraints</td></tr>
+<tr><td>Invariant</td><td>Warm and cold indexes agree in FM-03</td><td>Quantified predicate</td></tr>
+<tr><td>Transition</td><td>An edit changes a graph and its pending work</td><td>Executable state model</td></tr>
+<tr><td>Temporal property</td><td>Pending checks eventually run under a fair scheduler</td><td>TLA+ or Quint</td></tr>
+<tr><td>Algebraic law</td><td>Reapplying an accepted plan produces no writes</td><td>Property-based check</td></tr>
+<tr><td>Refinement</td><td>Every observable engine step is allowed by the model</td><td>Simulation relation or proof</td></tr>
+</table></div>
+<p>Keep the definition in its native file. Index its stable ID, role, typed signature, version, assumptions and source region. Use a quoted declaration with distinguishing context and a span for navigation. If relocation is ambiguous, report the binding as unresolved. Keep the definition out of the index except for the anchor and derived observations. Git versions the files and reviewed links. The local index is rebuildable.</p>
+<p>A possible repository layout keeps mathematical clauses in the existing formal directory. The model and simulation directories below are illustrative.</p>
+<pre>specifications/formal/   mathematical clauses and invariants
+models/python/           state, predicates and reference transitions
+simulation/              scenarios, generators and engine adapters
+metadata/semantic.json   identities, anchors and reviewed relations
+metadata/provenance/     evidence and review records</pre>
+<div class="links">Depends on <a href="#ARCH-06">ARCH-06</a> <a href="#ARCH-07">ARCH-07</a> <a href="fm.html#FM-01">FM-01</a> <a href="fm.html#FM-02">FM-02</a> <a href="fm.html#FM-03">FM-03</a> <a href="fm.html#FM-10">FM-10</a></div>
+<div class="links">Used by <a href="#ARCH-12">ARCH-12</a> <a href="#ARCH-15">ARCH-15</a> <a href="sk.html#SK-02">SK-02</a></div>
+</article>
+<article id="ARCH-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-12">ARCH-12</a><h3>Arity and traceability</h3>
+<p>Proposal for review. Arity counts argument positions in one definition. Cardinality describes how many artifacts may participate across links. A binary graph edge can connect a four-argument predicate to a requirement.</p>
+<pre>closure       : Graph × Set Node → Set Node
+current       : Evidence × State × Target → Bool
+validRepair   : State × Change × State × Policy → Bool</pre>
+<p>Closure takes two inputs. As a relation over inputs and result, its graph has three positions. The predicate current has three positions. The four positions of validRepair are old state, requested change, candidate state and policy. Preserve role names and order even when two positions have the same type. A general relation is a subset of D₁ × … × Dₙ. A repair relation can admit several candidates. Requiring equality with one oracle patch would reject other valid repairs.</p>
+<p>Use the existing vocabulary in <code>ontology/semantic-index.json</code> for direct links. Each row permits zero or more links in either direction. A particular policy can require at least one within a specified scope.</p>
+<div class="scroll"><table>
+<tr><th>Source</th><th>Relation</th><th>Destination</th><th>What the link says</th></tr>
+<tr><td>Formal specification</td><td>formalizes</td><td>Requirement or business rule</td><td>Gives precise meaning to a stated part of the intent</td></tr>
+<tr><td>More specific specification</td><td>refines</td><td>Broader specification</td><td>Narrows or elaborates a contract</td></tr>
+<tr><td>Implementation function</td><td>implements</td><td>Specification or requirement</td><td>Identifies the intended behavior</td></tr>
+<tr><td>Oracle function</td><td>implements</td><td>Formal specification</td><td>Evaluates the contract independently</td></tr>
+<tr><td>Test or proof</td><td>verifies</td><td>Specification, requirement or implementation</td><td>Identifies the subject checked</td></tr>
+<tr><td>Evidence</td><td>justifies</td><td>Claim</td><td>Supplies support for a particular assertion</td></tr>
+</table></div>
+<p>For example, a proposed invariant for FR-20 could formalize incremental equivalence. A Python oracle could implement the invariant check while a production indexer implements the indexing behavior required by FR-20. A property test could verify the invariant and separately check the indexer. Keep the existing direct test-to-requirement links where warranted. A path through an invariant does not establish a reviewed direct link.</p>
+<p>Record the covered clause, target and assumptions when a link is partial. A requirement may need several predicates, and one invariant may constrain multiple requirements. Report a missing formalization when policy requires one. A test of an internal helper may legitimately have no such obligation. Ordinary tests remain checks unless their expected behavior is explicitly adopted as a specification.</p>
+<div class="links">Depends on <a href="#ARCH-11">ARCH-11</a> <a href="fm.html#FM-04">FM-04</a> <a href="fr.html#FR-20">FR-20</a> <a href="ont.html#ONT-01">ONT-01</a> <a href="ont.html#ONT-02">ONT-02</a></div>
+<div class="links">Used by <a href="#ARCH-13">ARCH-13</a> <a href="#ARCH-15">ARCH-15</a> <a href="plan.html#PLAN-11">PLAN-11</a> <a href="sk.html#SK-02">SK-02</a> <a href="sk.html#SK-04">SK-04</a> <a href="sk.html#SK-09">SK-09</a></div>
+</article>
+<article id="ARCH-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-13">ARCH-13</a><h3>Scoped conformance claims</h3>
+<p>Proposal for review. A direct edge is sufficient for a statement such as “test T verifies requirement R”. Use a claim ID when the truth of a statement depends on a particular combination of participants. Keep binary storage and attach each participant to that same claim by role.</p>
+<p>Suppose two targets implement one contract. The Python CLI passes under a fixed provider version. The other target has never run. Joining separate implementation, target and evidence lists by contract alone would incorrectly give both targets the passing result.</p>
+<div class="scroll"><table>
+<tr><th>Role in one proposed conformance claim</th><th>Multiplicity</th><th>Example</th></tr>
+<tr><td>Subject</td><td>Exactly one</td><td>Incremental indexer at a specific revision</td></tr>
+<tr><td>Contract</td><td>Exactly one</td><td>Warm and cold equivalence under FM-03</td></tr>
+<tr><td>Target</td><td>Exactly one</td><td>Python CLI with SQLite</td></tr>
+<tr><td>Assumptions</td><td>Zero or more</td><td>Same checkout, provider version and environment</td></tr>
+<tr><td>Observation policy</td><td>Exactly one</td><td>Versioned normalization of identities, reads and obligations</td></tr>
+<tr><td>Supporting evidence</td><td>Zero or more</td><td>A run receipt or independently checked proof</td></tr>
+</table></div>
+<p>For a claim with multiple subjects, such as equivalence of two engines, declare a distinct signature with named left and right roles. Do not mix participants across claims. Keep evidence separate from the proposition so that repeated runs can support the same claim. A claim can exist before any evidence does.</p>
+<p>The current graph already has Claim, Evidence, assumes and justifies. A new role schema, validation of multiplicity and a general claim evaluator would be extensions. The following illustrates a possible instance, not accepted configuration syntax.</p>
+<pre>C1.subject         = incremental-indexer@revision
+C1.contract        = warm-cold-equivalence@v1
+C1.target          = python-cli-sqlite
+C1.assumptions     = [provider-fixed, same-environment]
+C1.observation     = normalized-index@v1
+run-42 justifies C1</pre>
+<p>Keep authored links in <code>metadata/semantic.json</code> and execution receipts under <code>metadata/provenance/</code>. A separate claim file would require explicit loader support. Do not duplicate the same assertion in two manifests. Validate role types, bindings, context and evidence freshness before reusing a result. Changing the observation policy makes the earlier run insufficient for the new claim. Unknown evidence cannot establish a pass. Review remains a separate decision under FM-09.</p>
+<div class="links">Depends on <a href="#ARCH-09">ARCH-09</a> <a href="#ARCH-12">ARCH-12</a> <a href="fm.html#FM-09">FM-09</a> <a href="fr.html#FR-23">FR-23</a></div>
+<div class="links">Used by <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-15">ARCH-15</a> <a href="plan.html#PLAN-11">PLAN-11</a> <a href="sk.html#SK-02">SK-02</a> <a href="sk.html#SK-07">SK-07</a></div>
+</article>
+<article id="ARCH-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/formal-specifications.md">Source ↗</a><a class="id" href="#ARCH-14">ARCH-14</a><h3>Simulating incremental changes</h3>
+<p>Proposed first experiment for FR-20. Start with FM-01 state, the FM-03 equivalence invariant and the proposed observation and propagation rules in FM-07 and FM-08. Compare an independent full recomputation with the actual incremental engine after every change, including the initial state.</p>
+<pre>observe(engine_step(index(S), edit, target))
+  = observe(reference_rebuild(apply(S, edit), target))</pre>
+<p>Quantify over valid starting states, edits and targets in the experiment. Keep the engine&#x27;s warm state between steps. Rebuild the reference from the current source snapshot each time. Compare stable identities, selected values and absences, dependency reads, diagnostics and pending obligations. Exclude incidental timestamps and cache order. Preserve order where a consumer observes it. For a nondeterministic contract, check membership in the allowed outcomes instead of equality.</p>
+<p>A small falsifying history is more useful than a final success count. Consider a consumer that reads A when a flag is true and B otherwise.</p>
+<div class="scroll"><table>
+<tr><th>Step</th><th>Change</th><th>Expected observation</th></tr>
+<tr><td>0</td><td>A and B both equal 7, flag true</td><td>Result 7, reads flag and A</td></tr>
+<tr><td>1</td><td>Set flag false</td><td>Result still 7, reads flag and B</td></tr>
+<tr><td>2</td><td>Change B to 8</td><td>Result 8, reads flag and B</td></tr>
+<tr><td>3</td><td>Remove B</td><td>Explicit absence if the lookup succeeds, unknown if it fails</td></tr>
+</table></div>
+<p>An implementation that stops at equal output and retains its old reads is already wrong at step 1. Comparing values alone first exposes the defect at step 2. A clean rebuild using the same faulty selector could miss it entirely. Write the reference selector independently and check its answers against reviewed examples.</p>
+<ol><li>Model a small graph with immutable Python values and a simple full scan. Avoid importing production resolution, invalidation or scheduling code into the oracle.</li><li>Replay the history above through a disposable project and the model. Reuse the comparison runner for finite histories by treating a history as one input and its observation sequence as the result.</li><li>Add generated sequences and shrinking with a state-machine tool such as Hypothesis. Cover moves, deletions, dependency switches, target retirement, review invalidation, cache loss and repeated repairs as their rules are modeled.</li><li>Save the smallest reproducible counterexample with the initial state, edits, target, versions, assumptions and first differing observation. Replay the saved history without relying on a random seed alone.</li></ol>
+<p>The first milestone succeeds when the reviewed history passes, a deliberately stale read set is detected at step 1, and its minimized history reproduces the failure. Report the explored bounds. For liveness properties over all schedules, finite sampled runs are insufficient. Consider bounded model checking or a separate proof with explicit fairness assumptions.</p>
+<div class="links">Depends on <a href="ac.html#AC-18">AC-18</a> <a href="#ARCH-13">ARCH-13</a> <a href="fm.html#FM-01">FM-01</a> <a href="fm.html#FM-03">FM-03</a> <a href="fm.html#FM-07">FM-07</a> <a href="fm.html#FM-08">FM-08</a> <a href="fr.html#FR-20">FR-20</a></div>
+<div class="links">Used by <a href="ac.html#AC-28">AC-28</a> <a href="#ARCH-16">ARCH-16</a> <a href="sk.html#SK-06">SK-06</a></div>
+</article>
+<article id="ARCH-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/anvil.md">Source ↗</a><a class="id" href="#ARCH-15">ARCH-15</a><h3>ANVIL as an optional Shen verification backend</h3>
+<p>Proposed experiment, tracked by OBL-16. Can a Shen model of dependency closure find faults in the Python engine and supply reusable evidence for a named law? The assessment below comes from reading ANVIL revision <code>9787c2f</code>. We have not run it or adopted it as a dependency. The existing Python oracle and normal SpecMake build remain independent of ANVIL.</p>
+<p>Start with the closure part of FM-10. It is finite, has a precise least-set definition and already has an independent baseline. Keep GitHub reconciliation and review freshness on the existing path. Consider the stateful FM-08 experiment in ARCH-14 only after evaluating this smaller case.</p>
+<div class="scroll"><table>
+<tr><th>ANVIL facility</th><th>Proposed use</th><th>Limit to record</th></tr>
+<tr><td><code>defdata</code> and <code>defverified</code></td><td>Define finite graphs and extract equations from Shen functions</td><td>Review the extracted fragment. Guarded clauses using <code>where</code> are skipped during extraction.</td></tr>
+<tr><td><code>anvil.fuzz-law</code></td><td>Search for and shrink counterexamples</td><td>Record the generator, bounds and replay input. A finite pass covers the sampled cases.</td></tr>
+<tr><td><code>anvil.verify-law</code>, induction and equational reasoning</td><td>Attempt named laws over the model</td><td>Preserve axioms and assumptions. Bounded search can be inconclusive.</td></tr>
+<tr><td><code>verify --manifest</code> and <code>verify --check-manifest</code></td><td>Capture names and versions, then rerun verification</td><td>A manifest is a build witness. Independent proof checking needs its own evidence.</td></tr>
+</table></div>
+<p>The upstream packet example shows how to combine a definition, a generated check and named laws. Proof planning and kernel replay may merit later experiments. Leave native compilation and optimization outside this trial. Generating both sides of the comparison from one model would risk reproducing the same defect twice.</p>
+<div class="links">Depends on <a href="#ARCH-11">ARCH-11</a> <a href="#ARCH-12">ARCH-12</a> <a href="#ARCH-13">ARCH-13</a> <a href="fm.html#FM-10">FM-10</a> <a href="fr.html#FR-06">FR-06</a></div>
+<div class="links">Used by <a href="#ARCH-16">ARCH-16</a></div>
+</article>
+<article id="ARCH-16"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/anvil.md">Source ↗</a><a class="id" href="#ARCH-16">ARCH-16</a><h3>A falsifiable closure experiment</h3>
+<p>For a finite directed graph G with defined prerequisites and a set of roots R, let C(G,R) be the least set containing R and closed under prerequisite edges. Compare sets for the laws. Check FM-10&#x27;s sorted, duplicate-free output separately so normalization cannot hide an ordering or duplication error.</p>
+<pre>R ⊆ C(G,R)
+x ∈ C(G,R) and x → y imply y ∈ C(G,R)
+C(G,C(G,R)) = C(G,R)
+For every closed S containing R, C(G,R) ⊆ S</pre>
+<p>The first three laws allow a faulty implementation that always returns every node. In a graph with just a → b and isolated x, roots {a} must yield {a,b}. The candidate {a,b,x} violates leastness. Require the experiment to expose this fault even if idempotence succeeds.</p>
+<ol><li>Pin ANVIL and its Shen toolchain. In a disposable environment reproduce the upstream packet example and a failing law. Record platform, commands, versions and runtime. ANVIL executes the supplied Shen code, so restrict the trial to reviewed inputs.</li><li>Write the Shen definition independently of the Python worklist. Exercise the four FM-10 closure cases in <code>tools/core_contract.py</code> and additional bounded graphs. Record separately which laws were proved under assumptions, falsified, sampled or left unresolved.</li><li>Build a small adapter that emits SpecMake comparison cases with inputs and allowed results. Run the existing Python engine adapter against those cases. Cross-check the reviewed examples and retain a reproducible mismatch for a deliberately faulty engine in a disposable copy. The verification manifest alone does not supply an executable oracle.</li><li>Bind the model, law and Python conformance result separately using ARCH-13. A law established about Shen supplies no direct proof about Python. Keep the existing Python comparison runnable when ANVIL is absent.</li><li>Record a decision to adopt, restrict or defer this backend. Compare defects caught, setup effort, reproducibility, execution cost and maintenance against the current Python baseline. If the adapter cannot reliably exercise the model, evaluate law checking alone.</li></ol>
+<p>Illustrative commands for the proposed model file, once it exists, are shown below.</p>
+<pre>anvil verify --manifest closure.json closure.shen
+anvil verify --check-manifest closure.json</pre>
+<p>Index the model and each law by stable identity and source anchor. Retain the raw manifest as evidence alongside the exact model and imported inputs, tool versions, assumptions and target. ANVIL records law names in its verification manifest. Require the expected law set from a separately reviewed policy. Challenge the importer by deleting a required law, modifying an imported definition and changing the toolchain. A missing law, stale input, unavailable tool or timeout must prevent a current passing claim. Preserve any counterexample and distinguish failed checks from inconclusive runs.</p>
+<p>The decision can be negative. A useful outcome is a replayable example showing exactly where the method fails. For a follow-up, test whether the same approach catches the stale read set in ARCH-14. SpecMake would still need to generate and replay state transitions.</p>
+<div class="links">Depends on <a href="ac.html#AC-26">AC-26</a> <a href="#ARCH-14">ARCH-14</a> <a href="#ARCH-15">ARCH-15</a> <a href="fm.html#FM-03">FM-03</a></div>
+</article>
+<article id="ARCH-17"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/reflective-ontology.md">Source ↗</a><a class="id" href="#ARCH-17">ARCH-17</a><h3>A minimal, domain-independent knowledge kernel</h3>
+<p>Proposed layered logical subsystem, not a new service or mandatory runtime. Separate immutable accepted knowledge, disposable projections, pure decisions and controlled effects. The kernel provides identity, typed facts and signatures, query, bounded inference, revision and validation primitives. A bootstrap registry and trusted admission controller remain outside candidate authority. Software-engineering concepts belong to reusable ontology modules; SpecMake-specific facts and its architecture belong to the SpecMake ontology. A second domain (e.g. accounting or ABAP analysis) motivates extraction of reusable primitives, not a speculative universal API.</p>
+<p>The interfaces below are logical contracts; the initial Python implementation can reuse existing modules and files.</p>
+<div class="scroll"><table>
+<tr><th>Boundary</th><th>Typed input → observable outcome</th><th>State and effects</th></tr>
+<tr><td>Registry</td><td>Manifest, definition records → ValidRegistry or Invalid(diagnostics)</td><td>Reads versioned input; publishes only through admission</td></tr>
+<tr><td>Fact provider</td><td>Snapshot, typed scope → Observations or Partial(diagnostics)</td><td>No source execution; provenance required</td></tr>
+<tr><td>Projection/query</td><td>Registry, facts, scope, question → Answers(witnesses, completeness)</td><td>Disposable index; no accepted writes</td></tr>
+<tr><td>Rule evaluation</td><td>Snapshot, typed rule set → Derivations/violations/unknown</td><td>Pure finite evaluation; optional trusted adapters</td></tr>
+<tr><td>Capability planner</td><td>Goal, environment, capability contracts → Plan or Gaps</td><td>Read-only; no execution authority</td></tr>
+<tr><td>Revision/admission</td><td>Candidate delta, trusted base, independent checks, decision → Accepted(new revision) or Rejected/Unknown</td><td>Explicit reviewed Git change, preserves prior snapshot</td></tr>
+<tr><td>Capability executor</td><td>Authorized plan, current evidence, allowlisted binding → Outcome/Failure/Unknown</td><td>Declared effects only; reconcile uncertain outcomes</td></tr>
+</table></div>
+<p>A successful request reads an accepted snapshot, resolves registry and facts, queries or evaluates a rule, returns witnesses, proposes a delta, validates in isolation and publishes only on separate admission. A failed parse, incomplete scope, failed test, unavailable solver or concurrent base change returns diagnostics and preserves the last usable accepted state. Do not equate the current schema-valid projection with an independently verified claim.</p>
+<div class="links">Depends on <a href="fr.html#FR-38">FR-38</a> <a href="fr.html#FR-39">FR-39</a> <a href="fr.html#FR-40">FR-40</a> <a href="fr.html#FR-41">FR-41</a> <a href="fr.html#FR-42">FR-42</a> <a href="fr.html#FR-43">FR-43</a> <a href="fr.html#FR-44">FR-44</a></div>
+<div class="links">Used by <a href="adr.html#ADR-36">ADR-36</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="fm.html">← Formal model</a><a href="adr.html">Design decisions →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

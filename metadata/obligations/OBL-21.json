@@ -1,15 +1,32 @@
 {
-  "title":"Run only tests relevant to named artifacts or a change",
-  "kind":"development",
-  "question":"Can a developer exercise one scope without making a full-suite verification claim?",
-  "links":{"requirement":["FR-31"],"contract":["FM-15"],"acceptance":["AC-32"]},
-  "cases":{"selection-control":"Distinguish relevant and unrelated failures.","selection-gap":"Explain fallback and reject empty runs.","selection-record":"Retain full-suite evidence unchanged."},
-  "targets":["python"],"escalate":false,
+  "title": "Run only tests relevant to named artifacts or a change",
+  "kind": "development",
+  "question": "Can a developer exercise one scope without making a full-suite verification claim?",
+  "links": {
+    "requirement": [
+      "FR-31"
+    ],
+    "contract": [
+      "FM-15"
+    ],
+    "acceptance": [
+      "AC-32"
+    ]
+  },
+  "cases": {
+    "selection-control": "Distinguish relevant and unrelated failures.",
+    "selection-gap": "Explain fallback and reject empty runs.",
+    "selection-record": "Retain full-suite evidence unchanged."
+  },
+  "targets": [
+    "python"
+  ],
+  "escalate": false,
   "resolution": {
     "OBL-21": "c9e56f4e08f6a44d8844791ba695695dc6d001b0b6ddf454782f160911fbbda1",
-    "AC-32": "05eb9e14761a1f1d8eb161306bae7eee3f69eef234fb493f3e23bb8f49237b85",
-    "ADR-33": "62e1a3278f2a54a3585f9d7682fdbc54a4be025e0b5727f7f31315a10f7e6528",
-    "EX-06": "1c5923e3ce300d88d17323bf4b48adb314c04282b2bbfd117e76dc20b6599ef1",
+    "AC-32": "d69b8862356d55b26b856340f9e8272818438545357f1692aeb98467a8f4392c",
+    "ADR-33": "6eab47569bad1cf8c2f59c1c21b339421622c4185f50ed033dc93eac58e97109",
+    "EX-06": "bf962d0124c9ca413d8278ee678bd9584c3e07f632c5ce7c370c709fec5208b9",
     "FM-15": "6ff1c921d96d1b71f2541200a277656ea7d04df00ccd1d26b40af7bdbd417335",
     "FR-31": "204e55fc7235f391817e25b985f269b0bd13e46e183ebe38113157c3a6d91add"
   }
