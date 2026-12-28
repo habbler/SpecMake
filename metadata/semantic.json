@@ -28,6 +28,8 @@
     "FM-28": {"properties":{"relevancy":[{"requirement":"FR-44"}]}},
     "AC-45": {"properties":{"relevancy":[{"requirement":"FR-44"}]}},
     "ARCH-17": {"properties":{"relevancy":[{"requirement":"FR-38"},{"requirement":"FR-39"},{"requirement":"FR-40"},{"requirement":"FR-41"},{"requirement":"FR-42"},{"requirement":"FR-43"},{"requirement":"FR-44"}]}},
+    "ADR-37": {"properties":{"relevancy":[{"requirement":"FR-38"}]}},
+    "ADR-38": {"properties":{"relevancy":[{"requirement":"FR-39"}]}},
     "ADR-36": {"properties":{"relevancy":[{"requirement":"FR-38"},{"requirement":"FR-39"},{"requirement":"FR-40"},{"requirement":"FR-41"},{"requirement":"FR-42"},{"requirement":"FR-43"},{"requirement":"FR-44"}]}},
     "PLAN-12": {"properties":{"relevancy":[{"requirement":"FR-38"},{"requirement":"FR-39"},{"requirement":"FR-40"},{"requirement":"FR-41"},{"requirement":"FR-42"},{"requirement":"FR-43"},{"requirement":"FR-44"}]}},
     "relevance_review.evidence": {"kind":"Function","regions":[{"path":"implementations/python/relevance_review.py","role":"declaration","ordinal":0,"text":"def evidence(","prefix":"\n"}]},
