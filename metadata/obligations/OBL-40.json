@@ -1,0 +1,24 @@
+{
+  "title": "Declarative domain-specific typing rules",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-49 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-49"
+    ],
+    "contract": [
+      "FM-35"
+    ],
+    "acceptance": [
+      "AC-50"
+    ]
+  },
+  "cases": {
+    "synthesis-49": "AC-50. Derive indexed results and effects from explicit, consistent premises."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-39"
+  ],
+  "escalate": false
+}

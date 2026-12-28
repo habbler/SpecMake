@@ -1,8 +1,8 @@
 # SpecMake development status
 
-47 requirements · 2 implemented, 6 in progress, 39 verified
+56 requirements · 2 implemented, 6 in progress, 9 proposed, 39 verified
 
-6 open · 0 blocked · 0 stale · 32 resolved obligations
+7 open · 8 blocked · 0 stale · 32 resolved obligations
 
 Test record passed · 227 passing tests on current inputs
 
@@ -10,7 +10,7 @@ Validator bindings · passed
 
 Validator core · passed
 
-47 of 47 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+47 of 56 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -25,6 +25,15 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | R4 · Declarative rules | complete | 2/2 | Meet [AC-42](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns. | OBL-31 [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R5 · Ontology learning | complete | 2/2 | Meet [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Propose and revise knowledge using independent evidence. | OBL-32 [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R6 · Ontology composition | complete | 2/2 | Meet [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compose versioned ontologies with explicit scoped mappings. | OBL-33 [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
+| S1 · Formal ontology-to-type mappings | planned | 0/2 | Meet AC-49. Preserve identities and expose partial, ambiguous and lossy representations. | OBL-39 [FR-48](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S2 · Declarative domain-specific typing rules | blocked | 0/2 | Meet AC-50. Derive indexed results and effects from explicit, consistent premises. | OBL-40 [FR-49](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S3 · Typed intermediate representation | blocked | 0/2 | Meet AC-51. Represent scoped programs, effects, failure paths and incomplete terms. | OBL-41 [FR-50](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S4 · Independent type checker | blocked | 0/2 | Meet AC-52. Reconstruct judgments without trusting or executing a candidate. | OBL-42 [FR-51](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S5 · Refinement predicates and proof obligations | blocked | 0/2 | Meet AC-53. Distinguish proof, bounded checks, runtime guards and unmet obligations. | OBL-43 [FR-52](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S6 · Type-directed synthesis and function composition | blocked | 0/2 | Meet AC-54. Find admissible compositions and explain search limits and alternatives. | OBL-44 [FR-53](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S7 · Counterexample-guided implementation generation | blocked | 0/2 | Meet AC-55. Replay independent witnesses and bound isolated repair attempts. | OBL-45 [FR-54](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S8 · Target-language generation and semantic preservation | blocked | 0/2 | Meet AC-56. Preserve observable results, failures and effects in a declared target subset. | OBL-46 [FR-55](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
+| S9 · Incremental regeneration preserving existing valid implementations | blocked | 0/2 | Meet AC-57. Revalidate affected work, protect valid source and converge to an empty patch. | OBL-47 [FR-56](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) |
 | G1 · Use ontology in ordinary workflows | complete | 2/2 | Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries. | OBL-36 [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
 | G2 · Maintain and reason over ontologies | complete | 2/2 | Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts. | OBL-37 [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
 | G3 · Detect missing agent guidance | complete | 2/2 | Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes. | OBL-38 [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
@@ -104,6 +113,15 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Use ontology in ordinary workflows | verified | Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries. | OBL-36 |
 | [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Maintain and reason over ontologies | verified | Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts. | OBL-37 |
 | [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Detect missing agent guidance | verified | Report missing guidance for every delivered framework feature and block incomplete staged changes. | OBL-38 |
+| [FR-48](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Formal ontology-to-type mappings | proposed | Preserve identities and expose partial, ambiguous and lossy representations. | OBL-39 |
+| [FR-49](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Declarative domain-specific typing rules | proposed | Derive indexed results and effects from explicit, consistent premises. | OBL-40 |
+| [FR-50](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Typed intermediate representation | proposed | Represent scoped programs, effects, failure paths and incomplete terms. | OBL-41 |
+| [FR-51](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Independent type checker | proposed | Reconstruct judgments without trusting or executing a candidate. | OBL-42 |
+| [FR-52](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Refinement predicates and proof obligations | proposed | Distinguish proof, bounded checks, runtime guards and unmet obligations. | OBL-43 |
+| [FR-53](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Type-directed synthesis and function composition | proposed | Find admissible compositions and explain search limits and alternatives. | OBL-44 |
+| [FR-54](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Counterexample-guided implementation generation | proposed | Replay independent witnesses and bound isolated repair attempts. | OBL-45 |
+| [FR-55](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Target-language generation and semantic preservation | proposed | Preserve observable results, failures and effects in a declared target subset. | OBL-46 |
+| [FR-56](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Incremental regeneration preserving existing valid implementations | proposed | Revalidate affected work, protect valid source and converge to an empty patch. | OBL-47 |
 
 ## Outstanding work
 
@@ -115,6 +133,15 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [OBL-17](https://github.com/habbler/SpecMake/issues/11) | Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests | open | — | [#11](https://github.com/habbler/SpecMake/issues/11) |
 | OBL-18 | Enforce traceability before committing engine changes | open | — | internal |
 | OBL-19 | Detect inactive Git enforcement and preserve existing hooks | open | — | internal |
+| OBL-39 | Formal ontology-to-type mappings | open | — | internal |
+| OBL-40 | Declarative domain-specific typing rules | blocked | OBL-39 | internal |
+| OBL-41 | Typed intermediate representation | blocked | OBL-39 OBL-40 | internal |
+| OBL-42 | Independent type checker | blocked | OBL-40 OBL-41 | internal |
+| OBL-43 | Refinement predicates and proof obligations | blocked | OBL-42 | internal |
+| OBL-44 | Type-directed synthesis and function composition | blocked | OBL-41 OBL-42 OBL-43 | internal |
+| OBL-45 | Counterexample-guided implementation generation | blocked | OBL-44 | internal |
+| OBL-46 | Target-language generation and semantic preservation | blocked | OBL-41 OBL-42 OBL-43 | internal |
+| OBL-47 | Incremental regeneration preserving existing valid implementations | blocked | OBL-45 OBL-46 | internal |
 
 ## Resolved work
 
@@ -210,6 +237,15 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-46](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | current | [test_decisions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
 | [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-47](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | current | [test_agent_pack](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_specialists](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
 | [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-48](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | current | [test_coverage](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
+| [FR-48](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-49](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-49](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-50](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-50](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-51](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-51](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-52](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-52](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-53](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-53](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-54](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-54](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-55](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-55](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-56](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-56](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-57](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
 
 ## Delivered changes
 

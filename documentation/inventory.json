@@ -491,6 +491,87 @@
   },
   {
     "depends": [
+      "FM-34"
+    ],
+    "digest": "ea98559e856bebd10db20b3659978a8e76f2a5a5926a4231a70e3ced3d0c2433",
+    "id": "AC-49",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Map meaning without collapsing identities"
+  },
+  {
+    "depends": [
+      "FM-35"
+    ],
+    "digest": "2ed51f0b77cee5d9f8700d6f6dffb9a46265f951881c2f59b9e4187720512044",
+    "id": "AC-50",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Derive types with shared indices"
+  },
+  {
+    "depends": [
+      "FM-36"
+    ],
+    "digest": "f842c4912bdac6904fc0a061710708062ff6a64464a0d36369ccb027d85437a9",
+    "id": "AC-51",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Preserve program meaning through exchange"
+  },
+  {
+    "depends": [
+      "FM-37"
+    ],
+    "digest": "4798aec7c9f81cc5ef5144e504c997154b38d1fa7af98817745c322bd55aa7fc",
+    "id": "AC-52",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Challenge a producer’s typing claims"
+  },
+  {
+    "depends": [
+      "FM-38"
+    ],
+    "digest": "352abf230040a8f26abb8faa891c5b6e66a6ec7488f6206143aec5326d4071bc",
+    "id": "AC-53",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Distinguish balance, proof and live policy"
+  },
+  {
+    "depends": [
+      "FM-39"
+    ],
+    "digest": "80521c97d9c682e3fee70427d44c7330dfa4c0064a1b766f345e5deb78ab0fa6",
+    "id": "AC-54",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Compose a typed candidate within a budget"
+  },
+  {
+    "depends": [
+      "FM-40"
+    ],
+    "digest": "5c195ef80afd49e920304d682da88e7b03e185d5d67558d65fdea2257db4ff05",
+    "id": "AC-55",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Retain a distinguishing counterexample"
+  },
+  {
+    "depends": [
+      "FM-41"
+    ],
+    "digest": "51841d3c779624faf4dfcf08438bb5aeec46f4f82b8882a232ac22ee6d734820",
+    "id": "AC-56",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Compare source and target observations"
+  },
+  {
+    "depends": [
+      "FM-42"
+    ],
+    "digest": "332de75683f89a6e5128fadaaeee33be1fdc91469eeca519ddbf41ce5663d670",
+    "id": "AC-57",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Regenerate only what needs repair"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1251,6 +1332,17 @@
   },
   {
     "depends": [
+      "BR-01",
+      "BR-02",
+      "BR-07"
+    ],
+    "digest": "639501f013961b8f0b84c73c6f864e6ff72a807f95141430a0089a09ffcd08d6",
+    "id": "BR-08",
+    "path": "specifications/business/typed-synthesis.md",
+    "title": "Preserve business meaning from domain model to running code"
+  },
+  {
+    "depends": [
       "AC-21",
       "AC-22"
     ],
@@ -1641,6 +1733,87 @@
     "id": "FM-33",
     "path": "specifications/formal/agent-guidance.md",
     "title": "Detect missing agent guidance"
+  },
+  {
+    "depends": [
+      "FR-48"
+    ],
+    "digest": "1fd8090d0a633638c63309f5be6bb5f6cb9701e9fac4355f6187f5115fe562b8",
+    "id": "FM-34",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Representation and identity"
+  },
+  {
+    "depends": [
+      "FR-49"
+    ],
+    "digest": "b3bece395e44281f0dd7883ef83c329c5ff03aeeec7c8e614938d223f0977862",
+    "id": "FM-35",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Rule application"
+  },
+  {
+    "depends": [
+      "FR-50"
+    ],
+    "digest": "283423e396e1a4a638b9a4f059e89ceb87abd1eae9a598f6439f74b75de03934",
+    "id": "FM-36",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Program structure and observation"
+  },
+  {
+    "depends": [
+      "FR-51"
+    ],
+    "digest": "b6930fe28ab2d5a5d83370163e388ee123c9b9f4c211316c1b69e077810bdea9",
+    "id": "FM-37",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Independent judgment"
+  },
+  {
+    "depends": [
+      "FR-52"
+    ],
+    "digest": "5d1f85052525b01bc1d54b865b2af9a3f444452f028cc792bbb62f08af3097c2",
+    "id": "FM-38",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Discharging obligations"
+  },
+  {
+    "depends": [
+      "FR-53"
+    ],
+    "digest": "35d5f27b4a8aab8abdc0228513020c9dd5ce0a96ea1e5c5e8c991104cba14b5e",
+    "id": "FM-39",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Search contract"
+  },
+  {
+    "depends": [
+      "FR-54"
+    ],
+    "digest": "c8a6bb1c30b979ff6304af54edc34616176412748470b9f401aa1e01ce68a3c6",
+    "id": "FM-40",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Witness preservation"
+  },
+  {
+    "depends": [
+      "FR-55"
+    ],
+    "digest": "424975c0b610b1e107ae5a5103ab8a4ca1cf5dfa2313973e24bd386bcfc01b9c",
+    "id": "FM-41",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Observable refinement"
+  },
+  {
+    "depends": [
+      "FR-56"
+    ],
+    "digest": "50d934a22d99e0cabfb3e32f69861ac51396a45d99f6e3ba9b46929e4f333ccc",
+    "id": "FM-42",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Safe incremental regeneration"
   },
   {
     "depends": [
@@ -2179,6 +2352,119 @@
     "id": "FR-47",
     "path": "specifications/functional/agent-guidance.md",
     "title": "Detect missing agent guidance"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-38",
+      "FR-43"
+    ],
+    "digest": "8cf6931a17e0bd7583bfefa4bfeb3e6c8bb891218939616650029d0f5b0daf8b",
+    "id": "FR-48",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Formal ontology-to-type mappings"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-41",
+      "FR-48"
+    ],
+    "digest": "b51bdf8d1dfe608ab6f22a879e365796b5d5c6c6642c54bd54cd90edb9454b58",
+    "id": "FR-49",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Declarative domain-specific typing rules"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-40",
+      "FR-48",
+      "FR-49"
+    ],
+    "digest": "a76c3dcafb038435f055be595d72bf26c01cd0ad46e97e44b4080b0b1c56221a",
+    "id": "FR-50",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Typed intermediate representation"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-06",
+      "FR-49",
+      "FR-50"
+    ],
+    "digest": "6907ae06eb1710df926f9ec3e345784ed4283042df4a58de96d284eab7c2b63c",
+    "id": "FR-51",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Independent type checker"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-06",
+      "FR-41",
+      "FR-51"
+    ],
+    "digest": "afce2991e51f3c3a8c30bf893a2cdd838423e31879021c006ef7313634deb0ca",
+    "id": "FR-52",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Refinement predicates and proof obligations"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-40",
+      "FR-50",
+      "FR-51",
+      "FR-52"
+    ],
+    "digest": "5f84b21a6d2ebe0df08cd80cfdaafdf0ae00a8e08571f2dda13ba60d6b7f12a6",
+    "id": "FR-53",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Type-directed synthesis and function composition"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-04",
+      "FR-06",
+      "FR-24",
+      "FR-53"
+    ],
+    "digest": "234542b2e954688966144303a62ea56986f4ae023f29323cc08c2dfceef46a2d",
+    "id": "FR-54",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Counterexample-guided implementation generation"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-05",
+      "FR-06",
+      "FR-50",
+      "FR-51",
+      "FR-52"
+    ],
+    "digest": "eb240cead1a397c645a43b4ef37b1129bb5d1d022c3cc5e43e0e3a308b9745b4",
+    "id": "FR-55",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Target-language generation and semantic preservation"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-03",
+      "FR-04",
+      "FR-23",
+      "FR-24",
+      "FR-54",
+      "FR-55"
+    ],
+    "digest": "60e81afde6617970785b6ef8b897e7cfc8f2165270e130f5523eaacfd58b7648",
+    "id": "FR-56",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Incremental regeneration preserving existing valid implementations"
   },
   {
     "depends": [

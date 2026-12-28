@@ -1,0 +1,25 @@
+{
+  "title": "Typed intermediate representation",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-50 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-50"
+    ],
+    "contract": [
+      "FM-36"
+    ],
+    "acceptance": [
+      "AC-51"
+    ]
+  },
+  "cases": {
+    "synthesis-50": "AC-51. Represent scoped programs, effects, failure paths and incomplete terms."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-39",
+    "OBL-40"
+  ],
+  "escalate": false
+}

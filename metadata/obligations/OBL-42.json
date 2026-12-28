@@ -1,0 +1,25 @@
+{
+  "title": "Independent type checker",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-51 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-51"
+    ],
+    "contract": [
+      "FM-37"
+    ],
+    "acceptance": [
+      "AC-52"
+    ]
+  },
+  "cases": {
+    "synthesis-51": "AC-52. Reconstruct judgments without trusting or executing a candidate."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-40",
+    "OBL-41"
+  ],
+  "escalate": false
+}

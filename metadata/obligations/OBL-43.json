@@ -1,0 +1,24 @@
+{
+  "title": "Refinement predicates and proof obligations",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-52 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-52"
+    ],
+    "contract": [
+      "FM-38"
+    ],
+    "acceptance": [
+      "AC-53"
+    ]
+  },
+  "cases": {
+    "synthesis-52": "AC-53. Distinguish proof, bounded checks, runtime guards and unmet obligations."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-42"
+  ],
+  "escalate": false
+}

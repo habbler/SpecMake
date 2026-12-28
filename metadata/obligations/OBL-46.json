@@ -1,0 +1,26 @@
+{
+  "title": "Target-language generation and semantic preservation",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-55 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-55"
+    ],
+    "contract": [
+      "FM-41"
+    ],
+    "acceptance": [
+      "AC-56"
+    ]
+  },
+  "cases": {
+    "synthesis-55": "AC-56. Preserve observable results, failures and effects in a declared target subset."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-41",
+    "OBL-42",
+    "OBL-43"
+  ],
+  "escalate": false
+}

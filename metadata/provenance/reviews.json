@@ -1,6 +1,6 @@
 {
   "FR-04": {
-    "inputs": "0de4e2fcaddd434ea22c5accbd1b42170ecce20a7dddf1fa72abbff5faa010de",
+    "inputs": "12a6d5cc3eab7381f79ea1d463d8b5e1c74e05aec551e126f4b4939bb3370c1c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "82a7e0f05ec82a5da4a65cb2dcc43fc1ae0c5f2e6a5c83bb2c88af1b19956aef",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -126,7 +126,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -157,7 +157,7 @@
       "test:tests/python/test_projects.py": "b92b14b6e9c605cd17e0d95fc1c61125202de264f4acdd1984d69d1c10f2bd5e",
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -250,14 +250,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-03 test_controlled.Controlled.test_obsolete The added agents operation returns before installer writes. Repair preview and its rejection of obsolete write preconditions remain intact."
+    "reason": "AC-03 test_controlled.Controlled.test_obsolete FR-56 proposes future revalidation. The added classifications supply no replacement authority and the existing obsolete candidate case still rejects a changed input."
   },
   "FR-05": {
-    "inputs": "fcb2b0dd695284f6544eecd8e395d022aaad05f30ef1a245d1aa7269744d1003",
+    "inputs": "d29f5283757de522618837127d2d545f317504129d922966d6bc84556e1661fa",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6708444b17dd29d03753e41180eb67e4e0f2bb5c8414250d42f93abc0f87e064",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -378,7 +378,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -407,7 +407,7 @@
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -500,14 +500,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-04 test_controlled.Controlled.test_owners New Pages sections reuse existing targets. The overlapping owner case still rejects conflicting report destinations."
+    "reason": "AC-04 test_controlled.Controlled.test_owners The target semantics proposal uses existing report destinations only. No target owner changed and competing writers remain rejected."
   },
   "FR-06": {
-    "inputs": "eaaae4a79657814ebf8a164335c757a807946b246a541c13ffc0f90aa5fe23bc",
+    "inputs": "00f4f554af0e52c0fac6a3b3bf13835283e61b0b9b8f18a478ae33d16744f181",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c910d274664be485169342b25f3dba5be7d622ee52028a83d60622bfce3efce4",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -710,7 +710,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -747,7 +747,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -840,14 +840,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-25 test_comparison.Comparison.test_shared_error Workflow instructions describe comparison without changing the independent oracle. The shared-error example still distinguishes two agreeing wrong results."
+    "reason": "AC-25 test_comparison.Comparison.test_shared_error AC-56 describes future translation comparisons. The existing independent comparison oracle is unchanged and still distinguishes agreement on a shared error."
   },
   "FR-07": {
-    "inputs": "c83fb5cbb9033441b64de7202ff08051129088be8333427a3320066a509eaecb",
+    "inputs": "226870f019a8da9b7f7ea24db47dcf614f08ad57e724f2f1ee2de4260adc9ff5",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5be9c1e8de8eb523c92d2facd20b1b134b63b65a265d758ea04e01358d0db453",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -1012,7 +1012,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -1045,7 +1045,7 @@
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1138,14 +1138,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover New contracts and guides are tracked sources. Rebuilding after removal of disposable state produces the same report plan."
+    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover The typed synthesis clauses and their contexts are tracked. The recovery case reproduces the same report plan after deleting disposable state."
   },
   "FR-09": {
-    "inputs": "10119023527500ac9b7db528070c98c4f7e6219dc0b673802beff56a538b7811",
+    "inputs": "b9e3af61f15b707e42f7c8e11fae993cc03ae607fc98ade4d31d20bc27f749dd",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "892c27e60397ea0c7239107527f80a5d24bb0a30e8dcadc4f51cd1cdb3165368",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -1253,7 +1253,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -1279,10 +1279,10 @@
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_projects.py": "b92b14b6e9c605cd17e0d95fc1c61125202de264f4acdd1984d69d1c10f2bd5e"
     },
-    "reason": "AC-07 test_projects.Projects.test_new Coverage is explicitly selected. The ordinary new-project path still initializes without any framework metadata."
+    "reason": "AC-07 test_projects.Projects.test_new New scope rows belong only to the framework model. First-time initialization continues to create a consumer without the proposed type machinery."
   },
   "FR-10": {
-    "inputs": "5d195bd4b182e3a609dc8f6fc6930c6a0728454ba8ce1e86552f46ee775b1502",
+    "inputs": "1ef227a6c8d54e0ca5d8d748bcabf9d6e1f54b0b056a41d2fc31afa1d9acea7f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "afbdea881bb6987160ad1676fcff886638ec1d20fad9c5fb05b39eb3828c2f3d",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -1442,7 +1442,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -1475,7 +1475,7 @@
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1568,14 +1568,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-08 test_obligations.Obligations.test_publish_once The three new obligations have distinct local cases. Publication remains an explicit separate operation and the repeated publication case retains one issue."
+    "reason": "AC-08 test_obligations.Obligations.test_publish_once Nine local obligations have distinct cases and no remote bindings. The repeated publication fixture still produces a single issue."
   },
   "FR-11": {
-    "inputs": "f1a992d81b1251b5e2f81a6ca139d51e1cb0389b982e9eaf8289899963520cae",
+    "inputs": "130eb5e9887c07c70d238279724de74f728ac9d9de6dbed1d43627976917b4b9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "885b7acd112556d5c74158af031a0296df80ba409ce6f97286e4482c9303ae2c",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -1738,7 +1738,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -1773,10 +1773,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-09 test_development.Development.test_views The new roadmap entries reference their own obligations and cases. Status projections still distinguish implementation from verified delivery."
+    "reason": "AC-09 test_development.Development.test_views Inspected all nine milestone mappings. The first is planned and the remaining eight have explicit prerequisites. The status view keeps all nine requirements proposed."
   },
   "FR-12": {
-    "inputs": "393068916c3fcc5ecc13edb95b89b8e288be09a02d23cf64a8e798e87bddeb55",
+    "inputs": "9b2e1dff32433dcbeebfa73a4dc4fb77612e372fa16a4ab115867e2bd2f6f4eb",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "ef56d0b1451501dede6fb05ddd2aa9b17e399d3848e52e87a127cb5f4a0182ac",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -1891,7 +1891,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -1918,7 +1918,7 @@
       "test:tests/python/test_adoption.py": "2852453777c18d27e33bc6b2f8eebce7890eb886247bc093245b8dfb1d88f462",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2011,14 +2011,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-10 test_development.ScopedReview.test_review_checklist The stronger installer test changes shared evidence. Contract previews still expose the changed inputs and require a current reasoned decision."
+    "reason": "AC-10 test_development.ScopedReview.test_review_checklist The new scope rows change shared review inputs while leaving all accepted edges and validators intact. The preview still identifies changed evidence separately from passing tests."
   },
   "FR-13": {
-    "inputs": "f1fdff3d501f27f7b3b41c9ba29eeb7abb301a93e991f6ecf87053b1b9f0664d",
+    "inputs": "295290cfe55c984ecf236023768ad15c6f57987ce74d845bfa0104bbf0afa087",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "7f755489acbde38df6689e26d5a13a07b129e542790f5a8bc3b9e795c8fcf570",
       "binding:metadata/semantic.json#implementations/python/handbook.py": "c13ecd11b69493167d1d5d7ad35acfbadd1e48ff008333169f82e015eb0209f2",
@@ -2127,7 +2127,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -2152,7 +2152,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "2852453777c18d27e33bc6b2f8eebce7890eb886247bc093245b8dfb1d88f462",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2245,14 +2245,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-11 test_adoption.Adoption.test_protected Portable instructions extend managed procedure content. Protection of edited regions and the conflict check before installation remain effective."
+    "reason": "AC-11 test_adoption.Adoption.test_protected The incremental preservation requirement is future work. The managed-region check continues to protect existing hand edits under the same ownership rules."
   },
   "FR-14": {
-    "inputs": "ff9935e46297b7b05d638510217ae91c01ef66bf1040ddc1b1ad57f496ccc53f",
+    "inputs": "c1ab74422cba47fada6e1c9cbabdb393b85ce8b573b1ee1234d193b3b601dc0e",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8708a536536d71979b7a317f7b19a6e18adb14c4bd512e9a792c9c97f6aa50c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -2366,7 +2366,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -2393,10 +2393,10 @@
       "test:tests/python/test_adoption.py": "2852453777c18d27e33bc6b2f8eebce7890eb886247bc093245b8dfb1d88f462",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2"
     },
-    "reason": "AC-12 test_adoption.Adoption.test_agent_pack The original count of 17 excluded two specialists. The 19-guide installation now checks both complete bodies alongside the five existing guides and still refuses an edited guide on sync."
+    "reason": "AC-12 test_adoption.Adoption.test_agent_pack Model additions leave the installer, package and procedure contracts untouched. The clean consumer still receives 19 guides and rejects overwriting local edits."
   },
   "FR-15": {
-    "inputs": "7bd8e5396fd5f1604a4832ec3829863806ae771ecb25d798c59b04cefc755c56",
+    "inputs": "360b6c03bdcabc50c3ec363832397378b4051a40dc18e00ed8749034043b2e5c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5460903945ab5deb0bb618b2a80be4545ff684460499d90419a57f0a6e3e0509",
       "binding:metadata/semantic.json#implementations/python/composition.py": "2b53faf78a36f04be176c505e0326d4787f415cea9235cf611ffe2583365bc54",
@@ -2516,7 +2516,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -2544,10 +2544,10 @@
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-13 test_semantic.Graph.test_profile The new bindings use existing Function and Test declarations. The schema profile check still rejects invalid vocabulary."
+    "reason": "AC-13 test_semantic.Graph.test_profile All 28 additional clause classifications use existing requirement properties. No new schema definition is active and invalid profiles remain rejected."
   },
   "FR-16": {
-    "inputs": "1bc25f2628404c0201a6a584cc4faf3a500cc912e9446923e4fbeee0b0676660",
+    "inputs": "8eb0a8984f62929af5b5cc23e8e627bec2ecd6bf1841e8b7c2ab4abc6356776b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "47e0f51e2b8b33b4b45a4ae17ff2064dc053e477ed3ce24ef30533fdc2ef0789",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -2730,7 +2730,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -2765,10 +2765,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-14 test_semantic.Graph.test_roundtrip The guidance links use distinct authored assertion identities. Round-trip expectations for qualified parallel statements remain unchanged."
+    "reason": "AC-14 test_semantic.Graph.test_roundtrip Compared semantic metadata with the base. Existing assertions are identical and the added classification nodes preserve the qualified relation round trip."
   },
   "FR-17": {
-    "inputs": "a9788ab07cdf520231ae872f34ba6f8d1cb54a89b06922d2f90aa6639c324af1",
+    "inputs": "71251893be5512d743c98748de931c92dc31cd1c9e214acd7a009253173ee8f1",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5ffbbbcac28b9b85aeaa50f7eaf1ce4e387767472cdda1ef58d160e1f5709d52",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -2890,7 +2890,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -2917,7 +2917,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -3010,14 +3010,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-15 test_semantic.Graph.test_external The added declarations resolve by source context. External region handling still preserves the independently tested boundary."
+    "reason": "AC-15 test_semantic.Graph.test_external The new Markdown headings use stable section identities. They add no declaration region or path remapping and the external quotation check retains its original expectations."
   },
   "FR-18": {
-    "inputs": "3d271022333c7e1123f70a01a8f28bb1f01c016c8e1a9d5121285214f8caa027",
+    "inputs": "2197f5c364358116833621156726f91b0e233da87bb78679ffe24c9918c78aff",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0fe3ebb3560b6582615d6bff6263ae976316317ae45ce46f6c96c300f1b9138f",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -3207,7 +3207,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -3243,10 +3243,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-16 test_semantic.Graph.test_queries Added procedure dependencies provide new paths without changing traversal. Existing witness and query scope assertions still pass."
+    "reason": "AC-16 test_semantic.Graph.test_queries New paths start at proposal clauses and follow existing prerequisites. No prior dependency was redirected and scoped witness queries preserve their previous answers."
   },
   "FR-19": {
-    "inputs": "2f9a1927e7c396585ff4c2e405bf1712951a3582f7ec0e9d1910d036d580ed52",
+    "inputs": "d4fad67ad06eac2c02008b576bce1015fcf3337263c0b8806535205b10b90ec6",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0479f2274d18345d572e0276387bb9d9120d33451486531cc7ea923ff469a52a",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -3459,7 +3459,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -3496,7 +3496,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -3589,14 +3589,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-17 test_queries.Queries.test_switch A workflow prerequisite is a static edge. The branch-switch case still replaces the active read set when selection changes."
+    "reason": "AC-17 test_queries.Queries.test_switch New prerequisites are explicit trace links. They leave the conditional read declarations intact and branch switching still replaces the active dependencies."
   },
   "FR-20": {
-    "inputs": "e4e619151ede135e1d7e79e477b2984fe56ec75da26ebab41bdc134c9fa04699",
+    "inputs": "f3e1d069feaad16017aed4eb31dde7499aa8d935c72f6ee75cb02e2ee6bdcc23",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fc1457c20a6f29d51d7be739f8de2cbdb8b2ca1b2e4eb66a3b5dc47ae013a6f3",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -3812,7 +3812,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -3849,7 +3849,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -3942,14 +3942,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-18 test_incremental.Replay.test_diamond The additional guidance sources do not change incremental scheduling. Shared descendants in the diamond still agree with cold evaluation."
+    "reason": "AC-18 test_incremental.Replay.test_diamond The proposed incremental regeneration scenarios do not modify the current incremental engine. Cold and incremental results still agree on the diamond case."
   },
   "FR-21": {
-    "inputs": "64ba49f6b95a70803ecd8e9415c431ef5d787f3210ee0ddf77dadc0942ddc54a",
+    "inputs": "6ccb01dfea0a8a05a39e98602918aaff17defe129fae6219ebdf6425e3c3a10b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "7323b947974267d6cbb1b7622544b48a770bba54a64a1e32112c2d3797c07c50",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -4138,7 +4138,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -4173,10 +4173,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-19 test_semantic.Graph.test_static The coverage module is an additional analysis target. Source extraction still observes declarations without executing the inspected program."
+    "reason": "AC-19 test_semantic.Graph.test_static The added document classifications expose no new Python sources. Static observation still handles the independent fixture without running the module."
   },
   "FR-23": {
-    "inputs": "8248294963500fc6c5981afcacec89414b5935f49d8fd5337fc9378a57aeb076",
+    "inputs": "b829a30c1b08a91638e5746cbc9c710253e6236315a3ee59d2e52268f62abee5",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c49c0b1c3b9c96bd5293373441d84880d2d5d8cc7e0afb68033de4dab4b5d2e2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4338,7 +4338,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -4374,7 +4374,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4467,14 +4467,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-21 test_revalidation.Revalidation.test_switch The procedure points to revalidation while leaving its observation rules intact. The switch case still invalidates evidence when the selected input changes."
+    "reason": "AC-21 test_revalidation.Revalidation.test_switch The new proposal depends on the existing revalidation contract. No prior input selection changed and the switch example still detects the newly active dependency."
   },
   "FR-24": {
-    "inputs": "c22063923e16767e63ebd68fefa9d83d11c41befedb583b573f362308dc53d1a",
+    "inputs": "78e9c6e07647343f368178e0db657bd0ff5268447c2ef7be1fd83b878720e6da",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "adf8f4e1e70ef4700d846a63d6c0c44526c0532cc7283942403fcc406ec67cd2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4649,7 +4649,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -4686,7 +4686,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4779,14 +4779,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-22 test_controlled.Controlled.test_obsolete The extra repair instructions do not authorize a patch. An obsolete candidate is still rejected before any application."
+    "reason": "AC-22 test_controlled.Controlled.test_obsolete The proposed witness loop has no executable binding. Current guarded application still rejects an obsolete staged digest."
   },
   "FR-25": {
-    "inputs": "f3b44463419f7ed9f846e1fefdec53cf2a9416cab8260d9789913b400eb60984",
+    "inputs": "cb84d19c850422e95003f36abbe6ad9a35df18135ee593db6bef81bebce962ed",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "ddf33e28e0317aa7808cec427212b0efd76e1065e5a94cc38d4a9acb8b4e4db7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -5007,7 +5007,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -5046,10 +5046,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses Exploration adds a schema path example. The scoped brief still reports bounded witnesses and incomplete evidence independently of that prose."
+    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses The new clauses supply inspectable graph paths without altering earlier scopes. Existing brief limits and witnesses retain their original semantics."
   },
   "FR-26": {
-    "inputs": "004f5dbfb157ff380e4d1bfd81b3df17a26aae917045d39f7212c504314df91c",
+    "inputs": "9709db26f59f224094627d387045d538530d10823663ccaae7a3aac6093b0bc8",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5547b912236a507b2d582fbaa486181ab9590ae7ae61bc67f2a99bffa84d7809",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -5263,7 +5263,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -5301,7 +5301,7 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "ccbce1778fbc4c152339fed7db2123177a3b3d269f94083dcacaac9a9b8bcab6",
+      "validator:bindings": "b00de0aca95be2a239afc877b1528a6f3679aa51137b419a165811f747ad70e7",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5394,10 +5394,10 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:bindings:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "validator:core": "a9faa4eb11b9f0ff9b3a84ce0193577492f27c4c7f96615a2c24c4a044a62c49",
+      "validator:core": "e4bd70e756955d216caef5fce3d5bc332bb96eca40a20cedfe8a0ff3bc868ec9",
       "validator:core:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:core:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:core:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5491,14 +5491,14 @@
       "validator:core:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:core:metadata/core.json": "cf96ec0636d21dd4be0fc98b1c2b689aa67c80941d0d212dd3d1e7ea02365eb2",
       "validator:core:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:core:metadata/semantic.json": "b4de67b7ad941a695b8ae166c7349c2c6252bfe5316e0c8f4b72aefcd5bd2d27",
+      "validator:core:metadata/semantic.json": "c18563b11dd191fabf1899de15c99630bf15bc2946014646aa201e6c208cd6a9",
       "validator:core:tools/core_adapter.py": "3a3c487eac41c410234f4955f30361ddfe4edbb07599d904c66f142a7ff98c73",
       "validator:core:tools/core_contract.py": "63c1345a00bf22eda7efd1a271ca1bb5abdd73baa0afbea59c38b57045d40d19"
     },
-    "reason": "AC-27 test_selfhost.SelfHosting.test_coverage Both new functions are covered by explicit accepted edges. The independent self-hosting audit continues to report unmapped functions rather than inferring coverage from a guide."
+    "reason": "AC-27 test_selfhost.SelfHosting.test_coverage The new classifications leave the accepted function graph intact. The bindings audit still reports 223 of 296 linked functions and no errors. No proposed capability is counted as implemented."
   },
   "FR-30": {
-    "inputs": "29adabf7dd936771867a71ac96d659164a99cdf96e283a4615b40699ac8ee7d1",
+    "inputs": "84a8f77176ed610d50cd654f7b579578c14f779fd97cdac43ffb87db0b394537",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "cd34b761135adb021e8982689b0307fc81a0434d9ea21bbb55bed32deac675d6",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -5723,7 +5723,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -5763,10 +5763,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings The new workflow, workspace and publication contexts use explicit pairs. The union case still excludes undeclared combinations."
+    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings Verified all previous feasible pairs are unchanged. The new requirements add 24 explicit contexts, and union selection still excludes undeclared combinations."
   },
   "FR-31": {
-    "inputs": "af9a60b4cff3f33bff23c293250fa67a7a770cb03dda8262527e947d54cc07d1",
+    "inputs": "fbee8e0da60d1eebbccd30709f73a4f85312cc74b0e88532f26660d24edf9c53",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "94750abf6ac1330945c1dd90213383fba74d2f958799c3f5b2114f2c3e4218ad",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6017,7 +6017,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -6059,10 +6059,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback New test mappings follow the same selection mechanism. Missing test coverage still triggers conservative full discovery."
+    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback The nine proposals intentionally have no executable tests. The scoped preview correctly reports missing mappings and falls back to full discovery."
   },
   "FR-32": {
-    "inputs": "e35ffb3244800242f723c9c7a307d550cb995d399aca3625cc407a9436556288",
+    "inputs": "66b5a5a5344a7ba8ed4c659b94d3344512e48ff25c6f77bbcace119ae811cdf3",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8de58a6571e5ab02cc3cc531c3557b4721928a24d199cc5e214223026da993bf",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6313,7 +6313,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -6356,10 +6356,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage The expanded framework classification includes both specialists and their procedures. The independent coverage check detects omissions and the diagram output is stable."
+    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage The 28 new classifications cover the business intent and all nine functional, formal and acceptance triples. The framework model has no unclassified items and the system diagrams are unchanged."
   },
   "FR-33": {
-    "inputs": "42a0514bbf1b5d05f39a3ed98186b0597fab64ee798cebd225b52bd0c126a407",
+    "inputs": "361d9ac4a335f5d3b24d9b6770efef86a3de18f70501d6e435b723628c3f4cf2",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "919e1aae20485901216b506bc4658bd8b238a048fe4f2eceb2589036adb8c0d1",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6621,7 +6621,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -6664,10 +6664,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts All 19 installed procedures retain the shared relevance brief, fallback guidance and local validators. Compact instructions now include the portable decision section."
+    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts The framework contexts add no new procedure contracts. The installation checks continue to exercise shared relevance guidance for all 19 procedures."
   },
   "FR-34": {
-    "inputs": "f8a5d5214f1f0639db19ced95fb1de96c663fb443cca241373bc9a0fe1ede9d4",
+    "inputs": "55a75286d5413f1721a5fa018bcc9887222e8e0ecba744a0c73ff97073325dc7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "eb0647967768e0cfd79c63931c2d1c39d3d07c591446987502dc8be1b3b3e093",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6945,7 +6945,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -6990,10 +6990,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance The new admission predicate adds diagnostics before the relevance check. Staged classifications still determine the result independently of working edits."
+    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance The added classifications use only the existing staged model schema. The staged-only case still detects missing tags independently of working-copy repairs."
   },
   "FR-35": {
-    "inputs": "f792d6a6d48426265f53919339a6a5f97d5a678ee15f47b4b9adb5a6a4ba4b0b",
+    "inputs": "689673e5471d5acbd483552306aaf792c0f2da1a2fa9cc3c95a0523bf66e9e51",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "bb5793817968714822040715ef492d7b0691dc52d737030428fbd20b7fd998d4",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7248,7 +7248,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -7292,10 +7292,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions Ownership now includes the guidance implementation and tests. The framework omission examples still reveal absent classifications and the shared CLI only adds an agent operation."
+    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions The proposal introduces no module owners. All 35 direct dependency findings were traced to their separate scopes and the existing omission fixtures still detect deleted ownership coverage."
   },
   "FR-36": {
-    "inputs": "1c62ef1aeb70d414d5b63abc1e3d033ac55b61285f312afcd0085ead59091f15",
+    "inputs": "ed49914f282a490ba61f9b7ad6eda7ed2b7d448bc9f515c9d14c7b7d673be714",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "65a99969a6d46e631929f00b6111d02cebab0a410b4f87f5a56f61d52a95d549",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7553,7 +7553,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -7597,10 +7597,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness The shared CLI changed only its agents choices. Reviewed workspace exclusions retain their original ownership boundaries and the changed-witness test still invalidates stale decisions."
+    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness The newly recorded exclusions bind only proposal dependencies. Existing dispositions are unchanged and the freshness case still reopens a changed witness."
   },
   "FR-37": {
-    "inputs": "0e11ca0bda533c3fdd0c4c464c06c28fe7cbf2ddf22172d22b340aa585fc35f1",
+    "inputs": "3e49a1aff9b41af1c8fca746390d8ce95bc89531a93d697e6762afbdc8058155",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a78d0acdc8b9362e53228ef425cd6a363d1c6857622bfaff24f50768ae7a53f9",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7886,7 +7886,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -7932,10 +7932,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-38 test_relevance_review.Review.test_incremental_review The workflow check reads the same staged snapshot as existing admission. Incremental comparison still distinguishes inherited findings from newly introduced gaps."
+    "reason": "AC-38 test_relevance_review.Review.test_incremental_review The new contexts and proposal-specific decisions produce no pending discrepancies. The incremental comparison still distinguishes inherited findings from newly introduced ones."
   },
   "FR-38": {
-    "inputs": "bb7e32ce57d9219e1186dea8dbaab897891b9bea1bb7a4e9f104aefc4c2be258",
+    "inputs": "4d49e46dbe0d1ecd444f4fa9a69659bc5934f1feb2c2ae692666d946434cd7d8",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fd8e7c9d558f9c253de6e06fc2fd00dc44faceabe6c074ceb7a2c7d2b1ee2868",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -8122,7 +8122,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -8158,10 +8158,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses The guide uses the schema projection as evidence only. Schema witness changes still affect the active claim and the registry remains authoritative."
+    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses FR-48 proposes a consumer of projected definitions. The active schema and witness selection are unchanged and the schema sensitivity case still detects a modified witness."
   },
   "FR-39": {
-    "inputs": "8785397c943ff51457453f9d9cd7bee7d8938795e5f8610995cc6aa54bb07802",
+    "inputs": "bf26463972d6ffb2f40c9b783d54facd2d13182ddda9129f36c47f7ccd6b09d0",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a5a53d5446a7e8b6b75cdb163d551f9f2e8c446234c14aee610cabe0af5371f5",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -8405,7 +8405,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -8449,10 +8449,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection The added process and component pairs are authored in the existing model. Projection still agrees with the independent scoped selection expectations."
+    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection Compared the old and new relevance models. Flows and transitions are identical, and the model projection still exposes unverified interface labels without assigning program types."
   },
   "FR-40": {
-    "inputs": "8d52acc3f979cb573d02115c26794a09a11320ac34631668e52d1cd5fd7a1b5e",
+    "inputs": "db721858154b805eb6e6700c30bb30b88e58274c9dbd179f078f28493c5edcf9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a3411d6ef5f85565b8d796cd2c0e51c7d23a78fafdd62ca16a67b09f2dedc8fb",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -8700,7 +8700,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -8745,10 +8745,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary Guidance tells implementers to inspect effects. The capability planner remains read-only and the authority boundary is still tested independently."
+    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary The proposed search procedure has no operation binding. The read-only planning fixture still rejects an execution step beyond the permitted effects."
   },
   "FR-41": {
-    "inputs": "3b62d3a4a148c8d95792c699c6f822e70539904a13439160c5fb50cbff4a0b8c",
+    "inputs": "24963ad948ac0d961e41bfcc683b9b59aa66bfe6c3bcbc41db62f3334c1f7dfe",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "12afd4a16155c1c917a7f388df6dc6b5a9745646846471eced5f64c9d98f4130",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -8951,7 +8951,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -8991,10 +8991,10 @@
       "test:tests/python/test_rules.py": "3d305f84e3cbf624417d05dbf66203da76e2a20aef564ea628e21ce1cbb183af",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-42 test_rules.Rules.test_completeness The new rule examples require declared completeness. Evaluation still leaves absent facts unknown when the relevant scope is incomplete."
+    "reason": "AC-42 test_rules.Rules.test_completeness The typing rule proposal installs no inference extensions. Missing facts outside an explicitly complete scope still produce an unknown answer."
   },
   "FR-42": {
-    "inputs": "a468812a5ba9e27965bf328dd366e1f03cff1600d819ac9ffc7016283cfdc1d9",
+    "inputs": "5dc4f34e7674fdacc0879ee1346d61018243620427c4c7aaafbe8f0d7674a9ed",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "294c3f5321b6b1b4bb015cb5ae74370a2e3720982f9d90dae708e933b5b414c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9245,7 +9245,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -9292,10 +9292,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-43 test_learning.Learning.test_independent_decision Triage now calls out duplicate origins. The learner still requires an independent decision and proposal generation cannot confer acceptance."
+    "reason": "AC-43 test_learning.Learning.test_independent_decision The new roadmap does not accept learned knowledge or introduce sources of authority. The independent-decision case continues to distinguish proposal from approval."
   },
   "FR-43": {
-    "inputs": "e341434042e8d505ccd2e40561149c0be0aa41dc7a31511a3cee8cd518382b0e",
+    "inputs": "2c9dd7ae8357c6582972c80834d042c1db6825cbe33b4e58568c50c139de6a6f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "e02e46b192186dcd91feadeb6e103a82eb76f412d81992365b2fbdab9ec95933",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9548,7 +9548,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -9596,10 +9596,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-44 test_composition.Composition.test_invalidation The maintenance example supplies a version and explicit context. Mapping edits still invalidate the affected derived results under the existing composition tests."
+    "reason": "AC-44 test_composition.Composition.test_invalidation The type mapping proposal leaves existing vocabulary composition rules unchanged. Mapping replacement still invalidates dependent conclusions."
   },
   "FR-44": {
-    "inputs": "e4c3c11d78473bffac5018c86d5fb972430b797dbf685b2e6499930cd5c00594",
+    "inputs": "ee9142c1f6759723d65eab1c2bacbf932b3e959703ed0e0737994cde715fb8bd",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8f0c81e10e96646bc92796aff78938e2f4d67c91fe941b55bfe21771a02e8f7b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9866,7 +9866,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -9918,10 +9918,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-45 test_assessment.Assessment.test_permissions Verification instructions use a separate controller. The permissions mutation remains ineligible and no guidance operation supplies candidate authority."
+    "reason": "AC-45 test_assessment.Assessment.test_permissions New proposal contexts leave the competency oracle, protected controller and permissions unchanged. The authority mutation case still rejects weakened execution conditions."
   },
   "FR-45": {
-    "inputs": "0c9c961c401cb2a189688ada0e56152711eb1d92cdb8a3e212b047a058050689",
+    "inputs": "6a19d93e38b56fe999c0e10cbb658b823b3746cb0765c313d5650f9aeb25102e",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6d9e957a4ec239a86e1a98886836fe87b7c5727c0d44b8d7fb85c079700d7e0e",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10192,7 +10192,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -10245,10 +10245,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-46 test_guidance.Guidance.test_decisions The prior compact procedures omitted ontology operations. The published tree installs the same scoped instructions for planning, triage, model paths, rules, composition and assessment. The four focused checks and clean upgrade confirmed the limits on authority."
+    "reason": "AC-46 test_guidance.Guidance.test_decisions The proposed generation stages change no operational workflow. The existing role-by-role check still finds the commands and authority limits in the installed instructions."
   },
   "FR-46": {
-    "inputs": "5d91b717c34d40a8d1198e6bd553e1052ceaacc9aaacc431ba533524ccd38592",
+    "inputs": "2e434eb6019ca15dd0c338fd0e407b678b7ebace57eb71d2f4e7d81c278a62ec",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5030dfd46176c742366bb55367abce8a6e4162ba92c4561b98b283fdfb156a7b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10520,7 +10520,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -10573,10 +10573,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-47 test_guidance.Guidance.test_specialists The clean wheel and upgrade both produced 19 matching procedures. The two new roles preserve independent review of proposals and explicitly leave incomplete negative evidence unknown."
+    "reason": "AC-47 test_guidance.Guidance.test_specialists The additional roadmap tags do not alter the two specialist procedures. Their independent checks for unresolved knowledge and proposal review remain intact."
   },
   "FR-47": {
-    "inputs": "440752c59443330b297d66fea909df46ed554605e1687ef5bb5691d51a953583",
+    "inputs": "1c5f9298d0fed5ebc9cf43ca372838d78bcf906e347c2f13fd2db5c4fba89a15",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0762731264c506b364a23882510c7fee4e5034e501643e4bde1c19101b1dafac",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10849,7 +10849,7 @@
       "shared:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "shared:metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
       "shared:metadata/relevance-evidence.json": "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
-      "shared:metadata/relevance.json": "e38e7eaa06fff7d3466803e62b83363d9e3e2cb0304287d9a48d19c5dd5985e1",
+      "shared:metadata/relevance.json": "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
       "shared:metadata/semantic.json": "5ba0f451620157d0cdc1a9b4e9694729a6838689459cb3cea9386680920b41c8",
       "shared:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "shared:pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
@@ -10902,6 +10902,6 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-48 test_guidance.Guidance.test_coverage The old CLI rejected the operation. Missing delivered bindings, packaging, prerequisites and examples now fail. A broken staged triage operation was caught despite a clean working copy. This verifies structural coverage only."
+    "reason": "AC-48 test_guidance.Guidance.test_coverage All nine new entries are proposed and correctly impose no delivered-feature obligation. The missing-guidance mutation still fails for each delivered stage."
   }
 }

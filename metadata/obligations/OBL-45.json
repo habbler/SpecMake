@@ -1,0 +1,24 @@
+{
+  "title": "Counterexample-guided implementation generation",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-54 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-54"
+    ],
+    "contract": [
+      "FM-40"
+    ],
+    "acceptance": [
+      "AC-55"
+    ]
+  },
+  "cases": {
+    "synthesis-54": "AC-55. Replay independent witnesses and bound isolated repair attempts."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-44"
+  ],
+  "escalate": false
+}
