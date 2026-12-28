@@ -283,6 +283,9 @@ def main() -> int:
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
+    learn = commands.add_parser("learn", help="compare evidence with a committed ontology")
+    learn.add_argument("observations", nargs="?", help="project-relative observations JSON")
+    learn.add_argument("--at", default="HEAD", help="trusted accepted Git revision")
     rules_cmd = commands.add_parser("rules", help="evaluate scoped rules without granting verification")
     rules_cmd.add_argument("program", help="project-relative JSON rule document")
     rules_cmd.add_argument("--cold", action="store_true", help="bypass compiled rule reuse")
@@ -354,6 +357,13 @@ def main() -> int:
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "learn":
+            if __package__:
+                from . import learning
+            else:
+                import learning
+            print(json.dumps(learning.report(root, index, args.at, args.observations), indent=2, sort_keys=True))
+            return 0
         if args.command == "rules":
             if __package__:
                 from . import rules

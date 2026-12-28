@@ -908,6 +908,17 @@
   },
   {
     "depends": [
+      "AC-43",
+      "ADR-36",
+      "FM-26"
+    ],
+    "digest": "fd4724000f73f019d124408b2dd7f4d67907b24c9e91cf9ce87ab1a2be167be8",
+    "id": "ADR-41",
+    "path": "architecture/learning.md",
+    "title": "Separate proposals from the accepted Git snapshot"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],

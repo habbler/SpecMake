@@ -52,7 +52,7 @@
       "UC-15"
     ],
     "exit_code": 0,
-    "inputs": "758101318e9a020fc626f3e8d02eb3f62a686db4f0b123a6a0adc245a05b59b6",
+    "inputs": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
     "result": "passed",
     "validator": {
       "command": [
@@ -157,7 +157,7 @@
       ],
       "subject": "77229731e4c49b7ee497e41af9e450a9b66fd2b882b9ac5a0389c02189e4129e",
       "target": "python",
-      "validator": "06bfc09e78e2ac067bec3b18fc927a2ab5f86647d2425599c23b0131068230f3",
+      "validator": "8ce4da99ad972e06831c956883ac28383d210dcb67764e3a4087bc113182dad8",
       "vocabulary": "def1eb617ee4ef2c91a761a765cc9926072eefdfe93b08572f1e9e0650f66e7c"
     },
     "comparison": {
@@ -499,7 +499,7 @@
         }
       },
       "errors": [],
-      "inputs": "474e1bdd2020cfe99b74199800a7a7109aefa9661e973a9758f852ac9539abb9",
+      "inputs": "bab940721ecbd49a14f62f673ae35e76c05908e11fc77adf8f1913b02b4b9745",
       "references": [],
       "result": "passed",
       "versions": {
@@ -509,7 +509,7 @@
       "witness": null
     },
     "exit_code": 0,
-    "inputs": "474e1bdd2020cfe99b74199800a7a7109aefa9661e973a9758f852ac9539abb9",
+    "inputs": "bab940721ecbd49a14f62f673ae35e76c05908e11fc77adf8f1913b02b4b9745",
     "result": "passed",
     "validator": {
       "assumptions": [
