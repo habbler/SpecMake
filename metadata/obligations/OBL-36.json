@@ -1,0 +1,24 @@
+{
+  "title": "Use ontology in ordinary workflows",
+  "kind": "development",
+  "question": "Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.",
+  "links": {
+    "requirement": [
+      "FR-45"
+    ],
+    "contract": [
+      "FM-31"
+    ],
+    "acceptance": [
+      "AC-46"
+    ]
+  },
+  "cases": {
+    "guidance-36": "Compare installed and local instructions for planning, negative evidence, versioned mappings and assessment. A plan must never grant permission to execute."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false
+}

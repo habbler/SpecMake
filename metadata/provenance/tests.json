@@ -1,5 +1,5 @@
 {
-  "inputs": "e07a63bf1bc2ca0a0e3d0d897309cb6963794bbdba400817bcdb7ae781a73443",
+  "inputs": "604af070d032d40663416b0c4b53b3c9d9392aab62d33d571592d5a051e1a57d",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -95,6 +95,9 @@
     "test_exploration.Exploration.test_revision",
     "test_exploration.Exploration.test_scoped_witnesses",
     "test_exploration.Exploration.test_sync",
+    "test_guidance.Guidance.test_coverage",
+    "test_guidance.Guidance.test_decisions",
+    "test_guidance.Guidance.test_specialists",
     "test_histories.Histories.test_evidence",
     "test_histories.Histories.test_graphs",
     "test_histories.Histories.test_propagation",

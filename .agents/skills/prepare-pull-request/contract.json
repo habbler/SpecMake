@@ -1,13 +1,27 @@
 {
   "id": "SK-15",
   "name": "prepare-pull-request",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-10",
     "ADR-04",
     "AC-08",
-    "FM-17"
+    "FM-17",
+    "FR-09",
+    "FR-11",
+    "FR-14",
+    "FR-26",
+    "FR-28",
+    "FR-29",
+    "FR-34",
+    "FR-35",
+    "FR-36",
+    "FR-37",
+    "FR-44",
+    "FR-45",
+    "FR-46",
+    "FR-47"
   ],
   "inputs": [
     "reviewed diff",
@@ -28,5 +42,22 @@
     "accepted intent",
     "independent evidence",
     "unrelated work"
-  ]
+  ],
+  "guidance": {
+    "FR-09": "specmake init --existing",
+    "FR-10": "specmake unresolved",
+    "FR-11": "specmake roadmap",
+    "FR-14": "specmake agents init",
+    "FR-26": "python3 tools/selfhost.py audit --summary",
+    "FR-28": "git diff --cached --stat",
+    "FR-29": "specmake hooks status",
+    "FR-34": "specmake hooks run",
+    "FR-35": "specmake relevance-review --json",
+    "FR-36": "specmake relevance-review --pending",
+    "FR-37": "specmake hooks run --base HEAD",
+    "FR-44": "specmake assess --baseline BASE --candidate TIP",
+    "FR-45": "specmake agents sync",
+    "FR-46": "specmake agents check",
+    "FR-47": "specmake agents coverage"
+  }
 }

@@ -1,14 +1,17 @@
 {
   "id": "SK-09",
   "name": "architecture-review",
-  "version": 3,
+  "version": 4,
   "requires": [
     "RULE-03",
     "ARCH-01",
     "ADR-01",
     "FM-03",
     "ARCH-12",
-    "FM-17"
+    "FM-17",
+    "FR-32",
+    "FR-38",
+    "FR-45"
   ],
   "inputs": [
     "candidate diff",
@@ -32,5 +35,9 @@
   "preserves": [
     "working tree",
     "independent checks"
-  ]
+  ],
+  "guidance": {
+    "FR-32": "specmake relevance --views",
+    "FR-38": "specmake graph schema"
+  }
 }

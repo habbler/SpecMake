@@ -1,0 +1,34 @@
+{
+  "id": "SK-19",
+  "name": "ontology-reasoning",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FM-17",
+    "FR-46",
+    "FR-39",
+    "FR-40",
+    "FR-41",
+    "FR-44"
+  ],
+  "inputs": [
+    "question, pinned facts, rule program and completeness assumptions",
+    "revision, relevancy model and change selectors when available"
+  ],
+  "outputs": [
+    "scoped answer with witnesses, unknowns and counterexamples",
+    "change brief or broader review with limits"
+  ],
+  "validators": [
+    "Reproduce the conclusion from pinned premises and challenge one assumption."
+  ],
+  "preserves": [
+    "read-only scope and explicit unknowns"
+  ],
+  "guidance": {
+    "FR-39": "specmake graph why model:component:Ledger FM-01 --model --text",
+    "FR-40": "specmake capabilities",
+    "FR-41": "specmake rules program.json --cold",
+    "FR-44": "specmake assess --baseline HEAD --candidate HEAD"
+  }
+}

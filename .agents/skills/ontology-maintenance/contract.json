@@ -1,0 +1,32 @@
+{
+  "id": "SK-18",
+  "name": "ontology-maintenance",
+  "version": 1,
+  "requires": [
+    "RULE-03",
+    "FM-17",
+    "FR-46",
+    "FR-38",
+    "FR-42",
+    "FR-43"
+  ],
+  "inputs": [
+    "pinned vocabulary versions and evidence",
+    "revision, relevancy model and change selectors when available"
+  ],
+  "outputs": [
+    "proposed delta with support and unresolved conflicts",
+    "change brief or broader review with limits"
+  ],
+  "validators": [
+    "Compare affected identities and independent witnesses before and after the change."
+  ],
+  "preserves": [
+    "stable identities and independent approval"
+  ],
+  "guidance": {
+    "FR-38": "specmake graph show ontology:specmake:1:kind:Requirement",
+    "FR-42": "specmake learn observations.json --at HEAD",
+    "FR-43": "specmake compose manifest.json --from sales@2/Order --to plant --context '{\"mode\":\"direct\"}'"
+  }
+}

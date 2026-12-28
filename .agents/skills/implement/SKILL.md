@@ -14,3 +14,11 @@ Find the governing clause and target. Inspect current changes and run a distingu
 Generate only missing pieces or repair the smallest responsible unit. Keep calculation and I/O separate. Use deterministic tools for parsing and hashing. Do not hard-code a value that the target already reads from configuration.
 
 Recheck the original failure, unaffected cases and report plan. Return the patch scope, before and after results and any unresolved obligation.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- For an authorized repair inspect `specmake repair preview` with the local candidate arguments and stop on unrelated writes.
+- Repeat `specmake relevance change.json` after scope changes and explain any newly selected obligations.
+- Before choosing an operation use `specmake capabilities request.json` to inspect prerequisites, effects and missing inputs. A plan grants no permission to execute.

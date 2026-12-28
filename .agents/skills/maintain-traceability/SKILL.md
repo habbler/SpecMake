@@ -14,3 +14,13 @@ Separate relocation from content change. Update metadata/dependencies/trace.json
 Run plan and inspect the resulting trace. Return old and new locations, supporting evidence, changed links and unresolved cases. The bootstrap does not automatically resolve anonymous text.
 
 Inspect specmake relevance-review --pending when configured. Recheck each witness before updating a decision. Keep unreviewed findings distinct from justified exclusions. Never infer applicability from test ownership alone.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- Use `specmake anchor PATH START END` on the original byte range and reject ambiguous relocations.
+- After switching revisions run `specmake index` and investigate missing sources before accepting links.
+- Inspect `specmake graph schema` for allowed endpoint kinds before adding a relation.
+- Check cached facts with `specmake graph snapshot --audit --stats` and investigate divergence before reuse.
+- Use `specmake graph python PATH` to inspect extracted declarations. Review observations before accepting them.

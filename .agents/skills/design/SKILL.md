@@ -37,3 +37,9 @@ For a payment request, separate deciding whether a transfer is allowed from comm
 In Python use keyword-only parameters, distinct `NewType` IDs, frozen records and a tagged union where useful. Check external data at runtime. In Haskell use newtypes and sum types. In ABAP use typed method parameters, DDIC domains and explicit result or exception contracts. For other stacks use their idioms and existing checkers. Avoid extra wrappers that convey no enforceable distinction.
 
 Return the boundary map, typed contracts, a short numbered interaction trace for success and recovery, and a decision with the rejected alternative and a condition for revisiting it. Identify one test per risky interaction. Link decisions to their governing clauses and preserve superseded history. Send ambiguous behavior to a decision with two distinguishing outcomes.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- Before sharing identities across boundaries run `specmake compose manifest.json` and inspect mapping direction, version and context. Never infer equivalence from similar names.

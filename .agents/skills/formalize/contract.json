@@ -1,7 +1,7 @@
 {
   "id": "SK-02",
   "name": "formalize",
-  "version": 3,
+  "version": 4,
   "requires": [
     "RULE-03",
     "FM-01",
@@ -10,7 +10,9 @@
     "ARCH-11",
     "ARCH-12",
     "ARCH-13",
-    "FM-17"
+    "FM-17",
+    "FR-41",
+    "FR-45"
   ],
   "inputs": [
     "approved clauses",
@@ -34,5 +36,8 @@
   "preserves": [
     "approved meaning",
     "explicit unknowns"
-  ]
+  ],
+  "guidance": {
+    "FR-41": "specmake rules program.json --cold"
+  }
 }

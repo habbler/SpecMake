@@ -8,6 +8,8 @@
     "abap": "Respect package boundaries and released interfaces. Exercise ABAP Unit in the target system when available. Identify checks that need ADT or backend access."
   },
   "workflows": {
+    "ontology-maintenance": null,
+    "ontology-reasoning": null,
     "specify": ["Translate a feature request into SpecMake requirements.", "Find existing IDs. Write intent and a functional clause with a distinguishing example and a boundary. Keep open questions separate. Use stable level-two headings such as ## FR-01 Title and update trace links."],
     "formalize": null,
     "impact-analysis": ["Trace the consequences of changing a SpecMake artifact.", "Run specmake impact ID and specmake explain ID. Inspect specmake plan --diff. Separate declared paths from inferred ones and list untracked dependencies. Report risks without editing files."],

@@ -7,11 +7,12 @@ from pathlib import Path
 
 if __package__:
     from . import contracts as t
-    from . import development, function_coverage, project, python_facts, records, relevance_gate, revisions, semantic, specmake
+    from . import development, function_coverage, guidance, project, python_facts, records, relevance_gate, revisions, semantic, specmake
 else:
     import contracts as t
     import development
     import function_coverage
+    import guidance
     import project
     import python_facts
     import records
@@ -117,6 +118,7 @@ def run(root: Path, repo: Path, revision: str) -> int:
     with revisions.tree(repo, revision) as (base, commit):
         changes = subjects(base, root)
         errors = violations(base, root, changes) if changes else []
+        errors.extend(guidance.violations(root))
         try:
             errors.extend(relevance_gate.violations(root, specmake.index, base, framework=True))
         except (ValueError, KeyError, OSError) as exc:

@@ -201,9 +201,10 @@ class Adoption(unittest.TestCase):
         self.cli("agents", "init")
         self.assertEqual(self.cli("agents", "check"), 0)
         skills = self.root / ".agents/skills"
-        self.assertEqual(len(list(skills.glob("*/SKILL.md"))), 17)
+        self.assertEqual(len(list(skills.glob("*/SKILL.md"))), 19)
         self.assertIn("repair preview", (skills / "specmake-repair/SKILL.md").read_text())
-        guides = ("design", "formalize", "generate-tests", "verify", "architecture-review")
+        guides = ("design", "formalize", "generate-tests", "verify", "architecture-review",
+                  "ontology-maintenance", "ontology-reasoning")
         for key in guides:
             original = (specmake.ROOT / ".agents/skills" / key / "SKILL.md").read_text()
             installed = (skills / f"specmake-{key}/SKILL.md").read_text()

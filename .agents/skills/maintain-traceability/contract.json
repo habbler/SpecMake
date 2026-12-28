@@ -1,7 +1,7 @@
 {
   "id": "SK-10",
   "name": "maintain-traceability",
-  "version": 3,
+  "version": 4,
   "requires": [
     "RULE-03",
     "FR-01",
@@ -10,7 +10,13 @@
     "FM-17",
     "FM-19",
     "FM-20",
-    "FM-21"
+    "FM-21",
+    "FR-02",
+    "FR-07",
+    "FR-15",
+    "FR-20",
+    "FR-21",
+    "FR-45"
   ],
   "inputs": [
     "old and new fragments",
@@ -35,5 +41,12 @@
   "preserves": [
     "stable identities",
     "unresolved ambiguity"
-  ]
+  ],
+  "guidance": {
+    "FR-02": "specmake anchor PATH START END",
+    "FR-07": "specmake index",
+    "FR-15": "specmake graph schema",
+    "FR-20": "specmake graph snapshot --audit --stats",
+    "FR-21": "specmake graph python PATH"
+  }
 }

@@ -16,6 +16,15 @@ Before relying on the scope, run `python3 implementations/python/specmake.py rel
 
 For read-only questions about requirements, dependencies, validation or open decisions, follow [.agents/skills/specmake-explore/SKILL.md](.agents/skills/specmake-explore/SKILL.md) and its adjacent contract. Use the local CLI, cite the revision and supporting IDs, and qualify incomplete results. Keep investigation separate from edits and acceptance.
 
+## Use the ontology during development
+
+Use `python3 implementations/python/specmake.py` for the local `specmake` commands below. Pin the revision, question and context first.
+
+- For schema or mapping changes follow [ontology maintenance](.agents/skills/ontology-maintenance/SKILL.md). Inspect definitions with `specmake graph schema`, trace typed paths with `graph why --schema`, and check version, direction and context with `specmake compose`. Review `specmake learn` proposals against independent evidence before authoring changes.
+- For impact or verification follow [ontology reasoning](.agents/skills/ontology-reasoning/SKILL.md). Trace model paths with `graph why --model` and check rule witnesses with `specmake rules`. Missing facts remain unknown without scoped completeness. Use `specmake capabilities` to inspect effects. Planning grants no execution permission.
+- For changes to SpecMake itself run `specmake assess --baseline BASE --candidate TIP` from an independent trusted controller with pinned Git commits. Record regressions, missing answers and disputes. Graph evidence alone cannot approve a candidate.
+- When delivering a feature add an instruction to its owning workflow and a matching contract binding. Run `specmake agents coverage` and inspect the installed result. See [the procedure](USING.md#maintaining-agent-guidance).
+
 ## Required before changing framework behavior
 
 Before editing, run `python3 implementations/python/specmake.py hooks status` in the checkout. If inactive, inspect Git's effective hook and follow CONTRIBUTING.md. Install only in an empty local slot. Preserve other managers and register only a reviewed integration. Recheck status before committing. A build warning is not evidence of activation. Never disable checks to resolve a setup problem.

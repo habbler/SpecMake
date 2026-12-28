@@ -38,3 +38,9 @@ For a proposed inclusive tolerance, `accept(d, c, t) ⇔ |d − c| ≤ t` has th
 Return the original clause ID, precise definition, assumptions, witnesses, unresolved cases and evidence level. Separate reasoning, observed examples, bounded search and machine-checked proof. Name any unproved premises. Keep ordinary tests as checks unless explicitly adopted as specifications.
 
 When editing, store definitions once in native files. Use the project's IDs, stable source anchors and consumer-to-prerequisite trace links. Where typed relations are supported, a specification formalizes intent, an implementation implements a contract and a test verifies its subject. Allow multiple links in both directions. State the covered portion, target and version. Keep proposed links separate from reviewed ones. Do not configure a new backend just to write a clause.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- Run `specmake rules program.json --cold` on a bounded rule example and remove a premise. Require declared completeness before interpreting absence as false.

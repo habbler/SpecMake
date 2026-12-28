@@ -1,0 +1,24 @@
+{
+  "title": "Maintain and reason over ontologies",
+  "kind": "development",
+  "question": "Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.",
+  "links": {
+    "requirement": [
+      "FR-46"
+    ],
+    "contract": [
+      "FM-32"
+    ],
+    "acceptance": [
+      "AC-47"
+    ]
+  },
+  "cases": {
+    "guidance-37": "Install both procedures in a clean project. Check that a missing completeness declaration cannot justify a negative conclusion and a proposal cannot approve itself."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false
+}

@@ -17,3 +17,10 @@ Leave the working tree unchanged. Read project instructions, any adjacent contra
 For Python inspect broad dictionaries, unchecked casts, mutable defaults and unvalidated external records at the boundary. For Haskell inspect partial matches and where effects escape the domain. For ABAP inspect released interfaces, shared DDIC semantics and transaction ownership. Apply equivalent checks in the project's own language.
 
 Report findings by severity with path and line, violated clause, shortest counterexample, affected callers, smallest corrective boundary and a regression check. If no defect is established, state the paths examined and gaps. Do not prescribe a split just because a module is large.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- In SpecMake compare `specmake relevance --views` with the declared processes and components to identify missing ownership.
+- Check `specmake graph schema` before changing a type. Inspect projected definitions and affected consumers.

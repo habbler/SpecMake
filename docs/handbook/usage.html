@@ -97,6 +97,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-41">FR-41 · Test the difference between absent and unknown</a>
 <a href="#use-FR-42">FR-42 · Propose a new type and challenge its evidence</a>
 <a href="#use-FR-43">FR-43 · Compare concepts across independent vocabularies</a>
+<a href="#use-FR-45">FR-45 · Use the ontology in development</a>
+<a href="#use-FR-46">FR-46 · Choose an ontology procedure</a>
+<a href="#use-FR-47">FR-47 · Detect missing instructions</a>
 <a href="#use-FR-44">FR-44 · Challenge SpecMake’s self-description</a>
 </details>
 <details><summary>Project and reports</summary>
@@ -256,6 +259,27 @@ specmake assess --baseline HEAD --candidate HEAD</pre>
 <p>The <a href="https://github.com/habbler/SpecMake/blob/main/metadata/competency.json">versioned cases</a> split the eleven roadmap questions into thirteen probes. For example, the operation table is finite, so an absent deploy binding is missing within that table. The effects of a prose workflow without an execution binding remain unknown. A denial of a derived reachability fact is disputed. None of these three counts as supported. A matching negative answer still passes its reference case.</p>
 <p>The <a href="fm.html#FM-28">comparison</a> checks the original graph, a property edit, a rejected vocabulary and restoration against cold projections. It then discards the caches and reconstructs the baseline from Git. The controller rejects edited evidence and oracle files. An unchanged candidate may be eligible, but <code>authorized</code> remains false. Finite tests, design approval and implementation acceptance are separate decisions.</p>
 <p><strong>Trust boundary.</strong> Never pass a candidate-supplied commit as <code>--trusted-review</code>. This option executes independently trusted code with your permissions. It requires a separate, operator-selected full commit SHA. See the <a href="https://github.com/habbler/SpecMake/blob/main/documentation/assessment.md">review procedure and limits</a> and <a href="adr.html#ADR-43">design decision</a>.</p>
+</section>
+<section id="use-FR-45">
+<small><a href="fr.html#FR-45">FR-45</a></small>
+<h3>Use the ontology in development</h3>
+<p>In a managed consumer inspect drift, then sync unedited procedures with authorization. In the implementation workflow inspect effects before selecting a capability. A plan grants no execution authority.</p>
+<pre>specmake agents check
+specmake agents sync
+specmake capabilities</pre>
+</section>
+<section id="use-FR-46">
+<small><a href="fr.html#FR-46">FR-46</a></small>
+<h3>Choose an ontology procedure</h3>
+<p>In a new consumer install the procedures. Ask specmake-ontology-maintenance to review a proposed mapping or specmake-ontology-reasoning to explain a conclusion with witnesses. Check for unknown premises before accepting negative conclusions.</p>
+<pre>specmake agents init
+specmake agents check</pre>
+</section>
+<section id="use-FR-47">
+<small><a href="fr.html#FR-47">FR-47</a></small>
+<h3>Detect missing instructions</h3>
+<p>At the framework root check delivered requirements. For each gap update the owning contract’s requires and guidance fields and add a matching operation under Feature guidance. Check the installed wording separately.</p>
+<pre>specmake agents coverage</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="fr.html#FR-01">FR-01</a> · Partial</small>

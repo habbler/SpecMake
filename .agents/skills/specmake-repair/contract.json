@@ -1,7 +1,7 @@
 {
   "id": "SK-17",
   "name": "specmake-repair",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-04",
@@ -10,7 +10,8 @@
     "FR-24",
     "FM-02",
     "AC-22",
-    "FM-17"
+    "FM-17",
+    "FR-45"
   ],
   "inputs": [
     "approved rule",
@@ -37,5 +38,8 @@
     "independent checks",
     "unrelated decisions",
     "shared files"
-  ]
+  ],
+  "guidance": {
+    "FR-24": "specmake repair plan"
+  }
 }

@@ -49,6 +49,9 @@ Generated from identified sections. Edit the sources.
 | AC-43 | [Challenge learning with negative examples](../tests/abstract/reflective-ontology.md) | FM-26 |
 | AC-44 | [Import and map independent vocabularies](../tests/abstract/reflective-ontology.md) | FM-27 |
 | AC-45 | [Falsify claims of complete self-description](../tests/abstract/reflective-ontology.md) | FM-28 |
+| AC-46 | [Use ontology in ordinary workflows](../tests/abstract/agent-guidance.md) | FM-31 |
+| AC-47 | [Maintain and reason over ontologies](../tests/abstract/agent-guidance.md) | FM-32 |
+| AC-48 | [Detect missing agent guidance](../tests/abstract/agent-guidance.md) | FM-33 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -92,6 +95,7 @@ Generated from identified sections. Edit the sources.
 | ADR-41 | [Separate proposals from the accepted Git snapshot](../architecture/learning.md) | AC-43, ADR-36, FM-26 |
 | ADR-42 | [Resolve explicit imports before answering scoped questions](../architecture/composition.md) | AC-44, ADR-36, FM-27 |
 | ADR-43 | [Freeze the question inventory and compare Git snapshots](../architecture/assessment.md) | AC-45, ADR-36, FM-28 |
+| ADR-44 | [Keep operational instructions with their owners](../architecture/agent-guidance.md) | AC-46, AC-47, AC-48 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -152,6 +156,9 @@ Generated from identified sections. Edit the sources.
 | FM-28 | [Independent admission and scoped completeness](../specifications/formal/reflective-ontology.md) | FR-44 |
 | FM-29 | [Contract review inputs](../specifications/formal/contract-review.md) | FR-12 |
 | FM-30 | [Requirement navigation](../specifications/formal/handbook.md) | FR-08, RULE-04 |
+| FM-31 | [Use ontology in ordinary workflows](../specifications/formal/agent-guidance.md) | FR-45 |
+| FM-32 | [Maintain and reason over ontologies](../specifications/formal/agent-guidance.md) | FR-46 |
+| FM-33 | [Detect missing agent guidance](../specifications/formal/agent-guidance.md) | FR-47 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -196,6 +203,9 @@ Generated from identified sections. Edit the sources.
 | FR-42 | [Learn and revise ontology knowledge from evidence](../specifications/functional/reflective-ontology.md) | BR-07, FR-35, FR-36, FR-39, FR-41 |
 | FR-43 | [Compose independently versioned ontologies](../specifications/functional/reflective-ontology.md) | BR-07, FR-38, FR-42 |
 | FR-44 | [Validate self-description and kernel evolution independently](../specifications/functional/reflective-ontology.md) | BR-07, FR-26, FR-37, FR-40, FR-43 |
+| FR-45 | [Use ontology in ordinary workflows](../specifications/functional/agent-guidance.md) | FR-14, FR-33, FR-38, FR-39, FR-40, FR-41, FR-42, FR-43, FR-44 |
+| FR-46 | [Maintain and reason over ontologies](../specifications/functional/agent-guidance.md) | FR-45 |
+| FR-47 | [Detect missing agent guidance](../specifications/functional/agent-guidance.md) | FR-28, FR-45, FR-46 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -248,28 +258,32 @@ Generated from identified sections. Edit the sources.
 | PROC-15 | [prepare-pull-request](../.agents/skills/prepare-pull-request/SKILL.md) | SK-15 |
 | PROC-16 | [specmake-explore](../.agents/skills/specmake-explore/SKILL.md) | SK-16 |
 | PROC-17 | [specmake-repair](../.agents/skills/specmake-repair/SKILL.md) | SK-17 |
+| PROC-18 | [ontology-maintenance](../.agents/skills/ontology-maintenance/SKILL.md) | SK-18 |
+| PROC-19 | [ontology-reasoning](../.agents/skills/ontology-reasoning/SKILL.md) | SK-19 |
 | RULE-01 | [Independent evidence](../rules/validators/evidence.md) | FR-06 |
 | RULE-02 | [From intent to patches](../rules/transformations/refinement.md) | FR-04 |
 | RULE-03 | [Versioned skill contracts](../rules/agent-workflows.md) | BR-04, FR-03, FR-06 |
 | RULE-04 | [GitHub Pages handbook](../rules/generators/reports.md) | BR-04, FR-05, FR-08 |
 | RULE-05 | [Development report](../rules/generators/reports.md) | FR-10, FR-11 |
 | SK-01 | [specify contract](../.agents/skills/specify/contract.json) | BR-01, FM-17, FR-08, RULE-03 |
-| SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | ARCH-11, ARCH-12, ARCH-13, FM-01, FM-02, FM-03, FM-17, RULE-03 |
-| SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FM-17, FR-03, RULE-03 |
-| SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, RULE-03 |
-| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, RULE-03 |
+| SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | ARCH-11, ARCH-12, ARCH-13, FM-01, FM-02, FM-03, FM-17, FR-41, FR-45, RULE-03 |
+| SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FM-17, FR-03, FR-19, FR-30, FR-39, FR-45, RULE-03 |
+| SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, FR-43, FR-45, RULE-03 |
+| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FM-17, FR-06, RULE-01, RULE-03 |
-| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-07, FR-12, RULE-01, RULE-03 |
-| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-13, RULE-03, RULE-04, RULE-05 |
-| SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, FM-17, RULE-03 |
-| SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FM-19, FM-20, FM-21, FR-01, RULE-03 |
-| SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
+| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, RULE-01, RULE-03 |
+| SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-08, FR-13, FR-45, RULE-03, RULE-04, RULE-05 |
+| SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, FM-17, FR-32, FR-38, FR-45, RULE-03 |
+| SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FM-19, FM-20, FM-21, FR-01, FR-02, FR-07, FR-15, FR-20, FR-21, FR-45, RULE-03 |
+| SK-11 | [triage-issue contract](../.agents/skills/triage-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, FR-42, FR-45, RULE-03 |
 | SK-12 | [resolve-issue contract](../.agents/skills/resolve-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
-| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
-| SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FM-17, FR-18, FR-19, FR-21, FR-25, RULE-03 |
-| SK-17 | [specmake-repair contract](../.agents/skills/specmake-repair/contract.json) | AC-22, FM-02, FM-17, FR-04, FR-05, FR-23, FR-24, RULE-03 |
+| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FM-17, FR-09, FR-10, FR-11, FR-14, FR-26, FR-28, FR-29, FR-34, FR-35, FR-36, FR-37, FR-44, FR-45, FR-46, FR-47, RULE-03 |
+| SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FM-17, FR-01, FR-16, FR-17, FR-18, FR-19, FR-21, FR-22, FR-25, FR-38, FR-45, RULE-03 |
+| SK-17 | [specmake-repair contract](../.agents/skills/specmake-repair/contract.json) | AC-22, FM-02, FM-17, FR-04, FR-05, FR-23, FR-24, FR-45, RULE-03 |
+| SK-18 | [ontology-maintenance contract](../.agents/skills/ontology-maintenance/contract.json) | FM-17, FR-38, FR-42, FR-43, FR-46, RULE-03 |
+| SK-19 | [ontology-reasoning contract](../.agents/skills/ontology-reasoning/contract.json) | FM-17, FR-39, FR-40, FR-41, FR-44, FR-46, RULE-03 |
 | UC-01 | [What changes with a rule?](../specifications/business/semantic-dependencies.md) | BR-05 |
 | UC-02 | [Why does this line exist?](../specifications/business/semantic-dependencies.md) | BR-06 |
 | UC-03 | [Which requirements lack an implementation?](../specifications/business/semantic-dependencies.md) | BR-05 |
