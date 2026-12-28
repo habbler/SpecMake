@@ -25,25 +25,33 @@ class Lattice:
     """Represent scopes by sets of context IDs. Meet is intersection, join is union."""
 
     def __init__(self, model: t.Record, nodes: t.Records):
-        check(set(model) == {*AXES, "contexts", "flows", "steps"}, "invalid relevance model keys")
+        self.legacy = "dimensions" not in model
+        if self.legacy:
+            check(set(model) == {*AXES, "contexts", "flows", "steps"}, "invalid relevance model keys")
+            self.dimensions = {axis: model[axis] for axis in AXES}
+        else:
+            check(set(model) == {"dimensions", "contexts"}, "invalid relevance model keys")
+            self.dimensions = model["dimensions"]
+            check(isinstance(self.dimensions, dict) and self.dimensions, "expected named dimensions")
         contexts = model["contexts"]
         check(isinstance(contexts, dict) and contexts, "expected named contexts")
         self.universe = set(contexts)
         self.members: dict[str, dict[str, set[str]]] = {}
-        for axis in AXES:
-            tree = model[axis]
+        for axis, tree in self.dimensions.items():
+            check(re.fullmatch(r"[A-Za-z][A-Za-z0-9_. -]*", axis), f"invalid dimension {axis}")
             check(isinstance(tree, dict) and tree, f"expected {axis} hierarchy")
             for key, parent in tree.items():
                 check(re.fullmatch(r"[A-Za-z][A-Za-z0-9_. -]*", key), f"invalid label {key}")
                 check(parent is None or isinstance(parent, str) and parent in tree,
                       f"unknown parent {parent} in {axis}")
-                if axis == "requirement":
+                if self.legacy and axis == "requirement":
                     check(key in nodes and nodes[key]["kind"] == "Requirement",
                           f"unknown requirement {key}")
             TopologicalSorter({k: [] if v is None else [v] for k, v in tree.items()}).prepare()
             members: dict[str, set[str]] = {k: set() for k in tree}
             for name, row in contexts.items():
-                check(isinstance(row, dict) and set(row) == set(AXES), f"invalid context {name}")
+                check(isinstance(row, dict) and set(row) == set(self.dimensions), f"invalid context {name}")
+                check(name.strip(), "contexts: empty context ID")
                 value = row[axis]
                 check(isinstance(value, str) and value in tree, f"unknown {axis} for {name}")
                 while value is not None:
@@ -56,7 +64,7 @@ class Lattice:
             raise ValueError(f"{owner}: expected nonempty scope array")
         result: set[str] = set()
         for clause in clauses:
-            check(isinstance(clause, dict) and set(clause) <= set(AXES),
+            check(isinstance(clause, dict) and set(clause) <= set(self.dimensions),
                   f"{owner}: invalid selector {clause}")
             selected = self.universe.copy()
             for axis, key in clause.items():
@@ -96,7 +104,17 @@ def diagram(model: t.Record, axis: str, selected: set[str]) -> str:
 
     for root in children[None]:
         visit(root, "  ")
-    edges = model["flows" if blocks else "steps"]
+    for src, dst, *labels in connections(model, axis):
+        lines.append(f'  {ids[src]} -->|{" / ".join(labels)}| {ids[dst]}')
+    for key in sorted({model["contexts"][k][axis] for k in selected}):
+        lines.append(f"  style {ids[key]} fill:#ccfbf1,stroke:#0f766e,color:#134e4a")
+    return "\n".join(lines)
+
+
+def connections(model: t.Record, axis: str) -> list[list[str]]:
+    blocks = axis == "component"
+    ids = model[axis]
+    edges: list[list[str]] = model["flows" if blocks else "steps"]
     check(isinstance(edges, list), "expected an edge array")
     for edge in edges:
         check(isinstance(edge, list) and len(edge) == (4 if blocks else 3)
@@ -104,10 +122,83 @@ def diagram(model: t.Record, axis: str, selected: set[str]) -> str:
         src, dst, *labels = edge
         check(src in ids and dst in ids and all(re.fullmatch(r"[A-Za-z0-9_./ +:-]+", s)
                                                 for s in labels), f"invalid edge {edge}")
-        lines.append(f'  {ids[src]} -->|{" / ".join(labels)}| {ids[dst]}')
-    for key in sorted({model["contexts"][k][axis] for k in selected}):
-        lines.append(f"  style {ids[key]} fill:#ccfbf1,stroke:#0f766e,color:#134e4a")
-    return "\n".join(lines)
+    return edges
+
+
+def model_id(role: str, *parts: str) -> str:
+    """Keep simple names readable and encode all other tuples without separator collisions."""
+    if len(parts) == 1 and re.fullmatch(r"[A-Za-z0-9_.-]+", parts[0]):
+        return f"model:{role}:{parts[0]}"
+    return f"model:{role}:x:" + ":".join(p.encode().hex() for p in parts)
+
+
+class ModelView:
+    """Build a disposable query overlay. Never feed model links into prerequisite selection."""
+
+    def __init__(self, model: t.Record, graph: t.Record):
+        self.nodes: t.Records = {}
+        self.edges: t.Records = {}
+        self.revision = semantic.digest([model, {
+            k: n["properties"]["relevancy"] for k, n in graph["nodes"].items()
+            if "relevancy" in n.get("properties", {})}])
+        lattice = Lattice(model, graph["nodes"])
+        for axis, tree in lattice.dimensions.items():
+            for value, parent in tree.items():
+                role = axis if lattice.legacy else "value"
+                key = model_id(role, value) if lattice.legacy else model_id(role, axis, value)
+                pointer = ("" if lattice.legacy else "/dimensions") + f"/{axis}/{value}"
+                self.node(key, "Design", role, value, pointer, dimension=axis, parent=parent)
+                for name in sorted(lattice.members[axis][value]):
+                    self.link(key, model_id("context", name), "participates", pointer)
+        for name, row in model["contexts"].items():
+            pointer = "/contexts/" + name.replace("~", "~0").replace("/", "~1")
+            key = model_id("context", name)
+            self.node(key, "Entity", "context", name, pointer, dimensions=row)
+            if lattice.legacy:
+                self.link(key, row["requirement"], "requirement", pointer)
+        for subject, node in graph["nodes"].items():
+            props = node.get("properties", {})
+            if "relevancy" in props:
+                for name in sorted(lattice.scope(props["relevancy"], subject)):
+                    self.link(model_id("context", name), subject, "applies",
+                              f"/nodes/{subject}/properties/relevancy")
+        if lattice.legacy:
+            for axis, field in (("component", "flows"), ("process", "steps")):
+                for i, edge in enumerate(connections(model, axis)):
+                    self.connection(axis, edge, f"/{field}/{i}")
+        check(not self.nodes.keys() & semantic.all_nodes(graph).keys(), "model identity collision")
+        check(not self.edges.keys() & semantic.all_edges(graph).keys(), "model edge collision")
+
+    def node(self, key: str, kind: str, role: str, title: str, pointer: str, **props: object) -> None:
+        check(key not in self.nodes, f"duplicate model identity {key}")
+        self.nodes[key] = dict(kind=kind, title=title, resolution="resolved",
+                               location=dict(path="metadata/relevance.json", pointer=pointer),
+                               properties=dict(role=role, **props))
+
+    def link(self, source: str, target: str, role: str, pointer: str) -> None:
+        path = "metadata/semantic.json" if role == "applies" else "metadata/relevance.json"
+        eid = "model:link:" + semantic.digest([source, target, role])
+        self.edges[eid] = dict(id=eid, source=source, target=target, relation="depends_on",
+                               property="whole@1", context={}, standing="accepted", origin="extracted",
+                               basis=dict(provider="relevance", version="1", revision=self.revision,
+                                          role=role, locator=path + "#" + pointer))
+
+    def connection(self, axis: str, edge: list[str], pointer: str) -> None:
+        flow = axis == "component"
+        role = "interface" if flow else "transition"
+        key = model_id(role, *edge)
+        title = f"{edge[0]} → {edge[1]} · " + " / ".join(edge[2:])
+        if flow:
+            self.node(key, "Interface", role, title, pointer, contract="unverified")
+            for i, label in enumerate(("protocol", "payload"), 2):
+                target = model_id(label, *edge)
+                self.node(target, "Type" if label == "payload" else "Design", label,
+                          edge[i], f"{pointer}/{i}", contract="unverified")
+                self.link(key, target, label, f"{pointer}/{i}")
+        else:
+            self.node(key, "Design", role, title, pointer, guard=edge[2])
+        for i, endpoint in enumerate(("source", "target")):
+            self.link(key, model_id(axis, edge[i]), endpoint, f"{pointer}/{i}")
 
 
 def compile_context(model: t.Record, change: t.Record, graph: t.Record, texts: t.Strings) -> t.Record:
@@ -156,7 +247,8 @@ def compile_context(model: t.Record, change: t.Record, graph: t.Record, texts: t
     return dict(scope=change["scope"], contexts={i: model["contexts"][i] for i in sorted(selected)},
                 entries=entries, evidence=evidence, unclassified=unknown,
                 diagnostics=graph["diagnostics"], gaps=graph["gaps"],
-                diagrams={axis: diagram(model, axis, selected) for axis in ("component", "process")})
+                diagrams={axis: diagram(model, axis, selected) for axis in ("component", "process")}
+                if lattice.legacy else {})
 
 
 def locations(node: t.Record) -> t.Rows:
@@ -170,7 +262,8 @@ def locations(node: t.Record) -> t.Rows:
 def markdown(result: t.Record) -> str:
     lines = ["# Change context", "", "Coverage is limited to declared contexts.", ""]
     for key, row in result["contexts"].items():
-        lines.append(f'- **{key}** — ' + " / ".join(row[a] for a in AXES))
+        labels = [row[a] for a in AXES] if result["diagrams"] else [f"{a}={row[a]}" for a in sorted(row)]
+        lines.append(f'- **{key}** — ' + " / ".join(labels))
     for key, item in result["entries"].items():
         reason = item.get("via") or ", ".join(item["matches"])
         lines.extend(["", f'### {key} · {item["status"]} ({reason})', ""])

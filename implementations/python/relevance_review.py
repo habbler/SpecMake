@@ -25,6 +25,7 @@ GOVERNED = REQUIREMENTS + ("FM-", "INV-", "AC-")
 
 
 def evidence(root: t.Path, area: t.Path, model: t.Record, framework: bool) -> t.Record:
+    check("dimensions" not in model, "component evidence review requires the architecture model")
     data = records.load(project.local(area, "metadata/relevance-evidence.json"))
     check(set(data) == {"owners", "terms", "history"}, "expected owners, terms and history")
     owners = data["owners"]

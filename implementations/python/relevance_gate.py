@@ -27,9 +27,11 @@ def legacy(root: t.Path, index: t.Index) -> set[str]:
 
 def views(model: t.Record, lattice: relevance.Lattice) -> str:
     """Generate the complete unhighlighted views using the brief's renderer."""
-    for key in sorted(model["contexts"]):
-        if not key.strip():
-            raise ValueError("contexts: empty context ID")
+    if not lattice.legacy:
+        lines = ["# Declared contexts", ""]
+        for name, row in sorted(model["contexts"].items()):
+            lines.append(f"- {name} · " + " / ".join(f"{a}={row[a]}" for a in sorted(row)))
+        return "\n".join(lines) + "\n"
     for axis, edges in (("component", "flows"), ("process", "steps")):
         for label, contexts in sorted(lattice.members[axis].items()):
             if not contexts:
@@ -70,7 +72,9 @@ def violations(root: t.Path, index: t.Index, base: t.Path | None, *, framework: 
         model = records.load(path)
         lattice = relevance.Lattice(model, nodes)
         rendered = views(model, lattice)
-        for key in sorted(model["requirement"]):
+        if not lattice.legacy and review:
+            raise ValueError("component evidence review requires the architecture model")
+        for key in sorted(model.get("requirement", {})):
             if key not in sources:
                 raise ValueError(f"requirement.{key}: no indexed requirement")
     except (ValueError, OSError) as exc:

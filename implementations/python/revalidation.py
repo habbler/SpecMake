@@ -76,6 +76,26 @@ def read_basis(
     return definitions, values, active
 
 
+def claim_vocabulary(graph: t.Record, schema: t.Record, claim: str, target: str) -> str:
+    """Bind the same definition closure that a reviewer can inspect with explain --schema."""
+    if __package__:
+        from . import semantic, vocabulary
+    else:
+        import semantic
+        import vocabulary
+
+    registry = graph["registry"]
+    policy = {k: v for k, v in schema.items() if k not in ("parents", "relations")}
+    interpreter = [registry["ontology"], registry["profile"]["semantic_version"],
+                   vocabulary.ROLES, policy]
+    trace = semantic.query(graph, claim, target=target, include_schema=True)
+    if graph["generation"] != "complete" or trace["status"] != "complete":
+        return digest([interpreter, "incomplete", graph["vocabulary"]])
+    definitions = registry["nodes"]
+    used = {k: definitions[k]["digest"] for k in trace["paths"] if k in definitions}
+    return digest([interpreter, "scoped", used])
+
+
 def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Checks:
     """Preserve each validator's existing file and transitive subject boundary."""
     if __package__:
@@ -184,7 +204,7 @@ def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Ch
             claim=claim,
             subject=digest(node),
             target=target,
-            vocabulary=graph["vocabulary"],
+            vocabulary=claim_vocabulary(graph, schema, claim, target),
             links=links,
             runtime=[sys.implementation.cache_tag, sys.version, sys.platform],
             definitions=definitions,

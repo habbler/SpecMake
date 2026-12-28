@@ -1,5 +1,5 @@
 {
-  "inputs": "fc6ea39ba1421e8d943cf75d24eb384808b0969a9abce2c27abff3fab6237235",
+  "inputs": "2d41efefb00e23e36ab84c8513c1594af2a70aeabac160be0dad2e72acd737b5",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -119,6 +119,7 @@
     "test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node",
     "test_reflective_registry.ReflectiveRegistry.test_authority_boundary_instances_cannot_modify_registry",
     "test_reflective_registry.ReflectiveRegistry.test_claim_revalidation_with_projected_definitions",
+    "test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses",
     "test_reflective_registry.ReflectiveRegistry.test_collection_scopes_preserve_legacy_members",
     "test_reflective_registry.ReflectiveRegistry.test_every_schema_recheck_has_schema_traversal_witness",
     "test_reflective_registry.ReflectiveRegistry.test_historical_profile_interpretation",
@@ -134,8 +135,11 @@
     "test_relevance.RelevanceTests.test_coverage_fallback",
     "test_relevance.RelevanceTests.test_cycle",
     "test_relevance.RelevanceTests.test_diagrams",
+    "test_relevance.RelevanceTests.test_domain_dimensions",
     "test_relevance.RelevanceTests.test_focused_execution",
+    "test_relevance.RelevanceTests.test_framework_context_parity",
     "test_relevance.RelevanceTests.test_inheritance_and_evidence",
+    "test_relevance.RelevanceTests.test_model_projection",
     "test_relevance.RelevanceTests.test_partial",
     "test_relevance.RelevanceTests.test_prerequisite_is_not_implicit_scope",
     "test_relevance.RelevanceTests.test_static_selection",

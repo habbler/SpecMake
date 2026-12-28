@@ -968,5 +968,43 @@ class ReflectiveRegistry(unittest.TestCase):
         self.assertNotEqual(after["chk"]["basis"]["vocabulary"], saved["chk"]["basis"]["vocabulary"])
 
 
+    def test_claim_scope_follows_active_schema_witnesses(self):
+        path = self.root / "ontology/semantic-index.json"
+        path.parent.mkdir(exist_ok=True)
+        profile = json.loads(vocabulary.PROFILE.read_text())
+        checks = {}
+        for key in ("documents", "implements"):
+            claim = "claim-" + key
+            self.data.setdefault("reads", {})["read-" + key] = dict(consumer=claim, target="python",
+                version="1", select=dict(node=vocabulary.relation_id(key), property="role@1"))
+            self.data["nodes"][claim] = dict(kind="Claim", title=key, properties={"requirement": "FR-01"})
+            self.data["edges"].append(edge("uses-" + key, claim, vocabulary.relation_id(key)))
+            spec = dict(claim=claim, target="python", kind="test", version="1", command=["true"],
+                        inputs=["specmake-data/specifications/*.md"], assumptions=["Pinned profile"],
+                        subjects=["FR-01"])
+            checks[key] = dict(spec=spec, scope=["FR-01", "BR-01"], unmatched=[], fingerprint="v1")
+        other = edge("foreign", "claim-implements", vocabulary.relation_id("documents"))
+        other["context"] = {"target": "other"}
+        self.data["edges"].append(other)
+        path.write_text(json.dumps(profile))
+        self.path.write_text(json.dumps(self.data))
+        rows = specmake.index(self.root)
+        before = revalidation.bind(self.root, rows, copy.deepcopy(checks), {})
+        saved = {k: dict(inputs=c["fingerprint"], basis=c["basis"], validator=c["spec"],
+                         active=c["active"], result="passed", exit_code=0) for k, c in before.items()}
+        profile["relations"]["documents"]["target"] = "Artifact"
+        path.write_text(json.dumps(profile))
+        after = revalidation.bind(self.root, rows, copy.deepcopy(checks), saved)
+        self.assertEqual({k: c["state"] for k, c in after.items()},
+                         {"documents": "stale", "implements": "passed"})
+        graph = self.snapshot()
+        for key in checks:
+            trace = semantic.query(graph, "claim-" + key, target="python", include_schema=True)
+            self.assertEqual(vocabulary.relation_id("documents") in trace["paths"], key == "documents")
+        graph["generation"] = "partial"
+        self.assertNotEqual(revalidation.claim_vocabulary(graph, profile, "claim-implements", "python"),
+                            before["implements"]["basis"]["vocabulary"])
+
+
 if __name__ == "__main__":
     unittest.main()
