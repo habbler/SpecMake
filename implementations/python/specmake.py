@@ -304,6 +304,10 @@ def main() -> int:
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
+    assess = commands.add_parser("assess", help="compare competency witnesses against a trusted Git baseline")
+    assess.add_argument("--baseline", required=True, help="trusted revision matching this controller")
+    assess.add_argument("--candidate", help="candidate Git revision, read as data")
+    assess.add_argument("--trusted-review", help="full SHA of independently reviewed executable code to run")
     compose = commands.add_parser("compose", help="inspect scoped mappings across versioned ontologies")
     compose.add_argument("manifest", help="project-relative composition JSON")
     compose.add_argument("--find", help="local concept name")
@@ -384,6 +388,14 @@ def main() -> int:
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "assess":
+            if __package__:
+                from . import assessment as audit44
+            else:
+                import assessment as audit44
+            report = audit44.assess(root, index, args.baseline, args.candidate, args.trusted_review)
+            print(json.dumps(report, indent=2, sort_keys=True))
+            return 1 if report["reasons"] else 0
         if args.command == "compose":
             if __package__:
                 from . import composition

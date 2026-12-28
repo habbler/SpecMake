@@ -931,6 +931,17 @@
   },
   {
     "depends": [
+      "AC-45",
+      "ADR-36",
+      "FM-28"
+    ],
+    "digest": "2100c89b9acc3622f56d5651fae047794fdeaf404ef46dc25d1f8ce85ec67acf",
+    "id": "ADR-43",
+    "path": "architecture/assessment.md",
+    "title": "Freeze the question inventory and compare Git snapshots"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],

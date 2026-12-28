@@ -1,5 +1,5 @@
 {
-  "inputs": "d002eda98e7b7e1fdba6279ad55887abbc0e6ac2ea8be8e0aa4fd79ca91a3079",
+  "inputs": "e07a63bf1bc2ca0a0e3d0d897309cb6963794bbdba400817bcdb7ae781a73443",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -15,6 +15,13 @@
     "test_adoption.Adoption.test_upstream",
     "test_adoption.Adoption.test_validate",
     "test_adoption.Adoption.test_validator_version",
+    "test_assessment.Assessment.test_false_support",
+    "test_assessment.Assessment.test_invalid_cli",
+    "test_assessment.Assessment.test_inventory",
+    "test_assessment.Assessment.test_permissions",
+    "test_assessment.Assessment.test_protected",
+    "test_assessment.Assessment.test_reviewed_change",
+    "test_assessment.Assessment.test_untrusted_kernel",
     "test_bootstrap.Bootstrap.test_body",
     "test_bootstrap.Bootstrap.test_conflict",
     "test_bootstrap.Bootstrap.test_duplicate",
