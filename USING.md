@@ -141,6 +141,14 @@ specmake build
 specmake check
 ```
 
+### Maintaining agent guidance
+
+After installation use `specmake-ontology-maintenance` for schema changes, evidence review and cross-version mappings. Use `specmake-ontology-reasoning` to explain a conclusion and challenge its assumptions. See the [worked ontology examples](docs/handbook/usage.html).
+
+In the framework, add the FR to the owning contract’s `requires` and map it in `guidance` to an exact operation, for example `"FR-41": "specmake rules program.json --cold"`. Increment the contract version. End the corresponding SKILL.md with a `## Feature guidance` section. Add a bullet containing the operation in backticks and at least five words explaining when to use it and how to interpret it. Keep this section portable. Register new workflows in workflows.json and include their files in the distribution.
+
+Run `specmake agents coverage` at the framework root. This read-only check also runs at staged and CI admission. It checks delivered requirements and declared bindings. It cannot determine whether the instructions are correct. Verify examples independently and test a clean installation and an upgrade. Consumer projects continue to use `specmake agents check` to detect drift.
+
 Commit the generated skills under .agents/skills/specmake-*, reports and provenance files. Existing AGENTS.md and unrelated skills stay untouched. Profiles generic, python, haskell and abap supply language-specific guidance. They do not install compilers. After changing profiles or upgrading the framework, inspect `specmake agents check` and run `specmake agents sync` to update unmodified procedures. Move local customizations into the project guide before reconciling modified managed skills.
 
 Try this request in the Greenfield project with an agent that supports repository skills.

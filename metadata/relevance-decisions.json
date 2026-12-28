@@ -280,7 +280,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "32ba8bffa93796f333943cf98be881a30eabd49aed3bf1f5512d3dba1caf5bd9",
+    "fingerprint": "7a8c6af9ef5c27d15f42527ffc4fb3618e9de0e02120071769f78e784d205097",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -300,7 +300,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "8d6ec6969c9be59a4f9b6f453481da2f6cc820ca0879d04db9d882052fa9a4d6",
+    "fingerprint": "c24ce2b2c373091a6828816be77430191d16e009bbf02a7b77e1038d6b0e5cdb",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -320,7 +320,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "4474f4e3e95fa0064e032afd76046b991e29bc88e6dca3e8c0a190b2202ec1d7",
+    "fingerprint": "dda25a5cf77dc7e69ab8dbe208442959aaf20a71f6c59e5e6788945222c2668d",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -355,7 +355,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "75e2c1fd16ca05c7515c0adec03a52ab658e366d8e22b16f78efad1b93575dd8",
+    "fingerprint": "0188be14f903c9e937c8bb0853b67c789456facede5fab1eec8e0e878796e712",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -375,7 +375,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "8076e124500ba7925637124441732e79aee7f1e3e8b024bb998c2c7453a5c292",
+    "fingerprint": "23197787faec29c173671e4c69a96a4aa19f7f5c05ee040b2e21d8fc94fd7051",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -420,7 +420,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "3f6584872b6524857b9a9db2dab9fdd5e53e7046d618f19d609222d082fc7f56",
+    "fingerprint": "0a5006d7ea7d6973c2751d7ead245144446056331290d4491f10167e844c8559",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -439,11 +439,6 @@
     "reason": "Model integration consumes the reflective registry; inspecting a definition alone does not require integrating the relevance model.",
     "state": "intentional"
   },
-  "FR-40:implements:Workspace": {
-    "fingerprint": "29863556dd3f5c4918cc4b6e6063283a959afe3ce6f379ba3a33e139c6a512c7",
-    "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
-    "state": "intentional"
-  },
   "FR-40:dependency:FR-14": {
     "fingerprint": "18aa1bcf50c42e93b4d43e58f4f9530b3aeeefd3a05ab3f5d51754a984f0bfd2",
     "reason": "Existing workflow contracts provide capability descriptions; installing an ordinary skill does not require planning capabilities.",
@@ -459,9 +454,9 @@
     "reason": "Capabilities use modeled components and context; projecting an interface need not construct a capability plan.",
     "state": "intentional"
   },
-  "FR-41:implements:Workspace": {
-    "fingerprint": "11dcc6e0b528454434b46e6a89cc86785f2ea3597098f2639883473ef377d2cb",
-    "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
+  "FR-40:implements:Workspace": {
+    "fingerprint": "36f239309b53798f8b0bf439d6818788a2b49730822d206c391a58df89b0f431",
+    "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
   "FR-41:dependency:FR-23": {
@@ -474,9 +469,9 @@
     "reason": "Rule declarations use reflective signatures; inspecting a plain kind definition need not run inference.",
     "state": "intentional"
   },
-  "FR-42:implements:Workspace": {
-    "fingerprint": "ea2bf84c84c92bd1737f6d311bd96c113f7a133ed900445aaaa1fc96d25e2d16",
-    "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
+  "FR-41:implements:Workspace": {
+    "fingerprint": "841409915ba22543095cf9cb492832bd22a3108b240afb2db7a115f74ace13e7",
+    "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
   "FR-42:dependency:FR-35": {
@@ -497,6 +492,11 @@
   "FR-42:dependency:FR-41": {
     "fingerprint": "63471a771ccdddd3f1a83f3bd85a80bcf0076e1412429d7767f72164b6e2287f",
     "reason": "Learning consumes derivations and counterexamples; evaluating a fixed rule does not require revising the ontology.",
+    "state": "intentional"
+  },
+  "FR-42:implements:Workspace": {
+    "fingerprint": "f9b36e7409563542667b96462cc360f2c63196b22ee482e20f58d202ed01ecca",
+    "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
   "FR-43:dependency:FR-38": {
@@ -530,8 +530,73 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "20a7b35073510d4356e569969202826a7399ec5b3441aafd405d6820d8ffd5ff",
+    "fingerprint": "81386176aa031ff5e09eefa157537cf1b9408e9913877722156ba2d880f14b00",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-14": {
+    "fingerprint": "eebf57379de6d26707dcda75e8b42a19fe329ded4c440b29113b211f28afaf08",
+    "reason": "A profile or installer change can leave all ontology decision points intact.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-33": {
+    "fingerprint": "00cad412cbf427b5a2b991c21003f7ea1765ddde2cc1f179f5814cd3e0ec3268",
+    "reason": "The general relevance briefing protocol applies to projects without ontology operations.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-38": {
+    "fingerprint": "50a40e54e8a536013a2baa5660ba70973ed5ba46f114c2014f3ef1d8811fb3a8",
+    "reason": "Schema projection can be tested independently of workflow routing.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-39": {
+    "fingerprint": "d55a04570d3a73d76108dd817d1d4693c71ee1ebb6842a4176db7d78a5407a63",
+    "reason": "Changes to model representation need not change agent impact instructions.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-40": {
+    "fingerprint": "562cc123ad966763a5d8b4e72b2ae2a6b58077f369a6951c4468e06398ecac1f",
+    "reason": "Capability type checking is independent of the instructions for interpreting plans.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-41": {
+    "fingerprint": "725c45a086e2b72b581ce691a4f18c75cda755353a786454265230c1da3e6162",
+    "reason": "Internal rule evaluation changes can preserve the documented completeness boundary.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-42": {
+    "fingerprint": "8f3ffcf8206f8a1f35b7b96933ffa3d3781a5be4d998992ac3cbb418bb75c7eb",
+    "reason": "Observation comparison is independent of agent triage wording.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-43": {
+    "fingerprint": "5147dac32ddf2e83f7ac5e5aaf47f98964240d68b4b30715b763119583b18503",
+    "reason": "Mapping evaluation can change internally while preserving the operator interface.",
+    "state": "intentional"
+  },
+  "FR-45:dependency:FR-44": {
+    "fingerprint": "3a4fe1cdacfbd4b98b846740e709bf36e07fe4edf17d444d3c11e25367521ba7",
+    "reason": "Assessment snapshot mechanics do not depend on how agents are routed to them.",
+    "state": "intentional"
+  },
+  "FR-46:dependency:FR-45": {
+    "fingerprint": "d9b541fbb9d1545624ca826d2e120e726be6391c8a5c3403a2e9f24f70561362",
+    "reason": "Specialist procedures supplement ordinary workflows. Updating an ordinary role need not change either specialist procedure.",
+    "state": "intentional"
+  },
+  "FR-47:dependency:FR-28": {
+    "fingerprint": "2e6bdf8a07c667bf2d96f8842589809cf004cdaa82f6627c8bd95f3f85a10578",
+    "reason": "General staged Python binding checks apply even to modules with no instruction changes.",
+    "state": "intentional"
+  },
+  "FR-47:dependency:FR-45": {
+    "fingerprint": "ac7fa235e20ec1759805b7e0a98a2df196326213ce6ced1e512460d89fd92ceb",
+    "reason": "Role wording changes need not change the test for the presence of a shipped instruction.",
+    "state": "intentional"
+  },
+  "FR-47:dependency:FR-46": {
+    "fingerprint": "3b39cf2bdd3d10bd683a7d67615949e4e6dd507a5fe0a56cb3dfa7fa8f3d06e4",
+    "reason": "The delivery check applies uniformly to all procedures and does not implement specialist reasoning.",
     "state": "intentional"
   }
 }

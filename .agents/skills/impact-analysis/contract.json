@@ -1,13 +1,17 @@
 {
   "id": "SK-03",
   "name": "impact-analysis",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-03",
     "ARCH-02",
     "ARCH-03",
-    "FM-17"
+    "FM-17",
+    "FR-19",
+    "FR-30",
+    "FR-39",
+    "FR-45"
   ],
   "inputs": [
     "change set",
@@ -28,5 +32,11 @@
   "preserves": [
     "working tree",
     "uncertainty"
-  ]
+  ],
+  "guidance": {
+    "FR-03": "specmake graph reads profileBinding",
+    "FR-19": "specmake graph reads NAME",
+    "FR-30": "specmake relevance change.json",
+    "FR-39": "specmake graph why COMPONENT CLAUSE --model --text"
+  }
 }

@@ -14,3 +14,9 @@ Inspect the commands and code before executing anything. Temporary copies do not
 Create a new temporary directory outside the checkout. Mirror only changed output paths, including unchanged text around editable regions. Prefer a data change when configuration already controls the behavior. Preserve passing code. Run `specmake repair plan DIR` and inspect the diff. Run `specmake repair preview DIR` once. On failure report the cause. Retry only with a new specific hypothesis within the authorized budget. Treat missing evidence or a timeout as inconclusive.
 
 Show the diff, changed owners, omitted-file checks and digest. Apply only when authorized for that change using `specmake repair apply DIR --accept DIGEST`. A stale preview requires fresh review. Never substitute a newly computed digest without reviewing the new patch. Verify an empty writes list on a second `specmake repair plan DIR`. Run `specmake verify`, inspect review gates and report changes, then rebuild authorized reports and run `specmake check`. Do not grant approvals or publish as a side effect of repair.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- Use `specmake repair plan` with explicit candidate inputs to check the affected file boundary before any write.

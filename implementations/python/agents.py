@@ -7,14 +7,21 @@ from pathlib import Path
 
 if __package__:
     from . import contracts as t
-    from . import outputs, project
+    from . import guidance, outputs, project
 else:
     import contracts as t
+    import guidance
     import outputs
     import project
 
 
 def run(root: t.Path, operation: str) -> int:
+    if operation == "coverage":
+        errors = guidance.violations(root)
+        for error in errors:
+            print(error)
+        print(len(errors), "agent guidance gaps")
+        return int(bool(errors))
     cfg, area = project.config(root)
     options = cfg.get("agents", {})
     pack = json.loads(Path(__file__).with_name("workflows.json").read_text("utf8"))
@@ -73,10 +80,10 @@ def procedures(
     """A null entry uses the reviewed repository guide in both distributions."""
     for key, entry in pack["workflows"].items():
         name = "specmake-" + key
+        source = Path(__file__).with_name("guides") / key / "SKILL.md"
+        if not source.exists():
+            source = Path(__file__).resolve().parents[2] / ".agents/skills" / key / "SKILL.md"
         if entry is None:
-            source = Path(__file__).with_name("guides") / key / "SKILL.md"
-            if not source.exists():
-                source = Path(__file__).resolve().parents[2] / ".agents/skills" / key / "SKILL.md"
             header, separator, procedure = source.read_text("utf8").partition("\n---\n")
             prefix = f"---\nname: {key}\ndescription: "
             if not separator or not header.startswith(prefix) or not procedure.strip():
@@ -84,6 +91,7 @@ def procedures(
             description, procedure = header[len(prefix):], procedure.strip()
         else:
             description, procedure = entry
+            procedure += "\n" + guidance.section(source.read_text("utf8"))
         raw = (
             f"---\nname: {name}\ndescription: {description}\n---\n\n"
             f"{pack['common']}\n\n{advice}\n\n{pack['relevance']}\n\n"

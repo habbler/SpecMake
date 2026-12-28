@@ -25,7 +25,7 @@ specmake = ["py.typed", "handbook.html", "coverage.html", "workflows.json"]
 "specmake.exploration" = ["SKILL.md"]
 
 "specmake.repairs" = ["SKILL.md"]
-"specmake.guides" = ["*/contract.json", "design/SKILL.md", "formalize/SKILL.md", "generate-tests/SKILL.md", "architecture-review/SKILL.md", "verify/SKILL.md"]
+"specmake.guides" = ["*/contract.json", "*/SKILL.md"]
 
 [tool.mypy]
 strict = true

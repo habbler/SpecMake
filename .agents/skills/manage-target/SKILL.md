@@ -14,3 +14,11 @@ For changes compare old and new paths and affected consumers. For retirement lis
 Run plan, inspect destinations, then build for an authorized change. Check unaffected reports and run the suite. Report retained outputs and unsupported dimensions.
 
 Review ownership and specmake plan --diff. Protect authored and external destinations. For mixed reports keep manual edits outside the single marked region. Never discard local edits to force a build.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- Check ownership with `specmake plan --diff` and stop on hand edits.
+- Run `specmake plan` before building and identify affected targets.
+- Review `specmake plan --diff` for preserved handwritten regions and refuse destructive regeneration.

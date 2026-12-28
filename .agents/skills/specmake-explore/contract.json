@@ -1,7 +1,7 @@
 {
   "id": "SK-16",
   "name": "specmake-explore",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-25",
@@ -9,7 +9,13 @@
     "FR-19",
     "FR-21",
     "AC-24",
-    "FM-17"
+    "FM-17",
+    "FR-01",
+    "FR-16",
+    "FR-17",
+    "FR-22",
+    "FR-38",
+    "FR-45"
   ],
   "inputs": [
     "project question",
@@ -34,5 +40,14 @@
     "review and execution receipts",
     "uncertainty",
     "publication boundary"
-  ]
+  ],
+  "guidance": {
+    "FR-01": "specmake graph show ID",
+    "FR-16": "specmake graph show SUITE-01",
+    "FR-17": "specmake graph show handbook.render_site",
+    "FR-18": "specmake graph why SOURCE TARGET --at HEAD --text",
+    "FR-22": "docs/trace.html",
+    "FR-25": "specmake graph brief ID --depth 2 --limit 10",
+    "FR-38": "specmake graph why FR-38 ontology:specmake:1:kind:Requirement --schema --text"
+  }
 }

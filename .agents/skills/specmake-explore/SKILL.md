@@ -35,3 +35,15 @@ For a committed source use the resolved SHA and the indexed path, for example `g
 Lead with the finding. Cite the revision or worktree, IDs, edge IDs or a reproducible query, and relevant paths and lines. Distinguish direct from transitive paths and explain the relation in words. A generic dependency does not establish implementation or verification. Separate observed facts, proposed links, inference and unknowns. Mention applicable filters, exclusions, unresolved observations, stale reviews and limits. A negative answer is valid only for a complete search within the stated scope. A passing receipt records a prior execution. Never report that you reran it.
 
 If asked for a diagram, use only supported edges, preserve their stored direction and label proposals. Omit private excerpts and raw snapshots from external answers. Include a distinguishing example when it clarifies a dispute. For instance, if a passing test accepts a one-cent imbalance while the requirement says exact balance, report the discrepancy and the open decision. Do not change the requirement or bless the implementation.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- For a named clause run `specmake graph show ID` with its stable ID and cite the source revision.
+- In the framework inspect `specmake graph show SUITE-01` and distinguish separate assertions by context and standing.
+- For a framework function use `specmake graph show handbook.render_site` and check its quoted region before relying on a location.
+- Use `specmake graph why SOURCE TARGET --at HEAD --text` for a historical path and report missing links explicitly.
+- Open `docs/trace.html` offline to follow public links and flag omitted private evidence.
+- Start a bounded inquiry with `specmake graph brief ID --depth 2 --limit 10` and disclose any truncation.
+- In SpecMake run `specmake graph why FR-38 ontology:specmake:1:kind:Requirement --schema --text` to distinguish a projected definition from an authored assertion. Substitute local identities elsewhere.

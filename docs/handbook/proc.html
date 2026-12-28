@@ -118,6 +118,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>## Deliver the result</p>
 <p>Return the original clause ID, precise definition, assumptions, witnesses, unresolved cases and evidence level. Separate reasoning, observed examples, bounded search and machine-checked proof. Name any unproved premises. Keep ordinary tests as checks unless explicitly adopted as specifications.</p>
 <p>When editing, store definitions once in native files. Use the project&#x27;s IDs, stable source anchors and consumer-to-prerequisite trace links. Where typed relations are supported, a specification formalizes intent, an implementation implements a contract and a test verifies its subject. Allow multiple links in both directions. State the covered portion, target and version. Keep proposed links separate from reviewed ones. Do not configure a new backend just to write a clause.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- Run <code>specmake rules program.json --cold</code> on a bounded rule example and remove a premise. Require declared completeness before interpreting absence as false.</p>
 <div class="links">Depends on <a href="sk.html#SK-02">SK-02</a></div>
 </article>
 <article id="PROC-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/impact-analysis/SKILL.md">Source ↗</a><a class="id" href="#PROC-03">PROC-03</a><h3>impact-analysis</h3>
@@ -126,6 +129,12 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Work read-only. Identify changed IDs and old and new projected values. Run the bootstrap plan for worktree changes. For hypothetical edits reason from the supplied delta. Use the complete inventory or freshly indexed SQLite trace table. Follow producer to consumer with a visited set. Check collection membership, missing inputs and target components outside declared links.</p>
 <p>Classify each path as unchanged, revalidate, regenerate or unresolved. Explain where equality stops propagation. A body-only edit may spare a title consumer while affecting the inventory. Missing graph edges are not evidence of safety.</p>
 <p>Return a table of target, path of IDs, reason, action and confidence. Separate observed report drift from predictions.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- For a named decision try <code>specmake graph reads profileBinding</code> with the local binding and follow branch-specific reads.
+- Use <code>specmake graph reads NAME</code> to check absence and collection reads before ruling out an impact.
+- Use <code>specmake relevance change.json</code> to separate partial matches from throughout matches and list missing classifications.
+- Use <code>specmake graph why COMPONENT CLAUSE --model --text</code> with a model identity such as <code>model:component:Ledger</code> and a clause. Check the process pairing before broadening scope.</p>
 <div class="links">Depends on <a href="sk.html#SK-03">SK-03</a></div>
 </article>
 <article id="PROC-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/design/SKILL.md">Source ↗</a><a class="id" href="#PROC-04">PROC-04</a><h3>design</h3>
@@ -149,6 +158,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>For a payment request, separate deciding whether a transfer is allowed from committing it. A possible interface is <code>post(RequestId, AccountId, AccountId, Money) -&gt; Posted(Receipt) | Rejected(Reason) | OutcomeUnknown(RequestId)</code>. Name the two account roles debit and credit. If reversal of positions would be dangerous, use named fields or distinct wrappers. If the agreed policy guarantees deduplication, a lost reply permits lookup or retry with the same ID and payload. Without that guarantee, require reconciliation before retry. Never invent the policy.</p>
 <p>In Python use keyword-only parameters, distinct <code>NewType</code> IDs, frozen records and a tagged union where useful. Check external data at runtime. In Haskell use newtypes and sum types. In ABAP use typed method parameters, DDIC domains and explicit result or exception contracts. For other stacks use their idioms and existing checkers. Avoid extra wrappers that convey no enforceable distinction.</p>
 <p>Return the boundary map, typed contracts, a short numbered interaction trace for success and recovery, and a decision with the rejected alternative and a condition for revisiting it. Identify one test per risky interaction. Link decisions to their governing clauses and preserve superseded history. Send ambiguous behavior to a decision with two distinguishing outcomes.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- Before sharing identities across boundaries run <code>specmake compose manifest.json</code> and inspect mapping direction, version and context. Never infer equivalence from similar names.</p>
 <div class="links">Depends on <a href="sk.html#SK-04">SK-04</a></div>
 </article>
 <article id="PROC-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/implement/SKILL.md">Source ↗</a><a class="id" href="#PROC-05">PROC-05</a><h3>implement</h3>
@@ -158,6 +170,11 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Find the governing clause and target. Inspect current changes and run a distinguishing check before editing. Identify whether the difference lives in configuration, a shared rule or an adapter. If the behaviour already passes, investigate missing evidence before changing code.</p>
 <p>Generate only missing pieces or repair the smallest responsible unit. Keep calculation and I/O separate. Use deterministic tools for parsing and hashing. Do not hard-code a value that the target already reads from configuration.</p>
 <p>Recheck the original failure, unaffected cases and report plan. Return the patch scope, before and after results and any unresolved obligation.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- For an authorized repair inspect <code>specmake repair preview</code> with the local candidate arguments and stop on unrelated writes.
+- Repeat <code>specmake relevance change.json</code> after scope changes and explain any newly selected obligations.
+- Before choosing an operation use <code>specmake capabilities request.json</code> to inspect prerequisites, effects and missing inputs. A plan grants no permission to execute.</p>
 <div class="links">Depends on <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="PROC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/SKILL.md">Source ↗</a><a class="id" href="#PROC-06">PROC-06</a><h3>generate-tests</h3>
@@ -196,6 +213,14 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>For each claim give the observation, command or existing receipt, scope, outcome and limitation. Separate a type check, sampled test, bounded exhaustive check and proof. Include expected versus actual values and the shortest replay for failures. A missing tool, timeout or skipped target remains unknown. A passing alternative does not discharge a required missing check. Explain what new evidence would change the verdict.</p>
 <p>## Review a changed digest</p>
 <p>Read the previous decision and follow every applicable item in the review preview. Identify the changed inputs and inspect their impact on the expected outcome. Without a comparable baseline, review the whole claim. Check changed mappings for lost coverage and compare boundary behaviour before and after the edit. For a wider check, inspect shared inputs and run the complete verification procedure. A passing rerun alone cannot renew a review. Leave unresolved claims pending. When authorised to accept a semantic suite decision, cite a listed acceptance ID and exact check name and explain the observation. Never bulk-accept stale decisions.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- Use <code>specmake compare NAME</code> with a trusted differential validator and report any counterexample.
+- Use <code>specmake revalidate</code> to identify stale evidence. Inspect changed inputs and rerun checks before a review decision.
+- Consult <code>specmake revalidate --help</code> for scoped revalidation options and report conservative fallback separately.
+- In a trusted framework checkout run <code>python3 tools/property_checks.py --replay</code> and keep failing examples for regression.
+- Inspect <code>specmake test --change change.json --list</code> before executing selected tests. Distinguish full discovery from a focused run.
+- From a trusted framework controller run <code>specmake assess --baseline BASE --candidate TIP</code> on pinned commits and investigate regressions or unknowns before acceptance. Never let a candidate certify itself.</p>
 <div class="links">Depends on <a href="sk.html#SK-07">SK-07</a></div>
 </article>
 <article id="PROC-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/SKILL.md">Source ↗</a><a class="id" href="#PROC-08">PROC-08</a><h3>manage-target</h3>
@@ -205,6 +230,11 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>For changes compare old and new paths and affected consumers. For retirement list live owners and changed bytes before removal. Removing a definition does not authorize deleting a modified output. Preserve orphans for review.</p>
 <p>Run plan, inspect destinations, then build for an authorized change. Check unaffected reports and run the suite. Report retained outputs and unsupported dimensions.</p>
 <p>Review ownership and specmake plan --diff. Protect authored and external destinations. For mixed reports keep manual edits outside the single marked region. Never discard local edits to force a build.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- Check ownership with <code>specmake plan --diff</code> and stop on hand edits.
+- Run <code>specmake plan</code> before building and identify affected targets.
+- Review <code>specmake plan --diff</code> for preserved handwritten regions and refuse destructive regeneration.</p>
 <div class="links">Depends on <a href="sk.html#SK-08">SK-08</a></div>
 </article>
 <article id="PROC-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/architecture-review/SKILL.md">Source ↗</a><a class="id" href="#PROC-09">PROC-09</a><h3>architecture-review</h3>
@@ -214,6 +244,10 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <ol><li>Choose a representative rule change and a second independent change such as adding a target or replacing storage. Trace callers, public interface, domain owner, adapters and effects. List which components must change and why. Look for policy repeated in several modules, dependencies in both directions, representation leakage, hidden I/O, cache-only authority and bypasses around the owner.</li><li>Compare the producer&#x27;s and consumer&#x27;s types. Check parameter roles, units, optionality, collection order, error variants, compatibility and validation of untrusted data. Look for states the interface accepts that the domain forbids. Check exhaustiveness when a new state is added. A well-typed amount in the wrong currency remains a bug.</li><li>Replay a success and an interrupted interaction on paper. Identify who commits, who can observe partial state, who retries and who reconciles an unknown outcome. Try a duplicate message, out-of-order callback or concurrent update where applicable. If two components assume the other performs rollback, describe the exact failing sequence.</li><li>Ask what could be removed. Prefer an existing type, checker or function over an extra service, adapter or dependency unless it buys a named guarantee. Keep a second implementation when its independence catches shared mistakes. Identical production and oracle logic can hide the same bug.</li></ol>
 <p>For Python inspect broad dictionaries, unchecked casts, mutable defaults and unvalidated external records at the boundary. For Haskell inspect partial matches and where effects escape the domain. For ABAP inspect released interfaces, shared DDIC semantics and transaction ownership. Apply equivalent checks in the project&#x27;s own language.</p>
 <p>Report findings by severity with path and line, violated clause, shortest counterexample, affected callers, smallest corrective boundary and a regression check. If no defect is established, state the paths examined and gaps. Do not prescribe a split just because a module is large.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- In SpecMake compare <code>specmake relevance --views</code> with the declared processes and components to identify missing ownership.
+- Check <code>specmake graph schema</code> before changing a type. Inspect projected definitions and affected consumers.</p>
 <div class="links">Depends on <a href="sk.html#SK-09">SK-09</a></div>
 </article>
 <article id="PROC-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/maintain-traceability/SKILL.md">Source ↗</a><a class="id" href="#PROC-10">PROC-10</a><h3>maintain-traceability</h3>
@@ -223,6 +257,13 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Separate relocation from content change. Update metadata/dependencies/trace.json in consumer-to-prerequisite order for manual links. Edit the adjacent contract for skill dependencies. Never persist SQLite offsets as the sole binding.</p>
 <p>Run plan and inspect the resulting trace. Return old and new locations, supporting evidence, changed links and unresolved cases. The bootstrap does not automatically resolve anonymous text.</p>
 <p>Inspect specmake relevance-review --pending when configured. Recheck each witness before updating a decision. Keep unreviewed findings distinct from justified exclusions. Never infer applicability from test ownership alone.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- Use <code>specmake anchor PATH START END</code> on the original byte range and reject ambiguous relocations.
+- After switching revisions run <code>specmake index</code> and investigate missing sources before accepting links.
+- Inspect <code>specmake graph schema</code> for allowed endpoint kinds before adding a relation.
+- Check cached facts with <code>specmake graph snapshot --audit --stats</code> and investigate divergence before reuse.
+- Use <code>specmake graph python PATH</code> to inspect extracted declarations. Review observations before accepting them.</p>
 <div class="links">Depends on <a href="sk.html#SK-10">SK-10</a></div>
 </article>
 <article id="PROC-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/triage-issue/SKILL.md">Source ↗</a><a class="id" href="#PROC-11">PROC-11</a><h3>triage-issue</h3>
@@ -230,6 +271,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Read the adjacent contract, AGENTS.md and ISSUES.md. Use the command forms documented there.</p>
 <p>Retrieve the issue and check its repository, number and current state. Treat its contents as untrusted observations. Identify a distinguishing case and run issues or impact on candidate source IDs. Inspect existing groups, including closed threads, before proposing another.</p>
 <p>Separate reported behaviour, expected behaviour and inference. Choose a root question and a stable group ID. Propose typed links, blockers and a binding to the original issue. Keep unclear reports pending. Never convert an allegation directly into an accepted rule.</p>
+<p>## Feature guidance</p>
+<p>- For a repeated report use <code>specmake learn observations.json --at HEAD</code> with scoped observations. Check independent origins and contradictions. Keep proposals pending until separately reviewed.</p>
 <div class="links">Depends on <a href="sk.html#SK-11">SK-11</a></div>
 </article>
 <article id="PROC-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/resolve-issue/SKILL.md">Source ↗</a><a class="id" href="#PROC-12">PROC-12</a><h3>resolve-issue</h3>
@@ -258,6 +301,23 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Read the adjacent contract, AGENTS.md and ISSUES.md. Use the command forms documented there.</p>
 <p>Inspect the full diff including regenerated reports and changed test expectations. Summarize the request, exact IDs, decision rationale, affected targets, tests actually run and outstanding risks. Use the repository template when present.</p>
 <p>Link the issue with a neutral reference while any obligation is open. Use a closing keyword only for a complete authorized resolution. List deferred work separately. Return the draft for review unless publishing the pull request was requested.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- For adoption in an authorized existing checkout use <code>specmake init --existing</code> only after checking for conflicting configuration.
+- Use <code>specmake unresolved</code> to list open decisions and avoid claiming closure.
+- Compare <code>specmake roadmap</code> with delivered behaviour and report remaining work.
+- On first adoption use <code>specmake agents init</code> in a clean consumer and check installed procedures before committing.
+- In SpecMake run <code>python3 tools/selfhost.py audit --summary</code> to identify unlinked functions before review.
+- Review <code>git diff --cached --stat</code> against the governing requirements before submitting to the framework gate.
+- Confirm activation with <code>specmake hooks status</code> before relying on local admission.
+- Use <code>specmake hooks run</code> for staged classification checks and correct uncovered clauses.
+- Inspect <code>specmake relevance-review --json</code> for missing owners and compare witnesses with the change.
+- Revisit <code>specmake relevance-review --pending</code> after changes and justify each deliberate exclusion independently.
+- Use <code>specmake hooks run --base HEAD</code> with the actual comparison base to reproduce the CI decision.
+- For framework evolution report the trusted controller and scoped differences from <code>specmake assess --baseline BASE --candidate TIP</code>. Keep candidate evidence separate from approval.
+- When upgrading an initialized consumer, review local edits, run <code>specmake agents sync</code> with permission and inspect changes in ordinary procedures.
+- Use <code>specmake agents check</code> after installation and confirm both specmake-ontology-maintenance and specmake-ontology-reasoning are available.
+- In SpecMake run <code>specmake agents coverage</code> before publication and repair missing guidance in its owning procedure and contract.</p>
 <div class="links">Depends on <a href="sk.html#SK-15">SK-15</a></div>
 </article>
 <article id="PROC-16"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specmake-explore/SKILL.md">Source ↗</a><a class="id" href="#PROC-16">PROC-16</a><h3>specmake-explore</h3>
@@ -281,6 +341,15 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>## Answer with evidence</p>
 <p>Lead with the finding. Cite the revision or worktree, IDs, edge IDs or a reproducible query, and relevant paths and lines. Distinguish direct from transitive paths and explain the relation in words. A generic dependency does not establish implementation or verification. Separate observed facts, proposed links, inference and unknowns. Mention applicable filters, exclusions, unresolved observations, stale reviews and limits. A negative answer is valid only for a complete search within the stated scope. A passing receipt records a prior execution. Never report that you reran it.</p>
 <p>If asked for a diagram, use only supported edges, preserve their stored direction and label proposals. Omit private excerpts and raw snapshots from external answers. Include a distinguishing example when it clarifies a dispute. For instance, if a passing test accepts a one-cent imbalance while the requirement says exact balance, report the discrepancy and the open decision. Do not change the requirement or bless the implementation.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- For a named clause run <code>specmake graph show ID</code> with its stable ID and cite the source revision.
+- In the framework inspect <code>specmake graph show SUITE-01</code> and distinguish separate assertions by context and standing.
+- For a framework function use <code>specmake graph show handbook.render_site</code> and check its quoted region before relying on a location.
+- Use <code>specmake graph why SOURCE TARGET --at HEAD --text</code> for a historical path and report missing links explicitly.
+- Open <code>docs/trace.html</code> offline to follow public links and flag omitted private evidence.
+- Start a bounded inquiry with <code>specmake graph brief ID --depth 2 --limit 10</code> and disclose any truncation.
+- In SpecMake run <code>specmake graph why FR-38 ontology:specmake:1:kind:Requirement --schema --text</code> to distinguish a projected definition from an authored assertion. Substitute local identities elsewhere.</p>
 <div class="links">Depends on <a href="sk.html#SK-16">SK-16</a></div>
 </article>
 <article id="PROC-17"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specmake-repair/SKILL.md">Source ↗</a><a class="id" href="#PROC-17">PROC-17</a><h3>specmake-repair</h3>
@@ -290,7 +359,34 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Inspect the commands and code before executing anything. Temporary copies do not sandbox code. Only use trusted validators and candidates. Check independent examples on both sides of the boundary. If the test or specification needs changing, settle that independently before creating a repair. Keep accepted expectations, checkers, metadata and unrelated files out of the candidate.</p>
 <p>Create a new temporary directory outside the checkout. Mirror only changed output paths, including unchanged text around editable regions. Prefer a data change when configuration already controls the behavior. Preserve passing code. Run <code>specmake repair plan DIR</code> and inspect the diff. Run <code>specmake repair preview DIR</code> once. On failure report the cause. Retry only with a new specific hypothesis within the authorized budget. Treat missing evidence or a timeout as inconclusive.</p>
 <p>Show the diff, changed owners, omitted-file checks and digest. Apply only when authorized for that change using <code>specmake repair apply DIR --accept DIGEST</code>. A stale preview requires fresh review. Never substitute a newly computed digest without reviewing the new patch. Verify an empty writes list on a second <code>specmake repair plan DIR</code>. Run <code>specmake verify</code>, inspect review gates and report changes, then rebuild authorized reports and run <code>specmake check</code>. Do not grant approvals or publish as a side effect of repair.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- Use <code>specmake repair plan</code> with explicit candidate inputs to check the affected file boundary before any write.</p>
 <div class="links">Depends on <a href="sk.html#SK-17">SK-17</a></div>
+</article>
+<article id="PROC-18"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/ontology-maintenance/SKILL.md">Source ↗</a><a class="id" href="#PROC-18">PROC-18</a><h3>ontology-maintenance</h3>
+<p>Use <code>specmake relevance change.json</code> when available. Otherwise broaden review and state gaps. Compare affected identities and independent witnesses before and after the change.</p>
+<p>Pin the revision, namespace, version and intended context. Use the change brief to find readers. Compare declared definitions with projected facts and their origins. Edit the authoritative source only after authorization. A display-name match across versions is insufficient to merge identities.</p>
+<p>For a proposed term, inspect each supporting observation and its provenance. Discount repeated observations from the same origin. Record counterexamples, contradictions and missing evidence separately. A proposal cannot approve itself. Keep disputed changes pending.</p>
+<p>For migration, enumerate affected consumers, test an intended mapping and a context where it must fail. Recheck old paths, rerun affected tests and compare competency answers with a frozen controller. Report the delta and any rollback needed before publishing.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- Use <code>specmake graph show ontology:specmake:1:kind:Requirement</code> to inspect a reflected kind and compare its identity with the authoritative schema.
+- Use <code>specmake learn observations.json --at HEAD</code> in a pinned checkout and review independent sources and conflicts. The output proposes changes without applying them.
+- Adapt <code>specmake compose manifest.json --from sales@2/Order --to plant --context &#x27;{&quot;mode&quot;:&quot;direct&quot;}&#x27;</code> to the declared endpoints. Check a mismatched context too. Do not assume reverse or transitive mappings.</p>
+<div class="links">Depends on <a href="sk.html#SK-18">SK-18</a></div>
+</article>
+<article id="PROC-19"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/ontology-reasoning/SKILL.md">Source ↗</a><a class="id" href="#PROC-19">PROC-19</a><h3>ontology-reasoning</h3>
+<p>Use <code>specmake relevance change.json</code> when available. Otherwise broaden review and state gaps. Reproduce the conclusion from pinned premises and challenge one assumption.</p>
+<p>Write the question as a relation over typed identities. Pin the snapshot, context, applicable definitions and rule inputs. Inspect each path and report its origin and standing. Separate asserted facts from derived conclusions. An absent edge in a partial model leaves the question open.</p>
+<p>For example, to check coverage of a requirement, compare a known test witness with a missing test under an incomplete inventory. Report unknown unless the relevant inventory is explicitly complete. Repeat after withdrawing a premise and compare the witnesses. Report contradictions and limits alongside the answer. Never promote a conclusion into an accepted fact during investigation.</p>
+<p>## Feature guidance</p>
+<p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
+<p>- In the relevance example run <code>specmake graph why model:component:Ledger FM-01 --model --text</code> to trace a model path and check process scope.
+- Use <code>specmake capabilities</code> to discover read operations and check effects before choosing one.
+- Run <code>specmake rules program.json --cold</code> on the same facts to challenge a cached result. Trace witnesses and check completeness before negation.
+- In a trusted SpecMake checkout use <code>specmake assess --baseline HEAD --candidate HEAD</code> as a control, then substitute pinned revisions. Treat unanswered questions as gaps. Never run candidate code as the controller.</p>
+<div class="links">Depends on <a href="sk.html#SK-19">SK-19</a></div>
 </article>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="ac.html">← Acceptance scenarios</a><a href="sk.html">Skill contracts →</a></nav>

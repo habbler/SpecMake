@@ -33,3 +33,14 @@ For each claim give the observation, command or existing receipt, scope, outcome
 ## Review a changed digest
 
 Read the previous decision and follow every applicable item in the review preview. Identify the changed inputs and inspect their impact on the expected outcome. Without a comparable baseline, review the whole claim. Check changed mappings for lost coverage and compare boundary behaviour before and after the edit. For a wider check, inspect shared inputs and run the complete verification procedure. A passing rerun alone cannot renew a review. Leave unresolved claims pending. When authorised to accept a semantic suite decision, cite a listed acceptance ID and exact check name and explain the observation. Never bulk-accept stale decisions.
+
+## Feature guidance
+
+Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
+
+- Use `specmake compare NAME` with a trusted differential validator and report any counterexample.
+- Use `specmake revalidate` to identify stale evidence. Inspect changed inputs and rerun checks before a review decision.
+- Consult `specmake revalidate --help` for scoped revalidation options and report conservative fallback separately.
+- In a trusted framework checkout run `python3 tools/property_checks.py --replay` and keep failing examples for regression.
+- Inspect `specmake test --change change.json --list` before executing selected tests. Distinguish full discovery from a focused run.
+- From a trusted framework controller run `specmake assess --baseline BASE --candidate TIP` on pinned commits and investigate regressions or unknowns before acceptance. Never let a candidate certify itself.

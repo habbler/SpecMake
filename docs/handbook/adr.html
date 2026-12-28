@@ -370,6 +370,10 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Independent acceptance of remote commit 124f05b6ece203b8dc3e0303113e47e227b1700e used a separate Git repository with the identical tree. Ten of thirteen probes were supported. The missing deploy binding, disputed derivation and unknown SK-16 effects matched independent expectations. Six separate edits changed the oracle, forged a receipt, invented workflow support, weakened the run precondition, treated stale review as current or supplied an invalid schema. All six were rejected. Each run reproduced the same frozen answers, recovered the initial projection from Git and left the checkout clean. The seven linked tests also passed, including an independently reviewed interface change. These results cover the finite inventory only.</p>
 <div class="links">Depends on <a href="ac.html#AC-45">AC-45</a> <a href="#ADR-36">ADR-36</a> <a href="fm.html#FM-28">FM-28</a></div>
 </article>
+<article id="ADR-44"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/agent-guidance.md">Source ↗</a><a class="id" href="#ADR-44">ADR-44</a><h3>Keep operational instructions with their owners</h3>
+<p>Each guide owns its feature instructions. Its contract binds a requirement to an inline operation. Compact procedures reuse that section, while full procedures already include it. This keeps local links and framework IDs out of portable bindings and avoids maintaining a second copy of the instructions. Check delivery status, prerequisite, source and distribution together. A simple search for IDs would count boilerplate and miss packaging failures. People still review the choice of operation and the interpretation of its result.</p>
+<div class="links">Depends on <a href="ac.html#AC-46">AC-46</a> <a href="ac.html#AC-47">AC-47</a> <a href="ac.html#AC-48">AC-48</a></div>
+</article>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="arch.html">← Architecture</a><a href="rule.html">Rules and evidence →</a></nav>
 </div>

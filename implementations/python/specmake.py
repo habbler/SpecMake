@@ -367,7 +367,7 @@ def main() -> int:
     selection = verify.add_mutually_exclusive_group()
     selection.add_argument("subject", nargs="?")
     selection.add_argument("--affected", action="store_true")
-    commands.add_parser("agents").add_argument("operation", choices=["init", "sync", "check"])
+    commands.add_parser("agents").add_argument("operation", choices=["init", "sync", "check", "coverage"])
     for name in ("index", "discover", "build", "check", "status", "progress", "roadmap", "coverage"):
         commands.add_parser(name)
     for name in ("impact", "explain"):

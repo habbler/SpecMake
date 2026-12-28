@@ -464,6 +464,33 @@
   },
   {
     "depends": [
+      "FM-31"
+    ],
+    "digest": "e8ecde16378d1e619b29907f65f2af2a6125928808ec22ecaeaae7f511f269b8",
+    "id": "AC-46",
+    "path": "tests/abstract/agent-guidance.md",
+    "title": "Use ontology in ordinary workflows"
+  },
+  {
+    "depends": [
+      "FM-32"
+    ],
+    "digest": "38113220216c61d7b4cbe6a591b313108cc48aa4a630b3fd13fd4a2327c9fc25",
+    "id": "AC-47",
+    "path": "tests/abstract/agent-guidance.md",
+    "title": "Maintain and reason over ontologies"
+  },
+  {
+    "depends": [
+      "FM-33"
+    ],
+    "digest": "45a018ed44bf16f11332779b09d63c446dad3c6b37060f1806ce4b7cc9b9fccc",
+    "id": "AC-48",
+    "path": "tests/abstract/agent-guidance.md",
+    "title": "Detect missing agent guidance"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -939,6 +966,17 @@
     "id": "ADR-43",
     "path": "architecture/assessment.md",
     "title": "Freeze the question inventory and compare Git snapshots"
+  },
+  {
+    "depends": [
+      "AC-46",
+      "AC-47",
+      "AC-48"
+    ],
+    "digest": "1c41a2cfd92b8928c99aad64c53b66354b62be7b11dce7790a937c70bfccf1cb",
+    "id": "ADR-44",
+    "path": "architecture/agent-guidance.md",
+    "title": "Keep operational instructions with their owners"
   },
   {
     "depends": [
@@ -1579,6 +1617,33 @@
   },
   {
     "depends": [
+      "FR-45"
+    ],
+    "digest": "beee9a0cc8347e8d5ba27f4c36e39867bfd238e7a93d31c0c37cc276af03a9fd",
+    "id": "FM-31",
+    "path": "specifications/formal/agent-guidance.md",
+    "title": "Use ontology in ordinary workflows"
+  },
+  {
+    "depends": [
+      "FR-46"
+    ],
+    "digest": "d527553737b43188360c9cfcab33bfc35fa0f2d496856d0e1149dfb51c0894bb",
+    "id": "FM-32",
+    "path": "specifications/formal/agent-guidance.md",
+    "title": "Maintain and reason over ontologies"
+  },
+  {
+    "depends": [
+      "FR-47"
+    ],
+    "digest": "d711e64b5066ec11b83060f4bb8e1fc9d578975d9010a876a75310eb4db7491e",
+    "id": "FM-33",
+    "path": "specifications/formal/agent-guidance.md",
+    "title": "Detect missing agent guidance"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -2080,6 +2145,43 @@
   },
   {
     "depends": [
+      "FR-14",
+      "FR-33",
+      "FR-38",
+      "FR-39",
+      "FR-40",
+      "FR-41",
+      "FR-42",
+      "FR-43",
+      "FR-44"
+    ],
+    "digest": "901963723dff6517bc77b3b531a10d2d485cc2576bddc48b6087f978cbe66766",
+    "id": "FR-45",
+    "path": "specifications/functional/agent-guidance.md",
+    "title": "Use ontology in ordinary workflows"
+  },
+  {
+    "depends": [
+      "FR-45"
+    ],
+    "digest": "f9683e542bdb147b181019d8860c5e35da61d0b29f2a8592677e20c11e7c2c4f",
+    "id": "FR-46",
+    "path": "specifications/functional/agent-guidance.md",
+    "title": "Maintain and reason over ontologies"
+  },
+  {
+    "depends": [
+      "FR-28",
+      "FR-45",
+      "FR-46"
+    ],
+    "digest": "fc0046b732414b648fe1d456962a7d18adff465c231969fb90d1fd40f061e755",
+    "id": "FR-47",
+    "path": "specifications/functional/agent-guidance.md",
+    "title": "Detect missing agent guidance"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -2462,7 +2564,7 @@
     "depends": [
       "SK-02"
     ],
-    "digest": "4e450030f1647d8395fecfc09ff16546ab9b006acbd6c5a4f6446f556e9f3e34",
+    "digest": "0455261e927c2a895672dc3ee72b78c5885c7d271c5fabf2e659063a5c48f9bf",
     "id": "PROC-02",
     "path": ".agents/skills/formalize/SKILL.md",
     "title": "formalize"
@@ -2471,7 +2573,7 @@
     "depends": [
       "SK-03"
     ],
-    "digest": "786df2887add9ffb22cced61e4adcd58b77f4a73ea0b9284634105e3aa15d7a5",
+    "digest": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
     "id": "PROC-03",
     "path": ".agents/skills/impact-analysis/SKILL.md",
     "title": "impact-analysis"
@@ -2480,7 +2582,7 @@
     "depends": [
       "SK-04"
     ],
-    "digest": "9d7bdc9324676bf6ee968ce6320bddc95195a952d913fd75b40b609d4de2a2ec",
+    "digest": "787286c8bd4ca726921ee0f673ebc4995e1d0e0a370c84bc954342c4ba52f809",
     "id": "PROC-04",
     "path": ".agents/skills/design/SKILL.md",
     "title": "design"
@@ -2489,7 +2591,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "4ec057317617c4ef8ea3648165de4bef8b23d6b009d44eedcdbead911bb09385",
+    "digest": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"
@@ -2507,7 +2609,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "7da3243cf4725e3de7726ba95018aa1cb576ee071e57dff6f4e3c20c8be2cc4f",
+    "digest": "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -2516,7 +2618,7 @@
     "depends": [
       "SK-08"
     ],
-    "digest": "adaa80d7085eb3a751c89e51baa6519f98a50a7ede7dabe66fdaf87de4f04e7c",
+    "digest": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
     "id": "PROC-08",
     "path": ".agents/skills/manage-target/SKILL.md",
     "title": "manage-target"
@@ -2525,7 +2627,7 @@
     "depends": [
       "SK-09"
     ],
-    "digest": "aedb75007be8c2f2eebd26f39ea09cd2374830db8cced5682aa7fad6823f479e",
+    "digest": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
     "id": "PROC-09",
     "path": ".agents/skills/architecture-review/SKILL.md",
     "title": "architecture-review"
@@ -2534,7 +2636,7 @@
     "depends": [
       "SK-10"
     ],
-    "digest": "025d1b290dd9a74e2564606d3861e2b3727e68dc0921c849f6b88041170ca3a5",
+    "digest": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
     "id": "PROC-10",
     "path": ".agents/skills/maintain-traceability/SKILL.md",
     "title": "maintain-traceability"
@@ -2543,7 +2645,7 @@
     "depends": [
       "SK-11"
     ],
-    "digest": "e2c547842f06cc664c6f69f4f3f69dc8840a0f88bdc0b84fa80e1a9421a499de",
+    "digest": "046ced2cad8431f3029b39dd439c7fde1c80a726f3c07f91bf592d4a01bf9e84",
     "id": "PROC-11",
     "path": ".agents/skills/triage-issue/SKILL.md",
     "title": "triage-issue"
@@ -2579,7 +2681,7 @@
     "depends": [
       "SK-15"
     ],
-    "digest": "f9d0850aed2d346265b62834035ebddae033cc7dfeb8b3ccba94a2833dd38091",
+    "digest": "118fd471ce084406ace8c981066d7b18d85e302c5584170508e2348ca003e23e",
     "id": "PROC-15",
     "path": ".agents/skills/prepare-pull-request/SKILL.md",
     "title": "prepare-pull-request"
@@ -2588,7 +2690,7 @@
     "depends": [
       "SK-16"
     ],
-    "digest": "410d22b63ad86ba8b5d23b2d7538d6268ab375d1c3b3a99c72d256d5014a2d1f",
+    "digest": "86027bf36886278b5c61b4a86386c3fb6442a18a00f7c69980aed906293fcd8b",
     "id": "PROC-16",
     "path": ".agents/skills/specmake-explore/SKILL.md",
     "title": "specmake-explore"
@@ -2597,10 +2699,28 @@
     "depends": [
       "SK-17"
     ],
-    "digest": "3e78a9a67bc400b8d5c548dacd385d84ea5ce2d6dcffbe52e36fd9d102eb7d9a",
+    "digest": "bcd2bef7f40eda72f5b03ff2387d31407f303dd89fe0faf7082f5e302e1b0562",
     "id": "PROC-17",
     "path": ".agents/skills/specmake-repair/SKILL.md",
     "title": "specmake-repair"
+  },
+  {
+    "depends": [
+      "SK-18"
+    ],
+    "digest": "829d42611f6f094f5c139a5ff1a9fdc4e5995cd1fe1ae0cc61fff78b8954b7e1",
+    "id": "PROC-18",
+    "path": ".agents/skills/ontology-maintenance/SKILL.md",
+    "title": "ontology-maintenance"
+  },
+  {
+    "depends": [
+      "SK-19"
+    ],
+    "digest": "3ceca4cff0c71f03ccf6d635aa1232e94035eac15b53f76ea9297a80e103d9d2",
+    "id": "PROC-19",
+    "path": ".agents/skills/ontology-reasoning/SKILL.md",
+    "title": "ontology-reasoning"
   },
   {
     "depends": [
@@ -2673,9 +2793,11 @@
       "FM-02",
       "FM-03",
       "FM-17",
+      "FR-41",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "6899762929310f29df376f735c8713d5bb40c6a4a3d2843e190832832e4d8fe2",
+    "digest": "1fe128f36d69e14238d3452c1436b66a5bef388869957ec138207b73d64c7570",
     "id": "SK-02",
     "path": ".agents/skills/formalize/contract.json",
     "title": "formalize contract"
@@ -2686,9 +2808,13 @@
       "ARCH-03",
       "FM-17",
       "FR-03",
+      "FR-19",
+      "FR-30",
+      "FR-39",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "9a7760c17f3be78ad60cf5b98728aad6492705c07958e6678efd6f38f3b4ad73",
+    "digest": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
     "id": "SK-03",
     "path": ".agents/skills/impact-analysis/contract.json",
     "title": "impact-analysis contract"
@@ -2700,9 +2826,11 @@
       "ARCH-03",
       "ARCH-12",
       "FM-17",
+      "FR-43",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "d00620335b6ccf50f0dcbdd0e2a13a13339d77b6b089b64680ecb9e97446d3da",
+    "digest": "8eff5eb86dc9499902e895645141f9272c37b54e1c2c913973d526121c2dbf0e",
     "id": "SK-04",
     "path": ".agents/skills/design/contract.json",
     "title": "design contract"
@@ -2713,9 +2841,12 @@
       "FM-02",
       "FM-17",
       "FR-04",
+      "FR-33",
+      "FR-40",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "415b31246879c2689a6e2e8e87b1fa8d8168701393beca2810ba07879e797555",
+    "digest": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
     "id": "SK-05",
     "path": ".agents/skills/implement/contract.json",
     "title": "implement contract"
@@ -2740,12 +2871,18 @@
       "ARCH-13",
       "FM-01",
       "FM-17",
+      "FR-06",
       "FR-07",
       "FR-12",
+      "FR-23",
+      "FR-27",
+      "FR-31",
+      "FR-44",
+      "FR-45",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "31e4d0e737bd1ba0056b5b984e5ded0f5934970ec542e3ae7e1dba9933936c18",
+    "digest": "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"
@@ -2757,12 +2894,14 @@
       "ARCH-03",
       "FM-17",
       "FR-05",
+      "FR-08",
       "FR-13",
+      "FR-45",
       "RULE-03",
       "RULE-04",
       "RULE-05"
     ],
-    "digest": "e08d17fe492040d777af03c6bd7e50fe17212e2bb90cbf27c5a270c6e1cc24d7",
+    "digest": "304e4b388e0b106b89afab155d5ff7001859bc9bd572f983ebbf38b3d9de67e9",
     "id": "SK-08",
     "path": ".agents/skills/manage-target/contract.json",
     "title": "manage-target contract"
@@ -2774,9 +2913,12 @@
       "ARCH-12",
       "FM-03",
       "FM-17",
+      "FR-32",
+      "FR-38",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "49c523a58aae895660cf50a928f28ad0aebf14b15b107e5e4743a5ee499d3936",
+    "digest": "916015a06c5bb9a0d8e76a2afee067e316fac5c52fd2490c03665a5d4111b092",
     "id": "SK-09",
     "path": ".agents/skills/architecture-review/contract.json",
     "title": "architecture-review contract"
@@ -2790,9 +2932,15 @@
       "FM-20",
       "FM-21",
       "FR-01",
+      "FR-02",
+      "FR-07",
+      "FR-15",
+      "FR-20",
+      "FR-21",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "2147bdd2f5824cbc788bbd81a17ee96d40ace9a28d593898928b930ec2b56d96",
+    "digest": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
     "id": "SK-10",
     "path": ".agents/skills/maintain-traceability/contract.json",
     "title": "maintain-traceability contract"
@@ -2803,9 +2951,11 @@
       "ADR-04",
       "FM-17",
       "FR-10",
+      "FR-42",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "200d9eeaf17e8676b389b3aec50ed0f354b26bd7d2b9407a99dbefb67dec36c8",
+    "digest": "e7364b81315a79a4a0ef124a2c4be373299d9545fe72fcd03368d31ce6dc8b4d",
     "id": "SK-11",
     "path": ".agents/skills/triage-issue/contract.json",
     "title": "triage-issue contract"
@@ -2854,10 +3004,24 @@
       "AC-08",
       "ADR-04",
       "FM-17",
+      "FR-09",
       "FR-10",
+      "FR-11",
+      "FR-14",
+      "FR-26",
+      "FR-28",
+      "FR-29",
+      "FR-34",
+      "FR-35",
+      "FR-36",
+      "FR-37",
+      "FR-44",
+      "FR-45",
+      "FR-46",
+      "FR-47",
       "RULE-03"
     ],
-    "digest": "349e607ad3738d5319c2cdcc55f5b5e0482be7bfa4f3361f9f764ad130d11329",
+    "digest": "9311719c9368f78304d5547f25fc1338332fc6fc8d910a78d8c6e07dced51bfc",
     "id": "SK-15",
     "path": ".agents/skills/prepare-pull-request/contract.json",
     "title": "prepare-pull-request contract"
@@ -2866,13 +3030,19 @@
     "depends": [
       "AC-24",
       "FM-17",
+      "FR-01",
+      "FR-16",
+      "FR-17",
       "FR-18",
       "FR-19",
       "FR-21",
+      "FR-22",
       "FR-25",
+      "FR-38",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "b1b008a01293216c682101b7c097efae4a6b24fd16ca00e6ffa562e50b275bf2",
+    "digest": "c6e2adbfa605dec37b29eca7e53be084ee185b4c040473cce56d388dcd2c520f",
     "id": "SK-16",
     "path": ".agents/skills/specmake-explore/contract.json",
     "title": "specmake-explore contract"
@@ -2886,12 +3056,42 @@
       "FR-05",
       "FR-23",
       "FR-24",
+      "FR-45",
       "RULE-03"
     ],
-    "digest": "ff592068413d8134a486458055898f48dbadf059b2992b3682c71666c52d6923",
+    "digest": "7d1717b3440ad1a8e0bc82a590bb4fdb44089fb5a905339268d5317eaf867362",
     "id": "SK-17",
     "path": ".agents/skills/specmake-repair/contract.json",
     "title": "specmake-repair contract"
+  },
+  {
+    "depends": [
+      "FM-17",
+      "FR-38",
+      "FR-42",
+      "FR-43",
+      "FR-46",
+      "RULE-03"
+    ],
+    "digest": "6b73f5353191f14a17947efbe2952bbfaceaa97faf51cca9cbe6781b8e8e6a09",
+    "id": "SK-18",
+    "path": ".agents/skills/ontology-maintenance/contract.json",
+    "title": "ontology-maintenance contract"
+  },
+  {
+    "depends": [
+      "FM-17",
+      "FR-39",
+      "FR-40",
+      "FR-41",
+      "FR-44",
+      "FR-46",
+      "RULE-03"
+    ],
+    "digest": "9ce0dffbbacf1abe59ac14939c189b0d7813a6db06484e6dbdcdf8b5dfc91116",
+    "id": "SK-19",
+    "path": ".agents/skills/ontology-reasoning/contract.json",
+    "title": "ontology-reasoning contract"
   },
   {
     "depends": [

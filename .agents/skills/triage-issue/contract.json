@@ -1,13 +1,15 @@
 {
   "id": "SK-11",
   "name": "triage-issue",
-  "version": 2,
+  "version": 3,
   "requires": [
     "RULE-03",
     "FR-10",
     "ADR-04",
     "AC-08",
-    "FM-17"
+    "FM-17",
+    "FR-42",
+    "FR-45"
   ],
   "inputs": [
     "issue URL",
@@ -28,5 +30,8 @@
     "accepted intent",
     "independent evidence",
     "unrelated work"
-  ]
+  ],
+  "guidance": {
+    "FR-42": "specmake learn observations.json --at HEAD"
+  }
 }

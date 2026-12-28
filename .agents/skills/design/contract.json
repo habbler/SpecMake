@@ -1,14 +1,16 @@
 {
   "id": "SK-04",
   "name": "design",
-  "version": 3,
+  "version": 4,
   "requires": [
     "RULE-03",
     "ARCH-01",
     "ARCH-03",
     "ADR-01",
     "ARCH-12",
-    "FM-17"
+    "FM-17",
+    "FR-43",
+    "FR-45"
   ],
   "inputs": [
     "functional clauses",
@@ -33,5 +35,8 @@
   "preserves": [
     "shared semantics",
     "decision history"
-  ]
+  ],
+  "guidance": {
+    "FR-43": "specmake compose manifest.json"
+  }
 }

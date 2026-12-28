@@ -1,0 +1,24 @@
+{
+  "title": "Detect missing agent guidance",
+  "kind": "development",
+  "question": "Report missing guidance for every delivered framework feature and block incomplete staged changes.",
+  "links": {
+    "requirement": [
+      "FR-47"
+    ],
+    "contract": [
+      "FM-33"
+    ],
+    "acceptance": [
+      "AC-48"
+    ]
+  },
+  "cases": {
+    "guidance-38": "Introduce a delivered requirement without a guide, remove an operation, its prerequisite or package entry, and expect a diagnostic. A planned entry alone creates no obligation. Check the real framework as a positive control."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false
+}

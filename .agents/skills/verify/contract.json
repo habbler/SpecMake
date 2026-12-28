@@ -1,7 +1,7 @@
 {
   "id": "SK-07",
   "name": "verify",
-  "version": 4,
+  "version": 5,
   "requires": [
     "RULE-03",
     "FM-01",
@@ -10,7 +10,13 @@
     "FR-12",
     "AC-10",
     "ARCH-13",
-    "FM-17"
+    "FM-17",
+    "FR-06",
+    "FR-23",
+    "FR-27",
+    "FR-31",
+    "FR-44",
+    "FR-45"
   ],
   "inputs": [
     "claim",
@@ -35,5 +41,13 @@
   "preserves": [
     "working tree",
     "scope of claim"
-  ]
+  ],
+  "guidance": {
+    "FR-06": "specmake compare NAME",
+    "FR-12": "specmake revalidate",
+    "FR-23": "specmake revalidate --help",
+    "FR-27": "python3 tools/property_checks.py --replay",
+    "FR-31": "specmake test --change change.json --list",
+    "FR-44": "specmake assess --baseline BASE --candidate TIP"
+  }
 }

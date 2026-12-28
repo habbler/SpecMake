@@ -87,12 +87,12 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 </nav>
 <div>
 <section id="development"><h2>SpecMake development status</h2>
-<p>44 requirements · 2 implemented, 6 in progress, 36 verified</p>
-<p>6 open · 0 blocked · 0 stale · 29 resolved obligations</p>
-<p>Test record passed · 224 passing tests on current inputs</p>
+<p>47 requirements · 5 implemented, 6 in progress, 36 verified</p>
+<p>9 open · 0 blocked · 0 stale · 29 resolved obligations</p>
+<p>Test record passed · 227 passing tests on current inputs</p>
 <p>Validator bindings · passed</p>
 <p>Validator core · passed</p>
-<p>44 of 44 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
+<p>47 of 47 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
 <p>Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.</p>
 <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen">Open issues</a> · <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed">Closed issues</a>
 <h3>Milestones</h3>
@@ -103,6 +103,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td>R4 · Declarative rules</td><td>complete</td><td>2/2</td><td>Meet <a href="ac.html#AC-42">AC-42</a> with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns.</td><td>OBL-31 <a href="fr.html#FR-41">FR-41</a></td></tr>
 <tr><td>R5 · Ontology learning</td><td>complete</td><td>2/2</td><td>Meet <a href="ac.html#AC-43">AC-43</a> with independent evidence. Propose and revise knowledge using independent evidence.</td><td>OBL-32 <a href="fr.html#FR-42">FR-42</a></td></tr>
 <tr><td>R6 · Ontology composition</td><td>complete</td><td>2/2</td><td>Meet <a href="ac.html#AC-44">AC-44</a> with independent evidence. Compose versioned ontologies with explicit scoped mappings.</td><td>OBL-33 <a href="fr.html#FR-43">FR-43</a></td></tr>
+<tr><td>G1 · Use ontology in ordinary workflows</td><td>planned</td><td>0/2</td><td>Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.</td><td>OBL-36 <a href="fr.html#FR-45">FR-45</a></td></tr>
+<tr><td>G2 · Maintain and reason over ontologies</td><td>planned</td><td>0/2</td><td>Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.</td><td>OBL-37 <a href="fr.html#FR-46">FR-46</a></td></tr>
+<tr><td>G3 · Detect missing agent guidance</td><td>planned</td><td>0/2</td><td>Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes.</td><td>OBL-38 <a href="fr.html#FR-47">FR-47</a></td></tr>
 <tr><td>R7 · Independent self-description</td><td>complete</td><td>2/2</td><td>Meet <a href="ac.html#AC-45">AC-45</a> with independent evidence. Compare scoped competency answers and protect independent admission.</td><td>OBL-34 <a href="fr.html#FR-44">FR-44</a></td></tr>
 <tr><td>Bootstrap and adoption</td><td>complete</td><td>3/3</td><td>Rebuild reports and inspect independent projects, decisions and status.</td><td><a href="fr.html#FR-09">FR-09</a> <a href="fr.html#FR-10">FR-10</a> <a href="fr.html#FR-11">FR-11</a></td></tr>
 <tr><td>0.4 · Reusable agent-assisted development</td><td>complete</td><td>3/3</td><td>Check affected inputs, protect authored work and install portable skills.</td><td><a href="fr.html#FR-12">FR-12</a> <a href="fr.html#FR-13">FR-13</a> <a href="fr.html#FR-14">FR-14</a></td></tr>
@@ -174,6 +177,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="fr.html#FR-42">FR-42</a> Learn and revise ontology knowledge from evidence</td><td>verified</td><td>Propose and revise knowledge using independent evidence.</td><td>OBL-32</td></tr>
 <tr><td><a href="fr.html#FR-43">FR-43</a> Compose independently versioned ontologies</td><td>verified</td><td>Compose versioned ontologies with explicit scoped mappings.</td><td>OBL-33</td></tr>
 <tr><td><a href="fr.html#FR-44">FR-44</a> Validate self-description and kernel evolution independently</td><td>verified</td><td>Compare scoped competency answers and protect independent admission.</td><td>OBL-34</td></tr>
+<tr><td><a href="fr.html#FR-45">FR-45</a> Use ontology in ordinary workflows</td><td>implemented</td><td>Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.</td><td>OBL-36</td></tr>
+<tr><td><a href="fr.html#FR-46">FR-46</a> Maintain and reason over ontologies</td><td>implemented</td><td>Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.</td><td>OBL-37</td></tr>
+<tr><td><a href="fr.html#FR-47">FR-47</a> Detect missing agent guidance</td><td>implemented</td><td>Report missing guidance for every delivered framework feature and block incomplete staged changes.</td><td>OBL-38</td></tr>
 </table></div>
 <h3>Outstanding work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -183,6 +189,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a></td><td>Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/11">#11</a></td></tr>
 <tr><td>OBL-18</td><td>Enforce traceability before committing engine changes</td><td>open</td><td>—</td><td>internal</td></tr>
 <tr><td>OBL-19</td><td>Detect inactive Git enforcement and preserve existing hooks</td><td>open</td><td>—</td><td>internal</td></tr>
+<tr><td>OBL-36</td><td>Use ontology in ordinary workflows</td><td>open</td><td>—</td><td>internal</td></tr>
+<tr><td>OBL-37</td><td>Maintain and reason over ontologies</td><td>open</td><td>—</td><td>internal</td></tr>
+<tr><td>OBL-38</td><td>Detect missing agent guidance</td><td>open</td><td>—</td><td>internal</td></tr>
 </table></div>
 <h3>Resolved work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -266,6 +275,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="fr.html#FR-42">FR-42</a></td><td><a href="ac.html#AC-43">AC-43</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_history</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_independent_decision</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_invalid_isolation</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_no_self_approval</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_other_candidates</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_owner_omission</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_uncommitted_review</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py">test_unresolved</a></td></tr>
 <tr><td><a href="fr.html#FR-43">FR-43</a></td><td><a href="ac.html#AC-44">AC-44</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_ambiguity</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_cli</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_identity</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_imports</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_invalidation</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_other_domain</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_scoped_review</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py">test_types</a></td></tr>
 <tr><td><a href="fr.html#FR-44">FR-44</a></td><td><a href="ac.html#AC-45">AC-45</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py">test_false_support</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py">test_invalid_cli</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py">test_inventory</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py">test_permissions</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py">test_protected</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py">test_reviewed_change</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py">test_untrusted_kernel</a></td></tr>
+<tr><td><a href="fr.html#FR-45">FR-45</a></td><td><a href="ac.html#AC-46">AC-46</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py">test_decisions</a></td></tr>
+<tr><td><a href="fr.html#FR-46">FR-46</a></td><td><a href="ac.html#AC-47">AC-47</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py">test_agent_pack</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py">test_specialists</a></td></tr>
+<tr><td><a href="fr.html#FR-47">FR-47</a></td><td><a href="ac.html#AC-48">AC-48</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py">test_coverage</a></td></tr>
 </table></div>
 <h3>Delivered changes</h3>
 <div class="scroll"><table><tr><th>Commit</th><th>Capability</th></tr>
