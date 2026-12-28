@@ -897,6 +897,17 @@
   },
   {
     "depends": [
+      "AC-42",
+      "ADR-36",
+      "FM-25"
+    ],
+    "digest": "8c440fda427dc98f393d7bc3b1f8f83a48064a8027609164e122bf86cdc7213f",
+    "id": "ADR-40",
+    "path": "architecture/scoped-rules.md",
+    "title": "Evaluate scoped rules separately from verification"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],
