@@ -212,3 +212,24 @@ A project with domain selectors alone can use this shape in `metadata/relevance.
 Use the same dimension names in change scopes and clause classifications. Selecting DE includes both contexts. A clause restricted to HGB applies partially to that change and is disjoint from an IFRS-only change. An unclassified clause stays unknown. Selecting FR with HGB is invalid because no such context exists.
 
 For this shape, `relevance --views` lists the declared tuples. Component evidence review and architecture diagrams require the three-axis model with flows and steps.
+
+## Preview a typed plan
+
+Run `specmake capabilities` to discover the Python bindings and the project's indexed workflow contracts. For a conditional plan, save the following as `request.json` in the project and run `specmake capabilities request.json`.
+
+```json
+{
+  "goal": "TestNames",
+  "inputs": {
+    "root": "ProjectRoot",
+    "graph": "Graph",
+    "texts": "ClauseTexts",
+    "path": "ChangeFile"
+  },
+  "effects": ["read"]
+}
+```
+
+This describes available types, without opening a change file or running tests. The planner connects the change brief to selection and then to test names. Supplying `"brief": "ChangeBrief"` instead of `texts` and `path` starts with selection. Named inputs must match exactly. A missing input or incompatible type leaves a gap.
+
+A goal of `DiagnosticStatus` additionally requires execute and possible write effects, because project tests can perform writes. The effects list only limits the search. Even a plan with no gaps grants no authority. A false premise rejects a composition. Missing or caller-asserted premises remain pending independent verification. Existing workflows with prose contracts appear in discovery only.

@@ -87,6 +87,7 @@ Generated from identified sections. Edit the sources.
 | ADR-36 | [Bootstrap by vertical slices rather than a replacement engine](../architecture/reflective-ontology.md) | ADR-17, ADR-30, ARCH-17, FM-28 |
 | ADR-37 | [Bind claim evidence to observable ontology dependencies](../architecture/model-acceptance.md) | AC-39, FM-22 |
 | ADR-38 | [Accept a read-only architecture view and finite domain contexts](../architecture/model-acceptance.md) | AC-40, ADR-37, FM-23 |
+| ADR-39 | [Keep capability planning separate from dispatch](../architecture/capability-plans.md) | AC-41, FM-14, FM-15, FM-24 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

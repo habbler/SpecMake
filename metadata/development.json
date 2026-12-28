@@ -4,7 +4,7 @@
   "requirements": {
     "FR-38": ["verified","Project definitions as stable typed facts without duplicate authority.",["AC-39"]],
     "FR-39": ["verified","Unify architecture and generalized relevance with legacy parity.",["AC-40"]],
-    "FR-40": ["proposed","Discover typed capabilities and plan without granting effects.",["AC-41"]],
+    "FR-40": ["verified","Discover typed capabilities and plan without granting effects.",["AC-41"]],
     "FR-41": ["proposed","Evaluate finite scoped rules with witnesses and explicit unknowns.",["AC-42"]],
     "FR-42": ["proposed","Propose and revise knowledge using independent evidence.",["AC-43"]],
     "FR-43": ["proposed","Compose versioned ontologies with explicit scoped mappings.",["AC-44"]],

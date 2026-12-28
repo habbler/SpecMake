@@ -280,7 +280,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "069dc325f0b46f276bf382809da5b26763a84e4c6aeb2eae987b09ffc60d90f1",
+    "fingerprint": "847c33d1d50202d2dd44243d5083993b9e6b5203cb5831221e5b242c27539bcd",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -300,7 +300,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "d68a60d1435a003323d3ba9261d5a2a36138c91b91d9cfaf43bba0d349fe2746",
+    "fingerprint": "d082f128ba20f927eccae05242ebacd9ed964bf86df172b9dc6daa0dbde49d7a",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -320,7 +320,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "d14e73ad79c9e76199068afd6da1efdb20678f233938e8b5b3d6deab2dec91c8",
+    "fingerprint": "ebd462a37be855a2d829909f51677027756e229d075b269a6c0f0d0edef0122d",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -355,7 +355,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "ad7f1bc188647b437762d7a4d9f01c63b87f6359451383d19fa16cd0702ac93d",
+    "fingerprint": "db5ea5d267737857535eafc719f992b77cced3f6c337c44d4e44489af7b25e77",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -375,7 +375,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "69da77c8f5c4a7a751fac1421a5e03787e965c4b8023373587c61d284a861c8c",
+    "fingerprint": "fe2825c98cb01eb27c93e82da00db51067864cf8512788fb53fffa5f0ded3eaa",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -420,7 +420,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "01bbbbf4dff2824ba03764548ca4816024a46a0bb7044d63da463cdc2a92768e",
+    "fingerprint": "44c6e0bbf3251be09fe2d9fce63cc3ce4c800dd07f339642d12e3e547fcd32aa",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -437,6 +437,11 @@
   "FR-39:dependency:FR-38": {
     "fingerprint": "66731d9414cdb4a9ba61988ab9245464afcdc0e965d8ca4829e4ea8bfa7d08f1",
     "reason": "Model integration consumes the reflective registry; inspecting a definition alone does not require integrating the relevance model.",
+    "state": "intentional"
+  },
+  "FR-40:implements:Workspace": {
+    "fingerprint": "856cf4cbecc6ec1a642f08532fcc692897f5742ad97f5c4d6af9bda6888e9d27",
+    "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
   "FR-40:dependency:FR-14": {
