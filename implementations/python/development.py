@@ -58,6 +58,22 @@ def inputs(root: t.Path, config: t.Record, rows: t.Rows, files: t.Strings | None
     return hashlib.sha256(data).hexdigest()
 
 
+def is_bootstrap_input(path: str, workspace: str = "") -> bool:
+    """Return whether a path is bootstrap or verification configuration."""
+    if path in ("specmake.toml", "pyproject.toml", "__init__.py", "documentation/system-views.md"):
+        return True
+    if path.endswith(("/specmake.toml", "/__init__.py")):
+        return True
+    if path.startswith(("tools/", "ontology/", ".githooks/", "metadata/", "targets/")):
+        return True
+    if workspace and workspace != ".":
+        if path.startswith((workspace + "/metadata/", workspace + "/targets/")):
+            return True
+        if path == workspace + "/documentation/system-views.md":
+            return True
+    return False
+
+
 def review_digest(value: object) -> str:
     return outputs.sha(verification.encode(value))
 
@@ -102,7 +118,8 @@ def review_boundary(
         decisions = records.load(project.local(root, decision_path))
     return dict(paths=paths, linked=linked, edges=links, owners=owners, shared=shared,
                 coverage=coverage, decisions=decisions,
-                declarations=declarations, incomplete=bool(graph["diagnostics"] or graph["gaps"]))
+                declarations=declarations, incomplete=bool(graph["diagnostics"] or graph["gaps"]),
+                workspace="" if workspace.as_posix() == "." else workspace.as_posix())
 
 
 def scoped_files(
@@ -145,12 +162,21 @@ def scoped_files(
         return wide, sorted(problems)
 
     result: t.Strings = {}
+    workspace_prefix = str(boundary.get("workspace", ""))
     for p, digest in boundary["shared"].items():
-        # Files without an accepted owner remain global even if they look like modules.
-        if p in boundary["linked"] and p.endswith(".py") and not p.startswith("tools/") and not p.endswith("/__init__.py"):
+        if is_bootstrap_input(p, workspace_prefix):
+            category = "shared"
+        elif p.startswith("tests/"):
+            if p in boundary["linked"]:
+                if p not in included:
+                    continue
+                category = "test"
+            else:
+                category = "shared"
+        elif p in boundary["linked"] or p in owners:
             if p not in included:
                 continue
-            category = "test" if p.startswith("tests/") else "implementation"
+            category = "implementation"
         else:
             category = "shared"
         result[category + ":" + p] = digest
@@ -347,7 +373,7 @@ def assess(
         if stage in ("verified", "released"):
             # Independent of the execution receipt. A rerun cannot update a decision.
             contract = project.closure(rows, [key, *cases])
-            validators = {n: checks[n]["fingerprint"] for n in mapped}
+            validators = {n: str(checks[n].get("claim_fingerprint") or checks[n]["fingerprint"]) for n in mapped}
             subjects = sorted(set(contract).union(*(checks[n]["scope"] for n in mapped)))
             if boundary is not None and specs[key][3]:
                 manifest, fallback = scoped_files(boundary, contract, files)
@@ -397,8 +423,14 @@ def assess(
             state = "deferred"
         milestones.append([title, state, f"{done}/{total}", exit_test, work + criteria])
     decisions = {k: v for k, v in config.get("decisions", {}).items() if groups[k]["state"] != "resolved"}
+    validator_notes = {
+        n: str(note)
+        for n, c in checks.items()
+        if (note := c.get("runtime_note"))
+    }
     return dict(test_inventory=inventory, validator_subjects={n: sorted(c["scope"]) for n,c in checks.items()},
-                validators={n: c["state"] for n, c in checks.items()}, name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
+                validators={n: c["state"] for n, c in checks.items()}, validator_notes=validator_notes,
+                name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,
                 work=groups, milestones=milestones, decisions=decisions, history=config.get("history", {}),
                 suite=("missing" if not record else "stale" if not current else record["result"]),
                 passes=len(passed), paths={k: v["path"] for k, v in ids.items()})
@@ -409,12 +441,14 @@ def summary(data: t.Record) -> list[str]:
     stages = Counter(v["stage"] for v in req.values())
     states = Counter(v["state"] for v in work.values())
     counts = ", ".join(f"{n} {s}" for s, n in sorted(stages.items()))
+    notes = data.get("validator_notes", {})
     return [f"{len(req)} requirements" + (f" · {counts}" if counts else ""),
             f"{states['open']} open · {states['blocked']} blocked · {states['stale']} stale · "
             f"{states['resolved']} resolved obligations",
             *([f"Test record {data['suite']} · {data['passes']} passing tests on current inputs"]
               if data["suite"] != "missing" or not data["validators"] else []),
-            *(f"Validator {name} · {state}" for name, state in data["validators"].items()),
+            *(f"Validator {name} · {state}" + (f" ({notes[name]})" if state == "stale" and notes.get(name) else "")
+              for name, state in data["validators"].items()),
             *(f"{key} · contract review {r['review']}" for key, r in req.items()
               if r["review"] in ("missing", "stale"))]
 

@@ -6,10 +6,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 
-from implementations.python import specmake
+from implementations.python import specmake, verification
 
 
 def edge(key, source, target, relation="assumes"):
@@ -177,3 +178,154 @@ class Revalidation(unittest.TestCase):
         del props["other@1"]
         self.save()
         self.assertEqual(self.plan()["validators"]["balance"]["state"], "blocked")
+
+    @contextlib.contextmanager
+    def runtime(self, impl, tag, version_info, version, platform):
+        fake_impl = types.SimpleNamespace(name=impl, cache_tag=tag)
+        with (
+            patch.object(sys, "implementation", fake_impl),
+            patch.object(sys, "version_info", version_info),
+            patch.object(sys, "version", version),
+            patch.object(sys, "platform", platform),
+        ):
+            yield
+
+    def set_balance_runtime(self, policy):
+        config = self.root / "specmake.toml"
+        lines = [
+            line
+            for line in config.read_text().splitlines()
+            if not line.strip().startswith("runtime = ")
+        ]
+        idx = lines.index("[validators.balance]") + 1
+        if policy is not None:
+            lines.insert(idx, f'runtime = "{policy}"')
+        config.write_text("\n".join(lines) + "\n")
+
+    def test_runtime_compatible_policy(self):
+        rt312 = ("cpython", "cpython-312", (3, 12, 16), "3.12.16 (main) [Clang]", "linux")
+        rt314 = ("cpython", "cpython-314", (3, 14, 4), "3.14.4 (main) [GCC]", "darwin")
+        with self.runtime(*rt312):
+            self.cli("verify", "--affected")
+            for key in ("FR-01", "FR-02"):
+                self.accept(key)
+        saved = json.loads(self.receipts.read_text())
+        self.assertEqual(
+            saved["balance"]["recorded_runtime"],
+            ["cpython-312", "3.12.16 (main) [Clang]", "linux"],
+        )
+        self.assertEqual(saved["balance"]["basis"]["runtime"], "python>=3.10")
+        with self.runtime(*rt314):
+            plan = self.plan()
+            self.assertEqual(plan["validators"]["balance"]["state"], "passed")
+            self.assertEqual(plan["validators"]["balance"]["action"], "retain")
+            self.assertTrue(plan["requirements"]["FR-01"]["eligible"])
+            self.assertEqual(plan["requirements"]["FR-01"]["review"], "current")
+            out = self.cli("verify", "--affected")
+            self.assertIn("balance current", out)
+        after = json.loads(self.receipts.read_text())
+        self.assertEqual(
+            after["balance"]["recorded_runtime"],
+            ["cpython-312", "3.12.16 (main) [Clang]", "linux"],
+        )
+
+    def test_runtime_minor_and_exact_policies(self):
+        rt312 = ("cpython", "cpython-312", (3, 12, 16), "3.12.16 (main) [Clang]", "linux")
+        rt314 = ("cpython", "cpython-314", (3, 14, 4), "3.14.4 (main) [GCC]", "darwin")
+        with self.runtime(*rt312):
+            baseline_checks, _, _, _ = verification.inspect(self.root, specmake.index(self.root))
+            baseline_claim_fp = baseline_checks["balance"]["claim_fingerprint"]
+        for policy in ("minor", "exact"):
+            with self.subTest(policy=policy):
+                self.set_balance_runtime(policy)
+                with self.runtime(*rt312):
+                    self.cli("verify", "--affected")
+                    for key in ("FR-01", "FR-02"):
+                        self.accept(key)
+                    checks312, _, _, _ = verification.inspect(
+                        self.root, specmake.index(self.root)
+                    )
+                    self.assertEqual(checks312["balance"]["claim_fingerprint"], baseline_claim_fp)
+                with self.runtime(*rt314):
+                    checks314, _, _, _ = verification.inspect(
+                        self.root, specmake.index(self.root)
+                    )
+                    self.assertEqual(checks314["balance"]["claim_fingerprint"], baseline_claim_fp)
+                    plan = self.plan()
+                    row = plan["validators"]["balance"]
+                    self.assertEqual(row["state"], "stale")
+                    self.assertEqual(row["action"], "recheck")
+                    self.assertIn(
+                        "runtime mismatch: recorded cpython-312 (3.12.16, linux), "
+                        "active cpython-314 (3.14.4, darwin)",
+                        row["reasons"][0],
+                    )
+                    self.assertEqual(plan["requirements"]["FR-01"]["review"], "current")
+                    self.cli("verify", "--affected")
+                    refreshed = self.plan()
+                    self.assertTrue(refreshed["requirements"]["FR-01"]["eligible"])
+                    self.assertEqual(refreshed["requirements"]["FR-01"]["review"], "current")
+
+    def test_runtime_floor_invalid_policy_and_malformed_provenance(self):
+        rt39 = ("cpython", "cpython-39", (3, 9, 18), "3.9.18 (main) [GCC]", "linux")
+        with self.runtime(*rt39):
+            plan = self.plan()
+            self.assertEqual(plan["validators"]["balance"]["state"], "blocked")
+            self.assertIn(
+                "unsupported Python runtime (<3.10)",
+                plan["validators"]["balance"]["reasons"],
+            )
+            self.cli("verify", "--affected", status=1)
+
+        self.cli("verify", "--affected")
+        for bad in (
+            ["cpython-312"],
+            ["cpython-39", "3.9.18 (main) [GCC]", "linux"],
+            ["cpython-312", "not-a-version", "linux"],
+            123,
+        ):
+            saved = json.loads(self.receipts.read_text())
+            saved["balance"]["recorded_runtime"] = bad
+            self.receipts.write_text(json.dumps(saved))
+            self.assertEqual(self.plan()["validators"]["balance"]["state"], "unknown")
+
+        self.set_balance_runtime("bogus")
+        with self.assertRaisesRegex(ValueError, "invalid runtime policy"):
+            verification.inspect(self.root, specmake.index(self.root))
+
+    def test_runtime_non_python_target(self):
+        rt312 = ("cpython", "cpython-312", (3, 12, 16), "3.12.16 (main) [Clang]", "linux")
+        rt314 = ("cpython", "cpython-314", (3, 14, 4), "3.14.4 (main) [GCC]", "darwin")
+        for q in self.data["reads"].values():
+            if q.get("target") == "python":
+                q["target"] = "*"
+        self.save()
+        config = self.root / "specmake.toml"
+        out_lines = []
+        in_balance = False
+        for line in config.read_text().splitlines():
+            stripped = line.strip()
+            if stripped.startswith("["):
+                in_balance = stripped == "[validators.balance]"
+            if in_balance and stripped.startswith("target = "):
+                out_lines.append('target = "haskell"')
+            elif in_balance and stripped.startswith("command = "):
+                out_lines.append(
+                    'command = ["sh", "-c", "printf \'{\\"verdict\\":\\"pass\\"}\'"]'
+                )
+            else:
+                out_lines.append(line)
+        config.write_text("\n".join(out_lines) + "\n")
+        with self.runtime(*rt312):
+            self.cli("verify", "FR-01")
+        saved = json.loads(self.receipts.read_text())
+        self.assertEqual(saved["balance"]["basis"]["runtime"], "target:haskell:1")
+        self.assertNotIn("recorded_runtime", saved["balance"])
+        with self.runtime(*rt314):
+            plan = self.plan()
+            self.assertEqual(plan["validators"]["balance"]["state"], "passed")
+            self.assertEqual(plan["validators"]["balance"]["action"], "retain")
+            self.assertIsNone(plan["validators"]["balance"]["active_runtime"])
+        saved["balance"]["recorded_runtime"] = ["cpython-312", "3.12.16 (main)", "linux"]
+        self.receipts.write_text(json.dumps(saved))
+        self.assertEqual(self.plan()["validators"]["balance"]["state"], "unknown")

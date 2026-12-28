@@ -76,6 +76,9 @@ class Check(Command, total=False):
     """Binding a semantic claim or comparison adds these fields."""
 
     claim: str
+    claim_fingerprint: str
+    recorded_runtime: list[str] | None
+    runtime_note: str
     requirement: str
     premises: Strings
     problems: list[str]

@@ -42,7 +42,7 @@ Change an upstream rule, a dependency edge, a mapped implementation and a glob m
 
 Review an exact-balance rule that rejects 99 against 100. Allow a difference of one cent in the business rule alone. Repeat the old passing tests and rebuild. Expect stale review, an incomplete milestone and a failing project check. Reject the old review digest. Demonstrate that the new case fails against the old implementation. After aligning the predicate, cases, implementation and tests, require a reasoned review of the new inputs before restoring verified status.
 
-With two independently mapped requirements, edit an unrelated test and implementation. Only the affected decision expires, while the suite receipt expires globally. Change a transitive dependency, a binding, a shared input and a validator separately. Identify the changed inputs. Check cycles, incomplete bindings, and an old decision without a manifest. Reject a stale token or missing review references. A preview must leave decisions untouched.
+With two independently mapped requirements, edit an unrelated test and implementation. Only the affected decision expires, while the suite receipt expires globally. Edit a component-owned template or non-Python source file and confirm only claims reaching that component expire while bootstrap configuration and unowned inputs still expire globally. Change a transitive dependency, a binding, a shared input and a validator separately. Identify the changed inputs. Check cycles, incomplete bindings, and an old decision without a manifest. Reject a stale token or missing review references. A preview must leave decisions untouched.
 
 ## AC-11 Protected writes
 

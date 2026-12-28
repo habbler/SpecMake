@@ -4,20 +4,56 @@ from __future__ import annotations
 
 import ast
 import re
-import sys
 from collections import defaultdict
 
 if __package__:
     from . import contracts as t
-    from . import outputs, regions
+    from . import incremental, outputs, regions
     from . import python_bindings as bindings
 else:
     import contracts as t
+    import incremental
     import outputs
     import python_bindings as bindings
     import regions
 
-VERSION = "ast-4-" + sys.implementation.cache_tag
+VERSION = "ast-5"
+
+
+def canonical_ast(node: object) -> object:
+    if isinstance(node, ast.Constant):
+        value = node.value
+        if isinstance(value, tuple):
+            encoded: object = ["tuple", [canonical_ast(ast.Constant(item)) for item in value]]
+        elif isinstance(value, frozenset):
+            encoded = [
+                "frozenset",
+                sorted(
+                    (canonical_ast(ast.Constant(item)) for item in value),
+                    key=incremental.canonical,
+                ),
+            ]
+        else:
+            encoded = [type(value).__name__, repr(value)]
+        fields: list[object] = [["value", encoded]]
+        kind = getattr(node, "kind", None)
+        if kind is not None:
+            fields.append(["kind", kind])
+        return ["Constant", fields]
+    if isinstance(node, ast.AST):
+        return [
+            type(node).__name__,
+            [
+                [field, canonical_ast(value)]
+                for field, value in ast.iter_fields(node)
+                if value is not None and value != []
+            ],
+        ]
+    if isinstance(node, list):
+        return [canonical_ast(item) for item in node]
+    if node is None or isinstance(node, (bool, int, str)):
+        return [type(node).__name__, node]
+    return [type(node).__name__, repr(node)]
 
 
 def extract(path: str, raw: bytes) -> t.Record:
@@ -112,14 +148,17 @@ def extract(path: str, raw: bytes) -> t.Record:
             self.owner, self.scopes = previous
 
         def visit_FunctionDef(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
-            signature = (
+            signature = [
                 type(node).__name__,
-                ast.dump(node.args),
-                ast.dump(node.returns) if node.returns else None,
-                [ast.dump(x) for x in node.decorator_list],
-            )
+                canonical_ast(node.args),
+                canonical_ast(node.returns) if node.returns is not None else None,
+                [canonical_ast(x) for x in node.decorator_list],
+            ]
             self.definition(
-                node, "Function", signature=signature, syntax=outputs.sha(ast.dump(node).encode())
+                node,
+                "Function",
+                signature=signature,
+                syntax=outputs.sha(incremental.canonical(canonical_ast(node)).encode()),
             )
 
         visit_AsyncFunctionDef = visit_FunctionDef

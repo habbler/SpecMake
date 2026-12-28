@@ -287,3 +287,89 @@ class ScopedReview(unittest.TestCase):
             development.review(self.root, specmake.index, "FR-01")
         self.assertIn("No comparable accepted manifest", out.getvalue())
         self.assertEqual(self.claim()["review"], "stale")
+
+    def test_owned_templates_and_foreign_sources(self):
+        (self.root / "src").mkdir()
+        (self.root / "pkg").mkdir()
+        (self.root / "handbook.html").write_text("<h1>Handbook</h1>\n")
+        (self.root / "src/Posting.hs").write_text("module Posting where\n")
+        (self.root / "pkg/__init__.py").write_text("# bootstrap\n")
+        (self.root / "tests/python/test_unlinked.py").write_text("def helper(): pass\n")
+        owners = {
+            "f1.py": "Ledger",
+            "f2.py": "Other",
+            "handbook.html": "Reports",
+            "src/Posting.hs": "Other",
+            "pkg/__init__.py": "Reports",
+            "tests/python/test_unlinked.py": "Reports",
+        }
+        (self.meta / "relevance-evidence.json").write_text(json.dumps({"owners": owners}))
+        self.config["evidence_inputs"].extend([
+            "handbook.html",
+            "src/Posting.hs",
+            "pkg/__init__.py",
+            "specmake-data/metadata/relevance-evidence.json",
+        ])
+        self.sync()
+
+        first, second = self.claim()["token"], self.claim("FR-02")["token"]
+        (self.root / "handbook.html").write_text("<h1>Updated</h1>\n")
+        self.assertEqual(self.claim()["token"], first)
+        self.assertEqual(self.claim("FR-02")["token"], second)
+        (self.root / "handbook.html").write_text("<h1>Handbook</h1>\n")
+
+        owners["f2.py"] = "Reports"
+        (self.meta / "relevance-evidence.json").write_text(json.dumps({"owners": owners}))
+        first, second = self.claim()["token"], self.claim("FR-02")["token"]
+        (self.root / "handbook.html").write_text("<h1>Updated</h1>\n")
+        self.assertEqual(self.claim()["token"], first)
+        self.assertNotEqual(self.claim("FR-02")["token"], second)
+        (self.root / "handbook.html").write_text("<h1>Handbook</h1>\n")
+
+        owners["f2.py"] = "Other"
+        (self.meta / "relevance-evidence.json").write_text(json.dumps({"owners": owners}))
+        first, second = self.claim()["token"], self.claim("FR-02")["token"]
+        (self.root / "src/Posting.hs").write_text("module Posting where\n-- edit\n")
+        self.assertEqual(self.claim()["token"], first)
+        self.assertNotEqual(self.claim("FR-02")["token"], second)
+        (self.root / "src/Posting.hs").write_text("module Posting where\n")
+
+        for path in ("pkg/__init__.py", "tests/python/test_unlinked.py"):
+            file = self.root / path
+            original = file.read_text()
+            file.write_text(original + "# edit\n")
+            self.assertNotEqual(self.claim()["token"], first, path)
+            self.assertNotEqual(self.claim("FR-02")["token"], second, path)
+            file.write_text(original)
+
+    def test_validator_runtime_note_preserves_review(self):
+        checks = {
+            "guard": dict(
+                scope={"FR-01": {}},
+                fingerprint="run-1",
+                claim_fingerprint="static-1",
+                state="passed",
+            )
+        }
+        rows = specmake.index(self.root)
+        token = development.assess(self.root, rows, {}, checks)["requirements"]["FR-01"]["token"]
+        with patch.object(development.verification, "inspect", return_value=(checks, [])), \
+                patch("sys.stdout", new_callable=StringIO):
+            development.review(self.root, specmake.index, "FR-01", token, "AC-01 via test_1.Checks.test_ok")
+
+        checks["guard"]["fingerprint"] = "run-2"
+        checks["guard"]["state"] = "stale"
+        checks["guard"]["runtime_note"] = "runtime mismatch: recorded cpython-312, active cpython-314"
+        data = development.assess(self.root, rows, {}, checks)
+        claim = data["requirements"]["FR-01"]
+        self.assertEqual(claim["review"], "current")
+        self.assertEqual(claim["evidence"], "stale")
+        self.assertEqual(claim["stage"], "review required")
+        self.assertIn(
+            "Validator guard · stale (runtime mismatch: recorded cpython-312, active cpython-314)",
+            development.summary(data),
+        )
+
+        checks["guard"]["claim_fingerprint"] = "static-2"
+        data = development.assess(self.root, rows, {}, checks)
+        self.assertEqual(data["requirements"]["FR-01"]["review"], "stale")

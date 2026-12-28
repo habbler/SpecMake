@@ -37,7 +37,7 @@ def changed(path: str, old: bytes | None, new: bytes | None) -> list[str]:
     names = sorted(name for name, value in after.items() if before.get(name) != value)
     if names:
         return names
-    if ast.dump(ast.parse(old or b"")) == ast.dump(ast.parse(new or b"")):
+    if python_facts.canonical_ast(ast.parse(old or b"")) == python_facts.canonical_ast(ast.parse(new or b"")):
         return []
     return [path]
 
