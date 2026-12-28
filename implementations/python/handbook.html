@@ -29,7 +29,13 @@ p{margin:0 0 1em}
 .flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
 .flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
 article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
-article:target{border-top:3px solid var(--teal)}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
 .source{float:right}
 .links{color:#51666b;margin-top:8px}
 .links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
@@ -53,6 +59,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <nav aria-label="Handbook">
 <small>Guide</small>
 <a href="#start">Overview</a>
+<a href="#ontology">Reflective ontology</a>
+<a href="#usage">How to use each feature</a>
 $statuslink
 $coveragelink
 <a href="#example">A change in practice</a>
@@ -72,8 +80,415 @@ $topics
 <div><strong>03 / Validate</strong>Check existing results before generating a replacement.</div>
 </div>
 <p><strong>Running today.</strong> <a href="trace.html">Explore a typed trace</a> from a requirement to its code and tests. The Python bootstrap scans this repository, rebuilds a SQLite index and renders a Markdown catalog, a JSON inventory, a development report and this handbook. It compares the outputs with the committed files and writes only changed outputs.</p>
+<p>Explore the <a href="#ontology">reflective ontology and its invariants</a> or jump to <a href="#usage">commands for people and agents</a>.</p>
 <p><strong>Still in design.</strong> The <a href="#ARCH-02">incremental scheduler</a>, automatic repair, <a href="#ARCH-05">structural relocation</a> and <a href="#ARCH-03">shared language targets</a> have specifications and acceptance scenarios. The bootstrap does not yet execute them.</p>
 <p>Git stores accepted inputs, outputs and evidence. The index is disposable. Each reference entry below links to its source, its prerequisites and the entries that use it. Follow <a href="#FR-02">FR-02</a> to see how a relocation requirement connects to a design and a test scenario.</p>
+</section>
+<section id="ontology">
+<small>Concepts / FR-38 to FR-42</small>
+<h2>The reflective ontology</h2>
+<p class="lead">What does it mean when a test <em>verifies</em> a requirement? SpecMake lets you ask about the link, the definition of the verb, and the evidence for using it. Each question has a different answer.</p>
+<div class="flow">
+<div><strong>01 / Assertion</strong>SUITE-01 verifies FR-15. The link identifies the check associated with the requirement.</div>
+<div><strong>02 / Definition</strong>The registry permits a Check as the source and an Artifact as the target. Its role is read.</div>
+<div><strong>03 / Evidence</strong>Look up the run, review and open obligations separately to decide whether the claim is current.</div>
+</div>
+<p>Reflection means that definitions are themselves queryable data. Try these commands from the SpecMake checkout using <a href="#usage">the local CLI</a>. Compare the first witness with the two definition queries.</p>
+<pre>specmake graph why SUITE-01 FR-15 --text
+specmake graph show ontology:specmake:1:relation:verifies
+specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kind:Check --text</pre>
+<p>The first path names <code>profile-regression</code>. The last one names <code>ontology:source:verifies</code>. Try replacing <code>Check</code> with <code>Requirement</code>. There is no such direct endpoint in the signature. A specific requirement can still be a valid target through inheritance from Artifact. A path query and a type check answer different questions.</p>
+<h3>What is stored, and what is computed?</h3>
+<dl>
+<dt>Git owns the declarations and decisions</dt>
+<dd>The <a href="$repo/blob/main/ontology/semantic-index.json">registry</a> defines kinds, parents and relation signatures. <a href="$repo/blob/main/metadata/semantic.json">Project metadata</a> binds identities to regions, assertions and reads. The <a href="$repo/blob/main/metadata/relevance.json">context model</a> describes the system and its feasible work. Choose a trusted revision for historical claims.</dd>
+<dt>The engine constructs a disposable graph</dt>
+<dd>Think of a typed directed multigraph. Each assertion has an ID, endpoints, a relation, context, origin, standing and basis. Different assertions can connect the same pair. A view projects definitions into reserved identities and connects instances and reads to them. Ordinary collection reads retain their original population. Deleting the index loses no approved definition.</dd>
+<dt>A small interpreter supplies the boundary</dt>
+<dd>Trusted code interprets roles, validates definitions and binds executable operations. A declaration cannot install a new interpreter or authorize a write. Historical queries use the available profile and disclose reinterpretation. See the <a href="#ARCH-17">architecture</a> and <a href="#ADR-36">design rationale</a>.</dd>
+</dl>
+<h3>Invariants and ways to challenge them</h3>
+<p>These are the finite contracts behind the working features. Follow each acceptance case for a counterexample to try. Passing a case provides evidence for that boundary, without proving the whole system.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>What must hold</th><th>Challenge</th></tr>
+<tr><td><a href="#FM-22">Faithful reflection</a></td><td>Decoding a projected registry recovers the normalized declarations. A definition ID includes ontology, version, category and name. The digest captures content.</td><td><a href="#AC-39">Change an endpoint</a>. Its reader must see the change. Invalid definitions cannot replace accepted ones.</td></tr>
+<tr><td><a href="#FM-23">Feasible scope</a></td><td>For nonempty change X and applicable contexts S, coverage is throughout if X ⊆ S, partial if they overlap without containment, otherwise disjoint. Missing classification is unknown.</td><td><a href="#AC-40">Mix two valid pairs</a>. Their cross combinations cannot be assumed feasible.</td></tr>
+<tr><td><a href="#FM-24">Bounded authority</a></td><td>Each input comes from the environment or an earlier compatible output. Preconditions and permitted effects are separate checks.</td><td><a href="#AC-41">Request execution</a> under a read budget. A plan cannot grant permission.</td></tr>
+<tr><td><a href="#FM-25">Grounded inference</a></td><td>Every derived fact has a rule version and supporting premises. A negative premise needs a complete lower stratum in this scope.</td><td><a href="#AC-42">Remove completeness</a>. Missing evidence must no longer justify a negative conclusion.</td></tr>
+<tr><td><a href="#FM-26">Review integrity</a></td><td>Approval is tied to the base and exact evidence. Proposals are checked independently against the same snapshot.</td><td><a href="#AC-43">Drop one witness</a>. Review reopens. Duplicating the same witness preserves the decision.</td></tr>
+</table></div>
+<h3>Why inference stops</h3>
+<p>Start with accepted facts F in a finite typed universe. For positive rules, set X₀ = F. Form Xₙ₊₁ by keeping Xₙ and adding every grounded conclusion whose premises hold in Xₙ. The sequence only grows and there are finitely many possible facts. At equality it has reached the least fixed point. A cycle without a starting fact cannot support itself.</p>
+<p>Evaluate negative dependencies only after their lower layer settles. An incomplete list of implementations leaves “no implementation exists” unknown. A complete empty list makes it true within the stated scope. <a href="#use-FR-41">Run the three-case experiment</a> to see why this matters.</p>
+<p><strong>Current boundary.</strong> The five guides below cover working features. <a href="#FR-43">Composing independent ontologies</a> and <a href="#FR-44">independent validation of self-description</a> remain roadmap items. The registry does not certify its own interpreter.</p>
+</section>
+<section id="usage">
+<h2>How to use each feature</h2>
+<p>Run examples from the root of a trusted checkout. Substitute <code>python3 implementations/python/specmake.py</code> for <code>specmake</code> or install this revision in a virtual environment with <code>python3 -m pip install .</code>. Use the installed command in another project. Work in a disposable copy for changes, including initialization, verification and agent installation.</p>
+<p>Create <code>.build/</code> if missing before saving JSON examples. Give an agent the project root, revision and question. Ask it to return the command, observed IDs, evidence and gaps. Authorize execution, edits and publication separately. A guide marked <strong>Partial</strong> covers only the working subset. Check <a href="#development">current status</a> for outstanding work.</p>
+<details><summary>Ontology</summary>
+<a href="#use-FR-38">FR-38 · Read a definition as data</a>
+<a href="#use-FR-39">FR-39 · Find why a component brings a rule into scope</a>
+<a href="#use-FR-40">FR-40 · Plan test selection without executing it</a>
+<a href="#use-FR-41">FR-41 · Test the difference between absent and unknown</a>
+<a href="#use-FR-42">FR-42 · Propose a new type and challenge its evidence</a>
+</details>
+<details><summary>Project and reports</summary>
+<a href="#use-FR-01">FR-01 · Identify a clause</a>
+<a href="#use-FR-02">FR-02 · Relocate a quotation</a>
+<a href="#use-FR-03">FR-03 · Find what a decision read</a>
+<a href="#use-FR-04">FR-04 · Check a repair before writing</a>
+<a href="#use-FR-05">FR-05 · Check who owns a report</a>
+<a href="#use-FR-06">FR-06 · Compare an implementation with an oracle</a>
+<a href="#use-FR-07">FR-07 · Recover after switching branches</a>
+<a href="#use-FR-08">FR-08 · Review the changes a build would make</a>
+<a href="#use-FR-09">FR-09 · Adopt an existing project</a>
+<a href="#use-FR-10">FR-10 · Trace an open decision</a>
+<a href="#use-FR-11">FR-11 · Read delivery status</a>
+<a href="#use-FR-12">FR-12 · Investigate stale evidence</a>
+<a href="#use-FR-13">FR-13 · Preserve handwritten sections</a>
+<a href="#use-FR-14">FR-14 · Install agent procedures</a>
+</details>
+<details><summary>Graph and verification</summary>
+<a href="#use-FR-15">FR-15 · Inspect the vocabulary</a>
+<a href="#use-FR-16">FR-16 · Distinguish assertions from pairs</a>
+<a href="#use-FR-17">FR-17 · Inspect a source region</a>
+<a href="#use-FR-18">FR-18 · Explain a path</a>
+<a href="#use-FR-19">FR-19 · Inspect a conditional dependency</a>
+<a href="#use-FR-20">FR-20 · Check incremental reuse</a>
+<a href="#use-FR-21">FR-21 · Extract Python observations</a>
+<a href="#use-FR-22">FR-22 · Follow a trace offline</a>
+<a href="#use-FR-23">FR-23 · Decide which checks to rerun</a>
+<a href="#use-FR-24">FR-24 · Limit a repair to affected files</a>
+<a href="#use-FR-25">FR-25 · Ask an agent for a scoped explanation</a>
+<a href="#use-FR-26">FR-26 · Audit SpecMake itself</a>
+<a href="#use-FR-27">FR-27 · Challenge the engine with known faults</a>
+</details>
+<details><summary>Hooks and relevance</summary>
+<a href="#use-FR-28">FR-28 · Check a staged engine change</a>
+<a href="#use-FR-29">FR-29 · Check hook activation</a>
+<a href="#use-FR-30">FR-30 · Build an agent’s change brief</a>
+<a href="#use-FR-31">FR-31 · Preview focused tests</a>
+<a href="#use-FR-32">FR-32 · Inspect SpecMake’s relevance model</a>
+<a href="#use-FR-33">FR-33 · Use the same scope throughout a task</a>
+<a href="#use-FR-34">FR-34 · Check staged classifications</a>
+<a href="#use-FR-35">FR-35 · Find possible relevance omissions</a>
+<a href="#use-FR-36">FR-36 · Revisit an exclusion</a>
+<a href="#use-FR-37">FR-37 · Reproduce the CI relevance gate</a>
+</details>
+</section>
+<section id="use-FR-38">
+<small><a href="#FR-38">FR-38</a></small>
+<h3>Read a definition as data</h3>
+<pre>specmake graph show ontology:specmake:1:kind:Requirement
+specmake graph why FR-38 ontology:specmake:1:kind:Requirement --schema --text</pre>
+<p>Compare the parent Intent with the kind of this individual clause. Follow the definition locator back to the registry. <a href="#ontology">Try the signature experiment</a> to distinguish a definition from an assertion.</p>
+</section>
+<section id="use-FR-39">
+<small><a href="#FR-39">FR-39</a></small>
+<h3>Find why a component brings a rule into scope</h3>
+<pre>specmake --project examples/relevance graph show model:component:Ledger --model
+specmake --project examples/relevance graph why model:component:Ledger FM-01 --model --text</pre>
+<p>Follow the witness through a declared context to FM-01. In a selector, intersect fields within one object and union the objects in the list. Keeping pairs intact prevents unrelated processes from entering the brief. See <a href="#FM-23">applicability</a>.</p>
+</section>
+<section id="use-FR-40">
+<small><a href="#FR-40">FR-40</a></small>
+<h3>Plan test selection without executing it</h3>
+<p>Save this JSON as <code>.build/request.json</code> in the checkout.</p>
+<pre>{
+  "goal": "TestNames",
+  "inputs": {
+    "root": "ProjectRoot",
+    "graph": "Graph",
+    "texts": "ClauseTexts",
+    "path": "ChangeFile"
+  },
+  "effects": ["read"]
+}</pre>
+<p>Run the following command.</p>
+<pre>specmake capabilities .build/request.json</pre>
+<p>Inspect the brief, selection and test-name steps. The inputs describe available types. No change file is opened. Look for <code>authorized: false</code> and an unobserved postcondition. Remove the path input and inspect the gap. A typed plan cannot grant access. <a href="#FM-24">Plan contract</a>.</p>
+</section>
+<section id="use-FR-41">
+<small><a href="#FR-41">FR-41</a></small>
+<h3>Test the difference between absent and unknown</h3>
+<p>Save this JSON as <code>.build/coverage.json</code> in the checkout.</p>
+<pre>{
+  "scope": "billing",
+  "universe": {"Component": ["Ledger"], "Module": ["post"]},
+  "relations": {
+    "owns": ["Component", "Module"],
+    "implements": ["Module"],
+    "uncovered": ["Component"]
+  },
+  "complete": ["owns", "uncovered"],
+  "facts": [["owns", "Ledger", "post"]],
+  "rules": {
+    "missing": {
+      "version": 1, "source": "coverage.json#/rules/missing", "evidence": ["AC-42"],
+      "head": ["uncovered", "?c"],
+      "when": [["owns", "?c", "?m"]],
+      "unless": [["implements", "?m"]]
+    },
+    "coverage": {
+      "version": 1, "source": "coverage.json#/rules/coverage", "evidence": ["AC-42"],
+      "head": null, "when": [["uncovered", "?c"]], "unless": []
+    }
+  }
+}</pre>
+<p>Run the following command.</p>
+<pre>specmake rules .build/coverage.json --cold</pre>
+<p><strong>1.</strong> The coverage constraint is <code>unknown</code> because the implementation inventory is incomplete. <strong>2.</strong> Add <code>"implements"</code> to <code>complete</code> in this toy scope and rerun. Expect a violation for Ledger. <strong>3.</strong> Append <code>["implements","post"]</code> to <code>facts</code>. Expect <code>clear-in-scope</code>. This rule checks each owned module individually. It would be wrong for a policy requiring only one implemented module per component. <a href="#FM-25">Inference contract</a>.</p>
+</section>
+<section id="use-FR-42">
+<small><a href="#FR-42">FR-42</a></small>
+<h3>Propose a new type and challenge its evidence</h3>
+<p>Save this JSON as <code>.build/incoming.json</code> in the checkout.</p>
+<pre>{
+  "observations": [{
+    "kind": "type", "key": "billing.Currency", "value": "Constraint",
+    "provider": "ledger-import", "version": "1", "locator": "billing.csv#2",
+    "premises": ["FR-01"], "question": "Which postings share a unit?",
+    "example": "EUR plus EUR", "counterexample": "EUR plus GBP"
+  }]
+}</pre>
+<p>Run the following command.</p>
+<pre>specmake learn .build/incoming.json --at HEAD</pre>
+<p>Inspect <code>type:billing.Currency</code>, its premises and distinguishing examples. Validation is separate from eligibility. The command also shows ownership candidates. A shared test can suggest a misleading classification. <code>applied</code> stays false.</p><p>Use a trusted Git history. Authorize reviewers in a prior commit, then have an independent reviewer append the exact proposal, state and reason to the review ledger. Rerun after changing the locator. The decision must reopen. The base covers all tracked files except the ledger plus evaluator versions, so even unrelated edits can reopen it. Git protections must establish the reviewer’s identity. <a href="$repo/blob/main/documentation/learning.md#record-an-independent-review">Review file format</a> · <a href="#FM-26">Revision contract</a>.</p>
+</section>
+<section id="use-FR-01">
+<small><a href="#FR-01">FR-01</a> · Partial</small>
+<h3>Identify a clause</h3>
+<pre>specmake graph show FR-38</pre>
+<p>Compare the ID with its current file and line. Keep the ID on the heading when moving text. Recheck scope and visibility manually after a move.</p>
+</section>
+<section id="use-FR-02">
+<small><a href="#FR-02">FR-02</a> · Partial</small>
+<h3>Relocate a quotation</h3>
+<pre>specmake anchor implementations/python/vocabulary.py 0 30</pre>
+<p>Inspect the proposed quotation and surrounding context. Store a reviewed region under its stable node ID in metadata/semantic.json. Reindex after moving it. If two locations match, supply distinguishing context before rebinding.</p>
+</section>
+<section id="use-FR-03">
+<small><a href="#FR-03">FR-03</a> · Partial</small>
+<h3>Find what a decision read</h3>
+<pre>specmake graph reads profileBinding</pre>
+<p>Follow the selected branch to its inputs. Changing the branch can change the next dependency even when the answer stays equal. Only declared observations participate.</p>
+</section>
+<section id="use-FR-04">
+<small><a href="#FR-04">FR-04</a></small>
+<h3>Check a repair before writing</h3>
+<pre>specmake --project examples/posting/project repair preview examples/posting/candidate</pre>
+<p>In a disposable copy, inspect the failing original case and the candidate result. Preview runs trusted validators. A stale digest requires a new preview before any apply.</p>
+</section>
+<section id="use-FR-05">
+<small><a href="#FR-05">FR-05</a></small>
+<h3>Check who owns a report</h3>
+<pre>specmake plan --diff</pre>
+<p>Match the destination to its declaration in targets/. Check for competing writers before building. If a target is retired, inspect any remaining file before removing it.</p>
+</section>
+<section id="use-FR-06">
+<small><a href="#FR-06">FR-06</a></small>
+<h3>Compare an implementation with an oracle</h3>
+<pre>specmake --project examples/differential compare balance</pre>
+<p>Run in a disposable copy with trusted code. Inspect each target against the permitted outcomes. Keep a failing case digest for replay. Agreement on these inputs says nothing about untested amounts.</p>
+</section>
+<section id="use-FR-07">
+<small><a href="#FR-07">FR-07</a></small>
+<h3>Recover after switching branches</h3>
+<pre>specmake index
+specmake check</pre>
+<p>Reconstruct the disposable index from the selected tree. Investigate stale reports or validators before trusting the new branch. A shallow clone can only answer for revisions it has.</p>
+</section>
+<section id="use-FR-08">
+<small><a href="#FR-08">FR-08</a> · Partial</small>
+<h3>Review the changes a build would make</h3>
+<pre>specmake plan --diff
+specmake graph changes --since HEAD --audit</pre>
+<p>Compare the proposed file edits with changes to assertions and their standing. An empty diff means no pending change in that view. Arbitrary source edits still need separate review.</p>
+</section>
+<section id="use-FR-09">
+<small><a href="#FR-09">FR-09</a></small>
+<h3>Adopt an existing project</h3>
+<pre>specmake init --existing
+specmake discover</pre>
+<p>Run in a disposable copy of the other project. Initialization writes configuration and can install a Git hook. Select the proposed files you actually own and map their IDs in specmake.toml.</p>
+</section>
+<section id="use-FR-10">
+<small><a href="#FR-10">FR-10</a></small>
+<h3>Trace an open decision</h3>
+<pre>specmake unresolved
+specmake explain OBL-04</pre>
+<p>Inspect open questions, then compare with this recorded obligation and its links. Resolving a local question and closing a GitHub issue are separate actions.</p>
+</section>
+<section id="use-FR-11">
+<small><a href="#FR-11">FR-11</a></small>
+<h3>Read delivery status</h3>
+<pre>specmake roadmap
+specmake progress</pre>
+<p>Find the milestone and compare its exit criterion with the requirement stage and open obligations. A proposal can have a specification before it has code.</p>
+</section>
+<section id="use-FR-12">
+<small><a href="#FR-12">FR-12</a></small>
+<h3>Investigate stale evidence</h3>
+<pre>specmake revalidate
+specmake review FR-38</pre>
+<p>Compare changed inputs against the earlier decision. Check mapped tests for weakened assertions and reproduce a boundary case. Refresh execution evidence separately. Never approve a digest solely because it changed.</p>
+</section>
+<section id="use-FR-13">
+<small><a href="#FR-13">FR-13</a></small>
+<h3>Preserve handwritten sections</h3>
+<pre>specmake plan --diff</pre>
+<p>For mixed reports, place authored prose outside the specmake:start and specmake:end HTML comments on separate lines. Inspect the proposed region. Reconcile conflicting edits in the source before building.</p>
+</section>
+<section id="use-FR-14">
+<small><a href="#FR-14">FR-14</a></small>
+<h3>Install agent procedures</h3>
+<pre>specmake agents init
+specmake agents check</pre>
+<p>Use a new consumer workspace. Inspect the installed procedures and receipts. For an existing managed pack, check first and review local edits before using agents sync.</p>
+</section>
+<section id="use-FR-15">
+<small><a href="#FR-15">FR-15</a></small>
+<h3>Inspect the vocabulary</h3>
+<pre>specmake graph schema</pre>
+<p>Check parent kinds and the source, target and role of each relation before adding an assertion. A misspelled parent or endpoint must be resolved before publication.</p>
+</section>
+<section id="use-FR-16">
+<small><a href="#FR-16">FR-16</a></small>
+<h3>Distinguish assertions from pairs</h3>
+<pre>specmake graph show SUITE-01
+specmake graph pairs</pre>
+<p>Compare the typed verifies edge with the pair view. Preserve each assertion ID, origin, context and standing. Two claims can share endpoints and have different evidence.</p>
+</section>
+<section id="use-FR-17">
+<small><a href="#FR-17">FR-17</a></small>
+<h3>Inspect a source region</h3>
+<pre>specmake graph show handbook.render_site</pre>
+<p>Follow the declaration back to handbook.py. Compare the resolved quotation with the function signature. After a split, record lineage explicitly instead of silently recycling the original ID.</p>
+</section>
+<section id="use-FR-18">
+<small><a href="#FR-18">FR-18</a></small>
+<h3>Explain a path</h3>
+<pre>specmake graph why SUITE-01 FR-15 --at HEAD --text</pre>
+<p>Read the profile-regression witness from the committed revision. For missing paths inspect filters, limits and gaps before concluding anything about the project.</p>
+</section>
+<section id="use-FR-19">
+<small><a href="#FR-19">FR-19</a></small>
+<h3>Inspect a conditional dependency</h3>
+<pre>specmake graph reads profileBinding</pre>
+<p>Find the selector, its observed value and the branch it actually used. When defining a new read, include the selector version and any absence or collection membership the result depends on.</p>
+</section>
+<section id="use-FR-20">
+<small><a href="#FR-20">FR-20</a></small>
+<h3>Check incremental reuse</h3>
+<pre>specmake graph snapshot --audit --stats
+specmake graph snapshot --audit --cold</pre>
+<p>Compare the graph facts and witnesses, excluding performance counters. A cold read bypasses reuse. A semantic difference warrants investigation even if the cached run is faster.</p>
+</section>
+<section id="use-FR-21">
+<small><a href="#FR-21">FR-21</a></small>
+<h3>Extract Python observations</h3>
+<p>In a disposable copy first add <code>"python":["implementations/python/handbook.py"]</code> to the top-level object in metadata/semantic.json.</p>
+<pre>specmake graph python implementations/python/handbook.py</pre>
+<p>Look for render_site and its signature. Review possible calls before using them as dependencies. Parsing a source file does not establish dynamic dispatch.</p>
+</section>
+<section id="use-FR-22">
+<small><a href="#FR-22">FR-22</a> · Partial</small>
+<h3>Follow a trace offline</h3>
+<pre>Open docs/trace.html in a browser</pre>
+<p>Filter by FR-15 and follow the implementation link to REGISTRY-01. The explorer covers one public snapshot. Use graph why with --at for a historical question.</p>
+</section>
+<section id="use-FR-23">
+<small><a href="#FR-23">FR-23</a></small>
+<h3>Decide which checks to rerun</h3>
+<pre>specmake --project examples/revalidation revalidate</pre>
+<p>Read the reason beside retain, recheck or repair. Equal observations may justify reuse. A missing premise calls for fresh evidence. This plan executes no validators.</p>
+</section>
+<section id="use-FR-24">
+<small><a href="#FR-24">FR-24</a></small>
+<h3>Limit a repair to affected files</h3>
+<pre>specmake --project examples/posting/project repair plan examples/posting/candidate</pre>
+<p>Compare the owners and proposed writes for code and configuration with the intended change. Stop for unexpected paths. After an approved application, plan again and expect no remaining writes.</p>
+</section>
+<section id="use-FR-25">
+<small><a href="#FR-25">FR-25</a></small>
+<h3>Ask an agent for a scoped explanation</h3>
+<pre>specmake graph brief FR-38 --depth 2 --limit 10</pre>
+<p>Ask “Which checks support FR-38?” Require the revision, IDs, witness paths and exclusions in the answer. Follow a truncated path before reporting a gap.</p>
+</section>
+<section id="use-FR-26">
+<small><a href="#FR-26">FR-26</a></small>
+<h3>Audit SpecMake itself</h3>
+<pre>python3 tools/selfhost.py audit --summary</pre>
+<p>Inspect missing links from engine functions and tests to requirements. A structurally complete map can still point to the wrong rule.</p>
+</section>
+<section id="use-FR-27">
+<small><a href="#FR-27">FR-27</a> · Partial</small>
+<h3>Challenge the engine with known faults</h3>
+<pre>python3 tools/property_checks.py --replay</pre>
+<p>Compare the control with the injected fault on each saved history. A surviving mutation needs investigation. The replay covers bounded cases and does not establish isolation of all effects.</p>
+</section>
+<section id="use-FR-28">
+<small><a href="#FR-28">FR-28</a></small>
+<h3>Check a staged engine change</h3>
+<pre>git diff --cached --stat
+specmake hooks run</pre>
+<p>Stage the reviewed change first. For an unmapped function, follow its implements link to the FR and check the formal clause, acceptance case and independent test before committing.</p>
+</section>
+<section id="use-FR-29">
+<small><a href="#FR-29">FR-29</a></small>
+<h3>Check hook activation</h3>
+<pre>specmake hooks status</pre>
+<p>Inspect the effective Git hook. In a clone with an unused default slot, run hooks install and check again. Review delegation manually if another manager owns the hook.</p>
+</section>
+<section id="use-FR-30">
+<small><a href="#FR-30">FR-30</a></small>
+<h3>Build an agent’s change brief</h3>
+<pre>specmake relevance metadata/context-compilation.json</pre>
+<p>The supplied scope selects FR-30. Read matches and prerequisites separately. Include unclassified artifacts and gaps in the handoff so the agent knows where to broaden inspection.</p>
+</section>
+<section id="use-FR-31">
+<small><a href="#FR-31">FR-31</a></small>
+<h3>Preview focused tests</h3>
+<pre>specmake test FR-38 --list</pre>
+<p>Inspect the mapped test names and any fallback. In a trusted checkout omit --list to execute. A focused pass does not replace a full suite receipt.</p>
+</section>
+<section id="use-FR-32">
+<small><a href="#FR-32">FR-32</a></small>
+<h3>Inspect SpecMake’s relevance model</h3>
+<pre>specmake relevance metadata/context-compilation.json --json</pre>
+<p>Compare selected component and process pairs with metadata/relevance.json and the published system views. Check feasible contexts before adding an axis value.</p>
+</section>
+<section id="use-FR-33">
+<small><a href="#FR-33">FR-33</a></small>
+<h3>Use the same scope throughout a task</h3>
+<pre>specmake relevance metadata/context-compilation.json
+specmake test --change metadata/context-compilation.json --list</pre>
+<p>Give the agent both outputs. After changing a selector, link or source, regenerate the brief and test list before relying on them.</p>
+</section>
+<section id="use-FR-34">
+<small><a href="#FR-34">FR-34</a></small>
+<h3>Check staged classifications</h3>
+<pre>specmake hooks run</pre>
+<p>Stage the intended sources and classifications together. For missing coverage, classify the clause in metadata/semantic.json, regenerate configured views with relevance --views and inspect the staged diff again.</p>
+</section>
+<section id="use-FR-35">
+<small><a href="#FR-35">FR-35</a></small>
+<h3>Find possible relevance omissions</h3>
+<pre>specmake relevance-review --json</pre>
+<p>Compare the flagged clause with its owners and witness paths. A shared test can touch a component without making every tested requirement applicable to it.</p>
+</section>
+<section id="use-FR-36">
+<small><a href="#FR-36">FR-36</a></small>
+<h3>Revisit an exclusion</h3>
+<pre>specmake relevance-review --pending</pre>
+<p>For each discrepancy, check the evidence against the actual scope. Fix real omissions. For a deliberate exclusion record the finding ID, current fingerprint and specific reason in metadata/relevance-decisions.json.</p>
+</section>
+<section id="use-FR-37">
+<small><a href="#FR-37">FR-37</a></small>
+<h3>Reproduce the CI relevance gate</h3>
+<pre>specmake hooks run --base HEAD</pre>
+<p>Use HEAD for a staged local change. In CI supply the trusted comparison commit. Investigate pending findings against the same base before updating any decision.</p>
 </section>
 $development
 <section id="example"><h2>One cent becomes five</h2>
@@ -92,7 +507,7 @@ git diff</pre>
 <p>Read the <a href="$repo/blob/main/CONTRIBUTING.md">development plan</a> or inspect the <a href="$repo/blob/main/targets/github-pages.json">target that generated this page</a>.</p>
 </section>
 <section id="search"><h2>Reference</h2>
-<label for="query">Search $count entries by ID, title or text</label>
+<label for="query">Search the guides and $count reference entries by ID, title or text</label>
 <input id="query" type="search" placeholder="Try FR-02 or tolerance" autocomplete="off">
 <div id="results" aria-live="polite"></div><noscript>Use browser Find to search the entries below.</noscript>
 </section>
@@ -102,7 +517,7 @@ $articles
 <script>
 const query = document.querySelector('#query');
 const results = document.querySelector('#results');
-const entries = Array.from(document.querySelectorAll('article'));
+const entries = Array.from(document.querySelectorAll('article, section[id^="use-FR-"]'));
 query.addEventListener('input', () => {
   const term = query.value.toLowerCase().trim();
   results.replaceChildren();
@@ -111,7 +526,7 @@ query.addEventListener('input', () => {
     if (!article.textContent.toLowerCase().includes(term)) continue;
     const link = document.createElement('a');
     link.href = '#' + article.id;
-    link.textContent = article.id + ' · ' + article.querySelector('h3').textContent;
+    link.textContent = article.id.replace('use-', 'Guide ') + ' · ' + article.querySelector('h3').textContent;
     results.append(link);
   }
   if (!results.childElementCount) results.textContent = 'No matching entries';

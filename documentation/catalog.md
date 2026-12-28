@@ -9,7 +9,7 @@ Generated from identified sections. Edit the sources.
 | AC-03 | [Safe repair](../tests/abstract/acceptance.md) | FR-04, FR-06 |
 | AC-04 | [Target isolation](../tests/abstract/acceptance.md) | FR-05, FR-06 |
 | AC-05 | [Bootstrap reports](../tests/abstract/acceptance.md) | BR-04, FR-08 |
-| AC-06 | [Public handbook](../tests/abstract/acceptance.md) | RULE-04 |
+| AC-06 | [Public handbook](../tests/abstract/acceptance.md) | FM-30, RULE-04 |
 | AC-07 | [Independent projects](../tests/abstract/acceptance.md) | FR-09 |
 | AC-08 | [Issue reconciliation](../tests/abstract/acceptance.md) | ADR-04, FR-10 |
 | AC-09 | [Development status](../tests/abstract/acceptance.md) | FR-11 |
@@ -149,6 +149,7 @@ Generated from identified sections. Edit the sources.
 | FM-27 | [Versioned ontology composition](../specifications/formal/reflective-ontology.md) | FR-43 |
 | FM-28 | [Independent admission and scoped completeness](../specifications/formal/reflective-ontology.md) | FR-44 |
 | FM-29 | [Contract review inputs](../specifications/formal/contract-review.md) | FR-12 |
+| FM-30 | [Requirement navigation](../specifications/formal/handbook.md) | FR-08, RULE-04 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |

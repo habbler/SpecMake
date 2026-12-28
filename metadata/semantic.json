@@ -258,6 +258,7 @@
     "AC-03": {"properties":{"relevancy":[{"requirement":"FR-04"}]}},
     "AC-04": {"properties":{"relevancy":[{"requirement":"FR-05"},{"requirement":"FR-06"}]}},
     "AC-05": {"properties":{"relevancy":[{"requirement":"FR-08"}]}},
+    "FM-30": {"properties":{"relevancy":[{"requirement":"FR-08"}]}},
     "AC-06": {"properties":{"relevancy":[{"requirement":"FR-08"}]}},
     "AC-07": {"properties":{"relevancy":[{"requirement":"FR-09"}]}},
     "AC-08": {"properties":{"relevancy":[{"requirement":"FR-10"}]}},

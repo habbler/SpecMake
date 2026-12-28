@@ -50,9 +50,10 @@
   },
   {
     "depends": [
+      "FM-30",
       "RULE-04"
     ],
-    "digest": "6025989ae20d5b4b7d59b7ad960b1de68b6a45fd698e2c7f3ad1c6bc34068600",
+    "digest": "96853beb694fd4da0468cdaa6d9fe10127017cf7bc1d0052c04fe362db45ce6e",
     "id": "AC-06",
     "path": "tests/abstract/acceptance.md",
     "title": "Public handbook"
@@ -1546,6 +1547,16 @@
   },
   {
     "depends": [
+      "FR-08",
+      "RULE-04"
+    ],
+    "digest": "285a849ddbab130de898c0ee43027bf55495a857251a801cbd09ae6db454dd3e",
+    "id": "FM-30",
+    "path": "specifications/formal/handbook.md",
+    "title": "Requirement navigation"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -2604,7 +2615,7 @@
       "FR-05",
       "FR-08"
     ],
-    "digest": "1f1ca5be9814405942bec7f867bf4a438187d3cf53899d58a4305e06007d1a84",
+    "digest": "c172827906465b99379a56f28df5e99f703a5282be26b1e42a9f00ddf039f682",
     "id": "RULE-04",
     "path": "rules/generators/reports.md",
     "title": "GitHub Pages handbook"

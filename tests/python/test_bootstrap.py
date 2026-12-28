@@ -92,6 +92,19 @@ class Bootstrap(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(k in ids for k in re.findall(r'href="#([^"]+)"', page)))
         self.assertTrue(all(r["id"] in ids for r in index(self.root)))
+        stages = json.loads((self.root / "metadata/development.json").read_bytes())["requirements"]
+        for key, (stage, *_) in stages.items():
+            article = page.split(f'<article id="{key}">')[1].split('</article>')[0]
+            link = f'href="#use-{key}"'
+            if stage in {"in progress", "implemented", "verified", "released"}:
+                self.assertIn(link, article)
+                guide = page.split(f'<section id="use-{key}">')[1].split('</section>')[0]
+                self.assertIn("<pre>", guide)
+                self.assertIn(f'href="#{key}"', guide)
+                if stage == "in progress":
+                    self.assertIn("Partial", guide)
+            else:
+                self.assertNotIn(link, article)
         self.source.write_bytes(self.source.read_bytes() + b"<script>bad()</script>\n")
         expected = plan(self.root)[self.root / "docs/index.html"]
         self.assertIn(b"&lt;script&gt;bad()", expected)
@@ -123,6 +136,7 @@ class Bootstrap(unittest.TestCase):
         self.assertIn(b"def first():", page)
         self.assertIn(b"1 &lt; 2", page)
         self.assertNotIn(b"One cent becomes five", page)
+        self.assertNotIn(b'href="#use-', page)
         (self.root / "example.md").write_text("# Case\n\nFirst example")
         target.write_text(json.dumps(dict(config, example="example.md")))
         self.assertIn(b"First example", plan(self.root)[self.root / "docs/index.html"])
