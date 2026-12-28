@@ -71,6 +71,7 @@ def findings(model: t.Record, graph: t.Record, texts: t.Strings, data: t.Record)
     scopes = {k: lattice.scope(n["properties"]["relevancy"], k) for k, n in nodes.items()
               if "relevancy" in n.get("properties", {})}
     files: dict[str, dict[int, str]] = {}
+    raw_files: dict[str, bytes] = {}
     signals: dict[tuple[str, str, str], list[str]] = defaultdict(list)
 
     def suggest(key: str, kind: str, owner: str, witness: str) -> None:
@@ -97,13 +98,24 @@ def findings(model: t.Record, graph: t.Record, texts: t.Strings, data: t.Record)
                 continue
             if path not in files:
                 raw = project.local(data["root"], path).read_bytes()
+                raw_files[path] = raw
                 files[path] = {-1: outputs.sha(raw)}
                 if path.endswith(".py"):
                     facts = python_facts.extract(path, raw)
                     for fact in facts["nodes"].values():
                         if fact["kind"] == "Function":
                             files[path][fact["location"]["start"]] = fact["syntax"]
-            declaration = files[path].get(loc.get("start", -1), files[path][-1])
+            start = loc.get("start")
+            end = loc.get("end")
+            loc_digest = loc.get("digest")
+            if isinstance(start, int) and start >= 0 and start in files[path]:
+                declaration = files[path][start]
+            elif isinstance(loc_digest, str) and loc_digest:
+                declaration = loc_digest
+            elif isinstance(start, int) and isinstance(end, int) and 0 <= start <= end <= len(raw_files[path]):
+                declaration = outputs.sha(raw_files[path][start:end])
+            else:
+                declaration = files[path][-1]
             digest = semantic.digest([edge, declaration])
             suggest(dst, rel, owner, f"{name} {path} {digest}")
 

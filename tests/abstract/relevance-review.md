@@ -6,7 +6,7 @@ Remove the Repair, Graph and Validators coverage of FR-27 and Reports coverage o
 
 ## AC-37 Distinguish justification from evidence
 
-Start with an unreviewed witness. Confirm it and then justify a deliberate boundary. Reordering observations preserves the fingerprint. Changing the governing text or supporting evidence invalidates the decision. Fixing the relationship leaves an obsolete decision until removed. Reject missing reasons and duplicate keys. Previewing leaves the reviewed record untouched.
+Start with an unreviewed witness. Confirm it and then justify a deliberate boundary. Reordering observations preserves the fingerprint. For a sub-file region anchor in a non-Python or custom-format file, editing code or comments outside the anchored span preserves the fingerprint while editing code or comments inside the anchored span invalidates the decision. Changing the governing text or supporting evidence invalidates the decision. Fixing the relationship leaves an obsolete decision until removed. Reject missing reasons and duplicate keys. Previewing leaves the reviewed record untouched.
 
 ## AC-38 Compare review states in Git
 

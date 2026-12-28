@@ -27,12 +27,19 @@ def evidence_files(root: t.Path, config: t.Record) -> t.Strings:
     observed = {}
     patterns = set(config.get("evidence_inputs", []))
     if config.get("test_links") == "semantic":
-        _, area = project.config(root)
+        cfg, area = project.config(root)
         patterns.update(["tests/python/test*.py", (area / "metadata/semantic.json").relative_to(root).as_posix()])
         # A declared source outside the project globs still affects both receipts.
         for name in ("specmake.toml", "ontology/semantic-index.json", "tools/record_checks.py"):
             if project.local(root, name).is_file():
                 patterns.add(name)
+        for frel in cfg.get("files", {}).values():
+            if isinstance(frel, str):
+                fpath = project.local(root, frel)
+                if fpath.is_file():
+                    name = fpath.relative_to(root).as_posix()
+                    if name not in observed:
+                        observed[name] = outputs.sha(fpath.read_bytes())
         semantic_path = project.local(area, "metadata/semantic.json")
         if semantic_path.is_file():
             for node in records.load(semantic_path).get("nodes", {}).values():
@@ -99,6 +106,10 @@ def review_boundary(
              if e["standing"] == "accepted" and e["relation"] in ("implements", "verifies", "calls", "imports")]
     linked = {p for e in links if e["relation"] in ("implements", "verifies")
               for p in paths.get(e["source"], set())}
+    test_paths = {p for e in links if e["relation"] == "verifies"
+                  for p in paths.get(e["source"], set())}
+    test_paths.update(p for key, node in graph["nodes"].items()
+                      if node.get("kind") == "Test" for p in paths.get(key, set()))
     shared = dict(files)
     shared.pop(semantic_path, None)
     if owners_path in shared:
@@ -116,7 +127,7 @@ def review_boundary(
     if decision_path in shared:
         shared.pop(decision_path)
         decisions = records.load(project.local(root, decision_path))
-    return dict(paths=paths, linked=linked, edges=links, owners=owners, shared=shared,
+    return dict(paths=paths, linked=linked, test_paths=test_paths, edges=links, owners=owners, shared=shared,
                 coverage=coverage, decisions=decisions,
                 declarations=declarations, incomplete=bool(graph["diagnostics"] or graph["gaps"]),
                 workspace="" if workspace.as_posix() == "." else workspace.as_posix())
@@ -129,6 +140,7 @@ def scoped_files(
     edges: t.Rows = boundary["edges"]
     paths: dict[str, set[str]] = boundary["paths"]
     owners: t.Strings = boundary["owners"]
+    test_paths: set[str] = boundary.get("test_paths", set())
     selected = set(contract)
     problems = set()
     if boundary["incomplete"]:
@@ -143,8 +155,14 @@ def scoped_files(
     while True:
         before = len(selected)
         included = {p for k in selected for p in paths.get(k, set())}
-        components = {owners[p] for p in included if p in owners and not p.startswith("tests/")}
-        included.update(p for p, owner in owners.items() if owner in components and not p.startswith("tests/"))
+        components = {
+            owners[p] for p in included
+            if p in owners and not p.startswith("tests/") and p not in test_paths
+        }
+        included.update(
+            p for p, owner in owners.items()
+            if owner in components and not p.startswith("tests/") and p not in test_paths
+        )
         selected.update(k for k, ps in paths.items() if ps & included)
         for e in edges:
             if e["relation"] in ("calls", "imports") and e["source"] in selected:
@@ -166,7 +184,7 @@ def scoped_files(
     for p, digest in boundary["shared"].items():
         if is_bootstrap_input(p, workspace_prefix):
             category = "shared"
-        elif p.startswith("tests/"):
+        elif p.startswith("tests/") or p in test_paths:
             if p in boundary["linked"]:
                 if p not in included:
                     continue
@@ -357,15 +375,56 @@ def assess(
             raise ValueError(f"invalid stage or acceptance reference for {key}")
         related = [k for k, g in groups.items() if key in g["depends"]]
         active = [k for k in related if groups[k]["state"] != "resolved"]
-        evidence = ("unmapped" if not tests else "missing" if not record else "stale" if not current
-                    else "passed" if record.get("result") == "passed" and set(tests) <= passed else "incomplete")
+        suite_tests = list(tests)
         mapped = [n for n, c in checks.items() if key in c["scope"] and c.get("requirement", key) == key]
+        if not suite_tests:
+            evidence = "unmapped"
+        elif inventory is not None:
+            inv = inventory
+
+            def validator_covers(test_name: str, check_name: str) -> bool:
+                if test_name not in inv:
+                    return False
+                check = checks[check_name]
+                return (
+                    inv[test_name]["path"] in check.get("input_files", {})
+                    or test_name in check["scope"]
+                )
+
+            def test_passed(test_name: str) -> bool:
+                if record and current and record.get("result") == "passed" and test_name in passed:
+                    return True
+                return any(
+                    checks[n]["state"] == "passed" and validator_covers(test_name, n)
+                    for n in mapped
+                )
+
+            if all(test_passed(t_name) for t_name in suite_tests):
+                evidence = "passed"
+            elif record:
+                evidence = "stale" if not current else "incomplete"
+            else:
+                cov_states = [
+                    checks[n]["state"]
+                    for t_name in suite_tests
+                    if not test_passed(t_name)
+                    for n in mapped
+                    if validator_covers(t_name, n)
+                ]
+                evidence = next((s for s in cov_states if s != "passed"), "missing") if cov_states else "missing"
+        else:
+            evidence = (
+                "missing" if not record
+                else "stale" if not current
+                else "passed" if record.get("result") == "passed" and set(suite_tests) <= passed
+                else "incomplete"
+            )
         if mapped:
             validator_states = [checks[n]["state"] for n in mapped]
             verdict = next((v for v in validator_states if v != "passed"), "passed")
-            if not tests or verdict != "passed":
+            if not suite_tests or verdict != "passed":
                 evidence = verdict
-            tests = list(tests) + ["validator:" + n for n in mapped]
+            tests = list(suite_tests) + ["validator:" + n for n in mapped]
         ready = evidence == "passed" and not active and bool(cases)
         token, subjects, decision = None, [], "—"
         manifest: t.Strings = {}

@@ -195,3 +195,70 @@ class RelevanceTests(unittest.TestCase):
         self.assertFalse(result["diagnostics"] + result["gaps"] + result["unclassified"])
         self.assertIn("Compiler", result["diagrams"]["component"])
         self.assertIn("Compile", result["diagrams"]["process"])
+
+    def test_polyglot_static_list_and_custom_runner(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name).resolve()
+        subprocess.run(
+            [sys.executable, str(ROOT / "implementations/python/specmake.py"), "init"],
+            cwd=root, check=True, capture_output=True, text=True,
+        )
+        (root / "specmake-data/metadata/provenance").mkdir(parents=True, exist_ok=True)
+        (root / "test").mkdir()
+        self.assertFalse((root / "tests/python").exists())
+
+        toml = (root / "specmake.toml").read_text() + (
+            '\n[test]\ntarget = "javascript"\n'
+            'command = ["{python}", "-c", "import sys; print(\'RAN\', sys.argv[1:])", "{tests}", "{paths}"]\n'
+        )
+        (root / "specmake.toml").write_text(toml)
+        (root / "specmake-data/specifications/a.md").write_text("## FR-01 First\nA\n## FR-02 Second\nB\n")
+        (root / "test/Spec.js").write_text("function testFirst() {}\nfunction testSecond() {}\n")
+        sem = dict(
+            version="1",
+            nodes={
+                "TEST-JS-1": dict(
+                    kind="Test",
+                    regions=[dict(path="test/Spec.js", role="body", ordinal=0, suffix="\n",
+                                  text="function testFirst() {}")],
+                ),
+                "TEST-JS-2": dict(
+                    kind="Test",
+                    regions=[dict(path="test/Spec.js", role="body", ordinal=0, suffix="\n",
+                                  text="function testSecond() {}")],
+                ),
+            },
+            edges=[
+                dict(id="e0", source="TEST-JS-1", target="FR-01", relation="verifies",
+                     property="whole@1", context={"target": "javascript"}, standing="accepted",
+                     origin="authored", basis={"case": "fixture"}),
+                dict(id="e1", source="TEST-JS-2", target="FR-02", relation="verifies",
+                     property="whole@1", context={"target": "javascript"}, standing="accepted",
+                     origin="authored", basis={"case": "fixture"}),
+            ],
+        )
+        sem_path = root / "specmake-data/metadata/semantic.json"
+        sem_path.write_text(json.dumps(sem))
+        receipt = root / "specmake-data/metadata/provenance/tests.json"
+        receipt.write_bytes(b'{"result":"untouched"}')
+
+        def run_test(*args, status=0):
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "implementations/python/specmake.py"), "test", *args],
+                cwd=root, capture_output=True, text=True,
+            )
+            self.assertEqual(proc.returncode, status, proc.stderr + proc.stdout)
+            return proc.stdout + proc.stderr
+
+        listed = run_test("FR-01", "--list")
+        self.assertIn("TEST-JS-1 <- FR-01", listed)
+        self.assertNotIn("RAN", listed)
+
+        executed = run_test("FR-01")
+        self.assertIn("RAN ['TEST-JS-1', 'test/Spec.js']", executed)
+        self.assertEqual(receipt.read_bytes(), b'{"result":"untouched"}')
+
+        sem_path.write_text(json.dumps(dict(version="1", nodes={}, edges=[])))
+        empty = run_test("FR-01", status=1)
+        self.assertIn("no tests discovered", empty)

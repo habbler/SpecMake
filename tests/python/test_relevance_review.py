@@ -181,3 +181,115 @@ class Review(unittest.TestCase):
         self.decisions.unlink()
         self.git("add", ".")
         self.assertIn("unreviewed relevance finding", self.command(*CLI, "hooks", "run", ok=False))
+
+    def test_region_scoped_witness_preserves_comments(self):
+        spans = {
+            "hs-reverse": (
+                "src/Ledger.hs",
+                "module Ledger where\n\n-- unrelated helper above\nissueEntry :: Int -> Int\nissueEntry n = n + 1\n\n",
+                "{-@ reverseEntry :: n:Int -> {v:Int | v == -n} @-}\nreverseEntry :: Int -> Int\nreverseEntry n = negate n",
+                "\n\n-- unrelated footer\nauditNote :: String\nauditNote = \"ok\"\n",
+            ),
+            "shen-reverse": (
+                "src/lower.shen",
+                "(define other-entry\n  X -> (+ X 1))\n\n",
+                "\\* contract: negates amount *\\\n(define reverse-entry\n  Amount -> (- 0 Amount))",
+                "\n\n(define trailing-entry\n  X -> X)\n",
+            ),
+            "c-reverse": (
+                "src/jit.c",
+                "/* helper above */\nint issue_entry(int n) { return n + 1; }\n\n",
+                "/*@ ensures \\result == -amount; */\nint reverse_entry(int amount) { return -amount; }",
+                "\n\n/* footer */\nint trailing_entry(int n) { return n; }\n",
+            ),
+            "js-reverse": (
+                "src/post.js",
+                "// helper above\nexport function issueEntry(n) { return n + 1; }\n\n",
+                "/** @param {number} amount @returns {number} */\nexport function reverseEntry(amount) { return -amount; }",
+                "\n\n// footer\nexport function trailingEntry(n) { return n; }\n",
+            ),
+            "dsl-reverse": (
+                "rules/posting.dsl",
+                "# rule above\nrule issue(n) = n + 1\n\n",
+                "# contract: negate amount\nrule reverse(amount) = -amount",
+                "\n\n# rule below\nrule trail(n) = n\n",
+            ),
+        }
+        semantic_path = self.root / "metadata/semantic.json"
+        semantic_data = json.loads(semantic_path.read_text())
+        for node_id, (rel_path, before, body, after) in spans.items():
+            target = self.root / rel_path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(before + body + after, encoding="utf-8")
+            self.data["owners"][rel_path] = "Gateway"
+            semantic_data["nodes"][node_id] = {
+                "kind": "Function",
+                "regions": [{
+                    "path": rel_path,
+                    "role": "declaration",
+                    "ordinal": 0,
+                    "prefix": "\n",
+                    "suffix": "\n",
+                    "text": body,
+                }],
+            }
+            semantic_data["edges"].append({
+                "id": f"{node_id}-FM-01",
+                "source": node_id,
+                "target": "FM-01",
+                "relation": "implements",
+                "standing": "accepted",
+                "origin": "authored",
+                "property": "whole@1",
+                "context": {"target": "multi"},
+                "basis": {"decision": "FM-01"},
+            })
+        self.path.write_text(json.dumps(self.data))
+        semantic_path.write_text(json.dumps(semantic_data))
+
+        key = "FM-01:implements:Gateway"
+        finding = self.rows()[key]
+        for _, (rel_path, _, _, _) in spans.items():
+            self.assertTrue(any(rel_path in item for item in finding["evidence"]), rel_path)
+        decision = dict(state="intentional", reason="Multi-language gateway spans reviewed.",
+                        fingerprint=finding["fingerprint"])
+        self.decisions.write_text(json.dumps({key: decision}))
+        self.assertEqual(self.rows()[key]["state"], "intentional")
+
+        # Edits above and below anchored spans shift offsets/lines without changing witnesses.
+        for _, (rel_path, before, body, after) in spans.items():
+            target = self.root / rel_path
+            target.write_text(before + "/* shift */\n\n" + body + "\n\n/* tail */\n" + after, encoding="utf-8")
+        shifted = self.rows()[key]
+        self.assertEqual(shifted["state"], "intentional")
+        self.assertEqual(shifted["fingerprint"], finding["fingerprint"])
+
+        # Editing only a comment/annotation inside an anchored Haskell span marks decision obsolete.
+        hs_path, hs_before, hs_body, hs_after = spans["hs-reverse"]
+        hs_edited = hs_body.replace("v == -n", "v == n")
+        (self.root / hs_path).write_text(hs_before + "/* shift */\n\n" + hs_edited + "\n\n/* tail */\n" + hs_after,
+                                         encoding="utf-8")
+        semantic_data["nodes"]["hs-reverse"]["regions"][0]["text"] = hs_edited
+        semantic_path.write_text(json.dumps(semantic_data))
+        hs_row = self.rows()[key]
+        self.assertNotEqual(hs_row["fingerprint"], finding["fingerprint"])
+        self.assertEqual(hs_row["state"], "obsolete")
+
+        # Restore Haskell span and verify editing only a Shen comment inside its span also marks obsolete.
+        (self.root / hs_path).write_text(hs_before + "/* shift */\n\n" + hs_body + "\n\n/* tail */\n" + hs_after,
+                                         encoding="utf-8")
+        semantic_data["nodes"]["hs-reverse"]["regions"][0]["text"] = hs_body
+        semantic_path.write_text(json.dumps(semantic_data))
+        self.assertEqual(self.rows()[key]["state"], "intentional")
+
+        shen_path, shen_before, shen_body, shen_after = spans["shen-reverse"]
+        shen_edited = shen_body.replace("negates amount", "keeps amount")
+        (self.root / shen_path).write_text(
+            shen_before + "/* shift */\n\n" + shen_edited + "\n\n/* tail */\n" + shen_after,
+            encoding="utf-8",
+        )
+        semantic_data["nodes"]["shen-reverse"]["regions"][0]["text"] = shen_edited
+        semantic_path.write_text(json.dumps(semantic_data))
+        shen_row = self.rows()[key]
+        self.assertNotEqual(shen_row["fingerprint"], finding["fingerprint"])
+        self.assertEqual(shen_row["state"], "obsolete")

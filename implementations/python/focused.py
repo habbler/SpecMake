@@ -8,10 +8,11 @@ from pathlib import Path
 
 if __package__:
     from . import contracts as t
-    from . import function_coverage, relevance
+    from . import function_coverage, project, relevance
 else:
     import contracts as t
     import function_coverage
+    import project
     import relevance
 
 
@@ -64,8 +65,47 @@ def execution_names(selection: t.Record) -> list[str]:
     return [] if selection["reasons"] else list(selection["matches"])
 
 
+def configured_command(
+    root: Path, graph: t.Record, names: list[str]
+) -> tuple[list[str], int] | None:
+    cfg, _ = project.config(root)
+    if "test" not in cfg:
+        return None
+    spec = cfg["test"]
+    if not isinstance(spec, dict) or not set(spec) <= {"command", "target", "timeout"}:
+        raise ValueError("invalid [test] configuration")
+    command = spec.get("command")
+    if (
+        not isinstance(command, list)
+        or not command
+        or not all(isinstance(item, str) and item for item in command)
+    ):
+        raise ValueError("invalid [test] configuration")
+    if "target" in spec and (not isinstance(spec["target"], str) or not spec["target"].strip()):
+        raise ValueError("invalid [test] configuration")
+    timeout = spec.get("timeout", 300)
+    if type(timeout) is not int or timeout < 1:
+        raise ValueError("invalid [test] configuration")
+    inv = function_coverage.test_inventory(root, graph, all_artifacts=True)
+    if not inv:
+        return [], timeout
+    paths = sorted({inv[n]["path"] for n in names if n in inv})
+    expanded: list[str] = []
+    for token in command:
+        if token == "{python}":
+            expanded.append(sys.executable)
+        elif token == "{tests}":
+            expanded.extend(names)
+        elif token == "{paths}":
+            expanded.extend(paths)
+        else:
+            expanded.append(token)
+    return expanded, timeout
+
+
 def run(root: Path, index: t.Index, args: t.Namespace) -> int:
-    plan = selection(root, *relevance.snapshot(root, index), args)
+    graph, texts = relevance.snapshot(root, index)
+    plan = selection(root, graph, texts, args)
     if plan["unlinked"]:
         print("Unlinked tests:", ", ".join(plan["unlinked"]))
     for name, keys in plan["matches"].items():
@@ -77,7 +117,18 @@ def run(root: Path, index: t.Index, args: t.Namespace) -> int:
         print(f"Selected {len(names)} linked tests")
     if args.list:
         return 0
+    custom = configured_command(root, graph, names)
     print("Diagnostic run only. No suite receipt will be written.", flush=True)
+    if custom is not None:
+        cmd, timeout = custom
+        if not cmd:
+            print("no tests discovered", file=sys.stderr)
+            return 1
+        try:
+            return subprocess.run(cmd, cwd=root, timeout=timeout, check=False).returncode
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
     return subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), *names],
                           cwd=root).returncode
 

@@ -4,18 +4,18 @@ Generated from identified sections. Edit the sources.
 
 | ID | Section | Depends on |
 |---|---|---|
-| AC-01 | [Recovery and resolution](../tests/abstract/acceptance.md) | FR-02, FR-07 |
+| AC-01 | [Recovery and resolution](../tests/abstract/acceptance.md) | FM-45, FR-02, FR-07 |
 | AC-02 | [Dependency precision](../tests/abstract/acceptance.md) | FR-03 |
 | AC-03 | [Safe repair](../tests/abstract/acceptance.md) | FR-04, FR-06 |
 | AC-04 | [Target isolation](../tests/abstract/acceptance.md) | FR-05, FR-06 |
 | AC-05 | [Bootstrap reports](../tests/abstract/acceptance.md) | BR-04, FR-08 |
 | AC-06 | [Public handbook](../tests/abstract/acceptance.md) | FM-30, RULE-04 |
-| AC-07 | [Independent projects](../tests/abstract/acceptance.md) | FR-09 |
+| AC-07 | [Independent projects](../tests/abstract/acceptance.md) | FM-45, FR-09 |
 | AC-08 | [Issue reconciliation](../tests/abstract/acceptance.md) | ADR-04, FR-10 |
 | AC-09 | [Development status](../tests/abstract/acceptance.md) | FR-11 |
-| AC-10 | [Verification and safe adoption](../tests/abstract/acceptance.md) | FM-29 |
+| AC-10 | [Verification and safe adoption](../tests/abstract/acceptance.md) | FM-29, FM-46 |
 | AC-11 | [Protected writes](../tests/abstract/acceptance.md) | FR-13 |
-| AC-12 | [Reusable workflows](../tests/abstract/acceptance.md) | FR-14 |
+| AC-12 | [Reusable workflows](../tests/abstract/acceptance.md) | FM-45, FR-14 |
 | AC-13 | [Vocabulary compatibility](../tests/abstract/semantic-index.md) | FR-15, NFR-05 |
 | AC-14 | [Meaning survives import](../tests/abstract/semantic-index.md) | FR-16, INV-02, INV-05 |
 | AC-15 | [Moves and ambiguity](../tests/abstract/semantic-index.md) | FR-17, INV-03 |
@@ -35,11 +35,11 @@ Generated from identified sections. Edit the sources.
 | AC-29 | [Separate change evidence from inventory coverage](../tests/abstract/commit-check.md) | AC-26, FM-12 |
 | AC-30 | [Exercise the effective hook](../tests/abstract/hook-activation.md) | AC-07, AC-29, FM-13 |
 | AC-31 | [Compare a billing brief with known combinations](../tests/abstract/relevance.md) | AC-16, FM-14 |
-| AC-32 | [Separate test execution from certification](../tests/abstract/relevance.md) | AC-27, AC-31, FM-15 |
+| AC-32 | [Separate test execution from certification](../tests/abstract/relevance.md) | AC-27, AC-31, FM-15, FM-46 |
 | AC-33 | [Select context in the framework checkout](../tests/abstract/relevance-adoption.md) | AC-31, FM-16 |
 | AC-34 | [Carry scope across a change](../tests/abstract/relevance-adoption.md) | AC-32, AC-33, FM-17 |
 | AC-35 | [Compare staged and CI verdicts](../tests/abstract/relevance-adoption.md) | AC-29, AC-33, FM-18 |
-| AC-36 | [Discover omissions without inferring applicability](../tests/abstract/relevance-review.md) | AC-33, FM-19 |
+| AC-36 | [Discover omissions without inferring applicability](../tests/abstract/relevance-review.md) | AC-33, FM-19, FM-45 |
 | AC-37 | [Distinguish justification from evidence](../tests/abstract/relevance-review.md) | AC-36, FM-20 |
 | AC-38 | [Compare review states in Git](../tests/abstract/relevance-review.md) | AC-35, FM-21 |
 | AC-39 | [Inspect the vocabulary without duplicating it](../tests/abstract/reflective-ontology.md) | FM-22 |
@@ -106,6 +106,7 @@ Generated from identified sections. Edit the sources.
 | ADR-43 | [Freeze the question inventory and compare Git snapshots](../architecture/assessment.md) | AC-45, ADR-36, FM-28 |
 | ADR-44 | [Keep operational instructions with their owners](../architecture/agent-guidance.md) | AC-46, AC-47, AC-48 |
 | ADR-45 | [Separate canonical syntax, target runtime policy and owned review assets](../architecture/decisions/revalidation.md) | AC-10, AC-19, AC-21, AC-37, FM-29, FM-43, FM-44, FR-12, FR-21, FR-23, FR-36 |
+| ADR-46 | [First-party multi-language and custom-format adoption with comment-preserving region digests](../architecture/decisions/authority.md) | AC-01, AC-07, AC-10, AC-12, AC-32, AC-37, FM-45, FM-46, FR-01, FR-09, FR-12, FR-14, FR-31, FR-35, FR-36 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -181,6 +182,8 @@ Generated from identified sections. Edit the sources.
 | FM-42 | [Safe incremental regeneration](../specifications/formal/typed-synthesis.md) | FR-56 |
 | FM-43 | [Canonical Python syntax extraction](../specifications/formal/identity.md) | FM-06, FR-21 |
 | FM-44 | [Target runtime compatibility and provenance](../specifications/formal/validity.md) | FM-01, FM-09, FR-23 |
+| FM-45 | [Multi-language source discovery, binary whole-file indexing and comment-preserving region witnesses](../specifications/formal/identity.md) | FM-06, FM-19, FR-01, FR-02, FR-09, FR-14, FR-35 |
+| FM-46 | [Language-agnostic semantic test inventory and validator-backed evidence](../specifications/formal/relevance.md) | FM-15, FM-29, FR-12, FR-26, FR-31 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |

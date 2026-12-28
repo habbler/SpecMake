@@ -187,3 +187,86 @@ class SelfHosting(unittest.TestCase):
             config.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "semantic test links"):
                 development.assess(root, rows, groups)
+
+    def test_polyglot_semantic_inventory_and_symbols(self):
+        from implementations.python import function_coverage, project, semantic, specmake
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "polyglot"
+            root.mkdir()
+            project.initialize(root, False)
+            area = root / "specmake-data"
+            with (root / "specmake.toml").open("a", encoding="utf-8") as cfg:
+                cfg.write('\n[agents]\nlanguage = "haskell"\n[test]\ntarget = "shen"\ncommand = ["{python}", "-c", "pass"]\n')
+            (area / "specifications/core.md").write_text("## FR-01 Ledger\nRule.\n", encoding="utf-8")
+            (root / "test").mkdir()
+            (root / "test/LedgerSpec.hs").write_text("prop_balance = True\n", encoding="utf-8")
+            (root / "test/jit.shen").write_text("(define test-lower -> true)\n", encoding="utf-8")
+            sem = {
+                "version": "1",
+                "nodes": {
+                    "TEST-HS": {
+                        "kind": "Test",
+                        "regions": [{
+                            "path": "test/LedgerSpec.hs",
+                            "role": "body",
+                            "ordinal": 0,
+                            "suffix": "\n",
+                            "text": "prop_balance = True",
+                        }],
+                    },
+                    "TEST-SHEN": {
+                        "kind": "Test",
+                        "regions": [{
+                            "path": "test/jit.shen",
+                            "role": "body",
+                            "ordinal": 0,
+                            "suffix": "\n",
+                            "text": "(define test-lower -> true)",
+                        }],
+                    },
+                },
+                "edges": [
+                    {
+                        "id": "v-hs",
+                        "source": "TEST-HS",
+                        "target": "FR-01",
+                        "relation": "verifies",
+                        "property": "whole@1",
+                        "context": {"target": "haskell"},
+                        "standing": "accepted",
+                        "origin": "authored",
+                        "basis": {"case": "fixture"},
+                    },
+                    {
+                        "id": "v-shen",
+                        "source": "TEST-SHEN",
+                        "target": "FR-01",
+                        "relation": "verifies",
+                        "property": "whole@1",
+                        "context": {"target": "shen"},
+                        "standing": "accepted",
+                        "origin": "authored",
+                        "basis": {"case": "fixture"},
+                    },
+                ],
+            }
+            (area / "metadata/semantic.json").write_text(json.dumps(sem), encoding="utf-8")
+            targets = function_coverage.active_targets(root)
+            self.assertTrue({"*", "haskell", "shen"} <= targets)
+            locations = {}
+            rows = specmake.index(root, locations=locations)
+            graph = semantic.snapshot(root, rows, locations=locations, audit=True)
+            inv = function_coverage.test_inventory(root, graph)
+            self.assertEqual(inv["TEST-HS"]["path"], "test/LedgerSpec.hs")
+            self.assertEqual(inv["TEST-SHEN"]["requirements"], ["FR-01"])
+            html, counts = function_coverage.symbol_rows(
+                inv,
+                "example/polyglot",
+                {"test/LedgerSpec.hs", "test/jit.shen"},
+                {"FR-01"},
+            )
+            self.assertIn("test/LedgerSpec.hs:1", html)
+            self.assertIn("test/jit.shen:1", html)
+            self.assertEqual(counts["test.LedgerSpec"], 1)
+            self.assertEqual(counts["test.jit"], 1)

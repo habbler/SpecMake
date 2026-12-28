@@ -60,12 +60,27 @@ def fragments(path: str, data: bytes) -> t.Iterator[t.Fragment]:
         yield region(match[1].decode(), match[2].decode(), path, data, start, end)
 
 
-def region(key: str, title: str, path: str, data: bytes, start: int, end: int) -> t.Fragment:
+def region(
+    key: str,
+    title: str,
+    path: str,
+    data: bytes,
+    start: int,
+    end: int,
+    *,
+    allow_binary: bool = False,
+) -> t.Fragment:
     body = data[start:end]
-    text = body.decode()
+    try:
+        text = body.decode("utf-8")
+        prefix = data[:start].decode("utf-8")[-48:]
+        suffix = data[end:].decode("utf-8")[:48]
+    except UnicodeDecodeError:
+        if not allow_binary:
+            raise
+        return (key, title, path, start, end, 1, "", "", "", "", digest(body))
     return (key, title, path, start, end, data.count(b"\n", 0, start) + 1,
-            data[:start].decode()[-48:], text[:64], text[-64:],
-            data[end:].decode()[:48], digest(body))
+            prefix, text[:64], text[-64:], suffix, digest(body))
 
 
 def workflows(
@@ -139,11 +154,14 @@ def index(
                 data = file.read_bytes()
                 revisions.check_markers(file,data)
                 name = file.relative_to(root).as_posix()
-                entries = ([region(key, file.name, name, data, 0, len(data))]
+                entries = ([region(key, file.name, name, data, 0, len(data), allow_binary=True)]
                            if key else fragments(name, data))
                 for row in entries:
                     if texts is not None:
-                        texts[row[0]] = data[row[3]:row[4]].decode()
+                        try:
+                            texts[row[0]] = data[row[3]:row[4]].decode("utf-8")
+                        except UnicodeDecodeError:
+                            texts[row[0]] = f"Binary artifact ({row[4] - row[3]} bytes, sha256 {row[10]})"
                     try:
                         db.execute("INSERT INTO artifact VALUES (?,?,?,?,?,?,?,?,?,?,?)", row)
                     except sqlite3.IntegrityError as exc:

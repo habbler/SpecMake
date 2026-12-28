@@ -17,6 +17,19 @@ else:
     import tomli as tomllib
 
 
+DEFAULT_EXTENSIONS: frozenset[str] = frozenset({
+    ".md", ".py", ".abap",
+    ".hs", ".lhs", ".cabal",
+    ".shen", ".kl",
+    ".c", ".h",
+    ".js", ".mjs", ".cjs", ".jsx",
+})
+DEFAULT_IGNORE: frozenset[str] = frozenset({
+    "build", "dist", "venv", "node_modules",
+    "dist-newstyle", ".stack-work", "coverage", "target", "out",
+})
+
+
 def local(root: t.Path, name: str) -> t.Path:
     if not isinstance(name, str) or not name or Path(name).is_absolute() or ".." in Path(name).parts:
         raise ValueError(f"invalid project path {name!r}")
@@ -32,8 +45,41 @@ def config(root: t.Path) -> tuple[t.Record, t.Path]:
     if project["schema"] != 1 or not isinstance(project["name"], str) or not project["name"].strip():
         raise ValueError("expected project name and schema 1")
     workspace = local(root, project["workspace"])
-    if not isinstance(data["sources"]["sections"], list):
+    sources_cfg = data["sources"]
+    if not isinstance(sources_cfg, dict) or not set(sources_cfg) <= {"sections", "extensions", "ignore"}:
+        raise ValueError("invalid [sources] keys")
+    if not isinstance(sources_cfg.get("sections"), list):
         raise ValueError("sources.sections must be an array of globs")
+    if "extensions" in sources_cfg:
+        exts = sources_cfg["extensions"]
+        if not (
+            isinstance(exts, list)
+            and all(
+                isinstance(s, str)
+                and len(s) >= 2
+                and s.startswith(".")
+                and "/" not in s
+                and "\\" not in s
+                and not s[1:].startswith(".")
+                for s in exts
+            )
+        ):
+            raise ValueError("sources.extensions must list file suffixes like '.dsl'")
+    if "ignore" in sources_cfg:
+        ign = sources_cfg["ignore"]
+        if not (
+            isinstance(ign, list)
+            and all(
+                isinstance(s, str)
+                and s.strip() == s
+                and bool(s)
+                and s not in (".", "..")
+                and "/" not in s
+                and "\\" not in s
+                for s in ign
+            )
+        ):
+            raise ValueError("sources.ignore must list directory names")
     return data, workspace
 
 
@@ -80,11 +126,12 @@ def sources(root: t.Path, data: t.Record) -> t.Iterator[tuple[str | None, t.Path
 def discover(root: t.Path) -> None:
     data, workspace = config(root)
     known = {p for _, p in sources(root, data)}
+    extensions = DEFAULT_EXTENSIONS | {s.lower() for s in data["sources"].get("extensions", [])}
+    ignored = DEFAULT_IGNORE | set(data["sources"].get("ignore", []))
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
-        if (path.suffix.lower() not in {".md", ".py", ".hs", ".abap"}
-                or any(x.startswith(".") or x in {"build", "dist", "venv", "node_modules"}
-                       for x in rel.parts)
+        if (path.suffix.lower() not in extensions
+                or any(x.startswith(".") or x in ignored for x in rel.parts)
                 or path in known or path.is_symlink() or not path.is_file()
                 or path.is_relative_to(workspace / "documentation")
                 or (root != workspace and path.is_relative_to(workspace))):
