@@ -304,6 +304,12 @@ def main() -> int:
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
+    compose = commands.add_parser("compose", help="inspect scoped mappings across versioned ontologies")
+    compose.add_argument("manifest", help="project-relative composition JSON")
+    compose.add_argument("--find", help="local concept name")
+    compose.add_argument("--from", dest="source", help="namespace@version/local")
+    compose.add_argument("--to", help="destination namespace")
+    compose.add_argument("--context", help="JSON object of known conditions")
     learn = commands.add_parser("learn", help="compare evidence with a committed ontology")
     learn.add_argument("observations", nargs="?", help="project-relative observations JSON")
     learn.add_argument("--at", default="HEAD", help="trusted accepted Git revision")
@@ -378,6 +384,17 @@ def main() -> int:
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "compose":
+            if __package__:
+                from . import composition
+            else:
+                import composition
+            manifest = records.load(project.local(root, args.manifest))
+            context = records.parse("--context", args.context) if args.context is not None else None
+            answer = composition.compose(manifest, find=args.find, source=args.source,
+                                         destination=args.to, context=context)
+            print(json.dumps(answer, indent=2, sort_keys=True))
+            return 0
         if args.command == "learn":
             if __package__:
                 from . import learning
