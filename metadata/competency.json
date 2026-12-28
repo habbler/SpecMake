@@ -1,0 +1,36 @@
+{
+  "version": "1",
+  "questions": {
+    "trace": ["graph", "Which contract and test govern relevance.brief?", "supported", ["relevance.brief","FR-30","FM-14","AC-31","TEST-129"]],
+    "signature": ["registry", "Which endpoint kinds may use implements?", "supported", ["Implementation","Artifact","read",true,true]],
+    "dependency": ["registry", "Would changing implements affect the FR-30 assertion?", "supported", true],
+    "context": ["model", "Who compiles FR-30 and what crosses the interface?", "supported", ["Compiler","Compile",["Graph","Compiler","Python","Typed edges"],["Compiler","Workflows","CLI","Change brief"]]],
+    "operation": ["capabilities", "Which binding compiles a scope into a brief?", "supported", ["relevance.brief","ChangeBrief",["valid-change","same-revision"],["read"],"FM-14"]],
+    "plan": ["capabilities", "Can read-only planning select tests or execute them?", "supported", [["compile","select","names"],false,true,["read","execute","write"],"unobserved"]],
+    "inference": ["rules", "What derives reach(A,C), and what defeats it?", "supported", ["step",false,"contradiction"]],
+    "conflict": ["rules", "Is reach(A,C) uncontested when explicitly denied?", "disputed", [["reach","A","C"]]],
+    "proposal": ["learning", "Does ownership of the shared CLI suggest Workspace for FR-30?", "supported", ["Workspace","implementations/python/specmake.py","intentional"]],
+    "reuse": ["composition", "Are identical Order labels sufficient across domains?", "supported", [2,"unknown"]],
+    "absent": ["capabilities", "Is deploy in the complete Python operation catalog?", "missing", false],
+    "contract": ["workflows", "Are execution effects of SK-16 independently bound?", "unknown", [null,"unknown"]],
+    "admission": ["controller", "Can a forged support report or an edited oracle grant approval?", "supported", [false,false,"stale"]]
+  },
+  "program": {
+    "scope":"three vertices",
+    "universe":{"Vertex":["A","B","C"]},
+    "relations":{"edge":["Vertex","Vertex"],"reach":["Vertex","Vertex"]},
+    "complete":["edge","reach"],
+    "facts":[["edge","A","B"],["edge","B","C"]],
+    "rules":{
+      "base":{"version":1,"source":"metadata/competency.json","evidence":["AC-45"],"head":["reach","?x","?y"],"when":[["edge","?x","?y"]],"unless":[]},
+      "step":{"version":1,"source":"metadata/competency.json","evidence":["AC-45"],"head":["reach","?x","?z"],"when":[["reach","?x","?y"],["edge","?y","?z"]],"unless":[]}
+    }
+  },
+  "domains": {
+    "ontologies":{
+      "sales":{"owner":"Seller","origin":"catalog","version":"1","imports":{},"concepts":{"Order":{"type":"Artifact","meaning":"Purchase request"}}},
+      "botany":{"owner":"Museum","origin":"taxonomy","version":"2","imports":{},"concepts":{"Order":{"type":"Entity","meaning":"Rank"}}}
+    },
+    "mappings":{}
+  }
+}

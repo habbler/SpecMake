@@ -89,7 +89,7 @@ $topics
 </section>
 <!-- section:ontology -->
 <section id="ontology">
-<small>Concepts / FR-38 to FR-43</small>
+<small>Concepts / FR-38 to FR-44</small>
 <h2>The reflective ontology</h2>
 <p class="lead">What does it mean when a test <em>verifies</em> a requirement? SpecMake lets you ask about the link, the definition of the verb, and the evidence for using it. Each question has a different answer.</p>
 <div class="flow">
@@ -124,7 +124,7 @@ specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kin
 <h3>Why inference stops</h3>
 <p>Start with accepted facts F in a finite typed universe. For positive rules, set X₀ = F. Form Xₙ₊₁ by keeping Xₙ and adding every grounded conclusion whose premises hold in Xₙ. The sequence only grows and there are finitely many possible facts. At equality it has reached the least fixed point. A cycle without a starting fact cannot support itself.</p>
 <p>Evaluate negative dependencies only after their lower layer settles. An incomplete list of implementations leaves “no implementation exists” unknown. A complete empty list makes it true within the stated scope. <a href="#use-FR-41">Run the three-case experiment</a> to see why this matters.</p>
-<p><strong>Current boundary.</strong> The <a href="#use-FR-43">composition guide</a> demonstrates scoped mappings across versioned vocabularies. <a href="#FR-44">Independent validation of self-description</a> remains a roadmap item. The registry does not certify its own interpreter.</p>
+<p><strong>Current boundary.</strong> The <a href="#use-FR-43">composition guide</a> demonstrates scoped mappings across versioned vocabularies. <a href="#use-FR-44">Independent assessment</a> checks the declared questions, exposes missing or disputed evidence and compares a candidate with a frozen baseline. The registry does not certify its own interpreter.</p>
 </section>
 <!-- section:usage -->
 <section id="usage">
@@ -138,6 +138,7 @@ specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kin
 <a href="#use-FR-41">FR-41 · Test the difference between absent and unknown</a>
 <a href="#use-FR-42">FR-42 · Propose a new type and challenge its evidence</a>
 <a href="#use-FR-43">FR-43 · Compare concepts across independent vocabularies</a>
+<a href="#use-FR-44">FR-44 · Challenge SpecMake’s self-description</a>
 </details>
 <details><summary>Project and reports</summary>
 <a href="#use-FR-01">FR-01 · Identify a clause</a>
@@ -285,6 +286,17 @@ specmake compose .build/orders.json --from sales@2/Order --to plant --context '{
 <p>Expect two distinct definitions. Inspect the mapping and its <code>expected_basis</code>. The query returns <code>unknown</code> while the mapping is proposed. In this disposable exercise, assume an independent reviewer confirmed that every direct order creates exactly one instruction and vice versa. Copy the digest into <code>basis</code> on the direct mapping and change its standing to <code>accepted</code>. Repeat the query for a witnessed result. Omit the context and it becomes unknown again.</p>
 <p>In a real project, keep the reviewed manifest in Git. Digest equality checks freshness only. A matching name, a partial context or a stale approval cannot establish equivalence. Changing sales to version 3 requires a new import pin, explicit endpoint revision and fresh review. Keep old manifests for historical queries.</p>
 <p>Use string-valued equality conditions, all of which must hold. An empty object means unconditional. The supported relations are <code>equivalent</code> for matching types and <code>narrower</code> for a source subtype. Types come from the base registry. Queries follow one explicit direction and never chain mappings. Overlapping current approvals for the same source and destination namespace, incompatible imports and cycles fail validation. See <a href="#FM-27">the contract</a> and <a href="#ADR-42">resolution policy</a>.</p>
+</section>
+<section id="use-FR-44">
+<small><a href="#FR-44">FR-44</a></small>
+<h3>Challenge SpecMake’s self-description</h3>
+<p>Run the controller from a clean, independently trusted SpecMake checkout with the relevant Git objects available. Pin the baseline before fetching or inspecting a change. The first command measures the baseline. The second uses that same commit as a positive control.</p>
+<pre>specmake assess --baseline HEAD
+specmake assess --baseline HEAD --candidate HEAD</pre>
+<p>For a real comparison, replace the second HEAD with the candidate commit. Give an agent the pinned revisions and ask it to report each question’s scope, witness and diagnostic. Check <code>recovered</code>, <code>reasons</code> and the per-subsystem counts. The command materializes Git objects in temporary directories, so uncommitted changes are outside the comparison. A mismatch returns a nonzero exit.</p>
+<p>The <a href="$repo/blob/main/metadata/competency.json">versioned cases</a> split the eleven roadmap questions into thirteen probes. For example, the operation table is finite, so an absent deploy binding is missing within that table. The effects of a prose workflow without an execution binding remain unknown. A denial of a derived reachability fact is disputed. None of these three counts as supported. A matching negative answer still passes its reference case.</p>
+<p>The <a href="#FM-28">comparison</a> checks the original graph, a property edit, a rejected vocabulary and restoration against cold projections. It then discards the caches and reconstructs the baseline from Git. The controller rejects edited evidence and oracle files. An unchanged candidate may be eligible, but <code>authorized</code> remains false. Finite tests, design approval and implementation acceptance are separate decisions.</p>
+<p><strong>Trust boundary.</strong> Never pass a candidate-supplied commit as <code>--trusted-review</code>. This option executes independently trusted code with your permissions. It requires a separate, operator-selected full commit SHA. See the <a href="$repo/blob/main/documentation/assessment.md">review procedure and limits</a> and <a href="#ADR-43">design decision</a>.</p>
 </section>
 <section id="use-FR-01">
 <small><a href="#FR-01">FR-01</a> · Partial</small>
