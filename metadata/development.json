@@ -7,7 +7,7 @@
     "FR-40": ["verified","Discover typed capabilities and plan without granting effects.",["AC-41"]],
     "FR-41": ["verified","Evaluate finite scoped rules with witnesses and explicit unknowns.",["AC-42"]],
     "FR-42": ["verified","Propose and revise knowledge using independent evidence.",["AC-43"]],
-    "FR-43": ["proposed","Compose versioned ontologies with explicit scoped mappings.",["AC-44"]],
+    "FR-43": ["verified","Compose versioned ontologies with explicit scoped mappings.",["AC-44"]],
     "FR-44": ["proposed","Compare scoped competency answers and protect independent admission.",["AC-45"]],
     "FR-35": ["verified", "Compare ownership, dependencies, processes, interfaces, text and history.", ["AC-36"]],
     "FR-36": ["verified", "Invalidate decisions when evidence changes.", ["AC-37"]],

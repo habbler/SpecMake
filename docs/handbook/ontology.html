@@ -87,7 +87,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 </nav>
 <div>
 <section id="ontology">
-<small>Concepts / FR-38 to FR-42</small>
+<small>Concepts / FR-38 to FR-43</small>
 <h2>The reflective ontology</h2>
 <p class="lead">What does it mean when a test <em>verifies</em> a requirement? SpecMake lets you ask about the link, the definition of the verb, and the evidence for using it. Each question has a different answer.</p>
 <div class="flow">
@@ -122,7 +122,7 @@ specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kin
 <h3>Why inference stops</h3>
 <p>Start with accepted facts F in a finite typed universe. For positive rules, set X₀ = F. Form Xₙ₊₁ by keeping Xₙ and adding every grounded conclusion whose premises hold in Xₙ. The sequence only grows and there are finitely many possible facts. At equality it has reached the least fixed point. A cycle without a starting fact cannot support itself.</p>
 <p>Evaluate negative dependencies only after their lower layer settles. An incomplete list of implementations leaves “no implementation exists” unknown. A complete empty list makes it true within the stated scope. <a href="usage.html#use-FR-41">Run the three-case experiment</a> to see why this matters.</p>
-<p><strong>Current boundary.</strong> The five guides below cover working features. <a href="fr.html#FR-43">Composing independent ontologies</a> and <a href="fr.html#FR-44">independent validation of self-description</a> remain roadmap items. The registry does not certify its own interpreter.</p>
+<p><strong>Current boundary.</strong> The <a href="usage.html#use-FR-43">composition guide</a> demonstrates scoped mappings across versioned vocabularies. <a href="fr.html#FR-44">Independent validation of self-description</a> remains a roadmap item. The registry does not certify its own interpreter.</p>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="../index.html">← Overview</a><a href="usage.html">How to use each feature →</a></nav>
 </div>

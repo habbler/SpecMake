@@ -96,6 +96,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-40">FR-40 · Plan test selection without executing it</a>
 <a href="#use-FR-41">FR-41 · Test the difference between absent and unknown</a>
 <a href="#use-FR-42">FR-42 · Propose a new type and challenge its evidence</a>
+<a href="#use-FR-43">FR-43 · Compare concepts across independent vocabularies</a>
 </details>
 <details><summary>Project and reports</summary>
 <a href="#use-FR-01">FR-01 · Identify a clause</a>
@@ -219,6 +220,30 @@ specmake --project examples/relevance graph why model:component:Ledger FM-01 --m
 <p>Run the following command.</p>
 <pre>specmake learn .build/incoming.json --at HEAD</pre>
 <p>Inspect <code>type:billing.Currency</code>, its premises and distinguishing examples. Validation is separate from eligibility. The command also shows ownership candidates. A shared test can suggest a misleading classification. <code>applied</code> stays false.</p><p>Use a trusted Git history. Authorize reviewers in a prior commit, then have an independent reviewer append the exact proposal, state and reason to the review ledger. Rerun after changing the locator. The decision must reopen. The base covers all tracked files except the ledger plus evaluator versions, so even unrelated edits can reopen it. Git protections must establish the reviewer’s identity. <a href="https://github.com/habbler/SpecMake/blob/main/documentation/learning.md#record-an-independent-review">Review file format</a> · <a href="fm.html#FM-26">Revision contract</a>.</p>
+</section>
+<section id="use-FR-43">
+<small><a href="fr.html#FR-43">FR-43</a></small>
+<h3>Compare concepts across independent vocabularies</h3>
+<p>Save this example as <code>.build/orders.json</code>. The factory uses an exact release of the sales vocabulary. Each concept keeps its own namespace, version, name, meaning and owner.</p>
+<pre>{
+  "ontologies": {
+    "sales": {"version":"2", "owner":"Seller", "origin":"catalog",
+      "imports":{}, "concepts":{"Order":{"type":"Artifact","meaning":"Purchase request"}}},
+    "plant": {"version":"1", "owner":"Factory", "origin":"production",
+      "imports":{"sales":"2"}, "concepts":{"Order":{"type":"Artifact","meaning":"Production instruction"}}}
+  },
+  "mappings": {
+    "direct": {"version":"1", "origin":"Policy 12", "standing":"proposed",
+      "source":"sales@2/Order", "target":"plant@1/Order",
+      "relation":"equivalent", "when":{"mode":"direct"}}
+  }
+}</pre>
+<pre>specmake compose .build/orders.json --find Order
+specmake compose .build/orders.json
+specmake compose .build/orders.json --from sales@2/Order --to plant --context '{"mode":"direct"}'</pre>
+<p>Expect two distinct definitions. Inspect the mapping and its <code>expected_basis</code>. The query returns <code>unknown</code> while the mapping is proposed. In this disposable exercise, assume an independent reviewer confirmed that every direct order creates exactly one instruction and vice versa. Copy the digest into <code>basis</code> on the direct mapping and change its standing to <code>accepted</code>. Repeat the query for a witnessed result. Omit the context and it becomes unknown again.</p>
+<p>In a real project, keep the reviewed manifest in Git. Digest equality checks freshness only. A matching name, a partial context or a stale approval cannot establish equivalence. Changing sales to version 3 requires a new import pin, explicit endpoint revision and fresh review. Keep old manifests for historical queries.</p>
+<p>Use string-valued equality conditions, all of which must hold. An empty object means unconditional. The supported relations are <code>equivalent</code> for matching types and <code>narrower</code> for a source subtype. Types come from the base registry. Queries follow one explicit direction and never chain mappings. Overlapping current approvals for the same source and destination namespace, incompatible imports and cycles fail validation. See <a href="fm.html#FM-27">the contract</a> and <a href="adr.html#ADR-42">resolution policy</a>.</p>
 </section>
 <section id="use-FR-01">
 <small><a href="fr.html#FR-01">FR-01</a> · Partial</small>

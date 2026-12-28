@@ -920,6 +920,17 @@
   },
   {
     "depends": [
+      "AC-44",
+      "ADR-36",
+      "FM-27"
+    ],
+    "digest": "fb91933a102644c302e519c527f42c9b11a847fec37e6e689c1ec08543e5c66c",
+    "id": "ADR-42",
+    "path": "architecture/composition.md",
+    "title": "Resolve explicit imports before answering scoped questions"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],

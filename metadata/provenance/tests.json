@@ -1,5 +1,5 @@
 {
-  "inputs": "13845a0045d27b47c1bc17a1707a2146a7e848afb2dafa576bb3e42786716b33",
+  "inputs": "d002eda98e7b7e1fdba6279ad55887abbc0e6ac2ea8be8e0aa4fd79ca91a3079",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -46,6 +46,14 @@
     "test_comparison.Comparison.test_scope",
     "test_comparison.Comparison.test_shared_error",
     "test_comparison.Comparison.test_single",
+    "test_composition.Composition.test_ambiguity",
+    "test_composition.Composition.test_cli",
+    "test_composition.Composition.test_identity",
+    "test_composition.Composition.test_imports",
+    "test_composition.Composition.test_invalidation",
+    "test_composition.Composition.test_other_domain",
+    "test_composition.Composition.test_scoped_review",
+    "test_composition.Composition.test_types",
     "test_controlled.Controlled.test_blocker",
     "test_controlled.Controlled.test_candidate_edit",
     "test_controlled.Controlled.test_conflicts",
