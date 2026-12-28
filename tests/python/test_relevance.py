@@ -126,3 +126,72 @@ class RelevanceTests(unittest.TestCase):
         meta.unlink()
         (self.root / "tests/python/test_billing.py").unlink()
         self.assertIn("no tests", self.focused("FR-03", status=1))
+
+    def test_domain_dimensions(self):
+        model = {"dimensions": {"Country": {"EU": None, "DE": "EU", "FR": "EU"},
+                                "AccountingPrinciple": {"HGB": None, "IFRS": None}},
+                 "contexts": {p: {"Country": "DE", "AccountingPrinciple": p}
+                              for p in ("HGB", "IFRS")}}
+        (self.root / "metadata/relevance.json").write_text(json.dumps(model))
+        path = self.root / "metadata/semantic.json"
+        data = json.loads(path.read_text())
+        for key, clause in zip(("FR-01", "FR-02", "FR-03", "FM-01", "FM-02"),
+                               ({}, {"Country": "DE"}, {"Country": "EU"},
+                                {"AccountingPrinciple": "HGB"}, {"AccountingPrinciple": "IFRS"})):
+            data["nodes"][key]["properties"]["relevancy"] = [clause]
+        path.write_text(json.dumps(data))
+        result = self.brief([{"Country": "EU"}])
+        self.assertEqual(result["contexts"], model["contexts"])
+        self.assertEqual(result["entries"]["FM-01"]["status"], "partial")
+        self.assertEqual(result["entries"]["FR-02"]["status"], "throughout")
+        self.assertEqual(result["diagrams"], {})
+        hgb = self.brief([{"AccountingPrinciple": "HGB"}])
+        self.assertEqual(hgb["unclassified"], ["NFR-01"])
+        self.assertNotIn("FM-02", hgb["entries"])
+        self.assertIn("DE", self.brief([{}], markdown=True))
+        self.brief([{}, {"Country": "FR", "AccountingPrinciple": "HGB"}], "no declared context")
+        self.assertTrue(self.model_query("why", "model:context:HGB", "FM-01")["found"])
+
+    def model_query(self, *args):
+        run = subprocess.run([sys.executable, str(ROOT / "implementations/python/specmake.py"),
+                              "graph", *args, "--model"], cwd=self.root, text=True, capture_output=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads(run.stdout)
+
+    def test_model_projection(self):
+        hits = self.model_query("find", "ReversalRequest")["matches"]
+        key, = [k for k in hits if hits[k]["kind"] == "Interface"]
+        flow = self.model_query("show", key)
+        self.assertEqual(flow["node"]["location"]["pointer"], "/flows/0")
+        roles = {e["basis"]["role"]: e["target"] for e in flow["edges"]}
+        self.assertEqual(roles["source"], "model:component:Gateway")
+        self.assertEqual(roles["target"], "model:component:Ledger")
+        for role, name in (("protocol", "HTTPS POST"), ("payload", "ReversalRequest")):
+            node = self.model_query("show", roles[role])["node"]
+            self.assertEqual(node["title"], name)
+            self.assertEqual(node["properties"]["contract"], "unverified")
+        self.assertTrue(self.model_query("why", key, "FM-01")["found"])
+        self.assertFalse(self.model_query("why", "model:component:Ledger", "FM-02")["found"])
+        transition, = [k for k in self.model_query("find", "Duplicate")["matches"]
+                       if k.startswith("model:transition:")]
+        self.assertEqual(self.model_query("show", transition)["node"]["properties"]["guard"], "Duplicate")
+        path = self.root / "metadata/relevance.json"
+        model = json.loads(path.read_text())
+        model["flows"].reverse()
+        path.write_text(json.dumps(model))
+        self.assertEqual(self.model_query("show", key)["node"]["location"]["pointer"], "/flows/2")
+
+    def test_framework_context_parity(self):
+        run = subprocess.run([sys.executable, str(ROOT / "implementations/python/specmake.py"),
+                              "relevance", "metadata/context-compilation.json", "--json"],
+                             cwd=ROOT, capture_output=True, text=True, check=True)
+        result = json.loads(run.stdout)
+        self.assertEqual(set(result["contexts"]),
+                         {"work-30", "work-30-peer", "work-30-queries", "work-30-workflows"})
+        self.assertEqual({k for k, v in result["entries"].items() if v["status"] == "throughout"},
+                         {"AC-31", "BR-05", "EX-05", "FM-14", "FR-30", "INV-02", "INV-12",
+                          "NFR-02", "NFR-03"})
+        self.assertEqual(result["entries"]["FR-25"]["status"], "prerequisite")
+        self.assertFalse(result["diagnostics"] + result["gaps"] + result["unclassified"])
+        self.assertIn("Compiler", result["diagrams"]["component"])
+        self.assertIn("Compile", result["diagrams"]["process"])

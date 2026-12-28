@@ -864,6 +864,27 @@
   },
   {
     "depends": [
+      "AC-39",
+      "FM-22"
+    ],
+    "digest": "5d9833c694479e3893ab89dc305845cd48094ca383216b7b9c1ce932fa5458f5",
+    "id": "ADR-37",
+    "path": "architecture/model-acceptance.md",
+    "title": "Bind claim evidence to observable ontology dependencies"
+  },
+  {
+    "depends": [
+      "AC-40",
+      "ADR-37",
+      "FM-23"
+    ],
+    "digest": "5cadf06060098bd2868ee3d5862ec7480a8e83ea2141c350cc426a0266ad239e",
+    "id": "ADR-38",
+    "path": "architecture/model-acceptance.md",
+    "title": "Accept a read-only architecture view and finite domain contexts"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],

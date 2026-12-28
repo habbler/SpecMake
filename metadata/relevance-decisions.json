@@ -1,16 +1,16 @@
 {
   "BR-07:dependency:BR-04": {
-    "fingerprint": "2fdda307783c8426a8f2fc387944136006074753d8f9214e703c3dc75dd87fd5",
+    "fingerprint": "8df28636c99b84782b8ed691c18ce3550ac9e4142b77d772b15dd9d5544ba548",
     "reason": "Self-hosting is a foundation; ordinary development of SpecMake under BR-04 need not involve extending its ontology.",
     "state": "intentional"
   },
   "BR-07:dependency:BR-05": {
-    "fingerprint": "b8d7115a36ad00e3af4513492e7c2e9d381b492ecb79fc72afccc20992ddd043",
+    "fingerprint": "62a4f1fdf4efce520002a86f4c3352feadcff904ec0b337c13003445aeb21856",
     "reason": "Relevant change context supports learning, but ordinary context reduction need not introduce knowledge types.",
     "state": "intentional"
   },
   "BR-07:dependency:BR-06": {
-    "fingerprint": "061d7fa6b64172623f370dcbe9875153cfef228f96d40b6cccd96b9d5d27dbb0",
+    "fingerprint": "6ca8a2c4838158a7024b2fe48acd77ceeaa5c8cf2f6c20ce652689368fe53647",
     "reason": "Stable artifact identity supports reflective knowledge; ordinary artifact lookup need not model its own ontology.",
     "state": "intentional"
   },
@@ -280,7 +280,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "3f1e9f7f9b6b7b512e6a6b69a64b7f3c8530216c096b9b0074c04566278ca4b4",
+    "fingerprint": "069dc325f0b46f276bf382809da5b26763a84e4c6aeb2eae987b09ffc60d90f1",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -300,7 +300,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "25b26224e5e9d49801405bd5c1153bc279f07252bffdfb61d7580a6203174a70",
+    "fingerprint": "d68a60d1435a003323d3ba9261d5a2a36138c91b91d9cfaf43bba0d349fe2746",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -320,7 +320,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "0e044d4c5d102a8038578d8c3e87f57126584fa0ebfb492f9cc98b53e12ec7cf",
+    "fingerprint": "d14e73ad79c9e76199068afd6da1efdb20678f233938e8b5b3d6deab2dec91c8",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -355,7 +355,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "91ef7fa9ff16a8084695be296a776476f7c015bcfb3097cb1a7d14568bc5a7f0",
+    "fingerprint": "ad7f1bc188647b437762d7a4d9f01c63b87f6359451383d19fa16cd0702ac93d",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -375,7 +375,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "6ac30fc772bbd68d1fe99d7b501bba35121ae7b7ae2ec73ba556b5e1feea0311",
+    "fingerprint": "69da77c8f5c4a7a751fac1421a5e03787e965c4b8023373587c61d284a861c8c",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -415,27 +415,27 @@
     "state": "intentional"
   },
   "FR-38:implements:Validators": {
-    "fingerprint": "993490877c9ac3987d2bac3cfb10bfd6515b28540c592ebbe44b55c234718ed5",
+    "fingerprint": "c22b562fc8df42a5eb019df28a172b9ef35e76e238de5cd4ff7b3b621050ea0f",
     "reason": "Claim binding consumes the resolved profile and shared read-only node view. Validator planning and cutoff policy belong to FR-23, while registry projection belongs to Vocabulary and Graph.",
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "586d6fa0d8c737503a333a1c0486d14a729fbc1be26a58dd27aac6dddfc7b7cd",
+    "fingerprint": "01bbbbf4dff2824ba03764548ca4816024a46a0bb7044d63da463cdc2a92768e",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
   "FR-39:dependency:FR-30": {
-    "fingerprint": "889fb9be8045730aae7788af9642b8bcbfb5bfe76b07d7c3df164240fbc17092",
+    "fingerprint": "bff2ac0a8f0118a6eb537688d91a77e8b64647fd41a55be6eb973281fb26597a",
     "reason": "The unified projection must preserve existing scope compilation; ordinary scope queries do not require a generalized data model.",
     "state": "intentional"
   },
   "FR-39:dependency:FR-32": {
-    "fingerprint": "a1b42eb2b8026f58286078ae006a1bf2fd512b5c06d8f03dd4aa8732177bfc09",
+    "fingerprint": "6f8526dce9a7c280194ba71554d1475a45b21d43a484cb386d3377a0dceb5971",
     "reason": "The framework model supplies a migration fixture; maintaining its current diagram need not change ontology projection.",
     "state": "intentional"
   },
   "FR-39:dependency:FR-38": {
-    "fingerprint": "d96552aaf0d62e89e7a056949e01b8464d01806cdb5e94112df597f2603735bb",
+    "fingerprint": "66731d9414cdb4a9ba61988ab9245464afcdc0e965d8ca4829e4ea8bfa7d08f1",
     "reason": "Model integration consumes the reflective registry; inspecting a definition alone does not require integrating the relevance model.",
     "state": "intentional"
   },
@@ -450,7 +450,7 @@
     "state": "intentional"
   },
   "FR-40:dependency:FR-39": {
-    "fingerprint": "1d7be7f159366da1aa4821f26675047e383e6e1fc5663319bd96f9d89cc616b9",
+    "fingerprint": "10c10b16b57382ade0c9f70981c3876e00d1fef1958334b56c939356838917bc",
     "reason": "Capabilities use modeled components and context; projecting an interface need not construct a capability plan.",
     "state": "intentional"
   },
@@ -475,7 +475,7 @@
     "state": "intentional"
   },
   "FR-42:dependency:FR-39": {
-    "fingerprint": "8dceb1c48c577fad1c31c9f260682bd80664d4f5bcfc8b45c9470723fefcf657",
+    "fingerprint": "0025f6b4b893c408dc81590bed1130cbc0d1d568386d8ee09fc7658e95c74c71",
     "reason": "Learning can use integrated model observations; generating architecture views does not itself propose ontology revisions.",
     "state": "intentional"
   },

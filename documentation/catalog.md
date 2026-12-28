@@ -85,6 +85,8 @@ Generated from identified sections. Edit the sources.
 | ADR-34 | [Share the model and compare classification gaps by identity](../architecture/decisions/relevance-adoption.md) | AC-33, AC-34, AC-35, FM-16, FM-17, FM-18 |
 | ADR-35 | [Evidence can challenge a classification](../architecture/decisions/relevance-review.md) | AC-36, AC-37, AC-38, FM-19, FM-20, FM-21 |
 | ADR-36 | [Bootstrap by vertical slices rather than a replacement engine](../architecture/reflective-ontology.md) | ADR-17, ADR-30, ARCH-17, FM-28 |
+| ADR-37 | [Bind claim evidence to observable ontology dependencies](../architecture/model-acceptance.md) | AC-39, FM-22 |
+| ADR-38 | [Accept a read-only architecture view and finite domain contexts](../architecture/model-acceptance.md) | AC-40, ADR-37, FM-23 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

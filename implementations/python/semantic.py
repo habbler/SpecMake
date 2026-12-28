@@ -518,6 +518,16 @@ def collect(
         stats=stats,
         historical=historical,
     )
+    if getattr(args, "model", False):
+        if __package__:
+            from . import relevance
+        else:
+            import relevance
+        model = records.load(project.local(area, "metadata/relevance.json"))
+        view = relevance.ModelView(model, graph)
+        nodes = {**graph["nodes"], **view.nodes}
+        check(not vocabulary.validate(schema, nodes, list(view.edges.values())), "incomplete model")
+        graph = dict(graph, nodes=nodes, edges={**graph["edges"], **view.edges})
     if getattr(args, "stats", False):
         print(
             canonical(dict(revision=ref, generation=graph["generation"], **stats)), file=sys.stderr
@@ -549,6 +559,8 @@ def run(root: t.Path, index: t.Index, args: t.Namespace) -> None:
         "--limit requires find or brief and a positive count",
     )
     tracing = action in ("impact", "explain", "why", "brief")
+    check(not getattr(args, "model", False) or tracing or action in ("show", "find"),
+          "--model requires find, show, impact, explain, why or brief")
     include_schema = bool(getattr(args, "schema", False))
     check(
         not include_schema or tracing,

@@ -177,3 +177,38 @@ flowchart TD
   style n3 fill:#ccfbf1,stroke:#0f766e,color:#134e4a
   style n5 fill:#ccfbf1,stroke:#0f766e,color:#134e4a
 ```
+
+## Inspect the model in the graph
+
+The optional model view uses the same revision and billing metadata as the change brief.
+
+```sh
+specmake --project examples/relevance graph find ReversalRequest --model
+specmake --project examples/relevance graph show model:component:Ledger --model
+specmake --project examples/relevance graph why model:component:Ledger FM-01 --model
+```
+
+Copy the interface ID from the search result into `graph show ID --model`. Its outgoing edges identify source, target, protocol and payload in `basis.role`. Protocol and payload are unverified labels. A transition records its guard and ordered endpoints. Identities use the directed, labelled tuple, so reordering the array moves the source pointer and preserves the ID.
+
+A component or step leads to participating contexts, including those of descendants. A context leads to its requirement and matching classifications. Inspect the edge roles to distinguish applicability from subsequent prerequisites. The overlay contributes no links to the ordinary dependency graph or test selector.
+
+## Declare finite domain dimensions
+
+A project with domain selectors alone can use this shape in `metadata/relevance.json`.
+
+```json
+{
+  "dimensions": {
+    "Country": {"DE": null, "FR": null},
+    "AccountingPrinciple": {"HGB": null, "IFRS": null}
+  },
+  "contexts": {
+    "local": {"Country": "DE", "AccountingPrinciple": "HGB"},
+    "group": {"Country": "DE", "AccountingPrinciple": "IFRS"}
+  }
+}
+```
+
+Use the same dimension names in change scopes and clause classifications. Selecting DE includes both contexts. A clause restricted to HGB applies partially to that change and is disjoint from an IFRS-only change. An unclassified clause stays unknown. Selecting FR with HGB is invalid because no such context exists.
+
+For this shape, `relevance --views` lists the declared tuples. Component evidence review and architecture diagrams require the three-axis model with flows and steps.

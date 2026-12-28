@@ -102,6 +102,8 @@
     "work-38-queries": {"requirement":"FR-38","component":"Queries","process":"Explore"},
     "work-38-index": {"requirement":"FR-38","component":"Index","process":"Recover"},
     "work-39-graph": {"requirement":"FR-39","component":"Graph","process":"Link"},
+    "work-39-admission": {"requirement":"FR-39","component":"Admission","process":"Commit"},
+    "work-39-audit": {"requirement":"FR-39","component":"Audit","process":"Assess"},
     "work-39-compiler": {"requirement":"FR-39","component":"Compiler","process":"Compile"},
     "work-39-reports": {"requirement":"FR-39","component":"Reports","process":"Publish"},
     "work-39-workspace": {"requirement":"FR-39","component":"Workspace","process":"Configure"},
