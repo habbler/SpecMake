@@ -912,7 +912,7 @@
       "ADR-36",
       "FM-26"
     ],
-    "digest": "fd4724000f73f019d124408b2dd7f4d67907b24c9e91cf9ce87ab1a2be167be8",
+    "digest": "29f4c5a074b8b242def1547c28ea79fbe47cce12102a058707990b40544e2776",
     "id": "ADR-41",
     "path": "architecture/learning.md",
     "title": "Separate proposals from the accepted Git snapshot"
