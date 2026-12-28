@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "e95bf7e482abdca0182e2996bb3761a87de835d128f3fe7b4cdbfff3c7e80d91",
+    "sha256": "5e897421100113a789642c01b401215bd735b6c4bd5f1f2191da963096b6c767",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "coverage": {
-    "sha256": "ef6cc3a0e0f91b91660adc80266958c3be482a047510236a82d338782f4df8c4",
+    "sha256": "d1983f49550a2936cecddd220897ae5e1e15af653fa1a5be4ae761fa18e88c6b",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -43,6 +43,7 @@
         "implementations/python/repair.py",
         "implementations/python/revalidation.py",
         "implementations/python/revisions.py",
+        "implementations/python/rules.py",
         "implementations/python/semantic.py",
         "implementations/python/specmake.py",
         "implementations/python/verification.py",
@@ -68,6 +69,7 @@
         "tests/python/test_relevance_adoption.py",
         "tests/python/test_relevance_review.py",
         "tests/python/test_revalidation.py",
+        "tests/python/test_rules.py",
         "tests/python/test_selfhost.py",
         "tests/python/test_semantic.py",
         "tests/python/test_workflows.py"
@@ -85,7 +87,7 @@
     }
   },
   "github-pages": {
-    "sha256": "46e47b6870f27ed7f1bf442cb67644af1bde33b52a7859f96716eb7d5fa64ca4",
+    "sha256": "5555558cc4f9ed509846ec833ea1e7435a062736f8998e7cea6be1fbf6f2faf6",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -93,14 +95,14 @@
     }
   },
   "inventory": {
-    "sha256": "962d78843c7711e5d218abb79077fefba38af71a093d24f01f099fc48964f768",
+    "sha256": "33f80cdef599c6436de78c97083b0ef93f3ac03c695803661b1e77b4334196c9",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "de67c110b93cca868b72024ced28140622382aa7a908b8da7d62167037d45e0b",
+    "sha256": "e1549757fd20200149085fb2a315d7723b1b4c0c00ef79129d1ec237cd83d366",
     "target": {
       "format": "development",
       "output": "status.md"

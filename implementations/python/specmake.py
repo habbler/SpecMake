@@ -283,6 +283,9 @@ def main() -> int:
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
+    rules_cmd = commands.add_parser("rules", help="evaluate scoped rules without granting verification")
+    rules_cmd.add_argument("program", help="project-relative JSON rule document")
+    rules_cmd.add_argument("--cold", action="store_true", help="bypass compiled rule reuse")
     capabilities_cmd = commands.add_parser("capabilities", help="list contracts or preview a typed plan")
     capabilities_cmd.add_argument("request", nargs="?", help="project-relative JSON planning request")
     tests = commands.add_parser("test", help="preview or run focused Python tests")
@@ -351,6 +354,14 @@ def main() -> int:
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "rules":
+            if __package__:
+                from . import rules
+            else:
+                import rules
+            document = records.load(project.local(root, args.program))
+            print(json.dumps(rules.evaluate(document, cold=args.cold), indent=2, sort_keys=True))
+            return 0
         if args.command == "capabilities":
             if __package__:
                 from . import capabilities

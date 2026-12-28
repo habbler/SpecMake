@@ -88,6 +88,7 @@ Generated from identified sections. Edit the sources.
 | ADR-37 | [Bind claim evidence to observable ontology dependencies](../architecture/model-acceptance.md) | AC-39, FM-22 |
 | ADR-38 | [Accept a read-only architecture view and finite domain contexts](../architecture/model-acceptance.md) | AC-40, ADR-37, FM-23 |
 | ADR-39 | [Keep capability planning separate from dispatch](../architecture/capability-plans.md) | AC-41, FM-14, FM-15, FM-24 |
+| ADR-40 | [Evaluate scoped rules separately from verification](../architecture/scoped-rules.md) | AC-42, ADR-36, FM-25 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

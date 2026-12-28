@@ -1,5 +1,5 @@
 {
-  "inputs": "f013d532c0651ecc487f8a040bd244c7cf59533944eb91be36c79b622e9f98c9",
+  "inputs": "110e470e077d5843703f1a2e240e67e61aead48ac1f830e8639834cacfa07903",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -167,6 +167,14 @@
     "test_revalidation.Revalidation.test_support",
     "test_revalidation.Revalidation.test_switch",
     "test_revalidation.Revalidation.test_unknown",
+    "test_rules.Rules.test_cli_isolation",
+    "test_rules.Rules.test_completeness",
+    "test_rules.Rules.test_fixed_point",
+    "test_rules.Rules.test_invalid_rules",
+    "test_rules.Rules.test_mandatory_validator",
+    "test_rules.Rules.test_separate_support",
+    "test_rules.Rules.test_strata",
+    "test_rules.Rules.test_uncertain_solver",
     "test_selfhost.SelfHosting.test_audit",
     "test_selfhost.SelfHosting.test_coverage",
     "test_selfhost.SelfHosting.test_drill",
