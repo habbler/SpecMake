@@ -1,8 +1,8 @@
 # SpecMake development status
 
-47 requirements · 5 implemented, 6 in progress, 36 verified
+47 requirements · 2 implemented, 6 in progress, 39 verified
 
-9 open · 0 blocked · 0 stale · 29 resolved obligations
+6 open · 0 blocked · 0 stale · 32 resolved obligations
 
 Test record passed · 227 passing tests on current inputs
 
@@ -25,9 +25,9 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | R4 · Declarative rules | complete | 2/2 | Meet [AC-42](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns. | OBL-31 [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R5 · Ontology learning | complete | 2/2 | Meet [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Propose and revise knowledge using independent evidence. | OBL-32 [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R6 · Ontology composition | complete | 2/2 | Meet [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compose versioned ontologies with explicit scoped mappings. | OBL-33 [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
-| G1 · Use ontology in ordinary workflows | planned | 0/2 | Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries. | OBL-36 [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
-| G2 · Maintain and reason over ontologies | planned | 0/2 | Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts. | OBL-37 [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
-| G3 · Detect missing agent guidance | planned | 0/2 | Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes. | OBL-38 [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
+| G1 · Use ontology in ordinary workflows | complete | 2/2 | Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries. | OBL-36 [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
+| G2 · Maintain and reason over ontologies | complete | 2/2 | Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts. | OBL-37 [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
+| G3 · Detect missing agent guidance | complete | 2/2 | Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes. | OBL-38 [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) |
 | R7 · Independent self-description | complete | 2/2 | Meet [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compare scoped competency answers and protect independent admission. | OBL-34 [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | Bootstrap and adoption | complete | 3/3 | Rebuild reports and inspect independent projects, decisions and status. | [FR-09](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-10](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-11](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
 | 0.4 · Reusable agent-assisted development | complete | 3/3 | Check affected inputs, protect authored work and install portable skills. | [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-13](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-14](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
@@ -101,9 +101,9 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Learn and revise ontology knowledge from evidence | verified | Propose and revise knowledge using independent evidence. | OBL-32 |
 | [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Compose independently versioned ontologies | verified | Compose versioned ontologies with explicit scoped mappings. | OBL-33 |
 | [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Validate self-description and kernel evolution independently | verified | Compare scoped competency answers and protect independent admission. | OBL-34 |
-| [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Use ontology in ordinary workflows | implemented | Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries. | OBL-36 |
-| [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Maintain and reason over ontologies | implemented | Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts. | OBL-37 |
-| [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Detect missing agent guidance | implemented | Report missing guidance for every delivered framework feature and block incomplete staged changes. | OBL-38 |
+| [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Use ontology in ordinary workflows | verified | Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries. | OBL-36 |
+| [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Maintain and reason over ontologies | verified | Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts. | OBL-37 |
+| [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) Detect missing agent guidance | verified | Report missing guidance for every delivered framework feature and block incomplete staged changes. | OBL-38 |
 
 ## Outstanding work
 
@@ -115,9 +115,6 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [OBL-17](https://github.com/habbler/SpecMake/issues/11) | Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests | open | — | [#11](https://github.com/habbler/SpecMake/issues/11) |
 | OBL-18 | Enforce traceability before committing engine changes | open | — | internal |
 | OBL-19 | Detect inactive Git enforcement and preserve existing hooks | open | — | internal |
-| OBL-36 | Use ontology in ordinary workflows | open | — | internal |
-| OBL-37 | Maintain and reason over ontologies | open | — | internal |
-| OBL-38 | Detect missing agent guidance | open | — | internal |
 
 ## Resolved work
 
@@ -152,6 +149,9 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | OBL-33 | Ontology composition | resolved | — | internal |
 | OBL-34 | Independent self-description | resolved | — | internal |
 | [OBL-35](https://github.com/habbler/SpecMake/issues/14) | Scope contract reviews to declared evidence | resolved | — | [#14](https://github.com/habbler/SpecMake/issues/14) |
+| OBL-36 | Use ontology in ordinary workflows | resolved | — | internal |
+| OBL-37 | Maintain and reason over ontologies | resolved | — | internal |
+| OBL-38 | Detect missing agent guidance | resolved | — | internal |
 
 ## Decisions needed
 
@@ -207,9 +207,9 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_history](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_independent_decision](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_invalid_isolation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_no_self_approval](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_other_candidates](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_owner_omission](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_uncommitted_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_unresolved](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) |
 | [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_ambiguity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_cli](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_identity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_imports](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_invalidation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_other_domain](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_scoped_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) [test_types](https://github.com/habbler/SpecMake/blob/main/tests/python/test_composition.py) |
 | [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_false_support](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_invalid_cli](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_inventory](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_permissions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_protected](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_reviewed_change](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) [test_untrusted_kernel](https://github.com/habbler/SpecMake/blob/main/tests/python/test_assessment.py) |
-| [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-46](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | — | [test_decisions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
-| [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-47](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | — | [test_agent_pack](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_specialists](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
-| [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-48](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | — | [test_coverage](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
+| [FR-45](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-46](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | current | [test_decisions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
+| [FR-46](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-47](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | current | [test_agent_pack](https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py) [test_specialists](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
+| [FR-47](https://github.com/habbler/SpecMake/blob/main/specifications/functional/agent-guidance.md) | [AC-48](https://github.com/habbler/SpecMake/blob/main/tests/abstract/agent-guidance.md) | passed | current | [test_coverage](https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py) |
 
 ## Delivered changes
 

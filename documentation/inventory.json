@@ -973,7 +973,7 @@
       "AC-47",
       "AC-48"
     ],
-    "digest": "1c41a2cfd92b8928c99aad64c53b66354b62be7b11dce7790a937c70bfccf1cb",
+    "digest": "efdaef63d8efbaca821a4f854fff74c5af65651f887ed9eb400ec6d70e40e1f8",
     "id": "ADR-44",
     "path": "architecture/agent-guidance.md",
     "title": "Keep operational instructions with their owners"
