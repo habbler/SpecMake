@@ -1,6 +1,6 @@
 {
   "FR-04": {
-    "inputs": "655bd1b732725d2941f6f8e4479387eb1280045c19e48f9e7bf68a2df1327ac3",
+    "inputs": "38d720bd74aed651077f06baed7d45d0810f014a6f533ea8bbb7a1d52c1d5a6d",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "82a7e0f05ec82a5da4a65cb2dcc43fc1ae0c5f2e6a5c83bb2c88af1b19956aef",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -113,7 +113,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -152,7 +152,7 @@
       "test:tests/python/test_projects.py": "b92b14b6e9c605cd17e0d95fc1c61125202de264f4acdd1984d69d1c10f2bd5e",
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -215,7 +215,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -242,14 +242,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-03 test_controlled.Controlled.test_obsolete Proposal eligibility grants no repair permission. Replacing checked inputs still expires the approved candidate."
+    "reason": "AC-03 test_controlled.Controlled.test_obsolete FM-30 classifies navigation only. Preview returned applied=false and the obsolete approval remained unusable after inputs changed."
   },
   "FR-05": {
-    "inputs": "d266ccabafc3b522626064b7c81e1249c3385478272cc2b8bb78da6edc2dc8f4",
+    "inputs": "68a15e85be5f31ba14bab3a4895dfaf21772a26d64ad2af48465d970856ceea4",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6708444b17dd29d03753e41180eb67e4e0f2bb5c8414250d42f93abc0f87e064",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -273,7 +273,7 @@
       "contract:FR-06": "3ee0ae3888fbc2bfe57873a2cb73ebea4f033c9951b71c001f5f5380f1269d0d",
       "format:semantic-review": "1",
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
       "implementation:implementations/python/ownership.py": "f24263553fb5f90ecce3fbf8e8c3af9835e37be1f0858713e0607062b61a6f4e",
       "implementation:implementations/python/revalidation.py": "333d46107d451a2999df6dfa47baffbccf1df16e4a84914d8db020d0138457d5",
@@ -357,7 +357,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -389,12 +389,12 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -457,7 +457,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -484,14 +484,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-04 test_controlled.Controlled.test_owners Independent file ownership feeds classification proposals only. Target ownership transitions still select new owners."
+    "reason": "AC-04 test_controlled.Controlled.test_owners The new FM-30 section uses the existing Pages owner. No target is added and the competing owner fixture still rejects collisions."
   },
   "FR-06": {
-    "inputs": "7f8e1908d39fae5090b6cbc904f097830bc5348b35ffad70226a5cf3a9278691",
+    "inputs": "e0d90ec8ef3f6c86b2fdc6cd7b7fbdd74eda738de9068615f1f140356e9daf95",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c910d274664be485169342b25f3dba5be7d622ee52028a83d60622bfce3efce4",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -582,7 +582,7 @@
       "implementation:implementations/python/development.py": "61623bee65217527b41b901fc87a8137d96f538e19188aa68e53a4d389853d12",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -679,7 +679,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -712,7 +712,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -724,7 +724,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -787,7 +787,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -814,14 +814,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-25 test_comparison.Comparison.test_shared_error Proposal examples cannot replace the independent comparison oracle. The shared arithmetic error remains detectable."
+    "reason": "AC-25 test_comparison.Comparison.test_shared_error The bindings input adds only FR-08 relevancy for FM-30. It neither supplies an oracle nor changes the shared-error outcome."
   },
   "FR-07": {
-    "inputs": "81dc4bf8410e088f528fbb041680fffcc98eee03cd11181c1d63a9d653f67644",
+    "inputs": "2eade35ff9b4a5e541949eb996850cf572288577d083db1dd4260c224072750d",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5be9c1e8de8eb523c92d2facd20b1b134b63b65a265d758ea04e01358d0db453",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -874,7 +874,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -971,7 +971,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1003,7 +1003,7 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
@@ -1012,7 +1012,7 @@
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1075,7 +1075,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -1102,14 +1102,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-01 test_obligations.Obligations.test_group_recovery Review history comes from committed events separately from obligation indexing. Cache recovery still reproduces the same dependency group."
+    "reason": "AC-01 test_obligations.Obligations.test_group_recovery The new navigation clause is recovered with the other indexed inputs. Branch recovery still checks obligation fingerprints and blockers."
   },
   "FR-09": {
-    "inputs": "03a8a814dd43434aac04c2e23f4af650485a85fee8712434af181fd693951fd7",
+    "inputs": "d17a2de2a93543b5e2a1056b9756bbea4c40091b6a1118e7d3a0e7bb0ad24e04",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "892c27e60397ea0c7239107527f80a5d24bb0a30e8dcadc4f51cd1cdb3165368",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -1204,7 +1204,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1238,10 +1238,10 @@
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_projects.py": "b92b14b6e9c605cd17e0d95fc1c61125202de264f4acdd1984d69d1c10f2bd5e"
     },
-    "reason": "AC-07 test_projects.Projects.test_new Only learn selects a Git revision for proposal review. Initialization and report recovery work without a review ledger."
+    "reason": "AC-07 test_projects.Projects.test_new Guide lookup reads only the selected template. A custom project without guides rendered no SpecMake links and the new workspace fixture retained its own paths."
   },
   "FR-10": {
-    "inputs": "0633f056b4d58079eb14d53236d6aa6feb2410548819fdffae73d2dfc906b2b9",
+    "inputs": "a98f491cd510b8492d21f3f144c24cac5042d4190d4d0180c199ebc653ab3702",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "afbdea881bb6987160ad1676fcff886638ec1d20fad9c5fb05b39eb3828c2f3d",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -1290,7 +1290,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -1386,7 +1386,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1418,7 +1418,7 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
@@ -1427,7 +1427,7 @@
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1490,7 +1490,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -1517,14 +1517,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-08 test_obligations.Obligations.test_publish_once The reader has no publication operation. Simulated tracker retry still produces one issue."
+    "reason": "AC-08 test_obligations.Obligations.test_publish_once FM-30 has no tracker binding or write effect. Existing publication retries still reconcile the previously published issue."
   },
   "FR-11": {
-    "inputs": "20f1dc0bf83ae7450160ecac524f4b4f809e4dc7b8985b437206b0a95a317944",
+    "inputs": "a0521188a69617942849b39298c836cc656653823a3d7afb8239cb925dad5b35",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "885b7acd112556d5c74158af031a0296df80ba409ce6f97286e4482c9303ae2c",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -1576,7 +1576,7 @@
       "implementation:implementations/python/development.py": "61623bee65217527b41b901fc87a8137d96f538e19188aa68e53a4d389853d12",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -1672,7 +1672,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1704,7 +1704,7 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -1715,10 +1715,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-09 test_development.Development.test_views R5 gains implementation metadata. Rendered and terminal milestone counts continue to reflect recorded decisions."
+    "reason": "AC-09 test_development.Development.test_views Guides link back to reference articles independently of development state. The CLI and rendered status still project the same milestone counts."
   },
   "FR-12": {
-    "inputs": "4a961622b4db2035bfb87edc6bc9277b5d85d11b418d803b84ea3000c8ddc5df",
+    "inputs": "da3f0c01dacfa862f55c33ec7583cd4e27484be779a7e49b87feadf8a17761fc",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "ef56d0b1451501dede6fb05ddd2aa9b17e399d3848e52e87a127cb5f4a0182ac",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -1820,7 +1820,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1855,7 +1855,7 @@
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1918,7 +1918,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -1945,14 +1945,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-10 test_development.ScopedReview.test_review_checklist A learning disposition cannot renew a contract review. Substituted manifest digests and generic renewal remain rejected."
+    "reason": "AC-10 test_development.ScopedReview.test_review_checklist FM-30 changes the bindings receipt through classification alone. The checklist still distinguishes modified validators from new approval."
   },
   "FR-13": {
-    "inputs": "fbc5d3cec0681dffbbbfebf5995d3cdb785ac583b4c3f4ee570cad59e0bf505b",
+    "inputs": "e8338b1662c362344195d324218c1157ec3ef195c890e5c925ee1091b7c9ba84",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "7f755489acbde38df6689e26d5a13a07b129e542790f5a8bc3b9e795c8fcf570",
       "binding:metadata/semantic.json#implementations/python/handbook.py": "762baf5519ba13cbd89b6a4f907048600a1991f63605f96ee8aece3e4c345009",
@@ -1966,7 +1966,7 @@
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:FR-13": "c26900bae8c455806cde059ece8e0f0f64b83a37e4dab9b7ab016fea5793be24",
       "format:semantic-review": "1",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
       "implementation:implementations/python/ownership.py": "f24263553fb5f90ecce3fbf8e8c3af9835e37be1f0858713e0607062b61a6f4e",
       "mapping:FR-13": "e08e5d6f9c47d4c3bd75f3d943756c5d583996b7d336410a4e08d97a9d780bf4",
@@ -2048,7 +2048,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2081,7 +2081,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2144,7 +2144,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -2171,14 +2171,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-11 test_adoption.Adoption.test_mixed The ledger is a separate authored input. The mixed-ownership fixture still preserves authored sections when regenerating managed output."
+    "reason": "AC-11 test_adoption.Adoption.test_mixed FM-30 adds a rendered fragment, not a second destination. Mixed region tests preserved all authored content outside the generated portion."
   },
   "FR-14": {
-    "inputs": "1b0a021692ead460d74d8513d35bdd40d42048ab534ef08d5ff2d0f3531a2e54",
+    "inputs": "ac46e7b8c4e0fd399ec0235334540497d59846a31787f68a1d9a5af5f6bd0a23",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8708a536536d71979b7a317f7b19a6e18adb14c4bd512e9a792c9c97f6aa50c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -2277,7 +2277,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2312,10 +2312,10 @@
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2"
     },
-    "reason": "AC-12 test_adoption.Adoption.test_agent_pack Proposal review is a separate CLI command. The existing guide installer retains its portable workflow contracts."
+    "reason": "AC-12 test_adoption.Adoption.test_agent_pack Initialization and inspection are documented separately. The managed pack still detects local edits and retains independent project guidance."
   },
   "FR-15": {
-    "inputs": "1be05da9993d59741c64f3aec2f42ad23cfa66e20abc3800d9cc3ecd9f2608f2",
+    "inputs": "69f1b09ce80ab31e0f80a95bd51d69cd762c4ea1b3a73080f5a1ad08e953a39e",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5460903945ab5deb0bb618b2a80be4545ff684460499d90419a57f0a6e3e0509",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -2420,7 +2420,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2452,14 +2452,14 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-13 test_semantic.Graph.test_profile The extension validator works on a copy of the active schema. Duplicate and invalid definitions cannot change the accepted profile."
+    "reason": "AC-13 test_semantic.Graph.test_profile The guide reads the Check to Artifact signature from the same registry. Invalid profile extensions still fail before graph publication."
   },
   "FR-16": {
-    "inputs": "18d0d3e02b805e5c87261ed6fa380f5bb7a1f031bc8088a56b485b128ec5b876",
+    "inputs": "c7244767b9de76d51ffd01b6562abf13951dc1f21db7f6afb9b4af780736b96f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "47e0f51e2b8b33b4b45a4ae17ff2064dc053e477ed3ce24ef30533fdc2ef0789",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -2528,7 +2528,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -2625,7 +2625,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2658,7 +2658,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
@@ -2668,10 +2668,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-14 test_semantic.Graph.test_roundtrip Proposed mappings are absent from accepted dependency traversal. Both prerequisite directions still match the legacy trace."
+    "reason": "AC-14 test_semantic.Graph.test_roundtrip The SUITE-01 walkthrough distinguishes assertion IDs from endpoints. The round trip retains typed edges and legacy pairs without conflation."
   },
   "FR-17": {
-    "inputs": "5a68cb9368443d27a78004f1a2dc516d58e43213c72ff05baa483f9fe68e79a3",
+    "inputs": "f3069592289fc7150b914186580da14192e86f3888c6199c62c5ba741609354e",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5ffbbbcac28b9b85aeaa50f7eaf1ce4e387767472cdda1ef58d160e1f5709d52",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -2780,7 +2780,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2812,10 +2812,10 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2878,7 +2878,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -2905,14 +2905,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-15 test_semantic.Graph.test_external The new learning declarations resolve uniquely. The quotation fixture continues to reject ambiguous relocation."
+    "reason": "AC-15 test_semantic.Graph.test_external The single FM-30 metadata entry has no region or assertion. The declaration anchor resolves uniquely and external ambiguous quotations remain blocked."
   },
   "FR-18": {
-    "inputs": "b6cb6b2f633cd0b309ddf7c1f4bd2c5569ebf212a18a2108edde331a401f4cd5",
+    "inputs": "cf4d48ba1a7d4fc692038cb029d5176e9fb05f1f344669ca2490e3c63baa9c56",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0fe3ebb3560b6582615d6bff6263ae976316317ae45ce46f6c96c300f1b9138f",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -2988,7 +2988,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -3085,7 +3085,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -3118,7 +3118,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
@@ -3129,10 +3129,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-16 test_semantic.Graph.test_queries Candidate impact invokes the existing reverse query without adding graph edges. Diamond paths and depth limits still match their expected witnesses."
+    "reason": "AC-16 test_semantic.Graph.test_queries The handbook example found profile-regression at HEAD. Scope and standing filters continue to constrain witnesses including excluded paths."
   },
   "FR-19": {
-    "inputs": "7b11353db211d01e27513f2e01ba1a80850557b54d3032301bc2fc337fc29b04",
+    "inputs": "1e72bd37375f145e576dce9bb38a7fea7fd472e781e768cd7555ffe5d84c6e9f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0479f2274d18345d572e0276387bb9d9120d33451486531cc7ea923ff469a52a",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -3230,7 +3230,7 @@
       "implementation:implementations/python/development.py": "61623bee65217527b41b901fc87a8137d96f538e19188aa68e53a4d389853d12",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -3328,7 +3328,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -3361,7 +3361,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -3373,7 +3373,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -3436,7 +3436,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -3463,14 +3463,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-17 test_queries.Queries.test_switch The temporary snapshot evaluates reads separately from the project cache. Switching selectors still replaces active witnesses."
+    "reason": "AC-17 test_queries.Queries.test_switch FM-30 adds a classified node without changing profileBinding. The branch-switch fixture still records replacement observations."
   },
   "FR-20": {
-    "inputs": "f02316686d52245ec12032c173f6b6cc970f088a99646bdd6fc0b2158c3831ba",
+    "inputs": "f43db8137d31078daaad0e6c65434642a3128710fbf648700d663d478fffcf5c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fc1457c20a6f29d51d7be739f8de2cbdb8b2ca1b2e4eb66a3b5dc47ae013a6f3",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -3571,7 +3571,7 @@
       "implementation:implementations/python/development.py": "61623bee65217527b41b901fc87a8137d96f538e19188aa68e53a4d389853d12",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -3669,7 +3669,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -3702,7 +3702,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -3714,7 +3714,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -3777,7 +3777,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -3804,14 +3804,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-18 test_incremental.Replay.test_diamond The learning reader projects a materialized revision in a temporary directory. Incremental diamond propagation still matches cold replay."
+    "reason": "AC-18 test_incremental.Replay.test_diamond FM-30 adds one handbook node and its trace. Warm and cold diamond histories still produce equivalent semantic results."
   },
   "FR-21": {
-    "inputs": "7bee89edbd90e0e73bcd2a82d4566e0748aec93307fe8c30f11a27b8b3876001",
+    "inputs": "1db909491e4415d5b98087ce4205fb0d0d835bc4e2b367c060dfd38773748e40",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "7323b947974267d6cbb1b7622544b48a770bba54a64a1e32112c2d3797c07c50",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -3884,7 +3884,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -3983,7 +3983,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4015,7 +4015,7 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
@@ -4026,10 +4026,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-19 test_semantic.Graph.test_static Ownership evidence uses existing resolved source locations. Static discovery continues to report calls without importing project code."
+    "reason": "AC-19 test_semantic.Graph.test_static Opting in to handbook.py extraction exposed render_site and unresolved dynamic calls. The static fixture retains proposed standing without importing the module."
   },
   "FR-23": {
-    "inputs": "67e7fbbeb685eff6ea1000c33faece0a0bf4d1e2d56024cab9e32c784c276b40",
+    "inputs": "76ab03dfd4b2a6d5557a1879e1724b9425ed020a71be8f5b7674a8bb4fcff9df",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c49c0b1c3b9c96bd5293373441d84880d2d5d8cc7e0afb68033de4dab4b5d2e2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4178,7 +4178,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4211,7 +4211,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
@@ -4222,7 +4222,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4285,7 +4285,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -4312,14 +4312,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-21 test_revalidation.Revalidation.test_switch Review events cannot populate validator receipts. Active read replacement still follows its selector."
+    "reason": "AC-21 test_revalidation.Revalidation.test_switch FM-30 classification refreshes bindings only. The switched-read case continues to distinguish equal results from changed support."
   },
   "FR-24": {
-    "inputs": "080603447d799a67e90072ed86b93746b6c4ae488e4e69ec45727ef284c27d4a",
+    "inputs": "7c3abb066c5a82c54ee98559c9bbeb5147f948c95f91caea3e9b4a6324baa746",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "adf8f4e1e70ef4700d846a63d6c0c44526c0532cc7283942403fcc406ec67cd2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4388,7 +4388,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/development.py": "61623bee65217527b41b901fc87a8137d96f538e19188aa68e53a4d389853d12",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -4481,7 +4481,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4514,7 +4514,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -4526,7 +4526,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4589,7 +4589,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -4616,14 +4616,14 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-22 test_controlled.Controlled.test_obsolete Approval of a proposal does not write a repair. Changed inputs still invalidate an obsolete repair preview."
+    "reason": "AC-22 test_controlled.Controlled.test_obsolete The added FR-08 classification supplies no repair authority. The preview left code and configuration untouched and a stale plan was rejected."
   },
   "FR-25": {
-    "inputs": "6382ffea78fed5210b11a220797cd3546ed10d2fbd74eb302dc481993f220f10",
+    "inputs": "30c9735ecde209c37c3f2178cac4b01c534c1a03521a5ff74f775ef954ec532b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "ddf33e28e0317aa7808cec427212b0efd76e1065e5a94cc38d4a9acb8b4e4db7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -4726,7 +4726,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -4825,7 +4825,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4858,7 +4858,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -4872,10 +4872,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses The separate learn command uses local evidence and never enters the exploration cache. Bounded exploration still preserves source state."
+    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses The guide asks for revision, scope and exclusions. Bounded witness queries retain their limits and read-only workflow."
   },
   "FR-26": {
-    "inputs": "bc7cc93424c9d91f783d20a1466df75124a4bda8c31cf5347a1b94bf629bf4ff",
+    "inputs": "5e5c2b79d52e904d57a35958dbff8f07b4f9f9291995c3da5685e986bebb6705",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5547b912236a507b2d582fbaa486181ab9590ae7ae61bc67f2a99bffa84d7809",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4960,7 +4960,7 @@
       "contract:INV-11": "f6b83889ed9a10f582a0af60b2b445d837667e77f8555f3cef8abfec14af2b50",
       "contract:INV-13": "347e047b815281d7f129d664ec78e0d04fbd811165795bb421e76933871bfcbd",
       "contract:RULE-01": "021d1756c314efe2261895dcdfb9ec8adf1f75cb617858b5c2e16cd56f402d43",
-      "contract:RULE-04": "f3af26fa1f5bcd4f7cfb74a278a04d0fb18b0bb82e293e765d978cb1661ef3d4",
+      "contract:RULE-04": "2b1981a2cccfcec23754755a9bb68ffec96d2e261b727c28a983794465dd6ca1",
       "contract:UC-01": "d75d197172ce14552b19fc0f11d63183871c6a44f04edbc5fcc44a1b947d8019",
       "contract:UC-05": "6bdd14809be5392c9587fcc8adfd46fe0995b45ac6c0249571ed6e04a157757d",
       "contract:UC-06": "2c27eab6e4cc6ee5854b54d1ed5d381537f56c2694bb15e39b783ab370cffc3b",
@@ -4976,7 +4976,7 @@
       "implementation:implementations/python/development.py": "61623bee65217527b41b901fc87a8137d96f538e19188aa68e53a4d389853d12",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -5074,7 +5074,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -5107,7 +5107,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -5120,7 +5120,7 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "a872aeffa9ade58b6eb2549f2d0114a150baf7f337b65ec96d703a4c09fc7d2e",
+      "validator:bindings": "e3ddac69454c91a6f100166c89fd7162743a9b7eb5eb56f4b0257dcb78c9b7a9",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5183,7 +5183,7 @@
       "validator:bindings:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:bindings:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:bindings:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:bindings:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:bindings:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:bindings:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -5210,10 +5210,10 @@
       "validator:bindings:implementations/python/verification.py": "569f0b8f62e55f5b97a86ec5b49de15183e5292e79580b2c156cc6eb362c6d4f",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:bindings:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "validator:core": "bab940721ecbd49a14f62f673ae35e76c05908e11fc77adf8f1913b02b4b9745",
+      "validator:core": "c349ea3914c5f3c1adacff95aeb07d8f4ed0d70a3e660e468ccdeb368bb93ee1",
       "validator:core:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:core:AC-21": "96a3575c8b32aa094041f29c21606fa9890abac5831c0d96a64e2d2bee064681",
       "validator:core:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5276,7 +5276,7 @@
       "validator:core:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "validator:core:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "validator:core:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "validator:core:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "validator:core:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "validator:core:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "validator:core:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:core:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -5304,14 +5304,14 @@
       "validator:core:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:core:metadata/core.json": "cf96ec0636d21dd4be0fc98b1c2b689aa67c80941d0d212dd3d1e7ea02365eb2",
       "validator:core:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:core:metadata/semantic.json": "cad42dd209b1b743a5faab1797d463f492c882713af111d184d5cdead65671b5",
+      "validator:core:metadata/semantic.json": "f5c9aa054c60fe8a701781753e016de1cb43a159eadacfdee87ab0b66a23d28c",
       "validator:core:tools/core_adapter.py": "3a3c487eac41c410234f4955f30361ddfe4edbb07599d904c66f142a7ff98c73",
       "validator:core:tools/core_contract.py": "63c1345a00bf22eda7efd1a271ca1bb5abdd73baa0afbea59c38b57045d40d19"
     },
-    "reason": "AC-26 test_selfhost.SelfHosting.test_drill Core and bindings reran on the reader, CLI and semantic links. The independent self-hosting drill still detects stale approval and restores the valid candidate."
+    "reason": "AC-26 test_selfhost.SelfHosting.test_drill FM-30 connects AC-06 to FR-08 without adding executable bindings. Audit and core comparison passed, direct coverage links still match discovery and the stale approval drill remains isolated."
   },
   "FR-30": {
-    "inputs": "355f27627214afc0879b3130612f9e3a99b806ba3489cd8b097fcc358677d11f",
+    "inputs": "a42cbbe5be79e6d3b5e4c33d4d33e49952897695e3345e4477477b985d38210b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "cd34b761135adb021e8982689b0307fc81a0434d9ea21bbb55bed32deac675d6",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -5417,7 +5417,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -5517,7 +5517,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -5550,7 +5550,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -5565,10 +5565,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings Classification proposals use the same lattice without modifying selectors. The union fixture still preserves feasible pairs."
+    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings The guide uses the existing context-compilation fixture. The union case preserved feasible pairs and the new Pages scope had no unclassified clauses."
   },
   "FR-31": {
-    "inputs": "2cf6af0bf578073974b2e04781de3933813523801472b081b5132d6319fdb1b9",
+    "inputs": "fafa245d6f2026ef58db8b3c67a85519f7e2997897c5c1db1fe33e8ab98d8bf0",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "94750abf6ac1330945c1dd90213383fba74d2f958799c3f5b2114f2c3e4218ad",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -5671,7 +5671,7 @@
       "contract:ONT-01": "c8f70a7c48bc8f99adce4926bbfcf38e2d407b6a7c867c2c79beaffcdce11c4b",
       "contract:ONT-02": "ee5c685f25d6195b96e02297ca2dec31677493cc981c51d9859e72f8d5c3a033",
       "contract:ONT-03": "1837654a5a105c546ec058b6976681e0c4088e1b26b57d7c0dceffc1352cfeef",
-      "contract:RULE-04": "f3af26fa1f5bcd4f7cfb74a278a04d0fb18b0bb82e293e765d978cb1661ef3d4",
+      "contract:RULE-04": "2b1981a2cccfcec23754755a9bb68ffec96d2e261b727c28a983794465dd6ca1",
       "contract:UC-01": "d75d197172ce14552b19fc0f11d63183871c6a44f04edbc5fcc44a1b947d8019",
       "contract:UC-02": "0578629045c01fcb61473db09013162794c1d4aa5c74ecdc4fa25d449680759a",
       "contract:UC-03": "b56903f26a6d7e482ca5801797a7e983e6f39f2efbd592c6ce6a9510ea2f10cf",
@@ -5698,7 +5698,7 @@
       "implementation:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -5800,7 +5800,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -5833,7 +5833,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -5850,10 +5850,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback The new proposal command never supplies selection authority. Proposed and foreign-target links still force conservative fallback."
+    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback RULE-04 adds navigation only. Coverage publication still matches discovery. FR-38 preview selected linked cases while the broader Pages scope triggered fallback on missing links."
   },
   "FR-32": {
-    "inputs": "9ba79f20645fed7911335568ede1134a15d0a66db1655e06812aa94d196b571a",
+    "inputs": "1be03589adb7d002203675f6e0a607d03e86e985bae076daf3c96f80e9c312d7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8de58a6571e5ab02cc3cc531c3557b4721928a24d199cc5e214223026da993bf",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -5982,7 +5982,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -6085,7 +6085,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -6118,7 +6118,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -6136,10 +6136,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage ADR-41 has FR-42 classification and both new files have owners. Independent inventory and generated system views still match."
+    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage The handbook uses existing classified RULE-04 and AC-06. The model coverage fixture still detects missing classifications and both views use the same context inventory."
   },
   "FR-33": {
-    "inputs": "57d96e66c0900dd808eb34031ba3c33ec582ec3ffc1f3a490e3f47473a3dfbd3",
+    "inputs": "37326dbf61ff3ec94f2db50a9281c99f7e38e756883924e720da9c72e9788214",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "919e1aae20485901216b506bc4658bd8b238a048fe4f2eceb2589036adb8c0d1",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -6251,7 +6251,7 @@
       "contract:ONT-01": "c8f70a7c48bc8f99adce4926bbfcf38e2d407b6a7c867c2c79beaffcdce11c4b",
       "contract:ONT-02": "ee5c685f25d6195b96e02297ca2dec31677493cc981c51d9859e72f8d5c3a033",
       "contract:ONT-03": "1837654a5a105c546ec058b6976681e0c4088e1b26b57d7c0dceffc1352cfeef",
-      "contract:RULE-04": "f3af26fa1f5bcd4f7cfb74a278a04d0fb18b0bb82e293e765d978cb1661ef3d4",
+      "contract:RULE-04": "2b1981a2cccfcec23754755a9bb68ffec96d2e261b727c28a983794465dd6ca1",
       "contract:UC-01": "d75d197172ce14552b19fc0f11d63183871c6a44f04edbc5fcc44a1b947d8019",
       "contract:UC-02": "0578629045c01fcb61473db09013162794c1d4aa5c74ecdc4fa25d449680759a",
       "contract:UC-03": "b56903f26a6d7e482ca5801797a7e983e6f39f2efbd592c6ce6a9510ea2f10cf",
@@ -6279,7 +6279,7 @@
       "implementation:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -6382,7 +6382,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -6415,7 +6415,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -6433,10 +6433,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts The new user guide is separate from the installed procedures. Installed relevance contracts and instructions retain parity."
+    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts The public guide pairs relevance and focused selection for one input. Installed workflows still carry scope and omit framework identities. AC-32 fallback remained intact after the handbook rule change."
   },
   "FR-34": {
-    "inputs": "51bd97e85cee0f77722cac05391c599b316afe8f1e073996fecd8555e3545f73",
+    "inputs": "e2ecc2a0f3b9decf4cc54a571fa383d026f2afd801df609645366d209de337b5",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "eb0647967768e0cfd79c63931c2d1c39d3d07c591446987502dc8be1b3b3e093",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -6591,7 +6591,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -6695,7 +6695,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -6728,7 +6728,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_change_gate.py": "8bb69971f89cb165b56afc3dab37c391fe035d90cf9e50f6c22fb615c9999527",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
@@ -6748,10 +6748,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance A proposed missing classification cannot satisfy staged admission. A deleted staged classification still fails the original check."
+    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance The guide documents staged classification checks. The staged fixture still rejects missing classifications independently of Python changes."
   },
   "FR-35": {
-    "inputs": "47e8d912a2213197b0b74de9622c4e63c4ee3eaa0721bd293ed2a313d73ad69e",
+    "inputs": "70b0b7e3e0cdcddd950666c5a34ec327b39377747fb67d58521ce16d7102f2e9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "bb5793817968714822040715ef492d7b0691dc52d737030428fbd20b7fd998d4",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -6884,7 +6884,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -6987,7 +6987,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7020,7 +7020,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -7039,10 +7039,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions The owner map adds the Audit reader and tests. The audit still detects intentionally removed ownership independently of proposal generation."
+    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions The ownership audit covered 65 files and the handbook change added no module. The omission fixture still flags missing labels from independent evidence."
   },
   "FR-36": {
-    "inputs": "0e5ed61a9f14f50fa2f807dbaccb0059ff485ad45d77baebad8a45f3f0550efc",
+    "inputs": "264e98da08f06207fa06dba1fc7cd6f35416029d893c661036339e5cc9dbe9e0",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "65a99969a6d46e631929f00b6111d02cebab0a410b4f87f5a56f61d52a95d549",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -7178,7 +7178,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -7281,7 +7281,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7314,7 +7314,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -7333,10 +7333,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness Reviewed nine shared CLI witnesses. The CLI supplies the revision and path, while Audit compares evidence. Reordering unchanged evidence preserves a relevance decision."
+    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness Guide text explains intentional exclusions without editing decisions. Disposition freshness still depends on the exact witness fingerprint."
   },
   "FR-37": {
-    "inputs": "dad95f7d3a054fffdeb95d5f7a5e648d3c8c84343e953a735a45d088c415d08c",
+    "inputs": "a4a6a8b4882765e381674f5f75426fef9d60d473dd1b3df49d736a9b2d5f3aa7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a78d0acdc8b9362e53228ef425cd6a363d1c6857622bfaff24f50768ae7a53f9",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -7499,7 +7499,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/hook_activation.py": "a48808a391987673619302a1aadadd11cd057ead707d679294666ead442080b9",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
@@ -7603,7 +7603,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7636,7 +7636,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_change_gate.py": "8bb69971f89cb165b56afc3dab37c391fe035d90cf9e50f6c22fb615c9999527",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
@@ -7657,10 +7657,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-38 test_relevance_review.Review.test_incremental_review The new CLI exclusion is explicit. Both staged and explicit-base fixtures still reject new unreviewed exclusions."
+    "reason": "AC-38 test_relevance_review.Review.test_incremental_review The Pages example uses an explicit Git base. The incremental fixture still compares the staged tree with its trusted base and flags new unresolved findings."
   },
   "FR-38": {
-    "inputs": "6b726c3955ab23b1b2b3e44b3722c174c373d4f82914f3742c7056f578abcbe7",
+    "inputs": "fe691f2eda9e92ef81be7e6d45b0f8b69cd5eddcb827ea2bde2abc0daa825ed0",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fd8e7c9d558f9c253de6e06fc2fd00dc44faceabe6c074ceb7a2c7d2b1ee2868",
       "binding:metadata/semantic.json#implementations/python/brief.py": "8d98e771139b87a4a8b4e1f25836dcb796694ba273173ab568861c42634d1e6c",
@@ -7733,7 +7733,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -7830,7 +7830,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7862,7 +7862,7 @@
       "shared:tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
@@ -7874,10 +7874,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses Candidate schema checks run on an isolated copy. The signature fixture still preserves the unrelated implements claim."
+    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses The guide reproduced the verifies source witness to Check and the FR-38 instance link to Requirement. The active schema fixture still invalidates dependent claims on endpoint edits."
   },
   "FR-39": {
-    "inputs": "76928933cdcd6c61d014c5cf4b660284ba283137c5fe1f887f0e6105cb39ab47",
+    "inputs": "616d32934d78438806fcebb3f76f64d3c0b93cf6fc50c3d0139f8b87d1cee9ac",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a5a53d5446a7e8b6b75cdb163d551f9f2e8c446234c14aee610cabe0af5371f5",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -7999,7 +7999,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -8102,7 +8102,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8135,7 +8135,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -8154,10 +8154,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection Ownership proposals consume the lattice without changing graph participants or applicability. Protocol and payload labels remain unverified."
+    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection The documented Ledger to FM-01 query recovered the declared context path. Model projection keeps feasibility and directed interfaces intact."
   },
   "FR-40": {
-    "inputs": "aacd530139f1b3b3747e7f562aa2ca8bbe8141502a486fb1ff778aebd1ae6d93",
+    "inputs": "65d51993aeea880b667b2e818591e079ec77db29edfd8422d9909139d53ad900",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a3411d6ef5f85565b8d796cd2c0e51c7d23a78fafdd62ca16a67b09f2dedc8fb",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -8283,7 +8283,7 @@
       "implementation:implementations/python/focused.py": "f699495d5efe24f3a29274b55e8ba789106f5f0ce2c8a04e1f7a5f75bff73356",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -8386,7 +8386,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8419,7 +8419,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_capabilities.py": "3b4c9f96afc1380d117f20cc347c16e49238b60f214ba6391fd1076ab64d0ca2",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
@@ -8439,10 +8439,10 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary The new Python module updates the conservative operation version. Capability proposals have no binding, and the read-only budget still blocks test execution."
+    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary The embedded request returned compile, select and names with authorized false. Removing path reported an unbound ChangeFile. The read budget still excludes execution."
   },
   "FR-41": {
-    "inputs": "b68da2c863005d4545bd622a209cedd423a2260c83113361bf015042790a4822",
+    "inputs": "715b8c6858ac614aab069a2034bf815ea02eb7b29166b99103c1c1af79c3e2b1",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "12afd4a16155c1c917a7f388df6dc6b5a9745646846471eced5f64c9d98f4130",
       "binding:metadata/semantic.json#implementations/python/brief.py": "8d98e771139b87a4a8b4e1f25836dcb796694ba273173ab568861c42634d1e6c",
@@ -8531,7 +8531,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -8628,7 +8628,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8661,7 +8661,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -8676,10 +8676,10 @@
       "test:tests/python/test_rules.py": "3d305f84e3cbf624417d05dbf66203da76e2a20aef564ea628e21ce1cbb183af",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-42 test_rules.Rules.test_completeness Constraint proposals call the cold evaluator without dispatch. Incomplete negative premises remain unknown and a derived dependency cannot skip the balance check."
+    "reason": "AC-42 test_rules.Rules.test_completeness The embedded billing example yielded unknown, violation and clear-in-scope as completeness and the implementation fact changed. The rule evaluator and its witnesses are unchanged."
   },
   "FR-42": {
-    "inputs": "beee701aa10fcd21ea3ea0c47ed33014ccb69d101e8e9de93573cdef394b59ee",
+    "inputs": "18be2bc6b1d6999c0d3fe9f0cc365e51870a663e7df739edd28e21d6021e07e8",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "294c3f5321b6b1b4bb015cb5ae74370a2e3720982f9d90dae708e933b5b414c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -8808,7 +8808,7 @@
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "0149dfe5fe46d957dee370901bf948a3d9c6afdc980e0feb1204bc66fa89a175",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
-      "implementation:implementations/python/handbook.py": "029f4724e30ae334c28d5a6dd68515d41713115d92bb31f3cd35d5e9144aec98",
+      "implementation:implementations/python/handbook.py": "c05160ef7726dea1a622c1d8d00161d6e478d2e06ded7815a2fbb0f8d1b59beb",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
@@ -8911,7 +8911,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "b870c91e27b4a5dc47cc4eb4aa07e307eab21611a19bcf047b681a99bf17297b",
+      "shared:implementations/python/handbook.html": "536f1664909cb1101232793007a25ff14bbd1d051d9296ee1cfd9cebb0720dc7",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8944,7 +8944,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
-      "test:tests/python/test_bootstrap.py": "502573acc1759ef87dcc722650021c50382b478d424727aedd397ff266a501a5",
+      "test:tests/python/test_bootstrap.py": "45f29b783bac93b518c7a730b0940eba77c4888b40be88d9f325787acd609d06",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_development.py": "d8023d50c29138b213a586a1485b5237a12222fc75df0b5a58a43f8849fba12c",
@@ -8966,6 +8966,6 @@
       "test:tests/python/test_selfhost.py": "09eaf49b5dbf7a220be5a248fa10f09126e80e2d6c1a726aba02337622714fa2",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-43 test_learning.Learning.test_independent_decision caught a deliberately removed basis comparison. The previous CLI lacked learn. Independent billing replay separated shared-test contexts from record, preserved duplicates and rejection, and reopened review after five changes and three witness losses without writing. All eight linked checks and 209 suite tests passed."
+    "reason": "AC-43 test_learning.Learning.test_independent_decision The Currency observation from the rendered guide was valid and unapplied. Independent review still reopens when supporting evidence changes."
   }
 }

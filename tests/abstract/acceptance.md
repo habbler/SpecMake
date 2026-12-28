@@ -22,7 +22,7 @@ With a clean checkout, check both generated reports without changing Git. A body
 
 ## AC-06 Public handbook
 
-Render the handbook twice from the same checkout and compare bytes. Verify all IDs have unique destinations and every internal link resolves. Edit a clause body and check the new text is visible and HTML escaped. Change only the worked example and expect the page and receipt to change. Reject a Pages destination outside docs/index.html. Confirm that a local preview works offline.
+Render the handbook twice from the same checkout and compare bytes. Verify all IDs have unique destinations and every internal link resolves. Edit a clause body and check the new text is visible and HTML escaped. Change only the worked example and expect the page and receipt to change. Reject a Pages destination outside docs/index.html. Confirm that a local preview works offline. Follow every working requirement to its own example. Check partial implementations for limits and ensure proposed work and projects without guides receive no invented links.
 
 ## AC-07 Independent projects
 

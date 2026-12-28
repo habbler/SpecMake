@@ -85,6 +85,14 @@ def render_site(
     if not isinstance(repo, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("invalid Pages repository")
     url = "https://github.com/" + repo
+    if template_path is None:
+        source = Path(__file__).with_name("handbook.html")
+        if example_path is None:
+            example_path = "examples/posting/README.md"
+    else:
+        source = local(root, template_path)
+    template = Template(source.read_text("utf8"))
+    guides = set(re.findall(r'<section id="use-(FR-[0-9]+)">', template.template))
     groups, users = defaultdict(list), defaultdict(list)
     for row in rows:
         groups[row["id"].split("-")[0]].append(row)
@@ -103,19 +111,14 @@ def render_site(
             articles.append(f'<article id="{key}"><a class="source" href="{src}">Source ↗</a>'
                             f'<a class="id" href="#{key}">{key}</a><h3>{escape(row["title"])}</h3>')
             articles.extend(body(row, texts[key]))
+            if key in guides:
+                articles.append(f'<a class="usage" href="#use-{key}">How to use {key} →</a>')
             for caption, ids in (("Depends on", row["depends"]), ("Used by", users[key])):
                 if ids:
                     links = " ".join(f'<a href="#{k}">{k}</a>' for k in ids)
                     articles.append(f'<div class="links">{caption} {links}</div>')
             articles.append("</article>")
         articles.append("</section>")
-    if template_path is None:
-        source = Path(__file__).with_name("handbook.html")
-        if example_path is None:
-            example_path = "examples/posting/README.md"
-    else:
-        source = local(root, template_path)
-    template = Template(source.read_text("utf8"))
     example = ""
     if example_path is not None:
         example = local(root, example_path).read_text("utf8")
