@@ -1,0 +1,25 @@
+{
+  "title": "Require measurable mutation testing with project-supplied mutators and traceable evidence",
+  "kind": "development",
+  "question": "Can projects independently measure and require mutation evidence for applicable code and non-code changes?",
+  "cases": {
+    "mutation-protocol": "Demonstrate independent control, adequacy, outcomes and staged freshness.",
+    "mutation-adoption": "Measure the framework and consumer campaigns and establish compulsory policy."
+  },
+  "links": {
+    "requirement": [
+      "FR-57"
+    ],
+    "contract": [
+      "FM-47"
+    ],
+    "acceptance": [
+      "AC-58"
+    ]
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false
+}

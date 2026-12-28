@@ -119,6 +119,11 @@ def run(root: Path, repo: Path, revision: str) -> int:
         changes = subjects(base, root)
         errors = violations(base, root, changes) if changes else []
         errors.extend(guidance.violations(root))
+        if __package__:
+            from . import mutation
+        else:
+            import mutation
+        errors.extend(mutation.violations(root, base))
         try:
             errors.extend(relevance_gate.violations(root, specmake.index, base, framework=True))
         except (ValueError, KeyError, OSError) as exc:

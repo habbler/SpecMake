@@ -387,6 +387,10 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Rejected alternatives: building per-language comment-stripping lexers in Phase 1 hides stale or contradicted specification comments from tools and agents; requiring Python <code>unittest</code> wrappers in non-Python repositories adds artificial host friction just to unlock FM-29 scoped contract reviews. Defer optional ADR-11 span/signature/call extractors to future work while requiring them to preserve verbatim comment-inclusive content digests.</p>
 <div class="links">Depends on <a href="ac.html#AC-01">AC-01</a> <a href="ac.html#AC-07">AC-07</a> <a href="ac.html#AC-10">AC-10</a> <a href="ac.html#AC-12">AC-12</a> <a href="ac.html#AC-32">AC-32</a> <a href="ac.html#AC-37">AC-37</a> <a href="fm.html#FM-45">FM-45</a> <a href="fm.html#FM-46">FM-46</a> <a href="fr.html#FR-01">FR-01</a> <a href="fr.html#FR-09">FR-09</a> <a href="fr.html#FR-12">FR-12</a> <a href="fr.html#FR-14">FR-14</a> <a href="fr.html#FR-31">FR-31</a> <a href="fr.html#FR-35">FR-35</a> <a href="fr.html#FR-36">FR-36</a></div>
 </article>
+<article id="ADR-47"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/mutation.md">Source ↗</a><a class="id" href="#ADR-47">ADR-47</a><h3>Keep mutation definitions independent of evaluation</h3>
+<p>Use a JSON case protocol with a literal-substitution adapter and a separate evaluator. A full input snapshot digest is a conservative fallback until independently checked selection can narrow receipt dependencies. Explicit case identities prevent a plugin from gaining admission by emitting fewer easy faults. A common controller can evaluate non-code mutations without injecting permanent production hooks. Native mutation switching and AST adapters can extend the protocol after the isolation and adequacy contract is demonstrated.</p>
+<div class="links">Depends on <a href="ac.html#AC-58">AC-58</a> <a href="fm.html#FM-47">FM-47</a></div>
+</article>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="arch.html">← Architecture</a><a href="rule.html">Rules and evidence →</a></nav>
 </div>

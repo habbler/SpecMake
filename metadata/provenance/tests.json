@@ -1,5 +1,5 @@
 {
-  "inputs": "5646810882947f1e3ec32a07f2e69964ecd4d6287ae853926194e01eee2b428c",
+  "inputs": "b2be8e5b8d1a163aabf4dbb28261619a9a9d71d8c0880b5d1bc62e01f3f54fab",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -125,6 +125,11 @@
     "test_learning.Learning.test_owner_omission",
     "test_learning.Learning.test_uncommitted_review",
     "test_learning.Learning.test_unresolved",
+    "test_mutation.Mutation.test_boundary_and_freshness",
+    "test_mutation.Mutation.test_compiled_target",
+    "test_mutation.Mutation.test_noop_and_ambiguous",
+    "test_mutation.Mutation.test_omission_and_unrelated_failure",
+    "test_mutation.Mutation.test_staged_campaign",
     "test_obligations.Obligations.test_blockers",
     "test_obligations.Obligations.test_duplicate_case",
     "test_obligations.Obligations.test_group_recovery",

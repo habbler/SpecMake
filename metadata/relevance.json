@@ -1,5 +1,6 @@
 {
   "requirement": {
+    "FR-57": null,
     "FR-48": null,
     "FR-49": null,
     "FR-50": null,
@@ -109,6 +110,12 @@
     "Commit": "Review"
   },
   "contexts": {
+    "work-57-runner": {"requirement":"FR-57","component":"Runner","process":"Execute"},
+    "work-57-validators": {"requirement":"FR-57","component":"Validators","process":"Verify"},
+    "work-57-workspace": {"requirement":"FR-57","component":"Workspace","process":"Configure"},
+    "work-57-admission": {"requirement":"FR-57","component":"Admission","process":"Commit"},
+    "work-57-hooks": {"requirement":"FR-57","component":"Hooks","process":"Commit"},
+    "work-57-audit": {"requirement":"FR-57","component":"Audit","process":"Assess"},
     "work-38-vocabulary": {"requirement":"FR-38","component":"Vocabulary","process":"Discover"},
     "work-38-graph": {"requirement":"FR-38","component":"Graph","process":"Link"},
     "work-38-queries": {"requirement":"FR-38","component":"Queries","process":"Explore"},

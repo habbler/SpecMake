@@ -1,0 +1,5 @@
+# Mutation testing
+
+## FR-57 Measure and require project mutation evidence
+
+Projects must be able to register language-neutral mutators and independently reviewed fault cases for code and non-code artifacts. Select applicable cases from changed paths and stable subject IDs, falling back to the full campaign when coverage is uncertain. Require a passing control, isolated mutations, exact expected observations and distinct dynamic, static, formal, propagation and preservation outcomes. Missing, stale, inadequate or inconclusive evidence must block admission for applicable changes. Preserve original artifacts and frozen expectations. Report required, emitted and executed cases, missed detections, per-kind coverage and dynamic score with an unavailable empty denominator. Enable staged and CI verification without executing plugins during ordinary reports. Establish framework-wide policy and cadence from measured campaigns, including the existing fault catalogue and independent non-code examples.

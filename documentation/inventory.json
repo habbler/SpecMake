@@ -580,6 +580,15 @@
   },
   {
     "depends": [
+      "FM-47"
+    ],
+    "digest": "f80abb1709102acd99aff970de5e421075d20fb618a363b495cae028dd49aa37",
+    "id": "AC-58",
+    "path": "tests/abstract/mutation.md",
+    "title": "Distinguish mutation adequacy and detection"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1108,6 +1117,16 @@
     "id": "ADR-46",
     "path": "architecture/decisions/authority.md",
     "title": "First-party multi-language and custom-format adoption with comment-preserving region digests"
+  },
+  {
+    "depends": [
+      "AC-58",
+      "FM-47"
+    ],
+    "digest": "4d3de720e6be7b01a1c16e9e04c07f19fa0ad030853b591fc78210e305c90391",
+    "id": "ADR-47",
+    "path": "architecture/decisions/mutation.md",
+    "title": "Keep mutation definitions independent of evaluation"
   },
   {
     "depends": [
@@ -1916,6 +1935,15 @@
   },
   {
     "depends": [
+      "FR-57"
+    ],
+    "digest": "b9bea55e70abb87eda9b9666a4670f12e97e8f9e3f9f8d9f3d94b0234e17063e",
+    "id": "FM-47",
+    "path": "specifications/formal/mutation.md",
+    "title": "Evaluate independent mutation cases"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -2567,6 +2595,15 @@
   },
   {
     "depends": [
+      "BR-04"
+    ],
+    "digest": "0b98655ad9526f540bf96281ec4c3602e8bcd0193d4fd2a12a6d8874ee86ff33",
+    "id": "FR-57",
+    "path": "specifications/functional/mutation.md",
+    "title": "Measure and require project mutation evidence"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -2976,7 +3013,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
+    "digest": "bd0d5a1f8eea7515979060ecfdad75f2172d06aab305db37746d191250e52bac",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"
@@ -3229,9 +3266,10 @@
       "FR-33",
       "FR-40",
       "FR-45",
+      "FR-57",
       "RULE-03"
     ],
-    "digest": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+    "digest": "8bd347729c737bba9287bacadeef8e702740d3b235b610f8b31daf630e4ae328",
     "id": "SK-05",
     "path": ".agents/skills/implement/contract.json",
     "title": "implement contract"

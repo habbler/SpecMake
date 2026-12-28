@@ -141,6 +141,7 @@ specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kin
 <a href="#use-FR-45">FR-45 · Use the ontology in development</a>
 <a href="#use-FR-46">FR-46 · Choose an ontology procedure</a>
 <a href="#use-FR-47">FR-47 · Detect missing instructions</a>
+<a href="#use-FR-57">FR-57 · Measure mutation evidence</a>
 <a href="#use-FR-44">FR-44 · Challenge SpecMake’s self-description</a>
 </details>
 <details><summary>Project and reports</summary>
@@ -321,6 +322,13 @@ specmake agents check</pre>
 <h3>Detect missing instructions</h3>
 <p>At the framework root check delivered requirements. For each gap update the owning contract’s requires and guidance fields and add a matching operation under Feature guidance. Check the installed wording separately.</p>
 <pre>specmake agents coverage</pre>
+</section>
+<section id="use-FR-57">
+<small><a href="#FR-57">FR-57</a> · Partial</small>
+<h3>Measure mutation evidence</h3>
+<p>Configure independently required cases and a JSON mutator. Stage the reviewed inputs, run the campaign, inspect its exact observations and stage the evidence. Framework-wide policy calibration is pending.</p>
+<pre>specmake mutation run
+specmake hooks run</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="#FR-01">FR-01</a> · Partial</small>

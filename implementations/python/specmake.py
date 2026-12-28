@@ -311,6 +311,10 @@ def main() -> int:
     hooks.add_argument("--base", help="trusted comparison commit for hooks run")
     hooks.add_argument("operation", choices=["install", "status", "register", "run"])
     commands.add_parser("init").add_argument("--existing", action="store_true")
+    mutation_cmd = commands.add_parser("mutation", help="execute a trusted staged mutation campaign")
+    mutation_cmd.add_argument("operation", choices=["run"])
+    mutation_cmd.add_argument("--base", help="comparison commit (default HEAD)")
+    mutation_cmd.add_argument("--full", action="store_true", help="run all required cases")
     compare = commands.add_parser("compare", help="run a trusted comparison without updating receipts")
     compare.add_argument("validator")
     compare.add_argument("--replay", metavar="FIXTURE")
@@ -495,6 +499,12 @@ def main() -> int:
             else:
                 semantic.run(root, index, args)
             return 0
+        if args.command == "mutation":
+            if __package__:
+                from . import mutation
+            else:
+                import mutation
+            return mutation.run(root, args.base, args.full)
         if args.command == "hooks":
             project.config(root)
             if args.operation == "run":

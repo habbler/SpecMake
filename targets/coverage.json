@@ -72,6 +72,8 @@
     "tests/python/test_rules.py",
     "tests/python/test_selfhost.py",
     "tests/python/test_semantic.py",
-    "tests/python/test_workflows.py"
+    "tests/python/test_workflows.py",
+    "implementations/python/mutation.py",
+    "tests/python/test_mutation.py"
   ]
 }

@@ -1,16 +1,16 @@
 # SpecMake development status
 
-56 requirements · 2 implemented, 6 in progress, 9 proposed, 39 verified
+57 requirements · 2 implemented, 7 in progress, 9 proposed, 39 verified
 
-7 open · 8 blocked · 0 stale · 34 resolved obligations
+8 open · 8 blocked · 0 stale · 34 resolved obligations
 
-Test record passed · 241 passing tests on current inputs
+Test record passed · 246 passing tests on current inputs
 
 Validator bindings · passed
 
 Validator core · passed
 
-47 of 56 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+48 of 57 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -122,6 +122,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-54](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Counterexample-guided implementation generation | proposed | Replay independent witnesses and bound isolated repair attempts. | OBL-45 |
 | [FR-55](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Target-language generation and semantic preservation | proposed | Preserve observable results, failures and effects in a declared target subset. | OBL-46 |
 | [FR-56](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Incremental regeneration preserving existing valid implementations | proposed | Revalidate affected work, protect valid source and converge to an empty patch. | OBL-47 |
+| [FR-57](https://github.com/habbler/SpecMake/blob/main/specifications/functional/mutation.md) Measure and require project mutation evidence | in progress | Project-owned mutation protocol, evidence and admission. Framework adoption and calibration remain open. | [OBL-50](https://github.com/habbler/SpecMake/issues/32) |
 
 ## Outstanding work
 
@@ -142,6 +143,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | OBL-45 | Counterexample-guided implementation generation | blocked | OBL-44 | internal |
 | OBL-46 | Target-language generation and semantic preservation | blocked | OBL-41 OBL-42 OBL-43 | internal |
 | OBL-47 | Incremental regeneration preserving existing valid implementations | blocked | OBL-45 OBL-46 | internal |
+| [OBL-50](https://github.com/habbler/SpecMake/issues/32) | Require measurable mutation testing with project-supplied mutators and traceable evidence | open | — | [#32](https://github.com/habbler/SpecMake/issues/32) |
 
 ## Resolved work
 
@@ -248,6 +250,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-54](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-55](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
 | [FR-55](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-56](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
 | [FR-56](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-57](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
+| [FR-57](https://github.com/habbler/SpecMake/blob/main/specifications/functional/mutation.md) | [AC-58](https://github.com/habbler/SpecMake/blob/main/tests/abstract/mutation.md) | passed | — | [test_boundary_and_freshness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_compiled_target](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_noop_and_ambiguous](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_omission_and_unrelated_failure](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_staged_campaign](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) |
 
 ## Delivered changes
 
