@@ -14,6 +14,21 @@
     "reason": "Stable artifact identity supports reflective knowledge; ordinary artifact lookup need not model its own ontology.",
     "state": "intentional"
   },
+  "BR-08:dependency:BR-01": {
+    "fingerprint": "c1afa01727b4be9408c685b43130f35cad0a3e8cedb814a06b6969cf130a3847",
+    "reason": "Protecting engineering decisions also applies to wholly manual projects.",
+    "state": "intentional"
+  },
+  "BR-08:dependency:BR-02": {
+    "fingerprint": "055178fba5c696ea6bb6ca5c89c4c4613da00b5fb1d94728b215aadcc97dde49",
+    "reason": "A second target may be hand-written and compared without synthesis.",
+    "state": "intentional"
+  },
+  "BR-08:dependency:BR-07": {
+    "fingerprint": "2e2e2fdd47c8ae36dfcce669bf9cf60f56372e8fc8653b0230a6a35034aaace1",
+    "reason": "Projects can inspect ontology evidence without deriving programs.",
+    "state": "intentional"
+  },
   "FR-01:verifies:Reports": {
     "fingerprint": "0e32b3b613d966cde660ccf8837939262434a7b41eb4fe310c20bf88fadb93b1",
     "reason": "The bootstrap duplicate and move tests inspect fragment identity through generated output. Report layout does not define identity.",
@@ -597,6 +612,166 @@
   "FR-47:dependency:FR-46": {
     "fingerprint": "3b39cf2bdd3d10bd683a7d67615949e4e6dd507a5fe0a56cb3dfa7fa8f3d06e4",
     "reason": "The delivery check applies uniformly to all procedures and does not implement specialist reasoning.",
+    "state": "intentional"
+  },
+  "FR-48:dependency:FR-38": {
+    "fingerprint": "9bdb4e9fdc01813ea2a4d1670ee74b6d8125e064c3f5e11c164cbcda2a6c83a8",
+    "reason": "The schema projection also serves read-only queries without program representations.",
+    "state": "intentional"
+  },
+  "FR-48:dependency:FR-43": {
+    "fingerprint": "19ce44f18a9e051b221f061db8a9b24597595de8d6f39adab50188107a4a125c",
+    "reason": "Mappings across vocabularies need not select a programming-language carrier.",
+    "state": "intentional"
+  },
+  "FR-49:dependency:FR-41": {
+    "fingerprint": "ee947f279aa9a63695bc5d7cb3e83eb462faa75ac206091c702207cfe6ae3a95",
+    "reason": "General inference over facts has uses beyond checking term judgments.",
+    "state": "intentional"
+  },
+  "FR-49:dependency:FR-48": {
+    "fingerprint": "274265ffd0108c0de1afdfe69341d5cae72453dd509163a9dc64bc2843d9d4bc",
+    "reason": "Representing a domain identifier does not require prescribing how functions combine it.",
+    "state": "intentional"
+  },
+  "FR-50:dependency:FR-40": {
+    "fingerprint": "8b7f5260af310677f8d56ce1c850777d878f3f3055124e42e356c5e97fe4a3e9",
+    "reason": "Planning operations remains useful without constructing an executable term.",
+    "state": "intentional"
+  },
+  "FR-50:dependency:FR-48": {
+    "fingerprint": "6b6d3da80e4193a85c24e8943427ebcc8a7297900a57b13a9d670a662eed02b4",
+    "reason": "The representation relation can be reviewed before syntax or serialization is chosen.",
+    "state": "intentional"
+  },
+  "FR-50:dependency:FR-49": {
+    "fingerprint": "9a3a7975dcbdb652a4347de3278809b5a64d6f4052b3e6d35509d5932c0f3329",
+    "reason": "A domain rule can be reviewed independently of the expression exchange format.",
+    "state": "intentional"
+  },
+  "FR-51:dependency:FR-06": {
+    "fingerprint": "b7f0455f580c062d92aa9d9190108b46b303eaa4b6820875119476ce6fe50620",
+    "reason": "Other verification methods can record evidence without a program checker.",
+    "state": "intentional"
+  },
+  "FR-51:dependency:FR-49": {
+    "fingerprint": "f0c3c77e981c041614ff46fb1bea27d75c929ffd9f252b2d53c527f6d8e33728",
+    "reason": "Defining a rule and independently reconstructing a derivation are separate responsibilities.",
+    "state": "intentional"
+  },
+  "FR-51:dependency:FR-50": {
+    "fingerprint": "4e7524ddeaf50ca01cecd3ed0c2e0c2669d07aacf9dcbca3db5b47c351f86d16",
+    "reason": "The exchange format supports incomplete programs even when checking cannot finish.",
+    "state": "intentional"
+  },
+  "FR-52:dependency:FR-06": {
+    "fingerprint": "aaa929a9caa9d5227a2f29cbd35ae94d04173f6794e42bfc3b3c50be4a7fc247",
+    "reason": "Recording test observations need not introduce logical discharge conditions.",
+    "state": "intentional"
+  },
+  "FR-52:dependency:FR-41": {
+    "fingerprint": "6f1f96fbfef523ba5cc6c6308125febc658d51736da433b725705999e13e586c",
+    "reason": "Finite rule queries need not reason over program paths or mutable state.",
+    "state": "intentional"
+  },
+  "FR-52:dependency:FR-51": {
+    "fingerprint": "9619f0eae7a14ff3bcc24c4a30191ecd82ea6ee0c8a6ecabe59d50d287e8c2f2",
+    "reason": "A structural judgment can return residual predicates without deciding them.",
+    "state": "intentional"
+  },
+  "FR-53:dependency:FR-40": {
+    "fingerprint": "9ac1fe42d4d9c00a708dd0027d10330599ed0cb0661ff8d926a67ffbaf10b4be",
+    "reason": "Discovery of operation signatures need not search for an expression.",
+    "state": "intentional"
+  },
+  "FR-53:dependency:FR-50": {
+    "fingerprint": "24bb66814a8fd09fcc7d99560eafc4535a1935dd59b0fcf9a15b2af3de1cd990",
+    "reason": "A hand-written term uses the same representation without a generator.",
+    "state": "intentional"
+  },
+  "FR-53:dependency:FR-51": {
+    "fingerprint": "6ef9977fc5c17fbe8b861d94fb3eaa7a273a65760aebba340491edeb5f24c863",
+    "reason": "An independent checker must also handle programs supplied outside search.",
+    "state": "intentional"
+  },
+  "FR-53:dependency:FR-52": {
+    "fingerprint": "41aa8c2e0dea6d8eefacb98082c927bd6f901a9df9b3a8233659809ab920677a",
+    "reason": "Proof obligations apply equally to programs with no synthesis request.",
+    "state": "intentional"
+  },
+  "FR-54:dependency:FR-04": {
+    "fingerprint": "d8f395033851d6f44b95f7604858f801f5875c31fea6f77694dd434d5f8ecb64",
+    "reason": "Review of a single supplied patch needs no iterative search.",
+    "state": "intentional"
+  },
+  "FR-54:dependency:FR-06": {
+    "fingerprint": "0f96d14abf8b82a9fe05d3b72379ad92a99ab1fdb05cb5eecfcd073b2bc07944",
+    "reason": "A verifier can record an isolated observation without managing a witness history.",
+    "state": "intentional"
+  },
+  "FR-54:dependency:FR-24": {
+    "fingerprint": "6b8a618132bbfcfefc2a1235203207ca38edbba70207b297ba4580c8b9f96b6a",
+    "reason": "Controlled repair handles external candidates independently of how successors are produced.",
+    "state": "intentional"
+  },
+  "FR-54:dependency:FR-53": {
+    "fingerprint": "82231540b7250f3c153eabfbfcb3f3858eeaaf729c38a3553e7d6079b537a8ff",
+    "reason": "A one-shot composition request need not start a feedback loop.",
+    "state": "intentional"
+  },
+  "FR-55:dependency:FR-05": {
+    "fingerprint": "a7003faefa0117fa90c6605fc4929c50ef44ac5c905deff799a77a9ac6633878",
+    "reason": "Target ownership also governs reports that do not translate programs.",
+    "state": "intentional"
+  },
+  "FR-55:dependency:FR-06": {
+    "fingerprint": "74b239dde620469f09661cab808b7fbe480e9f5bad69f1b024a1f41dc8371b67",
+    "reason": "Independent comparisons may concern two hand-written implementations.",
+    "state": "intentional"
+  },
+  "FR-55:dependency:FR-50": {
+    "fingerprint": "af16e78f9d780c5e8adc9f06beb86427a1504be4ef704d2efed67054ee6c4354",
+    "reason": "Source terms have meaning even with no selected backend.",
+    "state": "intentional"
+  },
+  "FR-55:dependency:FR-51": {
+    "fingerprint": "60bfd62a7255b599e3539f563d0fc044e0f159c01b451bf2f39cb50c6f53d719",
+    "reason": "Checking the source judgment cannot by itself establish target semantics.",
+    "state": "intentional"
+  },
+  "FR-55:dependency:FR-52": {
+    "fingerprint": "f282604113a015d1f3a2c48e4eced9c731154be0bfa14c04d1fff0cbc02afe76",
+    "reason": "An obligation may be discharged before any target is chosen.",
+    "state": "intentional"
+  },
+  "FR-56:dependency:FR-03": {
+    "fingerprint": "3c1d8d4725c3aef36a5fac03a6508db3b4a95168fa61958dafd623ee99331fe3",
+    "reason": "Read tracking also supports queries unrelated to regeneration.",
+    "state": "intentional"
+  },
+  "FR-56:dependency:FR-04": {
+    "fingerprint": "f782144c74b6d7aaa285fa4f79a0666a247e55e874c1f4657ffc891382ad45f6",
+    "reason": "A one-off staged candidate need not maintain an incremental regeneration plan.",
+    "state": "intentional"
+  },
+  "FR-56:dependency:FR-23": {
+    "fingerprint": "13a634db38eb30b11a8dc3acc518439928a6a0ebb21a69c348a8b81d62b2bca3",
+    "reason": "Revalidation may invalidate evidence while leaving all code untouched.",
+    "state": "intentional"
+  },
+  "FR-56:dependency:FR-24": {
+    "fingerprint": "19e08e7b72d3be75cc03a82138acfb678163aa7382a4c8881b98751f363c7e9c",
+    "reason": "Guarded application of one patch does not compute the affected closure.",
+    "state": "intentional"
+  },
+  "FR-56:dependency:FR-54": {
+    "fingerprint": "8280dec77f1ceee2e34951ce2e92ab123445bde33cd0a38d04f91f97f723c916",
+    "reason": "Learning from witnesses on one candidate need not compare repository revisions.",
+    "state": "intentional"
+  },
+  "FR-56:dependency:FR-55": {
+    "fingerprint": "3079336dfd813a207c883a467860d82bac9823937c4f86d7e6260ec1c89bc043",
+    "reason": "A first translation has no earlier implementation to preserve.",
     "state": "intentional"
   }
 }

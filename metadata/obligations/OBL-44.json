@@ -1,0 +1,26 @@
+{
+  "title": "Type-directed synthesis and function composition",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-53 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-53"
+    ],
+    "contract": [
+      "FM-39"
+    ],
+    "acceptance": [
+      "AC-54"
+    ]
+  },
+  "cases": {
+    "synthesis-53": "AC-54. Find admissible compositions and explain search limits and alternatives."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-41",
+    "OBL-42",
+    "OBL-43"
+  ],
+  "escalate": false
+}

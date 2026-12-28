@@ -1,0 +1,22 @@
+{
+  "title": "Formal ontology-to-type mappings",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-48 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-48"
+    ],
+    "contract": [
+      "FM-34"
+    ],
+    "acceptance": [
+      "AC-49"
+    ]
+  },
+  "cases": {
+    "synthesis-48": "AC-49. Preserve identities and expose partial, ambiguous and lossy representations."
+  },
+  "targets": [],
+  "blocked_by": [],
+  "escalate": false
+}

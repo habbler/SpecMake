@@ -1,0 +1,25 @@
+{
+  "title": "Incremental regeneration preserving existing valid implementations",
+  "kind": "development",
+  "question": "What independent evidence establishes FR-56 within its stated limits?",
+  "links": {
+    "requirement": [
+      "FR-56"
+    ],
+    "contract": [
+      "FM-42"
+    ],
+    "acceptance": [
+      "AC-57"
+    ]
+  },
+  "cases": {
+    "synthesis-56": "AC-57. Revalidate affected work, protect valid source and converge to an empty patch."
+  },
+  "targets": [],
+  "blocked_by": [
+    "OBL-45",
+    "OBL-46"
+  ],
+  "escalate": false
+}

@@ -87,12 +87,12 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 </nav>
 <div>
 <section id="development"><h2>SpecMake development status</h2>
-<p>47 requirements · 2 implemented, 6 in progress, 39 verified</p>
-<p>6 open · 0 blocked · 0 stale · 32 resolved obligations</p>
+<p>56 requirements · 2 implemented, 6 in progress, 9 proposed, 39 verified</p>
+<p>7 open · 8 blocked · 0 stale · 32 resolved obligations</p>
 <p>Test record passed · 227 passing tests on current inputs</p>
 <p>Validator bindings · passed</p>
 <p>Validator core · passed</p>
-<p>47 of 47 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
+<p>47 of 56 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
 <p>Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.</p>
 <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen">Open issues</a> · <a href="https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed">Closed issues</a>
 <h3>Milestones</h3>
@@ -103,6 +103,15 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td>R4 · Declarative rules</td><td>complete</td><td>2/2</td><td>Meet <a href="ac.html#AC-42">AC-42</a> with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns.</td><td>OBL-31 <a href="fr.html#FR-41">FR-41</a></td></tr>
 <tr><td>R5 · Ontology learning</td><td>complete</td><td>2/2</td><td>Meet <a href="ac.html#AC-43">AC-43</a> with independent evidence. Propose and revise knowledge using independent evidence.</td><td>OBL-32 <a href="fr.html#FR-42">FR-42</a></td></tr>
 <tr><td>R6 · Ontology composition</td><td>complete</td><td>2/2</td><td>Meet <a href="ac.html#AC-44">AC-44</a> with independent evidence. Compose versioned ontologies with explicit scoped mappings.</td><td>OBL-33 <a href="fr.html#FR-43">FR-43</a></td></tr>
+<tr><td>S1 · Formal ontology-to-type mappings</td><td>planned</td><td>0/2</td><td>Meet AC-49. Preserve identities and expose partial, ambiguous and lossy representations.</td><td>OBL-39 <a href="fr.html#FR-48">FR-48</a></td></tr>
+<tr><td>S2 · Declarative domain-specific typing rules</td><td>blocked</td><td>0/2</td><td>Meet AC-50. Derive indexed results and effects from explicit, consistent premises.</td><td>OBL-40 <a href="fr.html#FR-49">FR-49</a></td></tr>
+<tr><td>S3 · Typed intermediate representation</td><td>blocked</td><td>0/2</td><td>Meet AC-51. Represent scoped programs, effects, failure paths and incomplete terms.</td><td>OBL-41 <a href="fr.html#FR-50">FR-50</a></td></tr>
+<tr><td>S4 · Independent type checker</td><td>blocked</td><td>0/2</td><td>Meet AC-52. Reconstruct judgments without trusting or executing a candidate.</td><td>OBL-42 <a href="fr.html#FR-51">FR-51</a></td></tr>
+<tr><td>S5 · Refinement predicates and proof obligations</td><td>blocked</td><td>0/2</td><td>Meet AC-53. Distinguish proof, bounded checks, runtime guards and unmet obligations.</td><td>OBL-43 <a href="fr.html#FR-52">FR-52</a></td></tr>
+<tr><td>S6 · Type-directed synthesis and function composition</td><td>blocked</td><td>0/2</td><td>Meet AC-54. Find admissible compositions and explain search limits and alternatives.</td><td>OBL-44 <a href="fr.html#FR-53">FR-53</a></td></tr>
+<tr><td>S7 · Counterexample-guided implementation generation</td><td>blocked</td><td>0/2</td><td>Meet AC-55. Replay independent witnesses and bound isolated repair attempts.</td><td>OBL-45 <a href="fr.html#FR-54">FR-54</a></td></tr>
+<tr><td>S8 · Target-language generation and semantic preservation</td><td>blocked</td><td>0/2</td><td>Meet AC-56. Preserve observable results, failures and effects in a declared target subset.</td><td>OBL-46 <a href="fr.html#FR-55">FR-55</a></td></tr>
+<tr><td>S9 · Incremental regeneration preserving existing valid implementations</td><td>blocked</td><td>0/2</td><td>Meet AC-57. Revalidate affected work, protect valid source and converge to an empty patch.</td><td>OBL-47 <a href="fr.html#FR-56">FR-56</a></td></tr>
 <tr><td>G1 · Use ontology in ordinary workflows</td><td>complete</td><td>2/2</td><td>Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.</td><td>OBL-36 <a href="fr.html#FR-45">FR-45</a></td></tr>
 <tr><td>G2 · Maintain and reason over ontologies</td><td>complete</td><td>2/2</td><td>Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.</td><td>OBL-37 <a href="fr.html#FR-46">FR-46</a></td></tr>
 <tr><td>G3 · Detect missing agent guidance</td><td>complete</td><td>2/2</td><td>Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes.</td><td>OBL-38 <a href="fr.html#FR-47">FR-47</a></td></tr>
@@ -180,6 +189,15 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="fr.html#FR-45">FR-45</a> Use ontology in ordinary workflows</td><td>verified</td><td>Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.</td><td>OBL-36</td></tr>
 <tr><td><a href="fr.html#FR-46">FR-46</a> Maintain and reason over ontologies</td><td>verified</td><td>Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.</td><td>OBL-37</td></tr>
 <tr><td><a href="fr.html#FR-47">FR-47</a> Detect missing agent guidance</td><td>verified</td><td>Report missing guidance for every delivered framework feature and block incomplete staged changes.</td><td>OBL-38</td></tr>
+<tr><td><a href="fr.html#FR-48">FR-48</a> Formal ontology-to-type mappings</td><td>proposed</td><td>Preserve identities and expose partial, ambiguous and lossy representations.</td><td>OBL-39</td></tr>
+<tr><td><a href="fr.html#FR-49">FR-49</a> Declarative domain-specific typing rules</td><td>proposed</td><td>Derive indexed results and effects from explicit, consistent premises.</td><td>OBL-40</td></tr>
+<tr><td><a href="fr.html#FR-50">FR-50</a> Typed intermediate representation</td><td>proposed</td><td>Represent scoped programs, effects, failure paths and incomplete terms.</td><td>OBL-41</td></tr>
+<tr><td><a href="fr.html#FR-51">FR-51</a> Independent type checker</td><td>proposed</td><td>Reconstruct judgments without trusting or executing a candidate.</td><td>OBL-42</td></tr>
+<tr><td><a href="fr.html#FR-52">FR-52</a> Refinement predicates and proof obligations</td><td>proposed</td><td>Distinguish proof, bounded checks, runtime guards and unmet obligations.</td><td>OBL-43</td></tr>
+<tr><td><a href="fr.html#FR-53">FR-53</a> Type-directed synthesis and function composition</td><td>proposed</td><td>Find admissible compositions and explain search limits and alternatives.</td><td>OBL-44</td></tr>
+<tr><td><a href="fr.html#FR-54">FR-54</a> Counterexample-guided implementation generation</td><td>proposed</td><td>Replay independent witnesses and bound isolated repair attempts.</td><td>OBL-45</td></tr>
+<tr><td><a href="fr.html#FR-55">FR-55</a> Target-language generation and semantic preservation</td><td>proposed</td><td>Preserve observable results, failures and effects in a declared target subset.</td><td>OBL-46</td></tr>
+<tr><td><a href="fr.html#FR-56">FR-56</a> Incremental regeneration preserving existing valid implementations</td><td>proposed</td><td>Revalidate affected work, protect valid source and converge to an empty patch.</td><td>OBL-47</td></tr>
 </table></div>
 <h3>Outstanding work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -189,6 +207,15 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="https://github.com/habbler/SpecMake/issues/11">OBL-17</a></td><td>Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests</td><td>open</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/issues/11">#11</a></td></tr>
 <tr><td>OBL-18</td><td>Enforce traceability before committing engine changes</td><td>open</td><td>—</td><td>internal</td></tr>
 <tr><td>OBL-19</td><td>Detect inactive Git enforcement and preserve existing hooks</td><td>open</td><td>—</td><td>internal</td></tr>
+<tr><td>OBL-39</td><td>Formal ontology-to-type mappings</td><td>open</td><td>—</td><td>internal</td></tr>
+<tr><td>OBL-40</td><td>Declarative domain-specific typing rules</td><td>blocked</td><td>OBL-39</td><td>internal</td></tr>
+<tr><td>OBL-41</td><td>Typed intermediate representation</td><td>blocked</td><td>OBL-39 OBL-40</td><td>internal</td></tr>
+<tr><td>OBL-42</td><td>Independent type checker</td><td>blocked</td><td>OBL-40 OBL-41</td><td>internal</td></tr>
+<tr><td>OBL-43</td><td>Refinement predicates and proof obligations</td><td>blocked</td><td>OBL-42</td><td>internal</td></tr>
+<tr><td>OBL-44</td><td>Type-directed synthesis and function composition</td><td>blocked</td><td>OBL-41 OBL-42 OBL-43</td><td>internal</td></tr>
+<tr><td>OBL-45</td><td>Counterexample-guided implementation generation</td><td>blocked</td><td>OBL-44</td><td>internal</td></tr>
+<tr><td>OBL-46</td><td>Target-language generation and semantic preservation</td><td>blocked</td><td>OBL-41 OBL-42 OBL-43</td><td>internal</td></tr>
+<tr><td>OBL-47</td><td>Incremental regeneration preserving existing valid implementations</td><td>blocked</td><td>OBL-45 OBL-46</td><td>internal</td></tr>
 </table></div>
 <h3>Resolved work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -278,6 +305,15 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="fr.html#FR-45">FR-45</a></td><td><a href="ac.html#AC-46">AC-46</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py">test_decisions</a></td></tr>
 <tr><td><a href="fr.html#FR-46">FR-46</a></td><td><a href="ac.html#AC-47">AC-47</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_adoption.py">test_agent_pack</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py">test_specialists</a></td></tr>
 <tr><td><a href="fr.html#FR-47">FR-47</a></td><td><a href="ac.html#AC-48">AC-48</a></td><td>passed</td><td>current</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_guidance.py">test_coverage</a></td></tr>
+<tr><td><a href="fr.html#FR-48">FR-48</a></td><td><a href="ac.html#AC-49">AC-49</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-49">FR-49</a></td><td><a href="ac.html#AC-50">AC-50</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-50">FR-50</a></td><td><a href="ac.html#AC-51">AC-51</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-51">FR-51</a></td><td><a href="ac.html#AC-52">AC-52</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-52">FR-52</a></td><td><a href="ac.html#AC-53">AC-53</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-53">FR-53</a></td><td><a href="ac.html#AC-54">AC-54</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-54">FR-54</a></td><td><a href="ac.html#AC-55">AC-55</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-55">FR-55</a></td><td><a href="ac.html#AC-56">AC-56</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
+<tr><td><a href="fr.html#FR-56">FR-56</a></td><td><a href="ac.html#AC-57">AC-57</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
 </table></div>
 <h3>Delivered changes</h3>
 <div class="scroll"><table><tr><th>Commit</th><th>Capability</th></tr>

@@ -52,6 +52,15 @@ Generated from identified sections. Edit the sources.
 | AC-46 | [Use ontology in ordinary workflows](../tests/abstract/agent-guidance.md) | FM-31 |
 | AC-47 | [Maintain and reason over ontologies](../tests/abstract/agent-guidance.md) | FM-32 |
 | AC-48 | [Detect missing agent guidance](../tests/abstract/agent-guidance.md) | FM-33 |
+| AC-49 | [Map meaning without collapsing identities](../tests/abstract/typed-synthesis.md) | FM-34 |
+| AC-50 | [Derive types with shared indices](../tests/abstract/typed-synthesis.md) | FM-35 |
+| AC-51 | [Preserve program meaning through exchange](../tests/abstract/typed-synthesis.md) | FM-36 |
+| AC-52 | [Challenge a producer’s typing claims](../tests/abstract/typed-synthesis.md) | FM-37 |
+| AC-53 | [Distinguish balance, proof and live policy](../tests/abstract/typed-synthesis.md) | FM-38 |
+| AC-54 | [Compose a typed candidate within a budget](../tests/abstract/typed-synthesis.md) | FM-39 |
+| AC-55 | [Retain a distinguishing counterexample](../tests/abstract/typed-synthesis.md) | FM-40 |
+| AC-56 | [Compare source and target observations](../tests/abstract/typed-synthesis.md) | FM-41 |
+| AC-57 | [Regenerate only what needs repair](../tests/abstract/typed-synthesis.md) | FM-42 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -120,6 +129,7 @@ Generated from identified sections. Edit the sources.
 | BR-05 | [Explain the effect of a change](../specifications/business/semantic-dependencies.md) | BR-01, BR-03 |
 | BR-06 | [Keep existing artifacts independently usable](../specifications/business/semantic-dependencies.md) | BR-02, BR-03, BR-04 |
 | BR-07 | [Maintain trustworthy, extensible knowledge](../specifications/business/reflective-ontology.md) | BR-04, BR-05, BR-06 |
+| BR-08 | [Preserve business meaning from domain model to running code](../specifications/business/typed-synthesis.md) | BR-01, BR-02, BR-07 |
 | EX-01 | [Greenfield changes a one-cent boundary](../tests/abstract/worked-examples.md) | AC-21, AC-22 |
 | EX-02 | [Brownfield keeps intent open](../tests/abstract/worked-examples.md) | AC-14, AC-16, AC-19 |
 | EX-03 | [SpecMake indexes its own design](../tests/abstract/worked-examples.md) | AC-14, AC-17 |
@@ -159,6 +169,15 @@ Generated from identified sections. Edit the sources.
 | FM-31 | [Use ontology in ordinary workflows](../specifications/formal/agent-guidance.md) | FR-45 |
 | FM-32 | [Maintain and reason over ontologies](../specifications/formal/agent-guidance.md) | FR-46 |
 | FM-33 | [Detect missing agent guidance](../specifications/formal/agent-guidance.md) | FR-47 |
+| FM-34 | [Representation and identity](../specifications/formal/typed-synthesis.md) | FR-48 |
+| FM-35 | [Rule application](../specifications/formal/typed-synthesis.md) | FR-49 |
+| FM-36 | [Program structure and observation](../specifications/formal/typed-synthesis.md) | FR-50 |
+| FM-37 | [Independent judgment](../specifications/formal/typed-synthesis.md) | FR-51 |
+| FM-38 | [Discharging obligations](../specifications/formal/typed-synthesis.md) | FR-52 |
+| FM-39 | [Search contract](../specifications/formal/typed-synthesis.md) | FR-53 |
+| FM-40 | [Witness preservation](../specifications/formal/typed-synthesis.md) | FR-54 |
+| FM-41 | [Observable refinement](../specifications/formal/typed-synthesis.md) | FR-55 |
+| FM-42 | [Safe incremental regeneration](../specifications/formal/typed-synthesis.md) | FR-56 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -206,6 +225,15 @@ Generated from identified sections. Edit the sources.
 | FR-45 | [Use ontology in ordinary workflows](../specifications/functional/agent-guidance.md) | FR-14, FR-33, FR-38, FR-39, FR-40, FR-41, FR-42, FR-43, FR-44 |
 | FR-46 | [Maintain and reason over ontologies](../specifications/functional/agent-guidance.md) | FR-45 |
 | FR-47 | [Detect missing agent guidance](../specifications/functional/agent-guidance.md) | FR-28, FR-45, FR-46 |
+| FR-48 | [Formal ontology-to-type mappings](../specifications/functional/typed-synthesis.md) | BR-08, FR-38, FR-43 |
+| FR-49 | [Declarative domain-specific typing rules](../specifications/functional/typed-synthesis.md) | BR-08, FR-41, FR-48 |
+| FR-50 | [Typed intermediate representation](../specifications/functional/typed-synthesis.md) | BR-08, FR-40, FR-48, FR-49 |
+| FR-51 | [Independent type checker](../specifications/functional/typed-synthesis.md) | BR-08, FR-06, FR-49, FR-50 |
+| FR-52 | [Refinement predicates and proof obligations](../specifications/functional/typed-synthesis.md) | BR-08, FR-06, FR-41, FR-51 |
+| FR-53 | [Type-directed synthesis and function composition](../specifications/functional/typed-synthesis.md) | BR-08, FR-40, FR-50, FR-51, FR-52 |
+| FR-54 | [Counterexample-guided implementation generation](../specifications/functional/typed-synthesis.md) | BR-08, FR-04, FR-06, FR-24, FR-53 |
+| FR-55 | [Target-language generation and semantic preservation](../specifications/functional/typed-synthesis.md) | BR-08, FR-05, FR-06, FR-50, FR-51, FR-52 |
+| FR-56 | [Incremental regeneration preserving existing valid implementations](../specifications/functional/typed-synthesis.md) | BR-08, FR-03, FR-04, FR-23, FR-24, FR-54, FR-55 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
