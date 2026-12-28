@@ -1,16 +1,16 @@
 # SpecMake development status
 
-44 requirements · 2 implemented, 6 in progress, 3 proposed, 33 verified
+44 requirements · 2 implemented, 6 in progress, 2 proposed, 34 verified
 
-7 open · 2 blocked · 0 stale · 26 resolved obligations
+7 open · 1 blocked · 0 stale · 27 resolved obligations
 
-Test record passed · 201 passing tests on current inputs
+Test record passed · 209 passing tests on current inputs
 
 Validator bindings · passed
 
 Validator core · passed
 
-41 of 44 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
+42 of 44 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.
 
 Gates count resolved obligations or verified requirements. States come from Git. GitHub discussions may change independently.
 [Open issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aopen) · [Closed issues](https://github.com/habbler/SpecMake/issues?q=is%3Aissue+is%3Aclosed)
@@ -23,8 +23,8 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | R2 · Model integration | complete | 2/2 | Meet [AC-40](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Unify architecture and generalized relevance with legacy parity. | OBL-29 [FR-39](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R3 · Typed capabilities | complete | 2/2 | Meet [AC-41](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Discover typed capabilities and plan without granting effects. | OBL-30 [FR-40](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R4 · Declarative rules | complete | 2/2 | Meet [AC-42](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns. | OBL-31 [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
-| R5 · Ontology learning | planned | 0/2 | Meet [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Propose and revise knowledge using independent evidence. | OBL-32 [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
-| R6 · Ontology composition | blocked | 0/2 | Meet [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compose versioned ontologies with explicit scoped mappings. | OBL-33 [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
+| R5 · Ontology learning | complete | 2/2 | Meet [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Propose and revise knowledge using independent evidence. | OBL-32 [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
+| R6 · Ontology composition | planned | 0/2 | Meet [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compose versioned ontologies with explicit scoped mappings. | OBL-33 [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | R7 · Independent self-description | blocked | 0/2 | Meet [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) with independent evidence. Compare scoped competency answers and protect independent admission. | OBL-34 [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) |
 | Bootstrap and adoption | complete | 3/3 | Rebuild reports and inspect independent projects, decisions and status. | [FR-09](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-10](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-11](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
 | 0.4 · Reusable agent-assisted development | complete | 3/3 | Check affected inputs, protect authored work and install portable skills. | [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-13](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) [FR-14](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) |
@@ -95,7 +95,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-39](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Integrate the system model and relevance | verified | Unify architecture and generalized relevance with legacy parity. | OBL-29 |
 | [FR-40](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Discover typed capabilities and compose plans | verified | Discover typed capabilities and plan without granting effects. | OBL-30 |
 | [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Evaluate declared inference and constraint rules | verified | Evaluate finite scoped rules with witnesses and explicit unknowns. | OBL-31 |
-| [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Learn and revise ontology knowledge from evidence | proposed | Propose and revise knowledge using independent evidence. | OBL-32 |
+| [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Learn and revise ontology knowledge from evidence | verified | Propose and revise knowledge using independent evidence. | OBL-32 |
 | [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Compose independently versioned ontologies | proposed | Compose versioned ontologies with explicit scoped mappings. | OBL-33 |
 | [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) Validate self-description and kernel evolution independently | proposed | Compare scoped competency answers and protect independent admission. | OBL-34 |
 
@@ -109,8 +109,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [OBL-17](https://github.com/habbler/SpecMake/issues/11) | Harden SpecMake’s Python engine with typed boundaries, reference models and mutation tests | open | — | [#11](https://github.com/habbler/SpecMake/issues/11) |
 | OBL-18 | Enforce traceability before committing engine changes | open | — | internal |
 | OBL-19 | Detect inactive Git enforcement and preserve existing hooks | open | — | internal |
-| OBL-32 | Ontology learning | open | — | internal |
-| OBL-33 | Ontology composition | blocked | OBL-32 | internal |
+| OBL-33 | Ontology composition | open | — | internal |
 | OBL-34 | Independent self-description | blocked | OBL-33 | internal |
 
 ## Resolved work
@@ -142,6 +141,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | OBL-29 | Model integration | resolved | — | internal |
 | OBL-30 | Typed capabilities | resolved | — | internal |
 | OBL-31 | Declarative rules | resolved | — | internal |
+| OBL-32 | Ontology learning | resolved | — | internal |
 | [OBL-35](https://github.com/habbler/SpecMake/issues/14) | Scope contract reviews to declared evidence | resolved | — | [#14](https://github.com/habbler/SpecMake/issues/14) |
 
 ## Decisions needed
@@ -195,7 +195,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-39](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-40](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_domain_dimensions](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py) [test_framework_context_parity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py) [test_model_projection](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance.py) |
 | [FR-40](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-41](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_bindings](https://github.com/habbler/SpecMake/blob/main/tests/python/test_capabilities.py) [test_catalog](https://github.com/habbler/SpecMake/blob/main/tests/python/test_capabilities.py) [test_composition](https://github.com/habbler/SpecMake/blob/main/tests/python/test_capabilities.py) [test_effect_boundary](https://github.com/habbler/SpecMake/blob/main/tests/python/test_capabilities.py) [test_gaps](https://github.com/habbler/SpecMake/blob/main/tests/python/test_capabilities.py) [test_no_authority_in_request](https://github.com/habbler/SpecMake/blob/main/tests/python/test_capabilities.py) [test_version_evidence](https://github.com/habbler/SpecMake/blob/main/tests/python/test_capabilities.py) |
 | [FR-41](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-42](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_cli_isolation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_completeness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_fixed_point](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_invalid_rules](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_mandatory_validator](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_separate_support](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_strata](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) [test_uncertain_solver](https://github.com/habbler/SpecMake/blob/main/tests/python/test_rules.py) |
-| [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | unmapped | — | — |
+| [FR-42](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-43](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | passed | current | [test_history](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_independent_decision](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_invalid_isolation](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_no_self_approval](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_other_candidates](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_owner_omission](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_uncommitted_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) [test_unresolved](https://github.com/habbler/SpecMake/blob/main/tests/python/test_learning.py) |
 | [FR-43](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-44](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | unmapped | — | — |
 | [FR-44](https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md) | [AC-45](https://github.com/habbler/SpecMake/blob/main/tests/abstract/reflective-ontology.md) | unmapped | — | — |
 

@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "5e897421100113a789642c01b401215bd735b6c4bd5f1f2191da963096b6c767",
+    "sha256": "b189278a6053465bdaaf153daf3a23203bfdcb846e9c690285bb87ad43563ba5",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "coverage": {
-    "sha256": "d1983f49550a2936cecddd220897ae5e1e15af653fa1a5be4ae761fa18e88c6b",
+    "sha256": "78aae5347b1ae6fce701635fe8172e3799fb9827bf90675f17d00e1c7571da56",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -26,6 +26,7 @@
         "implementations/python/handbook.py",
         "implementations/python/hook_activation.py",
         "implementations/python/incremental.py",
+        "implementations/python/learning.py",
         "implementations/python/obligations.py",
         "implementations/python/observations.py",
         "implementations/python/outputs.py",
@@ -59,6 +60,7 @@
         "tests/python/test_histories.py",
         "tests/python/test_hook_activation.py",
         "tests/python/test_incremental.py",
+        "tests/python/test_learning.py",
         "tests/python/test_obligations.py",
         "tests/python/test_projects.py",
         "tests/python/test_python_provider.py",
@@ -87,7 +89,7 @@
     }
   },
   "github-pages": {
-    "sha256": "5555558cc4f9ed509846ec833ea1e7435a062736f8998e7cea6be1fbf6f2faf6",
+    "sha256": "108fda4dcad904665ec0f6eebf2bd260ad02ceffa6bd711894f2d29632e01530",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -95,14 +97,14 @@
     }
   },
   "inventory": {
-    "sha256": "33f80cdef599c6436de78c97083b0ef93f3ac03c695803661b1e77b4334196c9",
+    "sha256": "6d62e9a7571d68509b97c32875c15ce3fab83e9a9cf41a3f1f1b8679c2d59505",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "e1549757fd20200149085fb2a315d7723b1b4c0c00ef79129d1ec237cd83d366",
+    "sha256": "9d7cbce429be8234bb50deb2e2c9201010b487c1e8d0b9b5929237bfc5c79570",
     "target": {
       "format": "development",
       "output": "status.md"
