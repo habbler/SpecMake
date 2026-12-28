@@ -1,5 +1,6 @@
 """Static, hand-labelled Python observations and adversarial binding histories."""
 
+import ast
 import json
 from pathlib import Path
 import subprocess
@@ -7,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from implementations.python import project, semantic, specmake
+from implementations.python import project, python_facts, semantic, specmake
 
 
 class PythonProvider(unittest.TestCase):
@@ -215,4 +216,107 @@ class PythonProvider(unittest.TestCase):
         self.assertEqual(
             [u["reason"] for u in self.report(graph)["unresolved"]],
             ["parameter", "late-bound name"],
+        )
+
+    def test_canonical_ast_across_versions(self):
+        self.assertEqual(python_facts.VERSION, "ast-5")
+        self.assertNotIn(sys.implementation.cache_tag, python_facts.VERSION)
+
+        # Simulate Python 3.10 vs 3.12+ optional empty AST fields on FunctionDef,
+        # AsyncFunctionDef and ClassDef without mutating stdlib ast classes.
+        sample = (
+            "def f(x: int = 1) -> int:\n"
+            "    return x\n"
+            "async def af(x):\n"
+            "    return x\n"
+            "class C:\n"
+            "    pass\n"
+        )
+        for stmt in ast.parse(sample).body:
+            baseline = python_facts.canonical_ast(stmt)
+            cls = type(stmt)
+            without_tp = type(
+                cls.__name__, (cls,), {"_fields": tuple(f for f in cls._fields if f != "type_params")}
+            )
+            node_310 = without_tp.__new__(without_tp)
+            node_310.__dict__.update(stmt.__dict__)
+            node_310.__dict__.pop("type_params", None)
+            self.assertEqual(python_facts.canonical_ast(node_310), baseline)
+
+            with_empty_fields = type(
+                cls.__name__,
+                (cls,),
+                {
+                    "_fields": tuple(
+                        dict.fromkeys((*cls._fields, "type_params", "future_none", "future_list"))
+                    )
+                },
+            )
+            node_312 = with_empty_fields.__new__(with_empty_fields)
+            node_312.__dict__.update(stmt.__dict__)
+            node_312.type_params = []
+            node_312.future_none = None
+            node_312.future_list = []
+            self.assertEqual(python_facts.canonical_ast(node_312), baseline)
+
+        # Distinct constant scalar types never collide.
+        constants = [True, 1, 1.0, 0.0, -0.0, "", b"", None, ...]
+        encoded = [python_facts.canonical_ast(ast.Constant(v)) for v in constants]
+        self.assertEqual(len({json.dumps(item) for item in encoded}), len(constants))
+        self.assertNotEqual(
+            python_facts.canonical_ast(ast.Constant((1, True))),
+            python_facts.canonical_ast(ast.Constant((True, 1))),
+        )
+        self.assertEqual(
+            python_facts.canonical_ast(ast.Constant(frozenset({1, "a"}))),
+            python_facts.canonical_ast(ast.Constant(frozenset({"a", 1}))),
+        )
+
+        def fn(source: str) -> dict:
+            facts = python_facts.extract("pkg/mod.py", source.encode())
+            self.assertFalse(facts["diagnostics"])
+            return facts["nodes"]["pkg.mod.f"]
+
+        base = fn("def f(x: int = 1) -> int:\n    return x\n")
+        formatted = fn(
+            "# leading comment\n\ndef f(\n    x: int = 1,  # param\n) -> int:\n"
+            "    # body comment\n    return x\n\n"
+        )
+        self.assertEqual(base["signature"], formatted["signature"])
+        self.assertEqual(base["syntax"], formatted["syntax"])
+        self.assertEqual(base["basis"]["version"], "ast-5")
+
+        # Signature-affecting changes alter both signature and syntax.
+        for variant in (
+            "@dec\ndef f(x: int = 1) -> int:\n    return x\n",
+            "def f(x: str = 1) -> int:\n    return x\n",
+            "def f(x: int = 2) -> int:\n    return x\n",
+            "def f(x: int = True) -> int:\n    return x\n",
+            "def f(x: int = 1.0) -> int:\n    return x\n",
+            "def f(x: int = 1) -> str:\n    return x\n",
+        ):
+            changed = fn(variant)
+            self.assertNotEqual(changed["signature"], base["signature"])
+            self.assertNotEqual(changed["syntax"], base["syntax"])
+
+        # Non-empty sequence positions (kw_defaults, Dict.keys) and return vs return None.
+        self.assertNotEqual(
+            fn("def f(*, a, b=1): return a\n")["signature"],
+            fn("def f(*, a=1, b): return a\n")["signature"],
+        )
+        self.assertNotEqual(
+            fn("def f(): return\n")["syntax"],
+            fn("def f(): return None\n")["syntax"],
+        )
+        self.assertNotEqual(
+            fn('def f(a): return {**a, "k": 1}\n')["syntax"],
+            fn('def f(a): return {"k": 1, **a}\n')["syntax"],
+        )
+        self.assertNotEqual(
+            fn("def f(): return 1\n")["syntax"],
+            fn("def f(): return True\n")["syntax"],
+        )
+        self.assertNotEqual(
+            fn("def f(): return 1\n")["syntax"],
+            fn("def f(): return 1.0\n")["syntax"],
         )

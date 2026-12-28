@@ -22,9 +22,9 @@ Generated from identified sections. Edit the sources.
 | AC-16 | [Answers and witnesses](../tests/abstract/semantic-index.md) | FR-18, INV-12, NFR-03 |
 | AC-17 | [Projection precision](../tests/abstract/semantic-index.md) | FR-19, INV-08 |
 | AC-18 | [Rebuild comparison](../tests/abstract/semantic-index.md) | FR-20, INV-01, INV-09, NFR-04 |
-| AC-19 | [Non-executing extraction](../tests/abstract/semantic-index.md) | FR-21, INV-04, NFR-02, UC-04 |
+| AC-19 | [Non-executing extraction](../tests/abstract/semantic-index.md) | FM-43, FR-21, INV-04, NFR-02, UC-04 |
 | AC-20 | [Offline exploration](../tests/abstract/semantic-index.md) | FR-22, NFR-06 |
-| AC-21 | [Revalidation boundaries](../tests/abstract/semantic-index.md) | FR-23, INV-06, INV-07, INV-13 |
+| AC-21 | [Revalidation boundaries](../tests/abstract/semantic-index.md) | FM-44, FR-23, INV-06, INV-07, INV-13 |
 | AC-22 | [Protected repair](../tests/abstract/semantic-index.md) | FR-24, INV-10, INV-11 |
 | AC-23 | [M0 design review](../tests/abstract/semantic-index.md) | BR-05, BR-06, EX-01, EX-02, EX-03, EX-04 |
 | AC-24 | [Answer without altering the project](../tests/abstract/questions.md) | AC-12, AC-16, FR-25 |
@@ -105,6 +105,7 @@ Generated from identified sections. Edit the sources.
 | ADR-42 | [Resolve explicit imports before answering scoped questions](../architecture/composition.md) | AC-44, ADR-36, FM-27 |
 | ADR-43 | [Freeze the question inventory and compare Git snapshots](../architecture/assessment.md) | AC-45, ADR-36, FM-28 |
 | ADR-44 | [Keep operational instructions with their owners](../architecture/agent-guidance.md) | AC-46, AC-47, AC-48 |
+| ADR-45 | [Separate canonical syntax, target runtime policy and owned review assets](../architecture/decisions/revalidation.md) | AC-10, AC-19, AC-21, AC-37, FM-29, FM-43, FM-44, FR-12, FR-21, FR-23, FR-36 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -178,6 +179,8 @@ Generated from identified sections. Edit the sources.
 | FM-40 | [Witness preservation](../specifications/formal/typed-synthesis.md) | FR-54 |
 | FM-41 | [Observable refinement](../specifications/formal/typed-synthesis.md) | FR-55 |
 | FM-42 | [Safe incremental regeneration](../specifications/formal/typed-synthesis.md) | FR-56 |
+| FM-43 | [Canonical Python syntax extraction](../specifications/formal/identity.md) | FM-06, FR-21 |
+| FM-44 | [Target runtime compatibility and provenance](../specifications/formal/validity.md) | FM-01, FM-09, FR-23 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |

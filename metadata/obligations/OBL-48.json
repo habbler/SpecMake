@@ -1,0 +1,47 @@
+{
+  "title": "Reduce Python version friction and scope owned review assets",
+  "kind": "development",
+  "question": "Can syntax fingerprints, target runtime policies and component-owned review manifests stay portable across compatible Python builds and target languages without hiding real mismatches?",
+  "links": {
+    "requirement": [
+      "FR-12",
+      "FR-21",
+      "FR-23",
+      "FR-26",
+      "FR-36"
+    ],
+    "contract": [
+      "FM-20",
+      "FM-29",
+      "FM-43",
+      "FM-44"
+    ]
+  },
+  "cases": {
+    "canonical-python-ast": "Keep Python function signature and syntax digests invariant across supported interpreter AST shapes in AC-19 and AC-37.",
+    "target-runtime-policy": "Separate declared target runtime policy from recorded provenance and static review tokens, with explicit mismatch diagnostics in AC-10 and AC-21.",
+    "owned-review-assets": "Scope component-owned templates and non-Python sources in contract review manifests while keeping bootstrap inputs shared in AC-10."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false,
+  "resolution": {
+    "OBL-48": "03d5d7479d9ebde7f755c58b780314417034c076404b4f308ca26e69ba1c0dfd",
+    "AC-10": "11dd3e2431d7d6c58d2ceecebd0afbe762a49ce931142b703725962df9a9b331",
+    "AC-19": "1f4008ca39702f15aae84fa1faa935f4bce6a956c21b5dec1089b4f35b3e8af8",
+    "AC-21": "e33403336a98d36dbb2645fc4d2642f61c4edfd463ea56bd13b79d3fa6dbf931",
+    "AC-37": "333252ee9b3ea97e247ee30388770d0925c7d3faad97be9086a38735c37f8d86",
+    "ADR-45": "68199cd1f174ce331a627997a75974f2d15e900f5ad7c182840ce9af97c3d421",
+    "FM-20": "72e06f6135b89eee0eec36c299afb22c4fddcd3067edcedf1bcfb025aa54bc47",
+    "FM-29": "d9e849fa8c96098b6a1c672810b045734152538d4ab635310dacd5ae8bff3793",
+    "FM-43": "5a4acfdc698f9d0e9feda387d8edc00e5e35d30048104c384f74e82cbf844403",
+    "FM-44": "01fcfa6dd4c9088cc4763c3fb6fd7f86eff639296a5a8fa02bfcaf4d4ab1546f",
+    "FR-12": "702531584fa5ab8292de73283b242e3f018f48ba84505e2cf103a48fa8f26e76",
+    "FR-21": "7f0b56c94ebc8832847f47fd16cf8aa8f8d051a570d3416b2d441e343430d886",
+    "FR-23": "6ca40aa6a01616718537442274486ce6e5ff520996b27fad1d130ba493ffdaa5",
+    "FR-26": "3f88cfd48b74fd2afa05d6cf2759fca6e8a7ecafc3e5698fcd29855c30f6457f",
+    "FR-36": "bd7d5721a7461e55ae9c3832c8a5702e20a0e179323d36f923e3217fd1c190b3"
+  }
+}

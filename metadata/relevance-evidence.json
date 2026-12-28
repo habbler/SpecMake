@@ -13,6 +13,8 @@
     "implementations/python/focused.py": "Runner",
     "implementations/python/function_coverage.py": "Audit",
     "implementations/python/github_issues.py": "Obligations",
+    "implementations/python/coverage.html": "Reports",
+    "implementations/python/handbook.html": "Reports",
     "implementations/python/handbook.py": "Reports",
     "implementations/python/hook_activation.py": "Hooks",
     "implementations/python/incremental.py": "Index",

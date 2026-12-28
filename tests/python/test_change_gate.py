@@ -15,8 +15,25 @@ class ChangeGate(unittest.TestCase):
         path = "implementations/python/mod.py"
         before = b"def f():\n    return 1\n"
         self.assertEqual(change_gate.changed(path, before, b"\n" + before), [])
-        for after in (b"@cache\n" + before, before.replace(b"1", b"2")):
+        self.assertEqual(
+            change_gate.changed(
+                path, before, b"# module comment\n\ndef f():\n    # body comment\n    return 1\n"
+            ),
+            [],
+        )
+        self.assertEqual(
+            change_gate.changed(path, b"VALUE = 1\n", b"# comment\nVALUE = 1\n\n"),
+            [],
+        )
+        for after in (
+            b"@cache\n" + before,
+            before.replace(b"1", b"2"),
+            before.replace(b"1", b"True"),
+            before.replace(b"1", b"1.0"),
+        ):
             self.assertEqual(change_gate.changed(path, before, after), ["mod.f"])
+        self.assertEqual(change_gate.changed(path, b"VALUE = 1\n", b"VALUE = True\n"), [path])
+        self.assertEqual(change_gate.changed(path, b"VALUE = 1\n", b"VALUE = 1.0\n"), [path])
         nested = b"def f():\n    def g(): pass\n    return g()\n"
         self.assertEqual(change_gate.changed(path, before, nested), ["mod.f", "mod.f.g"])
         self.assertEqual(change_gate.changed(path, before, None), [path])

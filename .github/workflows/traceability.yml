@@ -14,16 +14,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      # FR-26 binds evidence to the exact interpreter build, including compiler and timestamp.
-      - name: Install the interpreter used for the framework receipts
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl --fail --location --silent --show-error --retry 3 \
-            'https://releases.astral.sh/github/python-build-standalone/releases/download/20261208/cpython-3.12.16%2B20261208-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz' \
-            --output runtime.tar.gz
-          echo '540c6895268822c90e4e285ce22badfce6846c3b36cf8aef62be97cd081a6b0b  runtime.tar.gz' | sha256sum --check
-          tar -xzf runtime.tar.gz
-          echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Check the merge result or pushed tree against its base
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -41,3 +34,33 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_hook_activation.py -v
       - name: Run relevance and test selection controls
         run: python3 implementations/python/specmake.py test FR-30 FR-31 FR-32 FR-33 FR-34 FR-35 FR-36 FR-37
+  runtime-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install TOML reader for Python 3.10
+        if: matrix.python-version == '3.10'
+        run: python3 -m pip install tomli
+      - name: Check contracts and verify in a disposable copy
+        run: |
+          python3 -VV
+          git config --local core.hooksPath .githooks
+          python3 implementations/python/specmake.py hooks status
+          python3 implementations/python/specmake.py check
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          tar --exclude='.git' --exclude='.build' -cf - . | tar -xf - -C "$tmp"
+          python3 implementations/python/specmake.py --project "$tmp" verify
+      - name: Run portability tests
+        run: python3 -m unittest tests/python/test_python_provider.py tests/python/test_revalidation.py tests/python/test_relevance_review.py -v

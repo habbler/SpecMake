@@ -90,7 +90,7 @@
     "depends": [
       "FM-29"
     ],
-    "digest": "30deac2d9cde84541b82c70176ee0a982b5f2f2ed59652dece9c2d3944439af7",
+    "digest": "4947da5eb41febbb229f2c97e0998009ed988ecca88a2da1815d53f4b5248b21",
     "id": "AC-10",
     "path": "tests/abstract/acceptance.md",
     "title": "Verification and safe adoption"
@@ -179,12 +179,13 @@
   },
   {
     "depends": [
+      "FM-43",
       "FR-21",
       "INV-04",
       "NFR-02",
       "UC-04"
     ],
-    "digest": "1f986c40d6d6a3d83074954b4688c549f15bc592feaea6e501d2f88bee9bd391",
+    "digest": "bf586ba392ec2201cd448a6680287432b4a1dccb789965cd9e76d406fb6ac361",
     "id": "AC-19",
     "path": "tests/abstract/semantic-index.md",
     "title": "Non-executing extraction"
@@ -201,12 +202,13 @@
   },
   {
     "depends": [
+      "FM-44",
       "FR-23",
       "INV-06",
       "INV-07",
       "INV-13"
     ],
-    "digest": "9a0efe4efa4cfe9303f7ca04b472c19c5c240d89df54c96b8baddb122266bd3f",
+    "digest": "83af1797e56308d29564a3b81d6d132ed5ad08e1fce2696bf4917deef28869ba",
     "id": "AC-21",
     "path": "tests/abstract/semantic-index.md",
     "title": "Revalidation boundaries"
@@ -839,7 +841,7 @@
       "FR-23",
       "RULE-01"
     ],
-    "digest": "7dbd9b7de6c54a22182f071c40885077e1a6f8f283875b7372f28831444a7a07",
+    "digest": "ee8c588ce5bb45a98f681ae83abbb39b59932ab968a5b530b62b2809962d09b8",
     "id": "ADR-26",
     "path": "architecture/decisions/revalidation.md",
     "title": "Revalidate declared observations with independent boundary cases"
@@ -1058,6 +1060,25 @@
     "id": "ADR-44",
     "path": "architecture/agent-guidance.md",
     "title": "Keep operational instructions with their owners"
+  },
+  {
+    "depends": [
+      "AC-10",
+      "AC-19",
+      "AC-21",
+      "AC-37",
+      "FM-29",
+      "FM-43",
+      "FM-44",
+      "FR-12",
+      "FR-21",
+      "FR-23",
+      "FR-36"
+    ],
+    "digest": "26c1cd50e06d2fc0541041b9f8d3c28ebc62995064c8e85e703e2a7cfb87a6a5",
+    "id": "ADR-45",
+    "path": "architecture/decisions/revalidation.md",
+    "title": "Separate canonical syntax, target runtime policy and owned review assets"
   },
   {
     "depends": [
@@ -1456,7 +1477,7 @@
       "ARCH-05",
       "FR-17"
     ],
-    "digest": "bcf8bd9f834f03ad4f42114817b9db348b8f51e520ade07dde944d3a7c3ad251",
+    "digest": "6fbba1be74409f56c85ac3f51963ba796526fe1e8994a5e66399ac30ef8ccbaf",
     "id": "FM-06",
     "path": "specifications/formal/identity.md",
     "title": "Resolve regions before comparing content"
@@ -1491,7 +1512,7 @@
       "FR-23",
       "RULE-01"
     ],
-    "digest": "2a8aa271a2a4fa0b2f0af9453869e0d3077098373b5d11ebdd283358b7387195",
+    "digest": "485dac5592d3007402e1ac397fc143c3d08c64c715fe3ca6254349479aeda439",
     "id": "FM-09",
     "path": "specifications/formal/validity.md",
     "title": "Separate applicability from acceptance"
@@ -1692,7 +1713,7 @@
     "depends": [
       "FR-12"
     ],
-    "digest": "48a1328c34b5f66ddab1b689580e5b267220423e0549d3d533130310f53718eb",
+    "digest": "7261e13218979e02f230aea31e047033a1ce8b9b1273ef127aee46837e8d6260",
     "id": "FM-29",
     "path": "specifications/formal/contract-review.md",
     "title": "Contract review inputs"
@@ -1814,6 +1835,27 @@
     "id": "FM-42",
     "path": "specifications/formal/typed-synthesis.md",
     "title": "Safe incremental regeneration"
+  },
+  {
+    "depends": [
+      "FM-06",
+      "FR-21"
+    ],
+    "digest": "f8a55ebf7ce7b92c3af398c21ba30de981408d70146da97ced06f6e6842e4b02",
+    "id": "FM-43",
+    "path": "specifications/formal/identity.md",
+    "title": "Canonical Python syntax extraction"
+  },
+  {
+    "depends": [
+      "FM-01",
+      "FM-09",
+      "FR-23"
+    ],
+    "digest": "bf323b955a7a1854c777807ce11d8d107b1c8bc77b5b1fbac86dd376dc53b956",
+    "id": "FM-44",
+    "path": "specifications/formal/validity.md",
+    "title": "Target runtime compatibility and provenance"
   },
   {
     "depends": [

@@ -41,10 +41,13 @@ def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None,
             "kind",
             "subjects",
             "inputs",
+            "runtime",
             "timeout",
             "version",
         }:
             raise ValueError(f"invalid validator {name}")
+        if "runtime" in spec and spec["runtime"] not in ("compatible", "minor", "exact"):
+            raise ValueError(f"invalid runtime policy for {name}")
         differential = "comparison" in spec
         if differential and (
             "command" in spec or not spec.get("claim") or spec.get("kind") != "differential"
@@ -86,6 +89,8 @@ def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None,
         if differential:
             policy_data, protected = comparison.load(root, spec, files)
         fingerprint = outputs.sha(encode([spec, scope, files]))
+        static_spec = {k: v for k, v in spec.items() if k != "runtime"}
+        static_fingerprint = outputs.sha(encode([static_spec, scope, files]))
         receipt = saved.get(name, {})
         if not isinstance(receipt, dict):
             raise ValueError(f"invalid receipt {name}")
@@ -100,6 +105,7 @@ def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None,
             state=state,
             scope=scope,
             fingerprint=fingerprint,
+            claim_fingerprint=static_fingerprint,
             input_files=files,
             cmd=[sys.executable if a == "{python}" else a for a in cmd],
             timeout=timeout,
@@ -186,6 +192,10 @@ def verify(
         )
         if "claim" in c:
             saved[name].update(basis=c["basis"], active=c["active"], witness=witness)
+            if c.get("recorded_runtime") is not None:
+                saved[name]["recorded_runtime"] = c["recorded_runtime"]
+            else:
+                saved[name].pop("recorded_runtime", None)
         if report is not None:
             for token, fixture in report["fixtures"].items():
                 print(name, "case", fixture["id"], "fixture", token)

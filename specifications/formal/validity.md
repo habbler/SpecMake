@@ -29,3 +29,13 @@ Proposed. For a claim c at snapshot s, let R be the required evidence set under 
                     and no unresolved contradictory witness applies
 
 A failing distinguishing case refutes the scoped claim. Missing proof, a validator timeout or an out-of-date review leaves eligibility unestablished. A fresh pass on an old exact-balance test cannot approve a different tolerance. This predicate governs promotion. It does not purport to decide equivalence of arbitrary programs.
+
+## FM-44 Target runtime compatibility and provenance
+
+For a claim validator targeting environment E under FM-01, separate the static claim basis (protocol, validator definition and inputs, claim, subject, target, vocabulary, links, query definitions, observations and static prerequisite claim digests) from the execution runtime descriptor. Bind contract review manifests under FM-29 to the static claim basis so switching compatible execution interpreters does not invalidate human review of unchanged rules and sources.
+
+Select the execution runtime descriptor from the validator's declared `runtime` policy (`compatible`, `minor` or `exact`) and target toolchain rather than unconditionally hashing SpecMake's host Python build string:
+
+1. When the validator targets Python or invokes `{python}`, `compatible` requires an active Python interpreter meeting the project's supported floor (`>= 3.10`) and binds that declared floor in the receipt basis while recording `[cache_tag, version, platform]` as non-key provenance (`recorded_runtime`); `minor` binds `[implementation, major.minor]`; `exact` binds `[cache_tag, version, platform]`.
+2. When the validator targets a non-Python toolchain without `{python}`, bind the target identifier and declared validator/adapter versions rather than SpecMake's host Python runtime, keeping per-target receipts independent across host Python upgrades.
+3. Malformed provenance or an active runtime outside the declared policy yields `unknown` or blocked problems. When a receipt is `stale` solely because the execution runtime descriptor changed while all static claim basis fields match, report an explicit runtime mismatch naming the recorded and active runtimes.

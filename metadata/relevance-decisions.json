@@ -30,7 +30,7 @@
     "state": "intentional"
   },
   "FR-01:verifies:Reports": {
-    "fingerprint": "0e32b3b613d966cde660ccf8837939262434a7b41eb4fe310c20bf88fadb93b1",
+    "fingerprint": "318106bc8be6d28af8358af60b45d0767d7bc99e69db9190dcc2de3e696694f2",
     "reason": "The bootstrap duplicate and move tests inspect fragment identity through generated output. Report layout does not define identity.",
     "state": "intentional"
   },
@@ -40,17 +40,17 @@
     "state": "intentional"
   },
   "FR-02:implements:Workspace": {
-    "fingerprint": "68db4c5d235d07292230340c45ef2a21f8d1377efdf1be385b9ab80ca381b570",
+    "fingerprint": "c303dc1df1b0d6de9f7bbf7bc07101842efc67a58969a68f762b460863325b19",
     "reason": "The shared region helper computes source offsets. Workspace configuration has no relocation policy.",
     "state": "intentional"
   },
   "FR-02:verifies:Reports": {
-    "fingerprint": "79d52e80d53f9279948e8f363e776b471fc5cba0b713409128a819ee2531edf8",
+    "fingerprint": "92a0644c96b71a075640e2fdb30f32755c8e72acd2d4be6a63d01073cf2593b0",
     "reason": "The bootstrap move fixture observes relocation through report regeneration. It exercises anchor stability rather than a rendering rule.",
     "state": "intentional"
   },
   "FR-03:verifies:Workflows": {
-    "fingerprint": "790763e026f77b8070ef95815ae03ff2bfe27abea9049f4de9421c6df23f0041",
+    "fingerprint": "af0ccd403834940e6c639ece525f70ec7c64ffc76535c0911e67318455f93378",
     "reason": "Receipt and validator-version tests live in the mixed adoption suite. Their input tracking assertions do not concern guide installation.",
     "state": "intentional"
   },
@@ -60,7 +60,7 @@
     "state": "intentional"
   },
   "FR-06:verifies:Obligations": {
-    "fingerprint": "912abccdfbd30379d9ea6a358a5c9c1ac01e6a90a56c2c8a445c82eae101caf7",
+    "fingerprint": "efadc2011ee2451892f40e6d2e36e0af74004792f567d1946a5a15902312eaef",
     "reason": "The receipt fixture embeds a verdict in a decision. Issue management only consumes that result.",
     "state": "intentional"
   },
@@ -95,12 +95,12 @@
     "state": "intentional"
   },
   "FR-12:verifies:Workflows": {
-    "fingerprint": "4965a0411d8a8f5eee95521d5218011ecef01ef2b9c41bc97608bfa8261abb70",
+    "fingerprint": "74feb1149046413603700e885f4ef6654f0aeb82361e2e2fe308e9b9d22fad75",
     "reason": "The adoption suite exercises validator invalidation independently of the agent pack in the same file.",
     "state": "intentional"
   },
   "FR-13:verifies:Workflows": {
-    "fingerprint": "d7722b2a306bce9b0fa4eede583f47872b41acac5ab1d181be60bf52f2bbd40e",
+    "fingerprint": "f881a656d069beea2c1472d88d004eb1a36b3545c66fa99596dc520409e53af9",
     "reason": "These adoption fixtures check protected output writes and rollback independently of the guide content.",
     "state": "intentional"
   },
@@ -130,12 +130,12 @@
     "state": "intentional"
   },
   "FR-18:verifies:Audit": {
-    "fingerprint": "79d477771f4581af13802cc9ef0b9cf4a02e9088841d8497eebcaaa665767122",
+    "fingerprint": "48e9c35435e4205e9c50ae7ec24a26cbbc7babf5c273f52e4e5b333e4e2a3f70",
     "reason": "The bounded history harness checks graph reachability. Its audit role is the independent oracle.",
     "state": "intentional"
   },
   "FR-19:verifies:Audit": {
-    "fingerprint": "961c8b6459753db490841b22c25756392ffa496c83f7d64d6d08e05b8b077502",
+    "fingerprint": "baf755bef4e5eaff8357abb0b76014038ecc52859738fe872982f8668160fb43",
     "reason": "The propagation history is a reference calculation. The observation rule itself belongs to graph reads.",
     "state": "intentional"
   },
@@ -170,7 +170,7 @@
     "state": "intentional"
   },
   "FR-23:verifies:Workflows": {
-    "fingerprint": "c45282e988e4a7a4d81b3f3bc3b45403cadbf91a75ef294593ba5d3909da161b",
+    "fingerprint": "7450e8cbc5987325804cdc72c58a8e1b99c7c63ff6b21cfbd655c977bc9adc66",
     "reason": "The one-cent example checks evidence freshness in an adopted project without using agent procedures.",
     "state": "intentional"
   },
@@ -190,7 +190,7 @@
     "state": "intentional"
   },
   "FR-24:verifies:Audit": {
-    "fingerprint": "dcc3d3e0b541ce0c4f45a7950d903d55d4f53504c5590420a6482ea054b150e9",
+    "fingerprint": "235ce1c735e84bbe197f3f14de19cf3b92b35bc4511eea3c67471aec7e8591e3",
     "reason": "The repair history supplies independent counterexamples. Audit infrastructure does not own application of a candidate.",
     "state": "intentional"
   },
@@ -235,7 +235,7 @@
     "state": "intentional"
   },
   "FR-27:verifies:Workflows": {
-    "fingerprint": "f034b9520738dda97577240b58d4c5b15156ca86d61357c7227245a4984f4fb8",
+    "fingerprint": "d1c04540782abe67e81a18f2d85905f1292c7af7596eb4175836f83a36377a9c",
     "reason": "The adoption receipt test checks a reproducible engine decision independently of workflow installation.",
     "state": "intentional"
   },
@@ -295,7 +295,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "7a8c6af9ef5c27d15f42527ffc4fb3618e9de0e02120071769f78e784d205097",
+    "fingerprint": "7b068481ad5f278060ea4e6c71caf8de87ef795a09eb63fd61e8bd2a86863176",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -315,7 +315,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "c24ce2b2c373091a6828816be77430191d16e009bbf02a7b77e1038d6b0e5cdb",
+    "fingerprint": "c59f452434fbb490038a1042fd3932651f39c276da01a9d4297765fab1162a89",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -335,7 +335,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "dda25a5cf77dc7e69ab8dbe208442959aaf20a71f6c59e5e6788945222c2668d",
+    "fingerprint": "fa542544f7d58dec819c31cd99843dc87055995471e00fce033cd9cf4bf01a58",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -370,7 +370,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "0188be14f903c9e937c8bb0853b67c789456facede5fab1eec8e0e878796e712",
+    "fingerprint": "15f73aa6becb53b0f4825a68bff22e2b054063323cc5420b6ae353a4a0706f5a",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -390,7 +390,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "23197787faec29c173671e4c69a96a4aa19f7f5c05ee040b2e21d8fc94fd7051",
+    "fingerprint": "889b81cb3b5377016d7e795dd09b07409490a0e7add8937be0a6b2eec300ea37",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -430,12 +430,12 @@
     "state": "intentional"
   },
   "FR-38:implements:Validators": {
-    "fingerprint": "c22b562fc8df42a5eb019df28a172b9ef35e76e238de5cd4ff7b3b621050ea0f",
+    "fingerprint": "42bbfe18d590d82c22d565c1001205d8deda33bea21623a36a5545516db1733e",
     "reason": "Claim binding consumes the resolved profile and shared read-only node view. Validator planning and cutoff policy belong to FR-23, while registry projection belongs to Vocabulary and Graph.",
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "0a5006d7ea7d6973c2751d7ead245144446056331290d4491f10167e844c8559",
+    "fingerprint": "d0b725b6cb66ee434443589a6a2e2e80f6f42cb177a02ed9700e6b6d968f225a",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -470,7 +470,7 @@
     "state": "intentional"
   },
   "FR-40:implements:Workspace": {
-    "fingerprint": "36f239309b53798f8b0bf439d6818788a2b49730822d206c391a58df89b0f431",
+    "fingerprint": "bf03bc046ede879cd0a14e3aecd38ede47d8affc4eeb88f514d19968d10e13fd",
     "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
@@ -485,7 +485,7 @@
     "state": "intentional"
   },
   "FR-41:implements:Workspace": {
-    "fingerprint": "841409915ba22543095cf9cb492832bd22a3108b240afb2db7a115f74ace13e7",
+    "fingerprint": "f1a0538d5e5c90969fab50575a249d39d0fd7787e1b9a357c8b09e521473f206",
     "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
@@ -510,7 +510,7 @@
     "state": "intentional"
   },
   "FR-42:implements:Workspace": {
-    "fingerprint": "f9b36e7409563542667b96462cc360f2c63196b22ee482e20f58d202ed01ecca",
+    "fingerprint": "fc4646f2cf5324f3b1d7cd3c6ab89f6eb2da45606ebab6d1896ac3eab8bcc904",
     "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
@@ -545,7 +545,7 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "81386176aa031ff5e09eefa157537cf1b9408e9913877722156ba2d880f14b00",
+    "fingerprint": "078870f1f7293a28409e4a972b11dd51226f77536979e03d32aead036d221a8e",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
     "state": "intentional"
   },

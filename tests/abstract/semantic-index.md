@@ -28,7 +28,7 @@ Proposed. Repeat each EX-04 edit against the previous cache and against empty st
 
 ## AC-19 Non-executing extraction
 
-Proposed. Use a module that writes a sentinel at import and contains an aliased call, a dynamic call and a test assertion. Require zero sentinel writes and unchanged tracked bytes. Compare caller and assertion spans with hand-labelled source. Keep a dynamic target unresolved. Insert a syntax error. Provider results must show partial coverage. Remove the error and compare with a cold scan.
+Proposed. Use a module that writes a sentinel at import and contains an aliased call, a dynamic call and a test assertion. Require zero sentinel writes and unchanged tracked bytes. Compare caller and assertion spans with hand-labelled source. Keep a dynamic target unresolved. Verify that canonical function signatures and syntax digests stay invariant when optional empty AST fields (such as `type_params`) are absent or empty, while distinguishing typed constants (`True` vs `1`, `return` vs `return None`) and formatting-only edits. Insert a syntax error. Provider results must show partial coverage. Remove the error and compare with a cold scan.
 
 ## AC-20 Offline exploration
 
@@ -36,7 +36,7 @@ Proposed. From the balance requirement follow its predicate to a test and its re
 
 ## AC-21 Revalidation boundaries
 
-Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 101. Change the checker version, simulate a timeout and remove the only independent premise of a two-claim cycle. None can establish eligibility. Re-establish one property with an adequate checker and confirm only its branch stops.
+Run EX-01. A passing old test must leave the review stale. Contrast 99, 100 and 101. Under compatible Python runtime policy retain passing receipts and review tokens across different supported Python builds while recording provenance, under exact or minor policy report an explicit runtime mismatch without invalidating static review tokens, and keep non-Python target receipts independent of host Python version changes. Change the checker version, simulate a timeout and remove the only independent premise of a two-claim cycle. None can establish eligibility. Re-establish one property with an adequate checker and confirm only its branch stops.
 
 ## AC-22 Protected repair
 

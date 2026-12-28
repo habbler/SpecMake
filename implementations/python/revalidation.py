@@ -25,10 +25,59 @@ else:
 
 FIELDS = {"claim", "assumptions", "target"}
 VERSION = "property-1"
+PYTHON_FLOOR = (3, 10)
 
 
 def digest(value: object) -> str:
     return sha(canonical(value).encode())
+
+
+def runtime_policy(
+    c: t.Check,
+    target: str,
+    problems: list[str],
+) -> tuple[object, list[str] | None]:
+    spec = c["spec"]
+    uses_python = (
+        target == "python"
+        or "{python}" in spec.get("command", [])
+        or any(
+            "{python}" in a.get("command", [])
+            for a in c.get("comparison", {}).get("targets", {}).values()
+            if not a.get("reference")
+        )
+    )
+    if not uses_python:
+        return f"target:{target}:{spec['version']}", None
+    impl_name = sys.implementation.name
+    cache_tag = sys.implementation.cache_tag or impl_name
+    major, minor = sys.version_info[0], sys.version_info[1]
+    recorded = [cache_tag, sys.version, sys.platform]
+    if (major, minor) < PYTHON_FLOOR:
+        problems.append("unsupported Python runtime (<3.10)")
+    policy = spec.get("runtime", "compatible")
+    if policy == "compatible":
+        descriptor: object = "python>=3.10"
+    elif policy == "minor":
+        descriptor = [impl_name, f"{major}.{minor}"]
+    elif policy == "exact":
+        descriptor = list(recorded)
+    else:
+        raise ValueError(f"invalid runtime policy: {policy}")
+    return descriptor, recorded
+
+
+def format_runtime(rt: object) -> str:
+    if isinstance(rt, list):
+        if len(rt) == 3 and all(isinstance(s, str) for s in rt):
+            tag, ver, plat = rt
+            short_ver = ver.split()[0] if ver.strip() else ""
+            return f"{tag} ({short_ver}, {plat})" if short_ver else f"{tag} ({plat})"
+        if len(rt) == 2 and all(isinstance(s, str) for s in rt):
+            return f"{rt[0]} {rt[1]}"
+    if isinstance(rt, str):
+        return rt
+    return str(rt)
 
 
 def read_basis(
@@ -198,6 +247,8 @@ def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Ch
                 and (not g["targets"] or target in g["targets"])
             ):
                 problems.append(f"{oid} {g['state']}")
+        descriptor, recorded = runtime_policy(c, target, problems)
+        c["recorded_runtime"] = recorded
         c["basis"] = dict(
             protocol=VERSION,
             validator=c["fingerprint"],
@@ -206,7 +257,7 @@ def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Ch
             target=target,
             vocabulary=claim_vocabulary(graph, schema, claim, target),
             links=links,
-            runtime=[sys.implementation.cache_tag, sys.version, sys.platform],
+            runtime=descriptor,
             definitions=definitions,
             observations={k: digest(v) for k, v in values.items()},
         )
@@ -225,8 +276,33 @@ def bind(root: t.Path, rows: t.Rows, checks: t.Checks, saved: t.Records) -> t.Ch
                     eid: checks[parent]["fingerprint"] for eid, parent in c["premises"].items()
                 }
                 c["fingerprint"] = digest(c["basis"])
+                static_basis = {k: v for k, v in c["basis"].items() if k != "runtime"}
+                static_basis["validator"] = c.get("claim_fingerprint", c["basis"]["validator"])
+                static_basis["premises"] = {
+                    eid: checks[parent].get("claim_fingerprint", checks[parent]["fingerprint"])
+                    for eid, parent in c["premises"].items()
+                }
+                c["claim_fingerprint"] = digest(static_basis)
                 c["own"] = receipt_state(c, saved.get(key))
                 c["state"] = "blocked" if blocked(c, ordered) else c["own"]
+                if c["state"] == "stale":
+                    prior = saved.get(key, {})
+                    prior_basis = prior.get("basis") if isinstance(prior, dict) else None
+                    if (
+                        isinstance(prior_basis, dict)
+                        and {k: v for k, v in prior_basis.items() if k != "runtime"}
+                        == {k: v for k, v in c["basis"].items() if k != "runtime"}
+                        and prior_basis.get("runtime") != c["basis"].get("runtime")
+                    ):
+                        old_label = format_runtime(
+                            prior.get("recorded_runtime") or prior_basis.get("runtime")
+                        )
+                        new_label = format_runtime(
+                            c.get("recorded_runtime") or c["basis"].get("runtime")
+                        )
+                        c["runtime_note"] = (
+                            f"runtime mismatch: recorded {old_label}, active {new_label}"
+                        )
             ordered[key] = c
         order.done(*batch)
     for key in sorted(checks.keys() - ordered.keys()):
@@ -244,6 +320,23 @@ def receipt_state(c: t.Check, receipt: t.Record | None) -> t.Receipt:
         return "stale"
     if receipt.get("validator") != c["spec"] or not isinstance(receipt.get("active"), dict):
         return "unknown"
+    if c.get("recorded_runtime") is None:
+        if receipt.get("recorded_runtime") is not None:
+            return "unknown"
+    elif "recorded_runtime" in receipt:
+        rec = receipt["recorded_runtime"]
+        if not (
+            isinstance(rec, list)
+            and len(rec) == 3
+            and all(isinstance(s, str) and s.strip() for s in rec)
+        ):
+            return "unknown"
+        parts = rec[1].split()[0].split(".")[:2]
+        try:
+            if len(parts) != 2 or (int(parts[0]), int(parts[1])) < PYTHON_FLOOR:
+                return "unknown"
+        except ValueError:
+            return "unknown"
     if (
         any(
             not isinstance(items, list)
@@ -317,7 +410,11 @@ def report(checks: t.Checks, saved: t.Records, assessment: t.Record) -> t.Record
             reasons = ["checker reported disagreement"]
         else:
             action = "recheck"
-            reasons = [f"{state} execution evidence"]
+            reasons = (
+                [f"stale execution evidence ({c['runtime_note']})"]
+                if state == "stale" and c.get("runtime_note")
+                else [f"{state} execution evidence"]
+            )
         old = prior.get("basis", {"validator": prior.get("inputs")})
         if not isinstance(old, dict):
             old = {}
@@ -337,6 +434,8 @@ def report(checks: t.Checks, saved: t.Records, assessment: t.Record) -> t.Record
             after=c["fingerprint"],
             changes=delta,
             witness=prior.get("witness") if state == "failed" else None,
+            recorded_runtime=prior.get("recorded_runtime"),
+            active_runtime=c.get("recorded_runtime"),
             read_changes=dict(before=prior.get("active"), after=c.get("active"))
             if c.get("active") != prior.get("active")
             else {},
