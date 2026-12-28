@@ -890,7 +890,7 @@
       "FM-15",
       "FM-24"
     ],
-    "digest": "63bfd1d417b51effe791a788c6f6a34702531b05ff4d187e690cc105759e34f1",
+    "digest": "f425ef8b4bc780ef87232bb79b77159f90dd7f5dcc6770c13c83b595b3249a36",
     "id": "ADR-39",
     "path": "architecture/capability-plans.md",
     "title": "Keep capability planning separate from dispatch"
