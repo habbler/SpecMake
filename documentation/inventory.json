@@ -885,6 +885,18 @@
   },
   {
     "depends": [
+      "AC-41",
+      "FM-14",
+      "FM-15",
+      "FM-24"
+    ],
+    "digest": "63bfd1d417b51effe791a788c6f6a34702531b05ff4d187e690cc105759e34f1",
+    "id": "ADR-39",
+    "path": "architecture/capability-plans.md",
+    "title": "Keep capability planning separate from dispatch"
+  },
+  {
+    "depends": [
       "FR-01",
       "FR-08"
     ],

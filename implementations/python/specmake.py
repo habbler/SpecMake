@@ -283,6 +283,8 @@ def main() -> int:
     trial.add_argument("source")
     trial.add_argument("candidate", type=Path)
     trial.add_argument("--accept", metavar="DIGEST")
+    capabilities_cmd = commands.add_parser("capabilities", help="list contracts or preview a typed plan")
+    capabilities_cmd.add_argument("request", nargs="?", help="project-relative JSON planning request")
     tests = commands.add_parser("test", help="preview or run focused Python tests")
     tests.add_argument("subjects", nargs="*", metavar="ID")
     tests.add_argument("--change", metavar="SCOPE")
@@ -349,6 +351,16 @@ def main() -> int:
     args = parser.parse_args()
     root = args.project.resolve()
     try:
+        if args.command == "capabilities":
+            if __package__:
+                from . import capabilities
+            else:
+                import capabilities
+            contracts: t.Strings = {}
+            if args.request is None and project.config(root)[0]["project"].get("workflows", False):
+                list(workflows(root, {}, contracts))
+            print(json.dumps(capabilities.describe(root, args.request, contracts), indent=2))
+            return 0
         if args.command == "test":
             if __package__:
                 from . import focused
