@@ -49,12 +49,12 @@ class Bootstrap(unittest.TestCase):
         # Choose a non-prerequisite to isolate the report projections from test freshness.
         rule = self.root / "rules/generators/reports.md"
         rule.write_bytes(rule.read_bytes() + b"More detail.\n")
-        self.assertEqual(self.changes(), {"index.html", "inventory.json", "reports.json"})
+        self.assertEqual(self.changes(), {"rule.html", "inventory.json", "reports.json"})
 
     def test_title(self):
         rule = self.root / "rules/generators/reports.md"
         rule.write_bytes(rule.read_bytes().replace(b"## RULE-05 ", b"## RULE-05 New "))
-        self.assertEqual(self.changes(), {"index.html", "inventory.json", "catalog.md", "reports.json"})
+        self.assertEqual(self.changes(), {"rule.html", "index.html", "inventory.json", "catalog.md", "reports.json"})
 
     def test_duplicate(self):
         self.source.write_bytes(self.source.read_bytes() + b"## BR-01 Collision\n")
@@ -86,29 +86,64 @@ class Bootstrap(unittest.TestCase):
             plan(self.root)
 
     def test_handbook(self):
+        import posixpath
         import re
-        page = (self.root / "docs/index.html").read_text("utf8")
-        ids = re.findall(r' id="([^"]+)"', page)
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertTrue(all(k in ids for k in re.findall(r'href="#([^"]+)"', page)))
-        self.assertTrue(all(r["id"] in ids for r in index(self.root)))
+        docs = self.root / "docs"
+        pages = [docs / "index.html", *sorted((docs / "handbook").glob("*.html"))]
+        self.assertTrue((docs / "handbook/fr.html").exists())
+        self.assertTrue((docs / "handbook/ontology.html").exists())
+        self.assertTrue((docs / "handbook/usage.html").exists())
+        self.assertTrue((docs / "handbook/development.html").exists())
+        all_ids: dict[str, str] = {}
+        for page_file in pages:
+            rel = page_file.relative_to(docs).as_posix()
+            text = page_file.read_text("utf8")
+            ids = re.findall(r' id="([^"]+)"', text)
+            self.assertEqual(len(ids), len(set(ids)), rel)
+            for key in ids:
+                self.assertNotIn(key, all_ids, f"duplicate ID {key}")
+                all_ids[key] = rel
+        for page_file in pages:
+            rel = page_file.relative_to(docs).as_posix()
+            text = page_file.read_text("utf8")
+            for href in re.findall(r'href="([^"]+)"', text):
+                if href.startswith(("http://", "https://")):
+                    continue
+                if href.startswith("#"):
+                    self.assertEqual(all_ids.get(href[1:]), rel, f"{rel} -> {href}")
+                else:
+                    target, _, frag = href.partition("#")
+                    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), target))
+                    self.assertTrue((docs / resolved).exists(), f"{rel} -> {href}")
+                    if frag:
+                        self.assertEqual(all_ids.get(frag), resolved, f"{rel} -> {href}")
+        for row in index(self.root):
+            group = row["id"].split("-")[0].lower()
+            self.assertEqual(all_ids.get(row["id"]), f"handbook/{group}.html")
+        fr_page = (docs / "handbook/fr.html").read_text("utf8")
+        usage_page = (docs / "handbook/usage.html").read_text("utf8")
         stages = json.loads((self.root / "metadata/development.json").read_bytes())["requirements"]
         for key, (stage, *_) in stages.items():
-            article = page.split(f'<article id="{key}">')[1].split('</article>')[0]
-            link = f'href="#use-{key}"'
+            article = fr_page.split(f'<article id="{key}">')[1].split('</article>')[0]
+            link = f'href="usage.html#use-{key}"'
             if stage in {"in progress", "implemented", "verified", "released"}:
                 self.assertIn(link, article)
-                guide = page.split(f'<section id="use-{key}">')[1].split('</section>')[0]
+                guide = usage_page.split(f'<section id="use-{key}">')[1].split('</section>')[0]
                 self.assertIn("<pre>", guide)
-                self.assertIn(f'href="#{key}"', guide)
+                self.assertIn(f'href="fr.html#{key}"', guide)
                 if stage == "in progress":
                     self.assertIn("Partial", guide)
             else:
                 self.assertNotIn(link, article)
         self.source.write_bytes(self.source.read_bytes() + b"<script>bad()</script>\n")
-        expected = plan(self.root)[self.root / "docs/index.html"]
+        planned = plan(self.root)
+        expected = planned[docs / "handbook/br.html"]
         self.assertIn(b"&lt;script&gt;bad()", expected)
         self.assertNotIn(b"<script>bad()", expected)
+        self.assertNotIn(docs / "handbook/fr.html", planned)
+        # Protected writes apply to generated section subpages.
+        (docs / "handbook/fr.html").write_bytes(b"hand edited")
+        self.assertIn(docs / "handbook/fr.html", plan(self.root).conflicts)
 
     def test_handbook_only(self):
         example = self.root / "examples/posting/README.md"

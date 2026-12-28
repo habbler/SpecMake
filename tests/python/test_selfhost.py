@@ -72,7 +72,7 @@ class SelfHosting(unittest.TestCase):
                 )
                 self.assertIn(f'/blob/main/{entry["path"]}#L{entry["line"]}"', row)
                 self.assertEqual(
-                    re.findall(r"index.html#(FR-\d+)", row),
+                    re.findall(r"handbook/fr\.html#(FR-\d+)", row),
                     sorted(entry["requirements"]),
                 )
             self.assertEqual(seen, set(report["functions"]))
@@ -129,7 +129,7 @@ class SelfHosting(unittest.TestCase):
                     status, "linked" if item["requirements"] else "unlinked"
                 )
                 self.assertEqual(
-                    re.findall(r"index.html#(FR-\d+)", row),
+                    re.findall(r"handbook/fr\.html#(FR-\d+)", row),
                     sorted(item["requirements"]),
                 )
             claims = development.assess(root, rows, groups)["requirements"]

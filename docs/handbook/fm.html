@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formal model · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="#group-FM" aria-current="page">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-FM"><h2>Formal model</h2>
+<article id="FM-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-01">FM-01</a><h3>State and observations</h3>
+<p>Let S be a finite map from stable IDs to revisions. A revision has kind, content, regions and role. A target T maps dimensions to versioned values. A query q is a deterministic function of S and T returning a canonical value or an explicit absence. Its observation is (query identity, query version, digest of value). Errors are distinct from absence. A membership query includes sorted member IDs and the projections actually consumed. Ordered queries retain order.</p>
+<p>A receipt e records claim c, subject projection p, checker v, assumptions A, environment E, verdict and the set D of observations. Define</p>
+<pre>current(e,S,T) =
+  resolved(c,p,A) AND verdict(e) = pass
+  AND fingerprint(c,p(S),v,A,E) = e.key
+  AND for all d in D, observe(d.query,S,T) = d</pre>
+<p>All required prerequisite claims must also be current. Evaluate this recursively over an acyclic justification graph. Reject circular self-justification. Missing observations or an unsupported receipt version imply unknown. A current passing test proves only that test under its recorded conditions.</p>
+<div class="links">Depends on <a href="fr.html#FR-03">FR-03</a> <a href="fr.html#FR-06">FR-06</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-02">ARCH-02</a> <a href="arch.html#ARCH-11">ARCH-11</a> <a href="arch.html#ARCH-14">ARCH-14</a> <a href="#FM-04">FM-04</a> <a href="#FM-07">FM-07</a> <a href="#FM-09">FM-09</a> <a href="#FM-11">FM-11</a> <a href="#FM-14">FM-14</a> <a href="inv.html#INV-07">INV-07</a> <a href="sk.html#SK-02">SK-02</a> <a href="sk.html#SK-07">SK-07</a></div>
+</article>
+<article id="FM-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-02">FM-02</a><h3>Repair relation</h3>
+<p>Let R(x,y) mean output y satisfies the required constraints for input x. For an edit to x&#x27;, retain y if R(x&#x27;,y) is established. Otherwise search for z satisfying R(x&#x27;,z) minimizing a project-defined cost over interface breakage, lost decisions, edit size, complexity and performance. Hard constraints dominate cost. This is a specification of preference, with no promise of global optimization. If no candidate can be verified, return diagnostics and preserve y. A generator may be nondeterministic. Its accepted output is a new versioned input to subsequent checks.</p>
+<div class="links">Depends on <a href="fr.html#FR-04">FR-04</a></div>
+<div class="links">Used by <a href="adr.html#ADR-27">ADR-27</a> <a href="arch.html#ARCH-02">ARCH-02</a> <a href="arch.html#ARCH-11">ARCH-11</a> <a href="inv.html#INV-11">INV-11</a> <a href="sk.html#SK-02">SK-02</a> <a href="sk.html#SK-05">SK-05</a> <a href="sk.html#SK-17">SK-17</a></div>
+</article>
+<article id="FM-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/model.md">Source ↗</a><a class="id" href="#FM-03">FM-03</a><h3>Invariants</h3>
+<ol><li>Reindex(checkout, empty cache) and reindex(checkout, warm cache) yield identical normalized identities, observations and outstanding obligations for the same environment.</li><li>If a recomputation leaves a consumed projection unchanged, that edge alone causes no downstream work. Update its read set even if its value stays equal.</li><li>For live target roots L and retired roots X, retirement candidates are Reach(X) minus Reach(L), restricted to owned outputs with unchanged recorded bytes. References outside the target graph count as live roots.</li><li>A relocation preserving bytes and logical context cannot invalidate a content-only consumer. A location consumer observes the new path and span.</li><li>For each abstract case a and target t in scope, normalize(t,run(t,a)) belongs to Allowed(a). Agreement alone is insufficient. Report divergence separately where Allowed permits multiple results.</li><li>Applying an accepted plan twice to unchanged inputs produces no second patch. Replaying a plan requires exact base observations and write preconditions.</li></ol>
+<div class="links">Depends on <a href="fr.html#FR-05">FR-05</a> <a href="fr.html#FR-07">FR-07</a></div>
+<div class="links">Used by <a href="ac.html#AC-25">AC-25</a> <a href="adr.html#ADR-29">ADR-29</a> <a href="arch.html#ARCH-03">ARCH-03</a> <a href="arch.html#ARCH-11">ARCH-11</a> <a href="arch.html#ARCH-14">ARCH-14</a> <a href="arch.html#ARCH-16">ARCH-16</a> <a href="#FM-11">FM-11</a> <a href="inv.html#INV-01">INV-01</a> <a href="inv.html#INV-08">INV-08</a> <a href="inv.html#INV-09">INV-09</a> <a href="inv.html#INV-10">INV-10</a> <a href="sk.html#SK-02">SK-02</a> <a href="sk.html#SK-09">SK-09</a></div>
+</article>
+<article id="FM-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/graph.md">Source ↗</a><a class="id" href="#FM-04">FM-04</a><h3>Snapshot and well-formed edges</h3>
+<p>Proposed. For checkout S, environment E, target T and ontology version O, let G(S,E,T,O) be a finite directed multigraph. V maps persistent IDs to entity records. K maps each record to a kind in O. P maps (subject, property, version, T) to a typed observation. A maps assertion IDs to origin, standing and basis. Each edge has its own ID, also a key in A. Parallel edges may observe different properties.</p>
+<pre>e = (id, u, r, v, p, context)
+typed(e) = u in V and v in V and r in O.relations
+           and K(u) &lt;= domain(r) and K(v) &lt;= range(r)
+           and p is defined for v or is an explicit whole-subject selector</pre>
+<p>Here &lt;= is reflexive ancestor membership, with the subtype on the left. A context selects the target and environment. The active accepted graph contains only typed, resolved, accepted assertions in context. Keep unresolved records in a diagnostic set. A missing endpoint prevents a complete answer. A Function implementing a Predicate is well typed. A Predicate calling a Function violates the domain of calls. An unregistered relation is a schema error.</p>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="ont.html#ONT-02">ONT-02</a> <a href="ont.html#ONT-03">ONT-03</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-12">ARCH-12</a> <a href="#FM-05">FM-05</a> <a href="inv.html#INV-02">INV-02</a></div>
+</article>
+<article id="FM-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/graph.md">Source ↗</a><a class="id" href="#FM-05">FM-05</a><h3>Scoped reachability and negative answers</h3>
+<p>Proposed. Fix a revision, target, standing filter and relation set. Let R contain the selected edges in query direction. For prerequisite queries follow reads as stored. For impact traverse them in reverse and include potentially affected candidates as uncertain. Keep context, support and history separately identifiable.</p>
+<pre>Q(0) = {seed}
+Q(i+1) = Q(i) union {v where some u in Q(i) has (u,v) in R}</pre>
+<p>For a known seed, stop when the finite set stabilizes. Retain one shortest witness per reachable ID, breaking ties lexicographically by edge IDs. Retain distinct relevant property edges for planning. A cycle terminates without losing edges. An unknown seed is an error. Return members plus complete, partial or unknown and reasons. A depth bound with an unexplored frontier gives partial. An empty complete result establishes absence only inside the declared scope.</p>
+<div class="links">Depends on <a href="#FM-04">FM-04</a> <a href="fr.html#FR-18">FR-18</a></div>
+<div class="links">Used by <a href="adr.html#ADR-21">ADR-21</a> <a href="#FM-08">FM-08</a> <a href="inv.html#INV-12">INV-12</a></div>
+</article>
+<article id="FM-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/identity.md">Source ↗</a><a class="id" href="#FM-06">FM-06</a><h3>Resolve regions before comparing content</h3>
+<p>Proposed. For identity x and revision s, let B(x,s) be the ordered sequence of required (role, ordinal, locator) records. A locator has path, byte interval, source fingerprint and recoverable text context. Structural hints are optional. Let C(b,s) contain all candidates meeting the binding policy for region b. Compare UTF-8 bytes at half-open intervals. Use one-based Unicode scalar columns for display at this boundary. Providers report their own offset convention for conversion.</p>
+<pre>resolve(b,s) = conflicting  if explicit identity assertions disagree
+               missing      if no candidate remains
+               ambiguous    if multiple remain or a unique match lacks support
+               resolved     otherwise</pre>
+<p>Apply the first matching rule. Resolve x only if every required region resolves consistently and uniquely. Compare revision identity separately from logical ID. Equal digests across files do not establish identity. A unique unchanged declaration moved in the same scope preserves x. A second identical declaration in an equally plausible scope needs a decision. A split records successors and retires the former binding without recycling x.</p>
+<div class="links">Depends on <a href="arch.html#ARCH-04">ARCH-04</a> <a href="arch.html#ARCH-05">ARCH-05</a> <a href="fr.html#FR-17">FR-17</a></div>
+<div class="links">Used by <a href="#FM-07">FM-07</a> <a href="inv.html#INV-03">INV-03</a></div>
+</article>
+<article id="FM-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/validity.md">Source ↗</a><a class="id" href="#FM-07">FM-07</a><h3>Classify observations conservatively</h3>
+<p>Proposed. For observation q in FM-01, define obs(q,s) as value with type and version, explicit absence, or unknown with cause. Compare old and new results only under matching query semantics, target and assumptions. Two comparable values with the same canonical representation are equal for q. Two known absences are equal for q. A member appearing after absence is a change. Unknown compared with anything is unknown, even another timeout.</p>
+<p>For a property requiring semantic equivalence, equality means equality under the declared assurance policy. Unchanged signatures do not establish equal behavior. In the exact ledger a formatting-only move can preserve the predicate while changing its locator. A tolerance of one cent changes the outcome for 99 against 100. At 100 against 100 both predicates agree, making that witness insufficient.</p>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FM-06">FM-06</a> <a href="fr.html#FR-19">FR-19</a></div>
+<div class="links">Used by <a href="adr.html#ADR-22">ADR-22</a> <a href="arch.html#ARCH-14">ARCH-14</a> <a href="#FM-08">FM-08</a> <a href="plan.html#PLAN-05">PLAN-05</a></div>
+</article>
+<article id="FM-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/validity.md">Source ↗</a><a class="id" href="#FM-08">FM-08</a><h3>Recompute to a safe stopping point</h3>
+<p>Proposed. Start from changed, unknown or removed observations and changed edge sets. Use the union of old and candidate reverse reads so a removed dependency is visible. Mark a consumer pending if any required read is changed or unknown. If a scope is incomplete, include the broader enclosing check. Process affected components in dependency order. A recomputation replaces its full read set, including negative reads.</p>
+<pre>stop(e) = equal(consumed projection on e)
+          and adequate current evidence for that projection
+          and no unresolved premise needed by e</pre>
+<p>Stop only along that edge. Another incoming change may still require work. A diamond with one unchanged arm and one changed arm must reconsider its join. For recursive structural components, accumulate a finite set of pending IDs until stable. For non-monotone execution cycles without a declared evaluator, return unknown and an obligation. A justification cycle cannot establish a claim. Use a configured retry bound for unstable providers. On exhaustion preserve the prior accepted tree and return unknown.</p>
+<div class="links">Depends on <a href="#FM-05">FM-05</a> <a href="#FM-07">FM-07</a> <a href="fr.html#FR-20">FR-20</a> <a href="fr.html#FR-23">FR-23</a></div>
+<div class="links">Used by <a href="adr.html#ADR-26">ADR-26</a> <a href="arch.html#ARCH-08">ARCH-08</a> <a href="arch.html#ARCH-14">ARCH-14</a> <a href="#FM-11">FM-11</a> <a href="inv.html#INV-01">INV-01</a> <a href="inv.html#INV-08">INV-08</a> <a href="plan.html#PLAN-06">PLAN-06</a></div>
+</article>
+<article id="FM-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/validity.md">Source ↗</a><a class="id" href="#FM-09">FM-09</a><h3>Separate applicability from acceptance</h3>
+<p>Proposed. For a claim c at snapshot s, let R be the required evidence set under its assurance policy. Let B be its blocking obligations. An acceptance decision refers to the current review boundary defined by FR-12. For a verified or released claim require:</p>
+<pre>eligible(c,s) = resolved(c,s) and R is nonempty
+                and every e in R is current under FM-01
+                and every blocker in B is resolved
+                and a reasoned decision matches the review boundary
+                and no unresolved contradictory witness applies</pre>
+<p>A failing distinguishing case refutes the scoped claim. Missing proof, a validator timeout or an out-of-date review leaves eligibility unestablished. A fresh pass on an old exact-balance test cannot approve a different tolerance. This predicate governs promotion. It does not purport to decide equivalence of arbitrary programs.</p>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="fr.html#FR-12">FR-12</a> <a href="fr.html#FR-23">FR-23</a> <a href="rule.html#RULE-01">RULE-01</a></div>
+<div class="links">Used by <a href="adr.html#ADR-26">ADR-26</a> <a href="arch.html#ARCH-13">ARCH-13</a> <a href="#FM-11">FM-11</a> <a href="inv.html#INV-06">INV-06</a> <a href="inv.html#INV-07">INV-07</a> <a href="inv.html#INV-13">INV-13</a> <a href="plan.html#PLAN-09">PLAN-09</a></div>
+</article>
+<article id="FM-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/self-hosting.md">Source ↗</a><a class="id" href="#FM-10">FM-10</a><h3>Observable engine decisions</h3>
+<p>On a finite graph with unique IDs and defined prerequisites, closure is the least set containing the roots and closed under prerequisite edges. Its observable ID sequence is sorted and duplicate free. Cycles terminate and disconnected nodes remain absent.</p>
+<p>For a well-formed current token, no decision means missing. A decision is current exactly when it carries that token and a nonblank textual reason. Otherwise it is stale.</p>
+<p>For a unique local binding and one matching issue without competing markers, linked means that the discussion is closed exactly when the obligation is resolved. A closed discussion with unresolved work yields closed-unresolved. A resolved obligation with an open discussion yields review-closure.</p>
+<p>The independent executable cases are in tools/core_contract.py. Test results establish these observations only for the exercised inputs.</p>
+<div class="links">Depends on <a href="fr.html#FR-03">FR-03</a> <a href="fr.html#FR-10">FR-10</a> <a href="fr.html#FR-12">FR-12</a> <a href="fr.html#FR-26">FR-26</a></div>
+<div class="links">Used by <a href="ac.html#AC-26">AC-26</a> <a href="arch.html#ARCH-11">ARCH-11</a> <a href="arch.html#ARCH-15">ARCH-15</a> <a href="#FM-11">FM-11</a> <a href="#FM-12">FM-12</a> <a href="#FM-15">FM-15</a></div>
+</article>
+<article id="FM-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/engine-correctness.md">Source ↗</a><a class="id" href="#FM-11">FM-11</a><h3>Decisions, observations and fault detection</h3>
+<p>Proposed contract for FR-27. Fix the contract version, target and explicit environment. Let S be an immutable domain snapshot, A a typed action, and D(S,A) a decision containing the next logical state, observations and proposed effects, or a tagged rejection or unknown outcome with a reason. Effects describe intentions. A separate executor validates write preconditions and performs authorized effects.</p>
+<pre>S_before = value(S) before D
+value(S) after D = S_before
+D(S,A) = D(copy(S),A) under the same explicit inputs
+external_writes(D) = ∅</pre>
+<p>An alias to a mutable child is part of the input. Freezing only the outer record does not establish preservation. Internal work lists are permissible when they cannot escape or change the caller&#x27;s state. Rejected, unresolved or stale proposals must authorize no writes.</p>
+<p>For each declared finite history h, apply the same external actions to an engine and an independent model, each starting from its own copy of the initial fixture. Let E(p) denote the warm engine observation after prefix p. Let M(p) be the allowed observations computed from the rules and independent model state. Include the empty prefix.</p>
+<pre>for every p in prefixes(h), normalize(E(p)) ∈ M(p)</pre>
+<p>Compare actual reads including negative reads, values, evidence applicability, review eligibility, planned writes and rejection reasons as relevant to the action. Preserve observable order and distinguish known absence from failed lookup. Normalize only declared incidental differences. A missing model answer makes the comparison inconclusive. The model must not call the production selector, validity predicate or planner to compute its expected answer. A cold run of the same algorithm is a useful additional check.</p>
+<div class="scroll"><table>
+<tr><th>Domain</th><th>Required observation</th><th>Fault that must be distinguishable</th></tr>
+<tr><td>Propagation</td><td>Replace the read set after recomputation even if the value is equal</td><td>Retain the former branch on equal output</td></tr>
+<tr><td>Evidence</td><td>A changed review input invalidates the old decision, even after a passing rerun</td><td>Accept any nonblank previous approval</td></tr>
+<tr><td>Repair</td><td>A changed base invalidates a preview. Reapplying an already satisfied plan proposes no further edits</td><td>Ignore the base check or repeat a completed write</td></tr>
+</table></div>
+<p>For each check c and isolated, single-change mutant m, require c to pass on the unmodified baseline under the same conditions. Count a detection only when the mutant violates the intended assertion or produces the targeted static diagnostic. Record a concrete witness. A timeout, broken fixture, missing checker or unrelated crash is inconclusive. A surviving applicable mutant is a gap until independently explained. Require justification for equivalence within the stated domain.</p>
+<pre>detected(c,m) = baseline_pass(c) AND intended_failure(c,m)
+detected_any(m) = exists c with detected(c,m)</pre>
+<p>Report per-check results and the number of distinct detected faults. For comparable non-equivalent mutants with conclusive results, report detected and surviving counts with their denominator. Report invalid, equivalent and inconclusive cases separately. An empty denominator has no score. A passing run over a finite set is evidence only for that set.</p>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="#FM-03">FM-03</a> <a href="#FM-08">FM-08</a> <a href="#FM-09">FM-09</a> <a href="#FM-10">FM-10</a> <a href="fr.html#FR-27">FR-27</a></div>
+<div class="links">Used by <a href="ac.html#AC-28">AC-28</a> <a href="plan.html#PLAN-11">PLAN-11</a></div>
+</article>
+<article id="FM-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/commit-check.md">Source ↗</a><a class="id" href="#FM-12">FM-12</a><h3>Admission of an engine change</h3>
+<p>Let B be the comparison commit and I the staged tree. Compare regular Python sources under implementations/python by relative path. For each changed file, compare functions by qualified name and Python AST including decorators, defaults and nested bodies. A new or unequal function must independently have a witness. For changes with no such function, including removals and module statements, require an explicit path assignment in metadata/module-requirements.json when the module AST changes. Identical syntax needs no new witness.</p>
+<p>A witness for function f is an accepted Python implements edge anchored at f whose target R is an indexed framework FR. A file assignment names R directly. Require an active development mapping for R, a mapped AC with a trace path through an FM to R and an accepted Python verifies binding from a resolved unittest declaration to R. Require current passing suite evidence for that mapping. A proposed link, a test linked to another requirement or an isolated example cannot substitute. For a new FR used as a witness require a local obligation linking it. An unchanged prior FR may be reused.</p>
+<p>Admit exactly when all required witnesses exist and the framework report check succeeds for engine edits. Missing base, invalid source, ambiguous binding or unavailable evidence fails closed. With no changed Python engine file this Python predicate has no work. FM-18 applies independently. The predicate describes the staged result, not intermediate edits. A final diff cannot prove a specification was written first.</p>
+<div class="links">Depends on <a href="#FM-10">FM-10</a> <a href="fr.html#FR-28">FR-28</a></div>
+<div class="links">Used by <a href="ac.html#AC-29">AC-29</a> <a href="adr.html#ADR-31">ADR-31</a> <a href="#FM-13">FM-13</a> <a href="#FM-18">FM-18</a></div>
+</article>
+<article id="FM-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/hook-activation.md">Source ↗</a><a class="id" href="#FM-13">FM-13</a><h3>Hook state and transitions</h3>
+<p>The applicability boundary is a project root with its own .git entry. Resolve its effective pre-commit via Git. An ordinary executable file is active if it matches the managed launcher, the framework&#x27;s staged versioned hook at its canonical path, or a separately registered manager at the reviewed path and content digest. Missing, disabled, changed or unrecognized hooks are inactive. External registration is a local assertion about delegation. It does not prove execution.</p>
+<p>For applicable projects check succeeds iff ordinary checks succeed and activation holds. Build preserves its ordinary verdict and warns if inactive. Automatic installation creates only an absent default local file, with exclusive creation. Never replace a file or change core.hooksPath. An explicit install is idempotent on active hooks and fails on conflicts. Inspection must not execute a discovered hook. A staged check propagates failure and leaves sources and index unchanged.</p>
+<div class="links">Depends on <a href="#FM-12">FM-12</a> <a href="fr.html#FR-29">FR-29</a></div>
+<div class="links">Used by <a href="ac.html#AC-30">AC-30</a> <a href="adr.html#ADR-32">ADR-32</a></div>
+</article>
+<article id="FM-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance.md">Source ↗</a><a class="id" href="#FM-14">FM-14</a><h3>Applicability lattice</h3>
+<p>Let U be a finite nonempty set of named feasible triples. Each axis is a finite rooted forest. A label denotes the rows assigned to itself or any descendant. The lattice is P(U) ordered by inclusion, with intersection, union, empty bottom and top U. Disjoint process branches may communicate. Neither a message nor a prerequisite adds an ancestor.</p>
+<p>Intersect the labels of each selector, treating missing axes as U. Union these results across a nonempty list. Reject any empty selector result and unknown axis or label. For change C and relevance S, mark throughout if C is contained in S, partial if the intersection is nonempty but smaller than C, otherwise omit. Missing classification is unknown. Follow accepted depends_on links to a fixed point, keeping each item once. A prerequisite can be unknown or disjoint without becoming applicable. Preserve edge identity for related accepted evidence.</p>
+<div class="links">Depends on <a href="#FM-01">FM-01</a> <a href="fr.html#FR-30">FR-30</a></div>
+<div class="links">Used by <a href="ac.html#AC-31">AC-31</a> <a href="adr.html#ADR-33">ADR-33</a> <a href="adr.html#ADR-39">ADR-39</a> <a href="#FM-15">FM-15</a> <a href="#FM-16">FM-16</a></div>
+</article>
+<article id="FM-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance.md">Source ↗</a><a class="id" href="#FM-15">FM-15</a><h3>Focused execution</h3>
+<p>For explicit IDs use exactly those subjects. For a change use the FM-14 entries including prerequisites and conservatively include unclassified requirements and formal clauses. Select a test once if a resolved declaration has an accepted verifies edge with Python or wildcard target to a subject. Include direct verification of specifications. Report unlinked inventory entries separately. A focused result is relative to declared links, never a proof of independence.</p>
+<p>When a requested ID, a scoped requirement or a formal clause lacks a mapped test, or graph diagnostics leave coverage uncertain, explain and use full discovery. Reject unknown IDs, broken declarations and a zero-test run. Listing is static. Running requires the project&#x27;s trusted Python unittest environment. Preserve the original receipts and reviews in all cases.</p>
+<div class="links">Depends on <a href="#FM-10">FM-10</a> <a href="#FM-14">FM-14</a> <a href="fr.html#FR-31">FR-31</a></div>
+<div class="links">Used by <a href="ac.html#AC-32">AC-32</a> <a href="adr.html#ADR-33">ADR-33</a> <a href="adr.html#ADR-39">ADR-39</a> <a href="#FM-17">FM-17</a></div>
+</article>
+<article id="FM-16"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance-adoption.md">Source ↗</a><a class="id" href="#FM-16">FM-16</a><h3>Framework coverage and projections</h3>
+<p>Let A be the IDs indexed from framework FR, NFR, FM, INV and AC sections, independent of semantic declarations and development stage. Each member must have an explicit properties.relevancy selector list in metadata/semantic.json denoting a nonempty subset of the framework universe in metadata/relevance.json under FM-14. An explicit universal selector requires a recorded justification. Absence means unknown.</p>
+<p>For a given revision and selection, use the same context IDs for the brief and both views. Project component containment and directed flows with protocol and payload type into the block view. Project process containment, transitions, guards and participating components into the process view. Preserve identity and direction. Keep accepted evidence and prerequisite edges separate from containment.</p>
+<div class="links">Depends on <a href="#FM-14">FM-14</a> <a href="fr.html#FR-32">FR-32</a></div>
+<div class="links">Used by <a href="ac.html#AC-33">AC-33</a> <a href="adr.html#ADR-34">ADR-34</a> <a href="#FM-17">FM-17</a> <a href="#FM-18">FM-18</a> <a href="#FM-19">FM-19</a></div>
+</article>
+<article id="FM-17"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance-adoption.md">Source ↗</a><a class="id" href="#FM-17">FM-17</a><h3>Workflow obligations</h3>
+<p>For each workflow that selects, changes or verifies scope, declare the applicable inputs, outputs and checks in its contract and instructions. Repository and installed copies must agree. Record the revision, selectors, throughout and partial matches, prerequisites, evidence locations and unknowns in the change brief. If scope or model inputs change, recompute before relying on the brief. If selection is unavailable, disclose the gap and retain broader review.</p>
+<p>An authoring workflow must account for added, changed and retired IDs and refresh affected views. A read-only inquiry reports gaps without repairing them. Preview tests without executing project code. Apply FM-15 to authorized focused runs and keep full-suite receipts and acceptance decisions independent.</p>
+<div class="links">Depends on <a href="#FM-15">FM-15</a> <a href="#FM-16">FM-16</a> <a href="fr.html#FR-33">FR-33</a></div>
+<div class="links">Used by <a href="ac.html#AC-34">AC-34</a> <a href="adr.html#ADR-34">ADR-34</a> <a href="sk.html#SK-01">SK-01</a> <a href="sk.html#SK-02">SK-02</a> <a href="sk.html#SK-03">SK-03</a> <a href="sk.html#SK-04">SK-04</a> <a href="sk.html#SK-05">SK-05</a> <a href="sk.html#SK-06">SK-06</a> <a href="sk.html#SK-07">SK-07</a> <a href="sk.html#SK-08">SK-08</a> <a href="sk.html#SK-09">SK-09</a> <a href="sk.html#SK-10">SK-10</a> <a href="sk.html#SK-11">SK-11</a> <a href="sk.html#SK-12">SK-12</a> <a href="sk.html#SK-13">SK-13</a> <a href="sk.html#SK-14">SK-14</a> <a href="sk.html#SK-15">SK-15</a> <a href="sk.html#SK-16">SK-16</a> <a href="sk.html#SK-17">SK-17</a></div>
+</article>
+<article id="FM-18"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance-adoption.md">Source ↗</a><a class="id" href="#FM-18">FM-18</a><h3>Candidate validity and incremental adoption</h3>
+<p>Evaluate the candidate tree without unstaged files. Validate the complete model under FM-14, including unique identities, acyclic hierarchies, feasible triples, nonempty selector results, resolved endpoints, typed directed flows and process participants. Reject malformed declarations, dangling references and projections inconsistent with FM-16. Report stable diagnostics ordered by artifact and location.</p>
+<p>Let M(T) be the set of IDs in A(T) missing a classification. SpecMake requires M(candidate) empty. In incremental mode require M(candidate) to be a subset of M(base), using the trusted comparison revision. A move retains identity. A count alone would allow a new gap to replace a repaired one. Missing baseline evidence cannot excuse a gap. Invalid declarations never qualify as missing. Apply the same predicate to staged and CI inputs, independently of the Python change filter in FM-12.</p>
+<div class="links">Depends on <a href="#FM-12">FM-12</a> <a href="#FM-16">FM-16</a> <a href="fr.html#FR-34">FR-34</a></div>
+<div class="links">Used by <a href="ac.html#AC-35">AC-35</a> <a href="adr.html#ADR-34">ADR-34</a></div>
+</article>
+<article id="FM-19"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance-review.md">Source ↗</a><a class="id" href="#FM-19">FM-19</a><h3>Candidate witnesses</h3>
+<p>Resolve selectors with FM-14. For a classified subject, compare the effective components with owners of resolved accepted implements and verifies declarations. An owner names a component, independently of applicability. Report uncovered governed files and unavailable witnesses. Compare directly dependent requirements for disjoint context sets. Check explicit process selectors against feasible participants, and explicit mentions of protocol or payload against both endpoints. Match bounded component names and declared aliases in requirement text. Report an outside owner observed in at least two distinct recorded commits changing the same requirement. History is frozen input so checkout depth cannot change the gate.</p>
+<p>Group witnesses deterministically by subject, signal and candidate. A finding is a question, never a new edge. Include BR with FR, NFR, FM, INV and AC in governed coverage. In SpecMake cover every indexed section and workflow as well.</p>
+<div class="links">Depends on <a href="#FM-16">FM-16</a> <a href="fr.html#FR-35">FR-35</a></div>
+<div class="links">Used by <a href="ac.html#AC-36">AC-36</a> <a href="adr.html#ADR-35">ADR-35</a> <a href="#FM-20">FM-20</a> <a href="sk.html#SK-10">SK-10</a></div>
+</article>
+<article id="FM-20"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance-review.md">Source ↗</a><a class="id" href="#FM-20">FM-20</a><h3>Decision freshness</h3>
+<p>For each identity bind sorted evidence, subject content and applicable context tuples to a digest. A decision stores that digest, a nonblank reason and either confirmed or intentional. No decision means unreviewed. A different digest or absent witness makes a retained decision obsolete. Reject malformed or duplicate records. A corrected relationship removes the finding. Retire the corresponding decision in the same reviewed change. An intentional exclusion never changes selectors.</p>
+<div class="links">Depends on <a href="#FM-19">FM-19</a> <a href="fr.html#FR-36">FR-36</a></div>
+<div class="links">Used by <a href="ac.html#AC-37">AC-37</a> <a href="adr.html#ADR-35">ADR-35</a> <a href="#FM-21">FM-21</a> <a href="sk.html#SK-10">SK-10</a></div>
+</article>
+<article id="FM-21"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/relevance-review.md">Source ↗</a><a class="id" href="#FM-21">FM-21</a><h3>Snapshot admission</h3>
+<p>Apply FM-18 and FM-20 independently. Complete mode admits only current intentional exclusions or no findings. Incremental mode also permits an unreviewed identity with identical fingerprint and unreviewed state in the trusted base. Missing comparison evidence cannot justify debt. A stale, confirmed or newly unreviewed finding fails even if the total falls. Run the same predicate on every staged tree and CI comparison without reading unstaged decisions.</p>
+<div class="links">Depends on <a href="#FM-20">FM-20</a> <a href="fr.html#FR-37">FR-37</a></div>
+<div class="links">Used by <a href="ac.html#AC-38">AC-38</a> <a href="adr.html#ADR-35">ADR-35</a> <a href="sk.html#SK-10">SK-10</a></div>
+</article>
+<article id="FM-22"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/reflective-ontology.md">Source ↗</a><a class="id" href="#FM-22">FM-22</a><h3>Reflective registry projection</h3>
+<p>For a well-formed schema S let R(S) be its unique canonical projection. For each kind k emit a definition with identity (ontology, version, kind, name), parent (if any), and defining locator. For each relation r emit a definition with identity (ontology, version, relation, name), ordered endpoint roles, endpoint types and relation role. Emit the version, profile provenance (source, digest, semantic interpreter version, Python runtime version and whether reinterpreted), and definition digest. A distinguished finite bootstrap vocabulary in trusted code defines the supported relation roles and interprets these records; it need not interpret itself, and base or extension declarations with unsupported roles are rejected. The projection preserves exactly the declarations, their validated semantics, and their parent and ordered endpoint links: decode(R(S)) = normalize(S). Default collection reads preserve the instance universe; definition enumeration is selected explicitly by provenance scope. One shared read-only view derives injective reserved virtual assertion and tracked-read identities (never colliding with ordinary node IDs), instance-to-kind links, assertion-to-relation and endpoint-type links, role-governed participant links, and active read dependencies (including matched members and subtype kinds) while surfacing unresolved endpoint or read observations as explicit incomplete links, for both explicit schema-aware traversal and change invalidation without altering legacy paths. Historical queries resolve the revision&#x27;s pinned profile as data when present, or label reinterpretation explicitly. Invalid S yields diagnostics, never a new accepted projection. Editing a definition changes the observations of each consumer that read it. Schema facts have no automatic authority to modify the registry.</p>
+<div class="links">Depends on <a href="fr.html#FR-38">FR-38</a></div>
+<div class="links">Used by <a href="ac.html#AC-39">AC-39</a> <a href="adr.html#ADR-37">ADR-37</a></div>
+</article>
+<article id="FM-23"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/reflective-ontology.md">Source ↗</a><a class="id" href="#FM-23">FM-23</a><h3>Applicability and architecture projection</h3>
+<p>For finite dimension set D with finite hierarchies H_d and declared feasible tuples C, each selector denotes the subset of C satisfying all specified dimension memberships (including descendants). A list of selectors denotes their union. Applicability of scope S to nonempty change X is throughout if X subset S, partial if X intersects S but is not a subset, otherwise disjoint. Missing classification is unknown; an impossible selector is invalid. Project named components, directed interfaces and guarded process transitions with stable identities, original roles and source locators. For legacy D = {requirement, component, process}, membership, selected IDs, diagnostics and views must agree with FM-14 and FM-16 after normalizing presentation; unverified labels remain labels. Do not manufacture undeclared tuples.</p>
+<div class="links">Depends on <a href="fr.html#FR-39">FR-39</a></div>
+<div class="links">Used by <a href="ac.html#AC-40">AC-40</a> <a href="adr.html#ADR-38">ADR-38</a></div>
+</article>
+<article id="FM-24"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/reflective-ontology.md">Source ↗</a><a class="id" href="#FM-24">FM-24</a><h3>Capability plan contract</h3>
+<p>A capability record has distinct ID/version, a finite typed parameter tuple I, output tuple O, precondition P, postcondition Q, declared read/write effects E, invariant J, trusted implementation reference and evidence references. A plan is an ordered finite composition with explicit bindings. Each required input is either available with compatible type or bound to an earlier output; all required premises must be proved or explicitly pending. Subtyping alone does not establish a refinement premise. An effectful execution is eligible only when P and permissions are independently current, the binding is allowlisted, and planned effects are permitted. A successful observed outcome must satisfy Q and J; failure or unknown is not success. Planning is read-only. Replaying a plan does not authorize retries or additional effects.</p>
+<div class="links">Depends on <a href="fr.html#FR-40">FR-40</a></div>
+<div class="links">Used by <a href="ac.html#AC-41">AC-41</a> <a href="adr.html#ADR-39">ADR-39</a></div>
+</article>
+<article id="FM-25"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/reflective-ontology.md">Source ↗</a><a class="id" href="#FM-25">FM-25</a><h3>Scoped derivations and checks</h3>
+<p>Use a finite typed universe U and finite relation signatures. A positive rule has a head and a conjunction of premises; all head variables occur in positive premises. For accepted scoped facts F and positive rules R, T(X)=X union {ground head | all ground premises hold in X}. Least fixed point over U is finite. Every derived fact identifies rule version and supporting premises. Admit negation only in a higher stratum that reads a declared complete lower relation for the queried scope; if completeness is not established, a negative premise is unknown and cannot establish the head. Reject unstratified negative cycles and ill-typed rules. A constraint reports a witnessed violation or the appropriate scoped unknown; absence of a violation is not proof beyond the declared complete scope. Solver timeout, unsupported predicates and contradictory premises never become acceptance. Deleting a premise or editing a rule must match independent cold recomputation. Keep authored support distinct from derivation and from verification.</p>
+<div class="links">Depends on <a href="fr.html#FR-41">FR-41</a></div>
+<div class="links">Used by <a href="ac.html#AC-42">AC-42</a> <a href="adr.html#ADR-40">ADR-40</a></div>
+</article>
+<article id="FM-26"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/reflective-ontology.md">Source ↗</a><a class="id" href="#FM-26">FM-26</a><h3>Knowledge revision protocol</h3>
+<p>Let accepted state A and independent observations O be immutable inputs to a proposal function; candidate delta D has stable identity, base revision, basis (provider, version, locator and premises), affected definitions or facts, distinguishing cases and review standing. Propose(A,O) cannot mutate A. Validate(A,D) returns valid, invalid or unknown plus witnesses; this alone cannot change standing. Admission requires a separately recorded authorized decision against the same base and evidence. If a relevant premise or version changes, invalidate the disposition rather than silently accepting it. Rejection, retirement and supersession preserve lineage. A repeated identical observation preserves the earlier disposition; disappearance of a witness requires review. Maintain a last usable snapshot and report all unresolved references.</p>
+<div class="links">Depends on <a href="fr.html#FR-42">FR-42</a></div>
+<div class="links">Used by <a href="ac.html#AC-43">AC-43</a> <a href="adr.html#ADR-41">ADR-41</a></div>
+</article>
+<article id="FM-27"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/reflective-ontology.md">Source ↗</a><a class="id" href="#FM-27">FM-27</a><h3>Versioned ontology composition</h3>
+<p>An ontology identifier is (namespace, version); a definition identifier includes its ontology and local identity. Resolve a finite manifest of exact import versions, rejecting incompatible resolution and cycles in the initial import DAG. A mapping is a typed relation with domain/range, conditions, origin, standing and defining version. Only a current accepted mapping with satisfied conditions can justify a cross-ontology derivation. Equal local labels alone imply no relation. Ambiguous or unmet conditions produce unknown, not global equivalence. Adding an unrelated ontology preserves existing scoped answers. Replacing a mapped version invalidates dependent observations; no implicit rewriting of accepted identities.</p>
+<div class="links">Depends on <a href="fr.html#FR-43">FR-43</a></div>
+<div class="links">Used by <a href="ac.html#AC-44">AC-44</a></div>
+</article>
+<article id="FM-28"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/reflective-ontology.md">Source ↗</a><a class="id" href="#FM-28">FM-28</a><h3>Independent admission and scoped completeness</h3>
+<p>For a declared finite set Q of competency questions, each result records scope, witness path or diagnostic, revision and status (supported, missing within complete scope, disputed, unknown). Coverage is reported per question and semantic subsystem; unknown questions cannot count as supported. A candidate kernel or policy K&#x27; is compared with trusted K, immutable independent reference fixtures and reviewed expected changes. Admission requires all unchanged obligations to retain their observable verdicts, all approved changes to meet their independent cases, and no protected inputs or authority boundary to change without separate review. Candidate-controlled rules, tests and receipts cannot renew their own approval. Compare canonical cold and incremental observations on a fixed sequence of edits, including invalid candidates, then recover the baseline from Git. Passing finite fixtures is evidence only for their scope, not a proof of arbitrary semantics.</p>
+<div class="links">Depends on <a href="fr.html#FR-44">FR-44</a></div>
+<div class="links">Used by <a href="ac.html#AC-45">AC-45</a> <a href="adr.html#ADR-36">ADR-36</a></div>
+</article>
+<article id="FM-29"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/contract-review.md">Source ↗</a><a class="id" href="#FM-29">FM-29</a><h3>Contract review inputs</h3>
+<p>For a semantic suite claim, retain a sorted manifest of the requirement mapping, clause closure including acceptance and prerequisite edges, mapped validator fingerprints, shared inputs, and relevant declarations and files. Select accepted implementation and verification sources for the claim and reachable requirements. Close over accepted calls and imports and declared component membership to a fixed point. A source file is indivisible. Retain unassigned inputs globally. If bindings are incomplete or a dependency is unresolved, use the whole evidence boundary and explain why. Include bootstrap and verification configuration regardless of ownership. A change to an unrelated mapped file alone preserves the scoped review. The suite receipt still observes the full declared boundary.</p>
+<p>Hash the manifest with its format version. Compare to the last accepted manifest by entry, including additions and removals. A missing or inconsistent baseline requires fresh review. For semantic suite decisions validate the manifest and require a rationale citing a mapped acceptance case and check. These references establish traceability only. Preview and verification cannot record a decision.</p>
+<div class="links">Depends on <a href="fr.html#FR-12">FR-12</a></div>
+<div class="links">Used by <a href="ac.html#AC-10">AC-10</a></div>
+</article>
+<article id="FM-30"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/handbook.md">Source ↗</a><a class="id" href="#FM-30">FM-30</a><h3>Requirement navigation</h3>
+<p>Let F be the set of indexed functional requirement IDs. Let G contain IDs with a matching usage section in the selected trusted template under RULE-04. Emit exactly one usage link in the article for each member of F ∩ G, targeting that member&#x27;s section. Emit none for F minus G. Clause bodies cannot supply trusted sections.</p>
+<p>For the framework handbook, G must equal the requirements with working features (in progress, implemented, verified or released). Each destination must be unique across all emitted handbook pages, contain an example and link back to its own requirement using a relative path when on another page. Mark partial coverage explicitly. Navigation is independent of test success and confers no acceptance.</p>
+<div class="links">Depends on <a href="fr.html#FR-08">FR-08</a> <a href="rule.html#RULE-04">RULE-04</a></div>
+<div class="links">Used by <a href="ac.html#AC-06">AC-06</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="fr.html">← Functional requirements</a><a href="arch.html">Architecture →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

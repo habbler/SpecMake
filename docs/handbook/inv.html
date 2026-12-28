@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invariants · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="#group-INV" aria-current="page">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-INV"><h2>Invariants</h2>
+<article id="INV-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-01">INV-01</a><h3>Rebuild equivalence</h3>
+<p>Proposed. Compare normalized node and edge identities, properties, evidence states, diagnostics, obligations and planned actions after every edit. Rebuilding must preserve incoming edges even for unchanged consumers. Exercise AC-18.</p>
+<div class="links">Depends on <a href="fm.html#FM-03">FM-03</a> <a href="fm.html#FM-08">FM-08</a> <a href="nfr.html#NFR-01">NFR-01</a></div>
+<div class="links">Used by <a href="ac.html#AC-18">AC-18</a></div>
+</article>
+<article id="INV-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-02">INV-02</a><h3>Endpoint integrity</h3>
+<p>Proposed. Every active accepted edge has two resolvable endpoints of legal kinds. Preserve a diagnostic for each rejected or incomplete edge. Exercise AC-14.</p>
+<div class="links">Depends on <a href="fm.html#FM-04">FM-04</a></div>
+<div class="links">Used by <a href="ac.html#AC-14">AC-14</a></div>
+</article>
+<article id="INV-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-03">INV-03</a><h3>No silent rebinding</h3>
+<p>Proposed. A weak or ambiguous match cannot become resolved solely because of source order, proximity or a score. Exercise AC-15.</p>
+<div class="links">Depends on <a href="fm.html#FM-06">FM-06</a></div>
+<div class="links">Used by <a href="ac.html#AC-15">AC-15</a></div>
+</article>
+<article id="INV-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-04">INV-04</a><h3>Attributable inference</h3>
+<p>Proposed. Each inferred fact identifies its provider, revision, inputs and rule. Reproduce its basis or mark it unknown. Exercise AC-19.</p>
+<div class="links">Depends on <a href="nfr.html#NFR-03">NFR-03</a> <a href="ont.html#ONT-03">ONT-03</a></div>
+<div class="links">Used by <a href="ac.html#AC-19">AC-19</a></div>
+</article>
+<article id="INV-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-05">INV-05</a><h3>Authority separation</h3>
+<p>Proposed. A scan, query or report cannot promote a suggestion, resolve a conflict or alter accepted metadata. Exercise AC-14.</p>
+<div class="links">Depends on <a href="adr.html#ADR-01">ADR-01</a> <a href="ont.html#ONT-03">ONT-03</a></div>
+<div class="links">Used by <a href="ac.html#AC-14">AC-14</a></div>
+</article>
+<article id="INV-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-06">INV-06</a><h3>Fresh premises</h3>
+<p>Proposed. Changing a required premise makes dependent evidence inapplicable until applicability is established again. Exercise AC-21.</p>
+<div class="links">Depends on <a href="fm.html#FM-09">FM-09</a></div>
+<div class="links">Used by <a href="ac.html#AC-21">AC-21</a></div>
+</article>
+<article id="INV-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-07">INV-07</a><h3>Independent support</h3>
+<p>Proposed. Remove external support from a mutually dependent proof pair. Neither claim can justify the other. Exercise AC-21.</p>
+<div class="links">Depends on <a href="fm.html#FM-01">FM-01</a> <a href="fm.html#FM-09">FM-09</a></div>
+<div class="links">Used by <a href="ac.html#AC-21">AC-21</a></div>
+</article>
+<article id="INV-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-08">INV-08</a><h3>Local cutoff</h3>
+<p>Proposed. An unchanged adequate observation stops work on that edge. Replace its read set and continue along other affected edges. Exercise AC-17.</p>
+<div class="links">Depends on <a href="fm.html#FM-03">FM-03</a> <a href="fm.html#FM-08">FM-08</a></div>
+<div class="links">Used by <a href="ac.html#AC-17">AC-17</a></div>
+</article>
+<article id="INV-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-09">INV-09</a><h3>Cache disposability</h3>
+<p>Proposed. Deleting every derived table preserves accepted identity, decisions and obligations. Missing optional observations remain explicit. Exercise AC-18.</p>
+<div class="links">Depends on <a href="fm.html#FM-03">FM-03</a> <a href="fr.html#FR-07">FR-07</a></div>
+<div class="links">Used by <a href="ac.html#AC-18">AC-18</a></div>
+</article>
+<article id="INV-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-10">INV-10</a><h3>Idempotent application</h3>
+<p>Proposed. Replan after applying a valid change once. No further writes are necessary under unchanged inputs. Exercise AC-22.</p>
+<div class="links">Depends on <a href="fm.html#FM-03">FM-03</a> <a href="fr.html#FR-24">FR-24</a></div>
+<div class="links">Used by <a href="ac.html#AC-22">AC-22</a></div>
+</article>
+<article id="INV-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-11">INV-11</a><h3>Preserve accepted work</h3>
+<p>Proposed. A failed validation or stale write precondition cannot authorize a proposed repair. Report any incomplete recovery explicitly. Exercise AC-22.</p>
+<div class="links">Depends on <a href="fm.html#FM-02">FM-02</a> <a href="fr.html#FR-13">FR-13</a></div>
+<div class="links">Used by <a href="ac.html#AC-22">AC-22</a></div>
+</article>
+<article id="INV-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-12">INV-12</a><h3>Explain every action</h3>
+<p>Proposed. Every retain, invalidate or defer decision has an input observation, witness path and rule or a specific scope gap. Exercise AC-16.</p>
+<div class="links">Depends on <a href="fm.html#FM-05">FM-05</a> <a href="nfr.html#NFR-03">NFR-03</a></div>
+<div class="links">Used by <a href="ac.html#AC-16">AC-16</a></div>
+</article>
+<article id="INV-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/invariants.md">Source ↗</a><a class="id" href="#INV-13">INV-13</a><h3>Review independence</h3>
+<p>Proposed. Running a validator changes execution evidence only. A changed contract still requires its own applicable review. Exercise AC-21.</p>
+<div class="links">Depends on <a href="fm.html#FM-09">FM-09</a> <a href="fr.html#FR-12">FR-12</a></div>
+<div class="links">Used by <a href="ac.html#AC-21">AC-21</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="ont.html">← Vocabulary</a><a href="plan.html">Delivery plan →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

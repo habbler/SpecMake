@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Functional requirements · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="#group-FR" aria-current="page">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-FR"><h2>Functional requirements</h2>
+<article id="FR-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-01">FR-01</a><h3>Identify fragments</h3>
+<p>Index paragraphs, formal clauses, types, contracts, function bodies, test cases, architectural decisions, evidence and whole files. Assign stable IDs independent of location. Allow several regions per ID, with a role and ordinal for each. Reject duplicate identity declarations. A move changes location and may change scope, imports or visibility. Report these as separate observations.</p>
+<a class="usage" href="usage.html#use-FR-01">How to use FR-01 →</a>
+<div class="links">Depends on <a href="br.html#BR-03">BR-03</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-01">ARCH-01</a> <a href="arch.html#ARCH-04">ARCH-04</a> <a href="#FR-02">FR-02</a> <a href="#FR-15">FR-15</a> <a href="#FR-17">FR-17</a> <a href="sk.html#SK-10">SK-10</a></div>
+</article>
+<article id="FR-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-02">FR-02</a><h3>Relocate safely</h3>
+<p>Record line and column, byte boundaries, text and context. Resolve unchanged regions cheaply. Search changed files and candidate moves. Report resolved, missing, ambiguous or conflicting with supporting observations. Never redirect a dependency solely on a fuzzy match. A user can bind a candidate explicitly and persist the resolution in Git.</p>
+<a class="usage" href="usage.html#use-FR-02">How to use FR-02 →</a>
+<div class="links">Depends on <a href="#FR-01">FR-01</a></div>
+<div class="links">Used by <a href="ac.html#AC-01">AC-01</a> <a href="arch.html#ARCH-05">ARCH-05</a> <a href="#FR-17">FR-17</a></div>
+</article>
+<article id="FR-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-03">FR-03</a><h3>Track the actual inputs</h3>
+<p>Record typed reads including projections, absence, queries, rule versions, tool configuration and relevant target dimensions. A new matching rule must invalidate a prior empty collection. Retain declared semantic links even when an execution path does not visit them. Explain a change as paths from changed observations to the requested result.</p>
+<a class="usage" href="usage.html#use-FR-03">How to use FR-03 →</a>
+<div class="links">Depends on <a href="br.html#BR-01">BR-01</a></div>
+<div class="links">Used by <a href="ac.html#AC-02">AC-02</a> <a href="adr.html#ADR-09">ADR-09</a> <a href="fm.html#FM-01">FM-01</a> <a href="fm.html#FM-10">FM-10</a> <a href="#FR-04">FR-04</a> <a href="#FR-19">FR-19</a> <a href="#FR-20">FR-20</a> <a href="rule.html#RULE-03">RULE-03</a> <a href="sk.html#SK-03">SK-03</a></div>
+</article>
+<article id="FR-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-04">FR-04</a><h3>Validate before editing</h3>
+<p>Plan without changing tracked files. Recheck affected claims before proposing changes. Generate when absent, repair when invalid and leave a valid artifact intact. A timeout is inconclusive. Stage proposals separately, run independent checks and expose the diff. Reject stale proposals if the working tree inputs have changed. No silent edits to authoritative requirements to satisfy a failing test.</p>
+<a class="usage" href="usage.html#use-FR-04">How to use FR-04 →</a>
+<div class="links">Depends on <a href="br.html#BR-01">BR-01</a> <a href="#FR-03">FR-03</a></div>
+<div class="links">Used by <a href="ac.html#AC-03">AC-03</a> <a href="adr.html#ADR-27">ADR-27</a> <a href="fm.html#FM-02">FM-02</a> <a href="#FR-24">FR-24</a> <a href="#FR-28">FR-28</a> <a href="rule.html#RULE-02">RULE-02</a> <a href="sk.html#SK-05">SK-05</a> <a href="sk.html#SK-17">SK-17</a></div>
+</article>
+<article id="FR-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-05">FR-05</a><h3>Manage target lifetimes</h3>
+<p>Compose purpose, language, architecture, persistence, framework, testing and deployment from versioned definitions. Reject incompatible combinations with specific reasons. Preview creation, cloning, changes and removal. Share results only across equivalent relevant inputs. Retire exclusively owned outputs after review. Preserve shared outputs, modified files and history. Detect competing writers to one path or overlapping regions.</p>
+<a class="usage" href="usage.html#use-FR-05">How to use FR-05 →</a>
+<div class="links">Depends on <a href="br.html#BR-02">BR-02</a></div>
+<div class="links">Used by <a href="ac.html#AC-04">AC-04</a> <a href="adr.html#ADR-16">ADR-16</a> <a href="adr.html#ADR-28">ADR-28</a> <a href="fm.html#FM-03">FM-03</a> <a href="#FR-24">FR-24</a> <a href="rule.html#RULE-04">RULE-04</a> <a href="sk.html#SK-08">SK-08</a> <a href="sk.html#SK-17">SK-17</a></div>
+</article>
+<article id="FR-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-06">FR-06</a><h3>Verify claims</h3>
+<p>Record the subject, property, scope, assumptions, checker, verdict and observations. Distinguish proof, executable tests, static checks and human judgement. Generate abstract cases from specifications independently of production code. Compare normalized target observations with the oracle and each other. Preserve disagreements as reproducible fixtures.</p>
+<a class="usage" href="usage.html#use-FR-06">How to use FR-06 →</a>
+<div class="links">Depends on <a href="br.html#BR-01">BR-01</a> <a href="br.html#BR-02">BR-02</a></div>
+<div class="links">Used by <a href="ac.html#AC-03">AC-03</a> <a href="ac.html#AC-04">AC-04</a> <a href="ac.html#AC-25">AC-25</a> <a href="adr.html#ADR-15">ADR-15</a> <a href="adr.html#ADR-29">ADR-29</a> <a href="arch.html#ARCH-15">ARCH-15</a> <a href="fm.html#FM-01">FM-01</a> <a href="#FR-10">FR-10</a> <a href="#FR-23">FR-23</a> <a href="#FR-26">FR-26</a> <a href="#FR-28">FR-28</a> <a href="#FR-31">FR-31</a> <a href="rule.html#RULE-01">RULE-01</a> <a href="rule.html#RULE-03">RULE-03</a> <a href="sk.html#SK-06">SK-06</a></div>
+</article>
+<article id="FR-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-07">FR-07</a><h3>Recover across revisions</h3>
+<p>Commit authored sources, accepted generated outputs, explicit and accepted inferred links, rules, target descriptors and validation receipts. Reindex after checkout, branch switch and merge. Detect missing inputs, merge conflicts and stale receipts. Reconstruct the same outstanding obligations after deleting SQLite. Cached success alone cannot establish validity.</p>
+<a class="usage" href="usage.html#use-FR-07">How to use FR-07 →</a>
+<div class="links">Depends on <a href="br.html#BR-03">BR-03</a></div>
+<div class="links">Used by <a href="ac.html#AC-01">AC-01</a> <a href="adr.html#ADR-01">ADR-01</a> <a href="adr.html#ADR-06">ADR-06</a> <a href="adr.html#ADR-23">ADR-23</a> <a href="fm.html#FM-03">FM-03</a> <a href="#FR-10">FR-10</a> <a href="#FR-16">FR-16</a> <a href="#FR-20">FR-20</a> <a href="inv.html#INV-09">INV-09</a> <a href="nfr.html#NFR-01">NFR-01</a> <a href="sk.html#SK-07">SK-07</a></div>
+</article>
+<article id="FR-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-08">FR-08</a><h3>Report and review</h3>
+<p>Provide machine-readable and human-readable plans with artifact IDs, targets, old and new observations, decisions and reasons. Distinguish proposed, accepted and rejected edits. A failed batch leaves the accepted revision usable. Review includes changed tests, weakened assumptions and orphaned dependencies.</p>
+<a class="usage" href="usage.html#use-FR-08">How to use FR-08 →</a>
+<div class="links">Depends on <a href="br.html#BR-01">BR-01</a> <a href="br.html#BR-04">BR-04</a></div>
+<div class="links">Used by <a href="ac.html#AC-05">AC-05</a> <a href="ac.html#AC-27">AC-27</a> <a href="arch.html#ARCH-01">ARCH-01</a> <a href="fm.html#FM-30">FM-30</a> <a href="#FR-10">FR-10</a> <a href="#FR-11">FR-11</a> <a href="#FR-18">FR-18</a> <a href="#FR-22">FR-22</a> <a href="rule.html#RULE-04">RULE-04</a> <a href="sk.html#SK-01">SK-01</a></div>
+</article>
+<article id="FR-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-09">FR-09</a><h3>Adopt a project without moving its sources</h3>
+<p>The same installed command operates on its own checkout and independent projects. New projects start with a configuration, trace map and two report targets. Existing projects keep their layout and commands. Initialization must reject a collision before writing. File discovery offers candidates for explicit inclusion. Reading files must not execute them. Preserve the distinction between observed behaviour, inferred intent, proposals, accepted specifications and evidence for a particular claim.</p>
+<a class="usage" href="usage.html#use-FR-09">How to use FR-09 →</a>
+<div class="links">Depends on <a href="br.html#BR-03">BR-03</a> <a href="br.html#BR-04">BR-04</a></div>
+<div class="links">Used by <a href="ac.html#AC-07">AC-07</a> <a href="adr.html#ADR-03">ADR-03</a> <a href="#FR-21">FR-21</a> <a href="#FR-29">FR-29</a> <a href="nfr.html#NFR-02">NFR-02</a></div>
+</article>
+<article id="FR-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-10">FR-10</a><h3>Track unresolved engineering obligations</h3>
+<p>Group related cases into independently resolvable obligations. Link their subjects and evidence by stable ID. A group can block another group. Report unresolved work per target with no network access. Preserve enough information in Git to reconstruct these answers after deleting the cache. Automatic work stays internal unless explicitly escalated.</p>
+<p>Offer an optional GitHub adapter. Identify review candidates from existing discussions, preview decision requests, check open and closed issues before publication and flag conflicting bindings. A human accepts the engineering decision through repository review. Changing an issue title, assignee or state does not establish a claim. A pull request should distinguish related issues from completed resolutions.</p>
+<a class="usage" href="usage.html#use-FR-10">How to use FR-10 →</a>
+<div class="links">Depends on <a href="#FR-06">FR-06</a> <a href="#FR-07">FR-07</a> <a href="#FR-08">FR-08</a></div>
+<div class="links">Used by <a href="ac.html#AC-08">AC-08</a> <a href="adr.html#ADR-04">ADR-04</a> <a href="fm.html#FM-10">FM-10</a> <a href="#FR-11">FR-11</a> <a href="#FR-16">FR-16</a> <a href="#FR-28">FR-28</a> <a href="rule.html#RULE-05">RULE-05</a> <a href="sk.html#SK-11">SK-11</a> <a href="sk.html#SK-12">SK-12</a> <a href="sk.html#SK-13">SK-13</a> <a href="sk.html#SK-14">SK-14</a> <a href="sk.html#SK-15">SK-15</a></div>
+</article>
+<article id="FR-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-11">FR-11</a><h3>Report development status</h3>
+<p>From a clean checkout, show the implementation stage of every functional requirement, its acceptance criteria, mapped tests, outstanding obligations and related GitHub issues. Separate plans from delivered capability. Expose open and resolved work, blockers, decisions, milestone exit criteria and test evidence in the CLI, a Git-readable report and the handbook. Surface missing mappings and stale evidence. A successful report build or closed discussion alone must never promote a requirement.</p>
+<a class="usage" href="usage.html#use-FR-11">How to use FR-11 →</a>
+<div class="links">Depends on <a href="#FR-08">FR-08</a> <a href="#FR-10">FR-10</a></div>
+<div class="links">Used by <a href="ac.html#AC-09">AC-09</a> <a href="rule.html#RULE-05">RULE-05</a></div>
+</article>
+<article id="FR-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-12">FR-12</a><h3>Verify changes across declared dependencies</h3>
+<p>Projects configure named checks with a command, subjects, optional file patterns, timeout and version. Running a check is explicit. Bind the verdict to the command and its declared inputs, including reachable prerequisites and edge changes. Selecting a requirement runs checks covering that ID. Affected-only runs skip current passes. A report rebuild cannot turn a missing, stale, failed or inconclusive configured check into success.</p>
+<p>For requirements declared verified or released, require an explicit review of the claim, acceptance cases and mapped checks. Bind a reason to the reviewed inputs. Passing checks alone cannot renew this decision. Missing or stale review blocks the requirement, dependent milestones and the project check. A review cannot override failed evidence or open blockers.</p>
+<p>For semantic suites, scope each decision to its declared dependencies and shared inputs. Report changed inputs and the checks required to reconsider them. Preserve global execution evidence and fall back conservatively when scope is uncertain.</p>
+<a class="usage" href="usage.html#use-FR-12">How to use FR-12 →</a>
+<div class="links">Depends on <a href="br.html#BR-01">BR-01</a> <a href="br.html#BR-03">BR-03</a></div>
+<div class="links">Used by <a href="adr.html#ADR-13">ADR-13</a> <a href="fm.html#FM-09">FM-09</a> <a href="fm.html#FM-10">FM-10</a> <a href="fm.html#FM-29">FM-29</a> <a href="#FR-23">FR-23</a> <a href="#FR-25">FR-25</a> <a href="#FR-36">FR-36</a> <a href="inv.html#INV-13">INV-13</a> <a href="sk.html#SK-07">SK-07</a></div>
+</article>
+<article id="FR-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-13">FR-13</a><h3>Preserve authored content during generation</h3>
+<p>Preview diffs without editing tracked files. Treat existing authored and external destinations as protected. For generated outputs compare the previous owned bytes to their receipt. For mixed reports own only a single marked region. Refuse conflicting batches before writing, recheck destinations during application and attempt rollback on write failure.</p>
+<a class="usage" href="usage.html#use-FR-13">How to use FR-13 →</a>
+<div class="links">Depends on <a href="br.html#BR-01">BR-01</a></div>
+<div class="links">Used by <a href="ac.html#AC-11">AC-11</a> <a href="#FR-24">FR-24</a> <a href="inv.html#INV-11">INV-11</a> <a href="nfr.html#NFR-06">NFR-06</a> <a href="sk.html#SK-08">SK-08</a></div>
+</article>
+<article id="FR-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md">Source ↗</a><a class="id" href="#FR-14">FR-14</a><h3>Install project agent workflows</h3>
+<p>An installed package supplies portable agent procedures without copying the framework checkout. Compose them with selected language guidance and existing project conventions. Share the full procedures for decomposition, typed interfaces and interactions, selection of formal representations, independent counterexamples and proportionate verification. Keep the default workflow usable without specialized checkers. Preserve existing instructions and unrelated skills. Detect edits during synchronization. The external agent performs implementation work under review.</p>
+<a class="usage" href="usage.html#use-FR-14">How to use FR-14 →</a>
+<div class="links">Depends on <a href="br.html#BR-04">BR-04</a></div>
+<div class="links">Used by <a href="ac.html#AC-12">AC-12</a> <a href="#FR-25">FR-25</a> <a href="#FR-33">FR-33</a> <a href="#FR-40">FR-40</a></div>
+</article>
+<article id="FR-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/ontology.md">Source ↗</a><a class="id" href="#FR-15">FR-15</a><h3>Validate a versioned vocabulary</h3>
+<p>Validate kinds, relations and their allowed endpoints before importing facts. Report every duplicate, unknown kind, inheritance cycle, invalid endpoint and unsupported version by ID and source. Reject the candidate as one unit. Permit additional namespaced kinds with declared parents. A change to a kind definition invalidates observations that used it.</p>
+<a class="usage" href="usage.html#use-FR-15">How to use FR-15 →</a>
+<div class="links">Depends on <a href="#FR-01">FR-01</a> <a href="uc.html#UC-13">UC-13</a></div>
+<div class="links">Used by <a href="ac.html#AC-13">AC-13</a> <a href="adr.html#ADR-07">ADR-07</a> <a href="arch.html#ARCH-06">ARCH-06</a> <a href="#FR-30">FR-30</a> <a href="#FR-38">FR-38</a> <a href="ont.html#ONT-01">ONT-01</a></div>
+</article>
+<article id="FR-16"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/ontology.md">Source ↗</a><a class="id" href="#FR-16">FR-16</a><h3>Keep typed assertions distinct</h3>
+<p>Preserve direction, property, target, origin and standing on each relationship. Permit multiple links between the same endpoints. Expose both asserted and disputed claims. Retain the authoring locator and review history when a suggestion is accepted or superseded. Import each existing dependency as a generic prerequisite without inventing a stronger meaning. Round-trip the original pairs.</p>
+<a class="usage" href="usage.html#use-FR-16">How to use FR-16 →</a>
+<div class="links">Depends on <a href="#FR-07">FR-07</a> <a href="#FR-10">FR-10</a> <a href="uc.html#UC-02">UC-02</a> <a href="uc.html#UC-03">UC-03</a> <a href="uc.html#UC-11">UC-11</a> <a href="uc.html#UC-14">UC-14</a></div>
+<div class="links">Used by <a href="ac.html#AC-14">AC-14</a> <a href="adr.html#ADR-10">ADR-10</a> <a href="arch.html#ARCH-06">ARCH-06</a> <a href="arch.html#ARCH-10">ARCH-10</a> <a href="#FR-30">FR-30</a> <a href="#FR-38">FR-38</a> <a href="ont.html#ONT-02">ONT-02</a> <a href="ont.html#ONT-03">ONT-03</a></div>
+</article>
+<article id="FR-17"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/semantic-index.md">Source ↗</a><a class="id" href="#FR-17">FR-17</a><h3>Bind external identities to regions</h3>
+<p>Attach a stable ID to one or more ordered regions without changing the source. Record each role and ordinal. Resolve against a named revision using ARCH-04 and ARCH-05. Expose candidate spans and reasons. Require explicit lineage for split or merge. Preserve a tombstone for a retired ID. An incomplete required region prevents resolution of the whole subject.</p>
+<a class="usage" href="usage.html#use-FR-17">How to use FR-17 →</a>
+<div class="links">Depends on <a href="#FR-01">FR-01</a> <a href="#FR-02">FR-02</a> <a href="uc.html#UC-06">UC-06</a> <a href="uc.html#UC-07">UC-07</a></div>
+<div class="links">Used by <a href="ac.html#AC-15">AC-15</a> <a href="adr.html#ADR-05">ADR-05</a> <a href="adr.html#ADR-08">ADR-08</a> <a href="arch.html#ARCH-07">ARCH-07</a> <a href="fm.html#FM-06">FM-06</a> <a href="#FR-26">FR-26</a></div>
+</article>
+<article id="FR-18"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/semantic-index.md">Source ↗</a><a class="id" href="#FR-18">FR-18</a><h3>Query a bounded graph</h3>
+<p>Answer scoped trace, gap, contradiction and revision queries with witnesses. Accept revision, target, edge types, standing, direction and depth. Return stable IDs, paths, observations and completeness. Distinguish an empty complete answer from an unavailable, limited or partial answer. Explain any filter that hid relevant results. Keep accepted facts queryable without a provider.</p>
+<a class="usage" href="usage.html#use-FR-18">How to use FR-18 →</a>
+<div class="links">Depends on <a href="#FR-08">FR-08</a> <a href="uc.html#UC-02">UC-02</a> <a href="uc.html#UC-03">UC-03</a> <a href="uc.html#UC-04">UC-04</a> <a href="uc.html#UC-05">UC-05</a> <a href="uc.html#UC-10">UC-10</a> <a href="uc.html#UC-11">UC-11</a> <a href="uc.html#UC-15">UC-15</a></div>
+<div class="links">Used by <a href="ac.html#AC-16">AC-16</a> <a href="adr.html#ADR-14">ADR-14</a> <a href="adr.html#ADR-21">ADR-21</a> <a href="arch.html#ARCH-08">ARCH-08</a> <a href="fm.html#FM-05">FM-05</a> <a href="#FR-22">FR-22</a> <a href="#FR-25">FR-25</a> <a href="#FR-30">FR-30</a> <a href="#FR-38">FR-38</a> <a href="sk.html#SK-16">SK-16</a></div>
+</article>
+<article id="FR-19"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md">Source ↗</a><a class="id" href="#FR-19">FR-19</a><h3>Declare what a dependency consumes</h3>
+<p>Associate each consuming edge with versioned observations and target scope. Represent value, membership, absence, location, interface, behavioral claim and environmental reads. Observe the selector definition as well as the result. Unspecified reads require a whole-artifact fallback and an explicit uncertainty marker where scope is incomplete.</p>
+<a class="usage" href="usage.html#use-FR-19">How to use FR-19 →</a>
+<div class="links">Depends on <a href="#FR-03">FR-03</a> <a href="uc.html#UC-01">UC-01</a> <a href="uc.html#UC-08">UC-08</a> <a href="uc.html#UC-12">UC-12</a></div>
+<div class="links">Used by <a href="ac.html#AC-17">AC-17</a> <a href="adr.html#ADR-09">ADR-09</a> <a href="adr.html#ADR-22">ADR-22</a> <a href="arch.html#ARCH-08">ARCH-08</a> <a href="fm.html#FM-07">FM-07</a> <a href="#FR-23">FR-23</a> <a href="#FR-25">FR-25</a> <a href="sk.html#SK-16">SK-16</a></div>
+</article>
+<article id="FR-20"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md">Source ↗</a><a class="id" href="#FR-20">FR-20</a><h3>Maintain an equivalent incremental index</h3>
+<p>Update changed facts while preserving incoming links from unchanged consumers. Classify additions, deletions, location, syntax, interface, behavior and evidence changes separately. Invalidate negative queries as well as positive matches. Fall back to a clean index when provider identity or cache compatibility is uncertain. Reject a partial generation as a complete replacement.</p>
+<a class="usage" href="usage.html#use-FR-20">How to use FR-20 →</a>
+<div class="links">Depends on <a href="#FR-03">FR-03</a> <a href="#FR-07">FR-07</a> <a href="uc.html#UC-10">UC-10</a> <a href="uc.html#UC-15">UC-15</a></div>
+<div class="links">Used by <a href="ac.html#AC-18">AC-18</a> <a href="adr.html#ADR-12">ADR-12</a> <a href="adr.html#ADR-23">ADR-23</a> <a href="arch.html#ARCH-08">ARCH-08</a> <a href="arch.html#ARCH-12">ARCH-12</a> <a href="arch.html#ARCH-14">ARCH-14</a> <a href="fm.html#FM-08">FM-08</a> <a href="#FR-23">FR-23</a></div>
+</article>
+<article id="FR-21"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/semantic-index.md">Source ↗</a><a class="id" href="#FR-21">FR-21</a><h3>Extract Python observations</h3>
+<p>Discover Python definitions, signatures, assertions, imports and statically resolvable calls without executing the program. Emit candidates with source revision and extraction method. Preserve ambiguity in aliases and dynamic dispatch. A syntax error invalidates any cached claim of completeness for that file. Keep manually reviewed links intact and flag inconsistent observations.</p>
+<a class="usage" href="usage.html#use-FR-21">How to use FR-21 →</a>
+<div class="links">Depends on <a href="#FR-09">FR-09</a> <a href="uc.html#UC-04">UC-04</a> <a href="uc.html#UC-07">UC-07</a> <a href="uc.html#UC-14">UC-14</a></div>
+<div class="links">Used by <a href="ac.html#AC-19">AC-19</a> <a href="adr.html#ADR-10">ADR-10</a> <a href="adr.html#ADR-11">ADR-11</a> <a href="adr.html#ADR-14">ADR-14</a> <a href="adr.html#ADR-24">ADR-24</a> <a href="arch.html#ARCH-07">ARCH-07</a> <a href="#FR-25">FR-25</a> <a href="sk.html#SK-16">SK-16</a></div>
+</article>
+<article id="FR-22"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/exploration.md">Source ↗</a><a class="id" href="#FR-22">FR-22</a><h3>Inspect one revision offline</h3>
+<p>Proposed. Navigate claims, properties, evidence and obligations from a stable artifact link. Show direct and transitive paths separately. Filter by target, revision and assertion standing. Support a keyboard-accessible text view with the same IDs and reasons as the graphical view. Show stale status and exclusions. Public export must omit private excerpts and links to excluded nodes.</p>
+<a class="usage" href="usage.html#use-FR-22">How to use FR-22 →</a>
+<div class="links">Depends on <a href="#FR-08">FR-08</a> <a href="#FR-18">FR-18</a> <a href="uc.html#UC-02">UC-02</a> <a href="uc.html#UC-05">UC-05</a> <a href="uc.html#UC-09">UC-09</a> <a href="uc.html#UC-11">UC-11</a> <a href="uc.html#UC-14">UC-14</a> <a href="uc.html#UC-15">UC-15</a></div>
+<div class="links">Used by <a href="ac.html#AC-20">AC-20</a> <a href="adr.html#ADR-14">ADR-14</a> <a href="adr.html#ADR-25">ADR-25</a> <a href="arch.html#ARCH-09">ARCH-09</a></div>
+</article>
+<article id="FR-23"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md">Source ↗</a><a class="id" href="#FR-23">FR-23</a><h3>Revalidate and justify each cutoff</h3>
+<p>Propagate uncertainty until every consumed observation has an adequate current justification. Return retain, recheck, repair or request decision with the deciding edge and old and new premises. Refresh the read set even if the answer is unchanged. Record a disagreement separately from an unavailable check. Preserve the independent review gate for verified and released requirements.</p>
+<a class="usage" href="usage.html#use-FR-23">How to use FR-23 →</a>
+<div class="links">Depends on <a href="#FR-06">FR-06</a> <a href="#FR-12">FR-12</a> <a href="#FR-19">FR-19</a> <a href="#FR-20">FR-20</a> <a href="uc.html#UC-01">UC-01</a> <a href="uc.html#UC-05">UC-05</a> <a href="uc.html#UC-08">UC-08</a> <a href="uc.html#UC-09">UC-09</a> <a href="uc.html#UC-12">UC-12</a></div>
+<div class="links">Used by <a href="ac.html#AC-21">AC-21</a> <a href="adr.html#ADR-12">ADR-12</a> <a href="adr.html#ADR-13">ADR-13</a> <a href="adr.html#ADR-15">ADR-15</a> <a href="adr.html#ADR-26">ADR-26</a> <a href="arch.html#ARCH-09">ARCH-09</a> <a href="arch.html#ARCH-13">ARCH-13</a> <a href="fm.html#FM-08">FM-08</a> <a href="fm.html#FM-09">FM-09</a> <a href="#FR-24">FR-24</a> <a href="#FR-41">FR-41</a> <a href="sk.html#SK-17">SK-17</a></div>
+</article>
+<article id="FR-24"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/change-management.md">Source ↗</a><a class="id" href="#FR-24">FR-24</a><h3>Bound a repair by affected claims</h3>
+<p>Plan a minimal reviewable repair across affected targets with independent validation. Show changed claims, protected regions, dependencies, target owners, acceptance examples and write preconditions. Stage candidates outside the accepted tree. Refuse an obsolete base, a weakened oracle or an unverified required result. Preserve accepted decisions outside the authorized change.</p>
+<a class="usage" href="usage.html#use-FR-24">How to use FR-24 →</a>
+<div class="links">Depends on <a href="#FR-04">FR-04</a> <a href="#FR-05">FR-05</a> <a href="#FR-13">FR-13</a> <a href="#FR-23">FR-23</a> <a href="uc.html#UC-01">UC-01</a> <a href="uc.html#UC-08">UC-08</a> <a href="uc.html#UC-12">UC-12</a></div>
+<div class="links">Used by <a href="ac.html#AC-22">AC-22</a> <a href="adr.html#ADR-27">ADR-27</a> <a href="arch.html#ARCH-09">ARCH-09</a> <a href="#FR-26">FR-26</a> <a href="#FR-40">FR-40</a> <a href="inv.html#INV-10">INV-10</a> <a href="sk.html#SK-17">SK-17</a></div>
+</article>
+<article id="FR-25"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/questions.md">Source ↗</a><a class="id" href="#FR-25">FR-25</a><h3>Answer questions from scoped evidence</h3>
+<p>An agent can locate a subject by ID or title, retrieve bounded paths to prerequisites and consumers, identify source locations and inspect mapped checks, review states and related obligations at one revision. Preserve assertion standing and scope. Report partial answers and truncation explicitly. Separate recorded evidence from predictions and unresolved alternatives. Exploration leaves tracked files, validation results, reviews and external services unchanged. Only the local disposable index may be refreshed.</p>
+<p>Expose the same procedure in the framework checkout and installed projects. The CLI must remain useful without a model or network. A procedure guides the operator and confers no authority to edit, execute checks or publish.</p>
+<a class="usage" href="usage.html#use-FR-25">How to use FR-25 →</a>
+<div class="links">Depends on <a href="#FR-12">FR-12</a> <a href="#FR-14">FR-14</a> <a href="#FR-18">FR-18</a> <a href="#FR-19">FR-19</a> <a href="#FR-21">FR-21</a></div>
+<div class="links">Used by <a href="ac.html#AC-24">AC-24</a> <a href="adr.html#ADR-25">ADR-25</a> <a href="#FR-30">FR-30</a> <a href="#FR-33">FR-33</a> <a href="sk.html#SK-16">SK-16</a></div>
+</article>
+<article id="FR-26"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/self-hosting.md">Source ↗</a><a class="id" href="#FR-26">FR-26</a><h3>Apply the engineering workflow to SpecMake</h3>
+<p>Maintain direct, reviewed links between engine functions and governing requirements. Inventory the Python implementation and list functions without direct links. Fail an audit when a required binding is lost or ambiguous. Exercise dependency closure, review freshness and tracker reconciliation against independent executable contracts. Demonstrate rejection and controlled correction of an obsolete approval in an isolated copy using an unchanged driver. Require no writes on the second plan. Keep the approved version, tests and oracle outside candidate authority.</p>
+<p>Inventory Python unit tests independently of implementation functions. Use accepted Python Test-to-Requirement verifies links as the single source for the framework&#x27;s test assignments and evidence assessment. Show direct implementation and test links, gaps and current verification evidence per requirement. Treat unit tests as checks unless separately adopted as specifications. Never infer intent from names, calls or a passing run.</p>
+<a class="usage" href="usage.html#use-FR-26">How to use FR-26 →</a>
+<div class="links">Depends on <a href="br.html#BR-04">BR-04</a> <a href="#FR-06">FR-06</a> <a href="#FR-17">FR-17</a> <a href="#FR-24">FR-24</a></div>
+<div class="links">Used by <a href="ac.html#AC-27">AC-27</a> <a href="adr.html#ADR-30">ADR-30</a> <a href="fm.html#FM-10">FM-10</a> <a href="#FR-27">FR-27</a> <a href="#FR-28">FR-28</a> <a href="#FR-31">FR-31</a> <a href="#FR-32">FR-32</a> <a href="#FR-35">FR-35</a> <a href="#FR-44">FR-44</a></div>
+</article>
+<article id="FR-27"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/engine-correctness.md">Source ↗</a><a class="id" href="#FR-27">FR-27</a><h3>Make engine decisions independently checkable</h3>
+<p>Implement incrementally in the existing Python engine. A developer must be able to identify who owns a decision, what inputs it used, why it produced a result and how to reproduce a disagreement. Start with dependency propagation, evidence validity and repair planning. Preserve the public CLI, existing project formats and supported Python versions. Keep ordinary use and replay of saved cases free of new runtime dependencies.</p>
+<ol><li>Give each decision one production owner and a typed interface. Name the roles, units, preconditions, returned alternatives, errors and permitted effects. Validate external records on entry. Represent distinct identities and mutually exclusive states explicitly. Check the handling of each alternative. Check types strictly in the migrated modules and document any remaining unchecked boundaries.</li><li>Keep domain values immutable across those boundaries. Compute decisions as pure functions of explicit inputs. Confine necessary mutation to a local calculation or an adapter with a named owner. Keep file access, SQLite, clocks, Git, subprocesses and publication outside the decision itself. Describe how adapters interact on success, failure and retry.</li><li>Derive a small executable reference model from the governing rules. Check production observations against independent expectations after each action. Exercise boundary properties and generated stateful histories. Shrink failures into deterministic, readable regression cases.</li><li>Measure detection of realistic faults in isolated copies. Report which check detected each fault, why it failed and what escaped. Keep an unmodified control. Preserve the original checkout, accepted expectations, independent checkers, receipts and reviews.</li><li>Prefer existing infrastructure and the smallest check that distinguishes a fault. Record the benefit, maintenance cost and fallback for any new tool. Keep specialist type, generation and solver tools development-only. A missing required check remains unknown. Passing examples alone cannot establish general correctness.</li></ol>
+<p>Existing function links, the finite FM-10 oracle, AC-26 repair drill and reusable skills are starting points. Acceptance requires the engine-specific evidence in AC-28.</p>
+<a class="usage" href="usage.html#use-FR-27">How to use FR-27 →</a>
+<div class="links">Depends on <a href="br.html#BR-04">BR-04</a> <a href="br.html#BR-05">BR-05</a> <a href="#FR-26">FR-26</a> <a href="nfr.html#NFR-01">NFR-01</a> <a href="nfr.html#NFR-03">NFR-03</a> <a href="nfr.html#NFR-05">NFR-05</a></div>
+<div class="links">Used by <a href="fm.html#FM-11">FM-11</a> <a href="plan.html#PLAN-11">PLAN-11</a></div>
+</article>
+<article id="FR-28"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/commit-check.md">Source ↗</a><a class="id" href="#FR-28">FR-28</a><h3>Enforce engine change traceability before commit</h3>
+<p>A contributor must be able to check staged Python engine changes before creating a commit. Reject new or edited functions without a direct, accepted implementation binding to a mapped framework requirement with a formal contract, an abstract acceptance case and current linked Python test evidence. Example projects and unrelated passing tests confer no coverage. A repair can reuse a sufficient existing contract. Keep historical gaps outside the change visible without making them blockers.</p>
+<p>Identify the offending declaration or file and the missing evidence. Read the index independently of unstaged edits and leave both intact. Require the same check in CI against the change base. Do not infer semantic adequacy, human approval or the order of authorship from structural evidence.</p>
+<a class="usage" href="usage.html#use-FR-28">How to use FR-28 →</a>
+<div class="links">Depends on <a href="#FR-04">FR-04</a> <a href="#FR-06">FR-06</a> <a href="#FR-10">FR-10</a> <a href="#FR-26">FR-26</a></div>
+<div class="links">Used by <a href="adr.html#ADR-31">ADR-31</a> <a href="fm.html#FM-12">FM-12</a> <a href="#FR-29">FR-29</a> <a href="#FR-34">FR-34</a></div>
+</article>
+<article id="FR-29"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/hook-activation.md">Source ↗</a><a class="id" href="#FR-29">FR-29</a><h3>Activate and verify the pre-commit hook</h3>
+<p>At a Git project root, initialize the local SpecMake hook in an unused default slot. Offer explicit installation for an existing checkout. Preserve other hooks, configured hook directories and parent repositories. Report a conflict and provide an explicit integration path. Require a recognized executable hook for check. Warn on build without modifying Git configuration or suppressing existing failures. Give agents a read-only status command.</p>
+<p>Framework commits retain FR-28. Other projects run their own check on a temporary staged snapshot, including the first commit. A missing hook in a Git clone requires local setup. Standalone directories and disposable snapshots without their own Git worktree remain usable without hook configuration.</p>
+<a class="usage" href="usage.html#use-FR-29">How to use FR-29 →</a>
+<div class="links">Depends on <a href="#FR-09">FR-09</a> <a href="#FR-28">FR-28</a></div>
+<div class="links">Used by <a href="adr.html#ADR-32">ADR-32</a> <a href="fm.html#FM-13">FM-13</a> <a href="#FR-34">FR-34</a></div>
+</article>
+<article id="FR-30"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance.md">Source ↗</a><a class="id" href="#FR-30">FR-30</a><h3>Compile the agent&#x27;s context for a change</h3>
+<p>Maintain a relevancy attribute on indexed requirements and specifications. Given a change, identify the clauses applicable throughout or to part of it and show why. Preserve the pairing of requirements, processes and components. Include prerequisites separately from applicability, cite source locations and expose missing classifications and graph gaps. Produce Markdown and machine-readable output without running project code.</p>
+<p>Use one model to draw nested components, directed communication with protocols and data types, and nested process steps with conditions and participating components. Highlight the selected scope. Reject invalid hierarchies, dangling references and impossible selectors.</p>
+<a class="usage" href="usage.html#use-FR-30">How to use FR-30 →</a>
+<div class="links">Depends on <a href="#FR-15">FR-15</a> <a href="#FR-16">FR-16</a> <a href="#FR-18">FR-18</a> <a href="#FR-25">FR-25</a></div>
+<div class="links">Used by <a href="adr.html#ADR-33">ADR-33</a> <a href="fm.html#FM-14">FM-14</a> <a href="#FR-31">FR-31</a> <a href="#FR-32">FR-32</a> <a href="#FR-39">FR-39</a></div>
+</article>
+<article id="FR-31"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance.md">Source ↗</a><a class="id" href="#FR-31">FR-31</a><h3>Run focused Python checks</h3>
+<p>Allow a developer to preview and run Python unit tests by explicit artifact IDs or by the change context of FR-30. Include tests of partial matches and prerequisites for a change. Use accepted Python verification links. Explain uncovered selections and fallback to discovery. Propagate failure and never report an empty suite as successful. A focused run cannot renew a full test receipt, validator result or contract approval. Limit execution to explicit requests in trusted projects.</p>
+<a class="usage" href="usage.html#use-FR-31">How to use FR-31 →</a>
+<div class="links">Depends on <a href="#FR-06">FR-06</a> <a href="#FR-26">FR-26</a> <a href="#FR-30">FR-30</a></div>
+<div class="links">Used by <a href="adr.html#ADR-33">ADR-33</a> <a href="fm.html#FM-15">FM-15</a> <a href="#FR-33">FR-33</a></div>
+</article>
+<article id="FR-32"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md">Source ↗</a><a class="id" href="#FR-32">FR-32</a><h3>Model SpecMake&#x27;s own relevancy lattice</h3>
+<p>A maintainer planning a framework change can select a requirement, process or component in SpecMake itself and obtain the applicable clauses, prerequisites and linked source and tests under FR-30. Maintain a versioned framework model of feasible combinations and explicit relevancy attributes for every framework functional and nonfunctional requirement, formal clause, invariant and abstract acceptance case. Include planned work.</p>
+<p>Publish a nested block diagram showing directed data flows, protocols and payload types, and a process diagram showing steps, conditions and participating components. Derive both from the same model used for context selection. Example projects have independent models.</p>
+<a class="usage" href="usage.html#use-FR-32">How to use FR-32 →</a>
+<div class="links">Depends on <a href="#FR-26">FR-26</a> <a href="#FR-30">FR-30</a></div>
+<div class="links">Used by <a href="fm.html#FM-16">FM-16</a> <a href="#FR-33">FR-33</a> <a href="#FR-34">FR-34</a> <a href="#FR-35">FR-35</a> <a href="#FR-39">FR-39</a></div>
+</article>
+<article id="FR-33"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md">Source ↗</a><a class="id" href="#FR-33">FR-33</a><h3>Use relevancy throughout agent workflows</h3>
+<p>Teach agents how to select, inspect and maintain context in AGENTS.md, user documentation and the applicable repository and installed skills and their contracts. Before design or implementation, show the selected scope, applicable clauses, prerequisites, linked code and tests, and unresolved gaps. Revisit the selection when scope changes.</p>
+<p>During specification and maintenance, update classifications, relationships and affected diagrams alongside the change. During verification and review, explain test selection, uncovered work and fallback under FR-31. Preserve read-only workflows and existing approval boundaries.</p>
+<a class="usage" href="usage.html#use-FR-33">How to use FR-33 →</a>
+<div class="links">Depends on <a href="#FR-14">FR-14</a> <a href="#FR-25">FR-25</a> <a href="#FR-31">FR-31</a> <a href="#FR-32">FR-32</a></div>
+<div class="links">Used by <a href="fm.html#FM-17">FM-17</a></div>
+</article>
+<article id="FR-34"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-adoption.md">Source ↗</a><a class="id" href="#FR-34">FR-34</a><h3>Enforce relevancy at commit time</h3>
+<p>Give contributors the same deterministic relevancy verdict locally on the staged snapshot and in CI on the equivalent candidate and base. Check changes to specifications, classifications, model relationships and published views even when no Python source changes. Identify each violation and its location.</p>
+<p>Require complete classification in SpecMake. Allow adopting projects to opt into incremental coverage while preventing new gaps. Reject invalid declarations in either mode. Human review remains responsible for whether a structurally valid classification expresses the intended scope.</p>
+<a class="usage" href="usage.html#use-FR-34">How to use FR-34 →</a>
+<div class="links">Depends on <a href="#FR-28">FR-28</a> <a href="#FR-29">FR-29</a> <a href="#FR-32">FR-32</a></div>
+<div class="links">Used by <a href="fm.html#FM-18">FM-18</a> <a href="#FR-37">FR-37</a></div>
+</article>
+<article id="FR-35"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md">Source ↗</a><a class="id" href="#FR-35">FR-35</a><h3>Detect possible relevance omissions</h3>
+<p>A maintainer can inspect deterministic, explainable candidates before trusting a scoped brief. Compare declared scope with mapped implementation and test ownership, disjoint requirement dependencies, process participants, named interfaces and their endpoints, textual references and repeated historical co-changes. Show unclassified governed items, including business rules, and missing ownership. Maintain a versioned source-to-component map independent of selectors. Never add applicability merely because of a signal.</p>
+<a class="usage" href="usage.html#use-FR-35">How to use FR-35 →</a>
+<div class="links">Depends on <a href="#FR-26">FR-26</a> <a href="#FR-32">FR-32</a></div>
+<div class="links">Used by <a href="fm.html#FM-19">FM-19</a> <a href="#FR-36">FR-36</a> <a href="#FR-42">FR-42</a></div>
+</article>
+<article id="FR-36"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md">Source ↗</a><a class="id" href="#FR-36">FR-36</a><h3>Review and invalidate relevance decisions</h3>
+<p>Expose a stable identity, supporting observations, fingerprint and disposition for each finding. Allow a reviewer to confirm a missing relationship or justify an intentional exclusion. Preserve the reason, detect changed or vanished evidence and require reconsideration. Recomputing a report must not approve or repair anything.</p>
+<a class="usage" href="usage.html#use-FR-36">How to use FR-36 →</a>
+<div class="links">Depends on <a href="#FR-12">FR-12</a> <a href="#FR-35">FR-35</a></div>
+<div class="links">Used by <a href="fm.html#FM-20">FM-20</a> <a href="#FR-37">FR-37</a> <a href="#FR-42">FR-42</a></div>
+</article>
+<article id="FR-37"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/relevance-review.md">Source ↗</a><a class="id" href="#FR-37">FR-37</a><h3>Enforce relevance review before commit</h3>
+<p>Apply the same review policy to the staged snapshot and CI candidate, including metadata-only edits. Reject unreviewed new discrepancies, unresolved confirmed omissions and obsolete justifications. Permit unchanged unreviewed debt only in incremental adoption against a trusted base. Keep structural checks independent. Apply complete classification and review to SpecMake itself.</p>
+<a class="usage" href="usage.html#use-FR-37">How to use FR-37 →</a>
+<div class="links">Depends on <a href="#FR-34">FR-34</a> <a href="#FR-36">FR-36</a></div>
+<div class="links">Used by <a href="fm.html#FM-21">FM-21</a> <a href="#FR-44">FR-44</a></div>
+</article>
+<article id="FR-38"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md">Source ↗</a><a class="id" href="#FR-38">FR-38</a><h3>Query ontology definitions as knowledge</h3>
+<p>A maintainer can inspect the active ontology version, entity kinds, inheritance, relation signatures, roles and their defining sources as stable, typed entities in the same query interface used for ordinary facts. A schema change identifies affected assertions and invalidates dependent observations. Generate the projection from the authoritative definition, not a second hand-maintained catalog. Preserve existing profile semantics, identifiers and query results; reject inconsistent candidates without replacing the last usable generation. A missing definition is explicitly unknown or invalid, not silently invented.</p>
+<a class="usage" href="usage.html#use-FR-38">How to use FR-38 →</a>
+<div class="links">Depends on <a href="br.html#BR-07">BR-07</a> <a href="#FR-15">FR-15</a> <a href="#FR-16">FR-16</a> <a href="#FR-18">FR-18</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-22">FM-22</a> <a href="#FR-39">FR-39</a> <a href="#FR-41">FR-41</a> <a href="#FR-43">FR-43</a></div>
+</article>
+<article id="FR-39"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md">Source ↗</a><a class="id" href="#FR-39">FR-39</a><h3>Integrate the system model and relevance</h3>
+<p>A maintainer can query components, interfaces, protocols, payload types, process steps, guarded transitions, contexts and applicability through the common model, and follow them to governing specifications. Generate the existing views and scope selections from one authoritative model. Preserve feasible combinations rather than independently crossing axes. Permit domain-declared dimensions and finite contexts, retaining the existing three-axis interface through a compatible adapter. Do not equate protocol or payload labels with verified interface contracts.</p>
+<a class="usage" href="usage.html#use-FR-39">How to use FR-39 →</a>
+<div class="links">Depends on <a href="br.html#BR-07">BR-07</a> <a href="#FR-30">FR-30</a> <a href="#FR-32">FR-32</a> <a href="#FR-38">FR-38</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-23">FM-23</a> <a href="#FR-40">FR-40</a> <a href="#FR-42">FR-42</a></div>
+</article>
+<article id="FR-40"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md">Source ↗</a><a class="id" href="#FR-40">FR-40</a><h3>Discover typed capabilities and compose plans</h3>
+<p>An agent can discover capability descriptions by typed input, output, precondition, permitted effects, postcondition, preserved invariant, implementation binding and evidence. Represent existing agent workflows and callable operations without duplicating their contracts. Given a requested outcome, return compatible compositions or explicit gaps and unmet premises. A plan must not execute a capability, confer permissions, or assert its success. Execution requires independently authorized, trusted bindings and fresh contracts; unverified preconditions block effectful operations.</p>
+<a class="usage" href="usage.html#use-FR-40">How to use FR-40 →</a>
+<div class="links">Depends on <a href="br.html#BR-07">BR-07</a> <a href="#FR-14">FR-14</a> <a href="#FR-24">FR-24</a> <a href="#FR-39">FR-39</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-24">FM-24</a> <a href="#FR-44">FR-44</a></div>
+</article>
+<article id="FR-41"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md">Source ↗</a><a class="id" href="#FR-41">FR-41</a><h3>Evaluate declared inference and constraint rules</h3>
+<p>Allow versioned, typed, inspectable rules with stable identity, source, scope, premises and evidence to derive new claims or report violations. Begin with finite positive relational rules and stratified negation over declared complete scopes; use external trusted predicate or solver adapters only when needed. Distinguish derived assertions, contradictions and unknown results; explain derivations and preserve independent verification. Recompute affected conclusions on rule, premise or completeness changes. Existing mandatory checks cannot be relaxed by adding a rule or by absence of a witness.</p>
+<a class="usage" href="usage.html#use-FR-41">How to use FR-41 →</a>
+<div class="links">Depends on <a href="br.html#BR-07">BR-07</a> <a href="#FR-23">FR-23</a> <a href="#FR-38">FR-38</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-25">FM-25</a> <a href="#FR-42">FR-42</a></div>
+</article>
+<article id="FR-42"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md">Source ↗</a><a class="id" href="#FR-42">FR-42</a><h3>Learn and revise ontology knowledge from evidence</h3>
+<p>A maintainer can compare independent observations with accepted definitions, assertions, coverage and competency questions to propose missing types, relations, mappings, constraints and capability descriptions. Record distinguishing examples, counterexamples, provenance and dispositions. Validate candidate changes in isolation, report impacted knowledge and preserve rejected or superseded decisions. Never treat an LLM suggestion, extraction, co-change or successful schema check as acceptance. Missing or contradictory evidence remains visible; changed evidence reopens review.</p>
+<a class="usage" href="usage.html#use-FR-42">How to use FR-42 →</a>
+<div class="links">Depends on <a href="br.html#BR-07">BR-07</a> <a href="#FR-35">FR-35</a> <a href="#FR-36">FR-36</a> <a href="#FR-39">FR-39</a> <a href="#FR-41">FR-41</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-26">FM-26</a> <a href="#FR-43">FR-43</a></div>
+</article>
+<article id="FR-43"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md">Source ↗</a><a class="id" href="#FR-43">FR-43</a><h3>Compose independently versioned ontologies</h3>
+<p>A project can declare multiple named ontology versions, dependencies and scoped mappings between their concepts. Discover and query them together while preserving ownership, identity, origin, version, mapping premises and uncertainty. Keep distinct meanings separate even if names coincide; equivalence is explicit and conditional, not guessed. Resolve import conflicts and incompatible versions before publication. Demonstrate reuse with a second domain without new domain-specific kernel logic. Support existing single-profile projects without mandatory migration.</p>
+<div class="links">Depends on <a href="br.html#BR-07">BR-07</a> <a href="#FR-38">FR-38</a> <a href="#FR-42">FR-42</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-27">FM-27</a> <a href="#FR-44">FR-44</a></div>
+</article>
+<article id="FR-44"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/reflective-ontology.md">Source ↗</a><a class="id" href="#FR-44">FR-44</a><h3>Validate self-description and kernel evolution independently</h3>
+<p>A maintainer can assess SpecMake&#x27;s self-description against versioned competency questions, distinguishing known, missing, disputed and unverifiable knowledge. Any proposed change to ontology interpretation, rule execution, validation or capability permissions must be checked against a trusted baseline and independent fixtures; the candidate cannot approve itself or rewrite the oracle it is judged against. Preserve an independently recoverable baseline, compare cold and incremental projections and report residual gaps. Do not require a self-interpreter, unrestricted rule language, autonomous code generation or a new runtime to reach the initial milestones.</p>
+<div class="links">Depends on <a href="br.html#BR-07">BR-07</a> <a href="#FR-26">FR-26</a> <a href="#FR-37">FR-37</a> <a href="#FR-40">FR-40</a> <a href="#FR-43">FR-43</a></div>
+<div class="links">Used by <a href="arch.html#ARCH-17">ARCH-17</a> <a href="fm.html#FM-28">FM-28</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="br.html">← Product goals</a><a href="fm.html">Formal model →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

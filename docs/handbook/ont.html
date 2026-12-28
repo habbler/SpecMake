@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulary · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="#group-ONT" aria-current="page">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-ONT"><h2>Vocabulary</h2>
+<article id="ONT-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/vocabulary.md">Source ↗</a><a class="id" href="#ONT-01">ONT-01</a><h3>Kinds and inheritance</h3>
+<p>The project profile in ontology/semantic-index.json defines version 1. Entity is the root. Artifact includes intent, specification, design, implementation, checks, documents and rules. Claim, evidence, property, obligation, provider and target have their own identities. An entity inherits the permitted endpoints of its ancestors. Prefixes like FR are locators in this repository. A type comes from an explicit declaration or a reviewed mapping.</p>
+<p>Describe kind and relation definitions as inspectable records with stable names. Stop at a small built-in vocabulary for interpreting these records. Do not require a self-interpreter or a general inference language for the first iteration.</p>
+<div class="links">Depends on <a href="fr.html#FR-15">FR-15</a></div>
+<div class="links">Used by <a href="adr.html#ADR-17">ADR-17</a> <a href="arch.html#ARCH-12">ARCH-12</a> <a href="#ONT-02">ONT-02</a></div>
+</article>
+<article id="ONT-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/vocabulary.md">Source ↗</a><a class="id" href="#ONT-02">ONT-02</a><h3>Relationship signatures</h3>
+<p>Read the table from source to target. A read goes from consumer to prerequisite. Calls initiate investigation. Support links require evidence validation. Context, history and conflicts never grant validity. A constraint that must invalidate a calculation needs an explicit read from that calculation. No transitive semantic relation follows merely from a path.</p>
+<div class="scroll"><table>
+<tr><th>Relation</th><th>From</th><th>To</th><th>Role</th><th>Meaning</th></tr>
+<tr><td>depends_on</td><td>Entity</td><td>Entity</td><td>read</td><td>Coarse prerequisite during migration</td></tr>
+<tr><td>refines</td><td>Artifact</td><td>Artifact</td><td>read</td><td>Specializes a broader statement</td></tr>
+<tr><td>formalizes</td><td>Specification</td><td>Intent</td><td>read</td><td>Gives intent precise semantics</td></tr>
+<tr><td>implements</td><td>Implementation</td><td>Artifact</td><td>read</td><td>Realizes a specified property</td></tr>
+<tr><td>verifies</td><td>Check</td><td>Artifact</td><td>read</td><td>Targets a claim about a subject</td></tr>
+<tr><td>assumes</td><td>Entity</td><td>Claim</td><td>read</td><td>Requires a premise to hold</td></tr>
+<tr><td>documents</td><td>Documentation</td><td>Entity</td><td>read</td><td>Describes selected observations</td></tr>
+<tr><td>derived_from</td><td>Artifact</td><td>Artifact</td><td>read</td><td>Uses an input during generation</td></tr>
+<tr><td>calls</td><td>Implementation</td><td>Implementation</td><td>candidate</td><td>Suggests a possible runtime dependency</td></tr>
+<tr><td>constrains</td><td>Constraint</td><td>Entity</td><td>context</td><td>Restricts the target&#x27;s allowed states</td></tr>
+<tr><td>justifies</td><td>Evidence</td><td>Claim</td><td>support</td><td>Offers evidence for a claim</td></tr>
+<tr><td>conflicts_with</td><td>Entity</td><td>Entity</td><td>symmetric</td><td>Records a witnessed disagreement</td></tr>
+<tr><td>supersedes</td><td>Entity</td><td>Entity</td><td>history</td><td>New identity replaces an earlier one</td></tr>
+<tr><td>has_property</td><td>Entity</td><td>Property</td><td>context</td><td>Names an observable of the subject</td></tr>
+</table></div>
+<div class="links">Depends on <a href="fr.html#FR-16">FR-16</a> <a href="#ONT-01">ONT-01</a></div>
+<div class="links">Used by <a href="adr.html#ADR-17">ADR-17</a> <a href="arch.html#ARCH-12">ARCH-12</a> <a href="fm.html#FM-04">FM-04</a> <a href="#ONT-03">ONT-03</a></div>
+</article>
+<article id="ONT-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/vocabulary.md">Source ↗</a><a class="id" href="#ONT-03">ONT-03</a><h3>Provenance and decisions</h3>
+<p>Record ID, endpoints, relation, property selector, target context, origin, standing and basis. Origin is authored, extracted or inferred. Standing is proposed, accepted, rejected or superseded. These axes are independent. An accepted inference retains its original provider, version, revision, locations and premises. Rejection survives rescans of identical inputs. A changed basis reopens review without erasing history.</p>
+<p>For example, a test may verify exact balance. Its assertion can still be wrong. Only a separate result and an applicable review support the scoped claim. A conflict needs both locators and a distinguishing witness. Store a symmetric conflict once using ordered endpoints.</p>
+<p>Example of a proposed assertion in an external project. IDs are local to the Greenfield checkout. This example expresses a suggested observation and confers no approval.</p>
+<pre>{
+  &quot;id&quot;: &quot;EDGE-01&quot;,
+  &quot;source&quot;: &quot;TEST-01&quot;,
+  &quot;relation&quot;: &quot;verifies&quot;,
+  &quot;target&quot;: &quot;FM-01&quot;,
+  &quot;property&quot;: &quot;balance_condition@1&quot;,
+  &quot;context&quot;: {&quot;target&quot;: &quot;python&quot;, &quot;currency_unit&quot;: &quot;cent&quot;},
+  &quot;origin&quot;: &quot;authored&quot;,
+  &quot;standing&quot;: &quot;proposed&quot;,
+  &quot;basis&quot;: {&quot;case&quot;: &quot;AC-01&quot;, &quot;witness&quot;: [[100], [99], false]}
+}</pre>
+<div class="links">Depends on <a href="fr.html#FR-16">FR-16</a> <a href="#ONT-02">ONT-02</a></div>
+<div class="links">Used by <a href="fm.html#FM-04">FM-04</a> <a href="inv.html#INV-04">INV-04</a> <a href="inv.html#INV-05">INV-05</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="nfr.html">← Quality</a><a href="inv.html">Invariants →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

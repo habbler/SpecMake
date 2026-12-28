@@ -152,7 +152,7 @@ def symbol_rows(
         if not set(reqs) <= ids:
             raise ValueError(f"unpublished coverage requirement for {key}")
         status = "linked" if reqs else "unlinked"
-        links = " ".join(f'<a href="index.html#{req}">{req}</a>' for req in reqs)
+        links = " ".join(f'<a href="handbook/fr.html#{req}">{req}</a>' for req in reqs)
         url = f"https://github.com/{repo}/blob/main/{quote(path)}#L{number}"
         lines.append(
             f'<tr data-module="{escape(module)}" data-status="{status}">'
@@ -187,7 +187,7 @@ def requirement_rows(
             )
         )
         lines.append(
-            f'<tr data-status="{status}"><th scope="row"><a href="index.html#{key}">{key}</a> {escape(claim["title"])}</th>'
+            f'<tr data-status="{status}"><th scope="row"><a href="handbook/fr.html#{key}">{key}</a> {escape(claim["title"])}</th>'
             f'{cells}<td><span class="{status}">{escape(claim["evidence"])}</span><br>Review {escape(claim["review"])}</td></tr>'
         )
     return "\n".join(lines), passing

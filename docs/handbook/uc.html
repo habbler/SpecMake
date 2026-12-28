@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use cases · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="#group-UC" aria-current="page">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-UC"><h2>Use cases</h2>
+<article id="UC-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-01">UC-01</a><h3>What changes with a rule?</h3>
+<p>Proposed. A product owner edits an exact-balance rule in a reviewed checkout. The index should list the predicate, examples, implementation, checks and handbook paths that need attention. At the boundary, an unresolved link expands the review set. Excludes committing repairs. Exercise AC-21.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-19">FR-19</a> <a href="fr.html#FR-23">FR-23</a> <a href="fr.html#FR-24">FR-24</a></div>
+</article>
+<article id="UC-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-02">UC-02</a><h3>Why does this line exist?</h3>
+<p>Proposed. A maintainer selects the equality expression at a revision. The index should trace the comparison through the predicate to the balance rule with source spans. At the boundary, if only a caller is known, label intent unknown. Excludes inferring motives from call frequency. Exercise AC-16.</p>
+<div class="links">Depends on <a href="br.html#BR-06">BR-06</a></div>
+<div class="links">Used by <a href="fr.html#FR-16">FR-16</a> <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-22">FR-22</a></div>
+</article>
+<article id="UC-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-03">UC-03</a><h3>Which requirements lack an implementation?</h3>
+<p>Proposed. A reviewer selects accepted contracts for one target. The index should list required properties lacking a current implementation link. At the boundary, separate an unavailable adapter from a confirmed gap. Excludes counting a documentation link as code. Exercise AC-16.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-16">FR-16</a> <a href="fr.html#FR-18">FR-18</a></div>
+</article>
+<article id="UC-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-04">UC-04</a><h3>Which behavior lacks a specification?</h3>
+<p>Proposed. An adopter inventories public functions in a legacy module. The index should list functions without a reviewed path to intent. At the boundary, mark excluded modules outside scope. Excludes deleting unlinked code. Exercise AC-19.</p>
+<div class="links">Depends on <a href="br.html#BR-06">BR-06</a></div>
+<div class="links">Used by <a href="ac.html#AC-19">AC-19</a> <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-21">FR-21</a></div>
+</article>
+<article id="UC-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-05">UC-05</a><h3>What does a test establish?</h3>
+<p>Proposed. A reviewer asks which checks cover equality. The index should return the specific assertion, observed inputs, oracle origin and current result. At the boundary, flag expectations derived only from the implementation. Excludes equating a link with proof. Exercise AC-21.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-22">FR-22</a> <a href="fr.html#FR-23">FR-23</a> <a href="nfr.html#NFR-06">NFR-06</a></div>
+</article>
+<article id="UC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-06">UC-06</a><h3>Did a move preserve identity?</h3>
+<p>Proposed. An editor moves a function and renames its module. The index should compare content, context and location separately. At the boundary, surface equally plausible copies for resolution. Excludes binding to the nearest line. Exercise AC-15.</p>
+<div class="links">Depends on <a href="br.html#BR-06">BR-06</a></div>
+<div class="links">Used by <a href="fr.html#FR-17">FR-17</a></div>
+</article>
+<article id="UC-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-07">UC-07</a><h3>Can we adopt this tree unchanged?</h3>
+<p>Proposed. A team imports a legacy repository with conflicting documentation. The index should attach external IDs and observations with a source diff of zero. At the boundary, leave disputed behavior open. Excludes editing legacy files to insert IDs. Exercise AC-19.</p>
+<div class="links">Depends on <a href="br.html#BR-06">BR-06</a></div>
+<div class="links">Used by <a href="fr.html#FR-17">FR-17</a> <a href="fr.html#FR-21">FR-21</a> <a href="nfr.html#NFR-02">NFR-02</a></div>
+</article>
+<article id="UC-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-08">UC-08</a><h3>Does this refactoring preserve the contract?</h3>
+<p>Proposed. A developer replaces the sum implementation. The index should report the supported verdict for each observed property and target. At the boundary, keep equivalence unknown if only sample tests pass. Excludes proving arbitrary program equivalence. Exercise AC-21.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-19">FR-19</a> <a href="fr.html#FR-23">FR-23</a> <a href="fr.html#FR-24">FR-24</a></div>
+</article>
+<article id="UC-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-09">UC-09</a><h3>Can we reuse this result?</h3>
+<p>Proposed. A release reviewer selects a prior pass after a checker upgrade. The index should show the mismatched observation or the matching premises. At the boundary, mark an unsupported receipt unknown. Excludes refreshing approval by rerunning tests. Exercise AC-21.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-22">FR-22</a> <a href="fr.html#FR-23">FR-23</a> <a href="nfr.html#NFR-03">NFR-03</a></div>
+</article>
+<article id="UC-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-10">UC-10</a><h3>Can we recover without the cache?</h3>
+<p>Proposed. An operator deletes SQLite after checking out a tag. The index should rebuild accepted facts, pending questions and explanations. At the boundary, show unavailable provider facts as unknown. Excludes redownloading untracked evidence. Exercise AC-18.</p>
+<div class="links">Depends on <a href="br.html#BR-06">BR-06</a></div>
+<div class="links">Used by <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-20">FR-20</a> <a href="nfr.html#NFR-01">NFR-01</a></div>
+</article>
+<article id="UC-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-11">UC-11</a><h3>Which statements disagree?</h3>
+<p>Proposed. A reviewer compares the legacy README with observed acceptance of empty sides. The index should show both sources and a distinguishing input. At the boundary, defer the policy choice to the owner. Excludes resolving intent by majority vote. Exercise AC-16.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-16">FR-16</a> <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-22">FR-22</a></div>
+</article>
+<article id="UC-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-12">UC-12</a><h3>Where can propagation stop?</h3>
+<p>Proposed. A builder sees a new implementation with unchanged signature. The index should reuse signature-only consumers and reconsider behavior consumers. At the boundary, expand conservatively on missing reads. Excludes claiming global optimality. Exercise AC-17.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-19">FR-19</a> <a href="fr.html#FR-23">FR-23</a> <a href="fr.html#FR-24">FR-24</a> <a href="nfr.html#NFR-04">NFR-04</a></div>
+</article>
+<article id="UC-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-13">UC-13</a><h3>Can a project extend the vocabulary?</h3>
+<p>Proposed. A domain owner adds a currency policy and uses the existing constrains relation. The index should validate version, kind inheritance and legal endpoints. At the boundary, reject redefinition of an existing kind. Excludes requiring a new built-in language. Exercise AC-13.</p>
+<div class="links">Depends on <a href="br.html#BR-06">BR-06</a></div>
+<div class="links">Used by <a href="fr.html#FR-15">FR-15</a> <a href="nfr.html#NFR-05">NFR-05</a></div>
+</article>
+<article id="UC-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-14">UC-14</a><h3>Why was this edge suggested?</h3>
+<p>Proposed. A reviewer opens an inferred Python call. The index should display provider, version, source range and resolution basis. At the boundary, list alternatives for dynamic dispatch. Excludes promotion from a confidence score. Exercise AC-19.</p>
+<div class="links">Depends on <a href="br.html#BR-06">BR-06</a></div>
+<div class="links">Used by <a href="fr.html#FR-16">FR-16</a> <a href="fr.html#FR-21">FR-21</a> <a href="fr.html#FR-22">FR-22</a> <a href="nfr.html#NFR-03">NFR-03</a></div>
+</article>
+<article id="UC-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/business/semantic-dependencies.md">Source ↗</a><a class="id" href="#UC-15">UC-15</a><h3>What differs between revisions?</h3>
+<p>Proposed. A maintainer compares two Git trees after a merge. The index should distinguish moved, modified, added, retired and conflicting identities. At the boundary, report incomplete history rather than guessing ancestry. Excludes modifying either tree. Exercise AC-18.</p>
+<div class="links">Depends on <a href="br.html#BR-05">BR-05</a></div>
+<div class="links">Used by <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-20">FR-20</a> <a href="fr.html#FR-22">FR-22</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="sk.html">← Skill contracts</a><a href="nfr.html">Quality →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

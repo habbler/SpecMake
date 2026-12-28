@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery plan · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="#group-PLAN" aria-current="page">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-PLAN"><h2>Delivery plan</h2>
+<article id="PLAN-00"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-00">PLAN-00</a><h3>M0 Design review</h3>
+<p>This is the starting milestone. Deliverable — Review this proposal, examples and migration risks. Exit — Record a disposition for every disputed decision and accept the minimum M1 scope. Track OBL-10.</p>
+<div class="links">Depends on <a href="ac.html#AC-23">AC-23</a> <a href="arch.html#ARCH-10">ARCH-10</a></div>
+<div class="links">Used by <a href="#PLAN-01">PLAN-01</a></div>
+</article>
+<article id="PLAN-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-01">PLAN-01</a><h3>M1 Vocabulary</h3>
+<p>Requires M0. Deliverable — Versioned registry and validation diagnostics. Exit — Accept the valid extension and reject all malformed variants in AC-13. Track OBL-11.</p>
+<div class="links">Depends on <a href="ac.html#AC-13">AC-13</a> <a href="arch.html#ARCH-06">ARCH-06</a> <a href="#PLAN-00">PLAN-00</a></div>
+<div class="links">Used by <a href="#PLAN-02">PLAN-02</a></div>
+</article>
+<article id="PLAN-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-02">PLAN-02</a><h3>M2 Typed graph</h3>
+<p>Requires M1. Deliverable — Import and compatibility projection. Exit — Preserve every old pair and pass endpoint, provenance and parallel-edge cases. Track OBL-12.</p>
+<div class="links">Depends on <a href="ac.html#AC-14">AC-14</a> <a href="arch.html#ARCH-10">ARCH-10</a> <a href="#PLAN-01">PLAN-01</a></div>
+<div class="links">Used by <a href="#PLAN-03">PLAN-03</a> <a href="#PLAN-04">PLAN-04</a></div>
+</article>
+<article id="PLAN-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-03">PLAN-03</a><h3>M3 External identity</h3>
+<p>Requires M2. Deliverable — Region anchors and resolution decisions. Exit — Preserve moved identities and refuse ambiguous or incomplete bindings. Track OBL-01.</p>
+<div class="links">Depends on <a href="ac.html#AC-15">AC-15</a> <a href="arch.html#ARCH-07">ARCH-07</a> <a href="#PLAN-02">PLAN-02</a></div>
+<div class="links">Used by <a href="#PLAN-04">PLAN-04</a> <a href="#PLAN-07">PLAN-07</a></div>
+</article>
+<article id="PLAN-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-04">PLAN-04</a><h3>M4 Graph queries</h3>
+<p>Requires M2, M3. Deliverable — Machine-readable queries and explanation paths. Exit — Match scoped witnesses and distinguish partial, unknown and empty results. Track OBL-04.</p>
+<div class="links">Depends on <a href="ac.html#AC-16">AC-16</a> <a href="arch.html#ARCH-08">ARCH-08</a> <a href="#PLAN-02">PLAN-02</a> <a href="#PLAN-03">PLAN-03</a></div>
+<div class="links">Used by <a href="#PLAN-05">PLAN-05</a> <a href="#PLAN-08">PLAN-08</a></div>
+</article>
+<article id="PLAN-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-05">PLAN-05</a><h3>M5 Property reads</h3>
+<p>Requires M4. Deliverable — Versioned observation records and change classes. Exit — Demonstrate selective invalidation and replacement of reads with equal results. Track OBL-02.</p>
+<div class="links">Depends on <a href="ac.html#AC-17">AC-17</a> <a href="fm.html#FM-07">FM-07</a> <a href="#PLAN-04">PLAN-04</a></div>
+<div class="links">Used by <a href="#PLAN-06">PLAN-06</a> <a href="#PLAN-09">PLAN-09</a></div>
+</article>
+<article id="PLAN-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-06">PLAN-06</a><h3>M6 Incremental index</h3>
+<p>Requires M5. Deliverable — Clean reference comparison and fallback. Exit — Zero cold versus warm discrepancies on EX-04 including branch and merge trials. Track OBL-03.</p>
+<div class="links">Depends on <a href="ac.html#AC-18">AC-18</a> <a href="fm.html#FM-08">FM-08</a> <a href="#PLAN-05">PLAN-05</a></div>
+<div class="links">Used by <a href="#PLAN-07">PLAN-07</a> <a href="#PLAN-08">PLAN-08</a> <a href="#PLAN-09">PLAN-09</a></div>
+</article>
+<article id="PLAN-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-07">PLAN-07</a><h3>M7 Python facts</h3>
+<p>Requires M3, M6. Deliverable — Optional Python extractor and provider diagnostics. Exit — Pass AC-19 with no source edits or execution. Compare with a provider adapter. Track OBL-13.</p>
+<div class="links">Depends on <a href="ac.html#AC-19">AC-19</a> <a href="arch.html#ARCH-07">ARCH-07</a> <a href="#PLAN-03">PLAN-03</a> <a href="#PLAN-06">PLAN-06</a></div>
+<div class="links">Used by <a href="#PLAN-09">PLAN-09</a></div>
+</article>
+<article id="PLAN-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-08">PLAN-08</a><h3>M8 Trace explorer</h3>
+<p>Requires M4, M6. Deliverable — Filtered offline export and text navigation. Exit — All visible paths agree with snapshot queries and AC-20 exposes no private data. Track OBL-14.</p>
+<div class="links">Depends on <a href="ac.html#AC-20">AC-20</a> <a href="arch.html#ARCH-09">ARCH-09</a> <a href="#PLAN-04">PLAN-04</a> <a href="#PLAN-06">PLAN-06</a></div>
+</article>
+<article id="PLAN-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-09">PLAN-09</a><h3>M9 Semantic revalidation</h3>
+<p>Requires M5, M6, M7. Deliverable — Property evidence and independent review integration. Exit — Demonstrate safe cutoff, unknown handling and rejection of circular support. Track OBL-06.</p>
+<div class="links">Depends on <a href="ac.html#AC-21">AC-21</a> <a href="fm.html#FM-09">FM-09</a> <a href="#PLAN-05">PLAN-05</a> <a href="#PLAN-06">PLAN-06</a> <a href="#PLAN-07">PLAN-07</a></div>
+<div class="links">Used by <a href="#PLAN-10">PLAN-10</a></div>
+</article>
+<article id="PLAN-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/semantic-roadmap.md">Source ↗</a><a class="id" href="#PLAN-10">PLAN-10</a><h3>M10 Controlled repair</h3>
+<p>Requires M9. Deliverable — Staging, target ownership and recovery. Exit — Preserve protected work and obtain a clean second plan after AC-22. Track OBL-05, OBL-07.</p>
+<div class="links">Depends on <a href="ac.html#AC-22">AC-22</a> <a href="arch.html#ARCH-09">ARCH-09</a> <a href="#PLAN-09">PLAN-09</a></div>
+</article>
+<article id="PLAN-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/engine-correctness.md">Source ↗</a><a class="id" href="#PLAN-11">PLAN-11</a><h3>Practical correctness of the Python engine</h3>
+<p>Planned under FR-27 and OBL-17. Use the existing Python implementation. Deliver in small changes with measurable outcomes. No language migration or mandatory verification service is proposed.</p>
+<ol><li>Map decision owners and interactions. Start with reads.evaluate, revalidation.receipt_state, development.review_state and controlled.inspect. Trace their callers through execution and recovery. Identify which operations should remain adapters. Capture the existing results and run the fault cases against today&#x27;s checks before changing them.</li><li>Move one decision at a time behind an explicit typed boundary. Use simple immutable values, distinct IDs where interchange is dangerous, and exhaustive outcomes. Try one development checker such as Pyright on the selected modules. Document the command, version, scope and any exceptions. Retain the original external representation through adapters.</li><li>Extend the independent cases behind FM-10 and the comparison runner where practical. Implement the ARCH-14 branch-switch experiment first. Add evidence and repair histories. Start with small exhaustive domains. Evaluate Hypothesis for generation and shrinking where it saves work. Keep saved regressions runnable with the standard library.</li><li>Extend the AC-26 drill with isolated faults in all three domains. Compare detection before and after, explain each surviving fault and report the maintenance cost. Consider an SMT-assisted search only for a specific deterministic branch that simpler checks cannot reach. Larger verification backends remain separate experiments.</li></ol>
+<p>Exit when AC-28 has reproducible evidence, the reviewed coverage scope is documented, the unchanged engine passes and the deliberate faults are detected. Check for an empty second repair plan and unchanged original files. Keep the implementation and test mappings open until reviewed code exists.</p>
+<div class="links">Depends on <a href="ac.html#AC-28">AC-28</a> <a href="arch.html#ARCH-01">ARCH-01</a> <a href="arch.html#ARCH-12">ARCH-12</a> <a href="arch.html#ARCH-13">ARCH-13</a> <a href="fm.html#FM-11">FM-11</a> <a href="fr.html#FR-27">FR-27</a></div>
+</article>
+<article id="PLAN-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/reflective-ontology.md">Source ↗</a><a class="id" href="#PLAN-12">PLAN-12</a><h3>Incremental reflective ontology roadmap</h3>
+<p>Proceed through FR-38 to FR-44 in order, as detailed in [the roadmap](../development/reflective-ontology.md). FR-44 is also a cross-cutting gate from the first increment. Build a minimal independent reference fixture and review the competency questions before any implementation. Keep the existing graph, scope, evidence and commit controls authoritative until comparison establishes a safe migration. Stop at any independently useful increment; do not make integration of unrelated domains a prerequisite for improving SpecMake itself.</p>
+<div class="links">Depends on <a href="ac.html#AC-39">AC-39</a> <a href="ac.html#AC-40">AC-40</a> <a href="ac.html#AC-41">AC-41</a> <a href="ac.html#AC-42">AC-42</a> <a href="ac.html#AC-43">AC-43</a> <a href="ac.html#AC-44">AC-44</a> <a href="ac.html#AC-45">AC-45</a> <a href="adr.html#ADR-36">ADR-36</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="inv.html">← Invariants</a><a href="ex.html">Worked histories →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

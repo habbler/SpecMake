@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill contracts · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="ontology.html#ontology">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="#group-SK" aria-current="page">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="group-SK"><h2>Skill contracts</h2>
+<article id="SK-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specify/contract.json">Source ↗</a><a class="id" href="#SK-01">SK-01</a><h3>specify contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>request · existing clauses · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>business rule · functional requirement · acceptance example · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>unique IDs · observable outcome · scope boundary · Classify each new requirement and distinguish an unknown scope from a justified universal rule.</dd>
+<dt>Preserves</dt><dd>existing IDs · unrelated behaviour</dd>
+</dl>
+<div class="links">Depends on <a href="br.html#BR-01">BR-01</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-08">FR-08</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-01">PROC-01</a></div>
+</article>
+<article id="SK-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/formalize/contract.json">Source ↗</a><a class="id" href="#SK-02">SK-02</a><h3>formalize contract</h3>
+<p>Contract version 3</p><dl>
+<dt>Inputs</dt><dd>approved clauses · domain assumptions · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>formal predicate · counterexample · representation choice · assurance limits · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>boundary evaluation · consistency with source · non-vacuous witness · independent oracle scope · Check the formal clause against feasible triples and show a case outside its scope.</dd>
+<dt>Preserves</dt><dd>approved meaning · explicit unknowns</dd>
+</dl>
+<div class="links">Depends on <a href="arch.html#ARCH-11">ARCH-11</a> <a href="arch.html#ARCH-12">ARCH-12</a> <a href="arch.html#ARCH-13">ARCH-13</a> <a href="fm.html#FM-01">FM-01</a> <a href="fm.html#FM-02">FM-02</a> <a href="fm.html#FM-03">FM-03</a> <a href="fm.html#FM-17">FM-17</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-02">PROC-02</a></div>
+</article>
+<article id="SK-03"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/impact-analysis/contract.json">Source ↗</a><a class="id" href="#SK-03">SK-03</a><h3>impact-analysis contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>change set · trace graph · target definitions · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>impact report · unknown dependencies · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>reverse reachability · projection comparison · Compare scope with reverse impact paths. Report unknown classifications without edits.</dd>
+<dt>Preserves</dt><dd>working tree · uncertainty</dd>
+</dl>
+<div class="links">Depends on <a href="arch.html#ARCH-02">ARCH-02</a> <a href="arch.html#ARCH-03">ARCH-03</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-03">FR-03</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-03">PROC-03</a></div>
+</article>
+<article id="SK-04"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/design/contract.json">Source ↗</a><a class="id" href="#SK-04">SK-04</a><h3>design contract</h3>
+<p>Contract version 3</p><dl>
+<dt>Inputs</dt><dd>functional clauses · existing decisions · target constraints · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>decision record · interface contract · typed boundary map · success and recovery traces · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>alternative comparison · dependency direction · interaction failure · second client or target · Compare the brief with both diagrams before choosing boundaries. Identify typed flows and process guards affected by the design.</dd>
+<dt>Preserves</dt><dd>shared semantics · decision history</dd>
+</dl>
+<div class="links">Depends on <a href="adr.html#ADR-01">ADR-01</a> <a href="arch.html#ARCH-01">ARCH-01</a> <a href="arch.html#ARCH-03">ARCH-03</a> <a href="arch.html#ARCH-12">ARCH-12</a> <a href="fm.html#FM-17">FM-17</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-04">PROC-04</a></div>
+</article>
+<article id="SK-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/implement/contract.json">Source ↗</a><a class="id" href="#SK-05">SK-05</a><h3>implement contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>contract · existing implementation · target context · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>minimal patch · validation results · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>distinguishing case · regression suite · Trace the brief to the code before editing and reselect after changes to interfaces or scope.</dd>
+<dt>Preserves</dt><dd>passing behaviour · hand edits</dd>
+</dl>
+<div class="links">Depends on <a href="arch.html#ARCH-02">ARCH-02</a> <a href="fm.html#FM-02">FM-02</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-04">FR-04</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-05">PROC-05</a></div>
+</article>
+<article id="SK-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/contract.json">Source ↗</a><a class="id" href="#SK-06">SK-06</a><h3>generate-tests contract</h3>
+<p>Contract version 3</p><dl>
+<dt>Inputs</dt><dd>approved predicate · test strategy · target adapter · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>abstract cases · executable tests · replayable counterexample or search bounds · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>boundary cases · mutation sensitivity · replay and shrinking · oracle independence · Classify new acceptance cases and link tests to the subjects they actually verify.</dd>
+<dt>Preserves</dt><dd>independent oracle · existing assertions</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-03">AC-03</a> <a href="arch.html#ARCH-14">ARCH-14</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-06">FR-06</a> <a href="rule.html#RULE-01">RULE-01</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-06">PROC-06</a></div>
+</article>
+<article id="SK-07"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/verify/contract.json">Source ↗</a><a class="id" href="#SK-07">SK-07</a><h3>verify contract</h3>
+<p>Contract version 4</p><dl>
+<dt>Inputs</dt><dd>claim · candidate revision · checker context · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>evidence report · outstanding obligations · risk-based check selection · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>subject identity · independent checks · freshness · assurance level · missing evidence · Compare the static test preview with the brief and explain unlinked tests and fallback before any authorized run.</dd>
+<dt>Preserves</dt><dd>working tree · scope of claim</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-10">AC-10</a> <a href="arch.html#ARCH-13">ARCH-13</a> <a href="fm.html#FM-01">FM-01</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-07">FR-07</a> <a href="fr.html#FR-12">FR-12</a> <a href="rule.html#RULE-01">RULE-01</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-07">PROC-07</a></div>
+</article>
+<article id="SK-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/contract.json">Source ↗</a><a class="id" href="#SK-08">SK-08</a><h3>manage-target contract</h3>
+<p>Contract version 5</p><dl>
+<dt>Inputs</dt><dd>target definitions · ownership graph · current outputs · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>target diff · retirement preview · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>compatibility · destination uniqueness · surviving owners · Check published views against the model and inspect ownership before replacing any output.</dd>
+<dt>Preserves</dt><dd>shared outputs · local modifications</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-04">AC-04</a> <a href="ac.html#AC-11">AC-11</a> <a href="arch.html#ARCH-03">ARCH-03</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-05">FR-05</a> <a href="fr.html#FR-13">FR-13</a> <a href="rule.html#RULE-03">RULE-03</a> <a href="rule.html#RULE-04">RULE-04</a> <a href="rule.html#RULE-05">RULE-05</a></div>
+<div class="links">Used by <a href="proc.html#PROC-08">PROC-08</a></div>
+</article>
+<article id="SK-09"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/architecture-review/contract.json">Source ↗</a><a class="id" href="#SK-09">SK-09</a><h3>architecture-review contract</h3>
+<p>Contract version 3</p><dl>
+<dt>Inputs</dt><dd>candidate diff · architecture decisions · dependency paths · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>prioritized findings · counterexamples · interaction risks · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>change simulation · ownership audit · type agreement · failure recovery · Compare process participants, guards and directed payload types with the brief. Report discrepancies without repairs.</dd>
+<dt>Preserves</dt><dd>working tree · independent checks</dd>
+</dl>
+<div class="links">Depends on <a href="adr.html#ADR-01">ADR-01</a> <a href="arch.html#ARCH-01">ARCH-01</a> <a href="arch.html#ARCH-12">ARCH-12</a> <a href="fm.html#FM-03">FM-03</a> <a href="fm.html#FM-17">FM-17</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-09">PROC-09</a></div>
+</article>
+<article id="SK-10"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/maintain-traceability/contract.json">Source ↗</a><a class="id" href="#SK-10">SK-10</a><h3>maintain-traceability contract</h3>
+<p>Contract version 3</p><dl>
+<dt>Inputs</dt><dd>old and new fragments · text anchors · trace links · revision, relevancy model and change selectors when available · independent source owners and reviewed observations when configured</dd>
+<dt>Outputs</dt><dd>binding decisions · trace diff · change brief with evidence locations and gaps, or broader review with limits · relevance findings and justified boundary changes</dd>
+<dt>Validators</dt><dd>ID uniqueness · context agreement · dangling links · Inspect specmake relevance-review --pending when configured. Recheck each witness before updating a decision. · Audit selectors for moved, split and retired IDs. Check the refreshed component and process views.</dd>
+<dt>Preserves</dt><dd>stable identities · unresolved ambiguity</dd>
+</dl>
+<div class="links">Depends on <a href="arch.html#ARCH-04">ARCH-04</a> <a href="arch.html#ARCH-05">ARCH-05</a> <a href="fm.html#FM-17">FM-17</a> <a href="fm.html#FM-19">FM-19</a> <a href="fm.html#FM-20">FM-20</a> <a href="fm.html#FM-21">FM-21</a> <a href="fr.html#FR-01">FR-01</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-10">PROC-10</a></div>
+</article>
+<article id="SK-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/triage-issue/contract.json">Source ↗</a><a class="id" href="#SK-11">SK-11</a><h3>triage-issue contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>issue URL · current requirements · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>proposed obligation · impact paths · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>existing bindings · reproducer · Identify candidate selectors from the reproducer and flag unclassified clauses without assigning intent.</dd>
+<dt>Preserves</dt><dd>accepted intent · independent evidence · unrelated work</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-08">AC-08</a> <a href="adr.html#ADR-04">ADR-04</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-10">FR-10</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-11">PROC-11</a></div>
+</article>
+<article id="SK-12"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/resolve-issue/contract.json">Source ↗</a><a class="id" href="#SK-12">SK-12</a><h3>resolve-issue contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>bound issue · accepted decision · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>proposed patch · resolution receipt · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>acceptance cases · evidence freshness · Check the final scope against the decision and review the affected tests before recording a resolution.</dd>
+<dt>Preserves</dt><dd>accepted intent · independent evidence · unrelated work</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-08">AC-08</a> <a href="adr.html#ADR-04">ADR-04</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-10">FR-10</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-12">PROC-12</a></div>
+</article>
+<article id="SK-13"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/request-decision/contract.json">Source ↗</a><a class="id" href="#SK-13">SK-13</a><h3>request-decision contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>conflicting observations · affected artifacts · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>decision options · issue preview · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>counterexamples · duplicate review · Show which feasible combinations distinguish the alternatives. Leave uncertain classifications open.</dd>
+<dt>Preserves</dt><dd>accepted intent · independent evidence · unrelated work</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-08">AC-08</a> <a href="adr.html#ADR-04">ADR-04</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-10">FR-10</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-13">PROC-13</a></div>
+</article>
+<article id="SK-14"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/reconcile-issues/contract.json">Source ↗</a><a class="id" href="#SK-14">SK-14</a><h3>reconcile-issues contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>Git bindings · tracker snapshot · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>reconciliation report · proposed binding corrections · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>repository identity · marker uniqueness · Report gaps in the linked scope separately from tracker state. Keep reconciliation read-only.</dd>
+<dt>Preserves</dt><dd>accepted intent · independent evidence · unrelated work</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-08">AC-08</a> <a href="adr.html#ADR-04">ADR-04</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-10">FR-10</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-14">PROC-14</a></div>
+</article>
+<article id="SK-15"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/prepare-pull-request/contract.json">Source ↗</a><a class="id" href="#SK-15">SK-15</a><h3>prepare-pull-request contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>reviewed diff · issue bindings · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>pull request draft · check summary · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>scope review · resolution status · Summarize changes in scope, diagrams, test selection and remaining gaps from the final revision.</dd>
+<dt>Preserves</dt><dd>accepted intent · independent evidence · unrelated work</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-08">AC-08</a> <a href="adr.html#ADR-04">ADR-04</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-10">FR-10</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-15">PROC-15</a></div>
+</article>
+<article id="SK-16"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specmake-explore/contract.json">Source ↗</a><a class="id" href="#SK-16">SK-16</a><h3>specmake-explore contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>project question · artifact or search terms · revision and filters · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>answer with source and edge references · limits and open decisions · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>identity and revision · query parity · evidence freshness · no tracked changes · For a scoped inquiry use an existing change file at the requested revision. Report unknown classifications without writes or test execution.</dd>
+<dt>Preserves</dt><dd>source files · review and execution receipts · uncertainty · publication boundary</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-24">AC-24</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-18">FR-18</a> <a href="fr.html#FR-19">FR-19</a> <a href="fr.html#FR-21">FR-21</a> <a href="fr.html#FR-25">FR-25</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-16">PROC-16</a></div>
+</article>
+<article id="SK-17"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specmake-repair/contract.json">Source ↗</a><a class="id" href="#SK-17">SK-17</a><h3>specmake-repair contract</h3>
+<p>Contract version 2</p><dl>
+<dt>Inputs</dt><dd>approved rule · implementation ownership · independent cases · validation results · revision, relevancy model and change selectors when available</dd>
+<dt>Outputs</dt><dd>external candidate directory · preview with diff and digest · verification summary · change brief with evidence locations and gaps, or broader review with limits</dd>
+<dt>Validators</dt><dd>counterexample · protected paths · all staged validators · empty second plan · Compare the candidate with the selected scope and protected owners. Report classification changes separately from the authorized repair.</dd>
+<dt>Preserves</dt><dd>authored requirements · independent checks · unrelated decisions · shared files</dd>
+</dl>
+<div class="links">Depends on <a href="ac.html#AC-22">AC-22</a> <a href="fm.html#FM-02">FM-02</a> <a href="fm.html#FM-17">FM-17</a> <a href="fr.html#FR-04">FR-04</a> <a href="fr.html#FR-05">FR-05</a> <a href="fr.html#FR-23">FR-23</a> <a href="fr.html#FR-24">FR-24</a> <a href="rule.html#RULE-03">RULE-03</a></div>
+<div class="links">Used by <a href="proc.html#PROC-17">PROC-17</a></div>
+</article>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="proc.html">← Agent procedures</a><a href="uc.html">Use cases →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

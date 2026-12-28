@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflective ontology · SpecMake</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--teal:#08675e;--line:#d6ded9;--paper:#fbfaf6;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 4vw}
+header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,nav a,.links a,.id,.source{text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font:bold 23px/1 system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand b{color:var(--teal);margin-right:10px;font:700 26px monospace}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:6vw;padding-bottom:30vh}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding:22px 4px;font-size:14px}
+nav a{display:block;color:var(--ink);padding:4px 0}
+nav a[aria-current="page"]{color:var(--teal);font-weight:650}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:15px}
+small,.id,.links,.source{font:600 13px/1.7 ui-monospace,monospace}
+small{display:block;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+h1,h2{font:normal clamp(38px,5vw,68px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.32em 0}
+h2{font-size:clamp(34px,4vw,47px);margin:56px 0 20px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 1em}
+#start{padding-top:22px}
+.lead{font-size:20px;line-height:1.55;max-width:62ch}
+.flow{background:#123d40;color:#effbf4;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:26px 0;font-size:15px}
+.flow strong{display:block;font:600 14px monospace;color:#a2e7c4;margin-bottom:8px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+.usage,summary{font-weight:650}
+summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid var(--line)}
+details a{display:block;padding:4px 12px}
+#usage{margin-bottom:26px}
+#usage ~ section[id^="use-"]{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#usage ~ section[id^="use-"]:target,article:target{border-top:3px solid var(--teal)}
+.source{float:right}
+.links{color:#51666b;margin-top:8px}
+.links a{display:inline-block;background:#e4efea;padding:1px 6px;margin:2px}
+pre,code{font:14px/1.7 ui-monospace,monospace;background:#edf0eb}
+pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:22px}
+td,th{text-align:left;padding:5px 12px;border-bottom:1px solid var(--line)}
+th{background:#e4efea}
+.scroll{overflow:auto}#development td{vertical-align:top;font-size:15px;overflow-wrap:anywhere}#development table{min-width:550px}#development h3{margin-top:32px}
+dt{font-weight:bold}dd{margin:0 0 8px}
+input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:100%;color:inherit}
+#results{font-size:14px;max-height:40vh;overflow:auto}
+#results a{display:block;padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:800px){main{display:block}nav{position:static;max-height:none;padding:0}nav a{display:inline-block;margin-right:12px}nav small{margin:14px 0 2px}.flow{grid-template-columns:1fr;gap:14px}header{height:60px;font-size:14px}#start{padding-top:0}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../index.html#start"><b aria-hidden="true">⌘</b>SpecMake</a><a href="https://github.com/habbler/SpecMake">View on GitHub ↗</a></header>
+<main>
+<nav aria-label="Handbook">
+<small>Guide</small>
+<a href="../index.html#start">Overview</a>
+<a href="#ontology" aria-current="page">Reflective ontology</a>
+<a href="usage.html#usage">How to use each feature</a>
+<a href="development.html#development">Development status</a>
+<a href="../coverage.html">Specification coverage</a>
+<a href="../index.html#example">A change in practice</a>
+<a href="../index.html#try">Run the bootstrap</a>
+<a href="../index.html#search">Search the handbook</a>
+<small>Reference</small>
+<a href="br.html#group-BR">Product goals</a>
+<a href="fr.html#group-FR">Functional requirements</a>
+<a href="fm.html#group-FM">Formal model</a>
+<a href="arch.html#group-ARCH">Architecture</a>
+<a href="adr.html#group-ADR">Design decisions</a>
+<a href="rule.html#group-RULE">Rules and evidence</a>
+<a href="ac.html#group-AC">Acceptance scenarios</a>
+<a href="proc.html#group-PROC">Agent procedures</a>
+<a href="sk.html#group-SK">Skill contracts</a>
+<a href="uc.html#group-UC">Use cases</a>
+<a href="nfr.html#group-NFR">Quality</a>
+<a href="ont.html#group-ONT">Vocabulary</a>
+<a href="inv.html#group-INV">Invariants</a>
+<a href="plan.html#group-PLAN">Delivery plan</a>
+<a href="ex.html#group-EX">Worked histories</a>
+</nav>
+<div>
+<section id="ontology">
+<small>Concepts / FR-38 to FR-42</small>
+<h2>The reflective ontology</h2>
+<p class="lead">What does it mean when a test <em>verifies</em> a requirement? SpecMake lets you ask about the link, the definition of the verb, and the evidence for using it. Each question has a different answer.</p>
+<div class="flow">
+<div><strong>01 / Assertion</strong>SUITE-01 verifies FR-15. The link identifies the check associated with the requirement.</div>
+<div><strong>02 / Definition</strong>The registry permits a Check as the source and an Artifact as the target. Its role is read.</div>
+<div><strong>03 / Evidence</strong>Look up the run, review and open obligations separately to decide whether the claim is current.</div>
+</div>
+<p>Reflection means that definitions are themselves queryable data. Try these commands from the SpecMake checkout using <a href="usage.html#usage">the local CLI</a>. Compare the first witness with the two definition queries.</p>
+<pre>specmake graph why SUITE-01 FR-15 --text
+specmake graph show ontology:specmake:1:relation:verifies
+specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kind:Check --text</pre>
+<p>The first path names <code>profile-regression</code>. The last one names <code>ontology:source:verifies</code>. Try replacing <code>Check</code> with <code>Requirement</code>. There is no such direct endpoint in the signature. A specific requirement can still be a valid target through inheritance from Artifact. A path query and a type check answer different questions.</p>
+<h3>What is stored, and what is computed?</h3>
+<dl>
+<dt>Git owns the declarations and decisions</dt>
+<dd>The <a href="https://github.com/habbler/SpecMake/blob/main/ontology/semantic-index.json">registry</a> defines kinds, parents and relation signatures. <a href="https://github.com/habbler/SpecMake/blob/main/metadata/semantic.json">Project metadata</a> binds identities to regions, assertions and reads. The <a href="https://github.com/habbler/SpecMake/blob/main/metadata/relevance.json">context model</a> describes the system and its feasible work. Choose a trusted revision for historical claims.</dd>
+<dt>The engine constructs a disposable graph</dt>
+<dd>Think of a typed directed multigraph. Each assertion has an ID, endpoints, a relation, context, origin, standing and basis. Different assertions can connect the same pair. A view projects definitions into reserved identities and connects instances and reads to them. Ordinary collection reads retain their original population. Deleting the index loses no approved definition.</dd>
+<dt>A small interpreter supplies the boundary</dt>
+<dd>Trusted code interprets roles, validates definitions and binds executable operations. A declaration cannot install a new interpreter or authorize a write. Historical queries use the available profile and disclose reinterpretation. See the <a href="arch.html#ARCH-17">architecture</a> and <a href="adr.html#ADR-36">design rationale</a>.</dd>
+</dl>
+<h3>Invariants and ways to challenge them</h3>
+<p>These are the finite contracts behind the working features. Follow each acceptance case for a counterexample to try. Passing a case provides evidence for that boundary, without proving the whole system.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>What must hold</th><th>Challenge</th></tr>
+<tr><td><a href="fm.html#FM-22">Faithful reflection</a></td><td>Decoding a projected registry recovers the normalized declarations. A definition ID includes ontology, version, category and name. The digest captures content.</td><td><a href="ac.html#AC-39">Change an endpoint</a>. Its reader must see the change. Invalid definitions cannot replace accepted ones.</td></tr>
+<tr><td><a href="fm.html#FM-23">Feasible scope</a></td><td>For nonempty change X and applicable contexts S, coverage is throughout if X ⊆ S, partial if they overlap without containment, otherwise disjoint. Missing classification is unknown.</td><td><a href="ac.html#AC-40">Mix two valid pairs</a>. Their cross combinations cannot be assumed feasible.</td></tr>
+<tr><td><a href="fm.html#FM-24">Bounded authority</a></td><td>Each input comes from the environment or an earlier compatible output. Preconditions and permitted effects are separate checks.</td><td><a href="ac.html#AC-41">Request execution</a> under a read budget. A plan cannot grant permission.</td></tr>
+<tr><td><a href="fm.html#FM-25">Grounded inference</a></td><td>Every derived fact has a rule version and supporting premises. A negative premise needs a complete lower stratum in this scope.</td><td><a href="ac.html#AC-42">Remove completeness</a>. Missing evidence must no longer justify a negative conclusion.</td></tr>
+<tr><td><a href="fm.html#FM-26">Review integrity</a></td><td>Approval is tied to the base and exact evidence. Proposals are checked independently against the same snapshot.</td><td><a href="ac.html#AC-43">Drop one witness</a>. Review reopens. Duplicating the same witness preserves the decision.</td></tr>
+</table></div>
+<h3>Why inference stops</h3>
+<p>Start with accepted facts F in a finite typed universe. For positive rules, set X₀ = F. Form Xₙ₊₁ by keeping Xₙ and adding every grounded conclusion whose premises hold in Xₙ. The sequence only grows and there are finitely many possible facts. At equality it has reached the least fixed point. A cycle without a starting fact cannot support itself.</p>
+<p>Evaluate negative dependencies only after their lower layer settles. An incomplete list of implementations leaves “no implementation exists” unknown. A complete empty list makes it true within the stated scope. <a href="usage.html#use-FR-41">Run the three-case experiment</a> to see why this matters.</p>
+<p><strong>Current boundary.</strong> The five guides below cover working features. <a href="fr.html#FR-43">Composing independent ontologies</a> and <a href="fr.html#FR-44">independent validation of self-description</a> remain roadmap items. The registry does not certify its own interpreter.</p>
+</section>
+<nav class="pager" aria-label="Section navigation"><a href="../index.html">← Overview</a><a href="usage.html">How to use each feature →</a></nav>
+</div>
+</main>
+
+</body>
+</html>

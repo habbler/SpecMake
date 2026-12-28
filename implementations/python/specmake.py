@@ -25,7 +25,7 @@ if __package__:
         verification,
     )
     from . import contracts as t
-    from .handbook import render_site
+    from .handbook import render_pages, render_site
 else:
     import agents
     import contracts as t
@@ -37,7 +37,7 @@ else:
     import records
     import revisions
     import verification
-    from handbook import render_site
+    from handbook import render_pages, render_site
 
     import development
 
@@ -243,9 +243,29 @@ def plan(root: t.Path) -> outputs.Batch:
             pages = True
         elif pages:
             section = development.report(assessment, html=True) if (area / "metadata/development.json").exists() else ""
-            data = render_site(root, rows, texts, target["repository"], section,
-                               template_path=target.get("template"), example_path=target.get("example"),
-                               coverage=has_coverage)
+            rendered = render_pages(root, rows, texts, target["repository"], section,
+                                    template_path=target.get("template"), example_path=target.get("example"),
+                                    coverage=has_coverage)
+            prior = old.get(file.stem, {})
+            prior_files = prior.get("files")
+            if not isinstance(prior_files, dict):
+                prior_files = {prior["target"]["output"]: prior["sha256"]} if "sha256" in prior and "target" in prior else {}
+            same_target = (prior.get("target", {}).get("output") == target["output"] and
+                           prior.get("target", {}).get("ownership", "generated") == target.get("ownership", "generated"))
+            file_hashes: dict[str, str] = {}
+            for out_name, page_data in sorted(rendered.items()):
+                if out_name in destinations:
+                    raise ValueError(f"invalid or conflicting output {out_name}")
+                destinations.add(out_name)
+                path = project.local(root, out_name)
+                original = outputs.read(path)
+                file_prior = (dict(target=dict(target, output=out_name), sha256=prior_files[out_name])
+                              if same_target and out_name in prior_files else {})
+                candidate, checksum, conflict = outputs.report(dict(target, output=out_name), page_data, original, file_prior)
+                changes.add(path, candidate, original, conflict)
+                file_hashes[out_name] = checksum
+            receipts[file.stem] = dict(target=target, sha256=file_hashes[name], files=file_hashes)
+            continue
         elif target["format"] == "development" and name.endswith(".md"):
             data = development.report(assessment).encode()
         else:
@@ -257,9 +277,10 @@ def plan(root: t.Path) -> outputs.Batch:
         changes.add(path, candidate, original, conflict)
         receipts[file.stem] = dict(target=target, sha256=checksum)
     for receipt in old.values():
-        name = receipt["target"]["output"]
-        if name not in destinations:
-            print("retired output retained for review:", name)
+        old_names = list(receipt["files"]) if isinstance(receipt.get("files"), dict) else [receipt["target"]["output"]]
+        for old_name in old_names:
+            if old_name not in destinations:
+                print("retired output retained for review:", old_name)
     changes.add(previous, encode(receipts), original_receipt)
     return changes
 
