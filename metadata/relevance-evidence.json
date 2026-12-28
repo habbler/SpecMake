@@ -74,7 +74,9 @@
     "tests/python/test_relevance_review.py": "Audit",
     "tests/python/test_reflective_registry.py": "Vocabulary",
     "implementations/python/mutation.py": "Runner",
-    "tests/python/test_mutation.py": "Runner"
+    "tests/python/test_mutation.py": "Runner",
+    "tools/mutation_catalogue.py": "Runner",
+    "tests/python/mutation_fixture.py": "Runner"
   },
   "terms": {
     "Repair": [

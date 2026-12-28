@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from implementations.python import relevance_gate, specmake
+from tests.python.mutation_fixture import install
 
 ROOT = specmake.ROOT
 CLI = [sys.executable, str(ROOT / "implementations/python/specmake.py")]
@@ -158,16 +159,21 @@ class Adoption(unittest.TestCase):
         config.write_text(config.read_text() + '\n[relevance]\nmode="incremental"\n')
         clause = self.root / "specifications/more.md"
         clause.write_text("## INV-55 Legacy gap\n")
+        install(self.root)
         self.command(*CLI, "build")
         base = self.baseline()
         self.assertEqual(len(relevance_gate.violations(self.root, specmake.index, None)), 2)
         clause.rename(clause.with_name("moved.md"))
         self.command("git", "add", ".")
+        self.command(*CLI, "mutation", "run")
+        self.command("git", "add", "metadata/provenance/mutation.json")
         self.command(*CLI, "hooks", "run")
         data = json.loads(self.tags.read_text())
         data["nodes"]["INV-55"] = {"properties":{"relevancy":[{"process":"Cancel"}]}}
         self.tags.write_text(json.dumps(data))
         self.command("git", "add", ".")
+        self.command(*CLI, "mutation", "run", "--base", base)
+        self.command("git", "add", "metadata/provenance/mutation.json")
         self.command(*CLI, "hooks", "run", "--base", base)
         del data["nodes"]["FR-01"]
         self.tags.write_text(json.dumps(data))

@@ -89,7 +89,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <section id="development"><h2>SpecMake development status</h2>
 <p>57 requirements · 2 implemented, 7 in progress, 9 proposed, 39 verified</p>
 <p>8 open · 8 blocked · 0 stale · 34 resolved obligations</p>
-<p>Test record passed · 246 passing tests on current inputs</p>
+<p>Test record passed · 251 passing tests on current inputs</p>
 <p>Validator bindings · passed</p>
 <p>Validator core · passed</p>
 <p>48 of 57 requirements have mapped tests. Coverage counts links to tests, not lines of code or proof of completeness.</p>
@@ -198,7 +198,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="fr.html#FR-54">FR-54</a> Counterexample-guided implementation generation</td><td>proposed</td><td>Replay independent witnesses and bound isolated repair attempts.</td><td>OBL-45</td></tr>
 <tr><td><a href="fr.html#FR-55">FR-55</a> Target-language generation and semantic preservation</td><td>proposed</td><td>Preserve observable results, failures and effects in a declared target subset.</td><td>OBL-46</td></tr>
 <tr><td><a href="fr.html#FR-56">FR-56</a> Incremental regeneration preserving existing valid implementations</td><td>proposed</td><td>Revalidate affected work, protect valid source and converge to an empty patch.</td><td>OBL-47</td></tr>
-<tr><td><a href="fr.html#FR-57">FR-57</a> Measure and require project mutation evidence</td><td>in progress</td><td>Project-owned mutation protocol, evidence and admission. Framework adoption and calibration remain open.</td><td><a href="https://github.com/habbler/SpecMake/issues/32">OBL-50</a></td></tr>
+<tr><td><a href="fr.html#FR-57">FR-57</a> Measure and require project mutation evidence</td><td>in progress</td><td>Project-owned mutation protocol and obligatory staged admission for applicable changes. Framework-wide full campaigns and CI; further operator families and receipt trend analysis remain open.</td><td><a href="https://github.com/habbler/SpecMake/issues/32">OBL-50</a></td></tr>
 </table></div>
 <h3>Outstanding work</h3>
 <div class="scroll"><table><tr><th>ID</th><th>Obligation</th><th>State</th><th>Blocked by</th><th>Issue</th></tr>
@@ -318,7 +318,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <tr><td><a href="fr.html#FR-54">FR-54</a></td><td><a href="ac.html#AC-55">AC-55</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
 <tr><td><a href="fr.html#FR-55">FR-55</a></td><td><a href="ac.html#AC-56">AC-56</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
 <tr><td><a href="fr.html#FR-56">FR-56</a></td><td><a href="ac.html#AC-57">AC-57</a></td><td>unmapped</td><td>—</td><td>—</td></tr>
-<tr><td><a href="fr.html#FR-57">FR-57</a></td><td><a href="ac.html#AC-58">AC-58</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_boundary_and_freshness</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_compiled_target</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_noop_and_ambiguous</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_omission_and_unrelated_failure</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_staged_campaign</a></td></tr>
+<tr><td><a href="fr.html#FR-57">FR-57</a></td><td><a href="ac.html#AC-58">AC-58</a></td><td>passed</td><td>—</td><td><a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py">test_mutation_snapshot_precedes_index</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py">test_staged_only</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py">test_consumer_index</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_boundary_and_freshness</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_compiled_target</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_missing_policy</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_noop_and_ambiguous</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_omission_and_unrelated_failure</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_policy_removal_and_retirement</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_receipt_adequacy</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_requirements_only_staged</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py">test_staged_campaign</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py">test_incremental_identity</a> <a href="https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py">test_incremental_review</a></td></tr>
 </table></div>
 <h3>Delivered changes</h3>
 <div class="scroll"><table><tr><th>Commit</th><th>Capability</th></tr>

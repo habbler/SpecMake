@@ -116,14 +116,16 @@ def violations(base: Path, root: Path, changes: list[str]) -> list[str]:
 
 def run(root: Path, repo: Path, revision: str) -> int:
     with revisions.tree(repo, revision) as (base, commit):
-        changes = subjects(base, root)
-        errors = violations(base, root, changes) if changes else []
-        errors.extend(guidance.violations(root))
         if __package__:
             from . import mutation
         else:
             import mutation
-        errors.extend(mutation.violations(root, base))
+        # Verify the exact staged inputs before other checks populate disposable indexes.
+        errors = mutation.violations(root, base)
+        changes = subjects(base, root)
+        if changes:
+            errors.extend(violations(base, root, changes))
+        errors.extend(guidance.violations(root))
         try:
             errors.extend(relevance_gate.violations(root, specmake.index, base, framework=True))
         except (ValueError, KeyError, OSError) as exc:

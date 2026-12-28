@@ -247,4 +247,4 @@ See the [0.14 graph guide](documentation/semantic-graph.md) for typed links, reg
 
 ## Project mutation evidence
 
-Register project-owned mutation and evaluation commands with a reviewed policy. See [mutation campaigns](documentation/mutation-testing.md) for the JSON protocol, staged execution, evidence and hook integration.
+Register project-owned mutation and evaluation commands with a reviewed policy before admitting changed tracked inputs. See [mutation campaigns](documentation/mutation-testing.md) for the JSON protocol, staged execution, evidence and hook integration.

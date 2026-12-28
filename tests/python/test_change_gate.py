@@ -3,9 +3,14 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import sys
 import unittest
+from contextlib import contextmanager
+from unittest.mock import patch
+import json
 
-from implementations.python import change_gate
+from implementations.python import change_gate, mutation
+from tests.python.mutation_fixture import install
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -89,7 +94,44 @@ class ChangeGate(unittest.TestCase):
             helper.write_text("def unbound(): return 42\n")
             (root / "note.md").write_text("Documentation only.\n")
             git("add", "note.md")
+            self.assertIn("mutation: stale or incomplete evidence", git("commit", "-qm", "docs without evidence", ok=False))
+            run = subprocess.run([sys.executable, str(root / "implementations/python/specmake.py"), "mutation", "run"], cwd=root, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
+            git("add", "metadata/provenance/mutation.json")
             git("commit", "-qm", "docs")
             self.assertTrue(helper.exists())
             self.assertNotEqual(subprocess.run(["sh", ".githooks/pre-commit", "missing-base"],
                                                cwd=root, capture_output=True).returncode, 0)
+
+    def test_mutation_snapshot_precedes_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "candidate"
+            root.mkdir()
+            (root / "specmake.toml").write_text('[project]\nname="fixture"\nschema=1\nworkspace="."\n[sources]\nsections=[]\n')
+            install(root)
+            base = Path(tmp) / "base"
+            shutil.copytree(root, base)
+            (root / "changed.txt").write_text("applicable input")
+            data = mutation.policy(root)
+            receipt = mutation.campaign(root, data, ["age-boundary"], [])
+            self.assertTrue(receipt["summary"]["passed"])
+            path = root / mutation.RECEIPT
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(receipt))
+
+            @contextmanager
+            def previous(*args):
+                yield base, "a" * 40
+
+            def index_checks(old, candidate, changes):
+                for folder in (old, candidate):
+                    (folder / ".build").mkdir()
+                    (folder / ".build/index.sqlite").write_text("disposable")
+                return []
+
+            with (patch.object(change_gate.revisions, "tree", previous),
+                  patch.object(change_gate, "subjects", return_value=["fixture.f"]),
+                  patch.object(change_gate, "violations", side_effect=index_checks),
+                  patch.object(change_gate.guidance, "violations", return_value=[]),
+                  patch.object(change_gate.relevance_gate, "violations", return_value=[])):
+                self.assertEqual(change_gate.run(root, root, "fixture"), 0)

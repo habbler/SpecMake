@@ -23,4 +23,4 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Repeat `specmake relevance change.json` after scope changes and explain any newly selected obligations.
 - Before choosing an operation use `specmake capabilities request.json` to inspect prerequisites, effects and missing inputs. A plan grants no permission to execute.
 
-- For a project with an adopted mutation policy, stage reviewed inputs and use `specmake mutation run` to evaluate required cases. Review survivors and missing coverage before staging the receipt.
+- For admission of changed tracked inputs, establish the reviewed mutation policy, complete the ordinary evidence refresh, stage reviewed inputs and use `specmake mutation run` to evaluate required cases. Review survivors and missing coverage before staging the receipt.

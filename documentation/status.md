@@ -4,7 +4,7 @@
 
 8 open · 8 blocked · 0 stale · 34 resolved obligations
 
-Test record passed · 246 passing tests on current inputs
+Test record passed · 251 passing tests on current inputs
 
 Validator bindings · passed
 
@@ -122,7 +122,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-54](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Counterexample-guided implementation generation | proposed | Replay independent witnesses and bound isolated repair attempts. | OBL-45 |
 | [FR-55](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Target-language generation and semantic preservation | proposed | Preserve observable results, failures and effects in a declared target subset. | OBL-46 |
 | [FR-56](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) Incremental regeneration preserving existing valid implementations | proposed | Revalidate affected work, protect valid source and converge to an empty patch. | OBL-47 |
-| [FR-57](https://github.com/habbler/SpecMake/blob/main/specifications/functional/mutation.md) Measure and require project mutation evidence | in progress | Project-owned mutation protocol, evidence and admission. Framework adoption and calibration remain open. | [OBL-50](https://github.com/habbler/SpecMake/issues/32) |
+| [FR-57](https://github.com/habbler/SpecMake/blob/main/specifications/functional/mutation.md) Measure and require project mutation evidence | in progress | Project-owned mutation protocol and obligatory staged admission for applicable changes. Framework-wide full campaigns and CI; further operator families and receipt trend analysis remain open. | [OBL-50](https://github.com/habbler/SpecMake/issues/32) |
 
 ## Outstanding work
 
@@ -250,7 +250,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-54](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-55](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
 | [FR-55](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-56](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
 | [FR-56](https://github.com/habbler/SpecMake/blob/main/specifications/functional/typed-synthesis.md) | [AC-57](https://github.com/habbler/SpecMake/blob/main/tests/abstract/typed-synthesis.md) | unmapped | — | — |
-| [FR-57](https://github.com/habbler/SpecMake/blob/main/specifications/functional/mutation.md) | [AC-58](https://github.com/habbler/SpecMake/blob/main/tests/abstract/mutation.md) | passed | — | [test_boundary_and_freshness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_compiled_target](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_noop_and_ambiguous](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_omission_and_unrelated_failure](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_staged_campaign](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) |
+| [FR-57](https://github.com/habbler/SpecMake/blob/main/specifications/functional/mutation.md) | [AC-58](https://github.com/habbler/SpecMake/blob/main/tests/abstract/mutation.md) | passed | — | [test_mutation_snapshot_precedes_index](https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py) [test_staged_only](https://github.com/habbler/SpecMake/blob/main/tests/python/test_change_gate.py) [test_consumer_index](https://github.com/habbler/SpecMake/blob/main/tests/python/test_hook_activation.py) [test_boundary_and_freshness](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_compiled_target](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_missing_policy](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_noop_and_ambiguous](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_omission_and_unrelated_failure](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_policy_removal_and_retirement](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_receipt_adequacy](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_requirements_only_staged](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_staged_campaign](https://github.com/habbler/SpecMake/blob/main/tests/python/test_mutation.py) [test_incremental_identity](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_adoption.py) [test_incremental_review](https://github.com/habbler/SpecMake/blob/main/tests/python/test_relevance_review.py) |
 
 ## Delivered changes
 

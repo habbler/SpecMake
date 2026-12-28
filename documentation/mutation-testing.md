@@ -1,6 +1,6 @@
 # Project mutation campaigns
 
-FR-57 / FM-47 / AC-58 define the mutation campaign and admission contract. Issue #32 remains open while the reusable fault-catalogue adapter, mandatory framework adoption, additional non-code campaigns and full cost calibration are completed. A C target trial is included in the unit suite.
+FR-57 / FM-47 / AC-58 define the mutation campaign and admission contract. Issue #32 remains open while further operator families, trend reporting and independent policy review remain open. The framework now requires a full campaign for any changed tracked input; the C target trial and consumer staged enforcement are covered by unit tests.
 
 ## Configure a consumer
 
@@ -52,7 +52,7 @@ The `expected.outcome` values are `killed`, `static`, `formal`, `propagation`, `
 
 ## Run and admit
 
-Stage the complete input candidate before execution. Use trusted executable inputs only. Each trial runs in a temporary directory, with ordinary process permissions. This is isolation from accidental source edits; it is not an operating-system sandbox for hostile code.
+Complete the ordinary evidence refresh and report build first, then stage the complete input candidate before execution. Use trusted executable inputs only. Each trial runs in a temporary directory, with ordinary process permissions. This is isolation from accidental source edits; it is not an operating-system sandbox for hostile code.
 
 ```sh
 git add <reviewed-inputs>
@@ -62,7 +62,7 @@ git add metadata/provenance/mutation.json
 specmake hooks run
 ```
 
-To compare against a PR base, use `specmake mutation run --base BASE` and `specmake hooks run --base BASE`. To replay all configured cases, add `--full` to the mutation run. The same receipt is checked by the framework and consumer staged hooks when a mutation policy is configured. Ordinary reporting never executes a plugin. Existing projects can adopt this capability by introducing their reviewed policy and installing the hook. Removing an existing policy is rejected.
+To compare against a PR base, use `specmake mutation run --base BASE` and `specmake hooks run --base BASE`. To replay all configured cases, add `--full` to the mutation run. The same receipt is checked by the framework and consumer staged hooks when a mutation policy is configured. Ordinary reporting never executes a plugin. A project without a mutation policy cannot admit changed tracked inputs, including on the first commit. Install or upgrade by introducing a reviewed policy before committing changes. Removing an existing policy is rejected. Removing an independently required case requires an explicit `retirements` entry with its stable ID and reviewed rationale. A changed policy triggers a full campaign.
 
 CI can run a campaign on the staged merge result, stage the generated local receipt, and check hooks against the same base. Retain the report as a CI artifact. A periodic full campaign can use the same command with `--full`. Choose scheduling and thresholds using measured project cost and independent required cases. The Python boundary fixture is in `tests/python/test_mutation.py`.
 
@@ -70,63 +70,12 @@ CI can run a campaign on the staged merge result, stage the generated local rece
 
 On commit `08fc7db94bbfd500aa10956d152265b61649eb32` a diagnostic replay used all 19 cases from `tools/mutation_baseline.py` through protocol version 1. The frozen focused checks detected 19 of 19 in 27.159 seconds of serial campaign time, including a separate clean control per case. The dynamic score was 1.0, with no survivors or invalid or inconclusive results in the final run. E6 uses the previously documented relocated `receipts.py` predicate. The first run rejected R5 as inconclusive because the evaluator expected a single test ID rather than the four independently named subtests (`before`, `omit-0`, `omit-1`, `after`). The final evaluation required all four exact subtest failures. The existing three property replays still passed with their original fixtures.
 
-This is evidence for the implementation catalogue and the focused evaluator. It does not establish coverage of all changed subjects or non-code operator families. A 27-second full implementation campaign makes a full replay on each framework PR a reasonable candidate cadence. Require every policy-mandated case and an explicit score threshold of 1.0 for this fault catalogue. Measure the additional artifact-kind campaigns before adopting a mandatory policy and choosing a periodic full-run schedule.
+This is evidence for the implementation catalogue and the focused evaluator. It does not establish coverage of all changed subjects or non-code operator families. A 27-second full implementation campaign makes a full replay on each framework PR a reasonable candidate cadence. Require every policy-mandated case and an explicit score threshold of 1.0 for this fault catalogue. The framework now extends this catalogue with independent non-code observations and runs the full set for any applicable change. The CI workflow reruns campaigns against the comparison base and nightly.
 
 The diagnostic used `git archive HEAD` to obtain a disposable copy. The plugin emitted the independently listed `FAULTS` substitutions, with the established E6 relocation. For each case the evaluator ran its corresponding `FOCUSED` test and credited only its assertion failure, with no errors and a passing unmodified control. E2 directly queried the `review_state` predicate on a whitespace-only approval, requiring stale in the control and detecting current in the mutant. R5 required the four exact subtest witnesses. The historical adapter and automatic property replays remain available without alteration.
 
-To reproduce the diagnostic, save the following as `.build/replay-catalogue-v1.py` and run `python3 .build/replay-catalogue-v1.py` from a trusted checkout. It writes the report to `.build/mutation-catalogue-replay.json`.
+## Framework policy and CI
 
-<details>
-<summary>Replay experiment</summary>
+The checked-in `metadata/mutation-policy.json` registers `tools/mutation_catalogue.py` as the JSON adapter and independent evaluator. All changed tracked paths select all required cases. This conservative policy includes implementation faults, requirement propagation, a formal boundary, ontology and architecture diagnostics, traceability, relevance, test quality and validator configuration. Changes that remove a required case without recorded rationale fail admission. Generated outputs, policy and other evidence inputs participate in the staged digest. Only `metadata/provenance/mutation.json` is omitted from its own digest.
 
-```python
-import json, os, subprocess, sys, tempfile
-from pathlib import Path
-repo = Path.cwd()
-sys.path.insert(0, str(repo))
-from implementations.python import mutation
-from tools.mutation_baseline import FAULTS, FOCUSED
-
-with tempfile.TemporaryDirectory(prefix='specmake-catalogue-') as name:
-    tree = Path(name)
-    archive = subprocess.check_output(['git', 'archive', 'HEAD'], cwd=repo)
-    subprocess.run(['tar', '-xf', '-', '-C', str(tree)], input=archive, check=True)
-    (tree / 'catalogue_plugin.py').write_text('''import json,sys
-r=json.load(sys.stdin)
-print(json.dumps({'version':1,'mutants':[dict(id=k,path=c['path'],old=c['old'],new=c['new']) for k,c in r['cases'].items()]}))
-''')
-    (tree / 'catalogue_check.py').write_text('''import json,sys,subprocess,unittest,os
-from pathlib import Path
-request=json.load(sys.stdin)
-sys.path.insert(0,str(Path.cwd()))
-sys.path.insert(0,str(Path.cwd()/'tests/python'))
-if request['id']=='E2':
- from implementations.python.development import review_state
- observed=review_state({'inputs':'current','reason':'  '},'current')
- print(json.dumps({'outcome':'pass'} if observed=='stale' else {'outcome':'killed','witness':'blank approval accepted'} if observed=='current' else {'outcome':'unknown','actual':observed}))
-else:
- test=sys.argv[1]
- suite=unittest.defaultTestLoader.loadTestsFromName(test)
- result=unittest.TextTestRunner(stream=sys.stderr).run(suite)
- if result.wasSuccessful() and result.testsRun==1 and not result.skipped:
-  print(json.dumps({'outcome':'pass'}))
- elif request['id']=='R5' and not result.errors and result.testsRun==1 and [t.id() for t,_ in result.failures]==[test+' (stage='+repr(stage)+')' for stage in ('before','omit-0','omit-1','after')]:
-  print(json.dumps({'outcome':'killed','witness':[t.id() for t,_ in result.failures]}))
- elif len(result.failures)==1 and not result.errors and result.testsRun==1 and result.failures[0][0].id()==test:
-  print(json.dumps({'outcome':'killed','witness':test}))
- else:
-  print(json.dumps({'outcome':'unknown','errors':[t.id() for t,_ in result.errors],'failures':[t.id() for t,_ in result.failures]}))
-''')
-    cases={}; names=iter(FOCUSED)
-    for key,(module,old,new) in FAULTS.items():
-        if key=='E6': module,old,new='receipts','if type(exit_code) is not int:','if not isinstance(exit_code, int):'
-        name='blank approval accepted' if key=='E2' else next(names)
-        path='implementations/python/'+module+'.py'
-        cases[key]=dict(subject='FR-27',kind='implementation',target='python',operator=key,path=path,old=old,new=new,covers=[path],check=[sys.executable,'{controller}/catalogue_check.py',name],control={'outcome':'pass'},expected={'outcome':'killed','witness':[name+' (stage='+repr(stage)+')' for stage in ('before','omit-0','omit-1','after')] if key=='R5' else name})
-    data=dict(version=1,timeout=120,minimum_score=1,mutator=[sys.executable,'{controller}/catalogue_plugin.py'],cases=cases)
-    result=mutation.campaign(tree,data,sorted(cases),[])
-    target=repo/'.build/mutation-catalogue-replay.json'; target.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
-    print(result['summary']); print('seconds',result['seconds']); print({k:v['outcome'] for k,v in result['results'].items()})
-```
-
-</details>
+Run `specmake mutation run` after staging reviewed framework inputs, then stage the receipt and run `specmake hooks run`. For a PR CI re-evaluates the staged merge snapshot against the PR base, stages the fresh CI receipt and invokes the same offline gate. It also uploads the campaign report. A scheduled nightly run selects all required cases. The first enforced full campaign matched all 28 cases in 35.348 seconds: 20 dynamic kills, three static rejections, one formal rejection and four propagation or preservation witnesses. Dynamic score was 1.0, with all nine artifact kinds represented and no misses. The 19 historic faults are included, with the established E6 relocation and four R5 subtest witnesses. M1 exercises missing-policy rejection itself, M2 exercises receipt-only admission, and M3 detects verification performed after disposable indexes are created. A no-change campaign retains existing evidence, while deleting the receipt or substituting a weaker result fails admission. Run `python3 implementations/python/specmake.py mutation run --full` on the staged checkout to reproduce the campaign. The conservative full selection avoids skipping unknown scope; broader operator families and per-subject adequacy remain areas for policy growth under OBL-50.

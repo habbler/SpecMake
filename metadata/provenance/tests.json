@@ -1,5 +1,5 @@
 {
-  "inputs": "dc152f2245424a385a3504d2d3a7b4bc9fd5274b886c5a4d2b75190f3671820b",
+  "inputs": "1cc40857294ad7527308664df0523fd0dded4767ff4ae9836ae50646990c6a64",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -46,6 +46,7 @@
     "test_change_gate.ChangeGate.test_binding_standing",
     "test_change_gate.ChangeGate.test_change_boundary",
     "test_change_gate.ChangeGate.test_contract_witness",
+    "test_change_gate.ChangeGate.test_mutation_snapshot_precedes_index",
     "test_change_gate.ChangeGate.test_staged_only",
     "test_comparison.Comparison.test_allowed",
     "test_comparison.Comparison.test_inconclusive",
@@ -127,8 +128,12 @@
     "test_learning.Learning.test_unresolved",
     "test_mutation.Mutation.test_boundary_and_freshness",
     "test_mutation.Mutation.test_compiled_target",
+    "test_mutation.Mutation.test_missing_policy",
     "test_mutation.Mutation.test_noop_and_ambiguous",
     "test_mutation.Mutation.test_omission_and_unrelated_failure",
+    "test_mutation.Mutation.test_policy_removal_and_retirement",
+    "test_mutation.Mutation.test_receipt_adequacy",
+    "test_mutation.Mutation.test_requirements_only_staged",
     "test_mutation.Mutation.test_staged_campaign",
     "test_obligations.Obligations.test_blockers",
     "test_obligations.Obligations.test_duplicate_case",

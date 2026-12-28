@@ -1,0 +1,1202 @@
+{
+  "environment": {
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "inputs": {
+    ".agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
+    ".agents/skills/architecture-review/contract.json": "916015a06c5bb9a0d8e76a2afee067e316fac5c52fd2490c03665a5d4111b092",
+    ".agents/skills/design/SKILL.md": "787286c8bd4ca726921ee0f673ebc4995e1d0e0a370c84bc954342c4ba52f809",
+    ".agents/skills/design/contract.json": "8eff5eb86dc9499902e895645141f9272c37b54e1c2c913973d526121c2dbf0e",
+    ".agents/skills/formalize/SKILL.md": "0455261e927c2a895672dc3ee72b78c5885c7d271c5fabf2e659063a5c48f9bf",
+    ".agents/skills/formalize/contract.json": "1fe128f36d69e14238d3452c1436b66a5bef388869957ec138207b73d64c7570",
+    ".agents/skills/generate-tests/SKILL.md": "681af17b01979442dd71355fe1400d9e547d1d3280dfe599ffdf0e344d77b0e7",
+    ".agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
+    ".agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
+    ".agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
+    ".agents/skills/implement/SKILL.md": "97491a1ff7167879cc73e5f8d5bc8476ed56fff7b3b52ac83fdc68a682c3b433",
+    ".agents/skills/implement/contract.json": "8bd347729c737bba9287bacadeef8e702740d3b235b610f8b31daf630e4ae328",
+    ".agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
+    ".agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
+    ".agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
+    ".agents/skills/manage-target/contract.json": "304e4b388e0b106b89afab155d5ff7001859bc9bd572f983ebbf38b3d9de67e9",
+    ".agents/skills/ontology-maintenance/SKILL.md": "829d42611f6f094f5c139a5ff1a9fdc4e5995cd1fe1ae0cc61fff78b8954b7e1",
+    ".agents/skills/ontology-maintenance/contract.json": "6b73f5353191f14a17947efbe2952bbfaceaa97faf51cca9cbe6781b8e8e6a09",
+    ".agents/skills/ontology-reasoning/SKILL.md": "3ceca4cff0c71f03ccf6d635aa1232e94035eac15b53f76ea9297a80e103d9d2",
+    ".agents/skills/ontology-reasoning/contract.json": "9ce0dffbbacf1abe59ac14939c189b0d7813a6db06484e6dbdcdf8b5dfc91116",
+    ".agents/skills/prepare-pull-request/SKILL.md": "118fd471ce084406ace8c981066d7b18d85e302c5584170508e2348ca003e23e",
+    ".agents/skills/prepare-pull-request/contract.json": "9311719c9368f78304d5547f25fc1338332fc6fc8d910a78d8c6e07dced51bfc",
+    ".agents/skills/reconcile-issues/SKILL.md": "6340f2879dedb1bff297f686f2675a07893eb05e982e5c119f9d93f904eab20e",
+    ".agents/skills/reconcile-issues/contract.json": "aff01e958b98717ce05df5e760b77a60f1be2e135916010c5a7de53b0fa89c2a",
+    ".agents/skills/request-decision/SKILL.md": "b7e4b5a7734f05301e08906277c66c908a1528cabbe3edb2cb0fcecab6ca0d4e",
+    ".agents/skills/request-decision/contract.json": "3d1363d088b0a67483706fca6acfee70245dee2e863b36fe63d95851f3f2c2e3",
+    ".agents/skills/resolve-issue/SKILL.md": "54535dd8374fb632e2bf8fc35c9c7ce93d39f3cfe6621e9d4627219d7dd62d77",
+    ".agents/skills/resolve-issue/contract.json": "22ab978c5b2162663d186012cf35ac2d2c2323e68c7b6eade33b10a7743c088b",
+    ".agents/skills/specify/SKILL.md": "9e59f167897416f613a2b57f942455eb4d5527b8567251328297bf25f623c172",
+    ".agents/skills/specify/contract.json": "8f16be41303f48f95ea45a14f48e148ca1882d828040cc482fe95b4451ecf39f",
+    ".agents/skills/specmake-explore/SKILL.md": "86027bf36886278b5c61b4a86386c3fb6442a18a00f7c69980aed906293fcd8b",
+    ".agents/skills/specmake-explore/contract.json": "c6e2adbfa605dec37b29eca7e53be084ee185b4c040473cce56d388dcd2c520f",
+    ".agents/skills/specmake-repair/SKILL.md": "bcd2bef7f40eda72f5b03ff2387d31407f303dd89fe0faf7082f5e302e1b0562",
+    ".agents/skills/specmake-repair/contract.json": "7d1717b3440ad1a8e0bc82a590bb4fdb44089fb5a905339268d5317eaf867362",
+    ".agents/skills/triage-issue/SKILL.md": "046ced2cad8431f3029b39dd439c7fde1c80a726f3c07f91bf592d4a01bf9e84",
+    ".agents/skills/triage-issue/contract.json": "e7364b81315a79a4a0ef124a2c4be373299d9545fe72fcd03368d31ce6dc8b4d",
+    ".agents/skills/verify/SKILL.md": "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+    ".agents/skills/verify/contract.json": "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".githooks/pre-commit": "633ee13445ce1a4e3b6f4a8ad27e1a1814071805900496759e8b80ed2a5af5db",
+    ".github/ISSUE_TEMPLATE/engineering.yml": "55eb0cf878454fde2ce4a6ba55d640e6e82b2d036d496359499884250128113b",
+    ".github/pull_request_template.md": "1efcd3d4136a5358d37a274349cbca7e48e57e637a8f39f061ce5e8d66ba1ed1",
+    ".github/workflows/mutation.yml": "70322982ad97af086c446b2e701bfd311b482fa0d74e267eca0bef809a31b2bf",
+    ".github/workflows/properties.yml": "37bce22f3e07c24f8c5063ede29af4dd8dee4a9c37fa3aeb212a2b6baa9d1ab5",
+    ".github/workflows/traceability.yml": "a34212dce18a4f9fabffd3a87e246e125a63e63708ee9ae1f0aec2737bd2aab7",
+    ".github/workflows/typing.yml": "336ee1924874f49ee224dd030952a5ea36a35e75709bb5b28a908fdd069c3bd1",
+    ".gitignore": "ec6f0e07a7fe0091665219acefb764608a68b1d46d0aaa7f8d48bc43458c1814",
+    "AGENTS.md": "edd30e1d991e793c31fcebd310801e16c260b8950ce62b6477e3b2966756480b",
+    "CONTRIBUTING.md": "6384ada36e530a1dd7d810a7f88bbd97955465e1007c07d447ef7b8f7a044557",
+    "ISSUES.md": "10dde23130230797a93bf162e43ac49b66e76893cd13e5641917330aee92e6ce",
+    "README.md": "69b170e4e32706a5ec86c13e7fecb076f53984ec3885a1fd1f227493aad05bb0",
+    "USING.md": "aee7a7d635985bc374c8add1679dd07beb50c0e9c51a589e1b31626e50c7b533",
+    "architecture/agent-guidance.md": "82bb9f65d53006d08507858837316d165143d8583e139ed752ede656c9616ae1",
+    "architecture/anvil.md": "f884cc3a2b71fb5ac14a412b93e372703289cd7343f5c4fc242d70378790550e",
+    "architecture/assessment.md": "66cde4978929c974d7d03c0f57c7c9e41b064b9b1d9804c6584b3cd933e5fbd0",
+    "architecture/capability-plans.md": "80afdd3a633dd136904ee47e1ff4756f86fa7add0fa16197bf01b2063b2ad1c0",
+    "architecture/composition.md": "f2a1c7de10d67007a6ccf3925aff4dc255e4b0cebcbbd5c3b2ce663419dee711",
+    "architecture/constraints/anchors.md": "63e98fec9a231c6bc63ab625ef7915d6da65791ef7d592b8f16697508bd79371",
+    "architecture/decisions/agent-exploration.md": "4408bab4104e89c85e7b0c4597cdf9eda7d08912d4c34c312c354d8d277d4775",
+    "architecture/decisions/authority.md": "9c6d2a19eef98ca084398bf317468e5929ce2ce6ed149c598612bc72be0486b4",
+    "architecture/decisions/commit-check.md": "7273fc13419063ed181ab88d5670653ddbaf65c8d5cfc6bdbdc3602637a0a61b",
+    "architecture/decisions/controlled-repair.md": "488923f483c5853a26719b8e1c0ce7172a8075ea79a6b69b4b1e4b4b6cdd669f",
+    "architecture/decisions/differential-verification.md": "526330cda74148e3f91a4e1205075a8516ebaf83942dc9e3422d68b6f9d502d8",
+    "architecture/decisions/hook-activation.md": "1fcf5fe190d3208beef39bf3fb01c11dc793006e78f69823eda9619ef029c8d9",
+    "architecture/decisions/mutation.md": "56d4a3967183c39e19130a43c31a611c334f65724531634a65b403560605f860",
+    "architecture/decisions/relevance-adoption.md": "7e195d85d883897fd3ea62fae1c6e097e7aec2940372e4943a5d0a908087cbef",
+    "architecture/decisions/relevance-review.md": "20d3ec37be8ca7142a7cc63d94eeac7602fc8cbebe98ef7f53b71fe50dc536fe",
+    "architecture/decisions/relevance.md": "cf88fb697d6dce524bd9d959852172eb77dff2b6c60af42d730ebd905c2a33df",
+    "architecture/decisions/revalidation.md": "0f67312a85ef75d4ad5d3e163354122a2ba264d240bcd904e1c5612622aec915",
+    "architecture/decisions/self-hosting.md": "974154f60b791eff9b21e26c2d3923016909b82d50148fb4fc61a47ab148ba4b",
+    "architecture/decisions/semantic-index.md": "29f17d84df4fb14c6ea8f816b0337a54ba07794ecb08ff0cfacd015b6353e91d",
+    "architecture/decisions/semantic-release.md": "8edb984dbf2269b2ceb5140647a984fa124d33c53acccc7ca7af2402ad72b2f7",
+    "architecture/engine-correctness.md": "10df16b9451e7df7dac6534c964c18222f8c3c31203707c05c598c43637f0962",
+    "architecture/formal-specifications.md": "b9631aa8e42d8465f7b35e0a8d50a2fd4f901e8e49e8be547cf3701e84feb4f9",
+    "architecture/learning.md": "d717180a5e1acd0035c4249a1531acb80c6e2f9dd1777f18c32ff188a3130a2d",
+    "architecture/model-acceptance.md": "0e16648658a878b3183f039166dcd324bda1c6dca5ba6b5f16d8755afac301e9",
+    "architecture/patterns/pipeline.md": "e0ce5feffa029f17a9690cc4af446439901c650668b5218d6e23b924490e500e",
+    "architecture/reflective-ontology.md": "9aba7899ce92fc1203480c4590cd75188bb66313cbf4e1f043b04e05d2fa0167",
+    "architecture/scoped-rules.md": "3a16b75ccdee4bfd4944f93148ae4578d00704230071b6a08c4f72e86275a055",
+    "architecture/semantic-index.md": "e4be6ef326c3525644d51c561700690c24d028bb238750f08c6b02a06a89071e",
+    "architecture/semantic-roadmap.md": "9df39e645c080740a683bf81e8d8853fbff16fb49f7e0ea76d9cfa96deb3b5ca",
+    "development/reflective-ontology.md": "533d28c6fe690ca98ce4f20ee2e1e09668067b1ded4267a34348a824cf9968ea",
+    "development/semantic-index.md": "893d9dff0dbbe68244bda31c21e8ab6d63eb5a5313d44d49dc236bbff9aea752",
+    "docs/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/coverage.html": "13a6e80a6534fd8ff75aa1e24329f629e06cd7e41a5dad663131a0c09c84b9cf",
+    "docs/handbook/ac.html": "bb2b2dc2dc13e75c1eca545511491279d84e39d19db7452189da322125a11d06",
+    "docs/handbook/adr.html": "b97541fb55e8bbce7448314c32e9879013b004664d7af1af4f86c28fe0cf7a52",
+    "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
+    "docs/handbook/br.html": "f431bbd6c05e3269ee539c962f87a9719335898bd829b2db518ff2982e0060f4",
+    "docs/handbook/development.html": "ba6bc6bcb38e5f18fc023be84d40dc637e82ff8276da1b71fff9550eb7b38d9b",
+    "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
+    "docs/handbook/fm.html": "b3ccbd30f6e41b9b46736c507d2f8efd7296b249c4a0423ad1d87b477f05bfd7",
+    "docs/handbook/fr.html": "3f3c9fe3c0d24b1e13dee5d9919eb05388973951b697242bdd3a478bfc6ef515",
+    "docs/handbook/inv.html": "fef36b0d841da01733a8192ea1c2adc0acb64bace5fd67a87f783bc12fd4a983",
+    "docs/handbook/nfr.html": "9c9f4b80b2260482f9523f500fe6d8dfb8af0c97bc3ddb23c6f0dc9f8f6d2210",
+    "docs/handbook/ont.html": "653cfe185d53b11bde3d94097ac973030a55f305d220cccf95c08ba912290c90",
+    "docs/handbook/ontology.html": "2d6c57214c65c07957801dadffb659959b6de3f90c3d3a91cab2644d17d3fb17",
+    "docs/handbook/plan.html": "ef27416f88f2952a9939f54e1abf6425438a011e4344f77e2eb405c08f2716d5",
+    "docs/handbook/proc.html": "60c7fa2df0fe2cc03c633d5291bcebe3cac5a92fb6b14f6372b3779978ffbbea",
+    "docs/handbook/rule.html": "196f1ec17d5891d25b820dff1fdbc67f5ba9a4d627ceb08faf2dc6842e93f649",
+    "docs/handbook/sk.html": "de633e1cbefbbf2c1d66bac04150860d9cc29f7ab36cf30fd027cfdcb6eab804",
+    "docs/handbook/uc.html": "0718e325cbb8a7b78b039c34fe838cbe6ab608f96927ebbcb6f8ea80167556e0",
+    "docs/handbook/usage.html": "1e59e8752a806d3ecb9792a15d223deb23ed6b0e17a6e1a1546c9138a84be885",
+    "docs/index.html": "6bbd44359c12a7f8cf89918e5cbeba85b17ffe2b22405b6ccf9f24a53532cefe",
+    "docs/trace.html": "81a34a7f67f32f6c106fcd7c40af57011bd9a14fe0dc670781e4fc04d0d80c33",
+    "documentation/assessment.md": "97378e63d199b6756ded599a4f905b774508fbc4a4d33565997b1c5bf01e25a8",
+    "documentation/catalog.md": "5d5b45b1102acdd070c4746821a10a695145ba7a18ff64c8adacb50f5a465e19",
+    "documentation/comparison.md": "f2d7706df7ce002738a4b60b599a5657e224ea1373877df722dcbf7db5354bf3",
+    "documentation/controlled-repair.md": "10816f8a26915ac7b252a7eb07f10dc951b7d6fd97cd9cbe8c4f30f1406c9141",
+    "documentation/engine-audit.md": "c50d1af8b53880d347e353d7cf799f4526def28d1975151db22dd4a9309bfa83",
+    "documentation/inventory.json": "1d7cf290c72bbc50f2462a44f2ee5e7d8e3cac3b5a3667ceb8ac49218434e918",
+    "documentation/learning.md": "356e8172a758428e264b2841abd81b0c99ae412226232cadf459d937798adbdd",
+    "documentation/ledger-comparison.md": "4829b9920a66921c0dac3a99d9711460fe566b4c5821cd98bfc558564c6d794b",
+    "documentation/mutation-baseline.md": "36aad6bbfc626122eb35d13636933a8a0d7610cbda57b356dbf1f99b5f910c85",
+    "documentation/mutation-testing.md": "e38da54964245d2325de94383be7933d3fc5bc76801eeda9d73743da03d59c64",
+    "documentation/property-testing.md": "13c1a58ca9cd6e8b5073575f1e31d580ebf5ee8007adec1ed24925fad91f0c54",
+    "documentation/related-projects.md": "3e26d40083fcdc0d27ab9af909fff9eccde3ee5795d669977db60374b4268302",
+    "documentation/relevance.md": "15132e1b60f71651c088a6a81a745da2cabb49a33d4a692eebb0f98cdfb925ea",
+    "documentation/revalidation.md": "1c6e853fe42a648c392992c4f0a44919ae399e37ce08930b705bd9c8b879c520",
+    "documentation/scoped-rules.md": "382b534fb5e0b857511fae0e49d0c202f5de81078d283baeec0dd99e4f48fd8a",
+    "documentation/self-hosting.md": "864e537272e9e205a1f061eb004749c8a3fe1ab8d83ab5be182f6fb088b5e9ab",
+    "documentation/semantic-graph.md": "ca9631916269d07b91b2a5f267c02f1f08afe4213ebbdcdb07b36180a9df3937",
+    "documentation/status.md": "bb8b762efcdd4a90d9a65fad14c22b69db31a3e76568e4965d83fbf32fad5cc8",
+    "documentation/system-views.md": "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+    "examples/comparison/graph.mjs": "45fcdb8b846e5a76c96ef60c0466e0b49c3777dfb752a90306c5bdf34e27553f",
+    "examples/comparison/strictdoc_trial.py": "909ee5c89f78bad1e3a778e9838e0228ac249e5392d0159fe5962cacdafbbaf4",
+    "examples/differential/adapter.py": "2ee8841082507f703a938e4552c6a93a146a9500a86d0a638dae88843651814c",
+    "examples/differential/balance.json": "2e51b9e8fa4ac80489001605e26ed7e7dd382679d0f127b045f3374680e43a43",
+    "examples/differential/ledger.py": "06cb32e26173565b72b988d4d829193707408848f108488e1d1feaf0c4e51645",
+    "examples/differential/metadata/dependencies/trace.json": "5c648f0d0ef82fdb2006c721a05dc5fc5bb2d5a3e7edc12fdd285cdd12655196",
+    "examples/differential/metadata/development.json": "e67e3167834969d283b28a9956c20ba8d7a20df73224ea7590012c792b7dc44e",
+    "examples/differential/metadata/semantic.json": "0cb5116720160395d9ecc0fb63b44389271fafe6e5d2f1e42be4c3f83ddb9193",
+    "examples/differential/oracle.py": "a41c390910da875e4f4a78d1442e930106d40f0fbf1336b8d6887969cea5d5b2",
+    "examples/differential/previous.py": "ce3fb3f7f86b0575757d1b5345556eda49c0dec5ae51e159a33bbe2ddcf0727e",
+    "examples/differential/rules.md": "5173386cd9b1cdba70e705f1660c21c8e4419534387d4fea23f37518f7d5e3c2",
+    "examples/differential/specmake.toml": "09cbbf359cad88d8ce1ab1a8d8cd9159c963ca849bbf800a48cf569a670439d3",
+    "examples/posting/README.md": "c25998bd9629c8a34c84f4ca541419f6d46987e0de669c996589bf8db4ce03c1",
+    "examples/posting/candidate/config/limit.json": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+    "examples/posting/candidate/src/fixed.py": "9446db964380c3a1e636b410b152e08eb4071bb36649e12cf49640432d097e0f",
+    "examples/posting/project/check.py": "22630a02bcb9311f6befc9d3d63b00cd7c866fecb98c7b0e6fd70dc90134c964",
+    "examples/posting/project/config/limit.json": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "examples/posting/project/metadata/dependencies/trace.json": "1e69a0b38c3844f4789eb6bedb7673c911a09a15511e034e78cc211745aabcfb",
+    "examples/posting/project/metadata/implementations.json": "5acc27273ec08a1190508da8d1a5f910d16c7fb434c2fffe0d38f123cced8bdd",
+    "examples/posting/project/rules.md": "1ce5814b0b8a65aac5c14b3296a65258059b3290f0630635ef3c62934e92fa48",
+    "examples/posting/project/specmake.toml": "5f626c443ac76db12b753e74dff94491f6d785320ff8a2f213c2d2f14b8774c6",
+    "examples/posting/project/src/configurable.py": "62aa9f957926364656291ca1de7a1dee7756e0d9375e91d13f0f859259e43e43",
+    "examples/posting/project/src/fixed.py": "4df6503641d75bc537810e3760abf63472600b8171b56ea07a90184c19e4cf4c",
+    "examples/relevance/.gitignore": "99921edb369e12a35a87d768ae481f8c944573626abd4b8f3a1fe78846f30ba7",
+    "examples/relevance/change.json": "4373c9734ce42cf832125f79878aa09df59135b1d3fadd21fc5245637985fc7c",
+    "examples/relevance/metadata/dependencies/trace.json": "9dc3f7e7d030b5b7a6ca0dda8f8c39e07ece3937e3499d535e7a8feaa4a312b7",
+    "examples/relevance/metadata/relevance.json": "3a11a04b2c88bac2b5c816762f9dfa0285bf7e9fa65f2fbdd42db47f625b55ec",
+    "examples/relevance/metadata/semantic.json": "22a2418786c493e5c15bf28d12153c6db6082ab0bb465b5c5fa33fdd4ffb78a1",
+    "examples/relevance/posting.py": "d4cea3039d382be85dc603475bab347aebe54294482b5938bf596986f8e0ad34",
+    "examples/relevance/specifications/billing.md": "883cf3dc4d86450b156fe1f1c77840bed74dda95f9def1c1cdfbefb98d035456",
+    "examples/relevance/specmake.toml": "f04d5ecbe27d084ef7a3d581d6ce1d216aa7afce15a36dc2aef42962776ad54e",
+    "examples/relevance/tests/python/test_billing.py": "ec1b84b0712d17ec63cf9b532309cf102ddc5e43323c7723d07af680e79ef69f",
+    "examples/revalidation/amount.py": "84edd6a35ca731e25df033a4b605316180fbf1c8cc0f1813aeb3865085bb6ee9",
+    "examples/revalidation/candidate.py": "27e1f684599b483be7b85701459a050da82472d760505fcffd7b6b17416e81b4",
+    "examples/revalidation/check_amount.py": "2e87d2f558b35987733d933d64843aa2d0ded94731bc499634b7939056a024d4",
+    "examples/revalidation/check_balance.py": "d59c8197d2b7271970df3fa046bfe76ac7f8fd68b97d4c748ddde0583152f646",
+    "examples/revalidation/metadata/dependencies/trace.json": "fb8b50e7b628666ef6cf53920624c750215d6b3b4a51e9c2049ebd310a3d5bbf",
+    "examples/revalidation/metadata/development.json": "1e3e47acb56322df73d50c9cf90295e64e28ce2f11d703550114f772930e0ff1",
+    "examples/revalidation/metadata/semantic.json": "00b45ca758137fd8da1e779122ab5839e132372611de0e015e5721a23752af01",
+    "examples/revalidation/predicate.py": "75872cb5dceae290f5aec54d1b3051ca0750b9e5039bf1ac3155957a0fe985ac",
+    "examples/revalidation/rules.md": "8650357a3b033d106e4232c0903ee5328774894a830577575d7b9cbff60f2fbe",
+    "examples/revalidation/specmake.toml": "d8efa8077faa3fe163851ae21e48754d91c89b4c81b37281f851f5f4481de054",
+    "implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementations/python/agents.py": "a41becaee0b7471ae3b7a48cf25bfa138b83fc64806207b2a1d0777c6dd13237",
+    "implementations/python/assessment.py": "f7b5e1569c309b6e72d77376e2da296436c42dfafdc42a6beb5ed9bf4129742e",
+    "implementations/python/brief.py": "727d8db4343ecae79ea6d0ca16ef546c894e063a87922fccfbdbc9c2db38d76d",
+    "implementations/python/capabilities.py": "708ce7ff71dcd91ecd96f9d3a6cfd496f016e23c75698432deeeb61351552ad1",
+    "implementations/python/change_gate.py": "310edf0ae1b1e36aa747a8109fb5eef9ee0c99c5edaf23650809ee1b19478278",
+    "implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
+    "implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
+    "implementations/python/contracts.py": "2581ff11733f7fae5f19b4637310a1d1aae7f6f22e62988b4c3bcc0e14f071d4",
+    "implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
+    "implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
+    "implementations/python/development.py": "596958f72632d5b8cda471fd2a898d7235e093cc568c161210314a85b822be62",
+    "implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
+    "implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
+    "implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
+    "implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
+    "implementations/python/guidance.py": "d4ce90dd9e374368e1c5443a1320b594e022ec917e85adf63c6322cbbdc6f801",
+    "implementations/python/handbook.html": "2e4a8dc305145153160cee04949b6596d3605807df555090811e74fa2b3eab5d",
+    "implementations/python/handbook.py": "e13e7df692203d4d1aeb1f381409e521012459ed8702ca7087699ad376672452",
+    "implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
+    "implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
+    "implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
+    "implementations/python/mutation.py": "835f8b3e2534757d4bd448ba076660a5a993ad2a85f230a0f47aabf25a65467d",
+    "implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
+    "implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
+    "implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
+    "implementations/python/ownership.py": "f24263553fb5f90ecce3fbf8e8c3af9835e37be1f0858713e0607062b61a6f4e",
+    "implementations/python/project.py": "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+    "implementations/python/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementations/python/python_bindings.py": "b4a2d54d6dabaef083b18658859a454b5589986ed64bc5a45ef8975648a76e26",
+    "implementations/python/python_facts.py": "4fa63e56cd3480b5c0f21e255f6256f1d7068ba53cf765579fe6d92b428b333e",
+    "implementations/python/reads.py": "b3240eaa18d8c8c0319721b67d4bacd8dffe85e8095ec1fff4a3404511353878",
+    "implementations/python/receipts.py": "7c41f874fd9cdbe351141ef0219c8997dd5ed59768eefcbecbc1a0e31d914f39",
+    "implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
+    "implementations/python/regions.py": "6cee343c72c006664ebdf3b71ea910f5170817fabafcf6e59955a34444c4cd77",
+    "implementations/python/relevance.py": "cff0fc5f2f6610d7370ba3a2c68c73416142b8c15709fe03dd3781b5b6f69db0",
+    "implementations/python/relevance_gate.py": "3bb023e8191fb99a306551593290bb8d7e01770ae244d238ef9698ac27c20eec",
+    "implementations/python/relevance_review.py": "8e6f045fea452192e393637181bbcab27739752df4e0bdc75af9456d581003ad",
+    "implementations/python/repair.py": "f4633e1bca13e5afa76bf6dad98f2c72fcef8cba14fae9e77ab4dc467f8bb62a",
+    "implementations/python/revalidation.py": "1dc6ad5369e4cb3c9a0485609a38c8acfd4826d670a92aa2fb8a62d67653a01e",
+    "implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
+    "implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
+    "implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+    "implementations/python/specmake.py": "3f18c6b04e1668b17ac6765f7d5860a0bc7d316bac43d00cf74d335b909150a2",
+    "implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+    "implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
+    "implementations/python/workflows.json": "3c486fe60feec8545d69ab2967c4e3b1029d591f179d67857714d9dc454118e6",
+    "metadata/competency.json": "7a28572cf6714de573a1baefd18d8f1b54133333dd632f1f751dbcf92cc4e1bb",
+    "metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
+    "metadata/core.json": "cf96ec0636d21dd4be0fc98b1c2b689aa67c80941d0d212dd3d1e7ea02365eb2",
+    "metadata/dependencies/trace.json": "d4f5dfbd32afcc967011c4ec2ddbcbd7b0f5b1d9316f013bc0a099c3006859cc",
+    "metadata/development.json": "11af2e6d339e83ac0b113d165e28c1facbd09f8bf14ca7be8dbe75110bc94cb6",
+    "metadata/github.json": "3ded21b06c3c240ad6500c969e17df8782bae4ff6146d998ab42dd2c00d40a05",
+    "metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
+    "metadata/module-requirements.json": "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+    "metadata/mutation-policy.json": "208b5641b689cb8a0cad42dfb640c44ccd3a5a1b47149b48393df52867c603a4",
+    "metadata/obligations/OBL-01.json": "c379776d55354078316672e396771b189e3ee61116b974e99a64ea638de91508",
+    "metadata/obligations/OBL-02.json": "0c91811560f32c455e52c8b0e99281cf69f2d0dcd8ca2be7e01dbb19fd48c5a2",
+    "metadata/obligations/OBL-03.json": "4b317a86ed19e71165b2eec38f2b04943412157cc8d55dec90276f233fcd34d9",
+    "metadata/obligations/OBL-04.json": "3fe634fb4ec3e29f79b83ac9bf3808e882cd3a99dc987d6918a559b103011b8f",
+    "metadata/obligations/OBL-05.json": "82a8e50fb99559e0332fbf66dd000c34b9880a121bb3e5776df5ae0337830218",
+    "metadata/obligations/OBL-06.json": "a13c07a6967692a913fef504c14d0207a2b05dfa6e3ae332323808322ad891bc",
+    "metadata/obligations/OBL-07.json": "46da47faba7437644ccdfd536b411f20077d0d97ee156092d949ba4e1191f273",
+    "metadata/obligations/OBL-08.json": "5adc7dce21dc1d7c6ecc2abbefb4246e86c9da4aabe8ca87c1700061f058c9f4",
+    "metadata/obligations/OBL-09.json": "87db31547f7aff356acca3fa4d1becd70b0209cec12a6bef1ed27dafa30958fa",
+    "metadata/obligations/OBL-10.json": "b41a84c2fbc73a201acd0f856213f9a3d63b02c4e1ac03be95d34f3d4d16c95c",
+    "metadata/obligations/OBL-11.json": "fde9523366207c3aeebe2f78b96c23412ac21fea85fc9b7fce450b03af427452",
+    "metadata/obligations/OBL-12.json": "757dda7e7641e475a2468bdfae9341f267d548fc51f7784d5c42fa352424595d",
+    "metadata/obligations/OBL-13.json": "429cb001e0ab61dd714b84391de9e97577f294ec94874d9f2d15e067ea29f787",
+    "metadata/obligations/OBL-14.json": "1ecc229217965ece9834e2fda22f9bb08d2a656a87354b954f39f19bc983fc57",
+    "metadata/obligations/OBL-15.json": "96fa336ece048f6dc6c8ce0fd60136ca2ae5217c425f7da232f8a864ed9a0645",
+    "metadata/obligations/OBL-16.json": "0189964ab85139d23d65520a9d7c350a9833f78b55ffbc73169ba7b88315e19b",
+    "metadata/obligations/OBL-17.json": "05ba25bfddbbecc559db56ae842c036d2aa9b2c285b1fd787bfb7d47f093fde4",
+    "metadata/obligations/OBL-18.json": "02b59b6958a33c0e9d71f06c188c1be828490bfd453941b8d1bffa773df6fe39",
+    "metadata/obligations/OBL-19.json": "4db070c974c6e9f8fa87b2ce28cfec895e598ef85322d66c42f54caaec46573b",
+    "metadata/obligations/OBL-20.json": "1ae544c7d7582490721cfe3b66c2288d773c543ff00ba0017a107bc87a3b9386",
+    "metadata/obligations/OBL-21.json": "c00a8aae5ec69847568dbfcc3a9e3ce3cadf8402c1ac43af3dba652d8c243f9b",
+    "metadata/obligations/OBL-22.json": "73c74716194ef86602340111ba478682a76634ef3ef48da590a9f202526a89a8",
+    "metadata/obligations/OBL-23.json": "99108aafa7d0a2f6ff3efa017f20a48fdba0774c3a04e7eb4f9eb3c3b48cf3c9",
+    "metadata/obligations/OBL-24.json": "6c2a35c4e1f65f9c2182d1cf1db929bca2742f34b6b38340b9fe4139ab523031",
+    "metadata/obligations/OBL-25.json": "d49cf8f487c850f4169b9d7792696998440d72a7d733cb9ac21b24005c8111d4",
+    "metadata/obligations/OBL-26.json": "cc167da3c876170d5e3828ffb8d64fb071a8a97e7441f8c8bde077fc92c425ea",
+    "metadata/obligations/OBL-27.json": "62520aae11da5c68996048a30c953234a9194bffadc6ba4ea190bd3ea3e0d4e4",
+    "metadata/obligations/OBL-28.json": "8557bbfb06ff6a521e08e0c0fc09ee9a2d4c67088254a50fa71c310db11e4127",
+    "metadata/obligations/OBL-29.json": "3bc88750c8778d71698a26ec19eb6a3353e354b99c820d88dfff4247d9e9ae7c",
+    "metadata/obligations/OBL-30.json": "d12e29e5b5ac2b491e927fc093c31fcf7211db80584abc1d0421dd7c63d05b96",
+    "metadata/obligations/OBL-31.json": "95d479049c68b27a8dc3698589323ee60b749a1337e9504914a35d5e04990616",
+    "metadata/obligations/OBL-32.json": "64b7c266a478c385e82bfc499645c870927ee1adad8a7f7e06f611353ad66e26",
+    "metadata/obligations/OBL-33.json": "18d1d80b57b3c2647b7f1aa1a8378e65cfe012fae6d0fb3bafb70c813dc4cd12",
+    "metadata/obligations/OBL-34.json": "ff6ebee2a59c3721b4896587511348a11fc204cb50e3b9fcd0eaec19dbd8aaad",
+    "metadata/obligations/OBL-35.json": "60d026157c846fd85256e8e9df66200e2bff9aa488382a3fba60187b0acc5077",
+    "metadata/obligations/OBL-36.json": "5c9726551b5796bb564eb5b402bf6e2857f27951138dac6b50e31a569fec7656",
+    "metadata/obligations/OBL-37.json": "bcf19cf1cfa47a8cc037829a4a6dd7ed3ecf8b7fbd7b3689c4c066eadc67f0cb",
+    "metadata/obligations/OBL-38.json": "2fa6cbfef030501f51a429876ba27e7888d27dc4978ec48599be7d2b8d9ffdd9",
+    "metadata/obligations/OBL-39.json": "eea29cec62e05f83a49c9cfff72800b2916e0fe3dded68269d7478163a6d652c",
+    "metadata/obligations/OBL-40.json": "9a3a323a4048c9dfb8b433895a20996a0f1727acebbec80e4b27647996234fe4",
+    "metadata/obligations/OBL-41.json": "420c81ff3e0ed254f2994afa91457509276fcf29d4388f3e1cc79a78098133b1",
+    "metadata/obligations/OBL-42.json": "6b9c9f348bdc138d2ca028d8d35d5dddd453b2991d0c70e195e540844723d9f7",
+    "metadata/obligations/OBL-43.json": "eae4b2ba721e10cf19d6a784791b0c244541e2c20bc5b907cf137d98b099f9bc",
+    "metadata/obligations/OBL-44.json": "b1956f9d05560f4ee572e349067e520c4406f85a700ed3cd1b1ed194fb1e0fb5",
+    "metadata/obligations/OBL-45.json": "e52ae761cd45efd84ee8279f1f4557e813a6d4a06d31e5a7a36d9c2fa3ee4a65",
+    "metadata/obligations/OBL-46.json": "320abb719651fed53e02a54e24eedd61704853a9c5e3fec3e8aa479e1bff3b61",
+    "metadata/obligations/OBL-47.json": "1c4ad4a82267a4acd76f0dec3399f12df56b192107b7eb352d7d4ef46d9f28a0",
+    "metadata/obligations/OBL-48.json": "bc1570850a193a9c2e69806623925719e14a941e8cb28dd514ff52661e373c2e",
+    "metadata/obligations/OBL-49.json": "10acd9d4bc903d3ea720a71f577e21c75812498e090ed5c0db13446d2d47c2e5",
+    "metadata/obligations/OBL-50.json": "5831fef5321bdf5774f90b3ccaf61858afcd583f05e1329f1e34632040fe0067",
+    "metadata/provenance/implementations.json": "1a872bbd2c386ac38251cbb1aaa0558350653bb749287dae53c0f769a495f4b5",
+    "metadata/provenance/reports.json": "f9a309c8d2716ad7c5dcacad04b64d33706ff30f040be3ab4442a70b1fe80f09",
+    "metadata/provenance/reviews.json": "a5e829f9cb5fb2a4598d39db7cff4895ae2993a518e29b4c9af831aed29892fa",
+    "metadata/provenance/tests.json": "7874891d49603cda4a1c6814be03d2132b22d760937db37ecf1bfca8d465d98d",
+    "metadata/provenance/validators.json": "5cacad59b0f3b32301549753f33e71e2fdbd294b28256da5e4d1d07d282168a0",
+    "metadata/public-trace.json": "e91369fe8a73081352fc7b7b410b8a8640e61c3587ad1a9c456561537b223304",
+    "metadata/relevance-decisions.json": "42c77052e792928867580a244ef969627bf9b3ed51ff0f19146e93182af1fcfc",
+    "metadata/relevance-evidence.json": "e453cc18eeee8c1ec1f051a46d39fcc16a2edc96724baede65f023e04f999f88",
+    "metadata/relevance.json": "684251262cd816faef3380d19657bbc615dfa391d7772b06b4650543a06b4772",
+    "metadata/semantic.json": "a5fb72f02dbcd846f0f3dd847fb7874911c625c5f31b65c8d950192d571c893b",
+    "ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
+    "pyproject.toml": "7e68bc32b94417e7cf7a789a12e54f50ed19ea90191fdcfad74be4b1b3bfb701",
+    "requirements-properties.txt": "f1f7ad7703fcb887cf9c19e2da496d4dea1bae0835fa50e7211ee27dc9a3f427",
+    "requirements-typing.txt": "67b0cd62712b3dde8b260c0d5f0366b709b36b2a28a7ba8c35069b36ca767284",
+    "rules/agent-workflows.md": "31685d1bb398158a98e2ee39e407bf83aea19cfd10d08e7c46dc090d866560ad",
+    "rules/generators/reports.md": "b166fc5e2cf1973dc8cc0966fffc145f4bea5cbb994cf4b7c4c6230ac9b7571a",
+    "rules/transformations/refinement.md": "1f411ff92c48e15f22e07670921c8c430de7eaf2b617af7285c806eea9622133",
+    "rules/validators/evidence.md": "8f2dc57b40f3f5317b8dee0da671536a0fdda38b04428591e4875cb7bb41fcb7",
+    "specifications/business/intent.md": "1de092b0c15dfd93d3d3fd9ced02aed65074964a7f4e8c532f89f26d6098d719",
+    "specifications/business/reflective-ontology.md": "46511bdaf80ed949781f4235c819475dd1169cb4810d99e5695f2a42ef994f6c",
+    "specifications/business/semantic-dependencies.md": "4ef81e455f8f17f610e623cd1cbeed515c07021543dd2b330206fa54b1994be6",
+    "specifications/business/typed-synthesis.md": "5915ad08e7c38b223ce550bc929a636da93ea04214dc9a99c3de09c558e9b217",
+    "specifications/formal/agent-guidance.md": "654f5a06304471fb0944b8a5f7b5d8e3a0fb8e8606d4f071ed0bdc8d5a66e42c",
+    "specifications/formal/commit-check.md": "c5fc9043d5e018252cf4d28980dd106bd663ca8e8f0401e0731f3444c40b488d",
+    "specifications/formal/contract-review.md": "42fe2258459a77bac8bb38c0f13f440a18358bb9889d7ddd7799ebb970a85f57",
+    "specifications/formal/engine-correctness.md": "d315537edbff368f78b3aada9290092588f32cdfcca8d23be24ad4ddf57c4448",
+    "specifications/formal/graph.md": "8bb7598266c4bd0282252ed2fe06a0deeedf495a3895fbf8369bde31d7d178a9",
+    "specifications/formal/handbook.md": "907fd5c3ee827b822a034bf74c0ed7fdb3745f10dadcfd6134ad0dc01cef1999",
+    "specifications/formal/hook-activation.md": "838d252928f922a2b7d6460addc291ee5e68586ab5308992fc40940ece5be699",
+    "specifications/formal/identity.md": "393c19fb2373d1c9eb48668d14341ee24a5a43537d202f035bec5a15cd68e574",
+    "specifications/formal/invariants.md": "5f2beb3803a7892f29dd1251cc78d378ed1645312e96443f30b14f2a57b275b4",
+    "specifications/formal/model.md": "62a544b10c7b6079c9f8dabf572add60f1b28adb21e8e99600de665fcc9582ab",
+    "specifications/formal/mutation.md": "a91a8bba1599a13726633422e9abd1e40e0018b684cf7e5acd786d22f846aab6",
+    "specifications/formal/reflective-ontology.md": "3f9c2def5a015f10605f509f5068c3d82226410c26d5705a476b1af485b5d9f4",
+    "specifications/formal/relevance-adoption.md": "e065b3157a75c1ef210db9680374a0eaffc9a31d0682090c654e1fd2901a5ea9",
+    "specifications/formal/relevance-review.md": "1d8688fadc845f7098a34dcad02636af3fe89785e505091cb227e3b3e7032d05",
+    "specifications/formal/relevance.md": "249ee42631725d93e5d60ab8114d6bae9d04fc5cd7b100eca63d54e2d37d3d93",
+    "specifications/formal/self-hosting.md": "257b87cc2b81279afde2dcbaf9060585d3bf484ef7b7d01c316c442c6c1d9819",
+    "specifications/formal/typed-synthesis.md": "cb320ad1620460bd113dba903a2582e6c91982ce6ee0ac8480a05d12e67a6bad",
+    "specifications/formal/validity.md": "a40e41ad8f5ff8a82b0bee5be1e97f8006d3d159934ead342c865829ff82924b",
+    "specifications/functional/agent-guidance.md": "82d0790bebe48076997b472b5511d1848104162fd8f92d6ba3406cc41514fc75",
+    "specifications/functional/change-management.md": "b8c7bd2ed16693ec35d153d1df0c865207d89574c5e1ec5040341c1a08bb3b90",
+    "specifications/functional/commit-check.md": "20cb0ebde4e5d69d80078dc776687aff243171aff7a12b1f709632b785c2d513",
+    "specifications/functional/engine-correctness.md": "48aa0590f5131e759d795ff5da22ff77c5212441cd653e5208b9a3091bb8235d",
+    "specifications/functional/exploration.md": "23492a4100e2bb77aceefc2b85e48b88c45e89ace7853d7a11eae8db89dd31c5",
+    "specifications/functional/hook-activation.md": "082c70c00e3f6e2c707dfa5fa0770422d9d5889d59a0b36565310fbb1a530d2d",
+    "specifications/functional/mutation.md": "3146e4026354716538dcf613013d29fa7c20f215c95929ef5a48eab04aa75b2d",
+    "specifications/functional/ontology.md": "e41ff94601362fbcd5d42f76d5e849c91e64209eb83e32054795356b1dc217e6",
+    "specifications/functional/questions.md": "b3271411ccc451756692e66f233d71b8e62fbf0a4ea698e652fab0ffdc4dce82",
+    "specifications/functional/reflective-ontology.md": "3bc5a4ff0bd7d9a89d4ea61fb7554842d9c22e87cd2a09aa7542549f25c67f45",
+    "specifications/functional/relevance-adoption.md": "b7137513dc1a9c027121909d11a5712c7be1937681cb9ab005a8d75c8d6f8c3c",
+    "specifications/functional/relevance-review.md": "3444c52ea3222dde20b302c1681aee0da2aa9d72962abc2e7d84d5c560ae6aa5",
+    "specifications/functional/relevance.md": "18a71caf8bf3fca072af5ed694910da7625eb7452bdb98720993b50df2bec35a",
+    "specifications/functional/self-hosting.md": "ad00865ab56b45ab35924a74a6975a9ecd0b2e122fec776d8edfce2ab3b546ff",
+    "specifications/functional/semantic-index.md": "acf129a141b8679384d601ba78f35c98c2d95deb704ffde35d9b5813946381f4",
+    "specifications/functional/system.md": "ffd655e4cb58ad01241e8ea5c3f098c31b879188d6a27d11e9aa2da5a219a59c",
+    "specifications/functional/typed-synthesis.md": "0a82d64db091a8d68c2281d88621041291776e25525c896c4871b8db9c1ae134",
+    "specifications/functional/vocabulary.md": "f0fb996d44707c499cef8f3f55105397521d4adc461193798489f662e09a30ef",
+    "specifications/nonfunctional/quality.md": "a984fe1024d02d252cdd5c095349da4fae504ef89444d8b106a9ce55e90518f9",
+    "specmake.toml": "f49087acc99304d06602cc3255fff464025dafe37a936832677b0f3b3186b926",
+    "targets/catalog.json": "af76037781e7977dbf9a85911adeb09777862d0b590d93f217ea0b7a5e851665",
+    "targets/coverage.json": "b27d2de5ab236adaea4770f17186130f509a466c261f77903b527735d3f86933",
+    "targets/explorer.json": "810746546d7fb16ad2731dd99f7e22af161d9085659bc2e12f7447f6300a19d8",
+    "targets/github-pages.json": "2bb5300a4b31e8d4093c174fcdbae22c1c77cee4e62f1577c6899761e827099a",
+    "targets/inventory.json": "4c99789fa8f08aac25c2dd128d4662a174f65b4c2bd9c2ac0871e9f6d7748951",
+    "targets/status.json": "fc1aa4d49b1e668d1f7be4606e93be074db78cf875d5ec3df2e2b6ecbdba2b0a",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/abstract/acceptance.md": "7e9c0b6a4cada6ef76352cebc17a68f816939aba605703fc7ec54904e6b74f7f",
+    "tests/abstract/agent-guidance.md": "af91917a4bc49ec44948de326e28de1224a9972b57dc0819ee905c48f6c97e43",
+    "tests/abstract/commit-check.md": "5b742e09be0ca0f851ba92c1797d7c35005e03ff3fd06c0aa4ad46b1a6ad5efe",
+    "tests/abstract/coverage.md": "b35f239d039805fff3870c24a402615c8841b76755d7ae7fe270ec7133fad80a",
+    "tests/abstract/differential.md": "f88a6a86fbcf1f57a3f57bd5413947520079fe84a923d05b17e47faac2e6e149",
+    "tests/abstract/engine-correctness.md": "8792fcf5afe7b4ba0647b7cbb9cc47a757e177e55341db5f231fc1fb79403a5f",
+    "tests/abstract/hook-activation.md": "7f284e7c3cd24cdbc49c9f01e664540867975b1bd3b65a889c69350eb85f8ee1",
+    "tests/abstract/mutation.md": "36adeb8a73351ce4b2797ce141ecc8ac54ee54e87927c9c7d0b39130c71128ff",
+    "tests/abstract/questions.md": "312b6c163a550c672a571910133116e92055867a045420a255b80bd2704e898d",
+    "tests/abstract/reflective-ontology.md": "7a50f4527b981929ca6bebd25ca50490ebb9f2ebde1ff0b032e6788bb6d8723d",
+    "tests/abstract/relevance-adoption.md": "3dee4c1bd0ca08111c08f8d72c72450811ffbd82db40946d37fe28b6627ae436",
+    "tests/abstract/relevance-evidence.md": "1adf40fc71a61cf3bdca7f005119a39465e9f9721ccc8bed8549bd170daa3e87",
+    "tests/abstract/relevance-review.md": "2a37ac1f8dd1487489217ada5c7ee6d423f0350f0a8777d508b90cc7e1c73bef",
+    "tests/abstract/relevance.md": "933a96bc965e9c48d07d946ff8b217e86ab8f8bf1c4978efbedd8df11c98e463",
+    "tests/abstract/self-hosting.md": "c67259303a704b637ff64c5e492850a4a5925d829edc2903d33cc7370cfcb962",
+    "tests/abstract/semantic-index.md": "b8e3bec325981143b5768e19ad9d10a1d707b51e440bbcb3cc5f30f43db98199",
+    "tests/abstract/typed-synthesis.md": "131a3f09704fe2331f15328b0bb4af0ca1b520365f1d1b7a6feab2e20352a6c7",
+    "tests/abstract/worked-examples.md": "b0392255e00d4c8ef552fcfe04a74390bb1e11579fe45b681cee918525843676",
+    "tests/counterexamples/E1.json": "19b130aafc341d52b72f0269c9d78d6b82b9acb0308d189101184bd489f214ae",
+    "tests/counterexamples/P1.json": "2169e2cacee44e93a42ec0d2f3638ad8197fc8eeb17c3cbf2d8d521868121b71",
+    "tests/counterexamples/R1.json": "adebb152a9bd4bb6b26cd8cd4055bbd9f106b24c920762a1404b39c300028530",
+    "tests/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/models/evidence.py": "80145ec832e8b8b43f3be2197390bf2b3278d397b3725dc92215b33211013c12",
+    "tests/models/propagation.py": "26e9048b6cd9e0a7b4d54623582483fbf98644fbd65d1cf38b71a7d057253f8d",
+    "tests/models/repair.py": "fe212cfd933e314e2f080189371b9c54777f0c0c2cebc51ef07605df57b430a9",
+    "tests/properties/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/properties/engine.py": "2e4e2874aab0b44dbd327a778b1de9aa6cf7752f4bb02a276eedaa2e56550b47",
+    "tests/properties/generated.py": "cbd109cc7141dedbbf251ae6105acf76df2a74526605270e7ac63ce21e188562",
+    "tests/python/mutation_fixture.py": "93cf579693e213a4d4ae2951621a880963959e2d91f36f7989b1c64b587b0a43",
+    "tests/python/test_adoption.py": "41dacbe64e46150580119b8bddf01c2a03ecf9bb7cfa1236dd0e9e30cacef156",
+    "tests/python/test_assessment.py": "6c2da9e9378223d208bf7ffc12ea11eb855ba47073ae62864b0f1672d3a86101",
+    "tests/python/test_bootstrap.py": "448a272f7b2149727ba02414ada038674161c375b41f76547bf288370a6b077f",
+    "tests/python/test_capabilities.py": "3b4c9f96afc1380d117f20cc347c16e49238b60f214ba6391fd1076ab64d0ca2",
+    "tests/python/test_change_gate.py": "c7944be3933f18f0dbe2848d4c1ccd7e790f363a6addff611f4f8a8003885824",
+    "tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
+    "tests/python/test_composition.py": "e186e8fd91ef9c8ccfaacc5262a80be2835f2ff4b0cd036aa4296b8909cdb327",
+    "tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
+    "tests/python/test_development.py": "7171c996ba6780e18ac7d96bd5cdbb0a671334f382ef2160a91f2d01f19c46cf",
+    "tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
+    "tests/python/test_guidance.py": "f075a1a7074b31418eae0eb35039ccdfbd9d05dad20b2a9073b1fedb5455f1f4",
+    "tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
+    "tests/python/test_hook_activation.py": "090921e6fdbcf0bd0ee9c6558ff8b4108340bda82a69e258dc38ffb717c3ec44",
+    "tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
+    "tests/python/test_learning.py": "7995f1c8ade77a172c7dd7e3589282c49b1c9df10b6dbdd24c61ca562aa25f39",
+    "tests/python/test_mutation.py": "5214845e09992e367fbf2f19fa8b94f7fb09adbffb595cbb0e94b62847149a1b",
+    "tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
+    "tests/python/test_projects.py": "b25f4b0a7653488694bc4f112349cc90e50d2635642096491fe7394a93adb5ee",
+    "tests/python/test_python_provider.py": "7c8a106b1f85f5121a46ffc8f7aad9cefecc754dce8b51deb042e05df94e4972",
+    "tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
+    "tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
+    "tests/python/test_reflective_registry.py": "0f32c6711ac3fdab8bedf742800cc097b2f24fc41eae9a587cef2dc8dde04dab",
+    "tests/python/test_relevance.py": "2d6d313adcf98552d6be6f3ede00322f2a22c368e5d23143d66e9f7094eb2211",
+    "tests/python/test_relevance_adoption.py": "437154b9c073bf2279dd4c0f2a74d2c8e116124eb9d4f56f34d6407566b43cca",
+    "tests/python/test_relevance_review.py": "4aa0f90ebbbf47bdfa34bd4900b70cc8ad0eddaccc7b7c70a6794be7cd681b79",
+    "tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
+    "tests/python/test_rules.py": "3d305f84e3cbf624417d05dbf66203da76e2a20aef564ea628e21ce1cbb183af",
+    "tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
+    "tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
+    "tests/python/test_workflows.py": "bdfd4bd9c7c967915a83df27e67da8d8037d5e11d1c508336b093f30f2b49b69",
+    "tests/typing/invalid.py": "44431fcce8d228b813c949093782c66657ea628e12827ac0a0fe521a6c62feb6",
+    "tools/bench_graph.py": "f3d3fe1ccaf203c601707465f0757ceb467cc61967ae6ff176076b67b395c0cc",
+    "tools/check_types.py": "e4660aa957f4b5de2390442ae27b9322cbb5776516687cea600ce35d8a94afe9",
+    "tools/core_adapter.py": "3a3c487eac41c410234f4955f30361ddfe4edbb07599d904c66f142a7ff98c73",
+    "tools/core_contract.py": "63c1345a00bf22eda7efd1a271ca1bb5abdd73baa0afbea59c38b57045d40d19",
+    "tools/mutation_baseline.py": "0750eab2eb492af514dd991d2e21633cb68ad21c6bb8703b8f620bf24f9e51b3",
+    "tools/mutation_catalogue.py": "fdcc25573bb061f23d9dd7a6e081eafafb7667ad5710b0250437be30de39fbc6",
+    "tools/property_checks.py": "dcb9f9afd7927f235d3ac86e97616630c66ae6965a3bedb136c0ea9f0b7d2305",
+    "tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+    "tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
+  },
+  "required": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "M1",
+    "M2",
+    "M3",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "results": {
+    "E1": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_adoption.Adoption.test_one_cent"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "596958f72632d5b8cda471fd2a898d7235e093cc568c161210314a85b822be62",
+        "d6cc7af531ece22da9dd2a3ad41db6c8d79221e5c148ef4c28676111f2424b5a"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "E1",
+        "new": "if isinstance(decision, dict) and",
+        "old": "if decision.get(\"inputs\") == token and",
+        "path": "implementations/python/development.py"
+      },
+      "outcome": "killed"
+    },
+    "E2": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "blank approval accepted"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "596958f72632d5b8cda471fd2a898d7235e093cc568c161210314a85b822be62",
+        "c303c7e724f034b70e97c6c59bf3e63d3c6f7045dd8e41600c6d2e7224fa3e79"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "E2",
+        "new": ":",
+        "old": "and reason.strip():",
+        "path": "implementations/python/development.py"
+      },
+      "outcome": "killed"
+    },
+    "E3": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_development.Development.test_blocker"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "596958f72632d5b8cda471fd2a898d7235e093cc568c161210314a85b822be62",
+        "c1e890b396ccddd7b22c7bf99265d8feb0deb010e053b6b10b58e74efe5c0431"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "E3",
+        "new": "and bool(cases)",
+        "old": "and not active and bool(cases)",
+        "path": "implementations/python/development.py"
+      },
+      "outcome": "killed"
+    },
+    "E4": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_adoption.Adoption.test_validator_version"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+        "d3e0ebbfd8ba1447d9cda1d592c64581d84154d49f3999c9788866e7d5fb970c"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "E4",
+        "new": "encode([{k:v for k,v in spec.items() if k != \"version\"}, scope, files])",
+        "old": "encode([spec, scope, files])",
+        "path": "implementations/python/verification.py"
+      },
+      "outcome": "killed"
+    },
+    "E5": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_revalidation.Revalidation.test_unknown"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+        "b34718c42a2c24a2e7e07950d27c6c084fefc6e789d4a5a711e2b820ad3d5d57"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "E5",
+        "new": "code, result = 0, \"passed\"",
+        "old": "code, result = None, \"unknown\"",
+        "path": "implementations/python/verification.py"
+      },
+      "outcome": "killed"
+    },
+    "E6": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_receipts.Receipts.test_claim_receipt"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "7c41f874fd9cdbe351141ef0219c8997dd5ed59768eefcbecbc1a0e31d914f39",
+        "01e24456dbda606dcf3bfb897e9a73bda7de8a32a1d53408a74e6bb7e86fc79c"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "E6",
+        "new": "if not isinstance(exit_code, int):",
+        "old": "if type(exit_code) is not int:",
+        "path": "implementations/python/receipts.py"
+      },
+      "outcome": "killed"
+    },
+    "E7": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_receipts.Receipts.test_equal_witness"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "1dc6ad5369e4cb3c9a0485609a38c8acfd4826d670a92aa2fb8a62d67653a01e",
+        "0f841f515dacce214007e36df87f19d7770ea0077bf0454326b7a33c7aa2ad56"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "E7",
+        "new": "and True",
+        "old": "and not observations.same(witness[\"expected\"], witness[\"actual\"])",
+        "path": "implementations/python/revalidation.py"
+      },
+      "outcome": "killed"
+    },
+    "M1": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_mutation.Mutation.test_missing_policy"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "835f8b3e2534757d4bd448ba076660a5a993ad2a85f230a0f47aabf25a65467d",
+        "c6f16078adb25fad1536bd41aecf7d5836b90cbfb194aececf651bb8b0630efe"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "M1",
+        "new": "return [], []",
+        "old": "return [], [\"mutation: missing project policy for changed inputs\"]",
+        "path": "implementations/python/mutation.py"
+      },
+      "outcome": "killed"
+    },
+    "M2": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_mutation.Mutation.test_receipt_adequacy"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "835f8b3e2534757d4bd448ba076660a5a993ad2a85f230a0f47aabf25a65467d",
+        "3cd3e0b4f33c45b29fc0083c1c47948277242a849abd57464421f4aca0848fcd"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "M2",
+        "new": "if False:",
+        "old": "if current_bytes != prior_bytes and not required:",
+        "path": "implementations/python/mutation.py"
+      },
+      "outcome": "killed"
+    },
+    "M3": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_change_gate.ChangeGate.test_mutation_snapshot_precedes_index"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "310edf0ae1b1e36aa747a8109fb5eef9ee0c99c5edaf23650809ee1b19478278",
+        "dcf99766193f0973153b110aa59a71292dcd1ea1a57a9e6d981edf8ac1a9ecce"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "M3",
+        "new": "changes = subjects(base, root)\n        errors = violations(base, root, changes) if changes else []\n        errors.extend(mutation.violations(root, base))",
+        "old": "errors = mutation.violations(root, base)\n        changes = subjects(base, root)\n        if changes:\n            errors.extend(violations(base, root, changes))",
+        "path": "implementations/python/change_gate.py"
+      },
+      "outcome": "killed"
+    },
+    "N1": {
+      "actual": {
+        "outcome": "propagation",
+        "witness": {
+          "FR-01": "stale",
+          "FR-02": true,
+          "accepted": [
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "amount": "retain",
+          "balance": "recheck"
+        }
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "00b45ca758137fd8da1e779122ab5839e132372611de0e015e5721a23752af01",
+        "10b5a411b9d48b12e678496fff31a9dccc1dd54f5d1f6c48c50012cd1df2ea64"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N1",
+        "new": "\"tolerance@1\": 1",
+        "old": "\"tolerance@1\": 0",
+        "path": "examples/revalidation/metadata/semantic.json"
+      },
+      "outcome": "propagation"
+    },
+    "N2": {
+      "actual": {
+        "outcome": "formal",
+        "witness": {
+          "actual": false,
+          "credit": 99,
+          "debit": 100,
+          "expected": true
+        }
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "8650357a3b033d106e4232c0903ee5328774894a830577575d7b9cbff60f2fbe",
+        "bb85ab817129a028ff952b8039d84c498ca7923ea442cafe41dc88322213e2ea"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N2",
+        "new": "within the exclusive tolerance.",
+        "old": "within the inclusive tolerance.",
+        "path": "examples/revalidation/rules.md"
+      },
+      "outcome": "formal"
+    },
+    "N3": {
+      "actual": {
+        "outcome": "static",
+        "witness": "relations.implements: invalid signature"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
+        "30ab0337b6f646e8d1deba4269bbd8d35896ab5c4745b5ddf2dd61f0643b8bf2"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N3",
+        "new": "\"source\": \"UndefinedImplementation\",\n      \"target\": \"Artifact\",",
+        "old": "\"source\": \"Implementation\",\n      \"target\": \"Artifact\",",
+        "path": "ontology/semantic-index.json"
+      },
+      "outcome": "static"
+    },
+    "N4": {
+      "actual": {
+        "outcome": "static",
+        "witness": "flows[0]: unknown or unused component Ghost"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "3a11a04b2c88bac2b5c816762f9dfa0285bf7e9fa65f2fbdd42db47f625b55ec",
+        "072ff99ab19a182f7a4b628281ccc410afe5732f37c4e1710a2c7f2e3d59eba2"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N4",
+        "new": "[\"Gateway\",\"Ghost\",\"HTTPS POST\",\"ReversalRequest\"]",
+        "old": "[\"Gateway\",\"Ledger\",\"HTTPS POST\",\"ReversalRequest\"]",
+        "path": "examples/relevance/metadata/relevance.json"
+      },
+      "outcome": "static"
+    },
+    "N5": {
+      "actual": {
+        "outcome": "propagation",
+        "witness": [
+          "FM-01"
+        ]
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "9dc3f7e7d030b5b7a6ca0dda8f8c39e07ece3937e3499d535e7a8feaa4a312b7",
+        "e933dff27ff0ab7550d634cd35408db2e36f506aade2696622f315cd3277d831"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N5",
+        "new": "\"FM-01\":[]",
+        "old": "\"FM-01\":[\"FR-02\"]",
+        "path": "examples/relevance/metadata/dependencies/trace.json"
+      },
+      "outcome": "propagation"
+    },
+    "N6": {
+      "actual": {
+        "outcome": "static",
+        "witness": [
+          "FR-01",
+          "FR-02"
+        ]
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "3a11a04b2c88bac2b5c816762f9dfa0285bf7e9fa65f2fbdd42db47f625b55ec",
+        "7f9defe7b8837a376b8a836841ff69aac9e4fd5f80dfee0ee4300be4b52ee7f8"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N6",
+        "new": "\"FR-01\":\"FR-02\"",
+        "old": "\"FR-01\":null",
+        "path": "examples/relevance/metadata/relevance.json"
+      },
+      "outcome": "static"
+    },
+    "N7": {
+      "actual": {
+        "outcome": "propagation",
+        "witness": "frozen reversal fault survived"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "ec1b84b0712d17ec63cf9b532309cf102ddc5e43323c7723d07af680e79ef69f",
+        "6bd02ae310c7313ab1ec6f8b626e35fca868738c3fcc21d27de8e3f1a94ec191"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N7",
+        "new": "pass",
+        "old": "self.assertEqual(reverse(11), -11)",
+        "path": "examples/relevance/tests/python/test_billing.py"
+      },
+      "outcome": "propagation"
+    },
+    "N8": {
+      "actual": {
+        "outcome": "propagation",
+        "witness": {
+          "FR-01": "stale",
+          "FR-02": true,
+          "amount": "retain",
+          "balance": "recheck"
+        }
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "d8efa8077faa3fe163851ae21e48754d91c89b4c81b37281f851f5f4481de054",
+        "18514c8899abd2845a4751da9fb7155e2400b1b1885c0a5773747c57cc508cda"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "N8",
+        "new": "version = \"2\"\nsubjects = [\"FR-01\", \"AC-01\"]",
+        "old": "version = \"1\"\nsubjects = [\"FR-01\", \"AC-01\"]",
+        "path": "examples/revalidation/specmake.toml"
+      },
+      "outcome": "propagation"
+    },
+    "P1": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_revalidation.Revalidation.test_switch"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+        "ed5f45f40d34b3fd44266caa71f16754c02864280d317dfaf91a98785fd46f49"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "P1",
+        "new": "pass",
+        "old": "saved[name][\"active\"] = c[\"active\"]",
+        "path": "implementations/python/verification.py"
+      },
+      "outcome": "killed"
+    },
+    "P2": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_removed_edge"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
+        "29064c7cf25cb4c6382184d262fb9928216bd4a06c02cc7474e5bd8d7787b289"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "P2",
+        "new": "for eid in sorted(right.keys())",
+        "old": "for eid in sorted(left.keys() | right.keys())",
+        "path": "implementations/python/observations.py"
+      },
+      "outcome": "killed"
+    },
+    "P3": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_collection"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
+        "2e05125c49f95fdb09a84b0041e21754d7f3e3aaaf361e604be812ffc92fff4a"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "P3",
+        "new": "uncertain",
+        "old": "uncertain or any(q[\"output\"][\"state\"] != \"known\" for q in (a, b))",
+        "path": "implementations/python/observations.py"
+      },
+      "outcome": "killed"
+    },
+    "P4": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_incremental.Replay.test_diamond"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
+        "76967525a492a8ed31d444b6ea24cf92aeca9ea131a3d78bd31144b04fffd709"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "P4",
+        "new": "if False:",
+        "old": "if u not in pending:",
+        "path": "implementations/python/observations.py"
+      },
+      "outcome": "killed"
+    },
+    "P5": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_switch"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "b3240eaa18d8c8c0319721b67d4bacd8dffe85e8095ec1fff4a3404511353878",
+        "ca2d0cfdcbc47cdf1fa3d464742b9b65a3027ccc639e246ae143c7733de85c7d"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "P5",
+        "new": "condition[\"value\"] == expr[\"equals\"]",
+        "old": "observations.same(condition[\"value\"], expr[\"equals\"])",
+        "path": "implementations/python/reads.py"
+      },
+      "outcome": "killed"
+    },
+    "P6": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_retired_member"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "b3240eaa18d8c8c0319721b67d4bacd8dffe85e8095ec1fff4a3404511353878",
+        "3e636fb5267695ab7814f783b8a0b846dd40ebbb4fc0a3396620607f4ffacc96"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "P6",
+        "new": "and True",
+        "old": "and n.get(\"resolution\") != \"retired\"",
+        "path": "implementations/python/reads.py"
+      },
+      "outcome": "killed"
+    },
+    "P7": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_incomplete_absence"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "b3240eaa18d8c8c0319721b67d4bacd8dffe85e8095ec1fff4a3404511353878",
+        "6a5707edebf1971c661be31c088e45a37f0469f0516f609a451e1c2330d6adc8"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "P7",
+        "new": "and not node",
+        "old": "and not node and not graph[\"diagnostics\"]",
+        "path": "implementations/python/reads.py"
+      },
+      "outcome": "killed"
+    },
+    "R1": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_obsolete"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
+        "e727f321225be76e3255630a3d58f054fe45f1e48b94ac859c1f476f504cac4f"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "R1",
+        "new": "check(True,",
+        "old": "check(accept is None or accept == token,",
+        "path": "implementations/python/controlled.py"
+      },
+      "outcome": "killed"
+    },
+    "R2": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_workspace_addition"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
+        "a7d22395f52be429b669a08d21ea9808a633f97fff27199b7b7bde668b2a6394"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "R2",
+        "new": "True",
+        "old": "snapshot(root) == base",
+        "path": "implementations/python/controlled.py"
+      },
+      "outcome": "killed"
+    },
+    "R3": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_unnecessary"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
+        "4018e31fe7f7f16769bfa6f16e4b0b157dda26a58b09ca5544450bb8c17bdd36"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "R3",
+        "new": "True",
+        "old": "any(initial[k] == states[k] == \"failed\" for k in required)",
+        "path": "implementations/python/controlled.py"
+      },
+      "outcome": "killed"
+    },
+    "R4": {
+      "actual": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_candidate_edit"
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
+        "9c500dc881e1c93e45031b1b2e479b61647f0bb3b83732e425bdc910c78c8243"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "R4",
+        "new": "and True",
+        "old": "and proposal(root, folder, inputs[\"outputs\"])[0] == patch",
+        "path": "implementations/python/controlled.py"
+      },
+      "outcome": "killed"
+    },
+    "R5": {
+      "actual": {
+        "outcome": "killed",
+        "witness": [
+          "test_controlled.Controlled.test_staged_writes (stage='before')",
+          "test_controlled.Controlled.test_staged_writes (stage='omit-0')",
+          "test_controlled.Controlled.test_staged_writes (stage='omit-1')",
+          "test_controlled.Controlled.test_staged_writes (stage='after')"
+        ]
+      },
+      "control": {
+        "outcome": "pass"
+      },
+      "diagnostic": "",
+      "digests": [
+        "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
+        "cf20698487116c7173c6fb1a53aa5e173435d11949571c99e5794dce5ee309c1"
+      ],
+      "matched": true,
+      "mutation": {
+        "id": "R5",
+        "new": "check(True,",
+        "old": "check(expected == observed,",
+        "path": "implementations/python/controlled.py"
+      },
+      "outcome": "killed"
+    }
+  },
+  "seconds": 35.123,
+  "summary": {
+    "counts": {
+      "formal": 1,
+      "killed": 22,
+      "propagation": 4,
+      "static": 3
+    },
+    "dynamic_score": 1.0,
+    "kinds": {
+      "architecture": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      },
+      "configuration": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      },
+      "formal specification": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      },
+      "implementation": {
+        "executed": 22,
+        "matched": 22,
+        "required": 22
+      },
+      "ontology": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      },
+      "relevance": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      },
+      "requirement": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      },
+      "test": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      },
+      "traceability": {
+        "executed": 1,
+        "matched": 1,
+        "required": 1
+      }
+    },
+    "passed": true,
+    "uncovered": []
+  },
+  "version": 1
+}

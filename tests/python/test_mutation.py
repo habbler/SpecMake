@@ -93,6 +93,17 @@ print(json.dumps({'outcome':'killed','witness':failures} if failures else {'outc
         self.assertEqual((self.root / "examples.json").read_text(), "[16,20]")
         git("add", mutation.RECEIPT)
         self.assertEqual(mutation.hook_activation.run(self.root), 0)
+        git("commit", "-qm", "accepted")
+        receipt = self.root / mutation.RECEIPT
+        original = receipt.read_bytes()
+        self.assertEqual(mutation.run(self.root, None, False), 0)
+        self.assertEqual(receipt.read_bytes(), original)
+        receipt.write_text("{}")
+        git("add", mutation.RECEIPT)
+        self.assertEqual(mutation.run(self.root, None, False), 0)
+        self.assertTrue(json.loads(receipt.read_text())["summary"]["passed"])
+        git("add", mutation.RECEIPT)
+        self.assertEqual(mutation.hook_activation.run(self.root), 0)
         (self.root / "examples.json").write_text("[17,20]")
         git("add", "examples.json")
         with self.assertRaisesRegex(ValueError, "stale"):
@@ -110,3 +121,68 @@ print(json.dumps({'outcome':'killed','witness':failures} if failures else {'outc
         result = mutation.campaign(self.root, self.data, ["boundary"], [])
         self.assertEqual(result["summary"]["counts"], {"killed": 1})
         self.assertTrue(result["summary"]["passed"])
+
+    def test_missing_policy(self):
+        config = self.root / "specmake.toml"
+        config.write_text(config.read_text().split("[mutation]", 1)[0])
+        self.assertIn("missing project policy", "\n".join(mutation.violations(self.root, None)))
+        # A requirement-only change must be gated, even when no code is touched.
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "base"
+            shutil.copytree(self.root, base)
+            self.assertEqual(mutation.violations(self.root, base), [])
+            (self.root / "rule.txt").write_text("age >= 18\nupdated requirement\n")
+            self.assertIn("missing project policy", "\n".join(mutation.violations(self.root, base)))
+
+    def test_policy_removal_and_retirement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "base"
+            shutil.copytree(self.root, base)
+            config = self.root / "specmake.toml"
+            original = config.read_text()
+            config.write_text(original.split("[mutation]", 1)[0])
+            self.assertIn("existing policy removed", mutation.violations(self.root, base)[0])
+            config.write_text(original)
+            self.data["cases"]["replacement"] = self.data["cases"].pop("boundary")
+            (self.root / "policy.json").write_text(json.dumps(self.data))
+            self.assertIn("removed without reviewed rationale", mutation.violations(self.root, base)[0])
+            self.data["retirements"] = {"boundary": "Replaced by the independently reviewed replacement case"}
+            (self.root / "policy.json").write_text(json.dumps(self.data))
+            self.assertIn("missing evidence", mutation.violations(self.root, base)[0])
+
+    def test_receipt_adequacy(self):
+        (self.root / "examples.json").write_text("[16,18,20]")
+        result = mutation.campaign(self.root, self.data, ["boundary"], [])
+        path = self.root / mutation.RECEIPT
+        path.write_text(json.dumps(result))
+        self.assertEqual(mutation.violations(self.root, None), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "base"
+            shutil.copytree(self.root, base)
+            path.unlink()
+            self.assertIn("missing evidence", "\n".join(mutation.violations(self.root, base)))
+            weaker = {**result, "required": [], "results": {}}
+            path.write_text(json.dumps(weaker))
+            self.assertIn("incomplete evidence", mutation.violations(self.root, base)[0])
+            path.write_text(json.dumps(result))
+            self.assertEqual(mutation.violations(self.root, base), [])
+        result["summary"]["passed"] = False
+        path.write_text(json.dumps(result))
+        self.assertIn("failing campaign summary", mutation.violations(self.root, None)[0])
+        result["summary"]["passed"] = True
+        result["results"] = {}
+        path.write_text(json.dumps(result))
+        self.assertIn("incomplete evidence", mutation.violations(self.root, None)[0])
+
+    def test_requirements_only_staged(self):
+        (self.root / "examples.json").write_text("[16,18,20]")
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "base"
+            shutil.copytree(self.root, base)
+            rule = self.root / "rule.txt"
+            rule.write_text(rule.read_text() + "\nNew requirement note\n")
+            self.assertIn("missing evidence", mutation.violations(self.root, base)[0])
+            result = mutation.campaign(self.root, self.data, ["boundary"], [])
+            self.assertTrue(result["summary"]["passed"])
+            (self.root / mutation.RECEIPT).write_text(json.dumps(result))
+            self.assertEqual(mutation.violations(self.root, base), [])

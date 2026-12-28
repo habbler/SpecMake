@@ -773,5 +773,10 @@
     "fingerprint": "3079336dfd813a207c883a467860d82bac9823937c4f86d7e6260ec1c89bc043",
     "reason": "A first translation has no earlier implementation to preserve.",
     "state": "intentional"
+  },
+  "FR-57:verifies:Compiler": {
+    "fingerprint": "bfb6ca0d23b423a2f87fe681375356ee76fd0dd058a3c7f453301323cdd21cc6",
+    "reason": "The incremental identity integration test exercises the existing Compiler classification gate and also obtains mutation evidence for the staged candidate. The mutation campaign selects by policy path coverage within Runner and Admission; the Compiler does not implement that selection.",
+    "state": "intentional"
   }
 }

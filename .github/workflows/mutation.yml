@@ -1,0 +1,26 @@
+name: Project mutation evidence
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 2 * * *"
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Evaluate all required mutation cases
+        run: python3 implementations/python/specmake.py mutation run --base HEAD --full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutation-evidence
+          path: metadata/provenance/mutation.json

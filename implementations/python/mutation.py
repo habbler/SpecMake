@@ -8,15 +8,17 @@ import platform
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from typing import Any
 
 if __package__:
-    from . import project, hook_activation, revisions
+    from . import project, hook_activation, records, revisions
 else:
     import project
     import hook_activation
+    import records
     import revisions
 
 RECEIPT = "metadata/provenance/mutation.json"
@@ -29,8 +31,8 @@ def policy(root: Path) -> dict[str, Any] | None:
         return None
     if not isinstance(options, dict) or set(options) != {"policy"}:
         raise ValueError("mutation: specify a project policy file")
-    data = json.loads(project.local(root, options["policy"]).read_text("utf8"))
-    if not isinstance(data, dict) or data.get("version") != 1:
+    data = records.load(project.local(root, options["policy"]))
+    if type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("mutation: expected policy version 1")
     if type(data.get("timeout")) is not int or data["timeout"] <= 0:
         raise ValueError("mutation: positive timeout required")
@@ -41,7 +43,7 @@ def policy(root: Path) -> dict[str, Any] | None:
     if not isinstance(cases, dict) or not cases:
         raise ValueError("mutation: independently required cases missing")
     for key, case in cases.items():
-        if not isinstance(case, dict) or not all(isinstance(case.get(k), str) and case[k].strip()
+        if not key.strip() or not isinstance(case, dict) or not all(isinstance(case.get(k), str) and case[k].strip()
                 for k in ("subject", "kind", "target", "operator", "path")):
             raise ValueError(f"mutation: invalid case {key}")
         project.local(root, case["path"])
@@ -51,6 +53,8 @@ def policy(root: Path) -> dict[str, Any] | None:
             observation = case.get(field)
             if not isinstance(observation, dict) or not isinstance(observation.get("outcome"), str):
                 raise ValueError(f"mutation: missing {field} observation for {key}")
+        if case["control"]["outcome"] != "pass":
+            raise ValueError(f"mutation: case {key} needs a passing control")
         if case["expected"]["outcome"] not in OUTCOMES - {"survived"}:
             raise ValueError(f"mutation: invalid expected outcome for {key}")
         if case["expected"]["outcome"] == "equivalent" and not case.get("rationale"):
@@ -60,25 +64,27 @@ def policy(root: Path) -> dict[str, Any] | None:
             raise ValueError(f"mutation: missing coverage selectors for {key}")
         command(case.get("check"), root, root)
     command(data.get("mutator"), root, root)
-    exclusions = data.get("exclusions", {})
-    if not isinstance(exclusions, dict) or not all(isinstance(k, str) and k and isinstance(v, str) and v.strip()
-                                                  for k, v in exclusions.items()):
-        raise ValueError("mutation: exclusions require path patterns and rationale")
+    for field in ("exclusions", "retirements"):
+        reasons = data.get(field, {})
+        if not isinstance(reasons, dict) or not all(isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip()
+                                                    for k, v in reasons.items()):
+            raise ValueError(f"mutation: {field} require identities and rationale")
+    if set(data.get("retirements", {})) & set(cases):
+        raise ValueError("mutation: retired case is still required")
     return data
 
 
 def command(value: object, controller: Path, tree: Path) -> list[str]:
     if not isinstance(value, list) or not value or not all(isinstance(s, str) and s for s in value):
         raise ValueError("mutation: expected nonempty command array")
-    return [s.replace("{controller}", str(controller)).replace("{tree}", str(tree)) for s in value]
+    return [s.replace("{python}", sys.executable).replace("{controller}", str(controller)).replace("{tree}", str(tree))
+            for s in value]
 
 
 def inputs(root: Path) -> dict[str, str]:
     result = {}
     for file in sorted(root.rglob("*")):
         relative = file.relative_to(root)
-        if any(part in (".git", ".build", "__pycache__") for part in relative.parts):
-            continue
         if relative.as_posix() == RECEIPT:
             continue
         if file.is_symlink():
@@ -109,7 +115,7 @@ def invoke(argv: list[str], cwd: Path, request: object, timeout: int) -> tuple[o
                                 capture_output=True, timeout=timeout, check=False)
         if result.returncode:
             return None, f"runner error ({result.returncode})"
-        return json.loads(result.stdout), ""
+        return records.parse("mutation response", result.stdout), ""
     except subprocess.TimeoutExpired:
         return None, "timeout"
     except (OSError, ValueError) as exc:
@@ -213,31 +219,65 @@ def campaign(root: Path, data: dict[str, Any], required: list[str], uncovered: l
             "summary": summarize(data, required, results, uncovered), "seconds": round(time.monotonic() - start, 3)}
 
 
+def admission_scope(data: dict[str, Any] | None, old: dict[str, Any] | None,
+                    before: dict[str, str], after: dict[str, str]) -> tuple[list[str], list[str]]:
+    """Require a policy for changed inputs and a full campaign for policy revisions."""
+    if data is None:
+        if old is not None:
+            return [], ["mutation: existing policy removed"]
+        if before != after:
+            return [], ["mutation: missing project policy for changed inputs"]
+        return [], []
+    if old is not None:
+        removed = set(old["cases"]) - set(data["cases"]) - set(data.get("retirements", {}))
+        if removed:
+            return [], [f"mutation: required case {key} removed without reviewed rationale" for key in sorted(removed)]
+    required, uncovered = selected(data, before, after)
+    if old != data:
+        required = sorted(data["cases"])
+    return required, [f"mutation: no required case or reviewed exclusion for {path}" for path in uncovered]
+
+
 def violations(root: Path, base: Path | None) -> list[str]:
     data = policy(root)
     old = policy(base) if base is not None and (base / "specmake.toml").is_file() else None
-    if data is None:
-        return ["mutation: existing policy removed"] if old is not None else []
     after = inputs(root)
     before = inputs(base) if base is not None else {}
-    required, uncovered = selected(data, before, after)
-    if uncovered:
-        return [f"mutation: no required case or reviewed exclusion for {path}" for path in uncovered]
-    if old != data:
-        required = sorted(data["cases"])
-    if not required:
-        return []
+    required, errors = admission_scope(data, old, before, after)
+    if errors:
+        return errors
     path = root / RECEIPT
-    if not path.is_file():
+    prior_path = base / RECEIPT if base is not None else None
+    prior_bytes = prior_path.read_bytes() if prior_path is not None and prior_path.is_file() else None
+    current_bytes = path.read_bytes() if path.is_file() else None
+    if current_bytes != prior_bytes and not required:
+        if data is None:
+            return ["mutation: missing project policy for evidence change"]
+        if prior_bytes is None:
+            required = sorted(data["cases"])
+        else:
+            prior = records.parse(RECEIPT, prior_bytes).get("required")
+            if not isinstance(prior, list) or not all(isinstance(k, str) for k in prior):
+                return ["mutation: malformed prior evidence"]
+            required = sorted(set(prior) & data["cases"].keys()) or sorted(data["cases"])
+    if not required or data is None:
+        return []
+    if current_bytes is None:
         return ["mutation: missing evidence; run specmake mutation run"]
-    receipt = json.loads(path.read_text("utf8"))
-    if not isinstance(receipt, dict) or receipt.get("version") != 1 or receipt.get("inputs") != after or not set(required) <= set(receipt.get("required", [])):
+    receipt = records.parse(path, current_bytes)
+    recorded = receipt.get("required")
+    results = receipt.get("results")
+    if (type(receipt.get("version")) is not int or receipt["version"] != 1 or receipt.get("inputs") != after
+            or not isinstance(recorded, list) or not all(isinstance(k, str) for k in recorded)
+            or len(recorded) != len(set(recorded)) or not set(required) <= set(recorded)
+            or not set(recorded) <= set(data["cases"]) or not isinstance(results, dict)
+            or set(results) != set(recorded)):
         return ["mutation: stale or incomplete evidence"]
-    results = receipt.get("results", {})
-    for key in required:
-        result = results.get(key, {})
+    fingerprints = set()
+    for key in recorded:
+        result = results[key]
         case = data["cases"][key]
-        if (result.get("matched") is not True or result.get("control") != case["control"]
+        if (not isinstance(result, dict) or result.get("matched") is not True or result.get("control") != case["control"]
                 or result.get("actual") != case["expected"] or result.get("outcome") != case["expected"]["outcome"]):
             return [f"mutation: required case {key} did not match ({case['subject']})"]
         expected = {"id": key, "path": case["path"], "old": case["old"], "new": case["new"]}
@@ -246,8 +286,13 @@ def violations(root: Path, base: Path | None) -> list[str]:
         source = project.local(root, case["path"]).read_bytes()
         old_bytes, new_bytes = case["old"].encode(), case["new"].encode()
         digests = [hashlib.sha256(source).hexdigest(), hashlib.sha256(source.replace(old_bytes, new_bytes, 1)).hexdigest()]
-        if source.count(old_bytes) != 1 or result.get("digests") != digests:
-            return [f"mutation: required mutation {key} has invalid artifact digests"]
+        fingerprint = (case["path"], *digests)
+        if source.count(old_bytes) != 1 or result.get("digests") != digests or fingerprint in fingerprints:
+            return [f"mutation: required mutation {key} has invalid or duplicate artifact digests"]
+        fingerprints.add(fingerprint)
+    summary = summarize(data, recorded, results, [])
+    if receipt.get("summary") != summary or not summary["passed"]:
+        return ["mutation: inconsistent or failing campaign summary"]
     return []
 
 
@@ -267,11 +312,21 @@ def run(root: Path, base: str | None, full: bool) -> int:
                                            cwd=root, stdout=subprocess.DEVNULL).returncode == 0:
             base = "HEAD"
         with revisions.tree(root, base) as (previous, _):
-            required, uncovered = selected(data, inputs(previous) if base else {}, inputs(snapshot))
-            full = full or base is None or policy(previous) != data
+            old = policy(previous) if base and (previous / "specmake.toml").is_file() else None
+            required, errors = admission_scope(data, old, inputs(previous) if base else {}, inputs(snapshot))
+            if errors:
+                raise ValueError("\n".join(errors))
+            prior_receipt = previous / RECEIPT if base else None
+            current_receipt = snapshot / RECEIPT
+            prior_bytes = prior_receipt.read_bytes() if prior_receipt is not None and prior_receipt.is_file() else None
+            current_bytes = current_receipt.read_bytes() if current_receipt.is_file() else None
+            full = full or (not required and prior_bytes != current_bytes)
         if full:
             required = sorted(data["cases"])
-        receipt = campaign(snapshot, data, required, uncovered)
+        if not required:
+            print("mutation: no applicable staged changes; existing evidence retained")
+            return 0
+        receipt = campaign(snapshot, data, required, [])
         if hook_activation.git(root, "write-tree") != tree:
             raise ValueError("mutation: index changed during campaign")
         path = project.local(root, RECEIPT)

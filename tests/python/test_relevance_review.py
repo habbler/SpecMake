@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from implementations.python import relevance, relevance_gate, relevance_review as review, specmake
+from tests.python.mutation_fixture import install
 
 ROOT = specmake.ROOT
 CLI = [sys.executable, str(ROOT / "implementations/python/specmake.py")]
@@ -145,6 +146,7 @@ class Review(unittest.TestCase):
         config = self.root / "specmake.toml"
         with config.open("a") as file:
             file.write('\n[relevance]\nmode="incremental"\nreview=true\n')
+        install(self.root)
         base = self.init()
         self.command(*CLI, "hooks", "run")
         rows = self.rows()
@@ -170,6 +172,9 @@ class Review(unittest.TestCase):
             self.decisions.write_text(json.dumps({key:dict(state=state, reason="Separate ledger review.",
                                                            fingerprint=fingerprint)}))
             self.git("add", ".")
+            if ok:
+                self.command(*CLI, "mutation", "run", "--base", base)
+                self.git("add", "metadata/provenance/mutation.json")
             self.command(*CLI, "hooks", "run", "--base", base, ok=ok)
         self.assertTrue(relevance_gate.violations(self.root, specmake.index, None))
         # Isolate complete review from missing legacy coverage.
