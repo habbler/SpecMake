@@ -1,6 +1,6 @@
 {
   "FR-04": {
-    "inputs": "412546506436a01d47b26ccc21eac7bd6ec612c21c213218deffd24a5881d028",
+    "inputs": "b29babfe4be0042222f577a6d1ce5e7e2324c6f593ea4ff947f9d840762b037f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "82a7e0f05ec82a5da4a65cb2dcc43fc1ae0c5f2e6a5c83bb2c88af1b19956aef",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -153,7 +153,7 @@
       "test:tests/python/test_projects.py": "b25f4b0a7653488694bc4f112349cc90e50d2635642096491fe7394a93adb5ee",
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -224,7 +224,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -252,10 +252,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-03 test_controlled.Controlled.test_obsolete passed on baseline and candidate. The mutation CLI dispatch is separate from repair preview and the stale-token rejection, with the original repair assertions intact."
+    "reason": "AC-03 test_controlled.Controlled.test_obsolete passed again after the mutation threshold type-narrowing correction. Eleven representative JSON values retain identical classifications; strict typing and bindings pass. Repair token behavior and prior review rationale remain supported."
   },
   "FR-05": {
-    "inputs": "6543e2189293d5a86a5deee32673251d3dfdc748d4df6e4c3f8a1edcc455f8f9",
+    "inputs": "cc22879a0bf0bea66ccd2c4e4d0578e1b32d76f42694978a470387f65476cc7b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6708444b17dd29d03753e41180eb67e4e0f2bb5c8414250d42f93abc0f87e064",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -403,7 +403,7 @@
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -474,7 +474,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -502,10 +502,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-04 test_controlled.Controlled.test_owners passed on both revisions. The added handbook usage section covers mutation campaigns and does not change competing-output ownership or removal; the owner fixture remains intact."
+    "reason": "AC-04 test_controlled.Controlled.test_owners passed after the type correction and the bindings validator remains passing. The one-line mutation score type guard retains JSON classifications and does not change competing-output ownership."
   },
   "FR-06": {
-    "inputs": "90cb5ac77e84aab2542e2cd11db89e4d7e0a71ea0ee8379d9ede8a111d2c3b3f",
+    "inputs": "ff55ec923a5f8c0b49246c22fd60402880dd0f9ff4e48d64cfe6eaa232b8d7f1",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "724247b8ceefc1434646ea0e536e66ecd403248d8e43d1af68e11747c9da284a",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -744,7 +744,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -815,7 +815,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -843,10 +843,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-25 test_comparison.Comparison.test_shared_error passed on both revisions. Mutation dispatch adds its own evaluator without altering the independent comparison oracle or allowing two erroneous targets to establish agreement."
+    "reason": "AC-25 test_comparison.Comparison.test_shared_error passed again. The only changed validator input is a behavior-preserving mutation score type guard, confirmed on representative JSON values; independent comparison and both core validators still pass."
   },
   "FR-07": {
-    "inputs": "b8a73401af30d590ed9d1a67ce885b918ac00a27e8908d13374b776d4e924116",
+    "inputs": "ba88f54164a26d739404891320b78b6ce99ec549fdeb473c39e87e4fa0761c32",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "093ca8472e1341cc2e8af938b543a711423761253ebf8cd7db600082c220d5d9",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -1140,7 +1140,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1211,7 +1211,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -1239,7 +1239,7 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover passed after refreshing the generated handbook and mappings; the same prior recovery test checks cold and rebuilt reports. Mutation staging uses existing revision materialization without changing index recovery."
+    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover passed after refreshing reports for the mutation score type guard. The original clean/rebuilt index comparison is unchanged and the updated bindings validator passed."
   },
   "FR-09": {
     "inputs": "0e801bb488b1d445983c2acc9c4714347817d05d7a3604b1134a5fd87a0b7a67",
@@ -1538,7 +1538,7 @@
     "reason": "AC-07 test_projects.Projects.test_polyglot_and_custom_format_discovery passed. The added optional project mutation configuration uses the existing project path resolver; source suffix discovery, custom-format exclusions and traversal rejection remain covered by the original fixture."
   },
   "FR-10": {
-    "inputs": "afbb2afa47cd33565e81f3ab56658ee355d1f4f0fcddba265fb5801726ae80f3",
+    "inputs": "f3378cb93b7b83e38fefb0bdee4b44c38447efe7c8bf40535c110b147afdf1b0",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "3ad28a37dc9e6145d6b8dd9d24a4bd0e70c56190a878ef7dab13fead7577a63e",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -1729,7 +1729,7 @@
       "test:tests/python/test_queries.py": "dce9fecb75d5570b9e4c44d57d4654e410c8e38dc9f49ce6c32e64be51e99406",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1800,7 +1800,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -1828,7 +1828,7 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-08 test_obligations.Obligations.test_publish_once passed on baseline and candidate. New OBL-50 binds existing issue 32 offline, remains open without a resolution receipt, and retains the existing publisher deduplication and separate closure controls."
+    "reason": "AC-08 test_obligations.Obligations.test_publish_once passed on both versions after the score guard type correction; the bindings and core validators pass and the offline issue binding and closure predicates are unchanged."
   },
   "FR-11": {
     "inputs": "7b848d9c3126ca1ba48007940a2c674b16fad67e15283e2d4b1103d405978a4c",
@@ -2030,7 +2030,7 @@
     "reason": "AC-09 test_development.Development.test_views passed with the original status and blocker expectations. Rebuilt reports expose FR-57 as in progress and OBL-50 as open; campaign execution is explicit and report projection remains offline."
   },
   "FR-12": {
-    "inputs": "773a17de4a3a69e9a8d5215808fd55c803259614d54d7e842b8357ef1f6a2250",
+    "inputs": "2a4bdd7c95c2881cadbd49af52aa237dc31c9f8707420f06ae6e24e29bfc1933",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "acd8498014648a8d0114cbd7b6ce1e3432327ba80e6d98ddd7e617e4c90de3de",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -2164,7 +2164,7 @@
       "implementation:implementations/python/handbook.py": "e13e7df692203d4d1aeb1f381409e521012459ed8702ca7087699ad376672452",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -2315,7 +2315,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2386,7 +2386,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -2414,10 +2414,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-10 test_development.ScopedReview.test_polyglot_validator_backed_scoped_reviews passed with its original selective invalidation assertions. The new mutation receipt is separate from semantic claim validator assessment and does not modify existing dependency digests or acceptance decisions."
+    "reason": "AC-10 test_development.ScopedReview.test_polyglot_validator_backed_scoped_reviews passed again. Mutation score type narrowing preserves the same eleven JSON classifications and strict types pass; existing selective claim invalidation and review independence remain supported."
   },
   "FR-13": {
-    "inputs": "966aa98238e43eda0ab079455a729280c2e44fb67b18b9b9bc98884023953b66",
+    "inputs": "e359c872860f966c0fb7c3a87ce08652f7ac185510b4b8df7d6f3079fb4b5a92",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "7f755489acbde38df6689e26d5a13a07b129e542790f5a8bc3b9e795c8fcf570",
       "binding:metadata/semantic.json#implementations/python/handbook.py": "c13ecd11b69493167d1d5d7ad35acfbadd1e48ff008333169f82e015eb0209f2",
@@ -2549,7 +2549,7 @@
       "shared:tools/record_checks.py": "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_adoption.py": "41dacbe64e46150580119b8bddf01c2a03ecf9bb7cfa1236dd0e9e30cacef156",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2620,7 +2620,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -2648,7 +2648,7 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-11 test_adoption.Adoption.test_protected passed with unchanged protection assertions. Only the added handbook guide changes its shared template input; mutation artifacts are evaluated in isolated snapshots with the existing ownership behavior preserved."
+    "reason": "AC-11 test_adoption.Adoption.test_protected passed again with the same protection assertions. The mutation score guard changes type narrowing only and bindings passes on the corrected shared engine input."
   },
   "FR-14": {
     "inputs": "c43f4922bea3366499edec673490bade6b629b879a3fbf40cbb67e9350779ad4",
@@ -3317,7 +3317,7 @@
     "reason": "AC-14 test_semantic.Graph.test_roundtrip passed. Added FR-57 trace, implementation and verification edges use the existing accepted relation schema and preserve legacy pair round-trip behavior and distinct typed links."
   },
   "FR-17": {
-    "inputs": "96a26b7fc3b5a493f4ccc69447881d8138e0a1813087a56843a3d0c169401291",
+    "inputs": "edd0972a761415f4c4d931747cf510261db3a6458ce4cedd5366a9be91dd52a4",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "b1ca509db34fea10e9762bb40f5dd78e99b6c74ba82cfcaead2fb9c64d463cc9",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -3462,7 +3462,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -3533,7 +3533,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -3561,7 +3561,7 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-15 test_semantic.Graph.test_external passed. New mutation and test declarations bind exact existing source locations; the separate literal substitution protocol does not alter graph anchor relocation or ambiguity rejection."
+    "reason": "AC-15 test_semantic.Graph.test_external passed again. The corrected numeric type guard neither changes external region selection nor the exact substitution adapter; static declaration bindings and the bindings validator pass."
   },
   "FR-18": {
     "inputs": "03c64eca5687cda9d79aba3fff44b85b5386e8b89601855763e097f88b27d941",
@@ -3793,7 +3793,7 @@
     "reason": "AC-16 test_semantic.Graph.test_queries passed on the same independent scoped traversal fixtures. The new mutation CLI branch adds no graph-query path or reinterpretation of missing facts, and FR-57 uses ordinary indexed prerequisite edges."
   },
   "FR-19": {
-    "inputs": "08078ea37180ba54e15acc2bd7874da46567859e00eb53d94bbe665445307fc2",
+    "inputs": "872690c7596a1462239f90fe9f19330460869296cfbf922cc1e7db1245be28f4",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "51dc1d0b931fef0a9253d1f5c44268b54bc101aef9eec1d74982df428b3210a0",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -4043,7 +4043,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4114,7 +4114,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -4142,10 +4142,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-17 test_queries.Queries.test_switch passed. The same branch-switch and retired-member witnesses remain independent of the mutation campaign inputs; property-read selection has no changed implementation or assertions."
+    "reason": "AC-17 test_queries.Queries.test_switch passed again with its independent active-read assertions and both validators are current. The numeric configuration type correction does not alter property-read branch selection."
   },
   "FR-20": {
-    "inputs": "530b9cc73999635e76d31953e55e34008640e700d69d879520158cca96a50bee",
+    "inputs": "1c6fb5bf3d54eeb7db727a17be6140bfaa68ced107924f4e2e32fed467af026c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "90ca9c54cbf5e4f2ad492d79f15a6889b6e2f05a4d54eddd0a6c463a9e6f75fd",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -4398,7 +4398,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4469,7 +4469,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -4497,7 +4497,7 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-18 test_incremental.Replay.test_diamond passed on both revisions. Mutation snapshots use existing Git materialization and leave the incremental index algorithms unchanged; cold and warm diamond observations still agree."
+    "reason": "AC-18 test_incremental.Replay.test_diamond passed after the type guard correction. Cold and warm independent observations still agree; the only changed validator input is the JSON score classification predicate with equivalent outcomes."
   },
   "FR-21": {
     "inputs": "b20041c8c10454f69eeaf5b0ff31252b7dab5061f581159b294f3dacdb8d4d9c",
@@ -4736,7 +4736,7 @@
     "reason": "AC-19 test_python_provider.PythonProvider.test_canonical_ast_across_versions passed. The added runner is included in the existing static function inventory; no changes to AST extraction or cross-version canonicalization were made and the function audit found zero binding errors."
   },
   "FR-23": {
-    "inputs": "e473614f5294d3bf03bf1a018b74c0264dfaf1e61e9bbe61b7fd19309cf4deed",
+    "inputs": "b03a93d17d1f940160c5fa420e4585f0483a65359c354873b11e856fd328d5fe",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "88d1c8d9aeb18b1f9ba2698f94519f4a3f962914cc77990bd9b99da823daf6fb",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4931,7 +4931,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5002,7 +5002,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -5030,10 +5030,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-21 test_revalidation.Revalidation.test_runtime_non_python_target passed. The added mutation campaign stores independent evidence and never refreshes normal validator receipts; the existing non-Python runtime independence and cutoff checks pass with original assertions."
+    "reason": "AC-21 test_revalidation.Revalidation.test_runtime_non_python_target passed on both versions. The corrected mutation score type guard retains equivalent JSON acceptance and does not change the runtime claims or cutoff calculation; current bindings/core evidence passes."
   },
   "FR-24": {
-    "inputs": "a3eed44ae80aef5bb9aac23ed98bc5fef57b14f8313b928abb8d6c8cb4be9800",
+    "inputs": "c9bce111f1ff6c7b0cb8d197c25d607c37876a11d9b3cac88e6eb0c676031b14",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "42664c01c1f3fc5107de6a75255528804be125f4a038effc1e91fdf4f419a38a",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -5243,7 +5243,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5314,7 +5314,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -5342,7 +5342,7 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-22 test_controlled.Controlled.test_obsolete passed with the prior preview-token rejection. The new mutation runner has a separate staged command and receipt and leaves controlled repair validation and protected-file checks unchanged."
+    "reason": "AC-22 test_controlled.Controlled.test_staged_writes passed after the type-only correction. The frozen catalogue replay additionally killed R1 to R5 using independent checks; R5 matched all four stage witnesses. Current core and bindings evidence pass."
   },
   "FR-25": {
     "inputs": "8bf59cdc593473040e8c18acdd1742efc992a78e14e9fdb700d3448b82dedb31",
@@ -5650,7 +5650,7 @@
     "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses passed without changes to its read-only witness and no-write assertions. The new executable command requires explicit invocation and is outside ordinary graph brief and exploration dispatch."
   },
   "FR-26": {
-    "inputs": "b2fcb7126f8479845195b8af21cb04a9591530d6030d73414a39f67e47a7413d",
+    "inputs": "0936231bb6e46c3ce5963b15932227d6114193c0fad4df9f152eee3aadb474c5",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "ac5000c2d9f1817f4e45255e5b001483bebe32e051a1e404746d09ec4c810eb8",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -5901,7 +5901,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "f331ba0776287bbde59cdac1f53dcb366bedf96deaafac54cad6d53b1792b6b7",
+      "validator:bindings": "8f15fa0d9191aaf8b15df9b6f8aa43c74aa50e93bf539846314f80a22bd78568",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5972,7 +5972,7 @@
       "validator:bindings:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:bindings:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:bindings:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:bindings:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:bindings:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:bindings:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:bindings:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:bindings:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -5999,7 +5999,7 @@
       "validator:bindings:metadata/semantic.json": "487c2571bebd6a5a7978971e9ef7b40c5a0508ce6eaabacb2827ea13a6f21195",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "validator:core": "b671c3a7838836ca6a02d92ae3a0e8e4f4554904b41ef8c0116f8291a2985f70",
+      "validator:core": "5d5b7292b6b8efb13f8768e94bd67ce8e0ebd4073c5c4b31c59debf8c036f61b",
       "validator:core:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:core:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:core:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -6070,7 +6070,7 @@
       "validator:core:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "validator:core:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "validator:core:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "validator:core:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "validator:core:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "validator:core:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "validator:core:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "validator:core:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -6099,7 +6099,7 @@
       "validator:core:tools/core_adapter.py": "3a3c487eac41c410234f4955f30361ddfe4edbb07599d904c66f142a7ff98c73",
       "validator:core:tools/core_contract.py": "63c1345a00bf22eda7efd1a271ca1bb5abdd73baa0afbea59c38b57045d40d19"
     },
-    "reason": "AC-26 test_selfhost.SelfHosting.test_drill passed with the original stale-review witness, protected edits and empty second plan. The new mutation and admission functions have direct FR-57 links and five independent mapped tests; both core and bindings validators pass and the 314-function audit reports zero errors."
+    "reason": "AC-26 test_selfhost.SelfHosting.test_drill passed again, preserving the original stale-review witness and empty second plan. The mutation score guard is now narrowed for strict types on Python 3.10 and 3.12; core and bindings and all 246 tests pass."
   },
   "FR-30": {
     "inputs": "baed9490214f941e9270e5ae26c781eeb7c9dde95e18f665ea157afb5431cdf1",
@@ -6370,7 +6370,7 @@
     "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings passed. Six explicit FR-57 contexts retain their component/process pairings, the brief was regenerated after binding changes, and the original selection and diagram invariants still pass."
   },
   "FR-31": {
-    "inputs": "a64ce65da14652d9451f44ac5fd7367f344254ccbf866f928a96dcbe21daf6b0",
+    "inputs": "ddc8f9bd9fb7c84a12b8d5e939eeb7bc08d31120b1f74e320bf7d3206bcf85c9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "519c3a311199f99a71250ceec7ca1158d3a852d2206615d1df919f467981b647",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6515,7 +6515,7 @@
       "implementation:implementations/python/handbook.py": "e13e7df692203d4d1aeb1f381409e521012459ed8702ca7087699ad376672452",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -6667,7 +6667,7 @@
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-32 test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner passed. The new mutation runner has its own explicit command, preserving the existing static focused preview and custom test runner behavior; the refreshed change preview correctly requests full discovery for unlinked coverage."
+    "reason": "AC-32 test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner passed again. The only modified Runner code is the equivalent mutation policy score guard; static listing, custom command execution and focused receipts are unchanged, and strict types pass."
   },
   "FR-32": {
     "inputs": "a8d4bf950bcea14f261e2ec853721901de560daee7095220b17cc8cf4a39b272",
@@ -6967,7 +6967,7 @@
     "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage passed. FR-57, FM-47, AC-58, ADR-47 and the updated implementation workflow carry declared applicability; relevance-review reports zero unclassified artifacts and zero pending findings."
   },
   "FR-33": {
-    "inputs": "eabf15cdda7778ded655a781b1ab885121a4894f652a5e27c27d5e9781f96db4",
+    "inputs": "ddfd63918b4304487f16906a5ccacfb35537103ca8630da786a03f5c235f2d92",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "53b70c6f97432b5664108ccb7024493b9ecdea92f0dae9fb42db6f098f2b4a56",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7122,7 +7122,7 @@
       "implementation:implementations/python/handbook.py": "e13e7df692203d4d1aeb1f381409e521012459ed8702ca7087699ad376672452",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -7276,7 +7276,7 @@
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts passed. The added FR-57 implementation instruction and contract binding retain portable change-scope selection and receipt boundaries; repeated scope previews include the new mapped tests and full-discovery fallback."
+    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts passed again. The mutation threshold guard retains the same JSON outcomes and existing procedure guidance is unchanged; bindings and the full suite pass on the corrected Runner component."
   },
   "FR-34": {
     "inputs": "2bd5a2d31c6fb33ac788b88b10fe95d421fd428529e1291a5f478dfc4fb852b8",
@@ -9074,7 +9074,7 @@
     "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection passed. FR-57 adds only feasible context rows to the existing model, with the same component and process axes; the independent architecture projection and domain-dimension checks continue to agree."
   },
   "FR-40": {
-    "inputs": "11a081ed7bdf742155ad13f2e61cff6d8dd35416dfd25879c73d90d7d5f17df0",
+    "inputs": "fa189b474b0927d3513de7eff20dad3ebedc4ae84b822660ecc10228a7f09dad",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6cbe45e29f7bc60a16ef529b39080a1a1c99d623fd140cbbe863c70b18893fef",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9213,7 +9213,7 @@
       "implementation:implementations/python/handbook.py": "e13e7df692203d4d1aeb1f381409e521012459ed8702ca7087699ad376672452",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -9369,7 +9369,7 @@
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary passed. Mutation execution is an explicit trusted command in the procedure; it adds no implicit execution to capability discovery or effect-constrained planning, and the original read-only plan assertions remain intact."
+    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary passed after the type-only mutation guard correction. The command remains explicit, effect-bounded planning has identical expectations, and the strict type checker and all 246 tests pass."
   },
   "FR-41": {
     "inputs": "a778583a6910ade616268c16799419198e0ca51d2d7becfc18a3adbc9b557996",
@@ -10223,7 +10223,7 @@
     "reason": "AC-44 test_composition.Composition.test_invalidation passed unchanged. The new JSON protocol is versioned independently of ontology composition; the original cross-ontology mapping version and context invalidation assertions remain valid."
   },
   "FR-44": {
-    "inputs": "6ed4711d5b0cfe45715bd0e57535d6e32da5455ae3eda95b82aee8f5f1285f0a",
+    "inputs": "7ce48e9caf976cd582c0ae332f728fef488cd84e213c2019247b6784bf33194c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "077729529beec069e257a38fe8fde942debd0b664c5c5573e4202c703dfd2f7e",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10381,7 +10381,7 @@
       "implementation:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -10544,10 +10544,10 @@
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-45 test_assessment.Assessment.test_permissions passed with the prior frozen-controller execution and independent trust checks. Mutation execution is an explicit trusted command in isolated trees; the existing assessment authority and candidate execution guards remain intact."
+    "reason": "AC-45 test_assessment.Assessment.test_permissions passed again. The only modified functional input is equivalent numeric type narrowing; the frozen-controller authority and execution guards are unchanged. The separate candidate assessment remains ineligible pending independent review."
   },
   "FR-45": {
-    "inputs": "5425c3a0811f32c4d18c8706445cf8afa34da508a619cdf2f26f6b1d49c7c255",
+    "inputs": "3e1cae5301adfadcf54e8d423ebb2e5a8847a2ec2d980d283a854d4feb1cad20",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "220ad9afe2717c49c1de2d0f389a4cd13c2db4916f0d37aabf4f6d88d0bf7174",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10709,7 +10709,7 @@
       "implementation:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -10873,10 +10873,10 @@
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-46 test_guidance.Guidance.test_decisions passed. The added implementation workflow mutation command has its matching FR-57 guidance and does not remove existing ontology operations or change their effect boundaries."
+    "reason": "AC-46 test_guidance.Guidance.test_decisions passed on both versions. The corrected type guard does not change installed instructions or operational ontology routing, and the explicit mutation command has equivalent JSON policy outcomes."
   },
   "FR-46": {
-    "inputs": "bc6950234650a9a5fce78477288e9d3f1ed865a4c6c0c1b870e6965a6157f3c2",
+    "inputs": "8c74dbbb87607cc2cb18c03b98b1cf94b5ea3e9585b2005dcbf0710d0de8b60b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8d8288067151e202fd278e3adbc9db2849e626edf7e8753bdc5ebb896ae02a94",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -11039,7 +11039,7 @@
       "implementation:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -11203,10 +11203,10 @@
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-47 test_guidance.Guidance.test_specialists passed. The implementation guide adds a mutation operation while preserving installation and synchronization of both ontology specialist procedures with their original contracts."
+    "reason": "AC-47 test_guidance.Guidance.test_specialists passed again. Mutation score type narrowing preserves the same policy decisions; both specialist procedures and their synchronization retain the prior independent expectations."
   },
   "FR-47": {
-    "inputs": "a01ec238b698c46bc42ae1f9a5b56b7be0a4d13d001cab9f6ef9583ead54e013",
+    "inputs": "c33523910c87965136e3a4c2082fe7257bdd0a23582741f6f26fd7c96558976f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "59655522f6375701cb587f55e90c51cc737e68a0097df4ce6c6561af62cd5194",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -11370,7 +11370,7 @@
       "implementation:implementations/python/hook_activation.py": "8a94a4d47512520e3662bd1ab8bb403b47ceaa23764d29790f58ef086be8909b",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/learning.py": "50920a6a750bb993da1e32042ca0fa02b36f39cc137ed6b08a516f267ff70ca9",
-      "implementation:implementations/python/mutation.py": "1b383a34a9a33ef937b411cd12508f2fe8129a5620e15aeb792a93cc906a27c4",
+      "implementation:implementations/python/mutation.py": "26d2c998d8e8a295adc9b8879f4fd7fc62bae961476f632c3cb6816f9fc60877",
       "implementation:implementations/python/obligations.py": "1ea1bbdc7dd90f6f69b060add74bc3fe510076594f36b1a04cf57506f0bacc6c",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/outputs.py": "d3459b36a71f370092186448283dc1b413583d099d72148fb444e022398cf57f",
@@ -11534,6 +11534,6 @@
       "test:tests/python/test_selfhost.py": "743b0ce4c2bec6198784c91f275f96bdbb9efb2d78cb2d723057fb469653e8bd",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-48 test_guidance.Guidance.test_coverage passed, and agents coverage reports zero gaps. FR-57 has an owning implementation procedure instruction and contract binding even at in-progress stage, with the checks for missing guidance retained."
+    "reason": "AC-48 test_guidance.Guidance.test_coverage passed again. The mutation threshold type guard preserves the same accepted JSON values, no guide or contract changed in this correction, and agents coverage retains zero gaps."
   }
 }

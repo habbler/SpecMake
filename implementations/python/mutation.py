@@ -35,7 +35,7 @@ def policy(root: Path) -> dict[str, Any] | None:
     if type(data.get("timeout")) is not int or data["timeout"] <= 0:
         raise ValueError("mutation: positive timeout required")
     threshold = data.get("minimum_score")
-    if type(threshold) not in (int, float) or not 0 <= threshold <= 1:
+    if not isinstance(threshold, (int, float)) or isinstance(threshold, bool) or not 0 <= threshold <= 1:
         raise ValueError("mutation: minimum_score must be between zero and one")
     cases = data.get("cases")
     if not isinstance(cases, dict) or not cases:
