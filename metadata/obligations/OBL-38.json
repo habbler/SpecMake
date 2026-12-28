@@ -20,5 +20,12 @@
     "python"
   ],
   "blocked_by": [],
-  "escalate": false
+  "escalate": false,
+  "resolution": {
+    "OBL-38": "6be4617b577f9517d21fa594052024ece3983d7de0665523fb68ec70f4fdcd68",
+    "AC-48": "fdbf1f6fbdf870ab9212e7d480ba858eac8138f19b95c00583be16c895d84f35",
+    "ADR-44": "b51c8760929e64ff819878abd96b29ab3b477f4b947cafa0634baa629b593d65",
+    "FM-33": "2ed96f3e71566b3c46e598aabb42e87f67cd58ee150ce0cb27ac2e00bc2a202f",
+    "FR-47": "6ba7bc107625e82a0e15ec2bd116a6857b0a76d477f723136a16f3a63df3c9f5"
+  }
 }
