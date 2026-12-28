@@ -9,6 +9,9 @@
     "FM-43": {"properties":{"relevancy":[{"requirement":"FR-21"}]}},
     "FM-44": {"properties":{"relevancy":[{"requirement":"FR-23"}]}},
     "ADR-45": {"properties":{"relevancy":[{"requirement":"FR-12"},{"requirement":"FR-21"},{"requirement":"FR-23"},{"requirement":"FR-36"}]}},
+    "FM-45": {"properties":{"relevancy":[{"requirement":"FR-01"},{"requirement":"FR-02"},{"requirement":"FR-09"},{"requirement":"FR-14"},{"requirement":"FR-35"}]}},
+    "FM-46": {"properties":{"relevancy":[{"requirement":"FR-12"},{"requirement":"FR-26"},{"requirement":"FR-31"}]}},
+    "ADR-46": {"properties":{"relevancy":[{"requirement":"FR-01"},{"requirement":"FR-09"},{"requirement":"FR-12"},{"requirement":"FR-14"},{"requirement":"FR-31"},{"requirement":"FR-35"},{"requirement":"FR-36"}]}},
     "FR-38": {"properties":{"relevancy":[{"requirement":"FR-38"}]}},
     "FM-22": {"properties":{"relevancy":[{"requirement":"FR-38"}]}},
     "AC-39": {"properties":{"relevancy":[{"requirement":"FR-38"}]}},
@@ -780,7 +783,18 @@
     "TEST-217": {"kind":"Test","regions":[{"path":"tests/python/test_revalidation.py","role":"declaration","ordinal":0,"text":"def test_runtime_compatible_policy(","prefix":"\n    "}]},
     "TEST-218": {"kind":"Test","regions":[{"path":"tests/python/test_revalidation.py","role":"declaration","ordinal":0,"text":"def test_runtime_minor_and_exact_policies(","prefix":"\n    "}]},
     "TEST-219": {"kind":"Test","regions":[{"path":"tests/python/test_revalidation.py","role":"declaration","ordinal":0,"text":"def test_runtime_floor_invalid_policy_and_malformed_provenance(","prefix":"\n    "}]},
-    "TEST-220": {"kind":"Test","regions":[{"path":"tests/python/test_revalidation.py","role":"declaration","ordinal":0,"text":"def test_runtime_non_python_target(","prefix":"\n    "}]}
+    "TEST-220": {"kind":"Test","regions":[{"path":"tests/python/test_revalidation.py","role":"declaration","ordinal":0,"text":"def test_runtime_non_python_target(","prefix":"\n    "}]},
+    "development.assess.validator_covers": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def validator_covers(","prefix":"\n            "}]},
+    "development.assess.test_passed": {"kind":"Function","regions":[{"path":"implementations/python/development.py","role":"declaration","ordinal":0,"text":"def test_passed(","prefix":"\n            "}]},
+    "focused.configured_command": {"kind":"Function","regions":[{"path":"implementations/python/focused.py","role":"declaration","ordinal":0,"text":"def configured_command(","prefix":"\n"}]},
+    "function_coverage.active_targets": {"kind":"Function","regions":[{"path":"implementations/python/function_coverage.py","role":"declaration","ordinal":0,"text":"def active_targets(","prefix":"\n"}]},
+    "TEST-221": {"kind":"Test","regions":[{"path":"tests/python/test_relevance_review.py","role":"declaration","ordinal":0,"text":"def test_region_scoped_witness_preserves_comments(","prefix":"\n    "}]},
+    "TEST-222": {"kind":"Test","regions":[{"path":"tests/python/test_incremental.py","role":"declaration","ordinal":0,"text":"def test_binary_whole_file_indexing(","prefix":"\n    "}]},
+    "TEST-223": {"kind":"Test","regions":[{"path":"tests/python/test_development.py","role":"declaration","ordinal":0,"text":"def test_polyglot_validator_backed_scoped_reviews(","prefix":"\n    "}]},
+    "TEST-224": {"kind":"Test","regions":[{"path":"tests/python/test_relevance.py","role":"declaration","ordinal":0,"text":"def test_polyglot_static_list_and_custom_runner(","prefix":"\n    "}]},
+    "TEST-225": {"kind":"Test","regions":[{"path":"tests/python/test_projects.py","role":"declaration","ordinal":0,"text":"def test_polyglot_and_custom_format_discovery(","prefix":"\n    "}]},
+    "TEST-226": {"kind":"Test","regions":[{"path":"tests/python/test_adoption.py","role":"declaration","ordinal":0,"text":"def test_polyglot_agent_profiles(","prefix":"\n    "}]},
+    "TEST-227": {"kind":"Test","regions":[{"path":"tests/python/test_selfhost.py","role":"declaration","ordinal":0,"text":"def test_polyglot_semantic_inventory_and_symbols(","prefix":"\n    "}]}
   },
   "edges": [
     {"id":"implements-verification.inspect-FR-12","source":"verification.inspect","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-29"}},
@@ -1341,6 +1355,22 @@
     {"id":"verifies-TEST-217-FR-23","source":"TEST-217","target":"FR-23","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-21","contract":"FM-44","decision":"ADR-45"}},
     {"id":"verifies-TEST-218-FR-23","source":"TEST-218","target":"FR-23","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-21","contract":"FM-44","decision":"ADR-45"}},
     {"id":"verifies-TEST-219-FR-23","source":"TEST-219","target":"FR-23","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-21","contract":"FM-44","decision":"ADR-45"}},
-    {"id":"verifies-TEST-220-FR-23","source":"TEST-220","target":"FR-23","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-21","contract":"FM-44","decision":"ADR-45"}}
+    {"id":"verifies-TEST-220-FR-23","source":"TEST-220","target":"FR-23","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-21","contract":"FM-44","decision":"ADR-45"}},
+    {"id":"implements-development.assess.validator_covers-FR-12","source":"development.assess.validator_covers","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-46","decision":"ADR-46"}},
+    {"id":"implements-development.assess.test_passed-FR-12","source":"development.assess.test_passed","target":"FR-12","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-46","decision":"ADR-46"}},
+    {"id":"implements-focused.configured_command-FR-31","source":"focused.configured_command","target":"FR-31","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-32","contract":"FM-15","decision":"ADR-46"}},
+    {"id":"implements-function_coverage.active_targets-FR-26","source":"function_coverage.active_targets","target":"FR-26","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-26","contract":"FM-46","decision":"ADR-46"}},
+    {"id":"implements-function_coverage.active_targets-FR-31","source":"function_coverage.active_targets","target":"FR-31","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-32","contract":"FM-15","decision":"ADR-46"}},
+    {"id":"implements-function_coverage.symbol_rows-FR-26","source":"function_coverage.symbol_rows","target":"FR-26","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-26","contract":"FM-46","decision":"ADR-46"}},
+    {"id":"implements-relevance_review.findings-FR-36","source":"relevance_review.findings","target":"FR-36","relation":"implements","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-37","contract":"FM-19","decision":"ADR-46"}},
+    {"id":"verifies-TEST-221-FR-35","source":"TEST-221","target":"FR-35","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-36","contract":"FM-19","decision":"ADR-46"}},
+    {"id":"verifies-TEST-221-FR-36","source":"TEST-221","target":"FR-36","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-37","contract":"FM-19","decision":"ADR-46"}},
+    {"id":"verifies-TEST-222-FR-01","source":"TEST-222","target":"FR-01","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-01","contract":"FM-45","decision":"ADR-46"}},
+    {"id":"verifies-TEST-222-FR-02","source":"TEST-222","target":"FR-02","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-01","contract":"FM-45","decision":"ADR-46"}},
+    {"id":"verifies-TEST-223-FR-12","source":"TEST-223","target":"FR-12","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-10","contract":"FM-46","decision":"ADR-46"}},
+    {"id":"verifies-TEST-227-FR-26","source":"TEST-227","target":"FR-26","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-26","contract":"FM-46","decision":"ADR-46"}},
+    {"id":"verifies-TEST-224-FR-31","source":"TEST-224","target":"FR-31","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-32","contract":"FM-15","decision":"ADR-46"}},
+    {"id":"verifies-TEST-225-FR-09","source":"TEST-225","target":"FR-09","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-07","contract":"FM-45","decision":"ADR-46"}},
+    {"id":"verifies-TEST-226-FR-14","source":"TEST-226","target":"FR-14","relation":"verifies","property":"whole@1","context":{"target":"python"},"standing":"accepted","origin":"authored","basis":{"case":"AC-12","contract":"FM-45","decision":"ADR-46"}}
   ]
 }

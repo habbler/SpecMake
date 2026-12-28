@@ -5,7 +5,10 @@
     "generic": "Use the project's own toolchain and naming conventions.",
     "python": "Use the project's Python environment. Keep import-time work minimal, test public behaviour and use the configured test runner.",
     "haskell": "Follow the existing build configuration. Keep domain functions pure where feasible and exercise invariant properties and boundary examples.",
-    "abap": "Respect package boundaries and released interfaces. Exercise ABAP Unit in the target system when available. Identify checks that need ADT or backend access."
+    "abap": "Respect package boundaries and released interfaces. Exercise ABAP Unit in the target system when available. Identify checks that need ADT or backend access.",
+    "shen": "Follow the project's Shen and native runtime build configuration. Preserve {A --> B} static type contracts, keep .shen/.kl lowering boundaries separate from C or JIT runtime adapters, and check specification comments and law manifests alongside code.",
+    "c": "Follow the project's C build and compiler warning configuration. State header preconditions, buffer and ownership lifetimes explicitly, keep doc and contract comments aligned with code, and exercise deterministic native test binaries.",
+    "javascript": "Follow the project's JavaScript module and runner configuration. Keep import-time side effects minimal, validate external inputs at entry boundaries, keep JSDoc and contract comments aligned with code, and exercise deterministic tests."
   },
   "workflows": {
     "ontology-maintenance": null,

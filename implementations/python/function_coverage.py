@@ -12,11 +12,12 @@ from urllib.parse import quote
 
 if __package__:
     from . import contracts as t
-    from . import project, python_facts
+    from . import project, python_facts, records
 else:
     import contracts as t
     import project
     import python_facts
+    import records
 
 
 CORE = {
@@ -74,10 +75,49 @@ def audit(root: t.Path, graph: t.Record) -> t.Record:
     )
 
 
+def active_targets(root: t.Path) -> set[str]:
+    targets: set[str] = {"*"}
+    if (root / "tests/python").is_dir():
+        targets.add("python")
+    cfg, area = project.config(root)
+    agents_cfg = cfg.get("agents")
+    if isinstance(agents_cfg, dict):
+        lang = agents_cfg.get("language")
+        if isinstance(lang, str) and lang.strip():
+            targets.add(lang.strip())
+    test_cfg = cfg.get("test")
+    if isinstance(test_cfg, dict):
+        target = test_cfg.get("target")
+        if isinstance(target, str) and target.strip():
+            targets.add(target.strip())
+    validators_cfg = cfg.get("validators")
+    if isinstance(validators_cfg, dict):
+        for spec in validators_cfg.values():
+            if isinstance(spec, dict):
+                vtarget = spec.get("target")
+                if isinstance(vtarget, str) and vtarget.strip():
+                    targets.add(vtarget.strip())
+    impl_path = project.local(area, "metadata/implementations.json")
+    if impl_path.is_file():
+        impl_data = records.load(impl_path)
+        impl_targets = impl_data.get("targets")
+        if isinstance(impl_targets, dict):
+            for tname, tspec in impl_targets.items():
+                if isinstance(tname, str) and tname.strip():
+                    targets.add(tname.strip())
+                if isinstance(tspec, dict):
+                    dims = tspec.get("dimensions")
+                    if isinstance(dims, dict):
+                        dlang = dims.get("language")
+                        if isinstance(dlang, str) and dlang.strip():
+                            targets.add(dlang.strip())
+    return targets
+
+
 def test_inventory(
     root: t.Path, graph: t.Record, *, all_artifacts: bool = False
 ) -> t.Records:
-    """Match accepted checks to exact unittest declarations without importing test code."""
+    """Match accepted checks to exact unittest declarations or semantic Test nodes."""
     tests: t.Records = {}
     starts: dict[tuple[str, int], str] = {}
     for file in sorted((root / "tests/python").glob("test*.py")):
@@ -101,11 +141,37 @@ def test_inventory(
                         raise ValueError(f"duplicate test declaration {name}")
                     tests[name] = dict(path=path, line=method.lineno, requirements=[])
                     starts[path, offsets[method.lineno - 1] + method.col_offset] = name
+    external_tests: set[str] = set()
+    for key, node in sorted(graph["nodes"].items()):
+        if node.get("kind") != "Test" or node.get("resolution") == "retired":
+            continue
+        if "regions" in node:
+            regions = node.get("regions", [])
+            selected = [r["selected"] for r in regions if isinstance(r, dict) and r.get("selected")]
+            raw_paths = [r.get("path", "") for r in regions if isinstance(r, dict)]
+            check_paths = [s["path"] for s in selected] or raw_paths
+            if any(isinstance(p, str) and p.startswith("tests/python/") and p.endswith(".py") for p in check_paths):
+                continue
+            external_tests.add(key)
+            if node.get("resolution", "resolved") == "resolved" and selected:
+                if key in tests:
+                    raise ValueError(f"duplicate test declaration {key}")
+                tests[key] = dict(path=selected[0]["path"], line=selected[0].get("line", 1), requirements=[])
+        elif isinstance(node.get("location"), dict) and isinstance(node["location"].get("path"), str):
+            loc = node["location"]
+            if loc["path"].startswith("tests/python/") and loc["path"].endswith(".py"):
+                continue
+            external_tests.add(key)
+            if node.get("resolution", "resolved") == "resolved":
+                if key in tests:
+                    raise ValueError(f"duplicate test declaration {key}")
+                tests[key] = dict(path=loc["path"], line=loc.get("line", 1), requirements=[])
+    allowed_targets = active_targets(root)
     for edge in graph["edges"].values():
         if (
             edge["relation"] != "verifies"
             or edge["standing"] != "accepted"
-            or edge["context"].get("target", "*") not in ("*", "python")
+            or edge["context"].get("target", "*") not in allowed_targets
         ):
             continue
         node = graph["nodes"].get(edge["source"], {})
@@ -113,6 +179,17 @@ def test_inventory(
         if not node and (all_artifacts or dest.startswith("FR-")):
             raise ValueError(f"{edge['id']}: missing verification source")
         if node.get("kind") != "Test" or not (all_artifacts or dest.startswith("FR-")):
+            continue
+        if edge["source"] in external_tests:
+            if (
+                node.get("resolution", "resolved") != "resolved"
+                or edge["source"] not in tests
+                or dest not in graph["nodes"]
+                or (dest.startswith("FR-") and graph["nodes"][dest]["kind"] != "Requirement")
+            ):
+                raise ValueError(f"{edge['id']}: unresolved test or requirement")
+            if dest not in tests[edge["source"]]["requirements"]:
+                tests[edge["source"]]["requirements"].append(dest)
             continue
         declarations = [
             r["selected"] for r in node.get("regions", []) if r["role"] == "declaration"
@@ -145,9 +222,14 @@ def symbol_rows(
         path = row["path"]
         if path not in allowed:
             raise ValueError(f"review coverage publication for {path}")
-        module = path.split("/python/", 1)[1].removesuffix(".py").replace("/", ".")
-        counts[module] += 1
         number = row["line"]
+        if "/python/" in path and path.endswith(".py"):
+            module = path.split("/python/", 1)[1].removesuffix(".py").replace("/", ".")
+            source_label = f"{escape(module)}.py:{number}"
+        else:
+            module = Path(path).with_suffix("").as_posix().replace("/", ".")
+            source_label = f"{escape(path)}:{number}"
+        counts[module] += 1
         reqs = sorted(row["requirements"])
         if not set(reqs) <= ids:
             raise ValueError(f"unpublished coverage requirement for {key}")
@@ -157,7 +239,7 @@ def symbol_rows(
         lines.append(
             f'<tr data-module="{escape(module)}" data-status="{status}">'
             f'<th scope="row"><code>{escape(key.removeprefix(module + "."))}</code></th>'
-            f'<td><a href="{url}">{escape(module)}.py:{number}</a></td>'
+            f'<td><a href="{url}">{source_label}</a></td>'
             f'<td><span class="{status}">{status.capitalize()}</span></td>'
             f"<td>{links or '—'}</td></tr>"
         )

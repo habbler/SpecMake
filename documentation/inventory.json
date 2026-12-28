@@ -1,10 +1,11 @@
 [
   {
     "depends": [
+      "FM-45",
       "FR-02",
       "FR-07"
     ],
-    "digest": "ae0714a0c134d1f6392203d1043514450e1123c270809f8f59b0afd4f28d2fa6",
+    "digest": "773ba09d6fb9916c5f16fe3da6fba734bf94cc489878457699b842955527a13a",
     "id": "AC-01",
     "path": "tests/abstract/acceptance.md",
     "title": "Recovery and resolution"
@@ -60,9 +61,10 @@
   },
   {
     "depends": [
+      "FM-45",
       "FR-09"
     ],
-    "digest": "980be1a63d119db7e401c1e3c7c3b263a711190facead07f108051118f7c4b94",
+    "digest": "34d942631eaea748a62c754d645e8cca208ed16aca7227085956c98bb808c6f4",
     "id": "AC-07",
     "path": "tests/abstract/acceptance.md",
     "title": "Independent projects"
@@ -88,9 +90,10 @@
   },
   {
     "depends": [
-      "FM-29"
+      "FM-29",
+      "FM-46"
     ],
-    "digest": "4947da5eb41febbb229f2c97e0998009ed988ecca88a2da1815d53f4b5248b21",
+    "digest": "988554061f1d3692b0e45dfd4c5b40b539c9d2f681feddd8e187849ac635b9f5",
     "id": "AC-10",
     "path": "tests/abstract/acceptance.md",
     "title": "Verification and safe adoption"
@@ -106,9 +109,10 @@
   },
   {
     "depends": [
+      "FM-45",
       "FR-14"
     ],
-    "digest": "fa2ca52b482742aa5b844d1796f301211a2ad4cebab05bff57b8b9c470af8891",
+    "digest": "b9911dc4ea8903406a36eaf383e8a88b7fe8ca65cc0be92b172ace5fdeed2b55",
     "id": "AC-12",
     "path": "tests/abstract/acceptance.md",
     "title": "Reusable workflows"
@@ -332,9 +336,10 @@
     "depends": [
       "AC-27",
       "AC-31",
-      "FM-15"
+      "FM-15",
+      "FM-46"
     ],
-    "digest": "7e2f1b1b31ae6f602b5ca8a38a327df3e160321c0233ba43d4797637887ecd5f",
+    "digest": "ec5a0b15932dd032103eb42b12618134f64b3af5dce41a441ce1fdcd338b5a83",
     "id": "AC-32",
     "path": "tests/abstract/relevance.md",
     "title": "Separate test execution from certification"
@@ -374,7 +379,8 @@
   {
     "depends": [
       "AC-33",
-      "FM-19"
+      "FM-19",
+      "FM-45"
     ],
     "digest": "9332312ae7bb2652120c91644c6ba6746d845c9b1aef00e4bc557b782ad350f5",
     "id": "AC-36",
@@ -386,7 +392,7 @@
       "AC-36",
       "FM-20"
     ],
-    "digest": "7822703c9957ab38ef828d73bf33b82669dbc57363800a36189878f85657d5ce",
+    "digest": "a38f04b4ef7ea399ad7b3e86a03f8b47038050c38f19ab4bee4fef9a7308a84a",
     "id": "AC-37",
     "path": "tests/abstract/relevance-review.md",
     "title": "Distinguish justification from evidence"
@@ -603,7 +609,7 @@
     "depends": [
       "FR-10"
     ],
-    "digest": "928fb9c92579e6606265d5d05c10853f804066644bfe581d8e8ca7eceb54b73c",
+    "digest": "99682487265472db6fad1e24c4072003704f78ec1c0442d127073cc2feb49e4d",
     "id": "ADR-04",
     "path": "architecture/decisions/authority.md",
     "title": "Separate engineering state from tracker state"
@@ -1079,6 +1085,29 @@
     "id": "ADR-45",
     "path": "architecture/decisions/revalidation.md",
     "title": "Separate canonical syntax, target runtime policy and owned review assets"
+  },
+  {
+    "depends": [
+      "AC-01",
+      "AC-07",
+      "AC-10",
+      "AC-12",
+      "AC-32",
+      "AC-37",
+      "FM-45",
+      "FM-46",
+      "FR-01",
+      "FR-09",
+      "FR-12",
+      "FR-14",
+      "FR-31",
+      "FR-35",
+      "FR-36"
+    ],
+    "digest": "9ace8842f804b9f2a2ac89e2c0d6fb6afe7d5e428d7817032eae452aa10f0685",
+    "id": "ADR-46",
+    "path": "architecture/decisions/authority.md",
+    "title": "First-party multi-language and custom-format adoption with comment-preserving region digests"
   },
   {
     "depends": [
@@ -1579,7 +1608,7 @@
       "FM-14",
       "FR-31"
     ],
-    "digest": "851e97cbcb882d1eb3be604c65030b1894abd38d051739887725555d108a507d",
+    "digest": "48e331f5b6174145ade542ef5cafec105574715de2738fe011b4f92fe32bcfc8",
     "id": "FM-15",
     "path": "specifications/formal/relevance.md",
     "title": "Focused execution"
@@ -1621,7 +1650,7 @@
       "FM-16",
       "FR-35"
     ],
-    "digest": "ca4fa88639cbd2ec959f2fb6906ec58a333eb4568618bdb09b69dd3177e4bad5",
+    "digest": "a001b191fa83c88ed0c4f4a9ea273fdcf74f58670ad2ee88e2e3f1975f691c9d",
     "id": "FM-19",
     "path": "specifications/formal/relevance-review.md",
     "title": "Candidate witnesses"
@@ -1841,7 +1870,7 @@
       "FM-06",
       "FR-21"
     ],
-    "digest": "f8a55ebf7ce7b92c3af398c21ba30de981408d70146da97ced06f6e6842e4b02",
+    "digest": "c2621e08ce66aa70fd4bd7551e2ea99b05ec95affa5e1a93584719e570bad873",
     "id": "FM-43",
     "path": "specifications/formal/identity.md",
     "title": "Canonical Python syntax extraction"
@@ -1856,6 +1885,34 @@
     "id": "FM-44",
     "path": "specifications/formal/validity.md",
     "title": "Target runtime compatibility and provenance"
+  },
+  {
+    "depends": [
+      "FM-06",
+      "FM-19",
+      "FR-01",
+      "FR-02",
+      "FR-09",
+      "FR-14",
+      "FR-35"
+    ],
+    "digest": "1dbe49e079d24c9f64e1fc6398354d243e3e54df21d8319bfd9603e1925d47f9",
+    "id": "FM-45",
+    "path": "specifications/formal/identity.md",
+    "title": "Multi-language source discovery, binary whole-file indexing and comment-preserving region witnesses"
+  },
+  {
+    "depends": [
+      "FM-15",
+      "FM-29",
+      "FR-12",
+      "FR-26",
+      "FR-31"
+    ],
+    "digest": "457bf967f2d23a3927c95c4ff294fc9593c1db36b6008eeb83e31c2b442fc7f8",
+    "id": "FM-46",
+    "path": "specifications/formal/relevance.md",
+    "title": "Language-agnostic semantic test inventory and validator-backed evidence"
   },
   {
     "depends": [

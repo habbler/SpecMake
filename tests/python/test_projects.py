@@ -87,3 +87,64 @@ class Projects(unittest.TestCase):
         path.write_text(json.dumps(record))
         self.assertFalse(self.cli("unresolved"))
         self.assertIn("linked", self.cli(*command))
+
+    def test_polyglot_and_custom_format_discovery(self):
+        built_in = [
+            "src/Ledger.hs",
+            "src/Lit.lhs",
+            "ledger.cabal",
+            "src/lower.shen",
+            "klambda/core.kl",
+            "runtime/jit.c",
+            "runtime/jit.h",
+            "src/index.js",
+            "src/esm.mjs",
+            "src/cjs.cjs",
+            "ui/view.jsx",
+        ]
+        custom = [
+            "dsl/posting.rules",
+            "ir/chunk.ir",
+        ]
+        ignored = [
+            "dist-newstyle/build.hs",
+            ".stack-work/x.hs",
+            "build/shen-jit.c",
+            "node_modules/pkg/index.js",
+            "coverage/out.js",
+            "target/debug.c",
+            "out/gen.c",
+            "custom-cache/skip.rules",
+        ]
+        for rel in built_in + custom + ignored:
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("raise RuntimeError('must not execute')\n")
+
+        self.cli("init", "--existing")
+        found = [line.removeprefix("candidate ") for line in self.cli("discover").splitlines()]
+        self.assertEqual(found, sorted(built_in))
+
+        cfg = self.root / "specmake.toml"
+        base_cfg = cfg.read_text()
+        cfg.write_text(base_cfg.replace(
+            'sections = ["specmake-data/specifications/**/*.md"]\n',
+            'sections = ["specmake-data/specifications/**/*.md"]\n'
+            'extensions = [".rules", ".IR"]\n'
+            'ignore = ["custom-cache"]\n',
+        ))
+        found_custom = [line.removeprefix("candidate ") for line in self.cli("discover").splitlines()]
+        self.assertEqual(found_custom, sorted(built_in + custom))
+
+        for bad_line in (
+            'extensions = ["dsl"]\n',
+            'extensions = ["../x"]\n',
+            'ignore = ["a/b"]\n',
+            'extension = [".rules"]\n',
+        ):
+            with self.subTest(bad_line=bad_line.strip()):
+                cfg.write_text(base_cfg.replace(
+                    'sections = ["specmake-data/specifications/**/*.md"]\n',
+                    'sections = ["specmake-data/specifications/**/*.md"]\n' + bad_line,
+                ))
+                self.cli("discover", status=2)

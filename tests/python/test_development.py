@@ -373,3 +373,156 @@ class ScopedReview(unittest.TestCase):
         checks["guard"]["claim_fingerprint"] = "static-2"
         data = development.assess(self.root, rows, {}, checks)
         self.assertEqual(data["requirements"]["FR-01"]["review"], "stale")
+
+    def test_polyglot_validator_backed_scoped_reviews(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name).resolve()
+        project.initialize(root, False)
+        area = root / "specmake-data"
+        meta = area / "metadata"
+        (meta / "provenance").mkdir()
+        (root / "src").mkdir()
+        (root / "test").mkdir()
+        self.assertFalse((root / "tests/python").exists())
+        self.assertFalse((meta / "provenance/tests.json").exists())
+
+        toml = (root / "specmake.toml").read_text() + """
+[validators.ledger]
+kind = "test"
+claim = "LedgerClaim"
+target = "haskell"
+version = "1"
+assumptions = ["Haskell toolchain"]
+command = ["sh", "-c", "printf '{\\"verdict\\":\\"pass\\"}\\n'"]
+subjects = ["FR-01"]
+inputs = ["src/Ledger.hs", "test/LedgerSpec.hs"]
+
+[validators.runtime]
+kind = "test"
+claim = "RuntimeClaim"
+target = "shen"
+version = "1"
+assumptions = ["Shen toolchain"]
+command = ["sh", "-c", "printf '{\\"verdict\\":\\"pass\\"}\\n'"]
+subjects = ["FR-02"]
+inputs = ["src/jit.shen", "src/runtime.c", "test/jit.shen"]
+"""
+        (root / "specmake.toml").write_text(toml)
+        (area / "specifications/a.md").write_text(
+            "## FR-01 Ledger\nA\n## AC-01 Exact\nB\n## FR-02 Runtime\nC\n## AC-02 Fast\nD\n"
+        )
+        (root / "src/Ledger.hs").write_text("module Ledger where\npost = 1\n")
+        (root / "test/LedgerSpec.hs").write_text("module LedgerSpec where\nspec = True\n")
+        (root / "src/jit.shen").write_text("(define compile X -> X)\n")
+        (root / "src/runtime.c").write_text("int run(void) { return 0; }\n")
+        (root / "test/jit.shen").write_text("(define test-compile -> true)\n")
+
+        owners = {
+            "src/Ledger.hs": "Ledger",
+            "test/LedgerSpec.hs": "Ledger",
+            "src/jit.shen": "Runtime",
+            "src/runtime.c": "Runtime",
+            "test/jit.shen": "Runtime",
+        }
+        (meta / "relevance-evidence.json").write_text(json.dumps({"owners": owners}))
+        dev_cfg = dict(
+            test_links="semantic",
+            evidence_inputs=["src/*", "test/*", "specmake-data/metadata/relevance-evidence.json"],
+            requirements={
+                "FR-01": ["verified", "Ledger", ["AC-01"]],
+                "FR-02": ["verified", "Runtime", ["AC-02"]],
+            },
+        )
+        (meta / "development.json").write_text(json.dumps(dev_cfg))
+
+        sem = dict(
+            version="1",
+            nodes={
+                "LedgerClaim": dict(kind="Claim", properties={"requirement": "FR-01"}),
+                "RuntimeClaim": dict(kind="Claim", properties={"requirement": "FR-02"}),
+                "fn-ledger": dict(
+                    kind="Function",
+                    regions=[dict(path="src/Ledger.hs", role="body", ordinal=0, suffix="\n", text="post = 1")],
+                ),
+                "TEST-LEDGER": dict(
+                    kind="Test",
+                    regions=[dict(path="test/LedgerSpec.hs", role="body", ordinal=0, suffix="\n", text="spec = True")],
+                ),
+                "fn-jit": dict(
+                    kind="Function",
+                    regions=[dict(path="src/jit.shen", role="body", ordinal=0, suffix="\n", text="(define compile X -> X)")],
+                ),
+                "fn-rt": dict(
+                    kind="Function",
+                    regions=[dict(path="src/runtime.c", role="body", ordinal=0, suffix="\n", text="int run(void) { return 0; }")],
+                ),
+                "TEST-RUNTIME": dict(
+                    kind="Test",
+                    regions=[dict(path="test/jit.shen", role="body", ordinal=0, suffix="\n", text="(define test-compile -> true)")],
+                ),
+            },
+            edges=[
+                dict(id="e0", source="fn-ledger", target="FR-01", relation="implements",
+                     property="whole@1", context={"target": "haskell"}, standing="accepted",
+                     origin="authored", basis={"case": "fixture"}),
+                dict(id="e1", source="TEST-LEDGER", target="FR-01", relation="verifies",
+                     property="whole@1", context={"target": "haskell"}, standing="accepted",
+                     origin="authored", basis={"case": "fixture"}),
+                dict(id="e2", source="fn-jit", target="FR-02", relation="implements",
+                     property="whole@1", context={"target": "shen"}, standing="accepted",
+                     origin="authored", basis={"case": "fixture"}),
+                dict(id="e3", source="fn-rt", target="FR-02", relation="implements",
+                     property="whole@1", context={"target": "shen"}, standing="accepted",
+                     origin="authored", basis={"case": "fixture"}),
+                dict(id="e4", source="TEST-RUNTIME", target="FR-02", relation="verifies",
+                     property="whole@1", context={"target": "shen"}, standing="accepted",
+                     origin="authored", basis={"case": "fixture"}),
+            ],
+            reads={
+                "ledger_spec": dict(consumer="LedgerClaim", target="haskell", version="1",
+                                    select=dict(node="FR-01", property="content@1")),
+                "runtime_spec": dict(consumer="RuntimeClaim", target="shen", version="1",
+                                     select=dict(node="FR-02", property="content@1")),
+            },
+        )
+        (meta / "semantic.json").write_text(json.dumps(sem))
+
+        def assess_poly():
+            return development.assess(root, specmake.index(root), {})["requirements"]
+
+        before = assess_poly()
+        self.assertEqual(before["FR-01"]["evidence"], "missing")
+        self.assertEqual(before["FR-02"]["evidence"], "missing")
+
+        with patch("sys.stdout", new_callable=StringIO):
+            development.verification.verify(root, specmake.index)
+
+        after = assess_poly()
+        self.assertEqual(after["FR-01"]["evidence"], "passed")
+        self.assertEqual(after["FR-02"]["evidence"], "passed")
+        self.assertIn("test:test/LedgerSpec.hs", after["FR-01"]["manifest"])
+        self.assertNotIn("implementation:test/LedgerSpec.hs", after["FR-01"]["manifest"])
+        self.assertNotIn("shared:test/LedgerSpec.hs", after["FR-01"]["manifest"])
+        self.assertIn("test:test/jit.shen", after["FR-02"]["manifest"])
+
+        with patch("sys.stdout", new_callable=StringIO):
+            development.review(root, specmake.index, "FR-01", after["FR-01"]["token"],
+                               "AC-01 verified via TEST-LEDGER")
+            development.review(root, specmake.index, "FR-02", after["FR-02"]["token"],
+                               "AC-02 verified via TEST-RUNTIME")
+
+        reviewed = assess_poly()
+        self.assertEqual((reviewed["FR-01"]["review"], reviewed["FR-01"]["stage"]), ("current", "verified"))
+        self.assertEqual((reviewed["FR-02"]["review"], reviewed["FR-02"]["stage"]), ("current", "verified"))
+
+        (root / "src/jit.shen").write_text("(define compile X -> X)\n\\\\ changed\n")
+        (root / "test/jit.shen").write_text("(define test-compile -> true)\n\\\\ changed\n")
+
+        updated = assess_poly()
+        self.assertEqual(updated["FR-01"]["evidence"], "passed")
+        self.assertEqual(updated["FR-01"]["review"], "current")
+        self.assertEqual(updated["FR-01"]["stage"], "verified")
+        self.assertEqual(updated["FR-02"]["evidence"], "stale")
+        self.assertEqual(updated["FR-02"]["review"], "stale")
+        self.assertEqual(updated["FR-02"]["stage"], "review required")

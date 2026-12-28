@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import sqlite3
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -303,3 +304,47 @@ class Replay(unittest.TestCase):
         receipt.write_text('{"unit":{"result":"failed","result":"passed"}}')
         with self.assertRaisesRegex(ValueError, "duplicate keys"):
             self.capture(self.root)
+
+    def test_binary_whole_file_indexing(self):
+        clause = self.area / "specifications/core.md"
+        clause.write_text("## FR-99 Core\nBinary fixture clause.\n", encoding="utf-8")
+        chunk = self.root / "fixtures/chunk.bin"
+        chunk.parent.mkdir(parents=True, exist_ok=True)
+        chunk.write_bytes(b"\x80\xff\x00\xfe\xca\xfe")
+        toml = self.root / "specmake.toml"
+        toml_text = toml.read_text(encoding="utf-8")
+        if "[files]" in toml_text:
+            toml.write_text(toml_text.replace("[files]\n", '[files]\nBIN-01 = "fixtures/chunk.bin"\n'), encoding="utf-8")
+        else:
+            toml.write_text(toml_text + '\n[files]\nBIN-01 = "fixtures/chunk.bin"\n', encoding="utf-8")
+        pages_target = self.area / "targets/pages.json"
+        pages_target.parent.mkdir(parents=True, exist_ok=True)
+        pages_target.write_text(
+            json.dumps({
+                "format": "github-pages",
+                "output": "docs/index.html",
+                "repository": "example/billing",
+                "example": clause.relative_to(self.root).as_posix(),
+            }),
+            encoding="utf-8",
+        )
+        cli = [sys.executable, str(Path(specmake.__file__).resolve())]
+        build1 = subprocess.run([*cli, "build"], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(build1.returncode, 0, build1.stderr + build1.stdout)
+        check1 = subprocess.run([*cli, "check"], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(check1.returncode, 0, check1.stderr + check1.stdout)
+        bin_page = (self.root / "docs/handbook/bin.html").read_text(encoding="utf-8")
+        self.assertIn("BIN-01", bin_page)
+        self.assertIn("Binary artifact (6 bytes, sha256 ", bin_page)
+
+        chunk.write_bytes(b"\x80\xff\x01\xfe\xca\xfe")
+        drift = subprocess.run([*cli, "check"], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(drift.returncode, 1, drift.stderr + drift.stdout)
+        build2 = subprocess.run([*cli, "build"], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(build2.returncode, 0, build2.stderr + build2.stdout)
+        check2 = subprocess.run([*cli, "check"], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(check2.returncode, 0, check2.stderr + check2.stdout)
+
+        clause.write_bytes(clause.read_bytes() + b"\xff\xfe")
+        with self.assertRaises(UnicodeDecodeError):
+            specmake.index(self.root)

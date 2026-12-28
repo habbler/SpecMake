@@ -255,3 +255,38 @@ class Adoption(unittest.TestCase):
         self.assertEqual(self.cli("verify"), 0)
         self.config.write_text(self.config.read_text().replace('version="1"', 'version="2"'))
         self.assertEqual(self.state(), "stale")
+
+    def test_polyglot_agent_profiles(self):
+        with self.config.open("a") as out:
+            out.write('[agents]\nlanguage="haskell"\n')
+        self.assertEqual(self.cli("agents", "init"), 0)
+        self.assertEqual(self.cli("agents", "check"), 0)
+        skills = self.root / ".agents/skills"
+        self.assertEqual(len(list(skills.glob("*/SKILL.md"))), 19)
+        self.assertIn("domain functions pure", (skills / "specmake-design/SKILL.md").read_text())
+        self.assertIn("Project profile is haskell.", (skills / "specmake-explore/SKILL.md").read_text())
+
+        profiles = [
+            ("shen", "{A --> B}"),
+            ("c", "header preconditions"),
+            ("javascript", "JSDoc and contract comments"),
+        ]
+        current = "haskell"
+        for lang, marker in profiles:
+            with self.subTest(language=lang):
+                self.config.write_text(
+                    self.config.read_text().replace(f'language="{current}"', f'language="{lang}"')
+                )
+                current = lang
+                self.assertEqual(self.cli("agents", "check"), 1)
+                self.assertEqual(self.cli("agents", "sync"), 0)
+                self.assertEqual(self.cli("agents", "check"), 0)
+                self.assertEqual(len(list(skills.glob("*/SKILL.md"))), 19)
+                self.assertIn(marker, (skills / "specmake-design/SKILL.md").read_text())
+                self.assertIn(f"Project profile is {lang}.", (skills / "specmake-explore/SKILL.md").read_text())
+
+        self.config.write_text(
+            self.config.read_text().replace(f'language="{current}"', 'language="fortran"')
+        )
+        with self.assertRaisesRegex(ValueError, "unknown language profile fortran"):
+            agents.run(self.root, "check")

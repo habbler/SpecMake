@@ -2,7 +2,7 @@
 
 ## AC-01 Recovery and resolution
 
-Delete the cache and compare normalized plans. Switch branches with the same IDs at different locations. Insert Unicode text above a clause. Move it to another file. Edit its interior. Expect one identity, fresh offsets and only the relevant consumers invalidated. Duplicate its ID and require a diagnostic. In an anonymous fixture duplicate both context and text and expect ambiguity. Remove history and repeat from a shallow checkout.
+Delete the cache and compare normalized plans. Switch branches with the same IDs at different locations. Insert Unicode text above a clause. Move it to another file. Edit its interior. Expect one identity, fresh offsets and only the relevant consumers invalidated. Index a non-UTF-8 binary whole-file `[files]` artifact cleanly by SHA-256 while keeping Markdown sections strict UTF-8. Duplicate its ID and require a diagnostic. In an anonymous fixture duplicate both context and text and expect ambiguity. Remove history and repeat from a shallow checkout.
 
 ## AC-02 Dependency precision
 
@@ -26,7 +26,7 @@ Render the handbook twice from the same checkout and compare bytes across all em
 
 ## AC-07 Independent projects
 
-Install once and initialize an empty project. Add one rule, build twice and expect no drift. In a separate nonempty tree reject ordinary init, adopt with --existing, discover a Python file without executing it, assign an ID and follow a cyclic dependency graph in both directions. Check that the source remains identical, outside paths fail and a source edit invalidates the inventory.
+Install once and initialize an empty project. Add one rule, build twice and expect no drift. In a separate nonempty tree reject ordinary init, adopt with --existing, discover Haskell, Shen, C, JavaScript and configured custom-extension files without executing them while ignoring build directories, assign an ID and follow a cyclic dependency graph in both directions. Check that the source remains identical, outside paths fail and a source edit invalidates the inventory.
 
 ## AC-08 Issue reconciliation
 
@@ -42,7 +42,7 @@ Change an upstream rule, a dependency edge, a mapped implementation and a glob m
 
 Review an exact-balance rule that rejects 99 against 100. Allow a difference of one cent in the business rule alone. Repeat the old passing tests and rebuild. Expect stale review, an incomplete milestone and a failing project check. Reject the old review digest. Demonstrate that the new case fails against the old implementation. After aligning the predicate, cases, implementation and tests, require a reasoned review of the new inputs before restoring verified status.
 
-With two independently mapped requirements, edit an unrelated test and implementation. Only the affected decision expires, while the suite receipt expires globally. Edit a component-owned template or non-Python source file and confirm only claims reaching that component expire while bootstrap configuration and unowned inputs still expire globally. Change a transitive dependency, a binding, a shared input and a validator separately. Identify the changed inputs. Check cycles, incomplete bindings, and an old decision without a manifest. Reject a stale token or missing review references. A preview must leave decisions untouched.
+With two independently mapped requirements, edit an unrelated test and implementation. Only the affected decision expires, while the suite receipt expires globally. Edit a component-owned template or non-Python source file and confirm only claims reaching that component expire while bootstrap configuration and unowned inputs still expire globally. In a non-Python project using semantic test links and configured validators without `tests/python`, establish passing evidence and scoped reviews per requirement. Change a transitive dependency, a binding, a shared input and a validator separately. Identify the changed inputs. Check cycles, incomplete bindings, and an old decision without a manifest. Reject a stale token or missing review references. A preview must leave decisions untouched.
 
 ## AC-11 Protected writes
 
@@ -50,4 +50,4 @@ Edit one generated file before planning and again after planning. No unrelated f
 
 ## AC-12 Reusable workflows
 
-Install the package into a clean environment. Install the complete portable workflow pack in a project with an existing AGENTS.md. Compare the design, formalization, test generation, verification and architecture review procedures with their repository sources. Exercise both generic and language-specific guidance. Verify synchronization, profile updates and drift detection. A local workflow edit must survive. Keep legacy business behaviour and unresolved proposals intact.
+Install the package into a clean environment. Install the complete portable workflow pack in a project with an existing AGENTS.md. Compare the design, formalization, test generation, verification and architecture review procedures with their repository sources. Exercise generic and language-specific guidance including Haskell, Shen, C and JavaScript profiles. Verify synchronization, profile updates and drift detection. A local workflow edit must survive. Keep legacy business behaviour and unresolved proposals intact.

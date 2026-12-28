@@ -40,7 +40,7 @@
     "state": "intentional"
   },
   "FR-02:implements:Workspace": {
-    "fingerprint": "c303dc1df1b0d6de9f7bbf7bc07101842efc67a58969a68f762b460863325b19",
+    "fingerprint": "cf97a0703553289c1e5bcf0e5fcb1f6d42a9315a8eb812782253c0664c81bc58",
     "reason": "The shared region helper computes source offsets. Workspace configuration has no relocation policy.",
     "state": "intentional"
   },

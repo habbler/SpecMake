@@ -1,0 +1,60 @@
+{
+  "title": "Add first-party adoption support for Haskell, shen-jit, C, JavaScript and custom file formats",
+  "kind": "development",
+  "question": "Can non-Python and custom-format projects use comment-preserving sub-file region digests, binary whole-file indexing, semantic test links with scoped contract reviews, configurable discovery and first-party workflow profiles without per-language AST parsers?",
+  "links": {
+    "requirement": [
+      "FR-01",
+      "FR-02",
+      "FR-09",
+      "FR-12",
+      "FR-14",
+      "FR-26",
+      "FR-31",
+      "FR-35",
+      "FR-36"
+    ],
+    "contract": [
+      "FM-15",
+      "FM-19",
+      "FM-29",
+      "FM-45",
+      "FM-46"
+    ]
+  },
+  "cases": {
+    "region-comment-witnesses": "Preserve sub-file relevance witness fingerprints across edits outside anchored spans in non-Python and custom-format files while invalidating on code or comment edits inside the span, and index binary [files] artifacts safely in AC-01, AC-36 and AC-37.",
+    "polyglot-semantic-tests": "Inventory non-Python and custom-format semantic Test nodes, satisfy semantic test evidence from passing mapped validators for FM-29 scoped reviews, and support static listing and [test] runner commands in AC-10 and AC-32.",
+    "polyglot-discovery-profiles": "Discover Haskell, Shen/KLambda, C, JavaScript and [sources] custom extensions while ignoring build directories, and install shen, c and javascript workflow profiles in AC-07 and AC-12."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": false,
+  "resolution": {
+    "OBL-49": "d92db669facc6092cf534d1c2a154bbe4a89d7f86d207d3ef9ab6ae4f55773bf",
+    "AC-01": "b1fed0a121dd0793f4420addea404a8927a6b1dd04d685f1127a9106a051d0bc",
+    "AC-07": "bca739ef7e57c4aedd4c7c1b60a526677616a44b2699ee621cc80f52ef5f6086",
+    "AC-10": "2604cb3074375256f4efdd295673c2d890b3b0cd3ce5420afcb61692a2ada76a",
+    "AC-12": "5ef7f1bd56bf007be1ee852328fb0f05e5fbb3a3e9c7e6a65dd5ef33cf4be0e9",
+    "AC-32": "57a6a19acec3fd125fbdf22060648bfd7e1b575357cbd44a32c00e20f282d0e9",
+    "AC-36": "4a8e4bb437eea58c04b336a307de215b1e697e3fa897d69f58679b2d352db3cf",
+    "AC-37": "68138dec2415ee6fe9a9abcd6bbf8b443a0cfcbfa25e922218c9d92f2513917d",
+    "ADR-46": "4b6b08a3c67a329ee84fe16694ec1ab2ac58447f333415e634471c68f3ff0440",
+    "FM-15": "5a89aee7d26f195fa476173d243ec41a3887c14f047b4d2afca1b588bfd7b697",
+    "FM-19": "45d3549429077e0bc1c2015ef5c9d6d1f3c52a56876376dbeed16ff550411f44",
+    "FM-29": "d9e849fa8c96098b6a1c672810b045734152538d4ab635310dacd5ae8bff3793",
+    "FM-45": "d6c911d4dacd2d30280a58b42d188f048de558805665a9083fe1db8a27bbc350",
+    "FM-46": "e733a72225c4ed2060326ae2ad36a8c1970f32ed04bc45052dcc1e2121d34892",
+    "FR-01": "c9c6a0b7afd14b2b7db813696a36b9ceb0f766f3c6f7c5983b17858a455c1d80",
+    "FR-02": "0124ad0582cdae5dcbc1ddde7bde3f1705a39b8271f371271be19f9f0387ec71",
+    "FR-09": "8134be57cbeec491428cb6c84847ec32af663f650c360cc7b23081c75d847ed9",
+    "FR-12": "702531584fa5ab8292de73283b242e3f018f48ba84505e2cf103a48fa8f26e76",
+    "FR-14": "fc0a6c9e772cea02e1f6d0a55a0e3f8ec1b0c1ef29b197fbb384d0564f64db5b",
+    "FR-26": "3f88cfd48b74fd2afa05d6cf2759fca6e8a7ecafc3e5698fcd29855c30f6457f",
+    "FR-31": "204e55fc7235f391817e25b985f269b0bd13e46e183ebe38113157c3a6d91add",
+    "FR-35": "bf359cbbfa0e75fc5e9e2d345d6709e4db4e952f34aef574f22e6b956256e634",
+    "FR-36": "bd7d5721a7461e55ae9c3832c8a5702e20a0e179323d36f923e3217fd1c190b3"
+  }
+}
