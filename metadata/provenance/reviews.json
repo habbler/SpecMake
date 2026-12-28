@@ -1,6 +1,6 @@
 {
   "FR-04": {
-    "inputs": "128ed08a7fabfe8ccebbeab71f43738bddf345a5c9fabcd19fd086f7c3f8f6d9",
+    "inputs": "6d3dfd7e474081473fd32b73cce9d5bd6b7530df342b6fc0cfb344aeedf7717e",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "82a7e0f05ec82a5da4a65cb2dcc43fc1ae0c5f2e6a5c83bb2c88af1b19956aef",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -113,7 +113,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -246,10 +246,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-03 test_controlled.Controlled.test_obsolete Multi-page handbook rendering changes only report generation and shared template inputs. Controlled repair validation and stale approval rejection passed unchanged."
+    "reason": "AC-03 test_controlled.Controlled.test_obsolete Only shared handbook.html table wrapping CSS changed; controlled repair validation and stale approval rejection passed unchanged."
   },
   "FR-05": {
-    "inputs": "dfcb90b351e2bdcb04482704866d74373d79eaec2d0a4197e237923226324cdc",
+    "inputs": "b04c3be4a4321130641239412a385d05f9ac0b4e8a606b8ad924828cc250555d",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6708444b17dd29d03753e41180eb67e4e0f2bb5c8414250d42f93abc0f87e064",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -357,7 +357,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -488,10 +488,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-04 test_controlled.Controlled.test_owners All docs/handbook/*.html subpages stay under the single github-pages owner with collision checks and retired-file retention verified alongside test_bootstrap.Bootstrap.test_targets."
+    "reason": "AC-04 test_controlled.Controlled.test_owners Only shared handbook.html table wrapping CSS changed; target ownership, collision checks and retired-file retention passed unchanged."
   },
   "FR-06": {
-    "inputs": "b4757e97df4375a04e814d9c55466a0ecfb1a2c82617719ae8a1df35cf249dec",
+    "inputs": "e41e8a9809246486f5b3b646ef2ac462e22779b5dd1d1c1f7317a4b4de0cc1d5",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c910d274664be485169342b25f3dba5be7d622ee52028a83d60622bfce3efce4",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -679,7 +679,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -818,10 +818,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-25 test_comparison.Comparison.test_shared_error Splitting handbook output into section pages touches only Pages rendering and FR-08 bindings; differential oracle comparisons passed unchanged."
+    "reason": "AC-25 test_comparison.Comparison.test_shared_error Only shared handbook.html table wrapping CSS changed; differential oracle comparisons and claim checks passed unchanged."
   },
   "FR-07": {
-    "inputs": "b74d4442ae26fed1419d7830bde1b4e9293ed64441479df5d54809f12d413749",
+    "inputs": "d9181f34c6e7cb249b92eb628b9d265a1352c0fbae26896a22a29629df85fdd7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5be9c1e8de8eb523c92d2facd20b1b134b63b65a265d758ea04e01358d0db453",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -971,7 +971,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1106,10 +1106,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover Deleting .build and reindexing reproduces all 19 generated handbook pages and reports.json with zero drift."
+    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover Only shared handbook.html table wrapping CSS changed; recovery reproduces all generated handbook pages and reports.json with zero drift."
   },
   "FR-09": {
-    "inputs": "7d4871c1d341307d9e354bbb56c2ab34e5a0aa6e236d6bec4affcb9eb6ee79c1",
+    "inputs": "541fed5da467f4b26288d6a2f814deeb0593fe91577a0c7ad6fb709ff6c5ca19",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "892c27e60397ea0c7239107527f80a5d24bb0a30e8dcadc4f51cd1cdb3165368",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -1204,7 +1204,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1238,10 +1238,10 @@
       "shared:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
       "test:tests/python/test_projects.py": "b92b14b6e9c605cd17e0d95fc1c61125202de264f4acdd1984d69d1c10f2bd5e"
     },
-    "reason": "AC-07 test_projects.Projects.test_new Custom project templates continue rendering into docs/index.html while project initialization and discovery passed unchanged."
+    "reason": "AC-07 test_projects.Projects.test_new Only shared handbook.html table wrapping CSS changed; project initialization, discovery and in-place adoption passed unchanged."
   },
   "FR-10": {
-    "inputs": "e3f37e8eeb0f0f66d7f295b0707c86758e50a6edb8538387d02f9219e669063b",
+    "inputs": "96c8c4d07e232e8d8d2bca6f8a21d6f8bb28e1426eb1e340265ae298016c75c9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "afbdea881bb6987160ad1676fcff886638ec1d20fad9c5fb05b39eb3828c2f3d",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -1386,7 +1386,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1521,10 +1521,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-08 test_obligations.Obligations.test_publish_once Multi-page handbook changes carry no tracker write or obligation logic; obligation reconciliation and publication checks passed unchanged."
+    "reason": "AC-08 test_obligations.Obligations.test_publish_once Only shared handbook.html table wrapping CSS changed; obligation tracking, reconciliation and publication guards passed unchanged."
   },
   "FR-11": {
-    "inputs": "2086ad9f9ae94d589b28bf6223fd4033b80329a6266b7aa4b113f48c06b81a0f",
+    "inputs": "c2b3c417686248a910d2520b5f201777b4b433146db8b6ef00140b6e99f160e8",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "885b7acd112556d5c74158af031a0296df80ba409ce6f97286e4482c9303ae2c",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -1672,7 +1672,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1715,10 +1715,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-09 test_development.Development.test_views Development status renders onto docs/handbook/development.html with rewritten cross-page artifact links and coverage links point to handbook/fr.html."
+    "reason": "AC-09 test_development.Development.test_views Shared handbook.html table wrapping CSS change updates #development td wrapping to break-word while preserving the unified development status model and rendered views."
   },
   "FR-12": {
-    "inputs": "9b9c50964aceabcd37a00d589a65a1b2237905ca5cdc39a9172cd980030f7ab8",
+    "inputs": "ec2f3e47d19caa9b05deabeda4ce9b7604297fd78e5434790e029e691359e36c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "ef56d0b1451501dede6fb05ddd2aa9b17e399d3848e52e87a127cb5f4a0182ac",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -1820,7 +1820,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -1949,10 +1949,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-10 test_development.ScopedReview.test_review_checklist Shared handbook.html and bindings validator changes did not alter verification or review gating; all scoped review checks passed."
+    "reason": "AC-10 test_development.ScopedReview.test_review_checklist Only shared handbook.html table wrapping CSS changed; dependency verification and scoped review gating passed unchanged."
   },
   "FR-13": {
-    "inputs": "08e6198e5e83847562d4d21fd1f4b1361f0c8daf4039e9144d536a49c9aba86e",
+    "inputs": "78f4891030afed2252f65124aac428b9b84be1d51dc59c797a484bcd387b0dd6",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "7f755489acbde38df6689e26d5a13a07b129e542790f5a8bc3b9e795c8fcf570",
       "binding:metadata/semantic.json#implementations/python/handbook.py": "c13ecd11b69493167d1d5d7ad35acfbadd1e48ff008333169f82e015eb0209f2",
@@ -2048,7 +2048,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2175,10 +2175,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-11 test_adoption.Adoption.test_protected Per-page digests in reports.json extend protected write checks to every docs/handbook/*.html subpage while mixed-region and rollback tests passed."
+    "reason": "AC-11 test_adoption.Adoption.test_protected Only shared handbook.html table wrapping CSS changed; protected writes, mixed sections and rollback checks passed unchanged."
   },
   "FR-14": {
-    "inputs": "53956dcb0bb4b175f30d87f982ef2b5906434e85f0e4df0fbb7472918e99a575",
+    "inputs": "93490d20556f68c76d66fb5b775275df23ddbb2a8139bb74fe1dd1a671187bc9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8708a536536d71979b7a317f7b19a6e18adb14c4bd512e9a792c9c97f6aa50c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -2277,7 +2277,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2312,10 +2312,10 @@
       "test:tests/python/test_adoption.py": "def70dd4c0ce3985ef12e474535ffb67d28b8dedbb2c612ffea03df4931ff833",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2"
     },
-    "reason": "AC-12 test_adoption.Adoption.test_agent_pack Handbook page splitting does not affect agent workflow installation or synchronization; all agent pack checks passed."
+    "reason": "AC-12 test_adoption.Adoption.test_agent_pack Only shared handbook.html table wrapping CSS changed; portable agent workflow installation and sync checks passed unchanged."
   },
   "FR-15": {
-    "inputs": "bc51055c07d7638175a28b175be50c0ea7cf54ba0549042d5f1c852f835ed7c6",
+    "inputs": "aa68abbec6579ec05c1844e4d12f352df779a42df7af1ac56f5733c04f7249bc",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5460903945ab5deb0bb618b2a80be4545ff684460499d90419a57f0a6e3e0509",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -2420,7 +2420,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2456,10 +2456,10 @@
       "test:tests/python/test_incremental.py": "36c761138ce4fb4361d87cd5b339c0e627dd239034ea0d25c92e10a69063ceb0",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-13 test_semantic.Graph.test_profile Ontology vocabulary and schema validation are untouched by handbook pagination; profile checks passed."
+    "reason": "AC-13 test_semantic.Graph.test_profile Only shared handbook.html table wrapping CSS changed; versioned vocabulary and schema validation passed unchanged."
   },
   "FR-16": {
-    "inputs": "ce21e6727feeede00c84f4f695c7f7d34a70c3f504ed3900e88523afa9a6639b",
+    "inputs": "557ceec276cc67e1be5a8674f1432c188821c09c8e6d443e5897b3ca2fb68485",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "47e0f51e2b8b33b4b45a4ae17ff2064dc053e477ed3ce24ef30533fdc2ef0789",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -2625,7 +2625,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2668,10 +2668,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-14 test_semantic.Graph.test_roundtrip Adding FR-08 function bindings for handbook helpers and requirement_rows preserves assertion identity and round-trip graph semantics."
+    "reason": "AC-14 test_semantic.Graph.test_roundtrip Only shared handbook.html table wrapping CSS changed; typed assertion identity and round-trip semantics passed unchanged."
   },
   "FR-17": {
-    "inputs": "b4f50c6767d53ae1a1b934c429909544bd23aa95cd79af3b8bc7f23ca6a68188",
+    "inputs": "8be97763bcf5fb58d2cd5b6f0c3919a0bb19db09dd046aa3896e6c7af20f745b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5ffbbbcac28b9b85aeaa50f7eaf1ce4e387767472cdda1ef58d160e1f5709d52",
       "binding:metadata/semantic.json#implementations/python/project.py": "2319b5b1da922e202606f71efd9b8530487a011e31adf14d848b6699d74db974",
@@ -2780,7 +2780,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -2909,10 +2909,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-15 test_semantic.Graph.test_external New handbook function region bindings resolve cleanly in semantic.json; external region and lineage tests passed."
+    "reason": "AC-15 test_semantic.Graph.test_external Only shared handbook.html table wrapping CSS changed; external region resolution and split lineage checks passed unchanged."
   },
   "FR-18": {
-    "inputs": "889a0993a51b26997a83627f75fa7e56a9f8181e3dc1835d99523705677e7c52",
+    "inputs": "5c99a9f6b6b91ee80707e130102590406334fa0877c707e533df8c49df9856f1",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0fe3ebb3560b6582615d6bff6263ae976316317ae45ce46f6c96c300f1b9138f",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -3085,7 +3085,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -3129,10 +3129,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-16 test_semantic.Graph.test_queries Graph path queries are unaffected by multi-page handbook rendering; all query tests passed."
+    "reason": "AC-16 test_semantic.Graph.test_queries Only shared handbook.html table wrapping CSS changed; bounded graph queries and history checks passed unchanged."
   },
   "FR-19": {
-    "inputs": "23a2449befe58fd6e002353d9c8964c1642c40577fa17b3eb3164e9c2a7338a1",
+    "inputs": "61c664b47940e28e7a418bc18d7e9c001e58856feaf60170ee0cb2af4fc4d8de",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0479f2274d18345d572e0276387bb9d9120d33451486531cc7ea923ff469a52a",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -3328,7 +3328,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -3467,10 +3467,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-17 test_queries.Queries.test_switch Conditional read tracking is unaffected by handbook pagination and updated bindings; all read tests passed."
+    "reason": "AC-17 test_queries.Queries.test_switch Only shared handbook.html table wrapping CSS changed; conditional property read tracking passed unchanged."
   },
   "FR-20": {
-    "inputs": "8f534e1a03d3e7993e1cfa2a68f800df3caad42837b2915afd574e19c124a6dc",
+    "inputs": "51886bd3461fa85dd2eb0c423fb6e2a3e4a6dc5eb03c8ca0f34195d40599c882",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fc1457c20a6f29d51d7be739f8de2cbdb8b2ca1b2e4eb66a3b5dc47ae013a6f3",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -3669,7 +3669,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -3808,10 +3808,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-18 test_incremental.Replay.test_diamond Warm and cold graph replay remain equivalent after adding handbook helper bindings."
+    "reason": "AC-18 test_incremental.Replay.test_diamond Only shared handbook.html table wrapping CSS changed; incremental index warm and cold equivalence passed unchanged."
   },
   "FR-21": {
-    "inputs": "0a1127ff7825fd9ff01edaea90bcaa4ce0abacd5a496c6d45fb2b563eb16fb88",
+    "inputs": "b3e5e19aadef69c02a0c4d89be6dc8fb8192b638e541bf159927c7b6be53c8fc",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "7323b947974267d6cbb1b7622544b48a770bba54a64a1e32112c2d3797c07c50",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -3983,7 +3983,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4026,10 +4026,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-19 test_semantic.Graph.test_static Python static extraction and provider relinking passed unchanged with the updated handbook.py helpers."
+    "reason": "AC-19 test_semantic.Graph.test_static Only shared handbook.html table wrapping CSS changed; Python static observation extraction passed unchanged."
   },
   "FR-23": {
-    "inputs": "790148024c0f00cb7a6aceeb6bd51f0c4ed76eb2f8388a148ea1ceed09d08fdf",
+    "inputs": "a7e19e37f31b83556851661a3f9a5b47958280f9ce0502eeed3546fe413778c0",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c49c0b1c3b9c96bd5293373441d84880d2d5d8cc7e0afb68033de4dab4b5d2e2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4178,7 +4178,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4316,10 +4316,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-21 test_revalidation.Revalidation.test_switch Revalidation planning is unaffected by handbook pagination; only shared template and bindings validator inputs changed."
+    "reason": "AC-21 test_revalidation.Revalidation.test_switch Only shared handbook.html table wrapping CSS changed; semantic revalidation cutoff and circular support checks passed unchanged."
   },
   "FR-24": {
-    "inputs": "5959c990bbdfe08d2e05070a5923d8a7f2232b0b9e8a51608ca087aca759b7c0",
+    "inputs": "5a4f8f85e3aca1edd75877d04fbecc73592393a3629088402380bfa7b10f06d1",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "adf8f4e1e70ef4700d846a63d6c0c44526c0532cc7283942403fcc406ec67cd2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4481,7 +4481,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4620,10 +4620,10 @@
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-22 test_controlled.Controlled.test_obsolete Multi-page handbook rendering adds no repair authority; all controlled repair boundary tests passed."
+    "reason": "AC-22 test_controlled.Controlled.test_obsolete Only shared handbook.html table wrapping CSS changed; bounded repair staging and protected region checks passed unchanged."
   },
   "FR-25": {
-    "inputs": "b3fb7f1f2d2a92e25e8af8b3b1aae8066dca487e3e179414c7b21bc3052edc96",
+    "inputs": "fb7f7804ed10f8d773095b42f50c9424578ee6d6708526587921af669883734f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "ddf33e28e0317aa7808cec427212b0efd76e1065e5a94cc38d4a9acb8b4e4db7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -4825,7 +4825,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -4872,10 +4872,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses Scoped graph exploration is unchanged by handbook pagination; all exploration checks passed."
+    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses Only shared handbook.html table wrapping CSS changed; read-only scoped exploration checks passed unchanged."
   },
   "FR-26": {
-    "inputs": "44ed74f03bf1a755ff415c97bf5fcc1a1004a559a40207413b920e5d9eba0f89",
+    "inputs": "03615d9d3750c407edcdcd70001dc7c4eafe378e7b821fc1e8e3751143fee215",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5547b912236a507b2d582fbaa486181ab9590ae7ae61bc67f2a99bffa84d7809",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -5074,7 +5074,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -5308,10 +5308,10 @@
       "validator:core:tools/core_adapter.py": "3a3c487eac41c410234f4955f30361ddfe4edbb07599d904c66f142a7ff98c73",
       "validator:core:tools/core_contract.py": "63c1345a00bf22eda7efd1a271ca1bb5abdd73baa0afbea59c38b57045d40d19"
     },
-    "reason": "AC-27 test_selfhost.SelfHosting.test_coverage All 5 new handbook helpers and requirement_rows are bound to FR-08, bindings and core validators passed, and coverage.html links to handbook/fr.html#FR-XX."
+    "reason": "AC-27 test_selfhost.SelfHosting.test_coverage Only shared handbook.html table wrapping CSS changed; self-hosting audit, coverage, bindings and core validators passed unchanged."
   },
   "FR-30": {
-    "inputs": "1605b6a74a3b1523337ac06f84c96874e090b4ffa45cb1ee27fd01859934cfb4",
+    "inputs": "04cbedb72622ea49bdddd0f1538321aa3fa72b65f83f23e34905380f55df6b48",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "cd34b761135adb021e8982689b0307fc81a0434d9ea21bbb55bed32deac675d6",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -5517,7 +5517,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -5565,10 +5565,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings Relevance context compilation is unaffected by handbook pagination; all relevance tests passed."
+    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings Only shared handbook.html table wrapping CSS changed; relevance context compilation checks passed unchanged."
   },
   "FR-31": {
-    "inputs": "4ad9785a3a5605a3f293cf70a6e1909ecae1e638a10db844459fc96de090e820",
+    "inputs": "5022d05210de9167675669701e017c84ad4f42f04c11046cf46154d75b42ce36",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "94750abf6ac1330945c1dd90213383fba74d2f958799c3f5b2114f2c3e4218ad",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -5800,7 +5800,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -5850,10 +5850,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback RULE-04 pagination changes only Pages layout; focused test selection and fallback passed unchanged."
+    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback Only shared handbook.html table wrapping CSS changed; focused Python test selection and fallback checks passed unchanged."
   },
   "FR-32": {
-    "inputs": "f4c5470ad265b8fb44214b8ed53fbcdfa401b67b1bb26db9e4277a4d5311761b",
+    "inputs": "0a68976c20351ed76f2a7cf335bc7225e9607892e64e4d1625c89dc452683a00",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8de58a6571e5ab02cc3cc531c3557b4721928a24d199cc5e214223026da993bf",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -6085,7 +6085,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -6136,10 +6136,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage Framework relevance classification remains complete with zero unclassified clauses after handbook pagination."
+    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage Only shared handbook.html table wrapping CSS changed; framework relevance lattice classification passed unchanged."
   },
   "FR-33": {
-    "inputs": "3216c7c8567dcc4db73d3d6cf555eb6a15849da053b8456472b3d0b72fe1b917",
+    "inputs": "28285d30c8564fb427d71ec2545ea22cd43ecfe8878301d45a509fb9dc791f55",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "919e1aae20485901216b506bc4658bd8b238a048fe4f2eceb2589036adb8c0d1",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -6382,7 +6382,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -6433,10 +6433,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts RULE-04 multi-page layout does not alter installed agent contracts; all checks passed."
+    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts Only shared handbook.html table wrapping CSS changed; installed agent workflow contracts passed unchanged."
   },
   "FR-34": {
-    "inputs": "d57c4a62bbf9e011ee24e7579a65199a575f73fcc8e0cddd6fefe49b5a5f46f8",
+    "inputs": "cea56a530c031263386ff715db2de8c5991a07db4bdbf2d295bfab4bc6590c7c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "eb0647967768e0cfd79c63931c2d1c39d3d07c591446987502dc8be1b3b3e093",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -6695,7 +6695,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -6748,10 +6748,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance Staged relevance admission passed with zero pending findings after handbook pagination."
+    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance Only shared handbook.html table wrapping CSS changed; commit-time staged relevance admission passed unchanged."
   },
   "FR-35": {
-    "inputs": "962a32742529dd2acf4e92044b502da056b5f64afa7dca45aefa88231fa712db",
+    "inputs": "41eb7210131def3d06c5142d78bd439adeef2766c67ad933ba27afb8f585f0b9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "bb5793817968714822040715ef492d7b0691dc52d737030428fbd20b7fd998d4",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -6987,7 +6987,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7039,10 +7039,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions Ownership review across 65 mapped files passed with zero omissions after adding handbook helpers."
+    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions Only shared handbook.html table wrapping CSS changed; relevance omission detection passed with zero findings."
   },
   "FR-36": {
-    "inputs": "e6deba9f20bf77cda09fa6d07fa1192027a46d09f36197b8307c8899301fef89",
+    "inputs": "2034670ea0d26e3a530a79bcadcf313b31f98172cdf980fe0133e780cac410de",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "65a99969a6d46e631929f00b6111d02cebab0a410b4f87f5a56f61d52a95d549",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -7281,7 +7281,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7333,10 +7333,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness Exclusion disposition freshness is unaffected by handbook pagination; check passed."
+    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness Only shared handbook.html table wrapping CSS changed; relevance disposition freshness checks passed unchanged."
   },
   "FR-37": {
-    "inputs": "cfb53a19af17cd2d96aa0edc819b084a080034f84a8b95659c52c51c6adfc8ac",
+    "inputs": "6d010365971250121d421a76b350d609c1a4ee1742d4aa46f5e4fa8804166f98",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a78d0acdc8b9362e53228ef425cd6a363d1c6857622bfaff24f50768ae7a53f9",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -7603,7 +7603,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7657,10 +7657,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-38 test_relevance_review.Review.test_incremental_review Incremental relevance review gate is unaffected by handbook pagination; check passed."
+    "reason": "AC-38 test_relevance_review.Review.test_incremental_review Only shared handbook.html table wrapping CSS changed; incremental relevance review gate passed unchanged."
   },
   "FR-38": {
-    "inputs": "80823354dc4f68716495df3a676cc51faf1359aaf72b92d9f6b3e91ca7c0fb8d",
+    "inputs": "45cde7d613db9b0d817920ace506a7790c59b4e638f091496a2ca4ad42f2945f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fd8e7c9d558f9c253de6e06fc2fd00dc44faceabe6c074ceb7a2c7d2b1ee2868",
       "binding:metadata/semantic.json#implementations/python/brief.py": "8d98e771139b87a4a8b4e1f25836dcb796694ba273173ab568861c42634d1e6c",
@@ -7830,7 +7830,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -7874,10 +7874,10 @@
       "test:tests/python/test_revalidation.py": "e27a8369c302a73d89faa81a0add4d993a8089efbe761edb0941237fb184ca7d",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses Reflective registry projection and schema witnesses are unaffected by handbook pagination."
+    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses Only shared handbook.html table wrapping CSS changed; reflective registry projection and schema witnesses passed unchanged."
   },
   "FR-39": {
-    "inputs": "5b5b83a3c1e59c3a7401b71a18f0fb2712ac779688df1ec9cc52eb0d47caa4b1",
+    "inputs": "41773aa7e0498bf5275d1025ec6f5f39d41d60557bb0b55e1108f761696a1020",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a5a53d5446a7e8b6b75cdb163d551f9f2e8c446234c14aee610cabe0af5371f5",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -8102,7 +8102,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8154,10 +8154,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection Model projection and feasible scope rules are unaffected by handbook pagination; checks passed."
+    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection Only shared handbook.html table wrapping CSS changed; system model projection and relevance parity passed unchanged."
   },
   "FR-40": {
-    "inputs": "3cca16ea26897cddfa1e8cdc730a9c77b7d55945413ba7fc8918cd7a4f238803",
+    "inputs": "53cf30a9b5a8b54cce9d2a06c63c2537fc28b775c5527b94e8d8c3c9243a81a7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a3411d6ef5f85565b8d796cd2c0e51c7d23a78fafdd62ca16a67b09f2dedc8fb",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -8386,7 +8386,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8439,10 +8439,10 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary Capability planning and effect boundaries are unaffected by handbook pagination; checks passed."
+    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary Only shared handbook.html table wrapping CSS changed; typed capability discovery and effect boundary checks passed unchanged."
   },
   "FR-41": {
-    "inputs": "bbc03c5bd95b07a219c0c2611165ebbad592c6ae729c1063fa65b3a5fc84c61a",
+    "inputs": "4557a7af7d91517130b5a36c9c28d5db5ed7b3e357c6f1bf014d6bdd3dca79eb",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "12afd4a16155c1c917a7f388df6dc6b5a9745646846471eced5f64c9d98f4130",
       "binding:metadata/semantic.json#implementations/python/brief.py": "8d98e771139b87a4a8b4e1f25836dcb796694ba273173ab568861c42634d1e6c",
@@ -8628,7 +8628,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8676,10 +8676,10 @@
       "test:tests/python/test_rules.py": "3d305f84e3cbf624417d05dbf66203da76e2a20aef564ea628e21ce1cbb183af",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-42 test_rules.Rules.test_completeness Scoped rule evaluation and completeness checks are unaffected by handbook pagination; checks passed."
+    "reason": "AC-42 test_rules.Rules.test_completeness Only shared handbook.html table wrapping CSS changed; declarative rule evaluation and completeness checks passed unchanged."
   },
   "FR-42": {
-    "inputs": "b2cf69f0d7cd479fe7b75ec30cd9167c19395a360ff06f593fa5c2394e188459",
+    "inputs": "03eb30bebfe9d3c08b6badc55595274216821b07d9b245f308b3a32c37377478",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "294c3f5321b6b1b4bb015cb5ae74370a2e3720982f9d90dae708e933b5b414c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "a0aade1d166f5ade843e53d7ecf084e88b3c0055e73bf5837e1c09971f56c9d5",
@@ -8911,7 +8911,7 @@
       "shared:implementations/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "shared:implementations/python/contracts.py": "165834a911f18fa2ca72f49128cb704d83d8cbe2c5c21285425fbefb3ae87e02",
       "shared:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "shared:implementations/python/handbook.html": "5a3db7b3dfc22b812d833c97870d5156f52ba91d12e3589d9d6947806aa86ce2",
+      "shared:implementations/python/handbook.html": "db553a7dd59621bc56055fab9b66612b198a0155e86c886861f99635b2121742",
       "shared:implementations/python/records.py": "c82ebb22a1dd2215289860a8595dd2ee8e81fda8ee27b774d0476d3aa12e8849",
       "shared:implementations/python/workflows.json": "eb58623803011f46b6b578202ec29b2897e3060177eeb6734d2b2c2e2b50e7be",
       "shared:metadata/context-compilation.json": "2ce118e1118065bb831fa7572bbaaa2ce2457f393657fd1e83a765d8f42c3fe5",
@@ -8966,6 +8966,6 @@
       "test:tests/python/test_selfhost.py": "77f1a8f5cc4bd2a2d59476f690c225ff4c063f3eac34c425ffb398eb1413b7f8",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-43 test_learning.Learning.test_independent_decision Ontology proposal comparison and independent review ledger are unaffected by handbook pagination; checks passed."
+    "reason": "AC-43 test_learning.Learning.test_independent_decision Only shared handbook.html table wrapping CSS changed; ontology learning and independent review checks passed unchanged."
   }
 }
