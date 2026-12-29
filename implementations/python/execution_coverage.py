@@ -443,7 +443,7 @@ def branch_distinction(receipt: Mapping[str, Any], branch_id: str) -> dict[str, 
             break
     if branch is None:
         raise ValueError(f"unknown branch {branch_id}")
-    tests = receipt["observations"]["tests"]  # type: ignore[index]
+    tests = receipt["observations"]["tests"]
     assert isinstance(tests, dict)
     outcomes: dict[str, list[str]] = {}
     for outcome in branch.get("outcomes", []):
@@ -653,10 +653,10 @@ def reconcile(
                             continue
                         selected = region.get("selected") if isinstance(region.get("selected"), dict) else None
                         if selected and selected.get("path") == path and selected.get("line") == line:
-                            return key
+                            return str(key)
                     loc = node.get("location")
                     if isinstance(loc, dict) and loc.get("path") == path and loc.get("line") == line:
-                        return key
+                        return str(key)
         if test_id in nodes and isinstance(nodes[test_id], dict) and nodes[test_id].get("kind") == "Test":
             return test_id
         # Match module.Class.method against a test declaration's path and method name.
@@ -725,11 +725,12 @@ def reconcile(
             declared.append(entry)
         else:
             graph_test = map_test(source) if isinstance(source, str) else None
-            if source in tests:
+            test_id: str | None
+            if isinstance(source, str) and source in tests:
                 test_id = source
             else:
                 matching = [t_id for t_id in tests if map_test(t_id) == graph_test] if graph_test else []
-                test_id = matching[0] if len(matching) == 1 else None
+                test_id = str(matching[0]) if len(matching) == 1 else None
             if test_id is None:
                 entry.update(status="unknown", reason="declared test has no matching execution observation")
                 if complete and source in nodes:
@@ -885,7 +886,7 @@ def _subject_path(subject: str, receipt: Mapping[str, Any]) -> str | None:
         return path
     span = info.get("span")
     if isinstance(span, dict) and isinstance(span.get("path"), str):
-        return span["path"]
+        return str(span["path"])
     return None
 
 
@@ -1277,12 +1278,14 @@ def prioritize_tests(
                     if info.get("kind") == "function":
                         continue
                     sspan = info.get("span") or info.get("branch_span") or {}
+                    fstart = fspan.get("start_line", fspan.get("line")) if isinstance(fspan, dict) else None
+                    fend = fspan.get("end_line", fstart) if isinstance(fspan, dict) else None
+                    sstart = sspan.get("start_line", sspan.get("line")) if isinstance(sspan, dict) else None
                     if (isinstance(fspan, dict) and isinstance(sspan, dict)
                             and fspan.get("path") == sspan.get("path")
-                            and isinstance(fspan.get("start_line", fspan.get("line")), int)
-                            and isinstance(sspan.get("start_line", sspan.get("line")), int)
-                            and fspan.get("start_line", fspan.get("line")) <= sspan.get("start_line", sspan.get("line"))
-                            <= fspan.get("end_line", fspan.get("start_line", fspan.get("line")))):
+                            and isinstance(fstart, int) and isinstance(fend, int)
+                            and isinstance(sstart, int)
+                            and fstart <= sstart <= fend):
                         relevant.add(subject)
             relevant.add(target)
         elif isinstance(path, str):
@@ -1746,12 +1749,14 @@ def run(root: Path, index: Callable[..., t.Rows], args: t.Namespace) -> int:
         else:
             import semantic
         receipt = records.load(_input_path(root, args.receipt))
-        groups: t.Records = {}
-        rows = index(root, interventions=groups)
-        graph = semantic.snapshot(root, rows) if getattr(args, "graph", True) else None
-        baseline = records.load(_input_path(root, args.baseline)) if getattr(args, "baseline", None) else None
+        report_groups: t.Records = {}
+        rows = index(root, interventions=report_groups)
+        report_graph: dict[str, Any] | None = semantic.snapshot(root, rows) if getattr(args, "graph", True) else None
+        report_baseline: dict[str, Any] | None = (
+            records.load(_input_path(root, args.baseline)) if getattr(args, "baseline", None) else None
+        )
         policy = load_policy(root, getattr(args, "policy", None))
-        result = report(root, receipt, graph, baseline=baseline, policy=policy,
+        result = report(root, receipt, report_graph, baseline=report_baseline, policy=policy,
                         changed_paths=getattr(args, "changed_path", None) or None)
         if getattr(args, "text", False):
             print(render_text(result), end="")

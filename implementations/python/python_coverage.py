@@ -177,7 +177,7 @@ def extract_universe(
                 self.function_owner.pop()
                 self.stack.pop()
 
-            def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+            def _visit_function(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
                 # Decorators/defaults execute in the enclosing scope.
                 for decorator in node.decorator_list:
                     self.visit(decorator)
@@ -186,7 +186,11 @@ def extract_universe(
                         self.visit(default)
                 self.function(node)
 
-            visit_AsyncFunctionDef = visit_FunctionDef
+            def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+                self._visit_function(node)
+
+            def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
+                self._visit_function(node)
 
             def visit_ClassDef(self, node: ast.ClassDef) -> None:
                 self.stack.append(node.name)
@@ -214,7 +218,7 @@ def extract_universe(
                     branch_id = f"py:{rel}:{branch_span['start_line']}:{branch_span['start_column']}:branch"
                     outcomes = _branch_outcomes(rel, node, raw)
                     kind = type(node).__name__
-                    branch = {
+                    branch: dict[str, Any] = {
                         "id": branch_id,
                         "subject": branch_id,
                         "kind": kind,
@@ -525,7 +529,7 @@ def collect(
         backend_name = "specmake-trace"
     cov: Any = None
     if backend_name == "coverage.py":
-        import coverage  # type: ignore[import-not-found]
+        import coverage
         cov = coverage.Coverage(branch=True, data_file=None, config_file=False)
 
     start = time.monotonic()
@@ -733,7 +737,7 @@ def collect(
             arcs = arcs_by_bucket.get(key, {})
             functions = functions_by_bucket.get(key, set())
             obs = _observation_for_lines(indexes, lines, arcs, functions)
-            entry = dict(obs)
+            entry: dict[str, Any] = dict(obs)
             entry["status"] = result.status.get(test_id, "passed")
             location = result.locations.get(test_id)
             if location:
