@@ -36,6 +36,15 @@ class SelfHosting(unittest.TestCase):
             )
 
     def test_drill(self):
+        import ast
+
+        manifest = json.loads((selfhost.ROOT / "metadata/implementations.json").read_bytes())
+        start, end = manifest["outputs"]["review-decision"]["region"]
+        source = (selfhost.ROOT / "implementations/python/development.py").read_text()
+        writable = ast.parse(source[source.index(start):source.index(end)]).body
+        self.assertEqual(len(writable), 1)
+        self.assertIsInstance(writable[0], ast.FunctionDef)
+        self.assertEqual(writable[0].name, "review_state")
         result = selfhost.drill(selfhost.ROOT)
         self.assertTrue(result["protected"])
         self.assertEqual(result["witness"]["expected"], ["stale"])

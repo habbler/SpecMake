@@ -17,7 +17,7 @@
   "escalate": true,
   "resolution": {
     "OBL-01": "b62a496ae0b479f14ff7ed08aede4ce8e5fdf2f11f0b67ecf90f887b83d3e18d",
-    "AC-01": "b1fed0a121dd0793f4420addea404a8927a6b1dd04d685f1127a9106a051d0bc",
+    "AC-01": "ea8dfc265f292517b0e186eefd50237cbb2ee7a627dfd99836691afab7dab19c",
     "ADR-19": "b67e9e00a87f07576839e6c2388e597539ac3f9d5abba3660f1d6099aaace168",
     "ARCH-05": "6f81bcea1e2846ab1a3191000e6ec7d74ee6afb42aeaf6e2205e757f8a6009c8",
     "FR-01": "c9c6a0b7afd14b2b7db813696a36b9ceb0f766f3c6f7c5983b17858a455c1d80",

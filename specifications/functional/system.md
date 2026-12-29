@@ -54,7 +54,7 @@ Projects configure named checks with a command, subjects, optional file patterns
 
 For requirements declared verified or released, require an explicit review of the claim, acceptance cases and mapped checks. Bind a reason to the reviewed inputs. Passing checks alone cannot renew this decision. Missing or stale review blocks the requirement, dependent milestones and the project check. A review cannot override failed evidence or open blockers.
 
-For semantic suites, scope each decision to its declared dependencies and shared inputs. Report changed inputs and the checks required to reconsider them. Preserve global execution evidence and fall back conservatively when scope is uncertain.
+For semantic suites, scope each decision to its declared dependencies and shared inputs. Report changed inputs and the checks required to reconsider them. Preserve global execution evidence and fall back conservatively when scope is uncertain. Preview shared preservation groups and explicitly record a reviewed, exact transition for named consumers without rewriting their original decisions. Expose remaining differences and distinguish retained acceptance from direct acceptance. Require individual review for semantic, dependency or test changes and current independent execution evidence for eligibility.
 
 ## FR-13 Preserve authored content during generation
 
