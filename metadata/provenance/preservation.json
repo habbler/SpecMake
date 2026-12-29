@@ -1242,6 +1242,122 @@
       "reason": "Shared runtime-coverage delivery updates CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
       "version": 2
     },
+    "1e50984ba69728462f11c15bfa29800abf0db276d5d0469e7799b36d28a386d3": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-10": {
+          "cases": [
+            "AC-08"
+          ],
+          "checks": [
+            "test_obligations.Obligations.test_blockers",
+            "test_obligations.Obligations.test_publish_once",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_projects.Projects.test_tracker_round_trip",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "05290daa7d14fa4614c76d5a04254e1eecf0171c851b4c214941e31b19d932a2"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ],
+        "validator:bindings": [
+          "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+          "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+        ],
+        "validator:bindings:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+          "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+        ],
+        "validator:bindings:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "validator:bindings:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "validator:bindings:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "validator:bindings:metadata/semantic.json": [
+          "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+          "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+        ]
+      },
+      "evidence": "AC-08 test_obligations.Obligations.test_blockers and test_projects.Projects.test_tracker_round_trip passed with the refreshed binding inventory. Blocked work stayed blocked and the offline round trip resolved the obligation.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "487245b034e8a0cc3167e2bc2b80e089e2533b2d260fca64fc5f4b0d1aef9397",
+      "reason": "The module assignment names the new inspection flag. Temporary graph and artifact databases preserve the query results and leave tracker publication and obligation ownership untouched.",
+      "version": 2
+    },
     "20c58eaa9e4ae7ecdbfc6861c8e2343be5735ee522b85f47a673c53449e94704": {
       "authority": "SpecMake coverage feature review",
       "consumers": {
@@ -2589,6 +2705,76 @@
       "execution": "470ede4a79a8b7936256a0d1056a053ae2b5489565e8bf70b25202cfa7bedef1",
       "plan": "f08f1386c81d8f43adf8a4c9a819a4f8fdf2e81b1e1be112c0dc655a1c06bf04",
       "reason": "Shared runtime-coverage delivery updates declaration bindings, CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
+      "version": 2
+    },
+    "28d0a989588d79fafda9ec1166b0a09a9ab2d8ba4d77502a1233734856b9e77b": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-38": {
+          "cases": [
+            "AC-39"
+          ],
+          "checks": [
+            "test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node",
+            "test_reflective_registry.ReflectiveRegistry.test_authority_boundary_instances_cannot_modify_registry",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_revalidation_with_projected_definitions",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses",
+            "test_reflective_registry.ReflectiveRegistry.test_collection_scopes_preserve_legacy_members",
+            "test_reflective_registry.ReflectiveRegistry.test_every_schema_recheck_has_schema_traversal_witness",
+            "test_reflective_registry.ReflectiveRegistry.test_historical_profile_interpretation",
+            "test_reflective_registry.ReflectiveRegistry.test_invalid_candidate_preserves_prior_generation",
+            "test_reflective_registry.ReflectiveRegistry.test_partial_snapshot_gaps_preserved_in_schema_inspection",
+            "test_reflective_registry.ReflectiveRegistry.test_reorder_invariance",
+            "test_reflective_registry.ReflectiveRegistry.test_roundtrip_and_query_interface",
+            "test_reflective_registry.ReflectiveRegistry.test_schema_aware_queries_and_invalidation",
+            "test_reflective_registry.ReflectiveRegistry.test_targeted_invalidation_on_endpoint_change",
+            "test_reflective_registry.ReflectiveRegistry.test_tracked_reads_and_generalized_schema_recheck_property",
+            "test_reflective_registry.ReflectiveRegistry.test_unsupported_builtin_role_rejected_preserving_prior_generation"
+          ],
+          "entries": {
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "9975e609f8b72bcef1ac359c0b1b408e6edf12d975a92f6ce85948f55b538fa6"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ]
+      },
+      "evidence": "AC-39 test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node and the registry authority cases passed on b1c441d8a73b.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "1185801f57901a5468768cea51fcf920954feeaa25b23a6ce0f8c7fa651c23da",
+      "reason": "The scoped inspection flag is now assigned to FR-67. SQLite isolation changes neither schema identity nor authority. Ordinary registry queries continue to distinguish an assertion identifier from an ordinary node, and an isolated renewal query read all 39 decisions without creating a database.",
       "version": 2
     },
     "2b2d47c998387f9d5b9e5671492f29cfbbaa0f61f5743ebf6955e4aec5224274": {
@@ -6624,6 +6810,54 @@
       "reason": "Shared runtime-coverage delivery updates type-checked implementation files, declaration bindings, CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
       "version": 2
     },
+    "43d2e52ddf15fc0263e0a98aef1b959a912948160b0ca54173ecb7bafce997dd": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-15": {
+          "cases": [
+            "AC-13"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_profile"
+          ],
+          "entries": {
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "adbe00edc4a56968024f5ea3869472322412ad11da25327930b0364f7e144078"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ]
+      },
+      "evidence": "AC-13 test_semantic.Graph.test_profile admitted the valid edge and rejected invalid declarations. TEST-311 preserved the cold and warm cache conditions in both complete suite runs.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "08c283c98144d600bda33757add23840948a5f93bc21f5935f3da90f9ec69516",
+      "reason": "The FR-67 flag changes the SQLite destination during next while retaining artifact extraction, trace loading and profile rules. Other commands continue to publish the index normally.",
+      "version": 2
+    },
     "461befb248d14877652ffe541ba5cb2eb5b896711e796438ee4f8b6056ffd112": {
       "authority": "SpecMake coverage repair review",
       "consumers": {
@@ -9227,6 +9461,146 @@
       "execution": "53b096f5e026ed758897f33b8ba2a99392ac60fe08cefca903bd5fff95af6c35",
       "plan": "84ee7ba220ccdf5ffae8a02c601114648ad7f7511e7977a6db020c4bd3cd5f43",
       "reason": "Shared runtime-coverage delivery updates CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
+      "version": 2
+    },
+    "701d0592a9b01b6f4473118cb39b12f19ceab0ea5b5e6896d46b23908ebc6b81": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-05": {
+          "cases": [
+            "AC-04"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_conflict",
+            "test_bootstrap.Bootstrap.test_targets",
+            "test_controlled.Controlled.test_conflicts",
+            "test_controlled.Controlled.test_generate",
+            "test_controlled.Controlled.test_owners",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "cd3b3c162a173149334f9987119168b2464a3705b7ca0c7bf806761060ac9dd5"
+        },
+        "FR-13": {
+          "cases": [
+            "AC-11"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_edited_and_concurrent",
+            "test_adoption.Adoption.test_mixed",
+            "test_adoption.Adoption.test_protected",
+            "test_adoption.Adoption.test_rollback",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "217ea6444e155686e4c27fae7ef735e24f642fe8d4460209101a519403ef1028"
+        }
+      },
+      "entries": {
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ],
+        "validator:bindings": [
+          "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+          "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+        ],
+        "validator:bindings:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+          "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+        ],
+        "validator:bindings:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "validator:bindings:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "validator:bindings:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "validator:bindings:metadata/semantic.json": [
+          "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+          "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+        ]
+      },
+      "evidence": "AC-04 test_bootstrap.Bootstrap.test_conflict rejected competing owners and AC-11 test_adoption.Adoption.test_edited_and_concurrent preserved manual bytes. Both passed in final 294-test discovery and recording.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "0053c39dc3caf1694c864623bdb0edf9e14dcf1280f189c417e051438b32aba9",
+      "reason": "The added FR-67 module assignment covers inspection state and preserves the contracts.py mapping. Bindings now include two guidance helpers. Neither change alters ownership conflicts or authored-region protection.",
       "version": 2
     },
     "736105744a000a51bfe7f09b1e0d8ef0a467f7f931285cdec5bf23fdf607ca52": {
@@ -13308,6 +13682,189 @@
       "execution": "470ede4a79a8b7936256a0d1056a053ae2b5489565e8bf70b25202cfa7bedef1",
       "plan": "44d4267f63c4cf76d6b4decb5cb2ada3fd0fe5367e690674b5fbeb72c53a45e4",
       "reason": "Shared runtime-coverage delivery updates declaration bindings, CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
+      "version": 2
+    },
+    "ad166cbf7f248e243f64a3afdf090dbc8661341d7fd2bf4da4a1f64580c1d9f5": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-26": {
+          "cases": [
+            "AC-26",
+            "AC-27"
+          ],
+          "checks": [
+            "test_selfhost.SelfHosting.test_audit",
+            "test_selfhost.SelfHosting.test_coverage",
+            "test_selfhost.SelfHosting.test_drill",
+            "test_selfhost.SelfHosting.test_polyglot_semantic_inventory_and_symbols",
+            "test_selfhost.SelfHosting.test_verification_links",
+            "validator:bindings",
+            "validator:core"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ],
+            "validator:core": [
+              "ccb502900c28cb1ca8d8abe6d3f35b98c57a29ff26deda2d6a30fd2ce0663226",
+              "89d0718ae0803e0a4e7286a1a32f2b940f22797ae13268126db3143d61df160e"
+            ],
+            "validator:core:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:core:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:core:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:core:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:core:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:core:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "2cf261f374e2500ebe9114f8997714a958c3be33f0cce609c4b937c653566317"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ],
+        "validator:bindings": [
+          "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+          "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+        ],
+        "validator:bindings:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+          "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+        ],
+        "validator:bindings:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "validator:bindings:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "validator:bindings:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "validator:bindings:metadata/semantic.json": [
+          "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+          "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+        ],
+        "validator:core": [
+          "ccb502900c28cb1ca8d8abe6d3f35b98c57a29ff26deda2d6a30fd2ce0663226",
+          "89d0718ae0803e0a4e7286a1a32f2b940f22797ae13268126db3143d61df160e"
+        ],
+        "validator:core:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "validator:core:implementations/python/evidence_guidance.py": [
+          "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+          "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+        ],
+        "validator:core:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "validator:core:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "validator:core:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "validator:core:metadata/semantic.json": [
+          "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+          "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+        ]
+      },
+      "evidence": "AC-26 test_selfhost.SelfHosting.test_audit and test_selfhost.SelfHosting.test_drill passed. Core and bindings passed with 395 of 467 functions linked and no audit errors. TEST-304 rejected empty survival, suite b1c441d8a73b.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "dcc08251b328983016ad561ee14211ceaad140d7604033eece5d21ca4356f817",
+      "reason": "Both added helpers have direct governing links and the module-level flag is assigned to FR-67. Core comparison and binding inventory expanded without modifying the trusted drill or oracle. The controlled review region is byte-identical. Independent replay counted one kill and one ungenerated obligation instead of two kills.",
       "version": 2
     },
     "ad42e73a10ae19ac31235f668fe95ba11fae77f44102a86c86784e1d4a25865a": {
@@ -17702,6 +18259,170 @@
       "reason": "Shared runtime-coverage evidence/validator/guidance transitions changed while existing contracts, assertions and mapped checks remain unchanged and independent AC-59 through AC-65 controls pass.",
       "version": 2
     },
+    "d9c36b57706e8e9a32b3db42d091418338a99e4c5b7d323e2d7c3a744507b712": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-04": {
+          "cases": [
+            "AC-03"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_unnecessary",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "a27af14d52054eb32a738ee3c04a2181f505bd1f03e3c5ffc070f410ddea69de"
+        },
+        "FR-17": {
+          "cases": [
+            "AC-15"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_external",
+            "test_semantic.Graph.test_lineage",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "2c768b5844edb93545f0ea64e63667d6e7afc2be4fa3c6b19739f0ff1de9638d"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ],
+        "validator:bindings": [
+          "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+          "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+        ],
+        "validator:bindings:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+          "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+        ],
+        "validator:bindings:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "validator:bindings:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "validator:bindings:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "validator:bindings:metadata/semantic.json": [
+          "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+          "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+        ]
+      },
+      "evidence": "AC-03 test_controlled.Controlled.test_during_checks rejected concurrent changes. AC-15 test_semantic.Graph.test_external followed the UTF-8 move. Final mapped suite 294 passed.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "abfe730c4a2bd8afb15ddb6e2485298de4b13b3375894cedc28c23eab2146432",
+      "reason": "The FR-67 context selects in-memory indexing only during inspection. Regular region resolution and repair still use their original snapshots. The binding audit covered both new helpers without changing repair permissions.",
+      "version": 2
+    },
     "da02283d382d0831af00c1221235eae753ebb55c5dda5e64f4c4e9bc635d9f2b": {
       "authority": "SpecMake coverage feature review",
       "consumers": {
@@ -17823,6 +18544,826 @@
       "execution": "53b096f5e026ed758897f33b8ba2a99392ac60fe08cefca903bd5fff95af6c35",
       "plan": "ec829498957f967a102e98b4274f200157ec211352adb602f9036f8465ba5d9e",
       "reason": "Shared runtime-coverage delivery updates CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
+      "version": 2
+    },
+    "db02f15bf71905c070b06d068b008956997c98d2b5901601a83933f4d31b9318": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-16": {
+          "cases": [
+            "AC-14"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_import",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_roundtrip",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "22004a388da087bd4e26862c7d2c59a651b7c1a8d55b09638fe5ec95f8c3dc38",
+              "e2a3b27d73212f3b1a84738db3a6ccda2b42a0c8493e99685b6772d0dfa2b2d4"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "fb808f2635927863fefe6278223bc5533805f3380f863aeb120599f4060f5f03",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:.agents/skills/implement/SKILL.md": [
+              "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
+              "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55"
+            ],
+            "shared:.agents/skills/implement/contract.json": [
+              "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+              "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a83ae259b428db65aa25300c1fe5d76e9587de4b81b031cbdaa569b232b46f",
+              "8b31560801a0dae0db6dae2e9a571936acd5c91fc318bab7c6432330370b2123"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "420f30d36652c69dc3d8991c25a17a6c5e0dc652b96f0eb6abea9ce99d3d7c94",
+              "60d6e1b6872f05ea0d186f24950ca1740dfc55d4bedc2dd6ae0bcfb3483ea13f"
+            ]
+          },
+          "original": "ce6d077616611c844e4f787b2b7eebcdffb9e33391f5e7bfdfd6fb865a80fa51"
+        },
+        "FR-18": {
+          "cases": [
+            "AC-16"
+          ],
+          "checks": [
+            "test_histories.Histories.test_graphs",
+            "test_queries.Queries.test_history",
+            "test_queries.Queries.test_removed_edge",
+            "test_queries.Queries.test_scope",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_queries",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "22004a388da087bd4e26862c7d2c59a651b7c1a8d55b09638fe5ec95f8c3dc38",
+              "e2a3b27d73212f3b1a84738db3a6ccda2b42a0c8493e99685b6772d0dfa2b2d4"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "fb808f2635927863fefe6278223bc5533805f3380f863aeb120599f4060f5f03",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:.agents/skills/implement/SKILL.md": [
+              "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
+              "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55"
+            ],
+            "shared:.agents/skills/implement/contract.json": [
+              "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+              "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a83ae259b428db65aa25300c1fe5d76e9587de4b81b031cbdaa569b232b46f",
+              "8b31560801a0dae0db6dae2e9a571936acd5c91fc318bab7c6432330370b2123"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "420f30d36652c69dc3d8991c25a17a6c5e0dc652b96f0eb6abea9ce99d3d7c94",
+              "60d6e1b6872f05ea0d186f24950ca1740dfc55d4bedc2dd6ae0bcfb3483ea13f"
+            ]
+          },
+          "original": "c078288699b688c343ff6c558f7cabefbe4591dd8b9a6bda0df7ce549d2d4ead"
+        },
+        "FR-21": {
+          "cases": [
+            "AC-19"
+          ],
+          "checks": [
+            "test_python_provider.PythonProvider.test_canonical_ast_across_versions",
+            "test_python_provider.PythonProvider.test_conditional_and_deferred",
+            "test_python_provider.PythonProvider.test_dynamic_and_nested",
+            "test_python_provider.PythonProvider.test_lambda_scope",
+            "test_python_provider.PythonProvider.test_missing_scope",
+            "test_python_provider.PythonProvider.test_parse_recovery",
+            "test_python_provider.PythonProvider.test_rebinding",
+            "test_python_provider.PythonProvider.test_sentinel_and_spans",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_static"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "22004a388da087bd4e26862c7d2c59a651b7c1a8d55b09638fe5ec95f8c3dc38",
+              "e2a3b27d73212f3b1a84738db3a6ccda2b42a0c8493e99685b6772d0dfa2b2d4"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "fb808f2635927863fefe6278223bc5533805f3380f863aeb120599f4060f5f03",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:.agents/skills/implement/SKILL.md": [
+              "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
+              "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55"
+            ],
+            "shared:.agents/skills/implement/contract.json": [
+              "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+              "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a83ae259b428db65aa25300c1fe5d76e9587de4b81b031cbdaa569b232b46f",
+              "8b31560801a0dae0db6dae2e9a571936acd5c91fc318bab7c6432330370b2123"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "420f30d36652c69dc3d8991c25a17a6c5e0dc652b96f0eb6abea9ce99d3d7c94",
+              "60d6e1b6872f05ea0d186f24950ca1740dfc55d4bedc2dd6ae0bcfb3483ea13f"
+            ]
+          },
+          "original": "aa84425be766a5815d5b13122c780a7e613ee855b0eff104add1d76f4ff5be9d"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/handbook.html": [
+          "22004a388da087bd4e26862c7d2c59a651b7c1a8d55b09638fe5ec95f8c3dc38",
+          "e2a3b27d73212f3b1a84738db3a6ccda2b42a0c8493e99685b6772d0dfa2b2d4"
+        ],
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "fb808f2635927863fefe6278223bc5533805f3380f863aeb120599f4060f5f03",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:.agents/skills/implement/SKILL.md": [
+          "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
+          "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55"
+        ],
+        "shared:.agents/skills/implement/contract.json": [
+          "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+          "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55"
+        ],
+        "shared:.agents/skills/verify/SKILL.md": [
+          "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+          "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+        ],
+        "shared:.agents/skills/verify/contract.json": [
+          "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+          "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+        ],
+        "shared:documentation/system-views.md": [
+          "78a83ae259b428db65aa25300c1fe5d76e9587de4b81b031cbdaa569b232b46f",
+          "8b31560801a0dae0db6dae2e9a571936acd5c91fc318bab7c6432330370b2123"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ],
+        "shared:metadata/relevance-evidence.json": [
+          "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+          "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+        ],
+        "shared:metadata/relevance.json": [
+          "420f30d36652c69dc3d8991c25a17a6c5e0dc652b96f0eb6abea9ce99d3d7c94",
+          "60d6e1b6872f05ea0d186f24950ca1740dfc55d4bedc2dd6ae0bcfb3483ea13f"
+        ]
+      },
+      "evidence": "AC-14 test_semantic.Graph.test_import, AC-16 test_histories.Histories.test_graphs and AC-19 test_python_provider.PythonProvider.test_canonical_ast_across_versions passed in both 9d8b3f2e45d4 and b1c441d8a73b.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "73a1f7793a8c455064c59baa6d3ad3e710e8faa49d1dd06dc69fda9769ec2011",
+      "reason": "Reviewed the combined change since original approval, including coverage panels, workflow and relevance additions retained at 6512e3e. The FR-67 module mapping and isolated inspection storage change no imported pairs, graph traversal or Python syntax observation. Independent cases still showed pair parity, exhaustive three-node graph agreement and sensitivity to syntax changes.",
+      "version": 2
+    },
+    "e04e3c89473d66f509c320c0166e49d055d9250f8c8fe02d2c01e6f8b0df43d3": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-06": {
+          "cases": [
+            "AC-04",
+            "AC-08",
+            "AC-25"
+          ],
+          "checks": [
+            "test_comparison.Comparison.test_allowed",
+            "test_comparison.Comparison.test_inconclusive",
+            "test_comparison.Comparison.test_protected",
+            "test_comparison.Comparison.test_replacement",
+            "test_comparison.Comparison.test_scope",
+            "test_comparison.Comparison.test_shared_error",
+            "test_comparison.Comparison.test_single",
+            "test_obligations.Obligations.test_receipt",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_unknown",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "ffcc19680efc514b1d29197dc84da32dca47124f2cb305859d5520f5de5e31d1"
+        },
+        "FR-07": {
+          "cases": [
+            "AC-01",
+            "AC-08"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_recover",
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_revisions",
+            "test_obligations.Obligations.test_group_recovery",
+            "test_obligations.Obligations.test_receipt",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "b463be008123d90a501c0957f233f2b55dd26f4a7820900e57a9537d979b405e"
+        },
+        "FR-12": {
+          "cases": [
+            "AC-10"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_input_race",
+            "test_adoption.Adoption.test_obligation",
+            "test_adoption.Adoption.test_one_cent",
+            "test_adoption.Adoption.test_review_boundary",
+            "test_adoption.Adoption.test_unknown",
+            "test_adoption.Adoption.test_upstream",
+            "test_adoption.Adoption.test_validate",
+            "test_development.ScopedReview.test_declared_oracle_and_test_prefix_classification",
+            "test_development.ScopedReview.test_owned_templates_and_foreign_sources",
+            "test_development.ScopedReview.test_polyglot_validator_backed_scoped_reviews",
+            "test_development.ScopedReview.test_retained_review_preview",
+            "test_development.ScopedReview.test_review_baseline_and_validator",
+            "test_development.ScopedReview.test_review_checklist",
+            "test_development.ScopedReview.test_review_closure",
+            "test_development.ScopedReview.test_review_shared_inputs",
+            "test_development.ScopedReview.test_scoped_review",
+            "test_development.ScopedReview.test_shared_deduplication_and_compaction",
+            "test_development.ScopedReview.test_shared_implementation_bindings",
+            "test_development.ScopedReview.test_shared_multi_baseline_cohorts",
+            "test_development.ScopedReview.test_shared_preservation",
+            "test_development.ScopedReview.test_shared_preservation_groups",
+            "test_development.ScopedReview.test_shared_review_write_race",
+            "test_development.ScopedReview.test_shared_validator_only_subject",
+            "test_development.ScopedReview.test_validator_runtime_note_preserves_review",
+            "test_histories.Histories.test_evidence",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "af6bccf3616e09fc304b49976be8c51c849440b9a2f30084b01de5f404b65312"
+        },
+        "FR-19": {
+          "cases": [
+            "AC-17"
+          ],
+          "checks": [
+            "test_histories.Histories.test_propagation",
+            "test_queries.Queries.test_collection",
+            "test_queries.Queries.test_incomplete_absence",
+            "test_queries.Queries.test_retired_member",
+            "test_queries.Queries.test_signature",
+            "test_queries.Queries.test_switch",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_property_reads",
+            "test_semantic.Graph.test_scope_and_version",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "7f02e3d0ee5b7e2ff1bdce9a2f3763abb15c21d4f7528d4a8d2d6e69bf69bd16"
+        },
+        "FR-20": {
+          "cases": [
+            "AC-18"
+          ],
+          "checks": [
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_diamond",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_integrity",
+            "test_incremental.Replay.test_revisions",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_warm_cold",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "2dfb8c47020969d92cc0bb2aa1d06566a4673c4e21b5c89815fb5a9e6f84d38e"
+        },
+        "FR-23": {
+          "cases": [
+            "AC-21"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_one_cent",
+            "test_receipts.Receipts.test_claim_receipt",
+            "test_receipts.Receipts.test_equal_witness",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_runtime_compatible_policy",
+            "test_revalidation.Revalidation.test_runtime_floor_invalid_policy_and_malformed_provenance",
+            "test_revalidation.Revalidation.test_runtime_minor_and_exact_policies",
+            "test_revalidation.Revalidation.test_runtime_non_python_target",
+            "test_revalidation.Revalidation.test_support",
+            "test_revalidation.Revalidation.test_switch",
+            "test_revalidation.Revalidation.test_unknown",
+            "test_semantic.Graph.test_assurance",
+            "test_semantic.Graph.test_property_reads",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "d8897faf6b1e3d5a52ec8e8d1813b4d311212abce4f1af8c2587fc7445f2766c"
+        },
+        "FR-24": {
+          "cases": [
+            "AC-22"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_blocker",
+            "test_controlled.Controlled.test_candidate_edit",
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_one_cent",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_protected",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_staged_writes",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_workspace_addition",
+            "test_histories.Histories.test_repair",
+            "test_semantic.Graph.test_trial",
+            "validator:bindings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ],
+            "validator:bindings": [
+              "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+              "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+            ],
+            "validator:bindings:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+              "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+            ],
+            "validator:bindings:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "validator:bindings:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "validator:bindings:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+              "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+            ]
+          },
+          "original": "ab412b772321d1c42245c2e5088cb37107561bad0b5ace2d786ea47eeda6efdf"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ],
+        "validator:bindings": [
+          "22bb186396b14ac0bcee59c75a070e56cdce19897d1b3f73e508ced8d92ab3e5",
+          "96eaf44f646a60366743513d607051380ef5d11d686be52c4164d5f8267c1929"
+        ],
+        "validator:bindings:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "6364fba7cc677d32a299af5e7b2136113cc5324947cdd5c4a8591eb89a2e00c0",
+          "1b4f3e97085cc38b236089845b1c30370b88bc9a4ac651742f10e0f554285299"
+        ],
+        "validator:bindings:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "validator:bindings:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "validator:bindings:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "validator:bindings:metadata/semantic.json": [
+          "1bfb161a13394b44db450fc7420b5e514d31fc6f121e190c24adb4f501c22bfe",
+          "de4f26176efbd35d758fc05c54c79cfdcbd868ba0e5228194b13335bcb339558"
+        ]
+      },
+      "evidence": "Suite b1c441d8a73b passed 294 including AC-10 test_adoption.Adoption.test_input_race, AC-21 test_adoption.Adoption.test_one_cent, test_bootstrap.Bootstrap.test_recover, test_histories.Histories.test_propagation and test_controlled.Controlled.test_blocker. TEST-310 rejected weakened approval.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "7d7a1e44f97092ff70186f8f5a018ec0a3a5e473eca8b0b250450c661aa847a1",
+      "reason": "The opt-in gate binds declarations and transitive prerequisites to approval. Replacing the accepted chain with a green classifier changed complete to pending. Projects without claims kept their original token. The scoped FR-67 storage policy leaves comparison, incremental recovery, selector history and the repair boundary intact.",
       "version": 2
     },
     "e32f60501491d602e19948f5726b93fc3cdb70dbb76f66de2656b67b99aeafd8": {
@@ -20631,6 +22172,760 @@
       "execution": "9b11cb14a9d7fa3c99308addb54daac13b4c7f4f997d0301414bf42f4f48e806",
       "plan": "a7ab91fdd954fb7ebe7b2002f3c7d6b9215b341166e3e98b6d790396efecb6bd",
       "reason": "Shared agent guidance adds runtime coverage operations for FR-58 through FR-64 to the implement procedure; existing requirement contracts, assertions and mapped checks are unchanged.",
+      "version": 2
+    },
+    "f3b40aef451abb38041a100053b82ea4465b007eef00029649c4690f6ad764b2": {
+      "authority": "Codex under maintainer authorization for #43",
+      "baseline": "6512e3e2a2700ccdab39d71c5a5324824e98767d",
+      "consumers": {
+        "FR-09": {
+          "cases": [
+            "AC-07"
+          ],
+          "checks": [
+            "test_projects.Projects.test_escape",
+            "test_projects.Projects.test_existing",
+            "test_projects.Projects.test_new",
+            "test_projects.Projects.test_polyglot_and_custom_format_discovery"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "4981b4417517fa5ae5c82e5656a991fb7d617230521c5d63969c480a72e5fb8b"
+        },
+        "FR-11": {
+          "cases": [
+            "AC-09"
+          ],
+          "checks": [
+            "test_development.Development.test_acceptance_and_mapping",
+            "test_development.Development.test_active_blockers",
+            "test_development.Development.test_blocker",
+            "test_development.Development.test_deferred",
+            "test_development.Development.test_missing",
+            "test_development.Development.test_record_refresh_cannot_approve",
+            "test_development.Development.test_released_needs_review",
+            "test_development.Development.test_stale",
+            "test_development.Development.test_views"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "b53f2635fd80b442fa522c2316d9fe30e0632c5d57ce7369e447134580397207"
+        },
+        "FR-14": {
+          "cases": [
+            "AC-12"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_adoption.Adoption.test_polyglot_agent_profiles",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "091ac090962ed0c445ecf783bd45508f2f7929701128a256735ae0dc1cc87caf"
+        },
+        "FR-25": {
+          "cases": [
+            "AC-24"
+          ],
+          "checks": [
+            "test_exploration.Exploration.test_proposals",
+            "test_exploration.Exploration.test_receipt_and_open_decision",
+            "test_exploration.Exploration.test_revision",
+            "test_exploration.Exploration.test_scoped_witnesses",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "5aeca7627dc3e759414736f4f18279cf3ad0b34e071419bfefe773276360c643"
+        },
+        "FR-30": {
+          "cases": [
+            "AC-31"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_bad_selectors",
+            "test_relevance.RelevanceTests.test_cycle",
+            "test_relevance.RelevanceTests.test_diagrams",
+            "test_relevance.RelevanceTests.test_inheritance_and_evidence",
+            "test_relevance.RelevanceTests.test_partial",
+            "test_relevance.RelevanceTests.test_prerequisite_is_not_implicit_scope",
+            "test_relevance.RelevanceTests.test_union_preserves_pairings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "6726a296c5b24d148e427f796833342c063261756fcdef271751d208aa52a42d"
+        },
+        "FR-31": {
+          "cases": [
+            "AC-32"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_coverage_fallback",
+            "test_relevance.RelevanceTests.test_focused_execution",
+            "test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner",
+            "test_relevance.RelevanceTests.test_static_selection"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "c21674e5e3b39b42b841938d4d03fbdfd2160824c6b9a98d73dd8b319a571516"
+        },
+        "FR-32": {
+          "cases": [
+            "AC-33"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_framework_coverage"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "713d1b21b40d1cdf7fb7148765f58cc2ee2fa3d363cf7bcb931b1e772dfded5e"
+        },
+        "FR-33": {
+          "cases": [
+            "AC-34"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_installed_contracts"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "05afad224d6a967e6d55c96d914cb67e9fd6979e8ef5df8152631e5dba0fd3c5"
+        },
+        "FR-34": {
+          "cases": [
+            "AC-35"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_incremental_identity",
+            "test_relevance_adoption.Adoption.test_invalid_models",
+            "test_relevance_adoption.Adoption.test_staged_relevance"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "5e3f0f29651dcd770f9eb798154b4ad5aa592c2ae0cf6e683fc4ee6b89ea1513"
+        },
+        "FR-35": {
+          "cases": [
+            "AC-36"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_framework_omissions",
+            "test_relevance_review.Review.test_independent_signals",
+            "test_relevance_review.Review.test_recorded_history",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "7d2c636daf1520791f9881ed1039d58a63349741e600aef697aed3b8931fbe99"
+        },
+        "FR-36": {
+          "cases": [
+            "AC-37"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_disposition_freshness",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "4d0f846b58326e578b7be4afba6993379ec7c9ea473247d292b71156f27758c0"
+        },
+        "FR-37": {
+          "cases": [
+            "AC-38"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_incremental_review"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "2aad6e494e52b40d3a383bb3f72412f1fb0d2fc1584d1e9ba146ec0da1297fa7"
+        },
+        "FR-39": {
+          "cases": [
+            "AC-40"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_domain_dimensions",
+            "test_relevance.RelevanceTests.test_framework_context_parity",
+            "test_relevance.RelevanceTests.test_model_projection"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "96f304c5b765576d0af47c6f3c577fdfc29a3c04be67ead8300f8cc7d2325dba"
+        },
+        "FR-40": {
+          "cases": [
+            "AC-41"
+          ],
+          "checks": [
+            "test_capabilities.Capabilities.test_bindings",
+            "test_capabilities.Capabilities.test_catalog",
+            "test_capabilities.Capabilities.test_composition",
+            "test_capabilities.Capabilities.test_effect_boundary",
+            "test_capabilities.Capabilities.test_gaps",
+            "test_capabilities.Capabilities.test_no_authority_in_request",
+            "test_capabilities.Capabilities.test_version_evidence"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "03bfa4e0ab8b61ecc127a5c056a52882995ad9e35754fd1099cc3092e9800b2d"
+        },
+        "FR-41": {
+          "cases": [
+            "AC-42"
+          ],
+          "checks": [
+            "test_rules.Rules.test_cli_isolation",
+            "test_rules.Rules.test_completeness",
+            "test_rules.Rules.test_fixed_point",
+            "test_rules.Rules.test_invalid_rules",
+            "test_rules.Rules.test_mandatory_validator",
+            "test_rules.Rules.test_separate_support",
+            "test_rules.Rules.test_strata",
+            "test_rules.Rules.test_uncertain_solver"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "e918d02b9a4ff6a8037d733c3ad7dc9df63f4495162ba254b7baa9bcd7ec3b70"
+        },
+        "FR-42": {
+          "cases": [
+            "AC-43"
+          ],
+          "checks": [
+            "test_learning.Learning.test_history",
+            "test_learning.Learning.test_independent_decision",
+            "test_learning.Learning.test_invalid_isolation",
+            "test_learning.Learning.test_no_self_approval",
+            "test_learning.Learning.test_other_candidates",
+            "test_learning.Learning.test_owner_omission",
+            "test_learning.Learning.test_uncommitted_review",
+            "test_learning.Learning.test_unresolved"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "de5ff6cdbaae1a4c8c5b1f36927c11239c23cbb14beade5471dc16832720d572"
+        },
+        "FR-43": {
+          "cases": [
+            "AC-44"
+          ],
+          "checks": [
+            "test_composition.Composition.test_ambiguity",
+            "test_composition.Composition.test_cli",
+            "test_composition.Composition.test_identity",
+            "test_composition.Composition.test_imports",
+            "test_composition.Composition.test_invalidation",
+            "test_composition.Composition.test_other_domain",
+            "test_composition.Composition.test_scoped_review",
+            "test_composition.Composition.test_types"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "c1fac336b17f4b96d54321d725f9a25a5d209e839c9a5bcb314dc9d71aa0ccff"
+        },
+        "FR-44": {
+          "cases": [
+            "AC-45"
+          ],
+          "checks": [
+            "test_assessment.Assessment.test_false_support",
+            "test_assessment.Assessment.test_invalid_cli",
+            "test_assessment.Assessment.test_inventory",
+            "test_assessment.Assessment.test_permissions",
+            "test_assessment.Assessment.test_protected",
+            "test_assessment.Assessment.test_reviewed_change",
+            "test_assessment.Assessment.test_untrusted_kernel"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "112303e29610de851fc53e8bec4b585c0889c8f1535a40ab3acd1ef13520454c"
+        },
+        "FR-45": {
+          "cases": [
+            "AC-46"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_decisions"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "743b91623247cb485fa7e26fc27661a48edc78eebea86277891dd6249a6df51e"
+        },
+        "FR-46": {
+          "cases": [
+            "AC-47"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_guidance.Guidance.test_specialists"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "e108870daa8de4b9913751b2b725894a4c513b5a98a1a8383561e86d2d0ff170"
+        },
+        "FR-47": {
+          "cases": [
+            "AC-48"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_coverage"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+              "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+            ],
+            "implementation:implementations/python/project.py": [
+              "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+              "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+            ],
+            "implementation:implementations/python/semantic.py": [
+              "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+              "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+              "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+            ],
+            "shared:metadata/module-requirements.json": [
+              "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+              "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+            ]
+          },
+          "original": "2a11cbce724f09ad215fd0c28e10b98cda4dcfe9902d659a9febf741ceae2d85"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/development.py": [
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135",
+          "9ea10e006adb8eea5f85ae10d1879db6cdb29b43eecd98540ecfb21c615cfd17"
+        ],
+        "implementation:implementations/python/project.py": [
+          "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
+          "7e23a99444832bc624d2eae111cc2db0f9ff624d5b1540dbd3adbf0f380b052f"
+        ],
+        "implementation:implementations/python/semantic.py": [
+          "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
+          "f0fc435ed617a0c7a6d687da4fb23304e2117e1e6a6a0ab95758219f006f92b2"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "a12e9b2284c497e93487ffee7b4f46ff187533098ab780baadf8026aca6be51b",
+          "59ad467f0f652d957023ce694d5eeb01080d476384d527956c93b6c3b933f4c8"
+        ],
+        "shared:metadata/module-requirements.json": [
+          "9098cc7ca88bf48128adeceee0db81089449d0dee74fa149cb6f5a8279103b66",
+          "270832d9d3e319716ceba6927bff1da174b08e510281e354cbb96979dfec9ef5"
+        ]
+      },
+      "evidence": "AC-09 test_development.Development.test_views, AC-31 test_relevance.RelevanceTests.test_bad_selectors, AC-45 test_assessment.Assessment.test_false_support and AC-48 test_guidance.Guidance.test_coverage passed on b1c441d8a73b. TEST-300 preserved unconfigured behavior and neither inspection command created a cache in a clean framework copy.",
+      "execution": "df0a8009cdf2e41dd87b6bbee083882b47818f3fbaaf22f2c6339afa2b26c92e",
+      "plan": "e67171f302bc7f3efdb09f1191c0d29163acebf1300008fcac4b342469ae292f",
+      "reason": "Both next projections use one evaluation. Only configured claims gain scoped declaration digests. Unknown targets failed and cross-target prerequisites preceded dependants. The new module mapping covers inspection state without changing the existing mapping, selectors, workflows, permissions, schema or reasoning rules.",
       "version": 2
     },
     "f503c8456776619b493fa4eee23d94c1b4a09fedba83fae153e08d17ecb0d97f": {

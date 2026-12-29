@@ -1,3 +1,4 @@
 {
-  "implementations/python/contracts.py": "FR-12"
+  "implementations/python/contracts.py": "FR-12",
+  "implementations/python/project.py": "FR-67"
 }

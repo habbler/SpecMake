@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+from contextlib import contextmanager
 import heapq
 from html import escape
 import json
@@ -576,7 +577,7 @@ def verify_mutation_observation(
     for rec in records_for_obs:
         run_id = str(rec.get("run_id", oid))
         ref = f"observation:{oid}:{run_id}"
-        if rec.get("target", expected_target) != expected_target:
+        if rec.get("target") != expected_target:
             evaluated.append({"status": "stale", "reason": f"wrong target {rec.get('target')!r}", "ref": ref, "counts": {}})
             continue
         required_digests = ["source_sha256", "test_digests"]
@@ -680,13 +681,14 @@ def verify_mutation_observation(
         latest_exec_counts: t.Record = {}
         observed_scope = "focused"
 
+        seen_obligations: set[str] = set()
         for idx, obl in enumerate(declared_obls):
             triple = (str(obl["subject"]), str(obl["family"]), str(obl["operator"]))
             obl_id = str(obl.get("id", f"OBL-{idx}"))
             candidates = by_triple.get(triple, [])
-            chosen: t.Record | None = next((c for c in candidates if c.get("obligation_id") == obl_id), None)
-            if chosen is None and candidates:
-                chosen = candidates[0]
+            matches = [c for c in candidates if c.get("obligation_id") == obl_id]
+            chosen = matches[0] if len(matches) == 1 and obl_id not in seen_obligations else None
+            seen_obligations.add(obl_id)
             if chosen is None or chosen.get("generation_status", "generated") == "ungenerated":
                 ungenerated += 1
                 problems.append(f"ungenerated obligation {obl_id} ({triple[0]}:{triple[1]}:{triple[2]})")
@@ -706,6 +708,7 @@ def verify_mutation_observation(
                 or not m_sha
                 or m_sha == outputs.sha(obl_subj_bytes)
                 or not isinstance(op_info, dict)
+                or op_info.get("site", 0) != obl.get("site", 0)
                 or not _verify_concrete_operation(obl_subj_text, op_info, triple[2], m_sha)
             ):
                 problems.append(f"invalid concrete mutation operation or digest for {obl_id}")
@@ -939,12 +942,30 @@ def verify_aux_observation(
     for rec in records_for_obs:
         run_id = str(rec.get("run_id", oid))
         ref = f"observation:{oid}:{run_id}"
-        if rec.get("target", expected_target) != expected_target:
+        if rec.get("target") != expected_target:
             evaluated.append({"status": "stale", "reason": f"wrong target {rec.get('target')!r}", "ref": ref})
             continue
+        if (rec.get("kind") != kind or rec.get("observation_id") != oid
+                or rec.get("producer") != spec.get("producer") or type(rec.get("exit_code")) is not int):
+            evaluated.append({"status": "unverifiable", "reason": "missing exit or wrong observation identity", "ref": ref})
+            continue
+        if spec.get("case_path"):
+            case = project.local(root, str(spec["case_path"]))
+            if not case.is_file() or outputs.sha(case.read_bytes()) != rec.get("case_sha256"):
+                evaluated.append({"status": "stale", "reason": "missing or changed case", "ref": ref})
+                continue
+        if spec.get("test_paths"):
+            digests = rec.get("test_digests")
+            if not isinstance(digests, dict) or any(
+                not project.local(root, path).is_file()
+                or outputs.sha(project.local(root, path).read_bytes()) != digests.get(path)
+                for path in spec["test_paths"]
+            ):
+                evaluated.append({"status": "stale", "reason": "missing or changed test", "ref": ref})
+                continue
         if spec.get("subject"):
             sfile = project.local(root, str(spec["subject"]))
-            if "source_sha256" in rec and (not sfile.is_file() or outputs.sha(sfile.read_bytes()) != rec["source_sha256"]):
+            if not sfile.is_file() or outputs.sha(sfile.read_bytes()) != rec.get("source_sha256"):
                 evaluated.append({"status": "stale", "reason": f"changed subject {spec['subject']}", "ref": ref})
                 continue
         if spec.get("evaluator_path"):
@@ -952,8 +973,8 @@ def verify_aux_observation(
             if not efile.is_file() or outputs.sha(efile.read_bytes()) != rec.get("evaluator_sha256"):
                 evaluated.append({"status": "stale", "reason": f"changed evaluator {spec['evaluator_path']}", "ref": ref})
                 continue
-        if "config" in spec and "config_sha256" in rec:
-            if rec["config_sha256"] != outputs.sha(canonical(spec["config"]).encode("utf-8")):
+        if "config" in spec:
+            if rec.get("config_sha256") != outputs.sha(canonical(spec["config"]).encode("utf-8")):
                 evaluated.append({"status": "stale", "reason": "changed configuration digest", "ref": ref})
                 continue
 
@@ -976,7 +997,6 @@ def verify_aux_observation(
             fail_reason = f"{oid} baseline digests differ from pinned baseline"
         elif (
             "expected_baseline" in spec
-            and "candidate_digests" in rec
             and spec.get("require_equal_candidate", False)
             and rec.get("candidate_digests") != spec["expected_baseline"]
         ):
@@ -1168,12 +1188,20 @@ def render_public_view(observation_or_report: t.Record, fmt: str = "json") -> st
     )
 
 
+def _observation_matches(spec: t.Record, record: t.Record, claim: str) -> bool:
+    return (
+        record.get("claim_id") == claim
+        and record.get("kind") == spec["kind"]
+        and record.get("observation_id") == spec["id"]
+        and bool(spec.get("producer"))
+        and record.get("producer") == spec["producer"]
+    )
+
+
 def evaluate_claims(
     root: t.Path,
     rows: t.Rows,
-    assessment: t.Record,
     *,
-    target: str | None = None,
     ledger_path: t.Path | None = None,
     passed_tests: set[str] | None = None,
 ) -> t.Record:
@@ -1206,11 +1234,17 @@ def evaluate_claims(
     ordered_list: list[t.Record] = []
     by_req: dict[str, list[t.Record]] = {}
 
+    review_inputs: t.Records = {}
+    fingerprints: t.Strings = {}
     for claim in config["claims"]:
         cid = str(claim["id"])
         ctarget = str(claim["target"])
-        if target is not None and ctarget not in (target, "*"):
-            continue
+        # Topological order makes each prerequisite digest available once.
+        used = {o["producer"]: producers[o["producer"]] for o in claim["observations"] if o.get("producer")}
+        fingerprints[cid] = development.review_digest(
+            [claim, used, [fingerprints[pre] for pre in claim["prerequisites"]]]
+        )
+        review_inputs.setdefault(claim["requirement"], {})[cid] = fingerprints[cid]
         unmet_prereqs = [
             p for p in claim["prerequisites"] if claim_results.get(p, {}).get("status") != "supported"
         ]
@@ -1238,7 +1272,8 @@ def evaluate_claims(
                     reasons.append(reason)
             elif kind == "mutation_execution":
                 res = verify_mutation_observation(
-                    obs_spec, obs_by_id.get(oid, []), root, producers, ledger, ledger_available, expected_target=ctarget
+                    obs_spec, [r for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)],
+                    root, producers, ledger, ledger_available, expected_target=ctarget
                 )
                 obs_statuses.append(res["status"])
                 refs.extend(res["references"])
@@ -1254,7 +1289,8 @@ def evaluate_claims(
                     reasons.append(res["reason"])
             else:
                 res = verify_aux_observation(
-                    obs_spec, obs_by_id.get(oid, []), root, producers, ledger, ledger_available, expected_target=ctarget
+                    obs_spec, [r for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)],
+                    root, producers, ledger, ledger_available, expected_target=ctarget
                 )
                 obs_statuses.append(res["status"])
                 refs.extend(res["references"])
@@ -1308,7 +1344,8 @@ def evaluate_claims(
         ordered_list.append(entry)
         by_req.setdefault(str(claim["requirement"]), []).append(entry)
 
-    return {"configured": True, "claims": ordered_list, "by_requirement": by_req}
+    return {"configured": True, "claims": ordered_list, "by_requirement": by_req,
+            "review_inputs": review_inputs, "definitions": config["by_id"]}
 
 
 def apply_claim_gate(
@@ -1325,7 +1362,7 @@ def apply_claim_gate(
     verdicts = (
         evaluated
         if evaluated is not None
-        else evaluate_claims(root, rows, {"requirements": requirements}, ledger_path=ledger_path)
+        else evaluate_claims(root, rows, ledger_path=ledger_path)
     )
     for req_id, claim_entries in verdicts["by_requirement"].items():
         if req_id not in requirements:
@@ -1355,7 +1392,7 @@ def _workspace_revision(root: t.Path) -> tuple[str, bool]:
         return "uncommitted", True
     rev = proc.stdout.strip()
     status_proc = subprocess.run(
-        ["git", "status", "--porcelain"],
+        ["git", "--no-optional-locks", "status", "--porcelain"],
         cwd=root,
         capture_output=True,
         text=True,
@@ -1364,6 +1401,17 @@ def _workspace_revision(root: t.Path) -> tuple[str, bool]:
     return rev, bool(status_proc.stdout.strip())
 
 
+@contextmanager
+def _inspection() -> t.Iterator[None]:
+    """Keep nested indexing and graph projections off the workspace filesystem."""
+    token = project.inspection.set(True)
+    try:
+        yield
+    finally:
+        project.inspection.reset(token)
+
+
+@_inspection()
 def inspect_requirement(
     root: t.Path,
     index: t.Index,
@@ -1408,12 +1456,8 @@ def inspect_requirement(
     current_receipt = test_record.get("inputs") == development.inputs(root, dev_cfg, rows)
     passed_set = set(test_record.get("passed", [])) if current_receipt and test_record.get("result") == "passed" else set()
 
-    # Derive the claim verdict ONCE with the caller's ledger_path and project consistently.
-    evaluated = evaluate_claims(
-        root, rows, {}, target=target, ledger_path=ledger_path, passed_tests=passed_set
-    )
-    assessed = development.assess(root, rows, groups)
-    apply_claim_gate(root, area, rows, assessed["requirements"], evaluated=evaluated)
+    evaluated: t.Record = {"configured": False, "by_requirement": {}}
+    assessed = development.assess(root, rows, groups, claim_ledger=ledger_path, claim_results=evaluated)
     req_data = assessed["requirements"].get(requirement, {})
 
     mapped_tests: list[t.Record] = []
@@ -1438,6 +1482,17 @@ def inspect_requirement(
         "passed": sum(1 for t in mapped_tests if t["status"] == "passed"),
     }
     req_claims = evaluated["by_requirement"].get(requirement, [])
+    if evaluated["configured"] and target is not None:
+        selected = {c["claim"] for c in req_claims if c["target"] in (target, "*")}
+        if not selected and (req_claims or not any(c["target"] == target for c in evaluated["claims"])):
+            raise ValueError(f"unknown target {target} for {requirement}")
+        for item in reversed(evaluated["claims"]):
+            if item["claim"] in selected:
+                selected.update(evaluated["definitions"][item["claim"]]["prerequisites"])
+        req_claims = [c for c in evaluated["claims"] if c["claim"] in selected]
+    elif req_claims:
+        targets = {c["target"] for c in req_claims}
+        effective_target = next(iter(targets)) if len(targets) == 1 else "*"
     for c_item in req_claims:
         c_counts = c_item.get("counts", {})
         if isinstance(c_counts, dict) and "selected" in c_counts:
@@ -1600,6 +1655,7 @@ def normalize_review_reason(
     return normalized, suffix
 
 
+@_inspection()
 def inspect_renewals(
     root: t.Path,
     index: t.Index,
@@ -1612,9 +1668,9 @@ def inspect_renewals(
     _, area = project.config(root)
     groups: t.Records = {}
     rows = index(root, interventions=groups)
-    assessed = development.assess(root, rows, groups)
+    evaluated_claims: t.Record = {"by_requirement": {}}
+    assessed = development.assess(root, rows, groups, claim_ledger=ledger_path, claim_results=evaluated_claims)
     current_reviews = development.review_store(area)[2]
-    evaluated_claims = evaluate_claims(root, rows, assessed, ledger_path=ledger_path)
 
     baseline_status = "ok"
     loaded_prior: t.Records = {}
@@ -1927,6 +1983,7 @@ def run_reference_campaign(
             if obl_id not in unavail_set:
                 phases.append(("full", test_paths))
 
+            valid_runs = True
             attempts_out: list[t.Record] = []
             witnesses_final: list[str] = []
             for a_num, (scope_name, phase_files) in enumerate(phases, start=1):
@@ -1955,7 +2012,9 @@ def run_reference_campaign(
 
                 phase_inv = static_test_inventory(root, phase_files)
                 disc_ids = sorted(tid for ids in phase_inv.values() for tid in ids)
-                _, _, m_sum = verify_run_completion(m_run, disc_ids)
+                baseline_ok, _, _ = verify_run_completion(b_run, disc_ids)
+                mutant_ok, errors, m_sum = verify_run_completion(m_run, disc_ids)
+                valid_runs = valid_runs and baseline_ok and not errors and (mutant_ok or bool(m_sum["failing_tests"]))
                 last_exec_totals = {
                     "discovered": len(disc_ids),
                     "selected": b_run["totals"]["selected"],
@@ -1984,7 +2043,10 @@ def run_reference_campaign(
                 attempts_out.append(att_rec)
                 witnesses_final = att_witnesses
 
-            if witnesses_final:
+            if not valid_runs or not attempts_out:
+                m_status = "unverifiable"
+                witnesses_final = []
+            elif witnesses_final:
                 m_status = "killed"
             elif obl_id in unavail_set:
                 m_status = "confirmation_pending"

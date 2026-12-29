@@ -139,10 +139,13 @@ def index(
     root = root.resolve()
     cfg, area = project.config(root)
     revisions.require_merged(root)
-    cache = project.local(area, ".build")
-    project.local(cache, "index.sqlite")
-    cache.mkdir(exist_ok=True)
-    db = sqlite3.connect(cache / "index.sqlite")
+    if project.inspection.get():
+        db = sqlite3.connect(":memory:")
+    else:
+        cache = project.local(area, ".build")
+        project.local(cache, "index.sqlite")
+        cache.mkdir(exist_ok=True)
+        db = sqlite3.connect(cache / "index.sqlite")
     try:
         with db:
             db.execute("BEGIN")

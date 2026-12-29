@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "c85bc57c943e3d4a05f44fe1b1a511c6dcf00540de30ca4fa8dc72f297d296d4",
+    "sha256": "62106d77225b41192629466c4a8a5dbf9b2f66444a4708394aebf291cba698c6",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -92,7 +92,7 @@
     }
   },
   "explorer": {
-    "sha256": "ea0a765d2ad7e48dac5b94efd491e12f4ab759049609603b8d0c312b7477dffd",
+    "sha256": "36397e88161fd0a818400be17cc2703f6f004170cded26fdfc6f815a4d69e7be",
     "target": {
       "format": "semantic-explorer",
       "manifest": "metadata/public-trace.json",
@@ -101,11 +101,11 @@
   },
   "github-pages": {
     "files": {
-      "docs/handbook/ac.html": "47e9d37a04d933b72a69daaaa6648648250441214dffa91047f8af5f0c435725",
+      "docs/handbook/ac.html": "aff7edd79dff0b68352e92c8e288c3b16ec07758696f5df651c56940590803b7",
       "docs/handbook/adr.html": "e75ea56e37eddf41b5437dde9e1f5d48b0c08362b6c1155c526bb96e538450de",
       "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
       "docs/handbook/br.html": "14ed83056fcfde86ca67a221ccd171218b091aaa9cce556890a370cd8f6e6a75",
-      "docs/handbook/development.html": "7ac05a87f10887da2aaefdd40618d60a0d4e763d63556c02334294fcf12c2f4c",
+      "docs/handbook/development.html": "d4563e4ff93d0adedb88a65ecbffc2ee3544937b60750f54808766f9945bb584",
       "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
       "docs/handbook/fm.html": "287df167758e44fd35f05db6610d5c002bf8ca5db7e14b0302c42eeb1aca940b",
       "docs/handbook/fr.html": "027271a18f6e9c1844700243f8e7684f618faac475e0ebff4d3967c89c6d32dc",
@@ -129,14 +129,14 @@
     }
   },
   "inventory": {
-    "sha256": "790885f26c7dbc5e208bc4cdc16b9c32de1dacfaaa1c68d7df046a7ab8c52708",
+    "sha256": "2950bfd7925d3e6c443f790edf157ea0c4d18ae0e65efe8cca7cd4719dd5415b",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "c118cdd25c276ed3e6fa6ef5808c90e3f9d820eed3b5d9e7e7095e79821c8213",
+    "sha256": "4ba940275c69830d9b325d120920652d8585284cc3cc4948f93c36eeaee3cdc7",
     "target": {
       "format": "development",
       "output": "status.md"

@@ -2,6 +2,8 @@
 
 ## AC-66 Opt-in claim provenance and promotion gate
 
+Reuse an authenticated receipt for a different CLI claim or remove a required input digest. Neither can support the CLI claim. Replacing the approved chain with a passing classifier invalidates acceptance, as does changing a prerequisite.
+
 Configure an isolated consumer fixture with local requirement and acceptance IDs where one acceptance case declares a mapped classifier unit test claim and a separate mutation-execution claim, plus a second claim on the requirement.
 
 1. **Green unit test with missing behavioural run**: Let the classifier unit test pass by supplying its own `"killed"` string while no observed mutation run exists. Expect mapped test evidence `passed`, execution claim `pending`, requirement projection held at `review required` (not `verified` or `released`), human acceptance `pending`, and a concrete safe next action identifying the missing original and mutant runs. Self-declared `"result": "killed"` or `"authenticated": true` flags without verified execution records and trusted producer ledger witnesses must not clear the gap.
@@ -9,6 +11,8 @@ Configure an isolated consumer fixture with local requirement and acceptance IDs
 3. **Unconfigured project preservation**: Inspect and check a project with no `metadata/claims.json`. Expect identical assessment, status and check behaviour with zero invented obligations.
 
 ## AC-67 Independent mutation replay, artifact perturbations and public redaction
+
+Add a second obligation for the same operator at a different site after recording one kill. Count one kill and leave the other obligation unresolved. Empty discovery and failed baseline fixtures cannot confirm survival.
 
 In an authorized isolated harness using `adult(age)` (`age >= 18` mutated once to `age > 18`) without feeding expected outcomes or witnesses into the runner:
 
@@ -18,6 +22,8 @@ In an authorized isolated harness using `adult(age)` (`age >= 18` mutated once t
 4. **Artifact perturbations and value-level redaction**: Starting from a valid serialized run, verify loss of support or explicit detection when (a) replacing the failing witness with an ID that passed both runs, removing mutant outcomes, changing the concrete substitution or omitting a required digest; (b) removing a test from both claimed inventory and executed IDs while keeping the enclosing file and its digest unchanged; (c) running a wider second attempt that discovers a new failing witness (retaining both attempts and validating against the wider baseline); (d) combining one real mutant, two ungenerated obligations and one generated unexecuted mutant; and (e) seeding private markers in nested discovery errors, configured/used test directories, witness extensions, unseen keys and a `unittest` subtest parameter ID, verifying private retention locally and complete omission from public JSON, text and HTML while preserving parent test identity and safe counts.
 
 ## AC-68 Read-only dependency-ordered next-action guidance
+
+Run inspection with absent and pre-existing caches. Neither may change. Reject a misspelled target and surface a missing cross-target prerequisite before its dependent.
 
 Exercise `specmake next <FR>` and `specmake next <FR> --json`:
 

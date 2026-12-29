@@ -674,6 +674,16 @@ class EvidenceGuidanceTests(unittest.TestCase):
             self.assertEqual(r3["counts"]["confirmed_survivors"], 0)
             self.assertEqual(r3["mutants"][0]["witnesses"], ["test_adult.AdultTests.test_boundary_eighteen"])
 
+            extra = dict(spec["obligations"][0], id="M2", site=1)
+            doubled = evidence_guidance.verify_mutation_observation(
+                dict(spec, id="OBS-MUT", kind="mutation_execution", obligations=[*spec["obligations"], extra]),
+                [r3], root, {"trusted-runner": {"kind": "mutation", "evaluator": "tools/evaluator.py"}},
+                json.loads(ledger.read_text()), True,
+            )
+            self.assertNotEqual(doubled["status"], "supported")
+            self.assertEqual(doubled["counts"]["killed"], 1)
+            self.assertEqual(doubled["counts"]["ungenerated"], 1)
+
             # 4. Replace assertion at 18 with unasserted call -> coverage unchanged, survives again
             test_file.write_text(
                 "import unittest\nfrom src.adult import adult\n\n"
@@ -715,6 +725,10 @@ class EvidenceGuidanceTests(unittest.TestCase):
             self.assertEqual(r4["branches_observed"], [False, True])
             self.assertEqual(r4["counts"]["killed"], 0)
             self.assertEqual(r4["counts"]["confirmed_survivors"], 1)
+            test_file.write_text("import unittest\n")
+            empty = evidence_guidance.run_reference_campaign(root, spec, ledger_path=ledger)
+            self.assertEqual(empty["counts"]["confirmed_survivors"], 0)
+            self.assertEqual(empty["mutants"][0]["status"], "unverifiable")
 
     def test_stage2_six_controlled_fault_variants(self) -> None:
         """TEST-305 / AC-67: All 6 deliberately faulty variants fail independent expectations while controls pass."""
@@ -896,7 +910,7 @@ class EvidenceGuidanceTests(unittest.TestCase):
 
             # Fault 5: Match mutant by subject OR family -> 3 obligations with 1 generated pair MUST leave 2 ungenerated
             three_obligations = [
-                {"id": "M1", "subject": "src/adult.py", "family": "relational_boundary", "operator": "ge_to_gt"},
+                {"id": "MUT-1", "subject": "src/adult.py", "family": "relational_boundary", "operator": "ge_to_gt"},
                 {"id": "M2", "subject": "src/adult.py", "family": "boolean_return", "operator": "true_to_false"},
                 {"id": "M3", "subject": "src/other.py", "family": "relational_boundary", "operator": "ge_to_gt"},
             ]
@@ -1270,6 +1284,7 @@ class EvidenceGuidanceTests(unittest.TestCase):
             self.assertEqual(b_base["totals"]["selected"], 1)
             self.assertEqual(b_base["totals"]["started"], 0)
             self.assertTrue(b_base["fixture_errors"])
+            self.assertEqual(broken_camp["counts"]["confirmed_survivors"], 0)
             lmap = json.loads(ledger.read_text(encoding="utf-8"))
             v_broken = evidence_guidance.verify_mutation_observation(
                 {
@@ -1799,6 +1814,52 @@ class EvidenceGuidanceTests(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stdout)
             self.assertEqual(json.loads(done.stdout)["status"], "complete")
 
+            path = root / "metadata/claims.json"
+            cfg = json.loads(path.read_text())
+            cli_args = ("next", "FR-90", "--json", "--ledger", str(ledger))
+            self.assertEqual(_run_cli(root, *cli_args, "--target", "pythno").returncode, 2)
+            first = next(c for c in cfg["claims"] if c["id"] == "CLM-1-RECEIPT")
+            other = copy.deepcopy(first)
+            other["id"] = "CLM-UNRUN"
+            other["observations"][0].update(kind="cli_invocation", subject="missing.py", config={"new": 1})
+            cfg["claims"].append(other)
+            _write_json(path, cfg)
+            reused = json.loads(_run_cli(root, *cli_args).stdout)
+            self.assertNotEqual(next(c for c in reused["claims"] if c["claim"] == "CLM-UNRUN")["status"], "supported")
+            self.assertNotEqual(reused["status"], "complete")
+            cfg["claims"].pop()
+            for field, value in (("subject", "missing.py"), ("config", {"new": 1}),
+                                 ("case_path", "cases/ac90.json"), ("test_paths", ["tests/python/test_adult.py"]),
+                                 ("kind", "cli_invocation")):
+                original = first["observations"][0]
+                first["observations"][0] = dict(original, **{field: value})
+                _write_json(path, cfg)
+                changed = json.loads(_run_cli(root, *cli_args).stdout)
+                self.assertNotEqual(changed["claims"][0]["status"], "supported", field)
+                first["observations"][0] = original
+            first["target"] = "other"
+            _write_json(path, cfg)
+            filtered = json.loads(_run_cli(root, *cli_args, "--target", "python").stdout)
+            self.assertEqual(filtered["next_action"]["claim"], first["id"])
+            self.assertEqual(filtered["claims"][0]["target"], "other")
+            # Move the first prerequisite to another FR. Its contract changes still affect FR-90.
+            first.update(requirement="FR-91", case="AC-91", target="python")
+            _write_json(path, cfg)
+            before = development.assess(root, rows, {})["requirements"]["FR-90"]["token"]
+            first["observations"][0]["config"] = {"scope": "changed"}
+            _write_json(path, cfg)
+            after = development.assess(root, rows, {})["requirements"]["FR-90"]["token"]
+            self.assertNotEqual(before, after)
+            first.update(requirement="FR-90", case="AC-90")
+            cfg["claims"] = [dict(first, target="python", observations=[dict(
+                id="classifier", kind="classifier_check", test="test_classifier.ClassifierTests.test_supplied_killed"
+            )])]
+            _write_json(path, cfg)
+            weaker = json.loads(_run_cli(root, *cli_args).stdout)
+            self.assertEqual(weaker["claims"][0]["status"], "supported")
+            self.assertEqual(weaker["acceptance"], "pending")
+            self.assertEqual(weaker["status"], "pending")
+
     def test_cold_warm_invariance_and_sentinel_effect_isolation(self) -> None:
         """TEST-311 / AC-68: Cold/warm identical outputs and zero sentinel imports, network, writes or review renewals."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -1883,7 +1944,11 @@ class EvidenceGuidanceTests(unittest.TestCase):
                 cold_text = evidence_guidance.format_next_text(cold_rep)
                 cold_json = json.dumps(cold_rep, sort_keys=True)
 
-                # Warm run (.build/index.sqlite now exists)
+                self.assertFalse((root / ".build").exists())
+                specmake.index(root)
+                cache = root / ".build/index.sqlite"
+                original_index = cache.read_bytes()
+                # A warm run must preserve the existing cache.
                 self.assertTrue((root / ".build/index.sqlite").exists())
                 warm_rep = evidence_guidance.inspect_requirement(root, specmake.index, "FR-90")
                 warm_text = evidence_guidance.format_next_text(warm_rep)
@@ -1892,6 +1957,7 @@ class EvidenceGuidanceTests(unittest.TestCase):
                 # Renewal & public rendering with baseline and policy options enabled
                 renew_rep = evidence_guidance.inspect_renewals(root, specmake.index, baseline=base_sha)
                 _ = evidence_guidance.render_public_view(cold_rep, fmt="html")
+                self.assertEqual(cache.read_bytes(), original_index)
                 _ = specmake.plan(root)
             finally:
                 socket.socket = real_socket  # type: ignore[assignment]

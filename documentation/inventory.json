@@ -647,7 +647,7 @@
       "AC-10",
       "FM-55"
     ],
-    "digest": "8ec20a01df963f10ffb76bf8c1864fe7dcc4400d2d7fc5303f81c016d5997dc7",
+    "digest": "17f78b4ee34579be53799b4f4c543198d16c01ab977845564d18a6081e37879f",
     "id": "AC-66",
     "path": "tests/abstract/evidence-guidance.md",
     "title": "Opt-in claim provenance and promotion gate"
@@ -659,7 +659,7 @@
       "AC-66",
       "FM-56"
     ],
-    "digest": "5ebb93c9aa7aa0336d2501422aadd1f30bb68f693ec9f7a7a54459fab9b0cc24",
+    "digest": "57ef11bf613112a2f9f33b2dcf062c9b05034c73ea2a814153a2a7e2bda289d8",
     "id": "AC-67",
     "path": "tests/abstract/evidence-guidance.md",
     "title": "Independent mutation replay, artifact perturbations and public redaction"
@@ -671,7 +671,7 @@
       "AC-66",
       "FM-57"
     ],
-    "digest": "06a7fcb057df53fc59826732809151d7c8c3aff48e5b1fe2882372a1397078bf",
+    "digest": "e874fb773f35066b1627d2738d5add7755d202d90827dcb831d492b8c446af26",
     "id": "AC-68",
     "path": "tests/abstract/evidence-guidance.md",
     "title": "Read-only dependency-ordered next-action guidance"
