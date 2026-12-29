@@ -1565,83 +1565,294 @@ def prioritize_tests(
     }
 
 
-def _confirmation_valid(observation: Mapping[str, Any], receipt: Mapping[str, Any] | None = None) -> tuple[bool, str]:
+def _validate_record(record: object, inventory: Sequence[str], label: str) -> tuple[bool, str]:
+    if not isinstance(record, dict):
+        return False, f"{label} execution record is missing"
+    if record.get("run_complete") is not True:
+        return False, f"{label} execution record is missing run_complete"
+    expected = set(inventory)
+    for field in ("selected", "started", "completed"):
+        values = record.get(field)
+        if not isinstance(values, list) or any(not isinstance(item, str) for item in values):
+            return False, f"{label} execution record lacks {field} IDs"
+        if set(values) != expected:
+            return False, f"{label} execution {field} IDs disagree with replay inventory"
+    results = record.get("results")
+    if not isinstance(results, dict) or set(results) != expected:
+        return False, f"{label} execution results disagree with replay inventory"
+    for test_id, observation in results.items():
+        if not isinstance(observation, dict) or observation.get("status") not in OUTCOME_STATUSES:
+            return False, f"{label} execution result for {test_id} has no explicit status"
+    return True, ""
+
+
+def _validate_witness_result(
+    witness: object,
+    control: Mapping[str, Any],
+    mutant: Mapping[str, Any],
+    inventory: Sequence[str],
+) -> tuple[bool, str]:
+    if not isinstance(witness, dict):
+        return False, "kill lacks a distinguishing test witness"
+    test_id = witness.get("test")
+    if not isinstance(test_id, str) or test_id not in set(inventory):
+        return False, "witness test is absent from the replay inventory"
+    control_results = control.get("results")
+    mutant_results = mutant.get("results")
+    if not isinstance(control_results, dict) or not isinstance(mutant_results, dict):
+        return False, "execution results are missing"
+    control_result = control_results.get(test_id)
+    mutant_result = mutant_results.get(test_id)
+    if not isinstance(control_result, dict) or control_result.get("status") != "passed":
+        return False, "witness test did not pass on the control"
+    if not isinstance(mutant_result, dict) or mutant_result.get("status") not in ("failed", "error"):
+        return False, "witness test did not fail on the mutant"
+    failure = mutant_result.get("failure")
+    if not isinstance(failure, dict) or not all(
+        isinstance(failure.get(key), str) for key in ("kind", "type", "message")
+    ):
+        return False, "mutant failure record is missing"
+    witness_failure = witness.get("failure")
+    if not isinstance(witness_failure, dict) or witness_failure != failure:
+        return False, "witness failure does not match the mutant result"
+    if witness.get("control_status") not in (None, "passed"):
+        return False, "witness control status disagrees with the control result"
+    if witness.get("mutant_status") not in (None, mutant_result.get("status")):
+        return False, "witness mutant status disagrees with the mutant result"
+    return True, ""
+
+
+def _validate_binding(
+    receipt: Mapping[str, Any] | None,
+    mutant: Mapping[str, Any],
+    observation: Mapping[str, Any],
+    root: Path | None,
+    confirmation: Mapping[str, Any] | None = None,
+) -> tuple[bool, str]:
+    descriptor = observation.get("descriptor")
+    if not isinstance(descriptor, dict):
+        return False, "missing concrete mutant descriptor"
+    for key in ("id", "path", "old", "new"):
+        value = descriptor.get(key)
+        if not isinstance(value, str) or not value:
+            return False, f"mutant descriptor is missing {key}"
+    if isinstance(mutant.get("id"), str) and descriptor.get("id") != mutant.get("id"):
+        return False, "mutant descriptor ID does not match the required mutant"
+    for key in ("path", "old", "new", "subject", "family"):
+        expected = mutant.get(key)
+        if isinstance(expected, str) and expected and descriptor.get(key) != expected:
+            return False, f"mutant descriptor {key} does not match the required mutant"
+    if mutant.get("path") is not None and descriptor.get("path") != mutant.get("path"):
+        return False, "mutant descriptor path does not match the required mutant"
+    source_digests = observation.get("source_digests")
+    if not isinstance(source_digests, dict):
+        return False, "missing source digests"
+    for key in ("original", "mutant", "file_original", "file_mutant"):
+        if not _is_hex_digest(source_digests.get(key)):
+            return False, f"missing or invalid source digest {key}"
+    if source_digests.get("original") == source_digests.get("mutant"):
+        return False, "original and mutant source digests are identical"
+    if source_digests.get("file_original") == source_digests.get("file_mutant"):
+        return False, "original and mutant file digests are identical"
+    test_digests = observation.get("test_digests")
+    if not isinstance(test_digests, dict) or not test_digests:
+        return False, "missing test digests"
+    for path, digest in test_digests.items():
+        if not isinstance(path, str) or not _is_hex_digest(digest):
+            return False, "invalid test digest entry"
+    if receipt is not None:
+        receipt_source: dict[str, Any] = (
+            receipt["source"] if isinstance(receipt.get("source"), dict) else {}
+        )
+        if isinstance(receipt_source.get("digest"), str) and source_digests.get("original") != receipt_source.get("digest"):
+            return False, "observation source digest does not match the receipt"
+        files: dict[str, Any] = (
+            receipt_source["files"] if isinstance(receipt_source.get("files"), dict) else {}
+        )
+        path_value = descriptor.get("path")
+        if isinstance(path_value, str) and isinstance(files.get(path_value), str):
+            if source_digests.get("file_original") != files.get(path_value):
+                return False, "original file digest does not match the receipt"
+        run: dict[str, Any] = receipt["run"] if isinstance(receipt.get("run"), dict) else {}
+        receipt_digests: dict[str, Any] = (
+            run["test_digests"] if isinstance(run.get("test_digests"), dict) else {}
+        )
+        if not receipt_digests:
+            return False, "receipt lacks test digests"
+        if confirmation is None:
+            if test_digests != receipt_digests:
+                return False, "observation test digests do not match the receipt"
+        else:
+            for path, digest in receipt_digests.items():
+                if test_digests.get(path) != digest:
+                    return False, "confirmation does not preserve receipt test digests"
+    if confirmation is not None:
+        confirmation_digests = confirmation.get("test_digests")
+        if not isinstance(confirmation_digests, dict) or confirmation_digests != test_digests:
+            return False, "confirmation test digests do not match the observation"
+        if confirmation.get("source_digest") not in (None, source_digests.get("original")):
+            return False, "confirmation source digest does not match the observation"
+    if root is not None:
+        for path, expected in test_digests.items():
+            try:
+                test_file = project.local(root, path)
+                actual = sha256(test_file.read_bytes()) if test_file.is_file() else None
+            except (OSError, ValueError):
+                actual = None
+            if actual != expected:
+                return False, f"test digest does not match current input {path}"
+        path_value = descriptor.get("path")
+        old = descriptor.get("old")
+        new = descriptor.get("new")
+        if isinstance(path_value, str) and isinstance(old, str) and isinstance(new, str):
+            try:
+                raw = project.local(root, path_value).read_bytes()
+                text = raw.decode("utf8")
+            except (OSError, ValueError, UnicodeDecodeError):
+                return False, "mutant source cannot be read for binding"
+            if text.count(old) != 1:
+                return False, "mutant substitution does not match the source exactly once"
+            if sha256(raw) != source_digests.get("file_original"):
+                return False, "original file digest does not match the source input"
+            changed = text.replace(old, new, 1)
+            if sha256(changed.encode("utf8")) != source_digests.get("file_mutant"):
+                return False, "mutant file digest does not match the required substitution"
+    return True, ""
+
+
+def _validate_confirmation(
+    receipt: Mapping[str, Any] | None,
+    mutant: Mapping[str, Any],
+    observation: Mapping[str, Any],
+    root: Path | None,
+) -> tuple[str, str]:
     confirmation = observation.get("confirmation")
     if not isinstance(confirmation, dict):
-        return False, "missing replay confirmation evidence"
+        return "pending", "missing replay confirmation evidence"
     if confirmation.get("completed") is not True:
-        return False, "replay confirmation was not completed"
+        return "pending", "replay confirmation was not completed"
+    if confirmation.get("run_complete") is not True:
+        return "unverified", "replay confirmation is missing run_complete"
+    outcome = confirmation.get("outcome")
+    if outcome not in ("survived", "killed"):
+        return "pending" if outcome is None else "unverified", "replay outcome is not conclusive"
     inventory = confirmation.get("inventory")
     if (not isinstance(inventory, list) or not inventory
-            or any(not isinstance(item, str) or not item for item in inventory)):
-        return False, "replay inventory is missing or empty"
+            or any(not isinstance(item, str) or not item for item in inventory)
+            or len(set(inventory)) != len(inventory)):
+        return "unverified", "replay inventory is missing, empty or duplicated"
+    selected = confirmation.get("selected_tests")
     executed = confirmation.get("executed_tests")
-    if (not isinstance(executed, list)
-            or any(not isinstance(item, str) for item in executed)
-            or set(executed) != set(inventory)):
-        return False, "replay did not execute the complete inventory"
-    outcome = confirmation.get("outcome")
-    if outcome not in ("survived", "killed", "uncovered"):
-        return False, "replay outcome is not conclusive"
-    if confirmation.get("run_complete") is False:
-        return False, "replay run was incomplete"
-    if receipt is not None:
-        receipt_source = receipt.get("source", {}).get("digest") if isinstance(receipt.get("source"), dict) else None
-        if isinstance(receipt_source, str) and confirmation.get("source_digest") not in (None, receipt_source):
-            return False, "replay source digest does not match the receipt"
-        receipt_digests = (
-            receipt.get("run", {}).get("test_digests")
-            if isinstance(receipt.get("run"), dict) else None
-        )
-        if isinstance(receipt_digests, dict) and receipt_digests:
-            if confirmation.get("test_digests") != receipt_digests:
-                return False, "replay test inventory digests do not match the receipt"
-    return True, ""
-
-
-def _validate_observation(receipt: Mapping[str, Any], observation: Mapping[str, Any]) -> tuple[bool, str]:
-    """Validate caller-supplied observation evidence against the current receipt."""
-    outcome = observation.get("outcome")
-    if outcome not in ("killed", "survived", "uncovered"):
-        return True, ""
-    if observation.get("confirmation_pending") is True:
-        return True, ""
-    source_digests = observation.get("source_digests")
-    receipt_source = receipt.get("source", {}).get("digest") if isinstance(receipt.get("source"), dict) else None
-    if isinstance(source_digests, dict):
-        original = source_digests.get("original")
-        if isinstance(original, str) and isinstance(receipt_source, str) and original != receipt_source:
-            return False, "observation source digest does not match the receipt"
-    if outcome == "killed":
-        witness = observation.get("witness")
-        if not isinstance(witness, dict) or not isinstance(witness.get("test"), str):
-            return False, "kill lacks a distinguishing test witness"
-        tests = receipt.get("observations", {}).get("tests", {}) if isinstance(receipt.get("observations"), dict) else {}
-        if isinstance(tests, dict) and tests and witness["test"] not in tests:
-            return False, "witness test is absent from the receipt"
-        if isinstance(tests, dict) and witness["test"] in tests:
-            observed = tests[witness["test"]]
-            if isinstance(observed, dict) and observed.get("status") != "passed":
-                return False, "witness test did not pass on the control receipt"
-    if outcome == "survived":
-        valid, reason = _confirmation_valid(observation, receipt)
+    if (not isinstance(selected, list) or not isinstance(executed, list)
+            or any(not isinstance(item, str) for item in selected)
+            or any(not isinstance(item, str) for item in executed)):
+        return "unverified", "replay selected or executed IDs are missing"
+    if set(selected) != set(inventory) or set(executed) != set(inventory):
+        return "unverified", "replay did not select and execute the complete inventory"
+    control = confirmation.get("control")
+    mutant_record = confirmation.get("mutant")
+    for record, label in ((control, "control"), (mutant_record, "mutant")):
+        valid, reason = _validate_record(record, inventory, label)
         if not valid:
-            if "missing" in reason or "not completed" in reason or "incomplete" in reason:
-                return True, ""
+            return "unverified", reason
+    assert isinstance(control, dict) and isinstance(mutant_record, dict)
+    control_digests = control.get("test_digests")
+    mutant_digests = mutant_record.get("test_digests")
+    if (not isinstance(control_digests, dict) or not isinstance(mutant_digests, dict)
+            or control_digests != mutant_digests or confirmation.get("test_digests") != control_digests):
+        return "unverified", "replay test digests are missing or inconsistent"
+    if (observation.get("control") != control or observation.get("mutant") != mutant_record):
+        return "unverified", "final replay execution records were not preserved"
+    if outcome == "survived":
+        for test_id in inventory:
+            if control["results"][test_id].get("status") != "passed":
+                return "unverified", f"control did not pass {test_id} in the replay"
+            if mutant_record["results"][test_id].get("status") != "passed":
+                return "unverified", f"mutant did not pass {test_id} in the replay"
+    else:
+        witness = confirmation.get("witness") or observation.get("witness")
+        valid, reason = _validate_witness_result(witness, control, mutant_record, inventory)
+        if not valid:
+            return "unverified", reason
+        if observation.get("witness") != witness:
+            return "unverified", "confirmation witness was not preserved"
+    valid, reason = _validate_binding(receipt, mutant, observation, root, confirmation)
+    if not valid:
+        return "unverified", reason
+    return "valid", ""
+
+
+def _validate_kill(
+    receipt: Mapping[str, Any] | None,
+    mutant: Mapping[str, Any],
+    observation: Mapping[str, Any],
+    root: Path | None,
+) -> tuple[bool, str]:
+    confirmation = observation.get("confirmation")
+    if isinstance(confirmation, dict) and confirmation.get("completed") is True:
+        status, reason = _validate_confirmation(receipt, mutant, observation, root)
+        if status != "valid":
             return False, reason
-    receipt_digests = (
-        receipt.get("run", {}).get("test_digests")
-        if isinstance(receipt.get("run"), dict) else None
-    )
-    if isinstance(receipt_digests, dict) and receipt_digests:
-        observed_digests = observation.get("test_digests")
-        if observed_digests is None:
-            control = observation.get("control")
-            if isinstance(control, dict):
-                observed_digests = control.get("test_digests")
-        if isinstance(observed_digests, dict) and observed_digests != receipt_digests:
-            return False, "observation test inventory digests do not match the receipt"
+        if confirmation.get("outcome") != "killed":
+            return False, "confirmation outcome is not a kill"
+        return True, ""
+    control = observation.get("control")
+    mutant_record = observation.get("mutant")
+    if not isinstance(control, dict) or not isinstance(mutant_record, dict):
+        return False, "control or mutant execution records are missing"
+    inventory = control.get("selected")
+    if not isinstance(inventory, list) or not inventory or any(not isinstance(item, str) for item in inventory):
+        return False, "control execution inventory is missing"
+    if mutant_record.get("selected") != inventory:
+        return False, "control and mutant inventories disagree"
+    for record, label in ((control, "control"), (mutant_record, "mutant")):
+        valid, reason = _validate_record(record, inventory, label)
+        if not valid:
+            return False, reason
+    valid, reason = _validate_witness_result(observation.get("witness"), control, mutant_record, inventory)
+    if not valid:
+        return False, reason
+    valid, reason = _validate_binding(receipt, mutant, observation, root)
+    if not valid:
+        return False, reason
+    if receipt is not None:
+        tests = receipt.get("observations", {}).get("tests", {}) if isinstance(receipt.get("observations"), dict) else {}
+        witness = observation.get("witness")
+        if isinstance(witness, dict) and isinstance(witness.get("test"), str) and isinstance(tests, dict):
+            if witness["test"] in tests:
+                observed = tests[witness["test"]]
+                if isinstance(observed, dict) and observed.get("status") != "passed":
+                    return False, "witness test did not pass on the receipt"
     return True, ""
+
+
+def _validate_observation(
+    receipt: Mapping[str, Any] | None,
+    mutant: Mapping[str, Any],
+    observation: Mapping[str, Any] | None,
+    root: Path | None = None,
+) -> dict[str, Any] | None:
+    """Single evidence decision shared by CLI validation, summary and graph relations."""
+    if not isinstance(observation, dict):
+        return None
+    if observation.get("unverified") is True:
+        return observation
+    if observation.get("confirmation_pending") is True:
+        return observation
+    raw = observation.get("outcome")
+    if raw not in ("killed", "survived"):
+        return observation
+    if raw == "survived":
+        status, reason = _validate_confirmation(receipt, mutant, observation, root)
+        if status == "pending":
+            return dict(observation, confirmation_pending=True, reason=reason)
+        if status == "unverified":
+            return dict(observation, unverified=True, reason=reason)
+        return observation
+    valid, reason = _validate_kill(receipt, mutant, observation, root)
+    if not valid:
+        return dict(observation, unverified=True, reason=reason)
+    return observation
 
 
 def classify_mutation(
@@ -1649,13 +1860,25 @@ def classify_mutation(
     observation: Mapping[str, Any] | None,
     *,
     full_replay: bool = False,
+    receipt: Mapping[str, Any] | None = None,
+    root: Path | None = None,
+    _validated: bool = False,
 ) -> dict[str, Any]:
-    """Classify one mutant from explicit execution and confirmation evidence."""
+    """Classify one mutant from one validated execution-evidence decision."""
     if observation is None:
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "ungenerated", "runnable": bool(mutant.get("runnable", True)),
                 "confirmed": False, "confirmation_pending": False, "unverified": False,
+                "generated": False, "missing_run": False,
                 "witness": None, "reason": "required fault obligation has no generated mutant"}
+    if not _validated:
+        observation = _validate_observation(receipt, mutant, observation, root)
+        if observation is None:
+            return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                    "outcome": "unknown", "runnable": True, "confirmed": False,
+                    "confirmation_pending": False, "unverified": False,
+                    "generated": True, "missing_run": True,
+                    "witness": None, "reason": "generated mutant has no execution observation"}
     raw = observation.get("outcome")
     if observation.get("unverified") is True:
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
@@ -1693,6 +1916,15 @@ def classify_mutation(
                 "reason": "runnable mutant was not exercised; counted as a survivor"}
     if raw == "killed":
         witness = observation.get("witness")
+        confirmation = observation.get("confirmation")
+        if isinstance(confirmation, dict) and confirmation.get("completed") is True:
+            if confirmation.get("outcome") == "killed":
+                witness = confirmation.get("witness") or witness
+                return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                        "outcome": "killed", "runnable": True, "confirmed": True,
+                        "confirmation_pending": False, "unverified": False,
+                        "witness": witness,
+                        "reason": "full replay killed the apparent survivor"}
         if not isinstance(witness, dict) or not witness.get("test"):
             return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                     "outcome": "unverified", "runnable": True, "confirmed": False,
@@ -1708,38 +1940,19 @@ def classify_mutation(
                 "confirmation_pending": False, "unverified": False,
                 "witness": witness, "reason": observation.get("reason", "distinguishing test failed on mutant")}
     if raw == "survived":
-        valid, reason = _confirmation_valid(observation)
-        if not valid:
-            if "missing" in reason or "not completed" in reason or "incomplete" in reason:
-                return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                        "outcome": "pending", "apparent_outcome": "survived",
-                        "runnable": True, "confirmed": False, "confirmation_pending": True,
-                        "unverified": False, "witness": observation.get("witness"),
-                        "reason": reason}
+        confirmation = observation.get("confirmation")
+        if not isinstance(confirmation, dict) or confirmation.get("completed") is not True:
             return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                    "outcome": "unverified", "runnable": True, "confirmed": False,
-                    "confirmation_pending": False, "unverified": True,
-                    "witness": observation.get("witness"), "reason": reason}
-        confirmation = observation.get("confirmation", {})
-        assert isinstance(confirmation, dict)
-        outcome = confirmation.get("outcome")
-        if outcome == "killed":
+                    "outcome": "pending", "apparent_outcome": "survived",
+                    "runnable": True, "confirmed": False, "confirmation_pending": True,
+                    "unverified": False, "witness": observation.get("witness"),
+                    "reason": "replay confirmation is not completed"}
+        if confirmation.get("outcome") == "killed":
             witness = confirmation.get("witness") or observation.get("witness")
-            if not isinstance(witness, dict) or not witness.get("test"):
-                return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                        "outcome": "unverified", "runnable": True, "confirmed": False,
-                        "confirmation_pending": False, "unverified": True,
-                        "witness": witness, "reason": "replay kill lacks a witness"}
             return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                     "outcome": "killed", "runnable": True, "confirmed": True,
                     "confirmation_pending": False, "unverified": False,
                     "witness": witness, "reason": "full replay killed the apparent survivor"}
-        if outcome == "uncovered":
-            return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                    "outcome": "uncovered", "runnable": True, "confirmed": True,
-                    "confirmation_pending": False, "unverified": False,
-                    "witness": confirmation.get("witness") or observation.get("witness"),
-                    "reason": "full replay confirmed an uncovered runnable mutant"}
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "survived", "runnable": True, "confirmed": True,
                 "confirmation_pending": False, "unverified": False,
@@ -1794,27 +2007,30 @@ def mutation_relations(
     receipt: Mapping[str, Any],
     classifications: Sequence[Mapping[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Record mutant -> mutates -> subject and test -> detects -> mutant witnesses."""
+    """Record relations consistent with the single validated classification decision."""
     edges: list[dict[str, Any]] = []
     for item in classifications:
         mutant = item.get("id")
         subject = item.get("subject")
         if not isinstance(mutant, str) or not isinstance(subject, str):
             continue
+        generated = item.get("generated")
+        if generated is False or item.get("outcome") == "ungenerated":
+            continue
         edges.append({
             "source": mutant, "relation": "mutates", "target": subject,
             "standing": "observed", "witness": {"mutant": mutant, "subject": subject},
         })
         witness = item.get("witness")
-        if item.get("outcome") == "killed" and isinstance(witness, dict):
-            test = witness.get("test")
-            if isinstance(test, str) and test in receipt["observations"]["tests"]:
-                edges.append({
-                    "source": test, "relation": "detects", "target": mutant,
-                    "standing": "observed",
-                    "witness": {"test": test, "mutant": mutant, "subject": subject,
-                                "observation": witness},
-                })
+        if (item.get("outcome") == "killed" and item.get("confirmed") is True
+                and isinstance(witness, dict) and isinstance(witness.get("test"), str)):
+            test = witness["test"]
+            edges.append({
+                "source": test, "relation": "detects", "target": mutant,
+                "standing": "observed",
+                "witness": {"test": test, "mutant": mutant, "subject": subject,
+                            "observation": witness},
+            })
     return edges
 
 
@@ -1825,9 +2041,9 @@ def mutation_report(
     observations: Mapping[str, Mapping[str, Any]],
     *,
     full_replay: bool = False,
+    root: Path | None = None,
 ) -> dict[str, Any]:
     """Classify generated mutants, keep ungenerated obligations visible and summarize."""
-    by_id = {str(m.get("id")): m for m in mutants if isinstance(m.get("id"), str)}
     classifications: list[dict[str, Any]] = []
     def matches(obligation: Mapping[str, Any], mutant: Mapping[str, Any]) -> bool:
         family = obligation.get("family")
@@ -1848,8 +2064,13 @@ def mutation_report(
                 "subject": subject,
                 "family": family,
                 "outcome": "ungenerated",
+                "generated": False,
+                "missing_run": False,
+                "obligation": "no-mutant",
                 "runnable": True,
                 "confirmed": False,
+                "confirmation_pending": False,
+                "unverified": False,
                 "witness": None,
                 "reason": "required fault family has no generated mutant",
             })
@@ -1857,11 +2078,30 @@ def mutation_report(
         for mutant in candidates:
             mutant_id = str(mutant.get("id"))
             observation = observations.get(mutant_id)
-            if isinstance(observation, dict):
-                valid, reason = _validate_observation(receipt, observation)
-                if not valid:
-                    observation = dict(observation, unverified=True, reason=reason)
-            classified = classify_mutation(mutant, observation, full_replay=full_replay)
+            if observation is None:
+                classified = {
+                    "id": mutant_id,
+                    "subject": mutant.get("subject"),
+                    "family": family,
+                    "outcome": "unknown",
+                    "generated": True,
+                    "missing_run": True,
+                    "obligation": "generated-missing-run",
+                    "runnable": True,
+                    "confirmed": False,
+                    "confirmation_pending": False,
+                    "unverified": False,
+                    "witness": None,
+                    "reason": "generated mutant has no execution observation",
+                }
+            else:
+                validated = _validate_observation(receipt, mutant, observation, root)
+                classified = classify_mutation(
+                    mutant, validated, full_replay=full_replay,
+                    receipt=receipt, root=root, _validated=True,
+                )
+                classified["generated"] = True
+                classified["missing_run"] = False
             classified["family"] = family
             classifications.append(classified)
     return {
@@ -1900,9 +2140,14 @@ def run_mutant(
         "subject": subject,
         "family": mutant.get("family"),
         "path": path_value,
+        "descriptor": {
+            "id": mutant_id, "path": path_value, "old": old, "new": new,
+            "subject": subject, "family": mutant.get("family"),
+        },
         "selected_tests": sorted(str(t) for t in tests) if tests is not None else [],
         "executed_tests": [],
         "source_digests": {},
+        "test_digests": {},
         "control": None,
         "mutant": None,
         "witness": None,
@@ -1953,6 +2198,10 @@ def run_mutant(
     control_run = control.get("run", {}) if isinstance(control.get("run"), dict) else {}
     selected = sorted(str(t) for t in tests) if tests is not None else sorted(str(t) for t in control_tests)
     result["selected_tests"] = selected
+    result["test_digests"] = (
+        dict(control_run.get("test_digests", {}))
+        if isinstance(control_run.get("test_digests"), dict) else {}
+    )
     result["control"] = {
         "source_digest": control.get("source", {}).get("digest"),
         "run_complete": bool(control_run.get("complete")),
@@ -2023,6 +2272,10 @@ def run_mutant(
         mutant_tests = {}
     mutant_run = mutant_receipt.get("run", {}) if isinstance(mutant_receipt.get("run"), dict) else {}
     result["executed_tests"] = sorted(set(control_tests) & set(mutant_tests))
+    result["test_digests"] = (
+        dict(mutant_run.get("test_digests", {}))
+        if isinstance(mutant_run.get("test_digests"), dict) else result.get("test_digests", {})
+    )
     result["started_tests"] = list(mutant_run.get("started", []))
     result["completed_tests"] = list(mutant_run.get("completed", []))
     result["source_digests"] = {
@@ -2114,15 +2367,22 @@ def _confirmation_from_execution(
         and control.get("run_complete") is True and mutant.get("run_complete") is True
         and set(str(x) for x in executed) == set(inventory)
     )
+    selected = [str(x) for x in execution.get("selected_tests", [])]
+    completed = bool(
+        completed and set(selected) == set(inventory)
+        and set(str(x) for x in executed) == set(inventory)
+    )
     return {
         "completed": completed,
         "inventory": list(inventory),
-        "selected_tests": list(execution.get("selected_tests", [])),
-        "executed_tests": list(executed),
+        "selected_tests": selected,
+        "executed_tests": [str(x) for x in executed],
         "outcome": outcome if completed else None,
         "run_complete": bool(control.get("run_complete") and mutant.get("run_complete")),
         "source_digest": source_digests.get("original"),
         "test_digests": dict(control.get("test_digests", {})) if isinstance(control.get("test_digests"), dict) else {},
+        "control": control,
+        "mutant": mutant,
         "witness": execution.get("witness"),
         "reason": execution.get("reason"),
     }
@@ -2208,6 +2468,14 @@ def run_mutation_campaign(
                 execution["plan"] = plan
                 execution["confirmation_pending"] = False
                 execution["confirmed"] = execution.get("outcome") == "killed"
+        execution["descriptor"] = {
+            "id": mutant_id,
+            "path": mutant.get("path"),
+            "old": mutant.get("old"),
+            "new": mutant.get("new"),
+            "subject": mutant.get("subject"),
+            "family": mutant.get("family"),
+        }
         initial_outcome = execution.get("outcome")
         if (not full and confirm_survivors and initial_outcome in ("survived", "uncovered")
                 and not execution.get("confirmation_pending")):
@@ -2238,6 +2506,10 @@ def run_mutation_campaign(
                     "executed_tests": execution.get("executed_tests", []),
                     "witness": execution.get("witness"),
                     "source_digests": initial_digests,
+                    "test_digests": (execution.get("control") or {}).get("test_digests", {})
+                    if isinstance(execution.get("control"), dict) else {},
+                    "control": execution.get("control"),
+                    "mutant": execution.get("mutant"),
                 }
                 confirmation = _confirmation_from_execution(confirmation_result, inventory)
                 execution["confirmation"] = confirmation
@@ -2251,6 +2523,12 @@ def run_mutation_campaign(
                         f"{confirmation_result.get('reason')}"
                     )
                     execution["source_digests"] = confirmation_result.get("source_digests", initial_digests)
+                    execution["control"] = confirmation_result.get("control")
+                    execution["mutant"] = confirmation_result.get("mutant")
+                    execution["selected_tests"] = confirmation_result.get("selected_tests", [])
+                    execution["executed_tests"] = confirmation_result.get("executed_tests", [])
+                    execution["started_tests"] = confirmation_result.get("started_tests", [])
+                    execution["completed_tests"] = confirmation_result.get("completed_tests", [])
                     execution["confirmation_pending"] = False
                     execution["confirmed"] = execution.get("outcome") in ("killed", "survived")
                 else:
@@ -2270,6 +2548,7 @@ def run_mutation_campaign(
             execution["control"] if isinstance(execution.get("control"), dict) else {}
         )
         observations[mutant_id] = {
+            "descriptor": execution.get("descriptor"),
             "outcome": execution.get("outcome"),
             "apparent_outcome": execution.get("apparent_outcome"),
             "witness": execution.get("witness"),
@@ -2290,7 +2569,7 @@ def run_mutation_campaign(
         "results": results,
         "observations": observations,
         "report": mutation_report(
-            receipt, required_faults, mutants, observations, full_replay=full
+            receipt, required_faults, mutants, observations, full_replay=full, root=root
         ),
     }
 
@@ -2375,8 +2654,10 @@ def report(
                 if isinstance(value, dict) else value
                 for key, value in observations.items()
             }
-        mutation = mutation_report(receipt, required_faults, mutants or [],
-                                   observations, full_replay=full_replay)
+        mutation = mutation_report(
+            receipt, required_faults, mutants or [], observations,
+            full_replay=full_replay, root=candidate_root if candidate_root is not None else root,
+        )
     by_function = {
         subject: {
             "covered": subject in _covered_subjects(receipt),
@@ -2511,7 +2792,9 @@ def render_text(data: Mapping[str, Any]) -> str:
                     witness_text = f" · witness {witness['test']}"
                     failure = witness.get("failure")
                     if isinstance(failure, dict):
-                        if isinstance(failure.get("subtest"), str):
+                        if type(failure.get("subtest_ordinal")) is int:
+                            witness_text += f" subtest #{failure['subtest_ordinal']}"
+                        elif isinstance(failure.get("subtest"), str) and data.get("public") is not True:
                             witness_text += f" subtest {failure['subtest']}"
                         witness_text += f" assertion={bool(failure.get('assertion'))}"
                 flags = []
@@ -2600,8 +2883,9 @@ def _safe_failure(failure: object) -> dict[str, Any] | None:
         result["kind"] = failure["kind"]
     if isinstance(failure.get("type"), str):
         result["type"] = failure["type"]
-    if isinstance(failure.get("subtest"), str):
-        result["subtest"] = failure["subtest"]
+    ordinal = failure.get("subtest_ordinal")
+    if type(ordinal) is int and ordinal > 0:
+        result["subtest_ordinal"] = ordinal
     return result
 
 
@@ -2953,6 +3237,8 @@ def _safe_mutation(mutation: object) -> dict[str, Any] | None:
                 "confirmed": bool(item.get("confirmed")),
                 "confirmation_pending": bool(item.get("confirmation_pending")),
                 "unverified": bool(item.get("unverified")),
+                "generated": bool(item.get("generated", True)),
+                "missing_run": bool(item.get("missing_run")),
                 "obligation": str(item.get("obligation", "")) if item.get("obligation") else None,
                 "reason": _public_category(item.get("reason")),
                 "witness": _safe_witness(item.get("witness")),
@@ -3286,8 +3572,8 @@ def render_public_html(data: Mapping[str, Any]) -> str:
                 witness_text = str(witness.get("test", ""))
                 failure = witness.get("failure") if isinstance(witness.get("failure"), dict) else None
                 if failure:
-                    if isinstance(failure.get("subtest"), str):
-                        witness_text += " / " + failure["subtest"]
+                    if type(failure.get("subtest_ordinal")) is int:
+                        witness_text += f" / subtest #{failure['subtest_ordinal']}"
                     witness_text += f" / assertion={bool(failure.get('assertion'))}"
                 lines.append(
                     f"<tr><td><code>{escape(str(item.get('id')))}</code></td>"

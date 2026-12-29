@@ -379,6 +379,7 @@ class _TrackingResult(unittest.TestResult):
         self.status: dict[str, str] = {}
         self.locations: dict[str, dict[str, Any] | None] = {}
         self.failure_details: dict[str, dict[str, Any]] = {}
+        self.subtest_counts: dict[str, int] = {}
         self.selected: set[str] = set()
         self.started: set[str] = set()
         self.completed: set[str] = set()
@@ -452,12 +453,17 @@ class _TrackingResult(unittest.TestResult):
 
     def addSubTest(self, test: unittest.TestCase, subtest: Any, err: Any) -> None:
         super().addSubTest(test, subtest, err)
-        if err is None or self.current is None:
+        if self.current is None:
+            return
+        ordinal = self.subtest_counts.get(self.current, 0) + 1
+        self.subtest_counts[self.current] = ordinal
+        if err is None:
             return
         detail = self._exception_detail(err, "failure" if isinstance(err, tuple)
                                         and isinstance(err[0], type)
                                         and issubclass(err[0], AssertionError) else "error")
         detail["subtest"] = subtest.id() if hasattr(subtest, "id") else str(subtest)
+        detail["subtest_ordinal"] = ordinal
         if self.current not in self.failure_details:
             self.failure_details[self.current] = detail
         self._set_status("failed" if detail["kind"] == "failure" else "error")

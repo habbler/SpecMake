@@ -15,6 +15,88 @@ from implementations.python import project, python_coverage
 from implementations.python.specmake import ROOT
 
 
+def _execution_record(tests, statuses=None, failures=None, test_digests=None):
+    statuses = statuses or {}
+    failures = failures or {}
+    results = {}
+    for test in tests:
+        status = statuses.get(test, "passed")
+        entry = {"status": status}
+        if status in ("failed", "error"):
+            entry["failure"] = failures.get(test, {
+                "kind": "failure", "type": "AssertionError",
+                "message": "False is not true", "assertion": True,
+            })
+        results[test] = entry
+    return {
+        "run_complete": True, "selected": list(tests), "started": list(tests),
+        "completed": list(tests), "results": results,
+        "test_digests": dict(test_digests or {}),
+    }
+
+
+def _evidence_digests(receipt, mutant):
+    path = mutant.get("path", "src/age.py")
+    original = receipt["source"]["digest"]
+    mutant_digest = "1" * 64 if original != "1" * 64 else "2" * 64
+    file_original = receipt["source"]["files"].get(path, "3" * 64)
+    file_mutant = "4" * 64 if file_original != "4" * 64 else "5" * 64
+    return {
+        "original": original, "mutant": mutant_digest,
+        "file_original": file_original, "file_mutant": file_mutant,
+    }
+
+
+def _descriptor(mutant):
+    return {
+        "id": str(mutant.get("id")),
+        "path": mutant.get("path", "src/age.py"),
+        "old": mutant.get("old", "age >= 18"),
+        "new": mutant.get("new", "age > 18"),
+        "subject": mutant.get("subject"),
+        "family": mutant.get("family"),
+    }
+
+
+def _survived_evidence(receipt, mutant, tests):
+    test_digests = dict(receipt["run"].get("test_digests", {})) or {"tests/test_age.py": "a" * 64}
+    control = _execution_record(tests, test_digests=test_digests)
+    mutant_record = _execution_record(tests, test_digests=test_digests)
+    confirmation = {
+        "completed": True, "inventory": list(tests), "selected_tests": list(tests),
+        "executed_tests": list(tests), "outcome": "survived", "run_complete": True,
+        "source_digest": receipt["source"]["digest"], "test_digests": test_digests,
+        "control": control, "mutant": mutant_record, "witness": None, "reason": "replay",
+    }
+    return {
+        "descriptor": _descriptor(mutant), "outcome": "survived", "confirmed": True,
+        "confirmation_pending": False, "confirmation": confirmation,
+        "source_digests": _evidence_digests(receipt, mutant), "test_digests": test_digests,
+        "control": control, "mutant": mutant_record, "witness": None,
+    }
+
+
+def _killed_evidence(receipt, mutant, tests, witness_test):
+    failure = {
+        "kind": "failure", "type": "AssertionError",
+        "message": "False is not true", "assertion": True,
+    }
+    witness = {
+        "test": witness_test, "control_status": "passed",
+        "mutant_status": "failed", "failure": failure,
+    }
+    test_digests = dict(receipt["run"].get("test_digests", {})) or {"tests/test_age.py": "a" * 64}
+    control = _execution_record(tests, test_digests=test_digests)
+    mutant_record = _execution_record(tests, {witness_test: "failed"},
+                                      {witness_test: failure}, test_digests)
+    return {
+        "descriptor": _descriptor(mutant), "outcome": "killed", "witness": witness,
+        "source_digests": _evidence_digests(receipt, mutant),
+        "test_digests": test_digests,
+        "control": control, "mutant": mutant_record,
+    }
+
+
 class Fixture:
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -428,15 +510,7 @@ class MutationIntegration(Fixture, unittest.TestCase):
         # Optimized selection and full replay agree on the survivor.
         opt1 = ec.classify_mutation(mutant, {"outcome": "survived"}, full_replay=False)
         flag_only = ec.classify_mutation(mutant, {"outcome": "survived"}, full_replay=True)
-        confirmation = {
-            "outcome": "survived", "confirmation_pending": False, "confirmed": True,
-            "confirmation": {
-                "completed": True, "inventory": list(r1["run"]["tests"]),
-                "executed_tests": list(r1["run"]["tests"]), "outcome": "survived",
-                "run_complete": True, "source_digest": r1["source"]["digest"],
-                "test_digests": r1["run"].get("test_digests", {}),
-            },
-        }
+        confirmation = _survived_evidence(r1, mutant, list(r1["run"]["tests"]))
         full1 = ec.classify_mutation(mutant, confirmation, full_replay=True)
         self.assertEqual(opt1["outcome"], "pending")
         self.assertEqual(flag_only["outcome"], "pending")
@@ -447,21 +521,19 @@ class MutationIntegration(Fixture, unittest.TestCase):
         r2 = self.collect(["test_adult", "test_minor"])
         self.assertTrue(ec.branch_distinction(r2, self.branch_id(r2))["distinguishable"])
         r2_tests = list(r2["run"]["tests"])
-        full2 = ec.classify_mutation(mutant, {
-            "outcome": "survived", "confirmed": True,
-            "confirmation": {
-                "completed": True, "inventory": r2_tests, "executed_tests": r2_tests,
-                "outcome": "survived", "run_complete": True,
-                "source_digest": r2["source"]["digest"],
-                "test_digests": r2["run"].get("test_digests", {}),
-            },
-        }, full_replay=True)
+        full2 = ec.classify_mutation(
+            mutant, _survived_evidence(r2, mutant, r2_tests), full_replay=True
+        )
         self.assertEqual(full2["outcome"], "survived")
         # 3. Add age 18 assertion: detection is attributed to that test and outcome.
         r3 = self.collect(["test_adult", "test_minor", "test_boundary"])
         witness = {"test": "test_age.AgeTests.test_boundary",
                    "subject": "src.age.adult", "branch": self.branch_id(r3)}
-        killed = ec.classify_mutation(mutant, {"outcome": "killed", "witness": witness}, full_replay=True)
+        killed = ec.classify_mutation(
+            mutant, _killed_evidence(r3, mutant, list(r3["run"]["tests"]),
+                                     "test_age.AgeTests.test_boundary"),
+            full_replay=True,
+        )
         self.assertEqual(killed["outcome"], "killed")
         self.assertEqual(killed["witness"]["test"], "test_age.AgeTests.test_boundary")
         relations = ec.mutation_relations(r3, [killed])
@@ -469,7 +541,11 @@ class MutationIntegration(Fixture, unittest.TestCase):
         self.assertTrue(any(e["relation"] == "detects" and e["source"] == "test_age.AgeTests.test_boundary"
                             for e in relations))
         # Optimized and full campaigns agree on the kill.
-        optimized = ec.classify_mutation(mutant, {"outcome": "killed", "witness": witness}, full_replay=True)
+        optimized = ec.classify_mutation(
+            mutant, _killed_evidence(r3, mutant, list(r3["run"]["tests"]),
+                                     "test_age.AgeTests.test_boundary"),
+            full_replay=True,
+        )
         self.assertEqual(optimized["outcome"], killed["outcome"])
         # 4. Remove the boundary assertion while still executing the branch.
         self.write_tests(["test_adult", "test_minor", "test_boundary"])
@@ -483,15 +559,9 @@ class MutationIntegration(Fixture, unittest.TestCase):
         self.assertEqual(ec._coverage_counts(r3)["branches"]["covered"],
                          ec._coverage_counts(r4)["branches"]["covered"])
         r4_tests = list(r4["run"]["tests"])
-        regressed = ec.classify_mutation(mutant, {
-            "outcome": "survived", "confirmed": True,
-            "confirmation": {
-                "completed": True, "inventory": r4_tests, "executed_tests": r4_tests,
-                "outcome": "survived", "run_complete": True,
-                "source_digest": r4["source"]["digest"],
-                "test_digests": r4["run"].get("test_digests", {}),
-            },
-        }, full_replay=True)
+        regressed = ec.classify_mutation(
+            mutant, _survived_evidence(r4, mutant, r4_tests), full_replay=True
+        )
         self.assertEqual(regressed["outcome"], "survived")
         # 5. Change source without refreshing evidence: reject stale selection and widen.
         self.source.write_text(self.source.read_text(encoding="utf8") + "\n# changed\n", encoding="utf8")
@@ -879,17 +949,7 @@ class ReviewFixes(Fixture, unittest.TestCase):
         ]
         mutants = [{"id": "m1", "family": "boundary", "subject": "adult"}]
         tests = list(receipt["run"]["tests"])
-        observation = {
-            "outcome": "survived", "confirmed": True,
-            "source_digests": {"original": receipt["source"]["digest"]},
-            "test_digests": receipt["run"].get("test_digests", {}),
-            "confirmation": {
-                "completed": True, "inventory": tests, "executed_tests": tests,
-                "outcome": "survived", "run_complete": True,
-                "source_digest": receipt["source"]["digest"],
-                "test_digests": receipt["run"].get("test_digests", {}),
-            },
-        }
+        observation = _survived_evidence(receipt, mutants[0], tests)
         report = ec.mutation_report(receipt, required, mutants, {"m1": observation},
                                     full_replay=True)
         outcomes = [(item.get("family"), item.get("subject"), item.get("outcome"))
@@ -970,10 +1030,15 @@ class ReviewFixes(Fixture, unittest.TestCase):
             self.assertEqual(full_result["outcome"], expected, (index, full_result))
             self.assertTrue(opt_result["executed_tests"])
             self.assertIn("test_unrelated.U.test_unrelated", full_result["executed_tests"])
-            self.assertNotIn("test_unrelated.U.test_unrelated", opt_result["executed_tests"])
             if expected == "survived":
+                self.assertNotIn("test_unrelated.U.test_unrelated",
+                                 opt_result["initial"]["executed_tests"])
                 self.assertIn("test_unrelated.U.test_unrelated",
                               opt_result["confirmation"]["executed_tests"])
+                self.assertIn("test_unrelated.U.test_unrelated",
+                              opt_result["executed_tests"])
+            else:
+                self.assertNotIn("test_unrelated.U.test_unrelated", opt_result["executed_tests"])
             self.assertNotEqual(
                 full_result["source_digests"]["original"], full_result["source_digests"]["mutant"]
             )
@@ -1103,7 +1168,8 @@ class ReviewFixes(Fixture, unittest.TestCase):
         full = json.loads(subprocess.run(cli + report_args, capture_output=True, text=True,
                                          check=True).stdout)
         self.assertIn("mutation", full)
-        self.assertEqual(full["mutation"]["classifications"][0]["outcome"], "killed")
+        self.assertEqual(full["mutation"]["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(full["mutation"]["summary"]["confirmed_survivors"], 0)
         self.assertTrue(full["mutation"]["prioritization"])
         public_json = json.loads(subprocess.run(
             cli + report_args + ["--public"], capture_output=True, text=True, check=True
@@ -1580,7 +1646,7 @@ class RoundTwo(Fixture, unittest.TestCase):
         self.assertTrue(public["subject"])
         self.assertIn(test_id, public["observed"]["tests"])
         self.assertIn("src.age.adult", public["observed"]["functions"])
-        self.assertEqual(public["mutation"]["classifications"][0]["outcome"], "killed")
+        self.assertEqual(public["mutation"]["classifications"][0]["outcome"], "unverified")
         self.assertEqual(public["mutation"]["classifications"][0]["witness"]["test"], test_id)
         self.assertTrue(public["mutation"]["classifications"][0]["witness"]["failure"]["assertion"])
         self.assertTrue(public["mutation"]["classifications"][0]["witness"]["failure"]["redacted"])
@@ -1589,6 +1655,271 @@ class RoundTwo(Fixture, unittest.TestCase):
         self.assertIn("Counts", public_html)
         self.assertIn("Observed execution", public_html)
         self.assertIn("Mutation obligations and detection", public_html)
+
+
+class RoundThree(Fixture, unittest.TestCase):
+    def test_kill_evidence_requires_recorded_results_and_binding(self):
+        self.write_tests(["test_adult", "test_minor", "test_boundary"])
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        mutant = {"id": "age-boundary", "family": "boundary", "subject": "src.age.adult",
+                  "path": "src/age.py", "old": "age >= 18", "new": "age > 18"}
+        required = [{"family": "boundary", "subject": "src.age.adult"}]
+        campaign = ec.run_mutation_campaign(
+            self.root, required, [mutant], receipt, full=False, confirm_survivors=True,
+            source_patterns=["src/**/*.py"],
+        )
+        valid = campaign["observations"]["age-boundary"]
+        self.assertEqual(campaign["report"]["classifications"][0]["outcome"], "killed")
+        self.assertTrue(any(e["relation"] == "detects" for e in campaign["report"]["relations"]))
+
+        def evaluate(observation, mutants=None, root=self.root):
+            return ec.mutation_report(
+                receipt, required, mutants or [mutant], {"age-boundary": observation},
+                full_replay=False, root=root,
+            )
+
+        # Witness changed to another existing passing test.
+        bad = copy.deepcopy(valid)
+        bad["witness"]["test"] = "test_age.AgeTests.test_adult"
+        report = evaluate(bad)
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(report["summary"]["counts"]["killed"], 0)
+        self.assertFalse(any(e["relation"] == "detects" for e in report["relations"]))
+        # Mutant result changed to passed.
+        bad = copy.deepcopy(valid)
+        bad["mutant"]["results"]["test_age.AgeTests.test_boundary"]["status"] = "passed"
+        bad["mutant"]["results"]["test_age.AgeTests.test_boundary"].pop("failure", None)
+        report = evaluate(bad)
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(report["summary"]["counts"]["killed"], 0)
+        self.assertFalse(any(e["relation"] == "detects" for e in report["relations"]))
+        # Results removed.
+        bad = copy.deepcopy(valid)
+        bad["control"].pop("results", None)
+        bad["mutant"].pop("results", None)
+        report = evaluate(bad)
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(report["summary"]["counts"]["killed"], 0)
+        self.assertFalse(any(e["relation"] == "detects" for e in report["relations"]))
+        # Missing digests.
+        bad = copy.deepcopy(valid)
+        bad.pop("source_digests", None)
+        report = evaluate(bad)
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        bad = copy.deepcopy(valid)
+        bad.pop("test_digests", None)
+        report = evaluate(bad)
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        # Same mutant ID reused for a different substitution.
+        different = dict(mutant, old="age > 17", new="age > 18")
+        report = evaluate(valid, mutants=[different])
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(report["summary"]["counts"]["killed"], 0)
+        self.assertFalse(any(e["relation"] == "detects" for e in report["relations"]))
+        # Real evidence still produces a confirmed kill and detects edge.
+        good = evaluate(valid)
+        self.assertEqual(good["classifications"][0]["outcome"], "killed")
+        self.assertTrue(good["classifications"][0]["confirmed"])
+        self.assertEqual(len([e for e in good["relations"] if e["relation"] == "detects"]), 1)
+
+    def test_confirmation_inventory_and_fresh_widening_kill(self):
+        project.initialize(self.root, True)
+        with (self.root / "specmake.toml").open("a", encoding="utf8") as out:
+            out.write('\n[coverage]\nsource = ["src/**/*.py"]\ntests = "tests"\npattern = "test*.py"\n')
+        self.write_tests(["test_adult", "test_minor"])
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        mutant = {"id": "age-boundary", "family": "boundary", "subject": "src.age.adult",
+                  "path": "src/age.py", "old": "age >= 18", "new": "age > 18"}
+        required = [{"family": "boundary", "subject": "src.age.adult"}]
+        campaign = ec.run_mutation_campaign(
+            self.root, required, [mutant], receipt, full=False, confirm_survivors=True,
+            source_patterns=["src/**/*.py"],
+        )
+        valid = campaign["observations"]["age-boundary"]
+        self.assertEqual(campaign["report"]["classifications"][0]["outcome"], "survived")
+        self.assertEqual(campaign["report"]["summary"]["confirmed_survivors"], 1)
+
+        def evaluate(observation):
+            return ec.mutation_report(
+                receipt, required, [mutant], {"age-boundary": observation},
+                full_replay=False, root=self.root,
+            )
+
+        # Remove the same test from inventory and executed_tests, leaving file digests intact.
+        bad = copy.deepcopy(valid)
+        victim = bad["confirmation"]["inventory"].pop()
+        bad["confirmation"]["executed_tests"].remove(victim)
+        report = evaluate(bad)
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(report["summary"]["confirmed_survivors"], 0)
+        # Missing run_complete in confirmation or execution records.
+        for mutate in (
+            lambda o: o["confirmation"].pop("run_complete", None),
+            lambda o: o["confirmation"]["control"].pop("run_complete", None),
+            lambda o: o["confirmation"]["mutant"].pop("run_complete", None),
+        ):
+            bad = copy.deepcopy(valid)
+            mutate(bad)
+            report = evaluate(bad)
+            self.assertNotIn(report["classifications"][0]["outcome"], ("survived",))
+            self.assertEqual(report["summary"]["confirmed_survivors"], 0)
+        # Saved per-test result inconsistent with the survived outcome.
+        bad = copy.deepcopy(valid)
+        some_test = next(iter(bad["confirmation"]["mutant"]["results"]))
+        bad["confirmation"]["mutant"]["results"][some_test] = {
+            "status": "failed",
+            "failure": {"kind": "failure", "type": "AssertionError",
+                        "message": "inconsistent", "assertion": True},
+        }
+        report = evaluate(bad)
+        self.assertEqual(report["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(report["summary"]["confirmed_survivors"], 0)
+        # A newly discovered test kills the mutant after widening; final replay records win.
+        (self.root / "tests/test_new.py").write_text(
+            "import unittest\nfrom src.age import adult\nclass New(unittest.TestCase):\n"
+            "    def test_kills(self): self.assertTrue(adult(18))\n",
+            encoding="utf8",
+        )
+        old_discovery = {"configured": {}, "used": {}, "tests": list(receipt["run"]["tests"]),
+                         "error": None}
+        new_discovery = {"configured": {}, "used": {},
+                         "tests": list(receipt["run"]["tests"]) + ["test_new.New.test_kills"],
+                         "error": None}
+        with patch("implementations.python.python_coverage.discover",
+                   side_effect=[old_discovery, new_discovery]):
+            widened = ec.run_mutation_campaign(
+                self.root, required, [mutant], receipt, full=False, confirm_survivors=True,
+                source_patterns=["src/**/*.py"],
+            )
+        result = widened["results"][0]
+        self.assertEqual(result["outcome"], "killed")
+        self.assertEqual(result["initial"]["outcome"], "survived")
+        self.assertEqual(result["initial"]["executed_tests"], list(receipt["run"]["tests"]))
+        self.assertEqual(result["witness"]["test"], "test_new.New.test_kills")
+        self.assertEqual(result["control"]["selected"],
+                         list(receipt["run"]["tests"]) + ["test_new.New.test_kills"])
+        classification = widened["report"]["classifications"][0]
+        self.assertEqual(classification["outcome"], "killed")
+        self.assertTrue(classification["confirmed"])
+        self.assertEqual(classification["witness"]["test"], "test_new.New.test_kills")
+        self.assertTrue(any(e["relation"] == "detects" and e["source"] == "test_new.New.test_kills"
+                            for e in widened["report"]["relations"]))
+        # Offline CLI validation accepts the fresh control and preserves original focused receipt.
+        receipt_path = self.root / "receipt.json"
+        receipt_path.write_text(json.dumps(receipt), encoding="utf8")
+        mutants_path = self.root / "mutants.json"
+        mutants_path.write_text(json.dumps([mutant]), encoding="utf8")
+        policy_path = self.root / "policy.json"
+        policy_path.write_text(json.dumps({"version": 1, "families": [{
+            "id": "boundary", "subjects": ["src.age.adult"]}]}), encoding="utf8")
+        observations_path = self.root / "observations.json"
+        observations_path.write_text(json.dumps(widened["observations"]), encoding="utf8")
+        cli = [sys.executable, str(ROOT / "implementations/python/specmake.py"),
+               "--project", str(self.root)]
+        cli_report = json.loads(subprocess.run(
+            cli + ["execution", "report", "receipt.json", "--mutation-policy", "policy.json",
+                   "--changed-subject", "src.age.adult", "--mutants", "mutants.json",
+                   "--mutation-observations", "observations.json"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertEqual(cli_report["mutation"]["classifications"][0]["outcome"], "killed")
+        self.assertTrue(cli_report["mutation"]["classifications"][0]["confirmed"])
+
+    def test_public_subtest_redaction(self):
+        (self.root / "tests/test_age.py").write_text(
+            "import unittest\nfrom src.age import adult\nclass Sub(unittest.TestCase):\n"
+            "    def test_demo(self):\n"
+            "        with self.subTest(customer='PRIVATE_SENTINEL'):\n"
+            "            self.assertTrue(adult(18))\n"
+            "        with self.subTest(customer='PUBLIC_OK'):\n"
+            "            self.assertTrue(adult(19))\n",
+            encoding="utf8",
+        )
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        mutant = {"id": "age-boundary", "family": "boundary", "subject": "src.age.adult",
+                  "path": "src/age.py", "old": "age >= 18", "new": "age > 18"}
+        result = ec.run_mutant(self.root, mutant, tests=["test_age.Sub.test_demo"],
+                               source_patterns=["src/**/*.py"])
+        self.assertEqual(result["outcome"], "killed")
+        self.assertIn("PRIVATE_SENTINEL", result["witness"]["failure"]["subtest"])
+        self.assertEqual(result["witness"]["failure"]["subtest_ordinal"], 1)
+        report = ec.report(
+            self.root, receipt, required_faults=[{"family": "boundary", "subject": "src.age.adult"}],
+            mutants=[mutant], mutation_observations={"age-boundary": result},
+        )
+        private_text = json.dumps(report)
+        self.assertIn("PRIVATE_SENTINEL", private_text)
+        public = ec.public_report(report)
+        public_text = ec.render_text(public)
+        public_html = ec.render_public_html(report)
+        for output in (json.dumps(public), public_text, public_html):
+            self.assertNotIn("PRIVATE_SENTINEL", output)
+            self.assertIn("test_age.Sub.test_demo", output)
+        classification = public["mutation"]["classifications"][0]
+        self.assertEqual(classification["outcome"], "killed")
+        self.assertEqual(classification["witness"]["test"], "test_age.Sub.test_demo")
+        self.assertTrue(classification["witness"]["failure"]["assertion"])
+        self.assertTrue(classification["witness"]["failure"]["redacted"])
+        self.assertEqual(classification["witness"]["failure"]["subtest_ordinal"], 1)
+        self.assertNotIn("subtest", classification["witness"]["failure"])
+        self.assertEqual(public["counts"], ec._coverage_counts(receipt))
+
+    def test_relations_match_classifications(self):
+        self.write_tests(["test_adult", "test_minor"])
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        mutant = {"id": "m1", "family": "boundary", "subject": "src.age.adult",
+                  "path": "src/age.py", "old": "age >= 18", "new": "age > 18"}
+        required = [{"family": "boundary", "subject": "src.age.adult"}]
+        campaign = ec.run_mutation_campaign(
+            self.root, required, [mutant], receipt, full=False, confirm_survivors=True,
+            source_patterns=["src/**/*.py"],
+        )
+        observation = campaign["observations"]["m1"]
+        obligations = [
+            {"family": "boundary", "subject": "src.age.adult"},
+            {"family": "boundary", "subject": "src.age.discount"},
+            {"family": "negation", "subject": "src.age.adult"},
+        ]
+        report = ec.mutation_report(
+            receipt, obligations, [mutant], {"m1": observation},
+            full_replay=False, root=self.root,
+        )
+        self.assertEqual(
+            [(c["family"], c["subject"], c["outcome"], c["generated"], c["missing_run"])
+             for c in report["classifications"]],
+            [("boundary", "src.age.adult", "survived", True, False),
+             ("boundary", "src.age.discount", "ungenerated", False, False),
+             ("negation", "src.age.adult", "ungenerated", False, False)],
+        )
+        mutates = [e for e in report["relations"] if e["relation"] == "mutates"]
+        self.assertEqual([(e["source"], e["target"]) for e in mutates],
+                         [("m1", "src.age.adult")])
+        self.assertFalse(any(e["relation"] == "detects" for e in report["relations"]))
+        self.assertEqual(report["classifications"][1]["obligation"], "no-mutant")
+        # A generated mutant without a run is distinct from an obligation with no mutant.
+        missing = ec.mutation_report(
+            receipt, required, [mutant], {}, full_replay=False, root=self.root,
+        )
+        item = missing["classifications"][0]
+        self.assertEqual(item["outcome"], "unknown")
+        self.assertTrue(item["generated"])
+        self.assertTrue(item["missing_run"])
+        self.assertEqual(item["obligation"], "generated-missing-run")
+        self.assertEqual(
+            [(e["relation"], e["source"], e["target"]) for e in missing["relations"]],
+            [("mutates", "m1", "src.age.adult")],
+        )
+        # Unverified kills do not create detects edges.
+        bad = copy.deepcopy(observation)
+        bad["outcome"] = "killed"
+        bad["witness"] = {"test": "test_age.AgeTests.test_adult", "failure": {
+            "kind": "failure", "type": "AssertionError",
+            "message": "False", "assertion": True}}
+        unverified = ec.mutation_report(
+            receipt, required, [mutant], {"m1": bad}, full_replay=False, root=self.root,
+        )
+        self.assertEqual(unverified["classifications"][0]["outcome"], "unverified")
+        self.assertFalse(any(e["relation"] == "detects" for e in unverified["relations"]))
 
 
 if __name__ == "__main__":

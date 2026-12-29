@@ -1,5 +1,5 @@
 {
-  "inputs": "8ea7ee186391060b545ea8fed68df503d295794c37d7e5ac9bdecfaddf7d4711",
+  "inputs": "b601a1f076a830fa9b02705618ce05bc65eb7a89aaf3f47f3b3331290a261f98",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -119,6 +119,10 @@
     "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family",
     "test_execution_coverage.ReviewFixes.test_pinned_snapshot_compare_and_stale_policy",
     "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening",
+    "test_execution_coverage.RoundThree.test_confirmation_inventory_and_fresh_widening_kill",
+    "test_execution_coverage.RoundThree.test_kill_evidence_requires_recorded_results_and_binding",
+    "test_execution_coverage.RoundThree.test_public_subtest_redaction",
+    "test_execution_coverage.RoundThree.test_relations_match_classifications",
     "test_execution_coverage.RoundTwo.test_confirmation_per_mutant_and_pending_status",
     "test_execution_coverage.RoundTwo.test_fixture_errors_subtests_and_run_totals",
     "test_execution_coverage.RoundTwo.test_planning_and_reporting_read_only",
