@@ -136,6 +136,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-66">FR-66 · Verify replay provenance and redacted public views</a>
 <a href="#use-FR-67">FR-67 · Inspect the next unproven claim action</a>
 <a href="#use-FR-68">FR-68 · Compare review renewals and advisory groups</a>
+<a href="#use-FR-69">FR-69 · Record bounded local workflow effort</a>
+<a href="#use-FR-70">FR-70 · Instrument planner and validator work</a>
+<a href="#use-FR-71">FR-71 · Replay frozen workflow scenarios</a>
 </details>
 <details><summary>Runtime coverage</summary>
 <a href="#use-FR-58">FR-58 · Validate portable execution evidence</a>
@@ -317,6 +320,28 @@ specmake agents check</pre>
 <h3>Compare review renewals and advisory groups</h3>
 <p>Compare current contract-review decisions against a pinned prior commit to inspect manifest deltas, shared-preservation witnesses and advisory substituted-template or shared-suffix groups.</p>
 <pre>specmake next --renewals --baseline HEAD</pre>
+</section>
+<section id="use-FR-69">
+<small><a href="fr.html#FR-69">FR-69</a></small>
+<h3>Record bounded local workflow effort</h3>
+<p>Start a session in ignored <code>.build/workflow-effort/&lt;session&gt;/</code>, run one explicit command, finish it and inspect or export the version 1 projection. Remove named sessions explicitly and keep recording opt-in.</p>
+<pre>python3 tools/workflow_effort.py start --session demo --scenario current-review --base HEAD
+python3 tools/workflow_effort.py run --session demo --stage review -- python3 -c "print('ok')"
+python3 tools/workflow_effort.py finish --session demo --outcome complete
+python3 tools/workflow_effort.py export --session demo</pre>
+</section>
+<section id="use-FR-70">
+<small><a href="fr.html#FR-70">FR-70</a></small>
+<h3>Instrument planner and validator work</h3>
+<p>Read a short pure projection to inspect planner calls, consumer visits, repeats, validator launches and warnings. Unknown coverage stays visible and warnings point to the existing shared-review preview without approving or skipping work.</p>
+<pre>python3 tools/workflow_effort.py summary --session demo</pre>
+</section>
+<section id="use-FR-71">
+<small><a href="fr.html#FR-71">FR-71</a></small>
+<h3>Replay frozen workflow scenarios</h3>
+<p>Run a frozen scenario in a fresh temporary copy with an independent oracle checker, then compare the same variant with recording off. A missing pinned typing environment is blocked rather than silently skipped.</p>
+<pre>python3 tools/workflow_effort.py replay --scenario shared --size 10 --variant repeated --record on
+python3 tools/workflow_effort.py replay --scenario shared --size 10 --variant repeated --record off</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="fr.html#FR-01">FR-01</a> · Partial</small>

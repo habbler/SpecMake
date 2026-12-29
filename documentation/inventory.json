@@ -689,6 +689,43 @@
   },
   {
     "depends": [
+      "AC-09",
+      "AC-10",
+      "FM-59"
+    ],
+    "digest": "019e631cab1b9544a515cc7dc183c6650ba94e0e8d9c167db6a80c0d072e54ac",
+    "id": "AC-70",
+    "path": "tests/abstract/workflow-effort.md",
+    "title": "Opt-in recorder, bounded store, export v1 and redaction"
+  },
+  {
+    "depends": [
+      "AC-10",
+      "AC-28",
+      "AC-70",
+      "FM-60"
+    ],
+    "digest": "aa2cefef8b0aea4cac1baed8485679198fa57885155a0175f57d93802ca3afa2",
+    "id": "AC-71",
+    "path": "tests/abstract/workflow-effort.md",
+    "title": "Planner and validator instrumentation, repeat accounting and warnings"
+  },
+  {
+    "depends": [
+      "AC-66",
+      "AC-67",
+      "AC-68",
+      "AC-69",
+      "AC-71",
+      "FM-61"
+    ],
+    "digest": "78d9836101a5ada004f1f7d1ad7e480a64e3b47422c157a1c35f6a2da1a18af7",
+    "id": "AC-72",
+    "path": "tests/abstract/workflow-effort.md",
+    "title": "Frozen scenario replays, on/off comparison and negative controls"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1283,6 +1320,25 @@
     "id": "ADR-52",
     "path": "architecture/decisions/evidence-guidance.md",
     "title": "Advisory normalized rationale grouping and value-level public redaction"
+  },
+  {
+    "depends": [
+      "AC-70",
+      "AC-71",
+      "AC-72",
+      "ADR-01",
+      "ADR-51",
+      "FM-59",
+      "FM-60",
+      "FM-61",
+      "FR-69",
+      "FR-70",
+      "FR-71"
+    ],
+    "digest": "87922e4d3ed92b601c139593b5ae75a3af843d068d4c4fd03fcafc4082a0bca2",
+    "id": "ADR-53",
+    "path": "architecture/decisions/workflow-effort.md",
+    "title": "Opt-in local recorder with one version 1 export projection"
   },
   {
     "depends": [
@@ -2198,6 +2254,42 @@
   },
   {
     "depends": [
+      "FM-09",
+      "FM-29",
+      "FR-69"
+    ],
+    "digest": "3a598567a6d2e258d200f78cbb98270a0419b9ba99c950abb00dd374a88171fe",
+    "id": "FM-59",
+    "path": "specifications/formal/workflow-effort.md",
+    "title": "Bounded local session store and version 1 exchange contract"
+  },
+  {
+    "depends": [
+      "FM-29",
+      "FM-59",
+      "FR-70"
+    ],
+    "digest": "f1ecbfc98e016e95b0f7a0d3c6835ed9769f5e5c2db4e76cce436dbcb83206a1",
+    "id": "FM-60",
+    "path": "specifications/formal/workflow-effort.md",
+    "title": "Semantic repeats, retries, instrumentation facts and advisory warnings"
+  },
+  {
+    "depends": [
+      "FM-55",
+      "FM-56",
+      "FM-57",
+      "FM-58",
+      "FM-60",
+      "FR-71"
+    ],
+    "digest": "6d4f0f79cf6b3b534b3decfe598834fe1e620f8a9a204e2b92d50d859c1f1aed",
+    "id": "FM-61",
+    "path": "specifications/formal/workflow-effort.md",
+    "title": "Frozen replays, independent oracles and on/off comparison"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -2986,6 +3078,48 @@
   },
   {
     "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-11",
+      "FR-12"
+    ],
+    "digest": "1747f25b05b0225159846670e4d826f8ed7d956eecad901bb2e1aebc77041a5d",
+    "id": "FR-69",
+    "path": "specifications/functional/workflow-effort.md",
+    "title": "Record opt-in local workflow effort sessions and export version 1 JSON"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-12",
+      "FR-26",
+      "FR-27",
+      "FR-69"
+    ],
+    "digest": "4b7dfca9c3fc493501d82410fc2b73d6b94d1d03ebf54362317b5719418fbb96",
+    "id": "FR-70",
+    "path": "specifications/functional/workflow-effort.md",
+    "title": "Instrument shared preservation planning and validator launches without changing outcomes"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-65",
+      "FR-66",
+      "FR-67",
+      "FR-68",
+      "FR-69",
+      "FR-70"
+    ],
+    "digest": "5954c3dadebd8c7c7084715acbbe680b42ff0a3584c5060e030a068713dfa02f",
+    "id": "FR-71",
+    "path": "specifications/functional/workflow-effort.md",
+    "title": "Replay frozen workflow scenarios with independent oracle checks and negative controls"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -3413,7 +3547,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc",
+    "digest": "72ba2b6da77a71f280a07b09db76d0649834819c82f55face85f8378c84d1a16",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -3694,10 +3828,13 @@
       "FR-66",
       "FR-67",
       "FR-68",
+      "FR-69",
+      "FR-70",
+      "FR-71",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8",
+    "digest": "53eb55e9338960594a801cf222dd93d3fbadba738b11b3f66208417d3690dc6e",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"

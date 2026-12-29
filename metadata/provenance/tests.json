@@ -1,5 +1,5 @@
 {
-  "inputs": "b1c441d8a73b3e9fb26c151d91f8338c7f1383d7bccf7ed4ceb3622a103b2eac",
+  "inputs": "03d125c633a90c51b2a58ca2ebac381d5d8f71cc4710c97e4273e100a61bae85",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -288,6 +288,12 @@
     "test_semantic.Graph.test_static",
     "test_semantic.Graph.test_trial",
     "test_semantic.Graph.test_warm_cold",
+    "test_workflow_effort.Recording.test_checked_in_v1_example_and_classification",
+    "test_workflow_effort.Recording.test_event_repeat_retry_recovery_and_planner_warning",
+    "test_workflow_effort.Recording.test_replay_scenarios_on_off_and_negative_controls",
+    "test_workflow_effort.Recording.test_session_lifecycle_export_and_redaction",
+    "test_workflow_effort.Recording.test_storage_safety_capacity_truncation_and_incomplete",
+    "test_workflow_effort.Recording.test_validator_launch_fixture",
     "test_workflows.Workflows.test_bad_version",
     "test_workflows.Workflows.test_dependency_chain",
     "test_workflows.Workflows.test_duplicate",

@@ -1,0 +1,35 @@
+{
+  "title": "Measure opt-in local workflow effort for Phase 1 of #46",
+  "kind": "development",
+  "question": "Can SpecMake record bounded local workflow effort across ordinary commands, instrument real shared-preservation and validator work without changing outcomes, export one version 1 exchange format and replay frozen #35, #43, #44 and #50 scenarios against independent oracles?",
+  "links": {
+    "requirement": [
+      "FR-69",
+      "FR-70",
+      "FR-71"
+    ],
+    "contract": [
+      "FM-59",
+      "FM-60",
+      "FM-61"
+    ],
+    "acceptance": [
+      "AC-70",
+      "AC-71",
+      "AC-72"
+    ],
+    "decision": [
+      "ADR-53"
+    ]
+  },
+  "cases": {
+    "recorder-export-redaction": "Record an ordinary command with a private sentinel, enforce bounded safe storage and explicit removal, preserve child outcomes on write failure and validate the version 1 export and redacted example in AC-70.",
+    "planner-validator-instrumentation": "Count planner consumer visits and validator launches at real execution branches, distinguish repeats, retries and changed-input recovery, warn before repeated full plans and keep unknown coverage explicit in AC-71.",
+    "frozen-scenario-replays": "Replay shared, guidance, typing and collision fixtures on and off with independent oracle checks, expected child failures, blocked missing environments and negative controls in AC-72."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

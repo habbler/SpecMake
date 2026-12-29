@@ -51,7 +51,10 @@
     "examples/revalidation/specmake.toml",
     "examples/revalidation/rules.md",
     "examples/revalidation/metadata/*.json",
-    "examples/revalidation/metadata/dependencies/*.json"
+    "examples/revalidation/metadata/dependencies/*.json",
+    "tools/workflow_effort.py",
+    "tests/fixtures/workflow_effort/*.py",
+    "examples/workflow-effort/*.json"
   ],
   "test_links": "semantic",
   "requirements": {
@@ -528,15 +531,36 @@
       [
         "AC-69"
       ]
+    ],
+    "FR-69": [
+      "implemented",
+      "Opt-in bounded local session recorder, redaction and version 1 JSON export with pure summary projection.",
+      [
+        "AC-70"
+      ]
+    ],
+    "FR-70": [
+      "implemented",
+      "Real shared-preservation consumer visit and validator launch instrumentation, repeat and retry accounting, advisory warnings and unknown coverage.",
+      [
+        "AC-71"
+      ]
+    ],
+    "FR-71": [
+      "implemented",
+      "Frozen shared, guidance, typing and collision replays with independent oracle checks, on/off comparison, historical base coverage and negative controls.",
+      [
+        "AC-72"
+      ]
     ]
   },
   "deferred_milestones": [
-    "M8 · Trace explorer",
+    "M8 \u00b7 Trace explorer",
     "Engine replacement"
   ],
   "milestones": [
     [
-      "R1 · Reflective registry",
+      "R1 \u00b7 Reflective registry",
       "Meet AC-39 with independent evidence. Project definitions as stable typed facts without duplicate authority.",
       [
         "OBL-28"
@@ -546,7 +570,7 @@
       ]
     ],
     [
-      "R2 · Model integration",
+      "R2 \u00b7 Model integration",
       "Meet AC-40 with independent evidence. Unify architecture and generalized relevance with legacy parity.",
       [
         "OBL-29"
@@ -556,7 +580,7 @@
       ]
     ],
     [
-      "R3 · Typed capabilities",
+      "R3 \u00b7 Typed capabilities",
       "Meet AC-41 with independent evidence. Discover typed capabilities and plan without granting effects.",
       [
         "OBL-30"
@@ -566,7 +590,7 @@
       ]
     ],
     [
-      "R4 · Declarative rules",
+      "R4 \u00b7 Declarative rules",
       "Meet AC-42 with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns.",
       [
         "OBL-31"
@@ -576,7 +600,7 @@
       ]
     ],
     [
-      "R5 · Ontology learning",
+      "R5 \u00b7 Ontology learning",
       "Meet AC-43 with independent evidence. Propose and revise knowledge using independent evidence.",
       [
         "OBL-32"
@@ -586,7 +610,7 @@
       ]
     ],
     [
-      "R6 · Ontology composition",
+      "R6 \u00b7 Ontology composition",
       "Meet AC-44 with independent evidence. Compose versioned ontologies with explicit scoped mappings.",
       [
         "OBL-33"
@@ -596,7 +620,7 @@
       ]
     ],
     [
-      "S1 · Formal ontology-to-type mappings",
+      "S1 \u00b7 Formal ontology-to-type mappings",
       "Meet AC-49. Preserve identities and expose partial, ambiguous and lossy representations.",
       [
         "OBL-39"
@@ -606,7 +630,7 @@
       ]
     ],
     [
-      "S2 · Declarative domain-specific typing rules",
+      "S2 \u00b7 Declarative domain-specific typing rules",
       "Meet AC-50. Derive indexed results and effects from explicit, consistent premises.",
       [
         "OBL-40"
@@ -616,7 +640,7 @@
       ]
     ],
     [
-      "S3 · Typed intermediate representation",
+      "S3 \u00b7 Typed intermediate representation",
       "Meet AC-51. Represent scoped programs, effects, failure paths and incomplete terms.",
       [
         "OBL-41"
@@ -626,7 +650,7 @@
       ]
     ],
     [
-      "S4 · Independent type checker",
+      "S4 \u00b7 Independent type checker",
       "Meet AC-52. Reconstruct judgments without trusting or executing a candidate.",
       [
         "OBL-42"
@@ -636,7 +660,7 @@
       ]
     ],
     [
-      "S5 · Refinement predicates and proof obligations",
+      "S5 \u00b7 Refinement predicates and proof obligations",
       "Meet AC-53. Distinguish proof, bounded checks, runtime guards and unmet obligations.",
       [
         "OBL-43"
@@ -646,7 +670,7 @@
       ]
     ],
     [
-      "S6 · Type-directed synthesis and function composition",
+      "S6 \u00b7 Type-directed synthesis and function composition",
       "Meet AC-54. Find admissible compositions and explain search limits and alternatives.",
       [
         "OBL-44"
@@ -656,7 +680,7 @@
       ]
     ],
     [
-      "S7 · Counterexample-guided implementation generation",
+      "S7 \u00b7 Counterexample-guided implementation generation",
       "Meet AC-55. Replay independent witnesses and bound isolated repair attempts.",
       [
         "OBL-45"
@@ -666,7 +690,7 @@
       ]
     ],
     [
-      "S8 · Target-language generation and semantic preservation",
+      "S8 \u00b7 Target-language generation and semantic preservation",
       "Meet AC-56. Preserve observable results, failures and effects in a declared target subset.",
       [
         "OBL-46"
@@ -676,7 +700,7 @@
       ]
     ],
     [
-      "S9 · Incremental regeneration preserving existing valid implementations",
+      "S9 \u00b7 Incremental regeneration preserving existing valid implementations",
       "Meet AC-57. Revalidate affected work, protect valid source and converge to an empty patch.",
       [
         "OBL-47"
@@ -686,7 +710,7 @@
       ]
     ],
     [
-      "G1 · Use ontology in ordinary workflows",
+      "G1 \u00b7 Use ontology in ordinary workflows",
       "Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.",
       [
         "OBL-36"
@@ -696,7 +720,7 @@
       ]
     ],
     [
-      "G2 · Maintain and reason over ontologies",
+      "G2 \u00b7 Maintain and reason over ontologies",
       "Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.",
       [
         "OBL-37"
@@ -706,7 +730,7 @@
       ]
     ],
     [
-      "G3 · Detect missing agent guidance",
+      "G3 \u00b7 Detect missing agent guidance",
       "Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes.",
       [
         "OBL-38"
@@ -716,7 +740,7 @@
       ]
     ],
     [
-      "R7 · Independent self-description",
+      "R7 \u00b7 Independent self-description",
       "Meet AC-45 with independent evidence. Compare scoped competency answers and protect independent admission.",
       [
         "OBL-34"
@@ -736,7 +760,7 @@
       ]
     ],
     [
-      "0.4 · Reusable agent-assisted development",
+      "0.4 \u00b7 Reusable agent-assisted development",
       "Check affected inputs, protect authored work and install portable skills.",
       [],
       [
@@ -746,7 +770,7 @@
       ]
     ],
     [
-      "M0 · Design review",
+      "M0 \u00b7 Design review",
       "Record a disposition for every disputed decision and accept the minimum M1 scope.",
       [
         "OBL-10"
@@ -754,7 +778,7 @@
       []
     ],
     [
-      "M1 · Vocabulary",
+      "M1 \u00b7 Vocabulary",
       "Accept the valid extension and reject all malformed variants in AC-13.",
       [
         "OBL-11"
@@ -764,7 +788,7 @@
       ]
     ],
     [
-      "M2 · Typed graph",
+      "M2 \u00b7 Typed graph",
       "Preserve every old pair and pass endpoint, provenance and parallel-edge cases.",
       [
         "OBL-12"
@@ -774,7 +798,7 @@
       ]
     ],
     [
-      "M3 · External identity",
+      "M3 \u00b7 External identity",
       "Preserve moved identities and refuse ambiguous or incomplete bindings.",
       [
         "OBL-01"
@@ -784,7 +808,7 @@
       ]
     ],
     [
-      "M4 · Graph queries",
+      "M4 \u00b7 Graph queries",
       "Match scoped witnesses and distinguish partial, unknown and empty results.",
       [
         "OBL-04"
@@ -794,7 +818,7 @@
       ]
     ],
     [
-      "M5 · Property reads",
+      "M5 \u00b7 Property reads",
       "Demonstrate selective invalidation and replacement of reads with equal results.",
       [
         "OBL-02"
@@ -804,7 +828,7 @@
       ]
     ],
     [
-      "M6 · Incremental index",
+      "M6 \u00b7 Incremental index",
       "Zero cold versus warm discrepancies on EX-04 including branch and merge trials.",
       [
         "OBL-03"
@@ -814,7 +838,7 @@
       ]
     ],
     [
-      "M7 · Python facts",
+      "M7 \u00b7 Python facts",
       "Pass AC-19 with no source edits or execution. Compare with a provider adapter.",
       [
         "OBL-13"
@@ -832,7 +856,7 @@
       ]
     ],
     [
-      "M8 · Trace explorer",
+      "M8 \u00b7 Trace explorer",
       "All visible paths agree with snapshot queries and AC-20 exposes no private data.",
       [
         "OBL-14"
@@ -842,7 +866,7 @@
       ]
     ],
     [
-      "M9 · Semantic revalidation",
+      "M9 \u00b7 Semantic revalidation",
       "Demonstrate safe cutoff, unknown handling and rejection of circular support.",
       [
         "OBL-06"
@@ -852,7 +876,7 @@
       ]
     ],
     [
-      "M10 · Controlled repair",
+      "M10 \u00b7 Controlled repair",
       "Preserve protected work and obtain a clean second plan after AC-22.",
       [
         "OBL-05",
@@ -962,7 +986,7 @@
       []
     ],
     [
-      "G4 · Behavioural evidence guidance",
+      "G4 \u00b7 Behavioural evidence guidance",
       "Meet AC-66 through AC-69 with independent fixtures, isolated replay and read-only guidance without weakening existing checks.",
       [
         "OBL-54"
@@ -972,6 +996,18 @@
         "FR-66",
         "FR-67",
         "FR-68"
+      ]
+    ],
+    [
+      "G5 \u00b7 Workflow effort measurement",
+      "Meet AC-70 through AC-72 with bounded local recording, real internal facts, frozen replays and independent checks without changing workload outcomes.",
+      [
+        "OBL-55"
+      ],
+      [
+        "FR-69",
+        "FR-70",
+        "FR-71"
       ]
     ]
   ],

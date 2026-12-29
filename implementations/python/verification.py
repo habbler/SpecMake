@@ -6,11 +6,12 @@ import json
 import shlex
 import subprocess
 import sys
+import time
 
 if __package__:
     from . import comparison as comparison
     from . import contracts as t
-    from . import outputs, project, receipts, records
+    from . import outputs, project, receipts, records, workflow_effort
     from . import revalidation as revalidation
 else:
     import comparison as comparison
@@ -20,6 +21,7 @@ else:
     import receipts
     import records
     import revalidation as revalidation
+    import workflow_effort
 
 
 def encode(value: object) -> bytes:
@@ -179,8 +181,19 @@ def verify(
         print("running", name, flush=True)
         witness = None
         report = None
+        tracking = workflow_effort.active()
+        launch_started = time.monotonic_ns() if tracking else 0
         if "comparison" in c:
-            report = comparison.run(root, c)
+            try:
+                report = comparison.run(root, c)
+            except Exception:
+                if tracking:
+                    workflow_effort.record_internal(
+                        "validator_launch", c["fingerprint"], "unknown",
+                        (time.monotonic_ns() - launch_started) // 1_000_000,
+                        None, {"validator_launches": 1},
+                    )
+                raise
             result = report["result"]
             witness = report.get("witness")
             code = {"passed": 0, "failed": 1, "unknown": None}[result]
@@ -202,6 +215,13 @@ def verify(
             except (OSError, subprocess.TimeoutExpired) as exc:
                 print(name, exc, file=sys.stderr)
                 code, result = None, "unknown"
+        if tracking:
+            launch_outcome = "completed" if result == "passed" else "failed" if result == "failed" else "unknown"
+            workflow_effort.record_internal(
+                "validator_launch", c["fingerprint"], launch_outcome,
+                (time.monotonic_ns() - launch_started) // 1_000_000,
+                code, {"validator_launches": 1},
+            )
         failed |= result != "passed"
         history = saved.get(name, {}).get("fixtures", {})
         saved[name] = dict(

@@ -1,0 +1,171 @@
+{
+  "base_sha": "0a0041ea7c192a5b70b418eccbf0d378aa12e848",
+  "cache_state": "cold",
+  "config_digest": "636f00b2a5ddc8b258e11330952671f956cdd4b2fba901c6187148704d04228b",
+  "coverage": {
+    "command_classification": "available",
+    "human_effort": "unknown",
+    "internal_instrumentation": "available",
+    "internal_reason": null,
+    "log_limit_bytes": 1048576,
+    "missing": [],
+    "observed_interventions": "unknown",
+    "planner": "available",
+    "reads": "unknown",
+    "review_writes": "unknown",
+    "truncated": false,
+    "validator_launches": "available",
+    "write_failure": false
+  },
+  "dirty": false,
+  "elapsed_ms": 101,
+  "environment": {
+    "os": "linux",
+    "python": "3.14.4"
+  },
+  "events": [
+    {
+      "cause": "initial",
+      "counts": {
+        "commands": 1
+      },
+      "duration_ms": 98,
+      "exit_code": 0,
+      "id": 1,
+      "input_digest": "875f6479687c0d35c95375709221f086feda7cf236650590fafaa62e08f96f57",
+      "operation": "shared_review",
+      "outcome": "completed",
+      "parent_id": null,
+      "stage": "review"
+    },
+    {
+      "cause": "initial",
+      "counts": {
+        "changed_digests": 2,
+        "consumer_visits": 2,
+        "distinct_consumers": 2,
+        "eligible_groups": 1,
+        "individual_consumers": 0,
+        "preserved_consumers": 0,
+        "unknown_ownership": 0
+      },
+      "duration_ms": 0,
+      "exit_code": null,
+      "id": 2,
+      "input_digest": "500374afe62e4e87faa752f9e51114b547882090416458093fb4fa0fd5ce5365",
+      "operation": "preservation_plan",
+      "outcome": "completed",
+      "parent_id": 1,
+      "stage": "review"
+    }
+  ],
+  "fixture_digest": "b01ecd5a020e377cd9b70ec5c51762bbb3c885365b0cba8a50825b0467c0861d",
+  "instrument_revision": "0a0041ea7c192a5b70b418eccbf0d378aa12e848",
+  "instrument_version": "1",
+  "outcome": "complete",
+  "revision": "0a0041ea7c192a5b70b418eccbf0d378aa12e848",
+  "sample_count": 1,
+  "scenario": "shared",
+  "session_id": "example-v1",
+  "size": 2,
+  "summary": {
+    "affected_claims": 2,
+    "attempts": 2,
+    "command_attempts": 1,
+    "command_outcomes": {
+      "completed": 1,
+      "failed": 0,
+      "interrupted": 0,
+      "pending": 0,
+      "unknown": 0
+    },
+    "commands": 1,
+    "completed": 2,
+    "consumer_visits": 2,
+    "cost_per_affected_claim": {
+      "reason": null,
+      "unit": "operations",
+      "value": 1.0
+    },
+    "failed": 0,
+    "first_cause": "initial observed work only",
+    "fixture_recovery_actions": 0,
+    "full_suites": 0,
+    "human_decisions": {
+      "observed": null,
+      "reason": "not observable from local process metadata"
+    },
+    "individual_residuals": 0,
+    "internal_attempts": 1,
+    "internal_outcomes": {
+      "completed": 1,
+      "failed": 0,
+      "interrupted": 0,
+      "pending": 0,
+      "unknown": 0
+    },
+    "interrupted": 0,
+    "machine_work": {
+      "command_duration_ms": 98,
+      "commands": 1,
+      "internal_operations": 1,
+      "operations": 2
+    },
+    "next_action": "inspect the exported events for any repeated operation",
+    "observed_interventions": {
+      "observed": null,
+      "reason": "not observable; fixture recovery actions are labelled separately"
+    },
+    "observed_work": {
+      "commands": 1,
+      "consumer_visits": 2,
+      "internal_operations": 1,
+      "recoveries": 0,
+      "repeats": 0,
+      "retries": 0,
+      "validator_runs": 0
+    },
+    "pending": 0,
+    "planner_calls": 1,
+    "possible_shared_groups": 1,
+    "preserved_consumers": 0,
+    "rebuilds": 0,
+    "recoveries": 0,
+    "repeated_operations": 0,
+    "repeats": 0,
+    "required_work": {
+      "individual_decisions": null,
+      "reason": "supplied by an independent fixture oracle; not inferred from plan groups",
+      "shared_decisions": null
+    },
+    "retries": 0,
+    "stage_totals": {
+      "review": {
+        "attempts": 2,
+        "command_duration_ms": 98,
+        "commands": 1,
+        "internal_operations": 1
+      }
+    },
+    "successes": 2,
+    "typing_attempts": 0,
+    "unfinished": 0,
+    "unknown": 0,
+    "unknown_ownership": 0,
+    "unobserved_work": {
+      "human_decisions": null,
+      "reads": null,
+      "reason": "not observable from local process metadata",
+      "review_writes": null,
+      "waiting_ms": null
+    },
+    "validator_runs": 0,
+    "waiting": {
+      "duration_ms": null,
+      "reason": "waiting is not instrumented separately"
+    },
+    "warnings": []
+  },
+  "variant": "shared",
+  "version": 1
+}
