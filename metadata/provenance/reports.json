@@ -100,7 +100,7 @@
       "docs/handbook/adr.html": "8db616cb2726127af08e03cb8f65af28ac178657d4b36d7e924fc54ea7911851",
       "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
       "docs/handbook/br.html": "93a3602a49f6b093956701555a744cef285121df50890250c21d1b631bd8a406",
-      "docs/handbook/development.html": "391dacbc6c40d9c2529d542ea04197720227ab1d667796d332e0cd64bc723667",
+      "docs/handbook/development.html": "2475aa6d77adb5fe5b81dd6d4633a7f42cbac27d23715c230d87173f6d91c314",
       "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
       "docs/handbook/fm.html": "31324f2362fc681ab14c500a07a764af17c120776527daa8550c89c27fb05da6",
       "docs/handbook/fr.html": "7dd5f47fc705b52f827f617a83b7789daa3e5309ebac0e49cb150f9384b28970",
@@ -131,7 +131,7 @@
     }
   },
   "status": {
-    "sha256": "a16a4a2deb030a27567e801d3b303b1d141df38085f199a981769360314ea6f9",
+    "sha256": "34f99f3b2d1e9a2115175627b8d6975acff8c15d771fbec36f51e7a218aad44a",
     "target": {
       "format": "development",
       "output": "status.md"

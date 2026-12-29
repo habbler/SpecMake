@@ -20,7 +20,7 @@ For the middle comparison the bindings validator and its mutation.py input are t
 
 A synthetic manifest-only planning measurement (Python 3, wall clock and tracemalloc) yielded one proposed group for 1,000 consumers in 0.16s with 1.54 MiB peak traced allocation and one group for 10,000 consumers in 1.63s with 15.22 MiB peak traced allocation. These are isolated planner measurements. They do not measure project assessment, indexing, execution, admission or a full project benchmark.
 
-Region-level precision and representative full-project benchmarking remain open. The staged framework must pass its existing independent admission rules before this candidate can be published or used for issue #36.
+Issue [#35](https://github.com/habbler/SpecMake/issues/35) (`OBL-51`) is scoped to this whole-file shared-preservation milestone; sub-file region-level precision, representative 1,000/10,000-requirement full-project benchmarking and coverage-collector readiness are tracked in follow-up issue [#40](https://github.com/habbler/SpecMake/issues/40) (`OBL-52`). The staged framework must pass its existing independent admission rules before this candidate can be published or used for issue #36.
 
 ## Obligation receipt refresh
 

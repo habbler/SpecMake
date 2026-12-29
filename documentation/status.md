@@ -2,7 +2,7 @@
 
 56 requirements · 2 implemented, 6 in progress, 9 proposed, 39 verified
 
-7 open · 8 blocked · 0 stale · 35 resolved obligations
+8 open · 8 blocked · 0 stale · 36 resolved obligations
 
 Test record passed · 250 passing tests on current inputs
 
@@ -77,7 +77,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [FR-09](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Adopt a project without moving its sources | verified | Initialization, discovery and in-place adoption work across independent roots. | [OBL-49](https://github.com/habbler/SpecMake/issues/31) |
 | [FR-10](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Track unresolved engineering obligations | verified | Offline groups, tracker previews, reconciliation and guarded publication work. Live CLI authentication is outside the automated suite. | — |
 | [FR-11](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Report development status | verified | The CLI, Markdown and handbook use one development model. | — |
-| [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Verify changes across declared dependencies | verified | Passing evidence and a separate versioned review gate verified and released claims. | [OBL-35](https://github.com/habbler/SpecMake/issues/14) [OBL-48](https://github.com/habbler/SpecMake/issues/16) [OBL-49](https://github.com/habbler/SpecMake/issues/31) [OBL-50](https://github.com/habbler/SpecMake/issues/38) |
+| [FR-12](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Verify changes across declared dependencies | verified | Passing evidence and a separate versioned review gate verified and released claims. | [OBL-35](https://github.com/habbler/SpecMake/issues/14) [OBL-48](https://github.com/habbler/SpecMake/issues/16) [OBL-49](https://github.com/habbler/SpecMake/issues/31) [OBL-50](https://github.com/habbler/SpecMake/issues/38) [OBL-51](https://github.com/habbler/SpecMake/issues/35) |
 | [FR-13](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Preserve authored content during generation | verified | Protected report writes with mixed sections and best-effort rollback. | — |
 | [FR-14](https://github.com/habbler/SpecMake/blob/main/specifications/functional/system.md) Install project agent workflows | verified | Portable agent procedures with configurable language and local guidance. | [OBL-49](https://github.com/habbler/SpecMake/issues/31) |
 | [FR-15](https://github.com/habbler/SpecMake/blob/main/specifications/functional/ontology.md) Validate a versioned vocabulary | verified | Validate schema 1, additive kinds, signatures and invalid candidates before graph publication. | OBL-11 |
@@ -142,6 +142,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | OBL-45 | Counterexample-guided implementation generation | blocked | OBL-44 | internal |
 | OBL-46 | Target-language generation and semantic preservation | blocked | OBL-41 OBL-42 OBL-43 | internal |
 | OBL-47 | Incremental regeneration preserving existing valid implementations | blocked | OBL-45 OBL-46 | internal |
+| [OBL-52](https://github.com/habbler/SpecMake/issues/40) | Add sub-file region precision and full-project scale benchmarks for contract review | open | — | [#40](https://github.com/habbler/SpecMake/issues/40) |
 
 ## Resolved work
 
@@ -182,6 +183,7 @@ Gates count resolved obligations or verified requirements. States come from Git.
 | [OBL-48](https://github.com/habbler/SpecMake/issues/16) | Reduce Python version friction and scope owned review assets | resolved | — | [#16](https://github.com/habbler/SpecMake/issues/16) |
 | [OBL-49](https://github.com/habbler/SpecMake/issues/31) | Add first-party adoption support for Haskell, shen-jit, C, JavaScript and custom file formats | resolved | — | [#31](https://github.com/habbler/SpecMake/issues/31) |
 | [OBL-50](https://github.com/habbler/SpecMake/issues/38) | Harden shared contract-review preservation storage, multi-baseline cohorts and review boundaries | resolved | — | [#38](https://github.com/habbler/SpecMake/issues/38) |
+| [OBL-51](https://github.com/habbler/SpecMake/issues/35) | Deliver shared contract-review preservation under the whole-file evidence boundary | resolved | — | [#35](https://github.com/habbler/SpecMake/issues/35) |
 
 ## Decisions needed
 
