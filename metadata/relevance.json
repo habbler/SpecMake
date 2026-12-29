@@ -1,5 +1,9 @@
 {
   "requirement": {
+    "FR-65": null,
+    "FR-66": null,
+    "FR-67": null,
+    "FR-68": null,
     "FR-48": null,
     "FR-49": null,
     "FR-50": null,
@@ -80,7 +84,8 @@
     "Obligations": "Delivery",
     "Status": "Delivery",
     "Admission": "Delivery",
-    "Hooks": "Delivery"
+    "Hooks": "Delivery",
+    "Guidance": "Evidence"
   },
   "process": {
     "Development": null,
@@ -109,6 +114,21 @@
     "Commit": "Review"
   },
   "contexts": {
+    "work-65-guidance": {"requirement": "FR-65", "component": "Guidance", "process": "Verify"},
+    "work-65-status": {"requirement": "FR-65", "component": "Status", "process": "Assess"},
+    "work-65-validators": {"requirement": "FR-65", "component": "Validators", "process": "Verify"},
+    "work-65-workspace": {"requirement": "FR-65", "component": "Workspace", "process": "Configure"},
+    "work-66-guidance": {"requirement": "FR-66", "component": "Guidance", "process": "Verify"},
+    "work-66-runner": {"requirement": "FR-66", "component": "Runner", "process": "Execute"},
+    "work-66-reports": {"requirement": "FR-66", "component": "Reports", "process": "Protect"},
+    "work-66-validators": {"requirement": "FR-66", "component": "Validators", "process": "Verify"},
+    "work-67-guidance": {"requirement": "FR-67", "component": "Guidance", "process": "Explore"},
+    "work-67-workflows": {"requirement": "FR-67", "component": "Workflows", "process": "Guide"},
+    "work-67-workspace": {"requirement": "FR-67", "component": "Workspace", "process": "Configure"},
+    "work-67-status": {"requirement": "FR-67", "component": "Status", "process": "Assess"},
+    "work-68-guidance": {"requirement": "FR-68", "component": "Guidance", "process": "Assess"},
+    "work-68-status": {"requirement": "FR-68", "component": "Status", "process": "Assess"},
+    "work-68-audit": {"requirement": "FR-68", "component": "Audit", "process": "Assess"},
     "work-38-vocabulary": {"requirement":"FR-38","component":"Vocabulary","process":"Discover"},
     "work-38-graph": {"requirement":"FR-38","component":"Graph","process":"Link"},
     "work-38-queries": {"requirement":"FR-38","component":"Queries","process":"Explore"},
@@ -916,6 +936,24 @@
       "Admission",
       "Python",
       "Relevance findings"
+    ],
+    [
+      "Validators",
+      "Guidance",
+      "JSON",
+      "Claim observations"
+    ],
+    [
+      "Guidance",
+      "Status",
+      "Python",
+      "Claim verdicts"
+    ],
+    [
+      "Guidance",
+      "Workflows",
+      "CLI",
+      "Next actions"
     ]
   ],
   "steps": [

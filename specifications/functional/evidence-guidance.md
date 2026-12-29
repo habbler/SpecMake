@@ -1,0 +1,17 @@
+# Evidence guidance and review inspection
+
+## FR-65 Represent opt-in behavioural claims and provenance-bound evidence
+
+Allow a project to declare a versioned opt-in mapping from requirement, acceptance case, target and stable claim identifier to required observations, evidence kinds, reviewed case identity and prerequisite claims. Support multiple claims per acceptance case without letting a single passing unit test implicitly satisfy sibling behavioural claims. Keep claim declaration, observed execution artifacts, independent evaluation and human contract acceptance distinct. Model classifier checks, mutation execution, fresh-process command invocation and public rendering, bind observations to subject, source and test digests, case and evaluator digests, configuration, target, actual run scope and an independently authenticated producer witness, reject self-declared success flags, and prevent promotion to verified or released while required opted-in claims remain unresolved. Preserve existing behaviour for projects without configured claims.
+
+## FR-66 Verify behavioural observations across replay, completion and redaction boundaries
+
+Verify recorded behavioural observations end to end from isolated execution through serialized artifacts, fresh-process CLI inspection and public output rendering. Match mutation obligations by full subject, family and operator identity, separate obligation, generation and execution states, require explicit test selection, start and completion accounting including fixture and subtest failures, cross-check claimed inventories against independent static or discovery inventories, derive confirmation per mutant across phases and wider replay attempts without merging witnesses into narrow controls, report contradictory observations with all conflicting references, and restrict public JSON, text and HTML outputs to reviewed fields with value-level redaction of private diagnostics and subtest parameters.
+
+## FR-67 Guide read-only next actions for unproven acceptance claims
+
+Provide a read-only CLI and machine-readable JSON view derived from one pure claim evaluation that reports the revision, target, requirement, acceptance case, mapped test outcomes, ordered claim statuses, missing premises, unmet prerequisites, concrete evidence references, acceptance status and next runnable action with declared effects. Order prerequisites before dependants with deterministic tie-breaking, report clear statuses and exit codes for pending, complete, unconfigured and unknown requirements, agree across cold and warm runs without disposable caches, and perform zero candidate imports, live test discovery, test execution, network calls, tracked file writes or review renewals during inspection.
+
+## FR-68 Inspect contract-review renewals and advisory rationale groups
+
+Compare current or proposed contract-review renewals against a pinned prior review snapshot, reporting changed manifest inputs, previous and current reasons, affected behavioural claims, mapped checks, valid shared preservation witnesses and missing-baseline limits. Group similar review reasons after normalizing known acceptance identifiers, check names and whitespace across full templates and shared post-citation suffixes, showing common manifest changes alongside individual claim evidence as strictly advisory findings without inferring misconduct, excusing missing witnesses, bulk-renewing digests or modifying review stores.

@@ -375,6 +375,15 @@ def main() -> int:
     anchor.add_argument("path")
     anchor.add_argument("start", type=int)
     anchor.add_argument("end", type=int)
+    next_cmd = commands.add_parser("next", help="inspect behavioural evidence gaps, next actions or review renewals")
+    next_cmd.add_argument("requirement", nargs="?", help="requirement ID (e.g. FR-65)")
+    next_cmd.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    next_cmd.add_argument("--public", action="store_true", help="emit allowlisted and redacted public projection")
+    next_cmd.add_argument("--html", action="store_true", help="emit HTML when combined with --public")
+    next_cmd.add_argument("--target", help="target dimension filter")
+    next_cmd.add_argument("--ledger", type=Path, help="trusted producer ledger path")
+    next_cmd.add_argument("--renewals", action="store_true", help="compare contract-review renewals and advisory groups")
+    next_cmd.add_argument("--baseline", help="pinned Git revision for prior review snapshot")
     commands.add_parser("plan").add_argument("--diff", action="store_true")
     review = commands.add_parser("review", help="inspect or accept a requirement's contract and checks")
     review.add_argument("requirement")
@@ -522,6 +531,12 @@ def main() -> int:
             return 0
         if args.command == "agents":
             return agents.run(root, args.operation)
+        if args.command == "next":
+            if __package__:
+                from . import evidence_guidance
+            else:
+                import evidence_guidance
+            return evidence_guidance.run_cli(root, index, args)
         if args.command == "shared-review":
             return development.shared_review(root, index, vars(args))
         if args.command == "review":

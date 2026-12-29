@@ -2,6 +2,10 @@
   "evidence_inputs": ["metadata/competency.json", "metadata/relevance-evidence.json", "metadata/relevance-decisions.json", "metadata/relevance.json", "metadata/context-compilation.json", "documentation/system-views.md", "examples/relevance/**/*.json", "examples/relevance/**/*.py", "examples/relevance/**/*.md", "examples/relevance/*.toml", ".githooks/pre-commit", "metadata/module-requirements.json", "implementations/python/**/*.py", "implementations/python/workflows.json", ".agents/skills/*/SKILL.md", ".agents/skills/*/contract.json", "implementations/python/*.html", "tests/python/*.py", "tests/__init__.py", "tests/models/*.py", "tests/properties/*.py", "tests/counterexamples/*.json", "tools/property_checks.py", "tools/mutation_baseline.py", "tools/record_checks.py", "tools/core_contract.py", "tools/core_adapter.py", "tools/selfhost.py", "metadata/core.json", "targets/coverage.json", "metadata/implementations.json", "ontology/semantic-index.json", "metadata/semantic.json", "specmake.toml", "pyproject.toml", "examples/posting/project/*.toml", "examples/posting/project/*.md", "examples/posting/project/**/*.py", "examples/posting/project/**/*.json", "examples/posting/candidate/src/*.py", "examples/posting/candidate/config/*.json", "examples/differential/*.py", "examples/differential/specmake.toml", "examples/differential/rules.md", "examples/differential/*.json", "examples/differential/metadata/*.json", "examples/differential/metadata/dependencies/*.json", "examples/revalidation/*.py", "examples/revalidation/specmake.toml", "examples/revalidation/rules.md", "examples/revalidation/metadata/*.json", "examples/revalidation/metadata/dependencies/*.json"],
   "test_links": "semantic",
   "requirements": {
+    "FR-65": ["implemented", "Declare opt-in behavioural claims, validate authenticated execution provenance and hold promotion pending while preserving unit-test results and unconfigured projects.", ["AC-66"]],
+    "FR-66": ["implemented", "Verify isolated mutation replay, strict selection/start/completion and subtest accounting, inter-phase pending confirmation, artifact perturbations and allowlisted value-level public redaction.", ["AC-67"]],
+    "FR-67": ["implemented", "Project read-only dependency-ordered text and JSON next actions from one pure claim evaluation with cold/warm invariance and zero execution side effects.", ["AC-68"]],
+    "FR-68": ["implemented", "Compare contract-review renewals against pinned prior snapshots and surface advisory normalized template and shared-suffix rationale groups alongside preservation witnesses.", ["AC-69"]],
     "FR-48": ["proposed","Preserve identities and expose partial, ambiguous and lossy representations.",["AC-49"]],
     "FR-49": ["proposed","Derive indexed results and effects from explicit, consistent premises.",["AC-50"]],
     "FR-50": ["proposed","Represent scoped programs, effects, failure paths and incomplete terms.",["AC-51"]],
@@ -61,6 +65,7 @@
   },
   "deferred_milestones": ["M8 · Trace explorer", "Engine replacement"],
   "milestones": [
+    ["G4 · Behavioural evidence guidance", "Meet AC-66 through AC-69 with independent fixtures, isolated replay and read-only guidance without weakening existing checks.", ["OBL-54"], ["FR-65", "FR-66", "FR-67", "FR-68"]],
     ["R1 · Reflective registry", "Meet AC-39 with independent evidence. Project definitions as stable typed facts without duplicate authority.", ["OBL-28"], ["FR-38"]],
     ["R2 · Model integration", "Meet AC-40 with independent evidence. Unify architecture and generalized relevance with legacy parity.", ["OBL-29"], ["FR-39"]],
     ["R3 · Typed capabilities", "Meet AC-41 with independent evidence. Discover typed capabilities and plan without granting effects.", ["OBL-30"], ["FR-40"]],

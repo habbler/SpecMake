@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "producers": {
+    "isolated-runner": {
+      "kind": "mutation-runner",
+      "evaluator": "tools/evaluator.py"
+    }
+  },
+  "claims": [
+    {
+      "id": "CLM-01",
+      "title": "Mutation detection at inclusive age boundary",
+      "requirement": "FR-01",
+      "case": "AC-01",
+      "target": "python",
+      "prerequisites": [],
+      "next_action": {
+        "summary": "run the inclusive-boundary fixture in an isolated trusted checkout",
+        "command": "python3 implementations/python/specmake.py --project examples/evidence-guidance next FR-01",
+        "effects": ["read"]
+      },
+      "observations": [
+        {
+          "id": "OBS-CLASSIFIER",
+          "kind": "classifier_check",
+          "test": "test_adult.ClassifierTests.test_supplied_killed"
+        },
+        {
+          "id": "OBS-MUTATION",
+          "kind": "mutation_execution",
+          "producer": "isolated-runner",
+          "subject": "src/adult.py",
+          "family": "relational_boundary",
+          "operator": "ge_to_gt",
+          "case_path": "cases/ac01.json",
+          "evaluator_path": "tools/evaluator.py",
+          "test_paths": ["tests/python/test_adult.py"],
+          "config": {"replay": "full"},
+          "obligations": [
+            {
+              "id": "MUT-01",
+              "subject": "src/adult.py",
+              "family": "relational_boundary",
+              "operator": "ge_to_gt"
+            }
+          ],
+          "require_full_replay": true
+        }
+      ]
+    }
+  ]
+}

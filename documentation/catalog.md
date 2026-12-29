@@ -61,6 +61,10 @@ Generated from identified sections. Edit the sources.
 | AC-55 | [Retain a distinguishing counterexample](../tests/abstract/typed-synthesis.md) | FM-40 |
 | AC-56 | [Compare source and target observations](../tests/abstract/typed-synthesis.md) | FM-41 |
 | AC-57 | [Regenerate only what needs repair](../tests/abstract/typed-synthesis.md) | FM-42 |
+| AC-66 | [Opt-in claim provenance and promotion gate](../tests/abstract/evidence-guidance.md) | AC-09, AC-10, FM-55 |
+| AC-67 | [Independent mutation replay, artifact perturbations and public redaction](../tests/abstract/evidence-guidance.md) | AC-27, AC-28, AC-66, FM-56 |
+| AC-68 | [Read-only dependency-ordered next-action guidance](../tests/abstract/evidence-guidance.md) | AC-46, AC-48, AC-66, FM-57 |
+| AC-69 | [Review renewal diffs and advisory similarity grouping](../tests/abstract/evidence-guidance.md) | AC-10, AC-66, FM-58 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -108,6 +112,8 @@ Generated from identified sections. Edit the sources.
 | ADR-45 | [Separate canonical syntax, target runtime policy and owned review assets](../architecture/decisions/revalidation.md) | AC-10, AC-19, AC-21, AC-37, FM-29, FM-43, FM-44, FR-12, FR-21, FR-23, FR-36 |
 | ADR-46 | [First-party multi-language and custom-format adoption with comment-preserving region digests](../architecture/decisions/authority.md) | AC-01, AC-07, AC-10, AC-12, AC-32, AC-37, FM-45, FM-46, FR-01, FR-09, FR-12, FR-14, FR-31, FR-35, FR-36 |
 | ADR-47 | [Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role](../architecture/decisions/revalidation.md) | AC-10, FM-29, FR-12 |
+| ADR-51 | [Opt-in provenance-bound behavioural claims and pure single-verdict guidance](../architecture/decisions/evidence-guidance.md) | AC-66, AC-67, AC-68, ADR-01, FM-55, FM-56, FM-57, FR-65, FR-66, FR-67 |
+| ADR-52 | [Advisory normalized rationale grouping and value-level public redaction](../architecture/decisions/evidence-guidance.md) | AC-27, AC-67, AC-69, ADR-47, FM-56, FM-58, FR-66, FR-68 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -185,6 +191,10 @@ Generated from identified sections. Edit the sources.
 | FM-44 | [Target runtime compatibility and provenance](../specifications/formal/validity.md) | FM-01, FM-09, FR-23 |
 | FM-45 | [Multi-language source discovery, binary whole-file indexing and comment-preserving region witnesses](../specifications/formal/identity.md) | FM-06, FM-19, FR-01, FR-02, FR-09, FR-14, FR-35 |
 | FM-46 | [Language-agnostic semantic test inventory and validator-backed evidence](../specifications/formal/relevance.md) | FM-15, FM-29, FR-12, FR-26, FR-31 |
+| FM-55 | [Opt-in claim lattice and provenance evaluation](../specifications/formal/evidence-guidance.md) | FM-09, FM-29, FR-65 |
+| FM-56 | [Observation continuity, completion accounting and public redaction](../specifications/formal/evidence-guidance.md) | FM-11, FM-55, FR-66 |
+| FM-57 | [Pure dependency-ordered guidance projection](../specifications/formal/evidence-guidance.md) | FM-55, FM-56, FR-67 |
+| FM-58 | [Renewal comparison and normalized rationale grouping](../specifications/formal/evidence-guidance.md) | FM-29, FM-55, FR-68 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -241,6 +251,10 @@ Generated from identified sections. Edit the sources.
 | FR-54 | [Counterexample-guided implementation generation](../specifications/functional/typed-synthesis.md) | BR-08, FR-04, FR-06, FR-24, FR-53 |
 | FR-55 | [Target-language generation and semantic preservation](../specifications/functional/typed-synthesis.md) | BR-08, FR-05, FR-06, FR-50, FR-51, FR-52 |
 | FR-56 | [Incremental regeneration preserving existing valid implementations](../specifications/functional/typed-synthesis.md) | BR-08, FR-03, FR-04, FR-23, FR-24, FR-54, FR-55 |
+| FR-65 | [Represent opt-in behavioural claims and provenance-bound evidence](../specifications/functional/evidence-guidance.md) | BR-01, BR-03, FR-11, FR-12, FR-27, FR-44 |
+| FR-66 | [Verify behavioural observations across replay, completion and redaction boundaries](../specifications/functional/evidence-guidance.md) | BR-01, BR-03, FR-26, FR-27, FR-65 |
+| FR-67 | [Guide read-only next actions for unproven acceptance claims](../specifications/functional/evidence-guidance.md) | BR-01, BR-03, FR-33, FR-45, FR-47, FR-65, FR-66 |
+| FR-68 | [Inspect contract-review renewals and advisory rationale groups](../specifications/functional/evidence-guidance.md) | BR-01, BR-03, FR-12, FR-65 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -306,7 +320,7 @@ Generated from identified sections. Edit the sources.
 | SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, FR-43, FR-45, RULE-03 |
 | SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FM-17, FR-06, RULE-01, RULE-03 |
-| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, RULE-01, RULE-03 |
+| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, FR-65, FR-66, FR-67, FR-68, RULE-01, RULE-03 |
 | SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-08, FR-13, FR-45, RULE-03, RULE-04, RULE-05 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, FM-17, FR-32, FR-38, FR-45, RULE-03 |
 | SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FM-19, FM-20, FM-21, FR-01, FR-02, FR-07, FR-15, FR-20, FR-21, FR-45, RULE-03 |

@@ -6,53 +6,57 @@ Generated from metadata/relevance.json by `specmake relevance --views`.
 
 ```mermaid
 flowchart LR
-  subgraph n17["SpecMake"]
+  subgraph n18["SpecMake"]
     subgraph n4["Context"]
       n3["Compiler"]
       n7["Graph"]
-      n12["Queries"]
-      n21["Workflows"]
+      n13["Queries"]
+      n22["Workflows"]
     end
     subgraph n5["Delivery"]
       n0["Admission"]
-      n8["Hooks"]
-      n10["Obligations"]
-      n14["Reports"]
-      n18["Status"]
+      n9["Hooks"]
+      n11["Obligations"]
+      n15["Reports"]
+      n19["Status"]
     end
     subgraph n6["Evidence"]
       n2["Audit"]
-      n13["Repair"]
-      n15["Runner"]
-      n19["Validators"]
+      n8["Guidance"]
+      n14["Repair"]
+      n16["Runner"]
+      n20["Validators"]
     end
-    subgraph n16["Sources"]
+    subgraph n17["Sources"]
       n1["Anchors"]
-      n9["Index"]
-      n11["Python"]
-      n20["Vocabulary"]
-      n22["Workspace"]
+      n10["Index"]
+      n12["Python"]
+      n21["Vocabulary"]
+      n23["Workspace"]
     end
   end
-  n22 -->|TOML / Project configuration| n9
-  n9 -->|Python / Artifact rows| n7
-  n20 -->|JSON / Kind registry| n7
+  n23 -->|TOML / Project configuration| n10
+  n10 -->|Python / Artifact rows| n7
+  n21 -->|JSON / Kind registry| n7
   n1 -->|Python / Resolved regions| n7
-  n11 -->|AST / Observations| n7
-  n7 -->|Python / Snapshot| n12
+  n12 -->|AST / Observations| n7
+  n7 -->|Python / Snapshot| n13
   n7 -->|Python / Typed edges| n3
-  n3 -->|CLI / Change brief| n21
-  n3 -->|Python / Selected IDs| n15
-  n15 -->|unittest / Test results| n19
-  n13 -->|CLI / Candidate tree| n19
-  n2 -->|JSON / Coverage| n18
-  n10 -->|JSON / Decisions| n18
-  n19 -->|JSON / Receipts| n18
-  n18 -->|Python / Assessment| n14
-  n8 -->|Git / Staged tree| n0
+  n3 -->|CLI / Change brief| n22
+  n3 -->|Python / Selected IDs| n16
+  n16 -->|unittest / Test results| n20
+  n14 -->|CLI / Candidate tree| n20
+  n2 -->|JSON / Coverage| n19
+  n11 -->|JSON / Decisions| n19
+  n20 -->|JSON / Receipts| n19
+  n19 -->|Python / Assessment| n15
+  n9 -->|Git / Staged tree| n0
   n3 -->|Python / Scope diagnostics| n0
   n7 -->|Python / Declaration owners| n2
   n2 -->|Python / Relevance findings| n0
+  n20 -->|JSON / Claim observations| n8
+  n8 -->|Python / Claim verdicts| n19
+  n8 -->|CLI / Next actions| n22
 ```
 
 ## Processes and participants
@@ -72,18 +76,18 @@ flowchart TD
       n22["Validate / Repair, Validators"]
     end
     subgraph n20["Review"]
-      n1["Assess / Admission, Audit, Obligations, Status"]
+      n1["Assess / Admission, Audit, Guidance, Obligations, Status"]
       n3["Commit / Admission, Hooks"]
       n9["Execute / Compiler, Runner"]
       n15["Protect / Repair, Reports"]
       n16["Publish / Reports"]
       n19["Revalidate / Validators"]
-      n23["Verify / Audit, Validators"]
+      n23["Verify / Audit, Guidance, Validators"]
     end
     subgraph n21["Understand"]
       n4["Compile / Compiler, Graph, Workflows"]
       n8["Discover / Index, Python, Vocabulary, Workspace"]
-      n10["Explore / Graph, Queries"]
+      n10["Explore / Graph, Guidance, Queries"]
       n12["Link / Graph, Vocabulary"]
       n13["Locate / Anchors, Index"]
     end

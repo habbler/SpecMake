@@ -295,7 +295,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "41ec75782b3575ebf14cd1954deecd560b882d1545da2a9e5c5248d5e28b35cb",
+    "fingerprint": "ae7d927d79de753f05f65133fce3e607eb801a2babe600259c46270e94efa523",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -315,7 +315,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "360ecf661d546f959879a54271997bc439e1adbad065dc65fbd3dbeb3fd229ff",
+    "fingerprint": "d3fd2a40c1579ddedb47d4307dec21966a2f78cd5970a8f7a17e7f9e52a2d90e",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -335,7 +335,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "3b0831ab12d4f1afc337252a9b5c6eeeaaa97938369221a4496bdbd37c75072d",
+    "fingerprint": "3088df8381d0b7fe1ad2ddbbcd35693b8078683156ddf8c306e02519d5a94b8b",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -370,7 +370,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "3562d509c6df6fe954953fce4fb7e5ee0be73baee8cba3f2f70e132d5224b7c6",
+    "fingerprint": "e118bec79c31b6b55f3a372689b3f456bcb0dc0b3e7b00271b9c5e925ca6a6a6",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -390,7 +390,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "edc2fce940b1b46de59fafd3b9d69c28d8a4166dfb8ccb6ed35c938100d2f0fa",
+    "fingerprint": "04f4f1f545a2637e243f5b068d8b84291ba186f7866b8844159f4d5cc69cfaba",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -435,7 +435,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "8c462c55d043af3309183e3fb448e7227a2454ad81894d27a5314097c0cbb57b",
+    "fingerprint": "4bcb76d32312426ced8421e945954499f8193d575d810715d31558e0b2abcb1b",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -470,7 +470,7 @@
     "state": "intentional"
   },
   "FR-40:implements:Workspace": {
-    "fingerprint": "b6029c21b5012badb14f9ab38175c44ac8bc32a549f2ee7b9de38a6e87987953",
+    "fingerprint": "b50471e064a7fef766bb49fd61cdd6a3fa54bec89c37a5aeb999b07ad01f16ea",
     "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
@@ -485,7 +485,7 @@
     "state": "intentional"
   },
   "FR-41:implements:Workspace": {
-    "fingerprint": "e7ddbf4fde064cd4257e5c04e209154bab505adb02f31412bfe7104bd0c4440c",
+    "fingerprint": "ffbfc389ac8d4d2c64a73505489fe5ee2cf0b9fa0362049b183adee954b283f8",
     "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
@@ -510,7 +510,7 @@
     "state": "intentional"
   },
   "FR-42:implements:Workspace": {
-    "fingerprint": "3c768e2e54b6461c72f616f3220a3a98f5044016b5503b47a5ec48f88b9f1f61",
+    "fingerprint": "e4517ae6331d48eab6dbab9623ade91aee730d1701bedaac45683478446bdfd4",
     "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
@@ -545,7 +545,7 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "8fa952b823c114689e2fae769d7e0a8c4c5d5f233981fd96952f7fa6b19dd9d3",
+    "fingerprint": "2253dfc1cbc919c1bcc19b2448ca2b824165541260136fd813525f69c298ca60",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
     "state": "intentional"
   },
@@ -772,6 +772,116 @@
   "FR-56:dependency:FR-55": {
     "fingerprint": "3079336dfd813a207c883a467860d82bac9823937c4f86d7e6260ec1c89bc043",
     "reason": "A first translation has no earlier implementation to preserve.",
+    "state": "intentional"
+  },
+  "FR-65:dependency:BR-01": {
+    "fingerprint": "1bccb1c0d711ad9b2b3eed251007e341aa4f7230616fb75d66f4cd11c416eca9",
+    "reason": "Preserving accepted engineering decisions motivates opt-in claim gating without pulling every change-preservation context into claim schema edits.",
+    "state": "intentional"
+  },
+  "FR-65:dependency:BR-03": {
+    "fingerprint": "d6a6704df067c006206108190952e3fcfcc0e87842919ff5ccdb43b60a863493",
+    "reason": "Git-recoverable offline provenance motivates digest checks in claims.json without requiring full repository recovery changes when editing claim schemas.",
+    "state": "intentional"
+  },
+  "FR-65:dependency:FR-11": {
+    "fingerprint": "c7f8e92e70e446d2c992695a663ac9915439a4bc2d213359b29462d86ef77406",
+    "reason": "Opt-in claim verdicts project into status assessment, while core milestone and obligation table rendering remains independent of claim schema rules.",
+    "state": "intentional"
+  },
+  "FR-65:dependency:FR-12": {
+    "fingerprint": "ab541a52c2676b4a7dde5d71f12c478bd9d4c9b230c8c0ebd46a76631add75e8",
+    "reason": "Opt-in claims gate verified readiness alongside contract review tokens without changing non-claim scoped manifest hashing or review lock semantics.",
+    "state": "intentional"
+  },
+  "FR-65:dependency:FR-27": {
+    "fingerprint": "b90995c9e4f657279a9d49fa0be1b2cdd5c47975ffd62bf9b3ebf41b636a0916",
+    "reason": "Pure immutable claim evaluation follows engine correctness boundaries without re-scoping general property-testing and fault-injection harnesses.",
+    "state": "intentional"
+  },
+  "FR-65:dependency:FR-44": {
+    "fingerprint": "2941261cd0f106a7c2daa913eddf0841d8168b953941305a41621a1e195a5ae2",
+    "reason": "Independent producer authentication separates trusted controller witnesses from candidate provenance without modifying frozen kernel competency probes.",
+    "state": "intentional"
+  },
+  "FR-66:dependency:BR-01": {
+    "fingerprint": "424efb42e908181cc650f6fb6a7732bc7b1ed19af1426fcbf4cbcf6dfd168a65",
+    "reason": "End-to-end replay and public redaction preserve prior decisions while scoping execution-continuity checks to behavioural observation consumers.",
+    "state": "intentional"
+  },
+  "FR-66:dependency:BR-03": {
+    "fingerprint": "b77ab10ea5bd838d0a24872317921a95bf514158cfe2a03c02d38111dab09d8e",
+    "reason": "Static AST inventory and serialized run verification remain offline-recoverable without coupling index-recovery internals to replay perturbations.",
+    "state": "intentional"
+  },
+  "FR-66:dependency:FR-26": {
+    "fingerprint": "fd44a1ce47276dd8b6c9e6256f7948bf17a36ee2d094794e909355025c766727",
+    "reason": "Public redaction aligns with specification-coverage disclosure limits without coupling self-hosting function-binding audits to consumer mutation runs.",
+    "state": "intentional"
+  },
+  "FR-66:dependency:FR-27": {
+    "fingerprint": "f0bb58da299eb1864276db41b0a0fbf99d7a365b2a981c3dd407af8fc66eeaa3",
+    "reason": "Isolated reference campaigns and completion accounting apply fault-detection discipline without modifying framework property-check replay tools.",
+    "state": "intentional"
+  },
+  "FR-66:dependency:FR-65": {
+    "fingerprint": "77a6fbee78d072bd1df2c178b5bc46349a7a2db54304e83c2d1018ca26ef1793",
+    "reason": "Replay continuity and public redaction extend mutation and CLI observation verifiers without changing base claim-lattice schema or cycle rules.",
+    "state": "intentional"
+  },
+  "FR-67:dependency:BR-01": {
+    "fingerprint": "d599c97e418aef61a7c8e9b3bc215f36050d6a9862b501dbbcf8f2cd01f2836c",
+    "reason": "Read-only next-action projection preserves stored decisions and working trees without expanding guidance queries to all decision-preservation modules.",
+    "state": "intentional"
+  },
+  "FR-67:dependency:BR-03": {
+    "fingerprint": "5ec58bfda4fa1b0fec181b3804b77c4f919fd74e7fd1054f02e2c5ebade0fc4d",
+    "reason": "Cold and warm guidance parity relies on Git-recoverable inputs without modifying SQLite index reconstruction or obligation merge recovery.",
+    "state": "intentional"
+  },
+  "FR-67:dependency:FR-33": {
+    "fingerprint": "d7395d7658e2b7ccd29826cb67b5965246251a313550450e442a0083ff339210",
+    "reason": "Actionable acceptance-gap guidance complements relevancy briefs in agent workflows without altering change-scope lattice compilation.",
+    "state": "intentional"
+  },
+  "FR-67:dependency:FR-45": {
+    "fingerprint": "8e38c8d901c1bb5238d405324162b4699ade4de114690dcf27e7bc432120a97d",
+    "reason": "Verify workflow instructions route agents to specmake next while keeping ontology query operations scoped to their own specialist procedures.",
+    "state": "intentional"
+  },
+  "FR-67:dependency:FR-47": {
+    "fingerprint": "4453f3b6009a3ace89b4856be941e71eb95c5a6254e8b0a34b8d2f467a92b63f",
+    "reason": "Contracted guidance bindings satisfy framework admission coverage without changing the general missing-guidance detector.",
+    "state": "intentional"
+  },
+  "FR-67:dependency:FR-65": {
+    "fingerprint": "2f941c7d3656766ee46c7d7c65c3af05b9a2e1535d86f7aec6605a894c1840f2",
+    "reason": "Topological next-action formatting consumes pure claim verdicts without altering underlying producer ledger authentication or promotion gates.",
+    "state": "intentional"
+  },
+  "FR-67:dependency:FR-66": {
+    "fingerprint": "ef7a88da78fc1ecc8718c3a29c708cc14352776c6b6b2da75841fabf2736f184",
+    "reason": "Next-action summaries project revision-specific completion counts and redacted public views without changing isolated mutation campaign execution.",
+    "state": "intentional"
+  },
+  "FR-68:dependency:BR-01": {
+    "fingerprint": "64696961361b11662cba93328f281f79e4939f5b69458f1f9132e37b8dd8c7c5",
+    "reason": "Renewal snapshot comparison surfaces manifest deltas around preserved decisions without rewriting review or shared-preservation stores.",
+    "state": "intentional"
+  },
+  "FR-68:dependency:BR-03": {
+    "fingerprint": "993752ce97def0d5f84416cf0a121bc5b0fd25820288d629a557542ca3e0a091",
+    "reason": "Pinned Git baseline lookup reconstructs historical review snapshots offline without changing core workspace recovery mechanics.",
+    "state": "intentional"
+  },
+  "FR-68:dependency:FR-12": {
+    "fingerprint": "85f0511d8edc2abc35bc123c566e93b408ccd200c6069c311e54f2010915f0bc",
+    "reason": "Advisory rationale grouping inspects review and shared-preservation stores read-only without changing review token computation or acceptance rules.",
+    "state": "intentional"
+  },
+  "FR-68:dependency:FR-65": {
+    "fingerprint": "514cf6608fe1aa57ff3b8fc7cb000deb260aafd24834c99169f34855157b32f1",
+    "reason": "Renewal inspection cross-references unresolved behavioural claim witnesses without changing claim configuration parsing or producer authentication.",
     "state": "intentional"
   }
 }

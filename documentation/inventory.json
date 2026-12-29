@@ -580,6 +580,52 @@
   },
   {
     "depends": [
+      "AC-09",
+      "AC-10",
+      "FM-55"
+    ],
+    "digest": "8ec20a01df963f10ffb76bf8c1864fe7dcc4400d2d7fc5303f81c016d5997dc7",
+    "id": "AC-66",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Opt-in claim provenance and promotion gate"
+  },
+  {
+    "depends": [
+      "AC-27",
+      "AC-28",
+      "AC-66",
+      "FM-56"
+    ],
+    "digest": "5ebb93c9aa7aa0336d2501422aadd1f30bb68f693ec9f7a7a54459fab9b0cc24",
+    "id": "AC-67",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Independent mutation replay, artifact perturbations and public redaction"
+  },
+  {
+    "depends": [
+      "AC-46",
+      "AC-48",
+      "AC-66",
+      "FM-57"
+    ],
+    "digest": "06a7fcb057df53fc59826732809151d7c8c3aff48e5b1fe2882372a1397078bf",
+    "id": "AC-68",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Read-only dependency-ordered next-action guidance"
+  },
+  {
+    "depends": [
+      "AC-10",
+      "AC-66",
+      "FM-58"
+    ],
+    "digest": "c58003469eb2dc59772e71364d0367da50f1bd52380a3eec55e8a56db9496eae",
+    "id": "AC-69",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Review renewal diffs and advisory similarity grouping"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1119,6 +1165,40 @@
     "id": "ADR-47",
     "path": "architecture/decisions/revalidation.md",
     "title": "Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role"
+  },
+  {
+    "depends": [
+      "AC-66",
+      "AC-67",
+      "AC-68",
+      "ADR-01",
+      "FM-55",
+      "FM-56",
+      "FM-57",
+      "FR-65",
+      "FR-66",
+      "FR-67"
+    ],
+    "digest": "ef4721902537584b09ad13471ba61ebdc5dba6aa431874e043b6b10f5d2abe02",
+    "id": "ADR-51",
+    "path": "architecture/decisions/evidence-guidance.md",
+    "title": "Opt-in provenance-bound behavioural claims and pure single-verdict guidance"
+  },
+  {
+    "depends": [
+      "AC-27",
+      "AC-67",
+      "AC-69",
+      "ADR-47",
+      "FM-56",
+      "FM-58",
+      "FR-66",
+      "FR-68"
+    ],
+    "digest": "b918a3a3c878d2c526962d99122d3d542888ac6cf0df11fbe8a9ecd520594c12",
+    "id": "ADR-52",
+    "path": "architecture/decisions/evidence-guidance.md",
+    "title": "Advisory normalized rationale grouping and value-level public redaction"
   },
   {
     "depends": [
@@ -1927,6 +2007,50 @@
   },
   {
     "depends": [
+      "FM-09",
+      "FM-29",
+      "FR-65"
+    ],
+    "digest": "418520aa51102bdcf8926d3d70a2db7020835fecec87f40645e9cff4c34da546",
+    "id": "FM-55",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Opt-in claim lattice and provenance evaluation"
+  },
+  {
+    "depends": [
+      "FM-11",
+      "FM-55",
+      "FR-66"
+    ],
+    "digest": "0c4dfbd1fdd06f3a0f14cd786a549f97377fb972a62b043e69efc92afbe5abeb",
+    "id": "FM-56",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Observation continuity, completion accounting and public redaction"
+  },
+  {
+    "depends": [
+      "FM-55",
+      "FM-56",
+      "FR-67"
+    ],
+    "digest": "dcdfc1195fbc3d27dcc3aaede211a8600406eb6556e8657f10bf30731d9f21c0",
+    "id": "FM-57",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Pure dependency-ordered guidance projection"
+  },
+  {
+    "depends": [
+      "FM-29",
+      "FM-55",
+      "FR-68"
+    ],
+    "digest": "dadfda6df00da536e99fe0467d6f9988f3bb1d0a0664ecf4791f90ba2d721429",
+    "id": "FM-58",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Renewal comparison and normalized rationale grouping"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -2578,6 +2702,60 @@
   },
   {
     "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-11",
+      "FR-12",
+      "FR-27",
+      "FR-44"
+    ],
+    "digest": "103504803a260ddd3bbaaf1df75152ea78f0a60e4f7a11c5d12f9fdae7d059a2",
+    "id": "FR-65",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Represent opt-in behavioural claims and provenance-bound evidence"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-26",
+      "FR-27",
+      "FR-65"
+    ],
+    "digest": "d972bea5a8d8a57b1f4432424069092426121f23afce432908781afb3e34eb47",
+    "id": "FR-66",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Verify behavioural observations across replay, completion and redaction boundaries"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-33",
+      "FR-45",
+      "FR-47",
+      "FR-65",
+      "FR-66"
+    ],
+    "digest": "d47ab30bc15fe5adcbf32faf6ac544845fe80ba0d75d152a6cfae457447667d3",
+    "id": "FR-67",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Guide read-only next actions for unproven acceptance claims"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-12",
+      "FR-65"
+    ],
+    "digest": "166788b672d381cfac97de72be11dbd2cea9c03867c95c056c50d4ea765d6d71",
+    "id": "FR-68",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Inspect contract-review renewals and advisory rationale groups"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -3005,7 +3183,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+    "digest": "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -3275,10 +3453,14 @@
       "FR-31",
       "FR-44",
       "FR-45",
+      "FR-65",
+      "FR-66",
+      "FR-67",
+      "FR-68",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+    "digest": "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"

@@ -26,7 +26,7 @@ For Python start at public interfaces with typed signatures and the configured P
 
 ## Check and explain the evidence
 
-Run `specmake check` before rebuilding so drift remains visible. Inspect validator scope and commands first. In a trusted checkout, when receipt updates are intended, use `specmake verify ID` or `specmake verify --affected`. Repeat recovery checks with an isolated cache in a temporary copy. Check applicability after input, target, dependency or tool changes. Use `specmake review FR-ID` with the actual requirement ID to inspect pending reviews. Keep acceptance separate from reruns.
+Run `specmake check` before rebuilding so drift remains visible. Inspect validator scope and commands first. Use `specmake next FR-ID` (or `--json`) to inspect opt-in behavioural claims, separate a passing mapped unit test from missing or unauthenticated end-to-end execution, and identify the next prerequisite step without importing or executing candidate code. Authorize execution separately in an isolated trusted checkout and leave ambiguous, disputed or unverified claims pending. In a trusted checkout, when receipt updates are intended, use `specmake verify ID` or `specmake verify --affected`. Repeat recovery checks with an isolated cache in a temporary copy. Check applicability after input, target, dependency or tool changes. Use `specmake review FR-ID` with the actual requirement ID to inspect pending reviews. Keep acceptance separate from reruns.
 
 For each claim give the observation, command or existing receipt, scope, outcome and limitation. Separate a type check, sampled test, bounded exhaustive check and proof. Include expected versus actual values and the shortest replay for failures. A missing tool, timeout or skipped target remains unknown. A passing alternative does not discharge a required missing check. Explain what new evidence would change the verdict.
 
@@ -45,3 +45,7 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - In a trusted framework checkout run `python3 tools/property_checks.py --replay` and keep failing examples for regression.
 - Inspect `specmake test --change change.json --list` before executing selected tests. Distinguish full discovery from a focused run.
 - From a trusted framework controller run `specmake assess --baseline BASE --candidate TIP` on pinned commits and investigate regressions or unknowns before acceptance. Never let a candidate certify itself.
+- Run `specmake next FR-ID` in read-only mode to separate green mapped unit tests from unproven opt-in behavioural claims, inspect missing or disputed premises, and authorize any execution step separately.
+- Use `specmake next FR-ID --target TARGET` to verify end-to-end behavioural provenance, completion accounting, per-mutant confirmation and public redaction for a specific target dimension while leaving ambiguous evidence pending.
+- Query `specmake next FR-ID --json` for dependency-ordered machine-readable claim verdicts, evidence references and runnable next-action commands without importing candidate tests or modifying workspace state.
+- Inspect `specmake next --renewals --baseline REV` against a pinned prior commit to review changed manifest inputs, preservation witnesses and advisory substituted-template or shared-suffix rationale groups without bulk-renewing digests.

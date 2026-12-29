@@ -1,7 +1,7 @@
 {
   "id": "SK-07",
   "name": "verify",
-  "version": 5,
+  "version": 6,
   "requires": [
     "RULE-03",
     "FM-01",
@@ -16,7 +16,11 @@
     "FR-27",
     "FR-31",
     "FR-44",
-    "FR-45"
+    "FR-45",
+    "FR-65",
+    "FR-66",
+    "FR-67",
+    "FR-68"
   ],
   "inputs": [
     "claim",
@@ -48,6 +52,10 @@
     "FR-23": "specmake revalidate --help",
     "FR-27": "python3 tools/property_checks.py --replay",
     "FR-31": "specmake test --change change.json --list",
-    "FR-44": "specmake assess --baseline BASE --candidate TIP"
+    "FR-44": "specmake assess --baseline BASE --candidate TIP",
+    "FR-65": "specmake next FR-ID",
+    "FR-66": "specmake next FR-ID --target TARGET",
+    "FR-67": "specmake next FR-ID --json",
+    "FR-68": "specmake next --renewals --baseline REV"
   }
 }

@@ -239,6 +239,22 @@ Run `specmake shared-review --summary` to list groups of exact changed manifest 
 
 After independent review, use `specmake shared-review --group GROUP --accept TOKEN --authority REVIEWER --reason EXPLANATION --evidence REFERENCE` with the exact displayed group and token. Include the same `--baseline REV` flag(s) if used for planning. The `version: 2` preservation store deduplicates authenticated binding payloads by `(entry, before_digest)` so staged assessment can verify them without Git. The evidence reference identifies the independently reviewed comparison and its observed results. Reviewers must have authority under the repository's existing review policy, especially for changes to verification or admission code. The resulting `metadata/provenance/preservation.json` records the transition and affected consumer witnesses separately from original approvals. Previewing a retained claim with `specmake review FR-XX` displays the manifest differences from `reviews.json` and reports retained status rather than direct current approval. Revoke a decision with `specmake shared-review --revoke DECISION --accept TOKEN`. Compact superseded or revoked replay payloads with `specmake shared-review --compact --accept TOKEN` to prune unreferenced `bindings` blobs and replace dead legacy inline payloads with digest summaries while preserving lightweight decision provenance. Refresh the plan first. Staged and ordinary assessment both recompute support. A retained review can still have stale execution evidence; rerunning checks alone cannot repair missing preservation support.
 
+### Behavioural evidence claims, next actions and renewal inspection
+
+Projects that want stronger assurance than unit-test link presence can declare opt-in behavioural claims in `metadata/claims.json` (`version: 1`) paired with recorded observations in `metadata/provenance/claims.json` and an independent producer ledger (default `.build/trusted-claims.json` or `--ledger PATH`). Projects without `metadata/claims.json` keep their existing assessment and report behaviour unchanged.
+
+```sh
+specmake next FR-01
+specmake next FR-01 --json
+specmake next --renewals --baseline HEAD~1
+```
+
+- `specmake next FR-ID [--json] [--target TARGET] [--ledger PATH]` performs a pure read-only evaluation without importing project or test modules, running tests, touching the network or modifying review manifests. It keeps passing mapped unit checks visible while reporting which specific behavioural claims (`classifier_check`, `mutation_execution`, `cli_invocation`, `public_render` or pipeline stages) remain `pending`, `stale`, `unverifiable`, `disputed` or `blocked`, ordered prerequisites-first with a concrete runnable next action and declared effects.
+- Exit codes for `specmake next FR-ID`: `0` when the requirement is `complete` or `unconfigured`, `1` when configured claims or human review remain `pending` or `disputed`, and `2` when the requirement ID is `unknown` or the configuration is malformed.
+- Offline Git checkouts verify all structural, source, test-assertion, case, evaluator, configuration, static-inventory and completion/subtest invariants, while reporting when independent producer ledger authentication requires a trusted controller witness or replay. Unresolved opted-in claims hold `verified`/`released` projection at `review required`; supported claims still require ordinary human `specmake review`.
+- `specmake next --renewals [--baseline REV] [--json]` compares current review decisions against a pinned prior snapshot, displaying changed manifest inputs, mapped checks, shared-preservation witnesses, missing claim witnesses and strictly advisory similarity groups (citation-substituted templates and shared post-citation suffixes) without inferring misconduct or altering `reviews.json`.
+- See [examples/evidence-guidance](examples/evidence-guidance/README.md) for a small runnable project demonstrating a green classifier unit test alongside an open mutation-execution claim.
+
 ## Semantic graph
 
 Use [property validators](documentation/revalidation.md) in 0.11 to plan checks and distinguish counterexamples from inconclusive results.

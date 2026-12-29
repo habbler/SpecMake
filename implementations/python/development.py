@@ -921,6 +921,12 @@ def assess(
                 claim["stage"] = specs[key][0]
         entry["review"] = claim["review"]
     verification.revalidation.gate(requirements, checks)
+    if project.local(area, "metadata/claims.json").exists():
+        if __package__:
+            from . import evidence_guidance
+        else:
+            import evidence_guidance
+        evidence_guidance.apply_claim_gate(root, area, rows, requirements)
     for key, entry in shared["consumers"].items():
         entry["ready"] = requirements[key]["ready"]
         entry["blockers"] = requirements[key]["blockers"] + requirements[key].get("blocked_by", [])

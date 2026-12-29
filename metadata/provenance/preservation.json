@@ -593,6 +593,1028 @@
       "reason": "Additive shared-review hardening, optional validator oracles config in verification.py, and bindings validator updates preserve FR-04 and FR-10 unchanged.",
       "version": 2
     },
+    "0b3faef22d1e6d44954b2d907dc119cca549f4461ad1f12e923651ebb3df2802": {
+      "authority": "PR #43 candidate verification",
+      "baselines": [
+        "f1fc5e2b9ab2e00c1b335957f4a54f3a4761ba35",
+        "e042a37f2c10349fe5dd16576570683c4d621833",
+        "125d3bb1f3e85b44359572f3a41bb6541c5ca384"
+      ],
+      "consumers": {
+        "FR-09": {
+          "cases": [
+            "AC-07"
+          ],
+          "checks": [
+            "test_projects.Projects.test_escape",
+            "test_projects.Projects.test_existing",
+            "test_projects.Projects.test_new",
+            "test_projects.Projects.test_polyglot_and_custom_format_discovery"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "db9e4e6f54755df0a75fd9956685d532f65ce39f821076b0994f90c6c92c7ce6"
+        },
+        "FR-11": {
+          "cases": [
+            "AC-09"
+          ],
+          "checks": [
+            "test_development.Development.test_acceptance_and_mapping",
+            "test_development.Development.test_active_blockers",
+            "test_development.Development.test_blocker",
+            "test_development.Development.test_deferred",
+            "test_development.Development.test_missing",
+            "test_development.Development.test_record_refresh_cannot_approve",
+            "test_development.Development.test_released_needs_review",
+            "test_development.Development.test_stale",
+            "test_development.Development.test_views"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "a3a35949ae9b3109d3efd3410d728ebd7b225429329bd6f39528b7d901804aec"
+        },
+        "FR-14": {
+          "cases": [
+            "AC-12"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_adoption.Adoption.test_polyglot_agent_profiles",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "34f903bd1fbc4602f4d3cc2f8524c11f151037e79d6b5bddbb2229e900ef9e9f"
+        },
+        "FR-25": {
+          "cases": [
+            "AC-24"
+          ],
+          "checks": [
+            "test_exploration.Exploration.test_proposals",
+            "test_exploration.Exploration.test_receipt_and_open_decision",
+            "test_exploration.Exploration.test_revision",
+            "test_exploration.Exploration.test_scoped_witnesses",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "f9d857263dec2bb4dfeae6eb8c17e4d49e7a0d731ed5f18ba7150603df94b351"
+        },
+        "FR-30": {
+          "cases": [
+            "AC-31"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_bad_selectors",
+            "test_relevance.RelevanceTests.test_cycle",
+            "test_relevance.RelevanceTests.test_diagrams",
+            "test_relevance.RelevanceTests.test_inheritance_and_evidence",
+            "test_relevance.RelevanceTests.test_partial",
+            "test_relevance.RelevanceTests.test_prerequisite_is_not_implicit_scope",
+            "test_relevance.RelevanceTests.test_union_preserves_pairings"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "4eb3562ff320491951bd0a8d9b3d17187663d8b094b3e55fdc53542a2a1106f9"
+        },
+        "FR-31": {
+          "cases": [
+            "AC-32"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_coverage_fallback",
+            "test_relevance.RelevanceTests.test_focused_execution",
+            "test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner",
+            "test_relevance.RelevanceTests.test_static_selection"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "ed120a4a4b60bd6badeababbf393b3966f26f1bcf54c97494a8bd1a6727ceeb6"
+        },
+        "FR-32": {
+          "cases": [
+            "AC-33"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_framework_coverage"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "31de10575bc59418840088df8f1293791f1a45ebb57d5854e667628fb73ca7e3"
+        },
+        "FR-33": {
+          "cases": [
+            "AC-34"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_installed_contracts"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "fc1843076b33b4512de2d73fe615c5aa4455139e285a9e2e8ed86ddacd381d3b"
+        },
+        "FR-34": {
+          "cases": [
+            "AC-35"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_incremental_identity",
+            "test_relevance_adoption.Adoption.test_invalid_models",
+            "test_relevance_adoption.Adoption.test_staged_relevance"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "2322f24b1c026226df521060f6f143fc8536d64bd65791aa4953123407bebe21"
+        },
+        "FR-35": {
+          "cases": [
+            "AC-36"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_framework_omissions",
+            "test_relevance_review.Review.test_independent_signals",
+            "test_relevance_review.Review.test_recorded_history",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "dbe09a648b13c90dfd03f1aa248f138e70c85b66da5b06a8afe2baf4037ec74b"
+        },
+        "FR-36": {
+          "cases": [
+            "AC-37"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_disposition_freshness",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "0b83d92c4b2af6ebd4002e2399d2908003f7af2087c6c30685a063350c040dfa"
+        },
+        "FR-37": {
+          "cases": [
+            "AC-38"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_incremental_review"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "a90c0c970d21296a4d9bdd976a47c927f925d438fb441a7c196cb472eb79e7bf"
+        },
+        "FR-39": {
+          "cases": [
+            "AC-40"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_domain_dimensions",
+            "test_relevance.RelevanceTests.test_framework_context_parity",
+            "test_relevance.RelevanceTests.test_model_projection"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "9a7e18c94b1ef61b05e7950ecc66446300c1e03a33b1bfcadf4160d822b067a9"
+        },
+        "FR-40": {
+          "cases": [
+            "AC-41"
+          ],
+          "checks": [
+            "test_capabilities.Capabilities.test_bindings",
+            "test_capabilities.Capabilities.test_catalog",
+            "test_capabilities.Capabilities.test_composition",
+            "test_capabilities.Capabilities.test_effect_boundary",
+            "test_capabilities.Capabilities.test_gaps",
+            "test_capabilities.Capabilities.test_no_authority_in_request",
+            "test_capabilities.Capabilities.test_version_evidence"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "2630f2111e8ca1f70a3a776d6a8638c28cc62b29ae355bc2f22bddfc33165ccf"
+        },
+        "FR-41": {
+          "cases": [
+            "AC-42"
+          ],
+          "checks": [
+            "test_rules.Rules.test_cli_isolation",
+            "test_rules.Rules.test_completeness",
+            "test_rules.Rules.test_fixed_point",
+            "test_rules.Rules.test_invalid_rules",
+            "test_rules.Rules.test_mandatory_validator",
+            "test_rules.Rules.test_separate_support",
+            "test_rules.Rules.test_strata",
+            "test_rules.Rules.test_uncertain_solver"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "d74a5655768a7da2df9843c8832e6448cdb986c6c984d5793a19c0ead45d70d3"
+        },
+        "FR-42": {
+          "cases": [
+            "AC-43"
+          ],
+          "checks": [
+            "test_learning.Learning.test_history",
+            "test_learning.Learning.test_independent_decision",
+            "test_learning.Learning.test_invalid_isolation",
+            "test_learning.Learning.test_no_self_approval",
+            "test_learning.Learning.test_other_candidates",
+            "test_learning.Learning.test_owner_omission",
+            "test_learning.Learning.test_uncommitted_review",
+            "test_learning.Learning.test_unresolved"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "4028d28ca5126b5d28b7e54ecf2451d88ccd648fe111c330b5e054cf6ebec62e"
+        },
+        "FR-43": {
+          "cases": [
+            "AC-44"
+          ],
+          "checks": [
+            "test_composition.Composition.test_ambiguity",
+            "test_composition.Composition.test_cli",
+            "test_composition.Composition.test_identity",
+            "test_composition.Composition.test_imports",
+            "test_composition.Composition.test_invalidation",
+            "test_composition.Composition.test_other_domain",
+            "test_composition.Composition.test_scoped_review",
+            "test_composition.Composition.test_types"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "d9075b4d8ae62f35a4091ea9f3c623da254f1d18bb7bdbe924f021da56a1cea8"
+        },
+        "FR-44": {
+          "cases": [
+            "AC-45"
+          ],
+          "checks": [
+            "test_assessment.Assessment.test_false_support",
+            "test_assessment.Assessment.test_invalid_cli",
+            "test_assessment.Assessment.test_inventory",
+            "test_assessment.Assessment.test_permissions",
+            "test_assessment.Assessment.test_protected",
+            "test_assessment.Assessment.test_reviewed_change",
+            "test_assessment.Assessment.test_untrusted_kernel"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "365ad685d1f0663ecbb7cc618f4ccbefd7937eb5c38010543e8526e1896b8668"
+        },
+        "FR-45": {
+          "cases": [
+            "AC-46"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_decisions"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "8ddb5ceb8652a51769bb13de83594e8cc6f17f147ef2ab00114571d309a77b2a"
+        },
+        "FR-46": {
+          "cases": [
+            "AC-47"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_guidance.Guidance.test_specialists"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "0f9c9a2d8dee9e08c0d7962e8b84fb1eb0c05907c29f10b8cf250e80dda729a6"
+        },
+        "FR-47": {
+          "cases": [
+            "AC-48"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_coverage"
+          ],
+          "entries": {
+            "implementation:implementations/python/development.py": [
+              "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+              "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "5301ae4da457732be1273a38c81f1a05c38989c66ca876c06b0ef7e8a50e414b"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/development.py": [
+          "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
+          "71528a9b7e80cd4de70b38a9b76545b09ae644c4ed5ef1869fb715b223129135"
+        ],
+        "implementation:implementations/python/handbook.html": [
+          "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+          "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
+          "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+        ],
+        "shared:.agents/skills/verify/SKILL.md": [
+          "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
+          "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+        ],
+        "shared:.agents/skills/verify/contract.json": [
+          "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
+          "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+        ],
+        "shared:documentation/system-views.md": [
+          "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+          "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+        ],
+        "shared:metadata/relevance-evidence.json": [
+          "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+          "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+        ],
+        "shared:metadata/relevance.json": [
+          "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+          "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+        ]
+      },
+      "evidence": "266/266 passing unittest suite in metadata/provenance/tests.json; bindings and core validators passed; tools/check_types.py strict 3.10/3.12 passed.",
+      "execution": "173ddced25b51a7e88e52dad8ee7975922076999eed69bacdfa91abecb6dfe7b",
+      "plan": "6fce5309f8382c594942a7bf52c3feab5f95bc36044345295b539fb02769c3a2",
+      "reason": "Opt-in claims.json gate in development.py, next subcommand dispatch in specmake.py, worked handbook anchors and verify skill bullets preserve unchanged contracts for FR-11 (8 shared/implementation/binding entries).",
+      "version": 2
+    },
     "4989bc0c904030d86b339aee184c14f1564eae210eaa3e95380a07bfc293cfd4": {
       "authority": "User-authorized Codex reviewer",
       "baseline": "f1fc5e2b9ab2e00c1b335957f4a54f3a4761ba35",
@@ -1093,6 +2115,101 @@
       "plan": "7b4ac92622ea2ee418e2b41ee9d931c439965010d5a8a9efd35a62ad84dbd0b3",
       "reason": "Reviewed common CLI, review assessment and guidance transitions plus the distinct bindings-validator role. Old declarations and edges are unchanged, the old review-state predicate and repair boundary are byte-identical, and new writer exclusion and stale-input checks are exercised by AC-10 test_development.ScopedReview.test_shared_review_write_race. The previous independent differential rejection, incremental recovery, property-read selection, runtime policies and repair safeguards all pass unchanged. The bindings audit reports 241 linked functions and zero errors. FR-12 contract changes, changed validator subjects, new assertions and component dispositions remain residual, including for FR-12 itself.",
       "version": 1
+    },
+    "4e2879f22c3c89c59cb7e7bcb3a06baaa42e40765034dd925b7309f184f3f941": {
+      "authority": "PR #43 candidate verification",
+      "baselines": [
+        "f1fc5e2b9ab2e00c1b335957f4a54f3a4761ba35",
+        "e042a37f2c10349fe5dd16576570683c4d621833",
+        "125d3bb1f3e85b44359572f3a41bb6541c5ca384"
+      ],
+      "binding_before": {
+        "binding:metadata/semantic.json#implementations/python/specmake.py": "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd"
+      },
+      "consumers": {
+        "FR-15": {
+          "cases": [
+            "AC-13"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_profile"
+          ],
+          "entries": {
+            "binding:metadata/semantic.json#implementations/python/specmake.py": [
+              "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd",
+              "eef9baea2cb83e6bf754aeb8eea8799c2437d0669b49329c39ca290337ae85fa"
+            ],
+            "implementation:implementations/python/contracts.py": [
+              "2581ff11733f7fae5f19b4637310a1d1aae7f6f22e62988b4c3bcc0e14f071d4",
+              "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "ce87cea8dd0566eb5eba791cb227f1cc0341a62bb0d42c284eaacb7402901f30",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "99f7a9cfdbb9ebe2d3d0ad8630f7d767bc4dbd2dfdec2355c13d2d35ebab8a47"
+        }
+      },
+      "entries": {
+        "binding:metadata/semantic.json#implementations/python/specmake.py": [
+          "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd",
+          "eef9baea2cb83e6bf754aeb8eea8799c2437d0669b49329c39ca290337ae85fa"
+        ],
+        "implementation:implementations/python/contracts.py": [
+          "2581ff11733f7fae5f19b4637310a1d1aae7f6f22e62988b4c3bcc0e14f071d4",
+          "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "ce87cea8dd0566eb5eba791cb227f1cc0341a62bb0d42c284eaacb7402901f30",
+          "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+        ],
+        "shared:.agents/skills/verify/SKILL.md": [
+          "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+          "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+        ],
+        "shared:.agents/skills/verify/contract.json": [
+          "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+          "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+        ],
+        "shared:documentation/system-views.md": [
+          "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+          "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+        ],
+        "shared:metadata/relevance-evidence.json": [
+          "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+          "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+        ],
+        "shared:metadata/relevance.json": [
+          "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+          "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+        ]
+      },
+      "evidence": "266/266 passing unittest suite in metadata/provenance/tests.json; bindings and core validators passed; tools/check_types.py strict 3.10/3.12 passed.",
+      "execution": "173ddced25b51a7e88e52dad8ee7975922076999eed69bacdfa91abecb6dfe7b",
+      "plan": "e28ab822dd7cae7c82cfa64cdea9384e4210ceea6d858e7d62c9ccfece7b9852",
+      "reason": "Opt-in claims.json gate in development.py, next subcommand dispatch in specmake.py, worked handbook anchors and verify skill bullets preserve unchanged contracts for FR-15 (8 shared/implementation/binding entries).",
+      "version": 2
     },
     "58ef24c15e30c93729adcf964ca831dd02e534b8a7b7bfffe5a92768a37f0334": {
       "authority": "User-authorized Codex reviewer",
@@ -3044,6 +4161,237 @@
       "plan": "4957433407be102f0dd2ebdd1c307356a90bf52ce8cb0926d0bf74a9af0ee093",
       "reason": "FR-04 AC-03 test_controlled.Controlled.test_obsolete rejects an obsolete candidate and preserves the intervening edit without issuing an ownership receipt. FR-10 AC-08 test_obligations.Obligations.test_publish_once rejects duplicate publication and keeps a unique binding. FR-17 AC-15 test_semantic.Graph.test_external preserves anchor locations and reports ambiguous, missing and conflicting identities. Their original assertions pass and their direct implementations are unchanged. The added CLI dispatch and authenticated additive bindings preserve existing declarations. FR-12 is a validator-only subject here. Core and bindings pass and the old controlled-repair region is byte-identical to the accepted baseline.",
       "version": 1
+    },
+    "a23c988c3f51b9720d4c7f21c6f289b0831c2282bf8a070283bbc012357e9e27": {
+      "authority": "PR #43 candidate verification",
+      "baselines": [
+        "f1fc5e2b9ab2e00c1b335957f4a54f3a4761ba35",
+        "e042a37f2c10349fe5dd16576570683c4d621833",
+        "125d3bb1f3e85b44359572f3a41bb6541c5ca384"
+      ],
+      "binding_before": {
+        "binding:metadata/semantic.json#implementations/python/specmake.py": "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd"
+      },
+      "consumers": {
+        "FR-16": {
+          "cases": [
+            "AC-14"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_import",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_roundtrip",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "binding:metadata/semantic.json#implementations/python/specmake.py": [
+              "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd",
+              "eef9baea2cb83e6bf754aeb8eea8799c2437d0669b49329c39ca290337ae85fa"
+            ],
+            "implementation:implementations/python/contracts.py": [
+              "2581ff11733f7fae5f19b4637310a1d1aae7f6f22e62988b4c3bcc0e14f071d4",
+              "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "ce87cea8dd0566eb5eba791cb227f1cc0341a62bb0d42c284eaacb7402901f30",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "implementation:implementations/python/verification.py": [
+              "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+              "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "75d21d62bc3f81101984ff2f5969af13dc0e315f5798392a6cf88960e80a77c8"
+        },
+        "FR-18": {
+          "cases": [
+            "AC-16"
+          ],
+          "checks": [
+            "test_histories.Histories.test_graphs",
+            "test_queries.Queries.test_history",
+            "test_queries.Queries.test_removed_edge",
+            "test_queries.Queries.test_scope",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_queries",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "binding:metadata/semantic.json#implementations/python/specmake.py": [
+              "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd",
+              "eef9baea2cb83e6bf754aeb8eea8799c2437d0669b49329c39ca290337ae85fa"
+            ],
+            "implementation:implementations/python/contracts.py": [
+              "2581ff11733f7fae5f19b4637310a1d1aae7f6f22e62988b4c3bcc0e14f071d4",
+              "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "ce87cea8dd0566eb5eba791cb227f1cc0341a62bb0d42c284eaacb7402901f30",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "implementation:implementations/python/verification.py": [
+              "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+              "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "b94ac1ef899077dcf5353f2dd7eebcaf9ebe6676c3d5a6627fdfdc6e088c77df"
+        },
+        "FR-21": {
+          "cases": [
+            "AC-19"
+          ],
+          "checks": [
+            "test_python_provider.PythonProvider.test_canonical_ast_across_versions",
+            "test_python_provider.PythonProvider.test_conditional_and_deferred",
+            "test_python_provider.PythonProvider.test_dynamic_and_nested",
+            "test_python_provider.PythonProvider.test_lambda_scope",
+            "test_python_provider.PythonProvider.test_missing_scope",
+            "test_python_provider.PythonProvider.test_parse_recovery",
+            "test_python_provider.PythonProvider.test_rebinding",
+            "test_python_provider.PythonProvider.test_sentinel_and_spans",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_static"
+          ],
+          "entries": {
+            "binding:metadata/semantic.json#implementations/python/specmake.py": [
+              "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd",
+              "eef9baea2cb83e6bf754aeb8eea8799c2437d0669b49329c39ca290337ae85fa"
+            ],
+            "implementation:implementations/python/contracts.py": [
+              "2581ff11733f7fae5f19b4637310a1d1aae7f6f22e62988b4c3bcc0e14f071d4",
+              "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b"
+            ],
+            "implementation:implementations/python/handbook.html": [
+              "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+              "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+            ],
+            "implementation:implementations/python/specmake.py": [
+              "ce87cea8dd0566eb5eba791cb227f1cc0341a62bb0d42c284eaacb7402901f30",
+              "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+            ],
+            "implementation:implementations/python/verification.py": [
+              "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+              "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+              "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+              "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+            ],
+            "shared:documentation/system-views.md": [
+              "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+              "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+            ],
+            "shared:metadata/relevance-evidence.json": [
+              "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+              "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+            ],
+            "shared:metadata/relevance.json": [
+              "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+              "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+            ]
+          },
+          "original": "53a9572a0c793f7478cfe8d1a1fc5dbab8fd54c6522a16da9dda6502f55fc2f8"
+        }
+      },
+      "entries": {
+        "binding:metadata/semantic.json#implementations/python/specmake.py": [
+          "fa87f671bcf430e8ed102d71c8cbc7e0ca3e9314e0c2b793c368f76ac18ed7dd",
+          "eef9baea2cb83e6bf754aeb8eea8799c2437d0669b49329c39ca290337ae85fa"
+        ],
+        "implementation:implementations/python/contracts.py": [
+          "2581ff11733f7fae5f19b4637310a1d1aae7f6f22e62988b4c3bcc0e14f071d4",
+          "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b"
+        ],
+        "implementation:implementations/python/handbook.html": [
+          "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
+          "9344caef444c10b9e96fd3afa1e8cf18acf620ede49fa3b4689c7f3f104fc883"
+        ],
+        "implementation:implementations/python/specmake.py": [
+          "ce87cea8dd0566eb5eba791cb227f1cc0341a62bb0d42c284eaacb7402901f30",
+          "edf63ed9f4e6589f5a9bf15b3bd42a662b4955044db16f5a20819fcc36ac39b7"
+        ],
+        "implementation:implementations/python/verification.py": [
+          "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+          "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714"
+        ],
+        "shared:.agents/skills/verify/SKILL.md": [
+          "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+          "3f51db74451ba8201008f4fa6acc2e22717448310fcfd918c35d3ae68ece83fc"
+        ],
+        "shared:.agents/skills/verify/contract.json": [
+          "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+          "a127247415296b946b635d5f3e93d25df566e19e4b569dafc15c194ca42637c8"
+        ],
+        "shared:documentation/system-views.md": [
+          "78a45c4a70a93969e3e8e33a41f152c3a298568c02b9d8d93458a7e8fbbf39c0",
+          "612ad0e381123dfca76f143edaf6dfa1a4679a27ca26d4ef5a8ef810432b0cce"
+        ],
+        "shared:metadata/relevance-evidence.json": [
+          "3247cd43a1649ce0aa215a85da8253d35ab352a817c5bd3b0da930d62d6e6b1b",
+          "5c895047184dcbc51f939dcc5f95aac3c7fb6f05ded0e4647ea749a802146e89"
+        ],
+        "shared:metadata/relevance.json": [
+          "caafd223d6c281a45c719c25c01334dc12e1619bc24c18fbd13d34f3f2c34bfa",
+          "61aa21ecb6d67e149a76b9d51d0e66643f6fddea10eb399f160dbb994656e015"
+        ]
+      },
+      "evidence": "266/266 passing unittest suite in metadata/provenance/tests.json; bindings and core validators passed; tools/check_types.py strict 3.10/3.12 passed.",
+      "execution": "173ddced25b51a7e88e52dad8ee7975922076999eed69bacdfa91abecb6dfe7b",
+      "plan": "ce761f4394935fc541830aeebd76f876fca2481eb4e620612411194dfb263e3c",
+      "reason": "Opt-in claims.json gate in development.py, next subcommand dispatch in specmake.py, worked handbook anchors and verify skill bullets preserve unchanged contracts for FR-16, FR-18, FR-21 (10 shared/implementation/binding entries).",
+      "version": 2
     },
     "a6ae4397a17cce15d5125998e5253675e0a037492d0d67e60c76169e8f91bc40": {
       "authority": "User-authorized reviewer",
