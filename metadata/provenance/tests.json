@@ -1,5 +1,5 @@
 {
-  "inputs": "ad04649ad8f168401ab5f7d0f3043a949a37c356a34f754b824aa9a760f2d60a",
+  "inputs": "dfdba39bc59691c9c1123cab3665700e801c8417ae0f4485aafeb5ce16998c40",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -103,6 +103,14 @@
     "test_development.ScopedReview.test_shared_review_write_race",
     "test_development.ScopedReview.test_shared_validator_only_subject",
     "test_development.ScopedReview.test_validator_runtime_note_preserves_review",
+    "test_execution_coverage.ExecutionEvidence.test_combine_keeps_opposite_branches",
+    "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution",
+    "test_execution_coverage.ExecutionEvidence.test_self_fixture_and_no_execution_on_validation",
+    "test_execution_coverage.ExecutionEvidence.test_validation_and_staleness",
+    "test_execution_coverage.Incremental.test_lost_branch_and_policy",
+    "test_execution_coverage.MutationIntegration.test_age_boundary_end_to_end",
+    "test_execution_coverage.MutationIntegration.test_report_views_and_disclosure",
+    "test_execution_coverage.Reconciliation.test_reconcile_declared_incidental_and_partial",
     "test_exploration.Exploration.test_proposals",
     "test_exploration.Exploration.test_receipt_and_open_decision",
     "test_exploration.Exploration.test_revision",

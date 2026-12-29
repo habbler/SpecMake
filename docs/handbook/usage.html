@@ -133,6 +133,15 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-26">FR-26 · Audit SpecMake itself</a>
 <a href="#use-FR-27">FR-27 · Challenge the engine with known faults</a>
 </details>
+<details><summary>Runtime coverage</summary>
+<a href="#use-FR-58">FR-58 · Validate portable execution evidence</a>
+<a href="#use-FR-59">FR-59 · Collect Python per-test coverage</a>
+<a href="#use-FR-60">FR-60 · Attribute and reverse-query tests</a>
+<a href="#use-FR-61">FR-61 · Reconcile declared links with execution</a>
+<a href="#use-FR-62">FR-62 · Compare coverage across a change</a>
+<a href="#use-FR-63">FR-63 · Prioritize mutation tests</a>
+<a href="#use-FR-64">FR-64 · Read integrated execution reports</a>
+</details>
 <details><summary>Hooks and relevance</summary>
 <a href="#use-FR-28">FR-28 · Check a staged engine change</a>
 <a href="#use-FR-29">FR-29 · Check hook activation</a>
@@ -514,6 +523,50 @@ specmake test --change metadata/context-compilation.json --list</pre>
 <h3>Reproduce the CI relevance gate</h3>
 <pre>specmake hooks run --base HEAD</pre>
 <p>Use HEAD for a staged local change. In CI supply the trusted comparison commit. Investigate pending findings against the same base before updating any decision.</p>
+</section>
+<section id="use-FR-58">
+<small><a href="fr.html#FR-58">FR-58</a> · Partial</small>
+<h3>Validate portable execution evidence</h3>
+<pre>specmake execution validate metadata/provenance/execution.json</pre>
+<p>Inspect the version, target, source revision and digest, source spans, measurable universe, exclusions, unknowns and tool branch semantics. A changed source file or revision makes the mapping stale. Zero hits are meaningful only when the universe is complete and available.</p>
+</section>
+<section id="use-FR-59">
+<small><a href="fr.html#FR-59">FR-59</a> · Partial</small>
+<h3>Collect Python per-test coverage</h3>
+<pre>python3 -m pip install -r requirements-coverage.txt
+specmake execution collect --source 'src/**/*.py' --output metadata/provenance/execution.json</pre>
+<p>Run only in a trusted checkout. The adapter traces unittest per test, counts function entry only when a function is called and records branch destinations. Importing a definition is not a call. Subprocess and untraced execution are disclosed. Ordinary planning and reports never import the collector. Other language adapters follow the documented extension points.</p>
+</section>
+<section id="use-FR-60">
+<small><a href="fr.html#FR-60">FR-60</a> · Partial</small>
+<h3>Attribute and reverse-query tests</h3>
+<pre>specmake execution attribute metadata/provenance/execution.json src.age.adult --reverse
+specmake execution attribute metadata/provenance/execution.json --branch 'py:src/age.py:2:5:branch'</pre>
+<p>Inspect test → subject and subject → test mappings. Setup, teardown and import activity are separate. Two tests taking opposite branch outcomes remain distinguishable when observations are combined. A focused run stays separate from full-suite evidence.</p>
+</section>
+<section id="use-FR-61">
+<small><a href="fr.html#FR-61">FR-61</a> · Partial</small>
+<h3>Reconcile declared links with execution</h3>
+<pre>specmake execution reconcile metadata/provenance/execution.json</pre>
+<p>Compare accepted implements and verifies links with executes and exercises observations. Review declared paths without exercise, incidental helper execution and uncovered subjects with witnesses. Reconciliation never creates accepted verification links, and a focused, partial or stale run reports unknown instead of global absence.</p>
+</section>
+<section id="use-FR-62">
+<small><a href="fr.html#FR-62">FR-62</a> · Partial</small>
+<h3>Compare coverage across a change</h3>
+<pre>specmake execution compare baseline.json candidate.json --policy coverage-policy.json</pre>
+<p>Inspect lost coverage, newly uncovered branches, gained coverage, pre-existing gaps and moved code separately even when the overall percentage improves. Report-only is the default. Reviewed policy rules can exclude paths or require changed-code and current evidence without imposing a universal 100% threshold; local and CI use the same predicate.</p>
+</section>
+<section id="use-FR-63">
+<small><a href="fr.html#FR-63">FR-63</a> · Partial</small>
+<h3>Prioritize mutation tests</h3>
+<pre>specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json --changed-subject src.age.adult</pre>
+<p>Derive required fault families from changed subjects and reviewed policy independently of hits. Use per-test evidence to select relevant tests, widen on stale or incomplete mappings and confirm survivors with a full replay. Uncovered runnable mutants remain survivors; ungenerated obligations, invalid mutants and unknowns stay distinct. Non-executable artifact checks remain independent.</p>
+</section>
+<section id="use-FR-64">
+<small><a href="fr.html#FR-64">FR-64</a> · Partial</small>
+<h3>Read integrated execution reports</h3>
+<pre>specmake execution report metadata/provenance/execution.json --baseline baseline.json --text</pre>
+<p>Read declared links, observed execution and mutation obligations and detection as separate views. Check raw counts, denominators, exclusions, unknowns, provenance and trends with drill-down by requirement, target, function, branch, test and fault family. Public views keep AC-27 disclosure limits and omit code excerpts and private diagnostics.</p>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="ontology.html">← Reflective ontology</a><a href="development.html">Development status →</a></nav>
 </div>

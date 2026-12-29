@@ -401,6 +401,41 @@ def main() -> int:
     commands.add_parser("agents").add_argument("operation", choices=["init", "sync", "check", "coverage"])
     for name in ("index", "discover", "build", "check", "status", "progress", "roadmap", "coverage"):
         commands.add_parser(name)
+    execution = commands.add_parser("execution", help="collect, validate and reconcile runtime execution evidence")
+    execution_ops = execution.add_subparsers(dest="operation", required=True)
+    collect = execution_ops.add_parser("collect", help="run a trusted test suite with a language adapter")
+    collect.add_argument("--test", action="append", help="test ID or module/class prefix to run (repeatable)")
+    collect.add_argument("--source", action="append", help="source glob to measure (repeatable)")
+    collect.add_argument("--pattern", help="unittest discovery pattern")
+    collect.add_argument("--tests-dir", help="project-relative test directory")
+    collect.add_argument("--output", help="write the receipt to a project-relative path")
+    collect.add_argument("--backend", choices=("auto", "coverage", "trace"), default="auto")
+    validate_cmd = execution_ops.add_parser("validate")
+    validate_cmd.add_argument("receipt")
+    attribute = execution_ops.add_parser("attribute")
+    attribute.add_argument("receipt")
+    attribute.add_argument("query", nargs="?")
+    attribute.add_argument("--reverse", action="store_true")
+    attribute.add_argument("--kind", choices=("functions", "statements", "branches"))
+    attribute.add_argument("--branch", help="show per-test outcomes for one branch")
+    reconcile_cmd = execution_ops.add_parser("reconcile")
+    reconcile_cmd.add_argument("receipt")
+    compare = execution_ops.add_parser("compare")
+    compare.add_argument("baseline")
+    compare.add_argument("candidate")
+    compare.add_argument("--policy")
+    compare.add_argument("--changed-path", action="append")
+    report_cmd = execution_ops.add_parser("report")
+    report_cmd.add_argument("receipt")
+    report_cmd.add_argument("--baseline")
+    report_cmd.add_argument("--graph", action="store_true", default=True)
+    report_cmd.add_argument("--policy")
+    report_cmd.add_argument("--changed-path", action="append")
+    report_cmd.add_argument("--text", action="store_true")
+    mutation_plan = execution_ops.add_parser("mutation-plan")
+    mutation_plan.add_argument("receipt")
+    mutation_plan.add_argument("policy")
+    mutation_plan.add_argument("--changed-subject", action="append")
     for name in ("impact", "explain"):
         commands.add_parser(name).add_argument("artifact")
     resolution = commands.add_parser("resolution")
@@ -469,6 +504,12 @@ def main() -> int:
             else:
                 import focused
             return focused.run(root, index, args)
+        if args.command == "execution":
+            if __package__:
+                from . import execution_coverage
+            else:
+                import execution_coverage
+            return execution_coverage.run(root, index, args)
         if args.command == "relevance-review":
             if __package__:
                 from . import relevance_review

@@ -295,7 +295,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "41ec75782b3575ebf14cd1954deecd560b882d1545da2a9e5c5248d5e28b35cb",
+    "fingerprint": "b3349a5d0490937a1755989a24f086fac22bc6d7cc78cd1bcbb159fa205ea7b7",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -315,7 +315,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "360ecf661d546f959879a54271997bc439e1adbad065dc65fbd3dbeb3fd229ff",
+    "fingerprint": "c25ea55995668fd3cf2c746166b9d568177a51e7993f553c350aef92ca6828e4",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -335,7 +335,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "3b0831ab12d4f1afc337252a9b5c6eeeaaa97938369221a4496bdbd37c75072d",
+    "fingerprint": "f896fe4a5863c527602f537766d1777a8966dec593bd902ace084f65d98f806f",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -370,7 +370,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "3562d509c6df6fe954953fce4fb7e5ee0be73baee8cba3f2f70e132d5224b7c6",
+    "fingerprint": "5c59b442c326755be6e616fbb4e220ed3d01166f346baec35cfb02fe4f42c4c8",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -390,7 +390,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "edc2fce940b1b46de59fafd3b9d69c28d8a4166dfb8ccb6ed35c938100d2f0fa",
+    "fingerprint": "aacdc9f6802ec2372e796eee1998df11179df37c8db4e662861b8887881cf87f",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -435,7 +435,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "8c462c55d043af3309183e3fb448e7227a2454ad81894d27a5314097c0cbb57b",
+    "fingerprint": "693527c339396a990561a2dffd8a9fd12d6f3c6bf247bec7ebd97b83f0068489",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -470,7 +470,7 @@
     "state": "intentional"
   },
   "FR-40:implements:Workspace": {
-    "fingerprint": "b6029c21b5012badb14f9ab38175c44ac8bc32a549f2ee7b9de38a6e87987953",
+    "fingerprint": "de8afd724d023b1362f34b95d53e88044939a7ce97aab5a6415345ad3eec88f8",
     "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
@@ -485,7 +485,7 @@
     "state": "intentional"
   },
   "FR-41:implements:Workspace": {
-    "fingerprint": "e7ddbf4fde064cd4257e5c04e209154bab505adb02f31412bfe7104bd0c4440c",
+    "fingerprint": "a39ddbc3854c1fe6048e4a33d0221e5c0b2e4d944a6bc4638fe1ef9bc2f9ea55",
     "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
@@ -510,7 +510,7 @@
     "state": "intentional"
   },
   "FR-42:implements:Workspace": {
-    "fingerprint": "3c768e2e54b6461c72f616f3220a3a98f5044016b5503b47a5ec48f88b9f1f61",
+    "fingerprint": "734e86e336282a075f9299d8bea40aa751721d2033b0570a62da0c7b98f924fa",
     "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
@@ -545,7 +545,7 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "8fa952b823c114689e2fae769d7e0a8c4c5d5f233981fd96952f7fa6b19dd9d3",
+    "fingerprint": "833dbb36d42f83f7b7ec7da8f549d43bff6b443ddd2ab10f289e35c7474a8b7d",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
     "state": "intentional"
   },
@@ -773,5 +773,145 @@
     "fingerprint": "3079336dfd813a207c883a467860d82bac9823937c4f86d7e6260ec1c89bc043",
     "reason": "A first translation has no earlier implementation to preserve.",
     "state": "intentional"
+  },
+  "FR-58:dependency:BR-03": {
+    "state": "intentional",
+    "fingerprint": "be81596a62685637a24c6e59208c855d84371d0bcffa642116c877feeec492ab",
+    "reason": "FR-58 and prerequisite BR-03 have separate operating contexts; changing BR-03 alone does not require changing the FR-58 runtime coverage capability."
+  },
+  "FR-58:dependency:FR-06": {
+    "state": "intentional",
+    "fingerprint": "e1accf92e4b7c4a6826875046770f97977f06df8078e3082806740bb40752767",
+    "reason": "FR-58 and prerequisite FR-06 have separate operating contexts; changing FR-06 alone does not require changing the FR-58 runtime coverage capability."
+  },
+  "FR-58:dependency:FR-12": {
+    "state": "intentional",
+    "fingerprint": "a9c8eb7a9a5d8ce8c44367b1ec348f1c5f58105060e8c885e06663ca7727f617",
+    "reason": "FR-58 and prerequisite FR-12 have separate operating contexts; changing FR-12 alone does not require changing the FR-58 runtime coverage capability."
+  },
+  "FR-58:dependency:NFR-01": {
+    "state": "intentional",
+    "fingerprint": "9b35f77946db6b7498ab6b92774f41452f36115d3b6ad4cd7cdfe562693c4767",
+    "reason": "FR-58 and prerequisite NFR-01 have separate operating contexts; changing NFR-01 alone does not require changing the FR-58 runtime coverage capability."
+  },
+  "FR-59:dependency:FR-27": {
+    "state": "intentional",
+    "fingerprint": "aafa0e38efce7208019ef2cc9458b08a7b83a07f9b88290c048ad9940ea0603d",
+    "reason": "FR-59 and prerequisite FR-27 have separate operating contexts; changing FR-27 alone does not require changing the FR-59 runtime coverage capability."
+  },
+  "FR-59:dependency:FR-58": {
+    "state": "intentional",
+    "fingerprint": "2f39c59a18d849cd507f1cf7c28dc09d69e660280c49acfb0466d558b48879f1",
+    "reason": "FR-59 and prerequisite FR-58 have separate operating contexts; changing FR-58 alone does not require changing the FR-59 runtime coverage capability."
+  },
+  "FR-59:dependency:NFR-05": {
+    "state": "intentional",
+    "fingerprint": "d1bfbf60c40929f135249e4b3f632a45a7f30ff408c01c09baa744b93bf64cd5",
+    "reason": "FR-59 and prerequisite NFR-05 have separate operating contexts; changing NFR-05 alone does not require changing the FR-59 runtime coverage capability."
+  },
+  "FR-60:dependency:FR-26": {
+    "state": "intentional",
+    "fingerprint": "d1f0923e7fd5d0ee634e882b383b158963ee119b81c2c6a932845f897bb46960",
+    "reason": "FR-60 and prerequisite FR-26 have separate operating contexts; changing FR-26 alone does not require changing the FR-60 runtime coverage capability."
+  },
+  "FR-60:dependency:FR-58": {
+    "state": "intentional",
+    "fingerprint": "54990790de0695f1d70bdd2ecac2d171bcc21f737299082c93bf4453e0000a9b",
+    "reason": "FR-60 and prerequisite FR-58 have separate operating contexts; changing FR-58 alone does not require changing the FR-60 runtime coverage capability."
+  },
+  "FR-60:dependency:FR-59": {
+    "state": "intentional",
+    "fingerprint": "6da80f8c863a111b6ed9e31e7a199f6e9175c6a3e30f2f95becb9e0be13cada9",
+    "reason": "FR-60 and prerequisite FR-59 have separate operating contexts; changing FR-59 alone does not require changing the FR-60 runtime coverage capability."
+  },
+  "FR-61:dependency:FR-12": {
+    "state": "intentional",
+    "fingerprint": "a53b7f8b220d4b6ced0b87374b6e9a39d4f0028b8a4c3a527027c06bc9f86ead",
+    "reason": "FR-61 and prerequisite FR-12 have separate operating contexts; changing FR-12 alone does not require changing the FR-61 runtime coverage capability."
+  },
+  "FR-61:dependency:FR-26": {
+    "state": "intentional",
+    "fingerprint": "a01763643b53b72ed818c56e5e7ffc6b4574d34c8bbb0174aa71a108b5cbda00",
+    "reason": "FR-61 and prerequisite FR-26 have separate operating contexts; changing FR-26 alone does not require changing the FR-61 runtime coverage capability."
+  },
+  "FR-61:dependency:FR-58": {
+    "state": "intentional",
+    "fingerprint": "c8581538af1080c3264de5fbc2c0c252e026a140ed5cc7491199cceeeece00bc",
+    "reason": "FR-61 and prerequisite FR-58 have separate operating contexts; changing FR-58 alone does not require changing the FR-61 runtime coverage capability."
+  },
+  "FR-61:dependency:FR-60": {
+    "state": "intentional",
+    "fingerprint": "c9242cae445ed9840b896b7ecbb655ecd7850f783bc8ff7f6f7cded25cebb8bb",
+    "reason": "FR-61 and prerequisite FR-60 have separate operating contexts; changing FR-60 alone does not require changing the FR-61 runtime coverage capability."
+  },
+  "FR-62:dependency:FR-12": {
+    "state": "intentional",
+    "fingerprint": "52401f18376237faca64b9fbbf5842da817e511168c2ef980ce35049544a1e0f",
+    "reason": "FR-62 and prerequisite FR-12 have separate operating contexts; changing FR-12 alone does not require changing the FR-62 runtime coverage capability."
+  },
+  "FR-62:dependency:FR-58": {
+    "state": "intentional",
+    "fingerprint": "872fd1329fc535f4acb70baad70b80b844b22ed041cc88ac46bbfa2d7ccc3519",
+    "reason": "FR-62 and prerequisite FR-58 have separate operating contexts; changing FR-58 alone does not require changing the FR-62 runtime coverage capability."
+  },
+  "FR-62:dependency:FR-61": {
+    "state": "intentional",
+    "fingerprint": "2f82a6b364bde3480eff8d0fb37db32e107b39b76259abd49d65e69eb5492565",
+    "reason": "FR-62 and prerequisite FR-61 have separate operating contexts; changing FR-61 alone does not require changing the FR-62 runtime coverage capability."
+  },
+  "FR-63:dependency:FR-27": {
+    "state": "intentional",
+    "fingerprint": "59f28426f630afa46eac02e0a241890e9ffc881d7cb14a639de7f28f0262ec18",
+    "reason": "FR-63 and prerequisite FR-27 have separate operating contexts; changing FR-27 alone does not require changing the FR-63 runtime coverage capability."
+  },
+  "FR-63:dependency:FR-58": {
+    "state": "intentional",
+    "fingerprint": "68de4ac1368286961867274d05871131681f421313b48562beb8af12f96da2f1",
+    "reason": "FR-63 and prerequisite FR-58 have separate operating contexts; changing FR-58 alone does not require changing the FR-63 runtime coverage capability."
+  },
+  "FR-63:dependency:FR-60": {
+    "state": "intentional",
+    "fingerprint": "b5e3d6644dcee8ab5ea73c65c953ea35b01d4f0de6a512dd31d2f5fd0d46c09e",
+    "reason": "FR-63 and prerequisite FR-60 have separate operating contexts; changing FR-60 alone does not require changing the FR-63 runtime coverage capability."
+  },
+  "FR-63:dependency:FR-62": {
+    "state": "intentional",
+    "fingerprint": "0e4fb388a6594acab1f7a15dbce6ecbcb6da2351b512ab00747a21e4f9696f55",
+    "reason": "FR-63 and prerequisite FR-62 have separate operating contexts; changing FR-62 alone does not require changing the FR-63 runtime coverage capability."
+  },
+  "FR-64:dependency:FR-11": {
+    "state": "intentional",
+    "fingerprint": "182e8090350bf0e151ace67a1be58eb89dff5d6bc6732ab0f4d67510df33840d",
+    "reason": "FR-64 and prerequisite FR-11 have separate operating contexts; changing FR-11 alone does not require changing the FR-64 runtime coverage capability."
+  },
+  "FR-64:dependency:FR-58": {
+    "state": "intentional",
+    "fingerprint": "50f7351b6a30509df125767b64757b825df767f8b52317f652c51ce555a6222b",
+    "reason": "FR-64 and prerequisite FR-58 have separate operating contexts; changing FR-58 alone does not require changing the FR-64 runtime coverage capability."
+  },
+  "FR-64:dependency:FR-61": {
+    "state": "intentional",
+    "fingerprint": "d8baf932c3b707f8b2ade034e1a29ea39f82abc6e91c816d1408f604900be733",
+    "reason": "FR-64 and prerequisite FR-61 have separate operating contexts; changing FR-61 alone does not require changing the FR-64 runtime coverage capability."
+  },
+  "FR-64:dependency:FR-62": {
+    "state": "intentional",
+    "fingerprint": "b2ff24d373e0a6d13c0bf09ec5920f39eeee8dd981726b663414f122e4219336",
+    "reason": "FR-64 and prerequisite FR-62 have separate operating contexts; changing FR-62 alone does not require changing the FR-64 runtime coverage capability."
+  },
+  "FR-64:dependency:FR-63": {
+    "state": "intentional",
+    "fingerprint": "0e2c3fbf7dfdbca19e57721c1c546f0d01dd5698468c0189c84e3503243f77f5",
+    "reason": "FR-64 and prerequisite FR-63 have separate operating contexts; changing FR-63 alone does not require changing the FR-64 runtime coverage capability."
+  },
+  "FR-64:dependency:NFR-06": {
+    "state": "intentional",
+    "fingerprint": "3cc52572ab5faeae668ea22aea49e1faf82e4b1709344fd03d057a7a2fcb1e6b",
+    "reason": "FR-64 and prerequisite NFR-06 have separate operating contexts; changing NFR-06 alone does not require changing the FR-64 runtime coverage capability."
+  },
+  "FR-59:text:Python": {
+    "state": "intentional",
+    "fingerprint": "71a2f4ad3f92f9c24ddf8a5e803ea66667addff55a8e681cba59b130db2e6804",
+    "reason": "FR-59 has an expected shared evidence boundary; this witness does not broaden its primary scope."
   }
 }

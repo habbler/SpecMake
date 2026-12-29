@@ -580,6 +580,69 @@
   },
   {
     "depends": [
+      "FM-48"
+    ],
+    "digest": "95c5612da4232bf13bdc7a652a9b733763fc58387edc2feeb3b1ed0adc2bdc4b",
+    "id": "AC-59",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Validate portable receipts"
+  },
+  {
+    "depends": [
+      "FM-49"
+    ],
+    "digest": "dbb2ec65eaec9bb597fd6aeeda2a98afa4cd34f841ffbc4cfcba42382d1b3c99",
+    "id": "AC-60",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Measure Python execution per test"
+  },
+  {
+    "depends": [
+      "FM-50"
+    ],
+    "digest": "1ae099d39319f228027ffb4b3f164b27e97333460b23f141a0737e355443ce90",
+    "id": "AC-61",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Attribute and reverse-query observations"
+  },
+  {
+    "depends": [
+      "FM-51"
+    ],
+    "digest": "f89ee5f7c570f1d0ad14833b302c6814ad5491df043f0e20d0dfd44696ed126a",
+    "id": "AC-62",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Reconcile links and uncertainty"
+  },
+  {
+    "depends": [
+      "FM-52"
+    ],
+    "digest": "b3a3071181e5e43d114268e99ddf872a9afd6ffde7d14834397951b1511863d8",
+    "id": "AC-63",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Compare baseline and candidate conservatively"
+  },
+  {
+    "depends": [
+      "FM-53"
+    ],
+    "digest": "3383d158abd476be1c83c9b398d39aac1b694eaa1f2aad6a39d4ca83c41e60b1",
+    "id": "AC-64",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Prioritize mutation tests and confirm survivors"
+  },
+  {
+    "depends": [
+      "FM-54"
+    ],
+    "digest": "115385ef85e28e3514663d5e92949e38927dd9f90f77d494a0d2fe514031572a",
+    "id": "AC-65",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Report declared, observed and mutation views"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1119,6 +1182,27 @@
     "id": "ADR-47",
     "path": "architecture/decisions/revalidation.md",
     "title": "Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role"
+  },
+  {
+    "depends": [],
+    "digest": "513a72204402eaf3e3ae99eab92ab82bdfa4b5a1c303ae1ae64c1365b4d562f3",
+    "id": "ADR-48",
+    "path": "architecture/decisions/execution-coverage.md",
+    "title": "Portable per-test execution evidence with adapter semantics"
+  },
+  {
+    "depends": [],
+    "digest": "26b9fdcc8ad3ac03900e2672ef3bd597328a9931508fc446f89b76bf1ee7b6ac",
+    "id": "ADR-49",
+    "path": "architecture/decisions/execution-coverage.md",
+    "title": "Separate per-test attribution, reconciliation and conservative incremental admission"
+  },
+  {
+    "depends": [],
+    "digest": "85977be4701af67972deb7d420cec52c426d4db3fd5ac7e0f2d42e884fcc4678",
+    "id": "ADR-50",
+    "path": "architecture/decisions/execution-coverage.md",
+    "title": "Derive mutation obligations independently and prioritize tests from evidence"
   },
   {
     "depends": [
@@ -1927,6 +2011,69 @@
   },
   {
     "depends": [
+      "FR-58"
+    ],
+    "digest": "f4618649ceef52a1627cac7a697eb1c84838efaaf686bfba9d98ed6f2aa230da",
+    "id": "FM-48",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Portable execution receipt"
+  },
+  {
+    "depends": [
+      "FR-59"
+    ],
+    "digest": "ebd02ce8084e5ec629d5019f2881c5be4bbc4d6661162beab9fc290260fe8632",
+    "id": "FM-49",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Python collection semantics"
+  },
+  {
+    "depends": [
+      "FR-60"
+    ],
+    "digest": "9b47235e77648d7ea9d67dcc073a030772fcfe42fc71bdad1a294f26fb4dd197",
+    "id": "FM-50",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Per-test attribution and combination"
+  },
+  {
+    "depends": [
+      "FR-61"
+    ],
+    "digest": "4ed94a8b615d2fd0af43539c3763ae09b7789a98564d991a967819eb35288bc7",
+    "id": "FM-51",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Reconciliation with declared links"
+  },
+  {
+    "depends": [
+      "FR-62"
+    ],
+    "digest": "6002ca424aa9b501fbbf134a72f83b115890fc36101939c1f93e957ec618e95c",
+    "id": "FM-52",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Incremental comparison and admission"
+  },
+  {
+    "depends": [
+      "FR-63"
+    ],
+    "digest": "62227d25bb970bdc1d49fe5ff4a598a53ee6c6429059a498e9aaf645768b3e17",
+    "id": "FM-53",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Mutation selection and detection"
+  },
+  {
+    "depends": [
+      "FR-64"
+    ],
+    "digest": "2adb3959928eaa243719f7be29c48cf574dab6a7fef0c2135cfb4fe80d7fbf01",
+    "id": "FM-54",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Integrated execution reporting"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -2575,6 +2722,89 @@
     "id": "FR-56",
     "path": "specifications/functional/typed-synthesis.md",
     "title": "Incremental regeneration preserving existing valid implementations"
+  },
+  {
+    "depends": [
+      "BR-03",
+      "FR-06",
+      "FR-12",
+      "NFR-01"
+    ],
+    "digest": "764a62cb8da9b50f61ed9fca1ef9d45cb92cd05a50926933037ecf4ca05ed4f7",
+    "id": "FR-58",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Portable execution evidence"
+  },
+  {
+    "depends": [
+      "FR-27",
+      "FR-58",
+      "NFR-05"
+    ],
+    "digest": "e00ac6ee39474ad43a3d78d5de07922f123fbde1eebf846f9cd31405067f8d78",
+    "id": "FR-59",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Python adapter"
+  },
+  {
+    "depends": [
+      "FR-26",
+      "FR-58",
+      "FR-59"
+    ],
+    "digest": "0571c5f07a94a861eeed884cb6a5b832d0158dd20b5945cf6883cf94e6ea3bc1",
+    "id": "FR-60",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Per-test attribution"
+  },
+  {
+    "depends": [
+      "FR-12",
+      "FR-26",
+      "FR-58",
+      "FR-60"
+    ],
+    "digest": "eca44891d946a4382661cbbf50a4dc9de5be9fd577b2c05286c9d0c2480a7d0d",
+    "id": "FR-61",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Reconciliation and ontology"
+  },
+  {
+    "depends": [
+      "FR-12",
+      "FR-58",
+      "FR-61"
+    ],
+    "digest": "104a5923b75bfff1d212879f29a069d7306534f0f8e201152fb846c2bbc50797",
+    "id": "FR-62",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Incremental checks and admission"
+  },
+  {
+    "depends": [
+      "FR-27",
+      "FR-58",
+      "FR-60",
+      "FR-62"
+    ],
+    "digest": "a57e3630c5d6a50f10fd01c8e1ddbdc833f8557df4f849730618d5a7d02dbe78",
+    "id": "FR-63",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Mutation integration with #32 and #34"
+  },
+  {
+    "depends": [
+      "FR-11",
+      "FR-58",
+      "FR-61",
+      "FR-62",
+      "FR-63",
+      "NFR-06"
+    ],
+    "digest": "d913b353809495c9c4be713e7fcd5ddd9344e14556bcac566c6212698e9e6305",
+    "id": "FR-64",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Integrated reporting"
   },
   {
     "depends": [

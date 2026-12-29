@@ -72,6 +72,9 @@
     "tests/python/test_rules.py",
     "tests/python/test_selfhost.py",
     "tests/python/test_semantic.py",
-    "tests/python/test_workflows.py"
+    "tests/python/test_workflows.py",
+    "implementations/python/execution_coverage.py",
+    "implementations/python/python_coverage.py",
+    "tests/python/test_execution_coverage.py"
   ]
 }
