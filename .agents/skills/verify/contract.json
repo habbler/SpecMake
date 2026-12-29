@@ -44,7 +44,7 @@
   ],
   "guidance": {
     "FR-06": "specmake compare NAME",
-    "FR-12": "specmake revalidate",
+    "FR-12": "specmake shared-review --baseline REV",
     "FR-23": "specmake revalidate --help",
     "FR-27": "python3 tools/property_checks.py --replay",
     "FR-31": "specmake test --change change.json --list",

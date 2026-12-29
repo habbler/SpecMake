@@ -185,6 +185,271 @@ class ScopedReview(unittest.TestCase):
     def claim(self, key="FR-01"):
         return development.assess(self.root, specmake.index(self.root), {})["requirements"][key]
 
+    def test_shared_preservation(self):
+        shared = self.root / "shared.py"
+        shared.write_text("# initial\n")
+        self.sync()
+        for i in (1, 2):
+            key = f"FR-0{i}"
+            with patch("sys.stdout", new_callable=StringIO):
+                development.review(self.root, specmake.index, key, self.claim(key)["token"],
+                                   f"AC-0{i} test_{i}.Checks.test_ok observed boundary")
+        original = (self.meta / "provenance/reviews.json").read_bytes()
+        shared.write_text("# changed\n")
+        self.sync()
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {})
+        plan = json.loads(out.getvalue())
+        group, proposal = next(iter(plan["groups"].items()))
+        self.assertEqual(set(proposal["consumers"]), {"FR-01", "FR-02"})
+        self.assertEqual(set(proposal["entries"]), {"shared:shared.py"})
+        args = dict(accept=plan["token"], group=group, authority="fixture reviewer",
+                    reason="Comment change preserves both boundaries", evidence="fixture baseline comparison")
+        development.shared_review(self.root, specmake.index, args)
+        self.assertEqual((self.meta / "provenance/reviews.json").read_bytes(), original)
+        self.assertEqual(self.claim()["review"], "retained")
+        self.assertEqual(self.claim("FR-02")["stage"], "verified")
+        with self.assertRaises(ValueError):
+            development.shared_review(self.root, specmake.index, args)
+        self.rules.write_text(self.rules.read_text().replace("First\nA", "First\nChanged"))
+        self.sync()
+        self.assertEqual(self.claim()["stage"], "review required")
+        self.assertEqual(self.claim("FR-02")["review"], "retained")
+        (self.meta / "provenance/tests.json").unlink()
+        self.assertEqual(self.claim("FR-02")["stage"], "review required")
+        self.sync()
+        self.assertEqual(self.claim()["review"], "stale")
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {})
+        decision = next(iter(json.loads((self.meta / "provenance/preservation.json").read_text())))
+        development.shared_review(self.root, specmake.index,
+                                  dict(accept=json.loads(out.getvalue())["token"], revoke=decision))
+        self.assertEqual(self.claim("FR-02")["review"], "stale")
+
+    def test_shared_preservation_groups(self):
+        # Independently specify the consumers and validator-role transitions.
+        for count in (1, 10, 100):
+            claims, prior = {}, {}
+            for i in range(count):
+                key = f"FR-{i:03d}"
+                baseline = {"format:semantic-review": "1", "validator:bindings": "old",
+                            "validator:bindings:tool.py": "old-file", "contract:" + key: "rule"}
+                prior[key] = dict(manifest=baseline, inputs=development.review_digest(baseline),
+                                  reason="AC-10 validator:bindings")
+                candidate = {**baseline, "validator:bindings": "new",
+                             "validator:bindings:tool.py": "new-file"}
+                claims[key] = dict(manifest=candidate, token=development.review_digest(candidate),
+                                   cases=["AC-10"], tests=["validator:bindings"], fallback=[],
+                                   review="stale", evidence="passed", ready=True)
+            plan = development.preservation_plan(claims, prior, {})
+            self.assertEqual(len(plan["groups"]), 1)
+            group = next(iter(plan["groups"].values()))
+            self.assertEqual(set(group["consumers"]), set(claims))
+            decision = dict(version=1, plan="pinned", authority="fixture", reason="equivalent predicates",
+                            evidence="boundary comparison", **group)
+            saved = {development.review_digest(decision): decision}
+            if count > 1:
+                claims["FR-000"]["manifest"]["contract:FR-000"] = "changed rule"
+                claims["FR-001"]["manifest"]["test:assertions.py"] = "weakened"
+            retained = development.preservation_plan(claims, prior, saved)["consumers"]
+            self.assertEqual(sum(bool(c["support"]) for c in retained.values()), count if count == 1 else count - 2)
+            if count > 1:
+                self.assertEqual(set(retained["FR-000"]["residual"]), {"contract:FR-000"})
+                self.assertEqual(set(retained["FR-001"]["residual"]), {"test:assertions.py"})
+
+    def test_shared_implementation_bindings(self):
+        import subprocess
+
+        self.edge("f1", "implements", "FR-02")
+        self.sync()
+        for i in (1, 2):
+            key = f"FR-0{i}"
+            with patch("sys.stdout", new_callable=StringIO):
+                development.review(self.root, specmake.index, key, self.claim(key)["token"],
+                                   f"AC-0{i} test_{i}.Checks.test_ok observed boundary")
+        original = (self.meta / "provenance/reviews.json").read_bytes()
+        for args in (("init", "-q"), ("config", "user.name", "Fixture"),
+                     ("config", "user.email", "fixture@example.invalid"),
+                     ("add", "."), ("commit", "-qm", "Accepted fixture")):
+            subprocess.check_call(["git", *args], cwd=self.root)
+        baseline = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        old_file = self.root / "f1.py"
+        old_file.write_text(old_file.read_text() + "def extra(): pass\n")
+        self.data["nodes"]["extra"] = dict(kind="Function", regions=[dict(
+            path="f1.py", role="declaration", ordinal=0, suffix="\n", text="def extra(): pass")])
+        self.edge("extra", "implements", "FR-01")
+        self.sync()
+        binding = "binding:metadata/semantic.json#f1.py"
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {})
+        unsupported = json.loads(out.getvalue())
+        self.assertTrue(unsupported["consumers"]["FR-01"]["individual"])
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {"baseline": baseline})
+        plan = json.loads(out.getvalue())
+        self.assertEqual(plan["baseline"], baseline)
+        group, proposal = next((key, g) for key, g in plan["groups"].items()
+                               if set(g["entries"]) == {binding, "implementation:f1.py"})
+        self.assertEqual(set(proposal["consumers"]), {"FR-01", "FR-02"})
+        self.assertTrue(proposal["binding_before"][binding])
+        self.assertFalse(plan["consumers"]["FR-01"]["individual"])
+        development.shared_review(self.root, specmake.index,
+                                  dict(group=group, accept=plan["token"], baseline=baseline,
+                                       authority="fixture", reason="Existing f1 preserved",
+                                       evidence="independent fixture boundary comparison"))
+        self.assertEqual((self.meta / "provenance/reviews.json").read_bytes(), original)
+        self.assertEqual(self.claim()["review"], "retained")
+        self.assertEqual(self.claim("FR-02")["review"], "retained")
+        store = self.meta / "provenance/preservation.json"
+        accepted = store.read_bytes()
+        forged = next(iter(json.loads(accepted).values()))
+        forged["binding_before"][binding] = {}
+        store.write_text(json.dumps({development.review_digest(forged): forged}))
+        self.assertEqual(self.claim()["review"], "stale")
+        store.write_bytes(accepted)
+        # The recorded payload can be checked in a staged copy with no Git history.
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            copied = Path(tmp) / "project"
+            shutil.copytree(self.root, copied, ignore=shutil.ignore_patterns(".git", ".build"))
+            copied_claims = development.assess(copied, specmake.index(copied), {})["requirements"]
+            self.assertEqual(copied_claims["FR-01"]["review"], "retained")
+            self.assertEqual(copied_claims["FR-02"]["review"], "retained")
+        # An edited old edge cannot be treated as an additive binding transition.
+        self.data["edges"][0]["basis"]["case"] = "changed original edge"
+        self.sync()
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {"baseline": baseline})
+        changed = json.loads(out.getvalue())
+        self.assertTrue(changed["consumers"]["FR-01"]["individual"])
+        self.data["edges"][0]["basis"]["case"] = "fixture"
+        # Removing an old dependency must leave a residual even against the same baseline.
+        self.data["edges"] = [e for e in self.data["edges"] if e["id"] != "e4"]
+        self.sync()
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {"baseline": baseline})
+        removal = json.loads(out.getvalue())
+        self.assertTrue(removal["consumers"]["FR-02"]["individual"])
+        self.assertEqual(self.claim("FR-02")["review"], "stale")
+
+    def test_shared_validator_only_subject(self):
+        delta = {"validator:bindings": ["old", "new"],
+                 "validator:bindings:FR-12": ["old-rule", "new-rule"]}
+        claim = dict(fallback=[], tests=["validator:bindings"], subjects=["FR-12"])
+        self.assertEqual(development.preservation_groups(delta, claim), [delta])
+        changed_contract = {**delta, "contract:FR-12": ["old-rule", "new-rule"]}
+        self.assertEqual(development.preservation_groups(changed_contract, claim),
+                         [{"validator:bindings": ["old", "new"]}])
+        changed_oracle = {"validator:bindings": ["old", "new"],
+                          "validator:bindings:verify.hs": ["before", "after"]}
+        claim["test_paths"] = ["verify.hs"]
+        self.assertEqual(development.preservation_groups(changed_oracle, claim),
+                         [{"validator:bindings": ["old", "new"]}])
+        # A bindings-only decision discharges its role for overlapping consumers,
+        # leaving direct implementation and core validator transitions outstanding.
+        roles = {"FR-01": ["validator:bindings"], "FR-02": ["implementation:tool.py"],
+                 "FR-03": ["validator:bindings", "implementation:tool.py"],
+                 "FR-04": ["validator:bindings", "validator:core"]}
+        claims, reviews = {}, {}
+        for key, entries in roles.items():
+            previous = {"format:semantic-review": "1", **{entry: "before" for entry in entries}}
+            current = {"format:semantic-review": "1", **{entry: "after" for entry in entries}}
+            reviews[key] = dict(manifest=previous, inputs=development.review_digest(previous),
+                                reason="AC-10 validator:bindings")
+            claims[key] = dict(manifest=current, token=development.review_digest(current),
+                               cases=["AC-10"], tests=["validator:bindings", "validator:core"],
+                               fallback=[], review="stale", evidence="passed", ready=True)
+        plan = development.preservation_plan(claims, reviews, {})
+        proposal = next(g for g in plan["groups"].values() if set(g["entries"]) == {"validator:bindings"})
+        self.assertEqual(set(proposal["consumers"]), {"FR-01", "FR-03", "FR-04"})
+        decision = dict(version=1, plan="pinned", authority="fixture", reason="shared validator preserved",
+                        evidence="independent boundary cases", **proposal)
+        result = development.preservation_plan(claims, reviews,
+                                               {development.review_digest(decision): decision})["consumers"]
+        self.assertTrue(result["FR-01"]["support"])
+        self.assertEqual(set(result["FR-03"]["residual"]), {"implementation:tool.py"})
+        self.assertEqual(set(result["FR-04"]["residual"]), {"validator:core"})
+        self.assertFalse(result["FR-03"]["support"])
+        self.assertFalse(result["FR-04"]["support"])
+
+    def test_shared_review_write_race(self):
+        import concurrent.futures
+        import threading
+        from implementations.python import outputs
+
+        shared = self.root / "shared.py"
+        shared.write_text("# original\n")
+        self.sync()
+        for i in (1, 2):
+            key = f"FR-0{i}"
+            with patch("sys.stdout", new_callable=StringIO):
+                development.review(self.root, specmake.index, key, self.claim(key)["token"],
+                                   f"AC-0{i} test_{i}.Checks.test_ok fixture")
+        shared.write_text("# preserved\n")
+        self.sync()
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {})
+        plan = json.loads(out.getvalue())
+        group = next(iter(plan["groups"]))
+        args = dict(accept=plan["token"], group=group, authority="fixture",
+                    evidence="independent comparison", reason="first decision")
+        store = self.meta / "provenance/preservation.json"
+        snapshot_check = development.require_review_snapshot
+
+        def edit_before_write(*args):
+            shared.write_text("# concurrent source edit\n")
+            snapshot_check(*args)
+
+        with patch.object(development, "require_review_snapshot", side_effect=edit_before_write):
+            with self.assertRaisesRegex(ValueError, "inputs changed"):
+                development.shared_review(self.root, specmake.index, args)
+        self.assertFalse(store.exists())
+        shared.write_text("# preserved\n")
+        self.sync()
+        original_replace = outputs.replace
+        first_waiting = threading.Event()
+        release = threading.Event()
+        second_entered = threading.Event()
+        second_wrote = threading.Event()
+        count = 0
+        lock = threading.Lock()
+
+        def interleave(path, data):
+            nonlocal count
+            if path != store:
+                original_replace(path, data)
+                return
+            with lock:
+                count += 1
+                number = count
+            if number == 1:
+                first_waiting.set()
+                if not release.wait(10):
+                    raise RuntimeError("review fixture writer timed out")
+            else:
+                second_wrote.set()
+            original_replace(path, data)
+
+        def second_review():
+            second_entered.set()
+            return development.shared_review(self.root, specmake.index, {**args, "reason": "second decision"})
+
+        with patch.object(outputs, "replace", side_effect=interleave), concurrent.futures.ThreadPoolExecutor(2) as pool:
+            first = pool.submit(development.shared_review, self.root, specmake.index, args)
+            try:
+                self.assertTrue(first_waiting.wait(10))
+                second = pool.submit(second_review)
+                self.assertTrue(second_entered.wait(10))
+                self.assertFalse(second_wrote.wait(2), "second writer crossed the same precondition")
+            finally:
+                release.set()
+            self.assertEqual(first.result(timeout=10), 0)
+            with self.assertRaisesRegex(ValueError, "current plan"):
+                second.result(timeout=10)
+        decisions = json.loads(store.read_bytes())
+        self.assertEqual(len(decisions), 1)
+        self.assertEqual(next(iter(decisions.values()))["reason"], "first decision")
+
     def test_scoped_review(self):
         # Test ownership alone does not turn an unrelated check into a suite dependency.
         owners = {"f1.py": "Ledger", "f2.py": "Other", "tests/python/test_2.py": "Ledger"}

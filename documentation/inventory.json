@@ -93,7 +93,7 @@
       "FM-29",
       "FM-46"
     ],
-    "digest": "988554061f1d3692b0e45dfd4c5b40b539c9d2f681feddd8e187849ac635b9f5",
+    "digest": "3609ebd9a8203ad905e5dab1e6ededb31925688b000ffdedb8276327559da077",
     "id": "AC-10",
     "path": "tests/abstract/acceptance.md",
     "title": "Verification and safe adoption"
@@ -1742,7 +1742,7 @@
     "depends": [
       "FR-12"
     ],
-    "digest": "7261e13218979e02f230aea31e047033a1ce8b9b1273ef127aee46837e8d6260",
+    "digest": "3e973b770544aa166ea2f0760f155564bee8e6b345c5662bceae3ca5d66647a9",
     "id": "FM-29",
     "path": "specifications/formal/contract-review.md",
     "title": "Contract review inputs"
@@ -2025,7 +2025,7 @@
       "BR-01",
       "BR-03"
     ],
-    "digest": "7a6b2dbcad70c787292126d167ea420fdb4b0059c8383c347cf513713acd36a2",
+    "digest": "b724fd1d7b4823ca7a3d834e169b3399a0b6e80c31ab03a6ae387280ef4e804e",
     "id": "FR-12",
     "path": "specifications/functional/system.md",
     "title": "Verify changes across declared dependencies"
@@ -2994,7 +2994,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+    "digest": "c7ffafecef2a81f1c292d83dc5e96814ca5a58db8fd855140c36e1437131165a",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -3267,7 +3267,7 @@
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+    "digest": "beffa778a1715964ca097ff89a6bf09f465de27e0c0f9828fe6dfa2e3d3b2d09",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"
