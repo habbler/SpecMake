@@ -1622,6 +1622,55 @@ def _validate_witness_result(
     return True, ""
 
 
+def _validate_discovery_authority(
+    receipt: Mapping[str, Any] | None,
+    observation: Mapping[str, Any],
+    confirmation: Mapping[str, Any] | None,
+    inventory: Sequence[str],
+    test_digests: Mapping[str, Any],
+) -> tuple[bool, str]:
+    if receipt is None:
+        return True, ""
+    receipt_run: dict[str, Any] = receipt["run"] if isinstance(receipt.get("run"), dict) else {}
+    receipt_digests: dict[str, Any] = (
+        receipt_run["test_digests"] if isinstance(receipt_run.get("test_digests"), dict) else {}
+    )
+    for path, digest in receipt_digests.items():
+        if test_digests.get(path) != digest:
+            return False, "observation changed a test digest from the original receipt"
+    receipt_discovery: dict[str, Any] = (
+        receipt_run["discovery"] if isinstance(receipt_run.get("discovery"), dict) else {}
+    )
+    receipt_discovered = (
+        [str(t) for t in receipt_discovery.get("discovered", [])]
+        if receipt_discovery.get("complete") is True and isinstance(receipt_discovery.get("discovered"), list)
+        else None
+    )
+    if receipt_discovered is not None:
+        if not set(receipt_discovered) <= set(inventory):
+            return False, "replay inventory omits tests from the complete receipt discovery"
+    discovery = (
+        confirmation.get("discovery") if isinstance(confirmation, dict)
+        else observation.get("discovery")
+    )
+    has_extra = bool(
+        receipt_discovered is None
+        or set(inventory) - set(receipt_discovered)
+        or set(test_digests) - set(receipt_digests)
+    )
+    if has_extra:
+        if (not isinstance(discovery, dict) or discovery.get("complete") is not True
+                or not isinstance(discovery.get("inventory"), list)
+                or any(not isinstance(item, str) for item in discovery["inventory"])
+                or set(discovery["inventory"]) != set(inventory)):
+            return False, "widened replay lacks complete independent discovery authority"
+    elif isinstance(discovery, dict) and discovery.get("complete") is True:
+        if (not isinstance(discovery.get("inventory"), list)
+                or set(str(item) for item in discovery["inventory"]) != set(inventory)):
+            return False, "recorded discovery inventory disagrees with the replay"
+    return True, ""
+
+
 def _validate_binding(
     receipt: Mapping[str, Any] | None,
     mutant: Mapping[str, Any],
@@ -1679,13 +1728,18 @@ def _validate_binding(
         )
         if not receipt_digests:
             return False, "receipt lacks test digests"
-        if confirmation is None:
-            if test_digests != receipt_digests:
-                return False, "observation test digests do not match the receipt"
-        else:
-            for path, digest in receipt_digests.items():
-                if test_digests.get(path) != digest:
-                    return False, "confirmation does not preserve receipt test digests"
+    control_record = observation.get("control")
+    mutant_record = observation.get("mutant")
+    if isinstance(control_record, dict):
+        if control_record.get("source_digest") != source_digests.get("original"):
+            return False, "control execution source digest does not match the observation"
+        if control_record.get("test_digests") != test_digests:
+            return False, "control execution test digests do not match the observation"
+    if isinstance(mutant_record, dict):
+        if mutant_record.get("source_digest") != source_digests.get("mutant"):
+            return False, "mutant execution source digest does not match the observation"
+        if mutant_record.get("test_digests") != test_digests:
+            return False, "mutant execution test digests do not match the observation"
     if confirmation is not None:
         confirmation_digests = confirmation.get("test_digests")
         if not isinstance(confirmation_digests, dict) or confirmation_digests != test_digests:
@@ -1763,10 +1817,14 @@ def _validate_confirmation(
         return "unverified", "replay test digests are missing or inconsistent"
     if (observation.get("control") != control or observation.get("mutant") != mutant_record):
         return "unverified", "final replay execution records were not preserved"
+    if (observation.get("selected_tests") != confirmation.get("selected_tests")
+            or observation.get("executed_tests") != confirmation.get("executed_tests")):
+        return "unverified", "final replay selected or executed IDs were not preserved"
+    for test_id in inventory:
+        if control["results"][test_id].get("status") != "passed":
+            return "unverified", f"control did not pass {test_id} in the replay"
     if outcome == "survived":
         for test_id in inventory:
-            if control["results"][test_id].get("status") != "passed":
-                return "unverified", f"control did not pass {test_id} in the replay"
             if mutant_record["results"][test_id].get("status") != "passed":
                 return "unverified", f"mutant did not pass {test_id} in the replay"
     else:
@@ -1776,6 +1834,14 @@ def _validate_confirmation(
             return "unverified", reason
         if observation.get("witness") != witness:
             return "unverified", "confirmation witness was not preserved"
+    test_digests = observation.get("test_digests")
+    if not isinstance(test_digests, dict):
+        return "unverified", "missing test digests"
+    valid, reason = _validate_discovery_authority(
+        receipt, observation, confirmation, inventory, test_digests
+    )
+    if not valid:
+        return "unverified", reason
     valid, reason = _validate_binding(receipt, mutant, observation, root, confirmation)
     if not valid:
         return "unverified", reason
@@ -1809,7 +1875,18 @@ def _validate_kill(
         valid, reason = _validate_record(record, inventory, label)
         if not valid:
             return False, reason
+    for test_id, result in control["results"].items():
+        if result.get("status") != "passed":
+            return False, f"control was not clean: {test_id} did not pass"
     valid, reason = _validate_witness_result(observation.get("witness"), control, mutant_record, inventory)
+    if not valid:
+        return False, reason
+    test_digests = observation.get("test_digests")
+    if not isinstance(test_digests, dict):
+        return False, "missing test digests"
+    valid, reason = _validate_discovery_authority(
+        receipt, observation, None, inventory, test_digests
+    )
     if not valid:
         return False, reason
     valid, reason = _validate_binding(receipt, mutant, observation, root)
@@ -1886,6 +1963,17 @@ def classify_mutation(
                 "confirmation_pending": False, "unverified": True,
                 "witness": observation.get("witness"),
                 "reason": str(observation.get("reason") or "mutation evidence could not be verified")}
+    if raw == "invalid" or observation.get("valid") is False:
+        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                "outcome": "invalid", "runnable": False, "confirmed": True,
+                "confirmation_pending": False, "unverified": False,
+                "witness": observation.get("witness"), "reason": observation.get("reason", "invalid mutant")}
+    if raw in ("unknown", "inconclusive", "error", "timeout"):
+        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                "outcome": "unknown", "runnable": True, "confirmed": False,
+                "confirmation_pending": False,
+                "unverified": False, "witness": observation.get("witness"),
+                "reason": observation.get("reason", "inconclusive run")}
     if observation.get("confirmation_pending") is True:
         apparent = observation.get("apparent_outcome", raw)
         result = {"id": mutant.get("id"), "subject": mutant.get("subject"),
@@ -1896,17 +1984,6 @@ def classify_mutation(
         if apparent == "uncovered":
             result["obligation"] = "uncovered"
         return result
-    if raw == "invalid" or observation.get("valid") is False:
-        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                "outcome": "invalid", "runnable": False, "confirmed": True,
-                "confirmation_pending": False, "unverified": False,
-                "witness": observation.get("witness"), "reason": observation.get("reason", "invalid mutant")}
-    if raw in ("unknown", "inconclusive", "error", "timeout"):
-        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                "outcome": "unknown", "runnable": True, "confirmed": False,
-                "confirmation_pending": bool(observation.get("confirmation_pending")),
-                "unverified": False, "witness": observation.get("witness"),
-                "reason": observation.get("reason", "inconclusive run")}
     if raw == "uncovered":
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "uncovered", "runnable": True,
@@ -2345,9 +2422,24 @@ def run_mutant(
     return result
 
 
+def _receipt_summary(receipt: Mapping[str, Any]) -> dict[str, Any]:
+    run: dict[str, Any] = receipt["run"] if isinstance(receipt.get("run"), dict) else {}
+    source: dict[str, Any] = receipt["source"] if isinstance(receipt.get("source"), dict) else {}
+    return {
+        "revision": source.get("revision"),
+        "source_digest": source.get("digest"),
+        "tests": list(run.get("tests", [])) if isinstance(run.get("tests"), list) else [],
+        "test_digests": dict(run.get("test_digests", {}))
+        if isinstance(run.get("test_digests"), dict) else {},
+        "discovery": dict(run.get("discovery", {}))
+        if isinstance(run.get("discovery"), dict) else {},
+    }
+
+
 def _confirmation_from_execution(
     execution: Mapping[str, Any],
     inventory: Sequence[str],
+    discovery: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     control: dict[str, Any] = (
         execution["control"] if isinstance(execution.get("control"), dict) else {}
@@ -2383,6 +2475,7 @@ def _confirmation_from_execution(
         "test_digests": dict(control.get("test_digests", {})) if isinstance(control.get("test_digests"), dict) else {},
         "control": control,
         "mutant": mutant,
+        "discovery": dict(discovery) if isinstance(discovery, dict) else {},
         "witness": execution.get("witness"),
         "reason": execution.get("reason"),
     }
@@ -2405,6 +2498,7 @@ def run_mutation_campaign(
     root = root.resolve()
     results: list[dict[str, Any]] = []
     observations: dict[str, dict[str, Any]] = {}
+    original_receipt = _receipt_summary(receipt)
     if __package__:
         from . import python_coverage
     else:
@@ -2415,6 +2509,14 @@ def run_mutation_campaign(
         if full:
             discovered = python_coverage.discover(root)
             tests = [str(t) for t in discovered.get("tests", [])] if not discovered.get("error") else []
+            discovery = {
+                "complete": bool(not discovered.get("error") and tests),
+                "inventory": list(tests),
+                "widen": bool(set(tests) != set(original_receipt.get("tests", []))),
+                "configured": discovered.get("configured"),
+                "used": discovered.get("used"),
+                "error": discovered.get("error"),
+            }
             if discovered.get("error") or not tests:
                 execution = {
                     "id": mutant_id, "subject": mutant.get("subject"),
@@ -2424,9 +2526,11 @@ def run_mutation_campaign(
                     "outcome": "uncovered", "apparent_outcome": "uncovered",
                     "reason": str(discovered.get("error") or "complete discovery returned no tests"),
                     "valid": True, "confirmation_pending": True, "confirmed": False,
+                    "discovery": discovery, "original_receipt": original_receipt,
                     "confirmation": {
                         "completed": False, "inventory": tests, "executed_tests": [],
                         "outcome": None, "status": "pending",
+                        "discovery": discovery,
                         "reason": str(discovered.get("error") or "empty replay inventory"),
                     },
                 }
@@ -2435,18 +2539,34 @@ def run_mutation_campaign(
                     root, mutant, tests=tests, source_patterns=source_patterns,
                     pattern=pattern, test_dir=test_dir, backend=backend,
                 )
-                confirmation = _confirmation_from_execution(execution, tests)
-                execution["confirmation"] = confirmation
-                execution["confirmation_pending"] = not bool(confirmation["completed"])
-                execution["confirmed"] = bool(confirmation["completed"] and execution.get("outcome") in ("killed", "survived"))
-                if not confirmation["completed"]:
-                    execution["apparent_outcome"] = execution.get("outcome")
+                execution["discovery"] = discovery
+                execution["original_receipt"] = original_receipt
+                outcome = execution.get("outcome")
+                if outcome in ("survived", "uncovered"):
+                    confirmation = _confirmation_from_execution(execution, tests, discovery)
+                    execution["confirmation"] = confirmation
+                    execution["confirmation_pending"] = not bool(confirmation["completed"])
                     execution["confirmed"] = False
-                    if execution.get("outcome") in ("survived", "uncovered"):
+                    if not confirmation["completed"]:
+                        execution["apparent_outcome"] = outcome
                         execution["reason"] = "full replay was incomplete; confirmation pending"
+                elif outcome == "killed":
+                    confirmation = _confirmation_from_execution(execution, tests, discovery)
+                    execution["confirmation"] = confirmation
+                    execution["confirmation_pending"] = False
+                    execution["confirmed"] = bool(confirmation["completed"])
+                else:
+                    execution["confirmation"] = None
+                    execution["confirmation_pending"] = False
+                    execution["confirmed"] = False
         else:
             plan = prioritize_tests(receipt, mutant, root=root, allow_discovery=True)
             if plan.get("confirmation_pending"):
+                discovery = {
+                    "complete": False, "inventory": list(plan.get("tests", [])),
+                    "widen": bool(plan.get("widen")),
+                    "error": plan.get("discovery_error"),
+                }
                 execution = {
                     "id": mutant_id, "subject": mutant.get("subject"),
                     "family": mutant.get("family"), "path": mutant.get("path"),
@@ -2455,7 +2575,9 @@ def run_mutation_campaign(
                     "outcome": "unknown",
                     "reason": "complete discovery unavailable; confirmation pending",
                     "valid": True, "confirmation_pending": True, "confirmed": False,
+                    "discovery": discovery, "original_receipt": original_receipt,
                     "confirmation": {"completed": False, "status": "pending",
+                                     "discovery": discovery,
                                      "reason": str(plan.get("discovery_error") or "discovery unavailable")},
                     "plan": plan,
                 }
@@ -2465,6 +2587,16 @@ def run_mutation_campaign(
                     root, mutant, tests=tests, source_patterns=source_patterns,
                     pattern=pattern, test_dir=test_dir, backend=backend,
                 )
+                discovery = {
+                    "complete": bool(plan.get("discovery_available") and plan.get("full_suite")),
+                    "inventory": list(plan.get("full_suite", [])),
+                    "widen": bool(plan.get("widen")),
+                    "observed_tests": list(plan.get("observed_tests", [])),
+                    "new_tests": list(plan.get("new_tests", [])),
+                    "omitted_tests": list(plan.get("omitted_tests", [])),
+                }
+                execution["discovery"] = discovery
+                execution["original_receipt"] = original_receipt
                 execution["plan"] = plan
                 execution["confirmation_pending"] = False
                 execution["confirmed"] = execution.get("outcome") == "killed"
@@ -2481,6 +2613,13 @@ def run_mutation_campaign(
                 and not execution.get("confirmation_pending")):
             discovered = python_coverage.discover(root)
             inventory = [str(t) for t in discovered.get("tests", [])] if not discovered.get("error") else []
+            confirmation_discovery = {
+                "complete": bool(not discovered.get("error") and inventory),
+                "inventory": list(inventory),
+                "configured": discovered.get("configured"),
+                "used": discovered.get("used"),
+                "error": discovered.get("error"),
+            }
             if discovered.get("error") or not inventory:
                 execution["apparent_outcome"] = initial_outcome
                 execution["confirmation_pending"] = True
@@ -2488,6 +2627,7 @@ def run_mutation_campaign(
                 execution["confirmation"] = {
                     "completed": False, "inventory": inventory, "executed_tests": [],
                     "outcome": None, "status": "pending",
+                    "discovery": confirmation_discovery,
                     "reason": str(discovered.get("error") or "complete discovery returned no tests"),
                 }
                 execution["reason"] = (
@@ -2500,18 +2640,24 @@ def run_mutation_campaign(
                     test_dir=test_dir, backend=backend,
                 )
                 initial_digests = execution.get("source_digests", {})
+                initial_control: dict[str, Any] = (
+                    execution["control"] if isinstance(execution.get("control"), dict) else {}
+                )
                 execution["initial"] = {
                     "outcome": initial_outcome,
                     "selected_tests": execution.get("selected_tests", []),
                     "executed_tests": execution.get("executed_tests", []),
                     "witness": execution.get("witness"),
                     "source_digests": initial_digests,
-                    "test_digests": (execution.get("control") or {}).get("test_digests", {})
-                    if isinstance(execution.get("control"), dict) else {},
+                    "test_digests": initial_control.get("test_digests", {}),
                     "control": execution.get("control"),
                     "mutant": execution.get("mutant"),
+                    "discovery": execution.get("discovery"),
+                    "original_receipt": execution.get("original_receipt"),
                 }
-                confirmation = _confirmation_from_execution(confirmation_result, inventory)
+                confirmation = _confirmation_from_execution(
+                    confirmation_result, inventory, confirmation_discovery
+                )
                 execution["confirmation"] = confirmation
                 execution["confirmation_selected_tests"] = confirmation_result.get("selected_tests", [])
                 execution["confirmation_executed_tests"] = confirmation_result.get("executed_tests", [])
@@ -2529,6 +2675,7 @@ def run_mutation_campaign(
                     execution["executed_tests"] = confirmation_result.get("executed_tests", [])
                     execution["started_tests"] = confirmation_result.get("started_tests", [])
                     execution["completed_tests"] = confirmation_result.get("completed_tests", [])
+                    execution["discovery"] = confirmation_discovery
                     execution["confirmation_pending"] = False
                     execution["confirmed"] = execution.get("outcome") in ("killed", "survived")
                 else:
@@ -2557,6 +2704,8 @@ def run_mutation_campaign(
             "confirmation_pending": bool(execution.get("confirmation_pending")),
             "confirmed": bool(execution.get("confirmed")),
             "confirmation": execution.get("confirmation"),
+            "discovery": execution.get("discovery"),
+            "original_receipt": execution.get("original_receipt"),
             "source_digests": execution.get("source_digests"),
             "test_digests": control.get("test_digests"),
             "control": execution.get("control"),

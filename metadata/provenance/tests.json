@@ -1,5 +1,5 @@
 {
-  "inputs": "b601a1f076a830fa9b02705618ce05bc65eb7a89aaf3f47f3b3331290a261f98",
+  "inputs": "74502631c6c5738e84a331a270dc360b18a71b355b4565d3908ff96d95445c60",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -119,6 +119,9 @@
     "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family",
     "test_execution_coverage.ReviewFixes.test_pinned_snapshot_compare_and_stale_policy",
     "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening",
+    "test_execution_coverage.RoundFour.test_final_records_independent_evidence_and_contradictions",
+    "test_execution_coverage.RoundFour.test_invalid_and_inconclusive_not_pending",
+    "test_execution_coverage.RoundFour.test_widened_immediate_kill_report_and_cli",
     "test_execution_coverage.RoundThree.test_confirmation_inventory_and_fresh_widening_kill",
     "test_execution_coverage.RoundThree.test_kill_evidence_requires_recorded_results_and_binding",
     "test_execution_coverage.RoundThree.test_public_subtest_redaction",
