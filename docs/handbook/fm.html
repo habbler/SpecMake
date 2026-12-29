@@ -385,6 +385,41 @@ detected_any(m) = exists c with detected(c,m)</pre>
 <div class="links">Depends on <a href="#FM-15">FM-15</a> <a href="#FM-29">FM-29</a> <a href="fr.html#FR-12">FR-12</a> <a href="fr.html#FR-26">FR-26</a> <a href="fr.html#FR-31">FR-31</a></div>
 <div class="links">Used by <a href="ac.html#AC-10">AC-10</a> <a href="ac.html#AC-32">AC-32</a> <a href="adr.html#ADR-46">ADR-46</a></div>
 </article>
+<article id="FM-48"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/execution-coverage.md">Source ↗</a><a class="id" href="#FM-48">FM-48</a><h3>Portable execution receipt</h3>
+<p>A receipt v1 binds target T, stable subject S, source revision R, source digest D, tool and adapter provenance, configuration, environment E, run scope Q, measurable universe U and per-test observations O. Every source span identifies a path and bounded interval with a digest; every observation references a subject in U. Universe status is complete, partial or unavailable; excluded and unavailable members remain explicit so zero hits never conflate with unmeasured data. Validation is offline and deterministic. A receipt is stale when a recorded source file digest or pinned source revision differs from the current snapshot. Core decisions consume only normalized fields; adapter-specific data stays in an adapter namespace.</p>
+<div class="links">Depends on <a href="fr.html#FR-58">FR-58</a></div>
+<div class="links">Used by <a href="ac.html#AC-59">AC-59</a></div>
+</article>
+<article id="FM-49"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/execution-coverage.md">Source ↗</a><a class="id" href="#FM-49">FM-49</a><h3>Python collection semantics</h3>
+<p>For Python unittest, a test observation records statement lines executed, function entries reached and branch outcomes whose destinations were reached. Importing a function definition records the definition statement in the importing phase, never a function entry or body hit. An <code>if</code> or conditional expression has true and false outcomes; loops have enter and exit outcomes. A branch outcome is observed only from an executed condition to its destination, and adapter branch semantics are declared in tool provenance. Subprocess or dynamically loaded execution outside the traced interpreter is disclosed as unmeasured unless a supported backend measures it. Ordinary indexing, reporting and validation never import or execute the collector.</p>
+<div class="links">Depends on <a href="fr.html#FR-59">FR-59</a></div>
+<div class="links">Used by <a href="ac.html#AC-60">AC-60</a></div>
+</article>
+<article id="FM-50"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/execution-coverage.md">Source ↗</a><a class="id" href="#FM-50">FM-50</a><h3>Per-test attribution and combination</h3>
+<p>Attribution maps each test ID to its function, statement and branch-outcome subjects and reverses the map from each subject to tests. Activity during setup, teardown or outside an active test is recorded separately as shared or unattributed rather than attributed to a test body. Combining observations preserves the individual test-to-outcome mapping; two tests reaching opposite outcomes remain distinguishable. Focused runs retain focused scope and never silently merge into a full-suite receipt; compatible combination requires an explicit operation and preserves each run&#x27;s scope provenance.</p>
+<div class="links">Depends on <a href="fr.html#FR-60">FR-60</a></div>
+<div class="links">Used by <a href="ac.html#AC-61">AC-61</a></div>
+</article>
+<article id="FM-51"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/execution-coverage.md">Source ↗</a><a class="id" href="#FM-51">FM-51</a><h3>Reconciliation with declared links</h3>
+<p>Reconciliation compares accepted <code>implements</code> and <code>verifies</code> links with observed <code>executes</code> and <code>exercises</code> relations. For each declared implementation path it reports exercised, shared-only, unexercised or unknown with witnesses and tests. For each declared verification it distinguishes exercised, incidental, no-execution or unknown. Undeclared observed execution is reported as an observation and never creates an accepted verification or implementation link. Uncovered functions, statements and branch outcomes are established only when the receipt is current, complete, full-suite and the universe is complete; otherwise absence is unknown. Partial runs and stale mappings cannot establish global absence.</p>
+<div class="links">Depends on <a href="fr.html#FR-61">FR-61</a></div>
+<div class="links">Used by <a href="ac.html#AC-62">AC-62</a></div>
+</article>
+<article id="FM-52"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/execution-coverage.md">Source ↗</a><a class="id" href="#FM-52">FM-52</a><h3>Incremental comparison and admission</h3>
+<p>Compare pinned baseline and candidate receipts using their universes and observations. Report lost coverage, newly uncovered branches, newly added uncovered branches, gained coverage, pre-existing gaps and conservative moved-code differences separately. Coverage ratios never erase a lost branch when the aggregate improves. The default mode is reporting. Reviewed project policy version 1 may declare exclusions, rules for changed code or missing and stale evidence, and optional thresholds; no universal 100% threshold exists. The same deterministic admission predicate evaluates findings and waivers locally and in CI.</p>
+<div class="links">Depends on <a href="fr.html#FR-62">FR-62</a></div>
+<div class="links">Used by <a href="ac.html#AC-63">AC-63</a></div>
+</article>
+<article id="FM-53"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/execution-coverage.md">Source ↗</a><a class="id" href="#FM-53">FM-53</a><h3>Mutation selection and detection</h3>
+<p>Required fault families are derived from changed semantic subjects and reviewed project policy independently of observed hits. For each mutant, per-test evidence selects tests that exercised the mutant&#x27;s subject; stale, partial, focused or unmapped evidence widens execution, and an apparent survivor is confirmed by a wider replay before classification. Uncovered runnable mutants remain in the survivor denominator. Classifications distinguish killed, survived, uncovered, equivalent with reviewed rationale, invalid, unknown and ungenerated obligations. Observed relations record mutant → <code>mutates</code> → subject and a distinguishing test → <code>detects</code> → mutant with its witness. Optimized selection must agree with full replay on reference fixtures; non-executable requirement, ontology, traceability and artifact checks remain independent.</p>
+<div class="links">Depends on <a href="fr.html#FR-63">FR-63</a></div>
+<div class="links">Used by <a href="ac.html#AC-64">AC-64</a></div>
+</article>
+<article id="FM-54"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/formal/execution-coverage.md">Source ↗</a><a class="id" href="#FM-54">FM-54</a><h3>Integrated execution reporting</h3>
+<p>Reports keep declared links, observed execution and mutation obligations and detection in separate views. Counts include raw numerators, denominators, exclusions, unknowns and provenance. Drill-down is available by requirement, target, function, branch, test and fault family; baseline comparison supplies trends. Public views preserve AC-27 disclosure limits and never publish code excerpts, private diagnostics or unreviewed sensitive context.</p>
+<div class="links">Depends on <a href="fr.html#FR-64">FR-64</a></div>
+<div class="links">Used by <a href="ac.html#AC-65">AC-65</a></div>
+</article>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="fr.html">← Functional requirements</a><a href="arch.html">Architecture →</a></nav>
 </div>

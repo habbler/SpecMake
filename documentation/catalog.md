@@ -61,6 +61,13 @@ Generated from identified sections. Edit the sources.
 | AC-55 | [Retain a distinguishing counterexample](../tests/abstract/typed-synthesis.md) | FM-40 |
 | AC-56 | [Compare source and target observations](../tests/abstract/typed-synthesis.md) | FM-41 |
 | AC-57 | [Regenerate only what needs repair](../tests/abstract/typed-synthesis.md) | FM-42 |
+| AC-59 | [Validate portable receipts](../tests/abstract/execution-coverage.md) | FM-48 |
+| AC-60 | [Measure Python execution per test](../tests/abstract/execution-coverage.md) | FM-49 |
+| AC-61 | [Attribute and reverse-query observations](../tests/abstract/execution-coverage.md) | FM-50 |
+| AC-62 | [Reconcile links and uncertainty](../tests/abstract/execution-coverage.md) | FM-51 |
+| AC-63 | [Compare baseline and candidate conservatively](../tests/abstract/execution-coverage.md) | FM-52 |
+| AC-64 | [Prioritize mutation tests and confirm survivors](../tests/abstract/execution-coverage.md) | FM-53 |
+| AC-65 | [Report declared, observed and mutation views](../tests/abstract/execution-coverage.md) | FM-54 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -108,6 +115,9 @@ Generated from identified sections. Edit the sources.
 | ADR-45 | [Separate canonical syntax, target runtime policy and owned review assets](../architecture/decisions/revalidation.md) | AC-10, AC-19, AC-21, AC-37, FM-29, FM-43, FM-44, FR-12, FR-21, FR-23, FR-36 |
 | ADR-46 | [First-party multi-language and custom-format adoption with comment-preserving region digests](../architecture/decisions/authority.md) | AC-01, AC-07, AC-10, AC-12, AC-32, AC-37, FM-45, FM-46, FR-01, FR-09, FR-12, FR-14, FR-31, FR-35, FR-36 |
 | ADR-47 | [Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role](../architecture/decisions/revalidation.md) | AC-10, FM-29, FR-12 |
+| ADR-48 | [Portable per-test execution evidence with adapter semantics](../architecture/decisions/execution-coverage.md) |  |
+| ADR-49 | [Separate per-test attribution, reconciliation and conservative incremental admission](../architecture/decisions/execution-coverage.md) |  |
+| ADR-50 | [Derive mutation obligations independently and prioritize tests from evidence](../architecture/decisions/execution-coverage.md) |  |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -185,6 +195,13 @@ Generated from identified sections. Edit the sources.
 | FM-44 | [Target runtime compatibility and provenance](../specifications/formal/validity.md) | FM-01, FM-09, FR-23 |
 | FM-45 | [Multi-language source discovery, binary whole-file indexing and comment-preserving region witnesses](../specifications/formal/identity.md) | FM-06, FM-19, FR-01, FR-02, FR-09, FR-14, FR-35 |
 | FM-46 | [Language-agnostic semantic test inventory and validator-backed evidence](../specifications/formal/relevance.md) | FM-15, FM-29, FR-12, FR-26, FR-31 |
+| FM-48 | [Portable execution receipt](../specifications/formal/execution-coverage.md) | FR-58 |
+| FM-49 | [Python collection semantics](../specifications/formal/execution-coverage.md) | FR-59 |
+| FM-50 | [Per-test attribution and combination](../specifications/formal/execution-coverage.md) | FR-60 |
+| FM-51 | [Reconciliation with declared links](../specifications/formal/execution-coverage.md) | FR-61 |
+| FM-52 | [Incremental comparison and admission](../specifications/formal/execution-coverage.md) | FR-62 |
+| FM-53 | [Mutation selection and detection](../specifications/formal/execution-coverage.md) | FR-63 |
+| FM-54 | [Integrated execution reporting](../specifications/formal/execution-coverage.md) | FR-64 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -241,6 +258,13 @@ Generated from identified sections. Edit the sources.
 | FR-54 | [Counterexample-guided implementation generation](../specifications/functional/typed-synthesis.md) | BR-08, FR-04, FR-06, FR-24, FR-53 |
 | FR-55 | [Target-language generation and semantic preservation](../specifications/functional/typed-synthesis.md) | BR-08, FR-05, FR-06, FR-50, FR-51, FR-52 |
 | FR-56 | [Incremental regeneration preserving existing valid implementations](../specifications/functional/typed-synthesis.md) | BR-08, FR-03, FR-04, FR-23, FR-24, FR-54, FR-55 |
+| FR-58 | [Portable execution evidence](../specifications/functional/execution-coverage.md) | BR-03, FR-06, FR-12, NFR-01 |
+| FR-59 | [Python adapter](../specifications/functional/execution-coverage.md) | FR-27, FR-58, NFR-05 |
+| FR-60 | [Per-test attribution](../specifications/functional/execution-coverage.md) | FR-26, FR-58, FR-59 |
+| FR-61 | [Reconciliation and ontology](../specifications/functional/execution-coverage.md) | FR-12, FR-26, FR-58, FR-60 |
+| FR-62 | [Incremental checks and admission](../specifications/functional/execution-coverage.md) | FR-12, FR-58, FR-61 |
+| FR-63 | [Mutation integration with #32 and #34](../specifications/functional/execution-coverage.md) | FR-27, FR-58, FR-60, FR-62 |
+| FR-64 | [Integrated reporting](../specifications/functional/execution-coverage.md) | FR-11, FR-58, FR-61, FR-62, FR-63, NFR-06 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -304,7 +328,7 @@ Generated from identified sections. Edit the sources.
 | SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | ARCH-11, ARCH-12, ARCH-13, FM-01, FM-02, FM-03, FM-17, FR-41, FR-45, RULE-03 |
 | SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FM-17, FR-03, FR-19, FR-30, FR-39, FR-45, RULE-03 |
 | SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, FR-43, FR-45, RULE-03 |
-| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, RULE-03 |
+| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, FR-58, FR-59, FR-60, FR-61, FR-62, FR-63, FR-64, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FM-17, FR-06, RULE-01, RULE-03 |
 | SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, RULE-01, RULE-03 |
 | SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-08, FR-13, FR-45, RULE-03, RULE-04, RULE-05 |

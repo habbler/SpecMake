@@ -1,0 +1,12 @@
+[project]
+name = "CoverageFixture"
+schema = 1
+workspace = "specmake-data"
+
+[sources]
+sections = ["specmake-data/specifications/**/*.md"]
+
+[coverage]
+source = ["src/**/*.py"]
+tests = "tests"
+pattern = "test*.py"

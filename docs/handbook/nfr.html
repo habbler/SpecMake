@@ -90,7 +90,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <article id="NFR-01"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-01">NFR-01</a><h3>Reproducibility</h3>
 <p>Proposed. Under fixed inputs, versions and environment, demand zero differences in normalized graph, observations, obligations and plan between cold and warm runs after every edit in EX-04. Ignore cache internals only. Exercise AC-18.</p>
 <div class="links">Depends on <a href="fr.html#FR-07">FR-07</a> <a href="uc.html#UC-10">UC-10</a></div>
-<div class="links">Used by <a href="adr.html#ADR-06">ADR-06</a> <a href="adr.html#ADR-23">ADR-23</a> <a href="fr.html#FR-27">FR-27</a> <a href="inv.html#INV-01">INV-01</a></div>
+<div class="links">Used by <a href="adr.html#ADR-06">ADR-06</a> <a href="adr.html#ADR-23">ADR-23</a> <a href="fr.html#FR-27">FR-27</a> <a href="fr.html#FR-58">FR-58</a> <a href="inv.html#INV-01">INV-01</a></div>
 </article>
 <article id="NFR-02"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-02">NFR-02</a><h3>Non-invasive adoption</h3>
 <p>Proposed. During indexing, querying and planning, require zero changes to tracked inputs and no execution of project code. Rebuild offline with only the declared dependencies. Verify by tree comparison and a sentinel import. Exercise AC-19.</p>
@@ -110,12 +110,12 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <article id="NFR-05"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-05">NFR-05</a><h3>Portability and extension</h3>
 <p>Proposed. A project can disable one optional provider and still inspect accepted facts. A new vocabulary extension must not require edits to core source. Test with two profiles and a missing provider. Exercise AC-13.</p>
 <div class="links">Depends on <a href="adr.html#ADR-02">ADR-02</a> <a href="uc.html#UC-13">UC-13</a></div>
-<div class="links">Used by <a href="ac.html#AC-13">AC-13</a> <a href="adr.html#ADR-07">ADR-07</a> <a href="fr.html#FR-27">FR-27</a></div>
+<div class="links">Used by <a href="ac.html#AC-13">AC-13</a> <a href="adr.html#ADR-07">ADR-07</a> <a href="fr.html#FR-27">FR-27</a> <a href="fr.html#FR-59">FR-59</a></div>
 </article>
 <article id="NFR-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/nonfunctional/quality.md">Source ↗</a><a class="id" href="#NFR-06">NFR-06</a><h3>Safe publication</h3>
 <p>Proposed. Public projections include only explicitly publishable fields. Escape untrusted text. Search, navigation and serialized data must expose zero occurrences of a private sentinel. Every visible internal link resolves offline. Exercise AC-20.</p>
 <div class="links">Depends on <a href="fr.html#FR-13">FR-13</a> <a href="uc.html#UC-05">UC-05</a></div>
-<div class="links">Used by <a href="ac.html#AC-20">AC-20</a></div>
+<div class="links">Used by <a href="ac.html#AC-20">AC-20</a> <a href="fr.html#FR-64">FR-64</a></div>
 </article>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="uc.html">← Use cases</a><a href="ont.html">Vocabulary →</a></nav>

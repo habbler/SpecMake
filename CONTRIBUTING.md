@@ -27,6 +27,16 @@ The check runs before a local commit. It uses the staged engine and evidence, so
 
 [FR-28](specifications/functional/commit-check.md) and [FM-12](specifications/formal/commit-check.md) apply to Python engine sources. Link function declarations with accepted Python implements edges and tests with verifies edges. Map each requirement to an AC that depends on its governing FM, which depends on that FR. New FRs need an obligation. For a deletion or a module-only syntax change without changed functions, map the relative file path to its governing FR in metadata/module-requirements.json. Review mixed module and function edits manually too. Reuse an existing contract for a repair when it covers the behavior. A structural match cannot establish that the chosen rule is the right one.
 
+## Check runtime execution evidence
+
+For changes touching coverage evidence, run the focused adapter checks without making collection part of ordinary reporting:
+
+```sh
+python3 -m unittest tests.python.test_execution_coverage -v
+```
+
+Collect receipts only explicitly in a trusted checkout. Install `requirements-coverage.txt` when exercising the optional coverage.py backend; the stdlib tracer remains the portable fallback. Never treat focused runs or partial universes as global absence, and keep declared links, observed execution and mutation results separate.
+
 ## Check Python types
 
 Use Python 3.12 in a development environment at the repository root.
