@@ -41,6 +41,7 @@ def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None,
             "kind",
             "subjects",
             "inputs",
+            "oracles",
             "runtime",
             "timeout",
             "version",
@@ -71,6 +72,11 @@ def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None,
             isinstance(a, list) and all(isinstance(x, str) for x in a) for a in (subjects, patterns)
         ) or not (subjects or patterns):
             raise ValueError(f"declare subjects or inputs for {name}")
+        oracle_patterns = spec.get("oracles", [])
+        if not isinstance(oracle_patterns, list) or not all(
+            isinstance(x, str) and x for x in oracle_patterns
+        ):
+            raise ValueError(f"invalid oracles for {name}")
         scope = project.closure(rows, subjects)
         files = {}
         unmatched = []
@@ -84,10 +90,23 @@ def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None,
                     files[rel] = outputs.sha(project.local(root, rel).read_bytes())
             if not matched:
                 unmatched.append(pattern)
+        oracle_files: set[str] = set()
+        for pattern in oracle_patterns:
+            matched = False
+            project.local(root, pattern)
+            for file in sorted(root.glob(pattern)):
+                if file.is_file():
+                    matched = True
+                    rel = file.relative_to(root).as_posix()
+                    files[rel] = outputs.sha(project.local(root, rel).read_bytes())
+                    oracle_files.add(rel)
+            if not matched:
+                unmatched.append(pattern)
         if policy_bytes is not None:
             files[policy.relative_to(root).as_posix()] = outputs.sha(policy_bytes)
         if differential:
             policy_data, protected = comparison.load(root, spec, files)
+            protected = sorted(set(protected).union(oracle_files))
         fingerprint = outputs.sha(encode([spec, scope, files]))
         static_spec = {k: v for k, v in spec.items() if k != "runtime"}
         static_fingerprint = outputs.sha(encode([static_spec, scope, files]))
@@ -116,6 +135,8 @@ def inspect(root: t.Path, rows: t.Rows) -> tuple[t.Checks, t.Path, bytes | None,
             checks[name]["comparison"] = policy_data
             checks[name]["protected"] = protected
             checks[name]["observed"] = sorted(files)
+        elif oracle_files:
+            checks[name]["protected"] = sorted(oracle_files)
     if any(revalidation.FIELDS.intersection(c["spec"]) for c in checks.values()):
         checks = revalidation.bind(root, rows, checks, saved)
     return checks, path, original, saved

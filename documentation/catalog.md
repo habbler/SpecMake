@@ -107,6 +107,7 @@ Generated from identified sections. Edit the sources.
 | ADR-44 | [Keep operational instructions with their owners](../architecture/agent-guidance.md) | AC-46, AC-47, AC-48 |
 | ADR-45 | [Separate canonical syntax, target runtime policy and owned review assets](../architecture/decisions/revalidation.md) | AC-10, AC-19, AC-21, AC-37, FM-29, FM-43, FM-44, FR-12, FR-21, FR-23, FR-36 |
 | ADR-46 | [First-party multi-language and custom-format adoption with comment-preserving region digests](../architecture/decisions/authority.md) | AC-01, AC-07, AC-10, AC-12, AC-32, AC-37, FM-45, FM-46, FR-01, FR-09, FR-12, FR-14, FR-31, FR-35, FR-36 |
+| ADR-47 | [Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role](../architecture/decisions/revalidation.md) | AC-10, FM-29, FR-12 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |

@@ -93,7 +93,7 @@
       "FM-29",
       "FM-46"
     ],
-    "digest": "3609ebd9a8203ad905e5dab1e6ededb31925688b000ffdedb8276327559da077",
+    "digest": "dac61c48f3745fb746e809b58602eb03a25c6f1c323cba5efd0a4b98707a4e42",
     "id": "AC-10",
     "path": "tests/abstract/acceptance.md",
     "title": "Verification and safe adoption"
@@ -1081,7 +1081,7 @@
       "FR-23",
       "FR-36"
     ],
-    "digest": "26c1cd50e06d2fc0541041b9f8d3c28ebc62995064c8e85e703e2a7cfb87a6a5",
+    "digest": "770b753095e010c9099e7cbcf19b8d959b3ec2ba7df3b7c0cebcba77419555dc",
     "id": "ADR-45",
     "path": "architecture/decisions/revalidation.md",
     "title": "Separate canonical syntax, target runtime policy and owned review assets"
@@ -1108,6 +1108,17 @@
     "id": "ADR-46",
     "path": "architecture/decisions/authority.md",
     "title": "First-party multi-language and custom-format adoption with comment-preserving region digests"
+  },
+  {
+    "depends": [
+      "AC-10",
+      "FM-29",
+      "FR-12"
+    ],
+    "digest": "219e1bbc6e90a09c00f4205dff9a57e72289911afe5af899ae2280331dec7c46",
+    "id": "ADR-47",
+    "path": "architecture/decisions/revalidation.md",
+    "title": "Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role"
   },
   {
     "depends": [
@@ -1742,7 +1753,7 @@
     "depends": [
       "FR-12"
     ],
-    "digest": "3e973b770544aa166ea2f0760f155564bee8e6b345c5662bceae3ca5d66647a9",
+    "digest": "f9339a2b4a41eda8b5cd4094a008e8efdcab11a605405583559bcd2d1f922c6e",
     "id": "FM-29",
     "path": "specifications/formal/contract-review.md",
     "title": "Contract review inputs"
@@ -2025,7 +2036,7 @@
       "BR-01",
       "BR-03"
     ],
-    "digest": "b724fd1d7b4823ca7a3d834e169b3399a0b6e80c31ab03a6ae387280ef4e804e",
+    "digest": "ab1fba4c5738b21eb5919965fec283dcfaec3c05813efc476575a54e413d42cc",
     "id": "FR-12",
     "path": "specifications/functional/system.md",
     "title": "Verify changes across declared dependencies"
@@ -2994,7 +3005,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "c7ffafecef2a81f1c292d83dc5e96814ca5a58db8fd855140c36e1437131165a",
+    "digest": "5af7dcc309b9f42378806cb3ff465a9ca3ac362361d53a47f79a909b4401a42d",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"

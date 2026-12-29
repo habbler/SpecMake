@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import sqlite3
@@ -113,6 +114,8 @@ def review_boundary(
              if e["standing"] == "accepted" and e["relation"] in ("implements", "verifies", "calls", "imports")]
     linked = {p for e in links if e["relation"] in ("implements", "verifies")
               for p in paths.get(e["source"], set())}
+    implements_paths = {p for e in links if e["relation"] == "implements"
+                        for p in paths.get(e["source"], set())}
     test_paths = {p for e in links if e["relation"] == "verifies"
                   for p in paths.get(e["source"], set())}
     test_paths.update(p for key, node in graph["nodes"].items()
@@ -134,8 +137,8 @@ def review_boundary(
     if decision_path in shared:
         shared.pop(decision_path)
         decisions = records.load(project.local(root, decision_path))
-    return dict(paths=paths, linked=linked, test_paths=test_paths, edges=links, owners=owners, shared=shared,
-                coverage=coverage, decisions=decisions,
+    return dict(paths=paths, linked=linked, implements_paths=implements_paths, test_paths=test_paths,
+                edges=links, owners=owners, shared=shared, coverage=coverage, decisions=decisions,
                 declarations=declarations, incomplete=bool(graph["diagnostics"] or graph["gaps"]),
                 workspace="" if workspace.as_posix() == "." else workspace.as_posix())
 
@@ -149,6 +152,7 @@ def scoped_files(
     paths: dict[str, set[str]] = boundary["paths"]
     owners: t.Strings = boundary["owners"]
     test_paths: set[str] = boundary.get("test_paths", set())
+    protected: set[str] = boundary.get("protected_paths", test_paths)
     selected = set(contract)
     problems = set()
     if boundary["incomplete"]:
@@ -165,11 +169,11 @@ def scoped_files(
         included = {p for k in selected for p in paths.get(k, set())}
         components = {
             owners[p] for p in included
-            if p in owners and not p.startswith("tests/") and p not in test_paths
+            if p in owners and not p.startswith("tests/") and p not in test_paths and p not in protected
         }
         included.update(
             p for p, owner in owners.items()
-            if owner in components and not p.startswith("tests/") and p not in test_paths
+            if owner in components and not p.startswith("tests/") and p not in test_paths and p not in protected
         )
         selected.update(k for k, ps in paths.items() if ps & included)
         for e in edges:
@@ -250,8 +254,11 @@ def review_checklist(key: str, claim: t.Record, prior: t.Record) -> None:
         print("Source and test files:", *(k for k in sorted(manifest) if k.startswith(("implementation:", "test:"))))
     if claim["fallback"]:
         print("Wider check required:", *claim["fallback"], sep="\n  ")
-    if claim["review"] in ("current", "retained"):
+    if claim["review"] == "current":
         print("Review current. Check execution evidence separately.")
+        return
+    if claim["review"] == "retained":
+        print("Review retained via shared preservation. Check execution evidence separately.")
         return
     print("Review checklist for", key)
     categories = {k.partition(":")[0] for k in changes}
@@ -374,20 +381,50 @@ def preservation_delta(prior: t.Record, claim: t.Record) -> t.Record:
             if old.get(entry) != new.get(entry)}
 
 
-def binding_proofs(delta: t.Record, claim: t.Record, baseline: t.Record,
-                   saved: t.Records) -> t.Records:
+def is_protected_test_path(path: str, claim: t.Record, workspace: str = "") -> bool:
+    """Classify test and validator oracle paths from declared roles, coverage and checks."""
+    ws = workspace or str(claim.get("workspace", ""))
+    if path.startswith("tests/") or (ws and ws != "." and path.startswith(ws + "/tests/")):
+        return True
+    if path in claim.get("test_paths", ()) or path in claim.get("protected_paths", ()):
+        return True
+    if "test:" + path in claim.get("manifest", {}):
+        return True
+    for pattern in claim.get("coverage_tests", ()):
+        if isinstance(pattern, str) and fnmatch.fnmatchcase(path, pattern):
+            return True
+    return False
+
+
+def binding_proofs(
+    delta: t.Record,
+    claim: t.Record,
+    baselines: t.Record | t.Sequence[t.Record] | None,
+    saved: t.Records,
+) -> t.Records:
     """Authenticate additive declaration transitions against the original manifest."""
+    if baselines is None:
+        baseline_list: list[t.Record] = []
+    elif isinstance(baselines, dict):
+        baseline_list = [baselines] if baselines else []
+    else:
+        baseline_list = [base for base in baselines if isinstance(base, dict) and base]
     proofs: t.Records = {}
     for entry, current in claim.get("binding_details", {}).items():
         if entry not in delta or None in delta[entry]:
             continue
         path = entry.partition("#")[2]
-        if path in claim.get("test_paths", []) or any(
-                part.startswith("test") for part in path.split("/")):
+        if is_protected_test_path(path, claim):
             continue
         before, after = delta[entry]
-        historical = {key: baseline[key] for key in current if key in baseline}
-        prior = saved.get(entry, {}).get(before, historical)
+        prior = saved.get(entry, {}).get(before)
+        if not (isinstance(prior, dict) and review_digest(prior) == before):
+            prior = None
+            for base_map in baseline_list:
+                candidate = {key: base_map[key] for key in current if key in base_map}
+                if review_digest(candidate) == before:
+                    prior = candidate
+                    break
         if (isinstance(prior, dict) and review_digest(prior) == before
                 and review_digest(current) == after
                 and all(current.get(key) == value for key, value in prior.items())):
@@ -409,8 +446,7 @@ def preservation_groups(delta: t.Record, claim: t.Record,
         if None in transition:
             continue
         role, _, path = entry.partition(":")
-        if (role in ("shared", "implementation") and path not in claim.get("test_paths", [])
-                and not any(part.startswith("test") for part in path.split("/"))):
+        if role in ("shared", "implementation") and not is_protected_test_path(path, claim):
             roles[entry] = {entry: transition}
         elif role == "binding" and entry in (bindings or {}):
             roles[entry] = {entry: transition}
@@ -419,8 +455,7 @@ def preservation_groups(delta: t.Record, claim: t.Record,
             validator = "validator:" + name
             # A changed contract subject remains an individual obligation even when a
             # validator also reads it. Validator-only subjects have a distinct role.
-            if ("contract:" + subject in delta or subject in claim.get("test_paths", [])
-                    or any(part.startswith("test") for part in subject.split("/"))):
+            if "contract:" + subject in delta or is_protected_test_path(subject, claim):
                 continue
             if validator in claim["tests"]:
                 roles.setdefault(validator, {})[entry] = transition
@@ -436,29 +471,56 @@ def preservation_witness(prior: t.Record, claim: t.Record, entries: t.Record) ->
                 cases=claim["cases"], checks=claim["tests"])
 
 
-def preservation_plan(requirements: t.Records, reviews: t.Records, decisions: t.Records,
-                      baseline: t.Record | None = None) -> t.Record:
+def preservation_plan(
+    requirements: t.Records,
+    reviews: t.Records,
+    decisions: t.Record,
+    baseline: t.Record | t.Sequence[t.Record] | None = None,
+    store_bindings: dict[str, t.Records] | None = None,
+    active_decisions: set[str] | None = None,
+) -> t.Record:
+    if (store_bindings is None and "version" in decisions and decisions.get("version") == 2
+            and isinstance(decisions.get("decisions"), dict)
+            and isinstance(decisions.get("bindings"), dict)):
+        store_bindings = decisions["bindings"]
+        decisions = decisions["decisions"]
+    table_bindings = store_bindings or {}
     groups: t.Records = {}
     consumers: t.Records = {}
     by_consumer: dict[str, t.Records] = {}
     saved_bindings: t.Records = {}
+    for entry, digests in table_bindings.items():
+        if isinstance(digests, dict):
+            for digest, payload in digests.items():
+                if isinstance(digest, str) and isinstance(payload, dict) and review_digest(payload) == digest:
+                    saved_bindings.setdefault(entry, {})[digest] = payload
     for identifier, decision in decisions.items():
-        if (identifier == review_digest(decision) and not decision.get("revoked") and decision.get("version") == 1
-                and all(isinstance(decision.get(field), str) and decision[field].strip()
-                        for field in ("authority", "reason", "evidence", "plan"))
-                and isinstance(decision.get("entries"), dict)
-                and isinstance(decision.get("consumers"), dict)
-                and isinstance(decision.get("binding_before", {}), dict)):
-            for key in decision["consumers"]:
-                by_consumer.setdefault(key, {})[identifier] = decision
-            for entry, payload in decision.get("binding_before", {}).items():
+        if not isinstance(decision, dict) or decision.get("revoked") or decision.get("compacted"):
+            continue
+        version = decision.get("version")
+        required = ("authority", "reason", "evidence", "plan") + (("execution",) if version == 2 else ())
+        raw_before = decision.get("binding_before", {})
+        if (identifier != review_digest(decision) or version not in (1, 2)
+                or not all(isinstance(decision.get(field), str) and decision[field].strip() for field in required)
+                or not isinstance(decision.get("entries"), dict)
+                or not isinstance(decision.get("consumers"), dict)
+                or not isinstance(raw_before, dict)):
+            continue
+        if version == 1:
+            if any(not isinstance(payload, dict) for payload in raw_before.values()):
+                continue
+            for entry, payload in raw_before.items():
                 saved_bindings.setdefault(entry, {})[review_digest(payload)] = payload
+        elif any(not isinstance(digest, str) for digest in raw_before.values()):
+            continue
+        for key in decision["consumers"]:
+            by_consumer.setdefault(key, {})[identifier] = decision
     for key, claim in sorted(requirements.items()):
         if not claim["token"]:
             continue
         prior = reviews.get(key, {})
         delta = preservation_delta(prior, claim)
-        bindings = binding_proofs(delta, claim, baseline or {}, saved_bindings)
+        bindings = binding_proofs(delta, claim, baseline, saved_bindings)
         candidates = preservation_groups(delta, claim, bindings)
         allowed = {entry for entries in candidates for entry in entries}
         support: list[str] = []
@@ -474,10 +536,20 @@ def preservation_plan(requirements: t.Records, reviews: t.Records, decisions: t.
             entries = decision["entries"]
             if (not entries or entries.keys() - allowed
                     or any(delta[entry] != value for entry, value in entries.items())
-                    or decision["consumers"].get(key) != preservation_witness(prior, claim, entries)
-                    or decision.get("binding_before", {}) != {
-                        entry: bindings[entry] for entry in entries if entry in bindings}):
+                    or decision["consumers"].get(key) != preservation_witness(prior, claim, entries)):
                 continue
+            expected_bindings = {entry: bindings[entry] for entry in entries if entry in bindings}
+            if decision["version"] == 1:
+                if decision.get("binding_before", {}) != expected_bindings:
+                    continue
+            else:
+                expected_refs = {entry: review_digest(payload) for entry, payload in expected_bindings.items()}
+                if decision.get("binding_before", {}) != expected_refs or any(
+                        table_bindings.get(entry, {}).get(digest) != expected_bindings[entry]
+                        for entry, digest in expected_refs.items()):
+                    continue
+            if active_decisions is not None and delta:
+                active_decisions.add(identifier)
             covered.update(entries)
             if entries == delta:
                 support.append(identifier)
@@ -491,41 +563,113 @@ def preservation_plan(requirements: t.Records, reviews: t.Records, decisions: t.
     return dict(groups=groups, consumers=consumers)
 
 
-def preservation_store(area: t.Path) -> tuple[t.Path, bytes | None, t.Records]:
+def preservation_store(area: t.Path) -> tuple[t.Path, bytes | None, t.Records, dict[str, t.Records]]:
     path = project.local(area, "metadata/provenance/preservation.json")
     original = outputs.read(path)
     store = records.parse(path, original) if original is not None else {}
-    if not isinstance(store, dict) or any(not isinstance(value, dict) for value in store.values()):
+    if not isinstance(store, dict):
         raise ValueError("invalid preservation store")
-    return path, original, store
+    if "version" in store:
+        if (type(store.get("version")) is not int or store["version"] != 2
+                or set(store) != {"version", "bindings", "decisions"}):
+            raise ValueError("invalid preservation store")
+        bindings = store["bindings"]
+        decisions = store["decisions"]
+        if (not isinstance(bindings, dict) or not isinstance(decisions, dict)
+                or any(not isinstance(entry, str) or not isinstance(digests, dict)
+                       or any(not isinstance(digest, str) or not isinstance(payload, dict)
+                              for digest, payload in digests.items())
+                       for entry, digests in bindings.items())
+                or any(not isinstance(key, str) or not isinstance(value, dict)
+                       for key, value in decisions.items())):
+            raise ValueError("invalid preservation store")
+        return path, original, decisions, bindings
+    if any(not isinstance(key, str) or not isinstance(value, dict) for key, value in store.items()):
+        raise ValueError("invalid preservation store")
+    return path, original, store, {}
 
 
 def shared_review(root: t.Path, index: t.Index, args: t.Record) -> int:
     _, area = project.config(root)
-    with (review_write_lock(area) if args.get("accept") or args.get("revoke") else nullcontext()):
-        path, original, saved = preservation_store(area)
+    writing = bool(args.get("accept") or args.get("revoke") or args.get("compact"))
+    with (review_write_lock(area) if writing else nullcontext()):
+        path, original, saved_decisions, store_bindings = preservation_store(area)
         original_review = review_store(area)[1]
         groups: t.Records = {}
         rows = index(root, interventions=groups)
-        baseline: t.Record = {}
-        revision = None
-        if args.get("baseline"):
-            with revisions.tree(root, args["baseline"]) as (snapshot, revision):
+        raw_baselines = args.get("baseline")
+        if not raw_baselines:
+            requested_baselines: list[str] = []
+        elif isinstance(raw_baselines, str):
+            requested_baselines = [raw_baselines]
+        else:
+            requested_baselines = [ref for ref in raw_baselines if isinstance(ref, str) and ref]
+        baselines: list[t.Record] = []
+        revisions_list: list[str] = []
+        seen_revisions: set[str] = set()
+        for ref in requested_baselines:
+            with revisions.tree(root, ref) as (snapshot, revision):
+                if revision in seen_revisions:
+                    continue
+                seen_revisions.add(revision)
+                revisions_list.append(revision)
                 path_in_tree = (area.relative_to(root) / "metadata/semantic.json").as_posix()
                 declarations = records.load(project.local(snapshot, path_in_tree))
-                baseline = {"node:" + key: node for key, node in declarations.get("nodes", {}).items()}
-                baseline.update({"edge:" + edge["id"]: edge for edge in declarations.get("edges", [])})
-        data = assess(root, rows, groups, binding_baseline=baseline)
+                base_map = {"node:" + key: node for key, node in declarations.get("nodes", {}).items()}
+                base_map.update({"edge:" + edge["id"]: edge for edge in declarations.get("edges", [])})
+                baselines.append(base_map)
+        data = assess(root, rows, groups, binding_baseline=baselines)
         plan = data["preservation"]
-        if revision:
-            plan["baseline"] = revision
-        token = review_digest([plan, data["execution_basis"], saved])
-        if args.get("revoke"):
-            if args["revoke"] not in saved or args.get("accept") != token:
+        if len(revisions_list) == 1:
+            plan["baseline"] = revisions_list[0]
+        elif len(revisions_list) > 1:
+            plan["baselines"] = revisions_list
+        store_state = {"version": 2, "bindings": store_bindings, "decisions": saved_decisions}
+        token = review_digest([plan, data["execution_basis"], store_state])
+        if args.get("compact"):
+            if args.get("group") or args.get("revoke"):
+                raise ValueError("compaction cannot be combined with --group or --revoke")
+            if args.get("accept") != token:
+                raise ValueError("compaction requires the current plan --accept token")
+            active = set(data["active_preservation"])
+            for identifier, decision in saved_decisions.items():
+                if identifier in active:
+                    continue
+                if decision.get("version") == 1 and not decision.get("compacted"):
+                    raw_before = decision.get("binding_before")
+                    if isinstance(raw_before, dict) and any(isinstance(v, dict) for v in raw_before.values()):
+                        decision["binding_digests"] = {
+                            entry: review_digest(payload)
+                            for entry, payload in raw_before.items()
+                            if isinstance(payload, dict)
+                        }
+                        decision.pop("binding_before", None)
+                        decision["compacted"] = token
+            referenced: set[tuple[str, str]] = set()
+            for identifier in active:
+                decision = saved_decisions.get(identifier, {})
+                raw_before = decision.get("binding_before", {})
+                if isinstance(raw_before, dict):
+                    for entry, ref in raw_before.items():
+                        if isinstance(ref, str):
+                            referenced.add((entry, ref))
+                        elif isinstance(ref, dict):
+                            referenced.add((entry, review_digest(ref)))
+            pruned_bindings: dict[str, t.Records] = {}
+            for entry, digests in store_bindings.items():
+                kept = {digest: payload for digest, payload in digests.items()
+                        if (entry, digest) in referenced}
+                if kept:
+                    pruned_bindings[entry] = kept
+            store_bindings = pruned_bindings
+        elif args.get("revoke"):
+            if args.get("group"):
+                raise ValueError("revocation cannot be combined with --group")
+            if args["revoke"] not in saved_decisions or args.get("accept") != token:
                 raise ValueError("revocation requires an existing decision and current plan token")
-            if saved[args["revoke"]].get("revoked"):
+            if saved_decisions[args["revoke"]].get("revoked"):
                 raise ValueError("decision already revoked")
-            saved[args["revoke"]]["revoked"] = token
+            saved_decisions[args["revoke"]]["revoked"] = token
         elif args.get("accept"):
             proposal = plan["groups"].get(args.get("group"))
             if (args["accept"] != token or not proposal or not all(
@@ -534,11 +678,29 @@ def shared_review(root: t.Path, index: t.Index, args: t.Record) -> int:
                 raise ValueError("acceptance requires a named group, current plan, authority, rationale and independent evidence")
             if not all(plan["consumers"][key]["ready"] for key in proposal["consumers"]):
                 raise ValueError("all consumers require current passing evidence and no open blockers")
-            decision = dict(version=1, plan=token, authority=args["authority"], reason=args["reason"],
-                            evidence=args["evidence"], execution=data["execution_basis"], **proposal)
-            if revision:
-                decision["baseline"] = revision
-            saved[review_digest(decision)] = decision
+            new_decision: t.Record = dict(
+                version=2,
+                plan=token,
+                authority=args["authority"],
+                reason=args["reason"],
+                evidence=args["evidence"],
+                execution=data["execution_basis"],
+                entries=proposal["entries"],
+                consumers=proposal["consumers"],
+            )
+            proposal_bindings = proposal.get("binding_before")
+            if proposal_bindings:
+                binding_refs: t.Strings = {}
+                for entry, payload in proposal_bindings.items():
+                    digest = review_digest(payload)
+                    binding_refs[entry] = digest
+                    store_bindings.setdefault(entry, {})[digest] = payload
+                new_decision["binding_before"] = binding_refs
+            if len(revisions_list) == 1:
+                new_decision["baseline"] = revisions_list[0]
+            elif len(revisions_list) > 1:
+                new_decision["baselines"] = revisions_list
+            saved_decisions[review_digest(new_decision)] = new_decision
         else:
             if args.get("requirement"):
                 key = args["requirement"]
@@ -558,8 +720,9 @@ def shared_review(root: t.Path, index: t.Index, args: t.Record) -> int:
                 print(json.dumps(dict(token=token, **plan), sort_keys=True, indent=2))
             return 0
         require_review_snapshot(root, index, area, data["execution_basis"], groups, original_review, original)
+        envelope = {"version": 2, "bindings": store_bindings, "decisions": saved_decisions}
         batch = outputs.Batch()
-        batch.add(path, verification.encode(saved), original)
+        batch.add(path, verification.encode(envelope), original)
         batch.apply()
         return 0
 
@@ -582,7 +745,7 @@ def assess(
     checks: t.Checks | None = None,
     *,
     graph: t.Record | None = None,
-    binding_baseline: t.Record | None = None,
+    binding_baseline: t.Record | t.Sequence[t.Record] | None = None,
 ) -> t.Record:
     cfg, area = project.config(root)
     repo, bindings = github_issues.settings(cfg, area, groups)
@@ -621,6 +784,29 @@ def assess(
         specs = {key: [*value, by_requirement[key]] for key, value in specs.items()}
     if specs.keys() - set(keys):
         raise ValueError(f"unknown requirements {sorted(specs.keys() - set(keys))}")
+    workspace_name = str(boundary["workspace"]) if boundary is not None else (
+        "" if area.relative_to(root).as_posix() == "." else area.relative_to(root).as_posix()
+    )
+    protected_paths: set[str] = set(boundary["test_paths"]) if boundary is not None else set()
+    for c in checks.values():
+        protected_paths.update(c.get("protected", []))
+        if c.get("spec", {}).get("kind") == "test":
+            for p in c.get("input_files", {}):
+                if is_bootstrap_input(p, workspace_name):
+                    continue
+                if boundary is not None:
+                    if p in boundary["implements_paths"]:
+                        continue
+                    if (p in boundary["owners"] and p not in boundary["test_paths"]
+                            and not p.startswith("tests/")
+                            and not (workspace_name and p.startswith(workspace_name + "/tests/"))):
+                        continue
+                protected_paths.add(p)
+    if boundary is not None:
+        boundary["protected_paths"] = set(protected_paths)
+    sorted_protected = sorted(protected_paths)
+    sorted_test_paths = sorted(boundary["test_paths"]) if boundary is not None else []
+    coverage_tests = list(boundary["coverage"].get("tests", [])) if boundary is not None else []
     requirements = {}
     for key in keys:
         stage, scope, cases, tests = specs.get(key, ("unmapped", "Needs review", [], by_requirement[key]))
@@ -680,7 +866,8 @@ def assess(
                 evidence = verdict
             tests = list(suite_tests) + ["validator:" + n for n in mapped]
         ready = evidence == "passed" and not active and bool(cases)
-        token, subjects, decision = None, [], "—"
+        token, subjects = None, []
+        decision: t.EffectiveReview = "—"
         manifest: t.Strings = {}
         fallback: list[str] = []
         binding_details: t.Records = {}
@@ -716,10 +903,16 @@ def assess(
                                  cases=cases, tests=tests, evidence=evidence, related=related,
                                  review=decision, token=token, subjects=subjects, ready=ready,
                                  manifest=manifest, binding_details=binding_details,
-                                 test_paths=sorted(boundary["test_paths"]) if boundary is not None else [],
+                                 test_paths=sorted_test_paths,
+                                 protected_paths=sorted_protected,
+                                 coverage_tests=coverage_tests,
+                                 workspace=workspace_name,
                                  fallback=fallback, wider_check_required=bool(fallback),
                                  blockers=active, suite_checks=by_requirement[key])
-    shared = preservation_plan(requirements, reviews, preservation_store(area)[2], binding_baseline)
+    _, _, saved_decisions, saved_bindings = preservation_store(area)
+    active_preservation: set[str] = set()
+    shared = preservation_plan(requirements, reviews, saved_decisions, binding_baseline,
+                               saved_bindings, active_preservation)
     for key, entry in shared["consumers"].items():
         claim = requirements[key]
         if claim["review"] == "stale" and entry["support"]:
@@ -755,7 +948,8 @@ def assess(
         for n, c in checks.items()
         if (note := c.get("runtime_note"))
     }
-    return dict(preservation=shared, execution_basis=review_digest([input_digest, record, checks]),
+    return dict(preservation=shared, active_preservation=sorted(active_preservation),
+                execution_basis=review_digest([input_digest, record, checks]),
                 test_inventory=inventory, validator_subjects={n: sorted(c["scope"]) for n,c in checks.items()},
                 validators={n: c["state"] for n, c in checks.items()}, validator_notes=validator_notes,
                 name=cfg["project"]["name"], repo=repo, bindings=bindings, requirements=requirements,

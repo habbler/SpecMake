@@ -382,7 +382,8 @@ def main() -> int:
     review.add_argument("--reason")
     shared_review = commands.add_parser("shared-review", help="preview or explicitly review shared preservation")
     shared_review.add_argument("--group")
-    shared_review.add_argument("--baseline", help="Git revision containing the accepted declaration payload")
+    shared_review.add_argument("--baseline", action="append", default=[],
+                               help="Git revision containing an accepted declaration payload (repeatable)")
     shared_review.add_argument("--summary", action="store_true")
     shared_review.add_argument("--requirement")
     shared_review.add_argument("--accept")
@@ -390,6 +391,8 @@ def main() -> int:
     shared_review.add_argument("--reason")
     shared_review.add_argument("--evidence")
     shared_review.add_argument("--revoke")
+    shared_review.add_argument("--compact", action="store_true",
+                               help="prune unreferenced binding payloads and compact superseded inline payloads")
     commands.add_parser("revalidate", help="plan property checks and review decisions without executing validators")
     verify = commands.add_parser("verify")
     selection = verify.add_mutually_exclusive_group()
