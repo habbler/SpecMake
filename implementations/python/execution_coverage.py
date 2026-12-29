@@ -1646,13 +1646,36 @@ def _validate_discovery_authority(
         if receipt_discovery.get("complete") is True and isinstance(receipt_discovery.get("discovered"), list)
         else None
     )
-    if receipt_discovered is not None:
-        if not set(receipt_discovered) <= set(inventory):
-            return False, "replay inventory omits tests from the complete receipt discovery"
     discovery = (
         confirmation.get("discovery") if isinstance(confirmation, dict)
         else observation.get("discovery")
     )
+    scope = discovery.get("scope") if isinstance(discovery, dict) else None
+    discovery_inventory = (
+        [str(item) for item in discovery.get("inventory", [])]
+        if isinstance(discovery, dict) and isinstance(discovery.get("inventory"), list)
+        and all(isinstance(item, str) for item in discovery["inventory"])
+        else None
+    )
+    selected_scope = (
+        confirmation is None and scope == "selected" and discovery is not None
+        and isinstance(discovery, dict) and discovery.get("complete") is True
+        and discovery_inventory is not None
+    )
+    if selected_scope:
+        assert discovery_inventory is not None
+        if not set(inventory) <= set(discovery_inventory):
+            return False, "selected tests are outside the independently established discovery inventory"
+        if receipt_discovered is not None and not set(receipt_discovered) <= set(discovery_inventory):
+            return False, "selected discovery inventory omits tests from the complete receipt discovery"
+        if receipt_discovered is not None and scope == "selected" and set(discovery_inventory) != set(receipt_discovered):
+            return False, "selected scope discovery inventory differs from the receipt discovery"
+        if set(test_digests) - set(receipt_digests):
+            return False, "selected scope cannot add unrecorded test files"
+        return True, ""
+    if receipt_discovered is not None:
+        if not set(receipt_discovered) <= set(inventory):
+            return False, "replay inventory omits tests from the complete receipt discovery"
     has_extra = bool(
         receipt_discovered is None
         or set(inventory) - set(receipt_discovered)
@@ -1660,13 +1683,11 @@ def _validate_discovery_authority(
     )
     if has_extra:
         if (not isinstance(discovery, dict) or discovery.get("complete") is not True
-                or not isinstance(discovery.get("inventory"), list)
-                or any(not isinstance(item, str) for item in discovery["inventory"])
-                or set(discovery["inventory"]) != set(inventory)):
+                or discovery_inventory is None
+                or set(discovery_inventory) != set(inventory)):
             return False, "widened replay lacks complete independent discovery authority"
     elif isinstance(discovery, dict) and discovery.get("complete") is True:
-        if (not isinstance(discovery.get("inventory"), list)
-                or set(str(item) for item in discovery["inventory"]) != set(inventory)):
+        if discovery_inventory is None or set(discovery_inventory) != set(inventory):
             return False, "recorded discovery inventory disagrees with the replay"
     return True, ""
 
@@ -2510,6 +2531,7 @@ def run_mutation_campaign(
             discovered = python_coverage.discover(root)
             tests = [str(t) for t in discovered.get("tests", [])] if not discovered.get("error") else []
             discovery = {
+                "scope": "full",
                 "complete": bool(not discovered.get("error") and tests),
                 "inventory": list(tests),
                 "widen": bool(set(tests) != set(original_receipt.get("tests", []))),
@@ -2563,6 +2585,7 @@ def run_mutation_campaign(
             plan = prioritize_tests(receipt, mutant, root=root, allow_discovery=True)
             if plan.get("confirmation_pending"):
                 discovery = {
+                    "scope": "unavailable",
                     "complete": False, "inventory": list(plan.get("tests", [])),
                     "widen": bool(plan.get("widen")),
                     "error": plan.get("discovery_error"),
@@ -2588,6 +2611,7 @@ def run_mutation_campaign(
                     pattern=pattern, test_dir=test_dir, backend=backend,
                 )
                 discovery = {
+                    "scope": "widened" if plan.get("widen") else "selected",
                     "complete": bool(plan.get("discovery_available") and plan.get("full_suite")),
                     "inventory": list(plan.get("full_suite", [])),
                     "widen": bool(plan.get("widen")),
@@ -2614,6 +2638,7 @@ def run_mutation_campaign(
             discovered = python_coverage.discover(root)
             inventory = [str(t) for t in discovered.get("tests", [])] if not discovered.get("error") else []
             confirmation_discovery = {
+                "scope": "confirmation",
                 "complete": bool(not discovered.get("error") and inventory),
                 "inventory": list(inventory),
                 "configured": discovered.get("configured"),

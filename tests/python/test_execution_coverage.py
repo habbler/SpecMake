@@ -1063,6 +1063,55 @@ class ReviewFixes(Fixture, unittest.TestCase):
                 self.assertEqual(opt_result["witness"]["test"], witness_test)
                 self.assertTrue(full_result["witness"]["failure"]["assertion"])
                 self.assertIn("False", full_result["witness"]["failure"]["message"])
+                self.assertEqual(optimized["report"]["classifications"][0]["outcome"], "killed")
+                self.assertTrue(optimized["report"]["classifications"][0]["confirmed"])
+                self.assertEqual(optimized["report"]["summary"]["denominator"],
+                                 full["report"]["summary"]["denominator"])
+                opt_detects = [e for e in optimized["report"]["relations"] if e["relation"] == "detects"]
+                full_detects = [e for e in full["report"]["relations"] if e["relation"] == "detects"]
+                self.assertEqual(len(opt_detects), 1)
+                self.assertEqual(opt_detects[0]["source"], witness_test)
+                self.assertEqual(
+                    [(e["relation"], e["source"], e["target"]) for e in optimized["report"]["relations"]],
+                    [(e["relation"], e["source"], e["target"]) for e in full["report"]["relations"]],
+                )
+                # JSON round trip through a fresh CLI process.
+                project.initialize(self.root, True)
+                (self.root / "receipt.json").write_text(json.dumps(receipt), encoding="utf8")
+                (self.root / "mutants.json").write_text(json.dumps([mutant]), encoding="utf8")
+                (self.root / "observations.json").write_text(
+                    json.dumps(optimized["observations"]), encoding="utf8"
+                )
+                (self.root / "policy.json").write_text(json.dumps({
+                    "version": 1,
+                    "families": [{"id": "inclusive-boundary", "subjects": ["src.age.adult"]}],
+                }), encoding="utf8")
+                cli = [sys.executable, str(ROOT / "implementations/python/specmake.py"),
+                       "--project", str(self.root)]
+                cli_report = json.loads(subprocess.run(
+                    cli + ["execution", "report", "receipt.json", "--mutation-policy", "policy.json",
+                           "--changed-subject", "src.age.adult", "--mutants", "mutants.json",
+                           "--mutation-observations", "observations.json"],
+                    capture_output=True, text=True, check=True,
+                ).stdout)
+                self.assertEqual(cli_report["mutation"]["classifications"][0]["outcome"], "killed")
+                self.assertTrue(cli_report["mutation"]["classifications"][0]["confirmed"])
+                self.assertEqual(cli_report["mutation"]["summary"]["denominator"],
+                                 full["report"]["summary"]["denominator"])
+                cli_detects = [e for e in cli_report["mutation"]["relations"]
+                               if e["relation"] == "detects"]
+                self.assertEqual([(e["relation"], e["source"], e["target"]) for e in cli_detects],
+                                 [(e["relation"], e["source"], e["target"]) for e in full_detects])
+                self.assertEqual(full_detects[0]["source"], witness_test)
+                # Witness outside the selected inventory is rejected.
+                bad_obs = copy.deepcopy(optimized["observations"])
+                bad_obs["age-boundary"]["witness"]["test"] = "test_unrelated.U.test_unrelated"
+                bad_report = ec.mutation_report(
+                    receipt, required["required"], [mutant], bad_obs, root=self.root
+                )
+                self.assertEqual(bad_report["classifications"][0]["outcome"], "unverified")
+                self.assertEqual(bad_report["summary"]["counts"]["killed"], 0)
+                self.assertFalse(any(e["relation"] == "detects" for e in bad_report["relations"]))
             else:
                 self.assertEqual(opt_result["initial"]["outcome"], "survived")
                 self.assertEqual(opt_result["confirmation"]["outcome"], "survived")
