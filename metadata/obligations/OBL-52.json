@@ -1,0 +1,32 @@
+{
+  "title": "Add sub-file region precision and full-project scale benchmarks for contract review",
+  "kind": "development",
+  "question": "Can contract review preserve unrelated approvals across unconsumed function or region edits without whole-file shared attestation, validate end-to-end 1,000- and 10,000-requirement project benchmarks without missed invalidations, and separate runtime-coverage collector configuration from test assertion changes?",
+  "links": {
+    "contract": [
+      "FM-29"
+    ],
+    "quality": [
+      "NFR-04"
+    ],
+    "decision": [
+      "ADR-47"
+    ],
+    "acceptance": [
+      "AC-02",
+      "AC-10"
+    ]
+  },
+  "cases": {
+    "region-review-precision": "Preserve unrelated contract review decisions when an unconsumed function or declaration outside a reached region changes in a shared source file, while invalidating claims whose reached functions, module initialization, decorators, defaults or imports change and falling back conservatively on dynamic or unresolved access.",
+    "full-project-review-benchmarks": "Benchmark representative 1,000- and 10,000-requirement projects end to end across an isolated edit, a shared-only change and a widespread semantic change against an independently specified expected impact set, recording elapsed time, index traversals, memory, receipt size, review counts and zero missed invalidations.",
+    "coverage-collector-review-readiness": "Simulate a shared runtime-coverage collector configuration change alongside a changed test assertion and an unrelated claim across local runs, CI and clean rebuilds so refreshing measured coverage alone cannot renew a contract review."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [
+    "OBL-51"
+  ],
+  "escalate": true
+}
