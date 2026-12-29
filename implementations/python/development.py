@@ -152,6 +152,7 @@ def scoped_files(
     paths: dict[str, set[str]] = boundary["paths"]
     owners: t.Strings = boundary["owners"]
     test_paths: set[str] = boundary.get("test_paths", set())
+    protected: set[str] = boundary.get("protected_paths", test_paths)
     selected = set(contract)
     problems = set()
     if boundary["incomplete"]:
@@ -168,11 +169,11 @@ def scoped_files(
         included = {p for k in selected for p in paths.get(k, set())}
         components = {
             owners[p] for p in included
-            if p in owners and not p.startswith("tests/") and p not in test_paths
+            if p in owners and not p.startswith("tests/") and p not in test_paths and p not in protected
         }
         included.update(
             p for p, owner in owners.items()
-            if owner in components and not p.startswith("tests/") and p not in test_paths
+            if owner in components and not p.startswith("tests/") and p not in test_paths and p not in protected
         )
         selected.update(k for k, ps in paths.items() if ps & included)
         for e in edges:
@@ -783,6 +784,29 @@ def assess(
         specs = {key: [*value, by_requirement[key]] for key, value in specs.items()}
     if specs.keys() - set(keys):
         raise ValueError(f"unknown requirements {sorted(specs.keys() - set(keys))}")
+    workspace_name = str(boundary["workspace"]) if boundary is not None else (
+        "" if area.relative_to(root).as_posix() == "." else area.relative_to(root).as_posix()
+    )
+    protected_paths: set[str] = set(boundary["test_paths"]) if boundary is not None else set()
+    for c in checks.values():
+        protected_paths.update(c.get("protected", []))
+        if c.get("spec", {}).get("kind") == "test":
+            for p in c.get("input_files", {}):
+                if is_bootstrap_input(p, workspace_name):
+                    continue
+                if boundary is not None:
+                    if p in boundary["implements_paths"]:
+                        continue
+                    if (p in boundary["owners"] and p not in boundary["test_paths"]
+                            and not p.startswith("tests/")
+                            and not (workspace_name and p.startswith(workspace_name + "/tests/"))):
+                        continue
+                protected_paths.add(p)
+    if boundary is not None:
+        boundary["protected_paths"] = set(protected_paths)
+    sorted_protected = sorted(protected_paths)
+    sorted_test_paths = sorted(boundary["test_paths"]) if boundary is not None else []
+    coverage_tests = list(boundary["coverage"].get("tests", [])) if boundary is not None else []
     requirements = {}
     for key in keys:
         stage, scope, cases, tests = specs.get(key, ("unmapped", "Needs review", [], by_requirement[key]))
@@ -875,31 +899,12 @@ def assess(
                     decision = "stale"
             if not ready or decision != "current":
                 stage = "review required"
-        workspace_name = str(boundary["workspace"]) if boundary is not None else (
-            "" if area.relative_to(root).as_posix() == "." else area.relative_to(root).as_posix()
-        )
-        protected_paths: set[str] = set(boundary["test_paths"]) if boundary is not None else set()
-        for c in checks.values():
-            protected_paths.update(c.get("protected", []))
-            if c.get("spec", {}).get("kind") == "test":
-                for p in c.get("input_files", {}):
-                    if is_bootstrap_input(p, workspace_name):
-                        continue
-                    if boundary is not None:
-                        if p in boundary["implements_paths"]:
-                            continue
-                        if (p in boundary["owners"] and p not in boundary["test_paths"]
-                                and not p.startswith("tests/")
-                                and not (workspace_name and p.startswith(workspace_name + "/tests/"))):
-                            continue
-                    protected_paths.add(p)
-        coverage_tests = list(boundary["coverage"].get("tests", [])) if boundary is not None else []
         requirements[key] = dict(title=ids[key]["title"], stage=stage, scope=scope,
                                  cases=cases, tests=tests, evidence=evidence, related=related,
                                  review=decision, token=token, subjects=subjects, ready=ready,
                                  manifest=manifest, binding_details=binding_details,
-                                 test_paths=sorted(boundary["test_paths"]) if boundary is not None else [],
-                                 protected_paths=sorted(protected_paths),
+                                 test_paths=sorted_test_paths,
+                                 protected_paths=sorted_protected,
                                  coverage_tests=coverage_tests,
                                  workspace=workspace_name,
                                  fallback=fallback, wider_check_required=bool(fallback),

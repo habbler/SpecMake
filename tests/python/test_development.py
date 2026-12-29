@@ -756,6 +756,61 @@ class ScopedReview(unittest.TestCase):
             ),
             [{"validator:diff": ["old", "new"]}],
         )
+        # Complete-ownership (FR-35) case: configured validator oracles stay protected even when owned.
+        owned_oracle = self.root / "spec/OwnedOracle.hs"
+        owned_oracle.write_text("-- owned oracle v1\n")
+        (self.meta / "relevance-evidence.json").write_text(json.dumps({
+            "owners": {"src/testament.py": "Ledger", "spec/OwnedOracle.hs": "Ledger"}
+        }))
+        self.config["evidence_inputs"].append("specmake-data/metadata/relevance-evidence.json")
+        toml_path = self.root / "specmake.toml"
+        toml_with_oracles = toml_path.read_text().replace(
+            'inputs = ["src/testament.py", "spec/Oracle.hs"]\n',
+            'inputs = ["src/testament.py", "spec/Oracle.hs"]\noracles = ["spec/OwnedOracle.hs"]\n',
+        )
+        toml_path.write_text(toml_with_oracles)
+        self.sync()
+        with patch("sys.stdout", new_callable=StringIO):
+            verification.verify(self.root, specmake.index, "FR-01")
+        for i in (1, 2):
+            key = f"FR-0{i}"
+            checks_note = "validator:oracle_check" if key == "FR-01" else f"test_{i}.Checks.test_ok"
+            with patch("sys.stdout", new_callable=StringIO):
+                development.review(self.root, specmake.index, key, self.claim(key)["token"],
+                                   f"AC-0{i} {checks_note} accepted owned oracle baseline")
+        for args in (("add", "."), ("commit", "-qm", "Accepted owned oracle fixture")):
+            subprocess.check_call(["git", *args], cwd=self.root)
+        owned_baseline = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        prod.write_text("def ledger(): return 1\ndef extra_t(): return 2\n# owned edit\n")
+        self.sync()
+        with patch("sys.stdout", new_callable=StringIO):
+            verification.verify(self.root, specmake.index, "FR-01")
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {"baseline": [owned_baseline]})
+        owned_prod_plan = json.loads(out.getvalue())
+        self.assertFalse(owned_prod_plan["consumers"]["FR-01"]["individual"])
+        self.assertFalse(owned_prod_plan["consumers"]["FR-02"]["individual"])
+        self.assertTrue(any(
+            "implementation:src/testament.py" in g["entries"] for g in owned_prod_plan["groups"].values()
+        ))
+        owned_oracle.write_text("-- owned oracle v2\n")
+        self.sync()
+        with patch("sys.stdout", new_callable=StringIO):
+            verification.verify(self.root, specmake.index, "FR-01")
+        owned_claim1 = self.claim("FR-01")
+        self.assertIn("spec/OwnedOracle.hs", owned_claim1["protected_paths"])
+        self.assertNotIn("implementation:spec/OwnedOracle.hs", owned_claim1["manifest"])
+        self.assertIn("validator:oracle_check:spec/OwnedOracle.hs", owned_claim1["manifest"])
+        with patch("sys.stdout", new_callable=StringIO) as out:
+            development.shared_review(self.root, specmake.index, {"baseline": [owned_baseline]})
+        owned_oracle_plan = json.loads(out.getvalue())
+        self.assertTrue(owned_oracle_plan["consumers"]["FR-01"]["individual"])
+        self.assertFalse(any(
+            "spec/OwnedOracle.hs" in entry for g in owned_oracle_plan["groups"].values() for entry in g["entries"]
+        ))
+        toml_path.write_text(toml_with_oracles.replace('oracles = ["spec/OwnedOracle.hs"]', 'oracles = "bad"'))
+        with self.assertRaisesRegex(ValueError, "invalid oracles"):
+            verification.inspect(self.root, specmake.index(self.root))
 
     def test_scoped_review(self):
         # Test ownership alone does not turn an unrelated check into a suite dependency.

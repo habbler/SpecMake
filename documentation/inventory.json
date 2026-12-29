@@ -1115,7 +1115,7 @@
       "FM-29",
       "FR-12"
     ],
-    "digest": "68d32d02d9fd0fcf79401d65de73bfbed1b97ecf3a3e7ac11216ff672521d0e1",
+    "digest": "219e1bbc6e90a09c00f4205dff9a57e72289911afe5af899ae2280331dec7c46",
     "id": "ADR-47",
     "path": "architecture/decisions/revalidation.md",
     "title": "Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role"
@@ -1753,7 +1753,7 @@
     "depends": [
       "FR-12"
     ],
-    "digest": "4259f7a33bfc2cf4ce27d2f89d7a9d2ab778f19065a9079b981e7de59d22d476",
+    "digest": "f9339a2b4a41eda8b5cd4094a008e8efdcab11a605405583559bcd2d1f922c6e",
     "id": "FM-29",
     "path": "specifications/formal/contract-review.md",
     "title": "Contract review inputs"

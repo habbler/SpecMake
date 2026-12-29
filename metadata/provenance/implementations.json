@@ -14,7 +14,7 @@
         "def review_state(decision: object, token: t.ReviewToken) -> t.Review:",
         "def assess("
       ],
-      "sha256": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "sha256": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "subjects": [
         "AC-04",
         "AC-21",

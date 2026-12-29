@@ -503,7 +503,7 @@
     "reason": "AC-04 test_controlled.Controlled.test_owners Only shared workflows.json profiles and the bindings validator digest updated; target lifetime ownership and competing-writer detection remain intact."
   },
   "FR-06": {
-    "inputs": "f77dc7a909078c3c7b32a4727cda8181b9693113a447b8900bfc39ee1ba0d855",
+    "inputs": "d799e183bc1712734342210b7e361deb69f0d44d86327edce4ba39caaad43860",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c5ad76e432ab34be2612e0f00c45ec2ff6f1cf4f07d1d755706ace72b2169505",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -595,7 +595,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
       "implementation:implementations/python/handbook.html": "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
@@ -616,7 +616,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "mapping:FR-06": "59cb610823ba3944570825e4b5b0b6ab9114c09fae50bd77b55898939e6ad5fc",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
       "shared:.agents/skills/architecture-review/contract.json": "916015a06c5bb9a0d8e76a2afee067e316fac5c52fd2490c03665a5d4111b092",
@@ -733,7 +733,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
@@ -742,7 +742,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -803,7 +803,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -833,17 +833,17 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-25 test_comparison.Comparison.test_shared_error passes with unchanged assertions; issue #38 shared-review hardening in FR-12 and development.py leaves independent oracle comparison and shared-error rejection intact."
+    "reason": "AC-25 test_comparison.Comparison.test_shared_error passes with unchanged assertions; optional validator oracles config in verification.py and hoisted protected_paths in development.py leave independent oracle comparison and shared-error rejection intact."
   },
   "FR-07": {
-    "inputs": "c34e6ace73c842644dbee7801688cd8b873f737ae5bc0fa32eb9cbf350cd1073",
+    "inputs": "1cd2f51c28f7797731b65165d0eb7c82155c8bf1bb078a858e6f05f0b585cfeb",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "22b2e4fe454c37bd6994e82dc58b4e7888efad744358816f23d3e238f4767d7c",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -975,7 +975,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -1004,7 +1004,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-07": "b4b9a0d82b274807f6120928882517995fc2875401551177705e9921795be294",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -1122,7 +1122,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -1137,7 +1137,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1198,7 +1198,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -1228,17 +1228,17 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover passes with unchanged assertions; issue #38 shared-review updates in FR-12 and development.py preserve Git-backed index and evidence recovery."
+    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover passes with unchanged assertions; optional validator oracles config in verification.py and hoisted protected_paths in development.py preserve Git-backed index and evidence recovery."
   },
   "FR-09": {
-    "inputs": "41ee19fe578a54237d8df5c5887be23f1723a9beebbd0567fd376365f7d42dbc",
+    "inputs": "2d4c286bfb984db81a2bd2d3e61ea475fd7b08b80cb5dd492f570269ab7b615c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "4214c8ead779dc37f5b0d3e06b0ff0754d9afcce3ff8f0ea717f6e1e94e3254c",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -1368,7 +1368,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -1397,7 +1397,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-09": "3efb51ee821c1184c7204b707dc05447e32eeee4b05770085272f3c84e6072bb",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -1515,7 +1515,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -1531,7 +1531,7 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-07 test_projects.Projects.test_polyglot_and_custom_format_discovery passes with unchanged assertions; issue #38 shared-review hardening in FR-12 leaves project discovery and format configuration untouched."
+    "reason": "AC-07 test_projects.Projects.test_polyglot_and_custom_format_discovery passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave project discovery and format configuration untouched."
   },
   "FR-10": {
     "inputs": "68a9418c6fb56e63dc4440c874c7677322e720f3e9be3002d811ea624fcb09e3",
@@ -1826,7 +1826,7 @@
     "reason": "AC-08 test_obligations.Obligations.test_publish_once OBL-49 binds issue 31 offline and refreshed downstream obligation receipts preserve single-thread publication and marker deduplication."
   },
   "FR-11": {
-    "inputs": "7db1cb2d6d52364a950a60902da5a71def85690c48091ee453be0a60b290ee7f",
+    "inputs": "0dad00aac390f1530e352a8f16cae3414c86eed5e099daab4a31756306a87d96",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "885b7acd112556d5c74158af031a0296df80ba409ce6f97286e4482c9303ae2c",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -1878,7 +1878,7 @@
       "implementation:implementations/python/assessment.py": "f7b5e1569c309b6e72d77376e2da296436c42dfafdc42a6beb5ed9bf4129742e",
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
       "implementation:implementations/python/handbook.html": "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
@@ -1898,7 +1898,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "mapping:FR-11": "18927b7dc6fc53bf197287c57e6e898b50159fc9d3b009760184af4abe07c730",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
       "shared:.agents/skills/architecture-review/contract.json": "916015a06c5bb9a0d8e76a2afee067e316fac5c52fd2490c03665a5d4111b092",
@@ -2014,7 +2014,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
       "test:tests/python/test_projects.py": "b25f4b0a7653488694bc4f112349cc90e50d2635642096491fe7394a93adb5ee",
@@ -2022,10 +2022,10 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-09 test_development.Development.test_views passes with unchanged assertions; additive shared-review tests in test_development.py preserve development status, obligation, and view reporting."
+    "reason": "AC-09 test_development.Development.test_views passes with unchanged assertions; additive owned-oracle assertions in test_development.py and hoisted protected_paths preserve development status, obligation, and view reporting."
   },
   "FR-12": {
-    "inputs": "a069a2e0a1a79e3b3c4bf7e2a2a9798015d7c54a643d1c2b052fe6dc425eaf2f",
+    "inputs": "92c16a2ebc01c9e61db309e8850b42650537925abd78eaf7b9cf2e955e765592",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "76a88e6c2f04b8be40ec8eb0671628146665a844d8a777abd0e3968c3088ad35",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -2095,7 +2095,7 @@
       "contract:FM-10": "59a6faebab4709bb930e36bb23bf4728df1d7c8a3d67602a39526cd424b88911",
       "contract:FM-14": "c28bb4987f9a249236efede7772b5bd577fdb8c313d132044382e39128e0fc38",
       "contract:FM-15": "7f7de9ace0f6f8260bd90817e7c16d714f5b04bd066207f50ff1fe6167b656fd",
-      "contract:FM-29": "2c0d79e0b68d581d64f4296402587e92d9de5598c9cea369314fcb8301ad2fcd",
+      "contract:FM-29": "636f727522e8f979169c3b9d1d3f7eec5a0037d206313f5cfce3428c1a506f36",
       "contract:FM-46": "eb8327c51968e18bc75a9087ddd271a55599557b957ae547d9f36343855cbcc4",
       "contract:FR-01": "19f8437cd245b70ac87dae6569aa19c4cbda74ad6b3b4cc3c25bfb31db70da2c",
       "contract:FR-02": "1bd50c08c80334cd9ee433856417ee6f47e23fb28e7bb1bef100e455b8fa4c14",
@@ -2148,7 +2148,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -2177,7 +2177,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-12": "09a03aba4a19960ed9dd12502418cdcfad07a09afba0a93f9c891422008bc7bc",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -2295,7 +2295,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -2308,7 +2308,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2369,7 +2369,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -2399,14 +2399,14 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-10 test_development.ScopedReview.test_shared_deduplication_and_compaction alongside test_shared_multi_baseline_cohorts, test_retained_review_preview, test_declared_oracle_and_test_prefix_classification, and validator:bindings pass, confirming v2 witness deduplication and compaction, independent multi-baseline cohort authentication, retained review previews, and declared oracle/test protection under FM-29 and ADR-47."
+    "reason": "AC-10 test_development.ScopedReview.test_declared_oracle_and_test_prefix_classification and validator:bindings pass, confirming optional validator oracles = [...] protection (including component-owned FR-35 oracles excluded from implementation scoping and shared grouping), invalid oracles rejection, and hoisted protected_paths under FM-29 and ADR-47."
   },
   "FR-13": {
     "inputs": "daae4de5ce7999f8c098f739c7a8cf387cceee2ad6bdd743a4677b791625e3e1",
@@ -2642,7 +2642,7 @@
     "reason": "AC-11 test_adoption.Adoption.test_protected Added polyglot workflow profiles in shared workflows.json and test_adoption.py leave protected marker-bounded writes and atomic rollback untouched."
   },
   "FR-14": {
-    "inputs": "dcbb3b165d00af8cbad046b00f3dc4c3ae9bffad6070f3a45d3a4a24689a16e0",
+    "inputs": "7af923c359d398051cf1f881481755fc5178551c0991a9c70b2eac284ae6c898",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "acd432c9af8e92a06f1f51bbe07f3bf901cc7652f754d3353253670d27e4180b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -2772,7 +2772,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -2801,7 +2801,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-14": "74ebbe16461e35b96999a0208641367f781dbe82095b183d5a8cc2e5f250cd4f",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -2919,7 +2919,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -2935,7 +2935,7 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-12 test_adoption.Adoption.test_polyglot_agent_profiles passes with unchanged assertions; issue #38 verify skill guidance and FR-12 updates preserve agent pack installation and synchronization."
+    "reason": "AC-12 test_adoption.Adoption.test_polyglot_agent_profiles passes with unchanged assertions; optional validator oracles config and hoisted protected_paths preserve agent pack installation and synchronization."
   },
   "FR-15": {
     "inputs": "bdc32326b051201c5b605647860a41a37e243b72c7e42a2580e165829a02b28b",
@@ -3783,7 +3783,7 @@
     "reason": "AC-16 test_semantic.Graph.test_queries Polyglot semantic test and Workspace discovery updates leave bounded graph traversal, witness ordering and completeness reporting unchanged."
   },
   "FR-19": {
-    "inputs": "3a5f862bdfcc52358f2aac1567ea4b7d8c828e1fe8080a3d6f58c76e1dd6f8f3",
+    "inputs": "7d74bc1b38ccf7292fbee85c34ea724fdab4f848d0607045827e404ab653f61e",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0479f2274d18345d572e0276387bb9d9120d33451486531cc7ea923ff469a52a",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -3884,7 +3884,7 @@
       "implementation:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
       "implementation:implementations/python/handbook.html": "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
@@ -3906,7 +3906,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-19": "31010415be86a6968ea256598744bea9a0981cf7a5b9e2ac62893b04d30f4602",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -4024,7 +4024,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
@@ -4033,7 +4033,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4094,7 +4094,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -4124,17 +4124,17 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-17 test_queries.Queries.test_switch passes with unchanged assertions; issue #38 shared-review changes in FR-12 and contracts.py leave branch-switch query invalidation intact."
+    "reason": "AC-17 test_queries.Queries.test_switch passes with unchanged assertions; optional validator oracles config in verification.py and hoisted protected_paths in development.py leave branch-switch query invalidation intact."
   },
   "FR-20": {
-    "inputs": "6765de0c45dbfc3eb7265221b479e0c64e06cb976a480e84e7888e69c52bd7fb",
+    "inputs": "75217d0f57e3951961b5482fdc3c2e8ed46e2d9c6a42907a7458087183fd0080",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fc1457c20a6f29d51d7be739f8de2cbdb8b2ca1b2e4eb66a3b5dc47ae013a6f3",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -4238,7 +4238,7 @@
       "implementation:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
       "implementation:implementations/python/handbook.html": "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
@@ -4260,7 +4260,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-20": "b6944731df58b3a7173f1316beb3d9c8c65f4cef7b9ed4fea7b24454e49dbc90",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -4378,7 +4378,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
@@ -4387,7 +4387,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4448,7 +4448,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -4478,14 +4478,14 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-18 test_incremental.Replay.test_diamond passes with unchanged assertions; issue #38 shared-review hardening in FR-12 preserves incremental replay and diamond propagation."
+    "reason": "AC-18 test_incremental.Replay.test_diamond passes with unchanged assertions; optional validator oracles config in verification.py and hoisted protected_paths in development.py preserve incremental replay and diamond propagation."
   },
   "FR-21": {
     "inputs": "544427a1e97101369421745e858be94e9800569715c949f065baa59de4bff1e4",
@@ -4724,7 +4724,7 @@
     "reason": "AC-19 test_python_provider.PythonProvider.test_canonical_ast_across_versions Python function AST extraction and canonical syntax digests remain untouched for .py files while non-Python regions use verbatim UTF-8 spans."
   },
   "FR-23": {
-    "inputs": "0fe1e9c6042361b29f4c6a421c92a51d46b0a0ea6850309722a151455dde09b2",
+    "inputs": "d18ae9bfac614555472a9b3d5ca2033113f94a1ca1cc9354f65a3e425a6ae53c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "29d978c00f17992e94ff909823901f66c56d876e42fc7e3bbb8d4467d5c1aeb2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -4784,7 +4784,7 @@
       "contract:UC-15": "04727ba3b7be0bc85ccc4192d46ee9aa4b2341945c24e59dc9c9d36befa9e2c2",
       "format:semantic-review": "1",
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
       "implementation:implementations/python/observations.py": "be0d9961bdf9a9cbe6fcaee63787a202d90bdc42d3138acfab02e451de0c4cc4",
       "implementation:implementations/python/project.py": "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
@@ -4794,7 +4794,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "mapping:FR-23": "b37801fea7bd697ca333e0775e542307592d8d2d2476bb375b58e70051bc3fdf",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
       "shared:.agents/skills/architecture-review/contract.json": "916015a06c5bb9a0d8e76a2afee067e316fac5c52fd2490c03665a5d4111b092",
@@ -4910,7 +4910,7 @@
       "test:tests/python/test_adoption.py": "41dacbe64e46150580119b8bddf01c2a03ecf9bb7cfa1236dd0e9e30cacef156",
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
@@ -4919,7 +4919,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -4980,7 +4980,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -5010,17 +5010,17 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-21 test_revalidation.Revalidation.test_runtime_non_python_target passes with unchanged assertions; issue #38 shared-review updates in FR-12 preserve revalidation boundaries and runtime policy checks."
+    "reason": "AC-21 test_revalidation.Revalidation.test_runtime_non_python_target passes with unchanged assertions; optional validator oracles config in verification.py preserves revalidation boundaries and runtime policy checks."
   },
   "FR-24": {
-    "inputs": "7e758674939723541b6fa8b526f4e4ea8bf1aa5ca9fd57f0fc1afb8ecddb8e67",
+    "inputs": "e87eef4a358db4135861b3d522967584eb256ec6a423f20ab0f8bbb7a409b500",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "adf8f4e1e70ef4700d846a63d6c0c44526c0532cc7283942403fcc406ec67cd2",
       "binding:metadata/semantic.json#implementations/python/comparison.py": "7e3badff4b6d2c027e38a7d6e6cf3229cd149be39ce717b2dc68b197c7899951",
@@ -5089,7 +5089,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/handbook.html": "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
       "implementation:implementations/python/handbook.py": "e13e7df692203d4d1aeb1f381409e521012459ed8702ca7087699ad376672452",
       "implementation:implementations/python/incremental.py": "a5583c36b2689440699d44ffeeab430ad33802654de533b04252d1fb9872a7e3",
@@ -5104,7 +5104,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "mapping:FR-24": "5c4b4a43f4ffd91c7b5841fc38ac85d8d833bb4f52cc7fc7771f2917111e75de",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
       "shared:.agents/skills/architecture-review/contract.json": "916015a06c5bb9a0d8e76a2afee067e316fac5c52fd2490c03665a5d4111b092",
@@ -5221,7 +5221,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
@@ -5230,7 +5230,7 @@
       "test:tests/python/test_receipts.py": "9e45e9aa4510741a4c0b9d68f0890e85b6c10b2c5ece27ef6bf9762bcef48440",
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5291,7 +5291,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -5321,17 +5321,17 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-22 test_controlled.Controlled.test_obsolete passes with unchanged assertions; issue #38 preserves the exact review_state controlled-repair region and protected repair preconditions."
+    "reason": "AC-22 test_controlled.Controlled.test_obsolete passes with unchanged assertions; review_state controlled-repair region and protected repair preconditions remain untouched."
   },
   "FR-25": {
-    "inputs": "ffa7beca43aee9d6f8ae87c1b38067af7c84e6455ec715353db189b492749e02",
+    "inputs": "5409b8a952a257c81b23ab7bfad4a9a14b66a07fbb13e4dbe4d7761c43dc52a3",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "9f86c847d6af21cca63d514802f84ff71ce2fef562e0954380aabb41cef46a00",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -5470,7 +5470,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -5499,7 +5499,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-25": "315c1369f1ebbcc780929e50c163544156bbd3fbe2f004cd46d948655c5b5c8d",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -5617,7 +5617,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -5633,10 +5633,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses passes with unchanged assertions; issue #38 FR-12 and relevance-decisions refreshes leave read-only exploration and cited witnesses intact."
+    "reason": "AC-24 test_exploration.Exploration.test_scoped_witnesses passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave read-only exploration and cited witnesses intact."
   },
   "FR-26": {
-    "inputs": "7e75af97ee041fbd6aa3f9539e20548a0f6518cb8eb07aad4cfa42373a41a64c",
+    "inputs": "fc65f66327043f203c1a8afb3c16fe6214bf3733c374f7ecb6d3724b8b689da9",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "75801db691d817511dd0a2eed3e43f3ed982b69bb00b6cb4d5f5b5026c0a18d0",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -5738,7 +5738,7 @@
       "implementation:implementations/python/comparison.py": "daca9517a80869bea1b70b404a60b2b79fb94a69e49eaf65e78f85b7c21a96be",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
       "implementation:implementations/python/handbook.html": "973a00fa9816d0cfe7534810112890961a069f92b6b12b54ff0380a7d2b21ce6",
@@ -5760,7 +5760,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "mapping:FR-26": "657cf7249da3470ef1822a704a4dad47e570ecd46c7266a356958fee8d4a325b",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
       "shared:.agents/skills/architecture-review/contract.json": "916015a06c5bb9a0d8e76a2afee067e316fac5c52fd2490c03665a5d4111b092",
@@ -5877,7 +5877,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
@@ -5887,7 +5887,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "e31b446317629bca34bc2d8f73e463d71e6c74efc9e22fb1c0648c66c4507a80",
+      "validator:bindings": "7e98d88fee40b86a30eb933bb39d90cdcc44ea9cde9ebd1f88885c62af58bd21",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -5948,7 +5948,7 @@
       "validator:bindings:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:bindings:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -5978,13 +5978,13 @@
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:bindings:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:bindings:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
       "validator:bindings:metadata/semantic.json": "fffb29ddd0d7afc29e742ead05153bb56619eb9699d600ed5f72963350f46417",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f",
-      "validator:core": "ed20d303b7d0d03c97c6452c623efd5ce3d4c391c049a826dbcf5d68353444f7",
+      "validator:core": "1e45eb74ec0ce13f0567851745bf9aea05889775e972c249996b47508f67be46",
       "validator:core:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:core:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:core:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -6045,7 +6045,7 @@
       "validator:core:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "validator:core:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:core:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
-      "validator:core:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "validator:core:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "validator:core:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:core:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:core:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -6075,7 +6075,7 @@
       "validator:core:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:core:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "validator:core:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "validator:core:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "validator:core:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:core:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:core:metadata/core.json": "cf96ec0636d21dd4be0fc98b1c2b689aa67c80941d0d212dd3d1e7ea02365eb2",
       "validator:core:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
@@ -6083,10 +6083,10 @@
       "validator:core:tools/core_adapter.py": "3a3c487eac41c410234f4955f30361ddfe4edbb07599d904c66f142a7ff98c73",
       "validator:core:tools/core_contract.py": "63c1345a00bf22eda7efd1a271ca1bb5abdd73baa0afbea59c38b57045d40d19"
     },
-    "reason": "AC-26 test_selfhost.SelfHosting.test_drill passes with unchanged assertions; issue #38 preserves self-hosting audit bindings and the frozen-controller review_state repair boundary."
+    "reason": "AC-26 test_selfhost.SelfHosting.test_drill passes with unchanged assertions; self-hosting audit bindings and the frozen-controller review_state repair boundary remain intact."
   },
   "FR-30": {
-    "inputs": "69ad71893f0c8c9f0f7f380de5d4cbcca686857aff06ad63927969092c6a28e3",
+    "inputs": "5881b732fb81cd9052c701a2b464ed33e45a6aa587ab2ba5431e0a647a187b46",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "cd34b761135adb021e8982689b0307fc81a0434d9ea21bbb55bed32deac675d6",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6195,7 +6195,7 @@
       "implementation:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -6221,7 +6221,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-30": "2f288b61a9bec326bcec3185e38875b3d51ee1283afb972af7dfe8cee3a2b98c",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -6339,7 +6339,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -6351,10 +6351,10 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings passes with unchanged assertions; issue #38 CLI and FR-12 updates leave context-compilation selectors and process/component pairings intact."
+    "reason": "AC-31 test_relevance.RelevanceTests.test_union_preserves_pairings passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave context-compilation selectors and process/component pairings intact."
   },
   "FR-31": {
-    "inputs": "34bd2ee710ca4c318e099c9f5c10a9147a3543b444321dd29514b8a62bfa9a4d",
+    "inputs": "f3e84297b9a3947881af926ec9fa8b67b2b5dffe8ba795973a98340c1ef94485",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "64e0d5a8ab2031ee1ca916fb45471ddfdb7089cb7272eca791248f2a74977cee",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6429,7 +6429,7 @@
       "contract:FM-10": "59a6faebab4709bb930e36bb23bf4728df1d7c8a3d67602a39526cd424b88911",
       "contract:FM-14": "c28bb4987f9a249236efede7772b5bd577fdb8c313d132044382e39128e0fc38",
       "contract:FM-15": "7f7de9ace0f6f8260bd90817e7c16d714f5b04bd066207f50ff1fe6167b656fd",
-      "contract:FM-29": "2c0d79e0b68d581d64f4296402587e92d9de5598c9cea369314fcb8301ad2fcd",
+      "contract:FM-29": "636f727522e8f979169c3b9d1d3f7eec5a0037d206313f5cfce3428c1a506f36",
       "contract:FM-46": "eb8327c51968e18bc75a9087ddd271a55599557b957ae547d9f36343855cbcc4",
       "contract:FR-01": "19f8437cd245b70ac87dae6569aa19c4cbda74ad6b3b4cc3c25bfb31db70da2c",
       "contract:FR-02": "1bd50c08c80334cd9ee433856417ee6f47e23fb28e7bb1bef100e455b8fa4c14",
@@ -6488,7 +6488,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -6517,7 +6517,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-31": "415aa0a60e545e992705513147f57346673bff4059e657ba01410b2c28a6d167",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -6635,7 +6635,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -6649,10 +6649,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-32 test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner passes with unchanged assertions; issue #38 FR-12 and FM-29 updates preserve focused test preview and fallback rules."
+    "reason": "AC-32 test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner passes with unchanged assertions; FM-29 configured validator oracles clarification and development.py updates preserve focused test preview and fallback rules."
   },
   "FR-32": {
-    "inputs": "7359a8b159ddf2474ac68c94a647021a6cb1938184f6e46bd4607d7caa1fbc31",
+    "inputs": "8e303a0926dfc7a184c4de9173e242b67eaa56db493ecac61c8919142f7b0e7e",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8de58a6571e5ab02cc3cc531c3557b4721928a24d199cc5e214223026da993bf",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6784,7 +6784,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -6813,7 +6813,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-32": "2ced68de09d57e9d8e278d49e43bb1e0bdb301501c3f86d3be155e01252b3352",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -6931,7 +6931,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -6946,10 +6946,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage passes with unchanged assertions; issue #38 leaves framework relevancy classification and system-views generation intact."
+    "reason": "AC-33 test_relevance_adoption.Adoption.test_framework_coverage passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave framework relevancy classification and system-views generation intact."
   },
   "FR-33": {
-    "inputs": "03e60d4b6dd4c4070dc338ad3b395c02cad07fc14148cb20dae85f916cb47559",
+    "inputs": "3dbf94fdca2da8c55fb7704457c74e4e4979cad402f1907b7bffef89744cd26a",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "026431af8e6e36c41dd88f5ab7ec8025992c45b19a16527b77a2065879a815b2",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7031,7 +7031,7 @@
       "contract:FM-15": "7f7de9ace0f6f8260bd90817e7c16d714f5b04bd066207f50ff1fe6167b656fd",
       "contract:FM-16": "3584eff8c56346ef9cfd7e6c64e9d438b588253013965b7c25346f22ef26e65f",
       "contract:FM-17": "1847e564e5c10c051924d7c9d4e63fe049517ab235f767cd2fecf068b475c020",
-      "contract:FM-29": "2c0d79e0b68d581d64f4296402587e92d9de5598c9cea369314fcb8301ad2fcd",
+      "contract:FM-29": "636f727522e8f979169c3b9d1d3f7eec5a0037d206313f5cfce3428c1a506f36",
       "contract:FM-46": "eb8327c51968e18bc75a9087ddd271a55599557b957ae547d9f36343855cbcc4",
       "contract:FR-01": "19f8437cd245b70ac87dae6569aa19c4cbda74ad6b3b4cc3c25bfb31db70da2c",
       "contract:FR-02": "1bd50c08c80334cd9ee433856417ee6f47e23fb28e7bb1bef100e455b8fa4c14",
@@ -7093,7 +7093,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -7123,7 +7123,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-33": "77687beadd01b518f68986996f10f94e89c72dfeb08dfb3f5d484598022ad112",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -7241,7 +7241,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -7256,10 +7256,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts passes with unchanged assertions; issue #38 verify skill updates preserve installed workflow contracts and brief expansion."
+    "reason": "AC-34 test_relevance_adoption.Adoption.test_installed_contracts passes with unchanged assertions; FM-29 configured validator oracles clarification and development.py updates preserve installed workflow contracts and brief expansion."
   },
   "FR-34": {
-    "inputs": "491a980b30629666c6f6cb11d5d58dd5254fd5d24d08ff54e86c99e155723390",
+    "inputs": "3d2a6d9b4c9ec9a0a8bd713039782bc7cf20ceb29ae512ebbafb2a537a3b6fb0",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c7577c8e112d6dcaa669f44f031ca849bf433f1ce7db25957e445e4177c2cb71",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7418,7 +7418,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -7448,7 +7448,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-34": "7b9113c62d69f17654eb52b45776542eb55ab2b59af12da8b1022eb433961794",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -7567,7 +7567,7 @@
       "test:tests/python/test_change_gate.py": "0c0abd364da4a3df44adb1335229a735df51139c396d4d68f7491590b27505a2",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_hook_activation.py": "86d4f72c1ed125bfb9f16e0859e77db600bafcbd408b949c0fe722eb558fb753",
@@ -7583,10 +7583,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance passes with unchanged assertions; issue #38 FR-12 and relevance-decisions updates preserve staged relevancy enforcement."
+    "reason": "AC-35 test_relevance_adoption.Adoption.test_staged_relevance passes with unchanged assertions; optional validator oracles config and hoisted protected_paths preserve staged relevancy enforcement."
   },
   "FR-35": {
-    "inputs": "80f07b3eeea109b5094d364d8b646b61d27cf6ee295f3f14a467249afefc1016",
+    "inputs": "b135acf0ec7db21a1b59998a56aefb86b32bda112c8a91588d0cea48b67252d5",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "69c5810205f4840ce91a36ff3bbaf0e038b558b39f5595431fb318227b1a28d6",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7726,7 +7726,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -7755,7 +7755,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-35": "d114d0963a725e9a2f47d35503596b5fa4f3a605ca9d50bff51fb4cbdeb6a25a",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -7873,7 +7873,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -7889,10 +7889,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-36 test_relevance_review.Review.test_region_scoped_witness_preserves_comments passes with unchanged assertions; issue #38 leaves candidate omission detection and region-scoped witnesses intact."
+    "reason": "AC-36 test_relevance_review.Review.test_region_scoped_witness_preserves_comments passes with unchanged assertions; complete-ownership validator oracles stay protected without affecting candidate omission detection or region-scoped witnesses."
   },
   "FR-36": {
-    "inputs": "1b32b76fdaa384534ed4e01db40f5c3c49ff6acab17a279a675e49c08ad5818d",
+    "inputs": "0ba24163c1dceb44a8ed658d7cdcfaa7ebba8c6f5e41d3261729a2d262c73483",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "2784d9a995e6c9bd576713291378bed9950817aaa1a1ce7ae6563e2afce0fdba",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -8035,7 +8035,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -8064,7 +8064,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-36": "cdc35ecaa038448219370dffe10139fed42316e72af0d96acb2fde6555bfb7e0",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -8182,7 +8182,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -8198,10 +8198,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness passes with unchanged assertions; refreshed relevance-decisions fingerprints and issue #38 FR-12 updates preserve disposition freshness checks."
+    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness passes with unchanged assertions; optional validator oracles config and hoisted protected_paths preserve disposition freshness checks."
   },
   "FR-37": {
-    "inputs": "cd631315eb17047ab848a474ed5edee2e82b7a88f3479b9a72da75a78d348d8b",
+    "inputs": "2df8e4683d0524bb2bff39bba25c83416736d027bd2d32c2a38159bc8a7663ae",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "dcf9a235c0995551e86e81e275f9e74ae9cd02f892671c6c949854e027a97736",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -8368,7 +8368,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -8398,7 +8398,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-37": "bcf1f2f3a924f4cd4d0d8e7145e19f619382587717cda1aae4482f677aba28a1",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -8517,7 +8517,7 @@
       "test:tests/python/test_change_gate.py": "0c0abd364da4a3df44adb1335229a735df51139c396d4d68f7491590b27505a2",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_hook_activation.py": "86d4f72c1ed125bfb9f16e0859e77db600bafcbd408b949c0fe722eb558fb753",
@@ -8534,7 +8534,7 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-38 test_relevance_review.Review.test_incremental_review passes with unchanged assertions; issue #38 FR-12 and relevance-decisions refreshes preserve incremental relevance-review enforcement."
+    "reason": "AC-38 test_relevance_review.Review.test_incremental_review passes with unchanged assertions; optional validator oracles config and hoisted protected_paths preserve incremental relevance-review enforcement."
   },
   "FR-38": {
     "inputs": "c6cbe5d6b9020eb8dcd04934216d4c74930f6ee106cec3e90ad1b905618e2225",
@@ -8763,7 +8763,7 @@
     "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses passes with unchanged assertions; refreshed relevance-decisions fingerprints leave reflective schema witnesses intact."
   },
   "FR-39": {
-    "inputs": "3582aebda684761b120e68f9333c9988ec81e4ccefec2d55323c3bf61dba365f",
+    "inputs": "6bfad902cf7c658e90838fa718f217c2a158bbd334e734ba481d25909c1dea75",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a5a53d5446a7e8b6b75cdb163d551f9f2e8c446234c14aee610cabe0af5371f5",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -8888,7 +8888,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -8917,7 +8917,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-39": "c02f7ca294aa7fe88a74274d71bd887bfea02a5137ec700260b108ca69f23daf",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -9035,7 +9035,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -9051,10 +9051,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection passes with unchanged assertions; issue #38 FR-12 updates leave ontology model projection and domain dimensions intact."
+    "reason": "AC-40 test_relevance.RelevanceTests.test_model_projection passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave ontology model projection and domain dimensions intact."
   },
   "FR-40": {
-    "inputs": "922dc9840c51254f606dc051875549c161b4610153c707e841dcbcffbef3659a",
+    "inputs": "d7dc267a3ee7a920e298170ff4f8eeee09b57c9a8d228fefaa7bfd591c4c655f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a3411d6ef5f85565b8d796cd2c0e51c7d23a78fafdd62ca16a67b09f2dedc8fb",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9182,7 +9182,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -9212,7 +9212,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-40": "3c94fb3cdcd43ebd1d4cbb56efa42e870b20f9638b625a9c49d492501d7203b7",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -9331,7 +9331,7 @@
       "test:tests/python/test_capabilities.py": "3b4c9f96afc1380d117f20cc347c16e49238b60f214ba6391fd1076ab64d0ca2",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -9347,10 +9347,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary passes with unchanged assertions; issue #38 FR-12 and CLI dispatch updates leave typed capability planning and effect boundaries intact."
+    "reason": "AC-41 test_capabilities.Capabilities.test_effect_boundary passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave typed capability planning and effect boundaries intact."
   },
   "FR-41": {
-    "inputs": "6bb3e872120fc18ae8f4c4faa7570298563b4dc80c8cf7fb1097f9f2976e3fc5",
+    "inputs": "74897a2354744e0b8ba4f2a6b9bbdf7dad2b3af2607a349ad062a935fdf4ec17",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "12afd4a16155c1c917a7f388df6dc6b5a9745646846471eced5f64c9d98f4130",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -9441,7 +9441,7 @@
       "implementation:implementations/python/composition.py": "f46ab7e74f8fdad9410e34954b1a231a1c8b726ae4a02397a859195d103b96ac",
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -9463,7 +9463,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-41": "4d26f7afec8fade95579eabebda0c3d8302f89b9d4097c94971a28bdcac1a27a",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -9581,7 +9581,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
       "test:tests/python/test_obligations.py": "9d713497a1f6283e9efe2cf36ee99bdc681361267a2e452d3770dacc8c0c8066",
@@ -9593,10 +9593,10 @@
       "test:tests/python/test_rules.py": "3d305f84e3cbf624417d05dbf66203da76e2a20aef564ea628e21ce1cbb183af",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-42 test_rules.Rules.test_completeness passes with unchanged assertions; issue #38 FR-12 updates leave declarative rule evaluation and scoped completeness intact."
+    "reason": "AC-42 test_rules.Rules.test_completeness passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave declarative rule evaluation and scoped completeness intact."
   },
   "FR-42": {
-    "inputs": "5425cc1410ff95df8d066c20358f76d3c34b4fc930a8bdcd95df4af5449c7928",
+    "inputs": "f4e87255d639521d8283e9a08245555a533f5ae4694c12629e1ceb59b5ea8302",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "294c3f5321b6b1b4bb015cb5ae74370a2e3720982f9d90dae708e933b5b414c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9728,7 +9728,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -9757,7 +9757,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-42": "992e85209eb3d707ac35ac9094623425711fa0edbfdc08312dd552fdc28fb511",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -9875,7 +9875,7 @@
       "test:tests/python/test_bootstrap.py": "df51144c9b569a292c4deeb38481e9a67c6cdbafe5823cb0ce36deb924a66afd",
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -9894,10 +9894,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-43 test_learning.Learning.test_independent_decision passes with unchanged assertions; issue #38 FR-12 updates leave ontology learning proposal isolation and independent review intact."
+    "reason": "AC-43 test_learning.Learning.test_independent_decision passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave ontology learning proposal isolation and independent review intact."
   },
   "FR-43": {
-    "inputs": "c4b546683986934f11ae1280c00af118e49b244a6f5853720fae35e505f2288c",
+    "inputs": "c4821ac474d5f451e15999777b36c42db4b10575c03a4f02ba43562025d8bed7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "e02e46b192186dcd91feadeb6e103a82eb76f412d81992365b2fbdab9ec95933",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10031,7 +10031,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
       "implementation:implementations/python/github_issues.py": "f2345c66eb2b584bf67a332bcbb4296e8204567d76d575eb37097a374aec9427",
@@ -10060,7 +10060,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-43": "10cb591762c5eaa3ef0425151fc96f70c581696eff2a1270f44e49392535c88d",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -10179,7 +10179,7 @@
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_composition.py": "e186e8fd91ef9c8ccfaacc5262a80be2835f2ff4b0cd036aa4296b8909cdb327",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_incremental.py": "ebcbf932a0b358310dbb9e3c9ad315883562f9ccfacfb5da054bf42470e8ec45",
@@ -10198,10 +10198,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-44 test_composition.Composition.test_invalidation passes with unchanged assertions; issue #38 FR-12 updates leave versioned ontology composition and invalidation intact."
+    "reason": "AC-44 test_composition.Composition.test_invalidation passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave versioned ontology composition and invalidation intact."
   },
   "FR-44": {
-    "inputs": "a1557d32da345fec03c233992ebe7b20b79692f1f3b511767855c9d7c79bd5d9",
+    "inputs": "c305091ff7292b98c5d95ce74a170ec8cb146732a328871560ecc6c38cf734df",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8f0c81e10e96646bc92796aff78938e2f4d67c91fe941b55bfe21771a02e8f7b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10347,7 +10347,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -10378,7 +10378,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-44": "dbf39e2c8631873f2249a96b2ac392ac137c2a90632dcc67264ffb442c3835b9",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -10500,7 +10500,7 @@
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_composition.py": "e186e8fd91ef9c8ccfaacc5262a80be2835f2ff4b0cd036aa4296b8909cdb327",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
       "test:tests/python/test_hook_activation.py": "86d4f72c1ed125bfb9f16e0859e77db600bafcbd408b949c0fe722eb558fb753",
@@ -10520,10 +10520,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-45 test_assessment.Assessment.test_permissions passes with unchanged assertions; issue #38 FR-12 updates leave frozen-controller competency assessment and permission boundaries intact."
+    "reason": "AC-45 test_assessment.Assessment.test_permissions passes with unchanged assertions; optional validator oracles config and hoisted protected_paths leave frozen-controller competency assessment and permission boundaries intact."
   },
   "FR-45": {
-    "inputs": "09ee1149ae9fd5554f3ce8b6de2dcfc3bbf3ba5c766380248673ab631baa4eec",
+    "inputs": "44b1c27d51d1010df82e56db71ca801c7625d465fdd9acc3b2b2025c51d81a24",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6d9e957a4ec239a86e1a98886836fe87b7c5727c0d44b8d7fb85c079700d7e0e",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10673,7 +10673,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -10704,7 +10704,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-45": "9de0711c40dc5883e7be823e79ab9a54e425e9b4fd7cd9ccf30ca76d7b56bdc0",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -10826,7 +10826,7 @@
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_composition.py": "e186e8fd91ef9c8ccfaacc5262a80be2835f2ff4b0cd036aa4296b8909cdb327",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_guidance.py": "f075a1a7074b31418eae0eb35039ccdfbd9d05dad20b2a9073b1fedb5455f1f4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
@@ -10847,10 +10847,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-46 test_guidance.Guidance.test_decisions passes with unchanged assertions; issue #38 verify skill updates preserve ontology workflow guidance and decision boundaries."
+    "reason": "AC-46 test_guidance.Guidance.test_decisions passes with unchanged assertions; optional validator oracles config and hoisted protected_paths preserve ontology workflow guidance and decision boundaries."
   },
   "FR-46": {
-    "inputs": "55cffafe960a023aa234bf5469f8d8a95f06713ef4f3c4947e4eea962bfb7bce",
+    "inputs": "de84d949a8bd7c4c98d33ee55c547246d541e7135877f6d4b96282793cf68277",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5030dfd46176c742366bb55367abce8a6e4162ba92c4561b98b283fdfb156a7b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -11001,7 +11001,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -11032,7 +11032,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-46": "be930b385d94ee8e4de85bae93ff039dec5771bb86347a621ed085c973fd2d5f",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -11154,7 +11154,7 @@
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_composition.py": "e186e8fd91ef9c8ccfaacc5262a80be2835f2ff4b0cd036aa4296b8909cdb327",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_guidance.py": "f075a1a7074b31418eae0eb35039ccdfbd9d05dad20b2a9073b1fedb5455f1f4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
@@ -11175,10 +11175,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-47 test_guidance.Guidance.test_specialists passes with unchanged assertions; issue #38 verify skill updates preserve specialist ontology maintenance and reasoning workflows."
+    "reason": "AC-47 test_guidance.Guidance.test_specialists passes with unchanged assertions; optional validator oracles config and hoisted protected_paths preserve specialist ontology maintenance and reasoning workflows."
   },
   "FR-47": {
-    "inputs": "9f4fff865c72219ae51de49ec6d040100cfeff3a8c83b6cf2561b6cd91cd8309",
+    "inputs": "7dbd8e0817b99f98002f721aad80558b0527928a2074448511ed8bc24d45ed53",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0762731264c506b364a23882510c7fee4e5034e501643e4bde1c19101b1dafac",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -11330,7 +11330,7 @@
       "implementation:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "implementation:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "implementation:implementations/python/coverage.html": "6a8db3dc496802b0b857498acf37d75e87061e0620ff3ed249bd707c21a25265",
-      "implementation:implementations/python/development.py": "98f50a7e809e2576e1118d502647de79a1bc25906b24e79c9d2e882ff4efc380",
+      "implementation:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
       "implementation:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "implementation:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "implementation:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -11361,7 +11361,7 @@
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
       "implementation:implementations/python/specmake.py": "b65ca37732637c2f822ee8a403771631ec62b31ed8dc0f686cf15720ca006347",
-      "implementation:implementations/python/verification.py": "79e99fb346fedec22554ae457fa687b28c350b5ff06ceab9815de275e00f739f",
+      "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-47": "9870edc5368d8cf957fca0ba6e6fbcae31808b6e3f831197dff26a72da502b0f",
       "shared:.agents/skills/architecture-review/SKILL.md": "3379fded35232510f59bb88c49692a671a8f4d3644bf4f1aecbdb498f6891646",
@@ -11483,7 +11483,7 @@
       "test:tests/python/test_comparison.py": "63c31cb6a6c4205feaef547c971bf671709fb7f2e44b7f2f49fe8f3260b4ae9d",
       "test:tests/python/test_composition.py": "e186e8fd91ef9c8ccfaacc5262a80be2835f2ff4b0cd036aa4296b8909cdb327",
       "test:tests/python/test_controlled.py": "c6cc7cf16949e324b8bcf3de339ca4005bc9d23b86ed76db169d73b8d9bc4866",
-      "test:tests/python/test_development.py": "df0ce0c7f81a0f15003db1e920fa80eb0f898ef452af6a27fe0d4eeb9972a783",
+      "test:tests/python/test_development.py": "45c75f719880b0f537bbd84f5445a6b2563e9a57e3994fa0b2dfcc163b8873b4",
       "test:tests/python/test_exploration.py": "e325d065edeedf82e0538f356f03b646b7e2f74905ec0a72bdb0d0586dcc69f2",
       "test:tests/python/test_guidance.py": "f075a1a7074b31418eae0eb35039ccdfbd9d05dad20b2a9073b1fedb5455f1f4",
       "test:tests/python/test_histories.py": "541779a2ccf3684ef2c2f85d10598a975684247fd3c63dead8bbf4e016a8cea6",
@@ -11504,6 +11504,6 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-48 test_guidance.Guidance.test_coverage passes with unchanged assertions; issue #38 verify skill updates preserve agent guidance coverage checks."
+    "reason": "AC-48 test_guidance.Guidance.test_coverage passes with unchanged assertions; optional validator oracles config and hoisted protected_paths preserve agent guidance coverage checks."
   }
 }
