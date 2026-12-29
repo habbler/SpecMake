@@ -26,6 +26,7 @@ Event = dict[str, Any]
 INSTRUMENT_VERSION = "1"
 MAX_LOG_BYTES = 1024 * 1024
 MAX_SESSIONS = 20
+MAX_AFFECTED_CONSUMERS = 4096
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 SAFE_SHA = re.compile(r"^(?:[0-9a-fA-F]{7,64}|HEAD)$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -35,7 +36,7 @@ CAUSE = re.compile(r"^[a-z][a-z0-9_]{0,31}$")
 
 OUTCOMES = ("completed", "pending", "failed", "interrupted", "unknown")
 SESSION_OUTCOMES = ("complete", "completed", "incomplete", "pending", "failed", "interrupted", "unknown")
-CAUSES = ("initial", "repeat", "retry", "recovery", "changed_input")
+CAUSES = ("initial", "repeat", "retry", "recovery", "changed_input", "unknown_input")
 STAGES = (
     "discover",
     "design",
@@ -52,6 +53,7 @@ STAGES = (
 OPERATIONS = (
     "build",
     "test",
+    "test_selection",
     "typing",
     "full_suite",
     "shared_review",
@@ -253,8 +255,12 @@ def _load_meta(session_dir: Path) -> Record:
     if not path.is_file():
         raise ValueError("missing workflow effort session metadata")
     try:
-        data = json.loads(path.read_text("utf-8"))
-    except (OSError, ValueError) as exc:
+        text = path.read_text("utf-8")
+    except OSError:
+        raise
+    try:
+        data = json.loads(text)
+    except ValueError as exc:
         raise ValueError("invalid workflow effort session metadata") from exc
     if not isinstance(data, dict) or data.get("version") != 1:
         raise ValueError("invalid workflow effort session metadata")
@@ -357,18 +363,48 @@ def _append_event_unlocked(session_dir: Path, meta: Record, event: Event) -> boo
     return True
 
 
+def _failure_state(prior: list[Event]) -> tuple[bool, str | None]:
+    active = False
+    failed_digest: str | None = None
+    for event in sorted(prior, key=lambda item: int(item["id"])):
+        outcome = event["outcome"]
+        if outcome in ("failed", "interrupted", "unknown"):
+            active = True
+            failed_digest = event["input_digest"] if isinstance(event["input_digest"], str) else None
+        elif outcome in ("completed", "pending"):
+            active = False
+            failed_digest = None
+    return active, failed_digest
+
+
+def _classify_relation(
+    prior: list[Event],
+    operation: str,
+    stage: str,
+    digest: str | None,
+) -> tuple[str, bool]:
+    same_scope = [e for e in prior if e["operation"] == operation and e["stage"] == stage]
+    if not same_scope:
+        return "initial", False
+    active, failed_digest = _failure_state(same_scope)
+    seen = {e["input_digest"] for e in same_scope if isinstance(e["input_digest"], str)}
+    repeat = digest is not None and digest in seen
+    if digest is None:
+        if active:
+            return "retry", False
+        return "unknown_input", False
+    if active:
+        if failed_digest is not None and failed_digest != digest:
+            return "recovery", repeat
+        return "retry", repeat
+    if repeat:
+        return "repeat", True
+    return "changed_input", False
+
+
 def _cause_for(events: list[Event], operation: str, stage: str, digest: str | None) -> str:
-    prior = [e for e in events if e["operation"] == operation and e["stage"] == stage]
-    if not prior:
-        return "initial"
-    same = [e for e in prior if digest is not None and e["input_digest"] == digest]
-    if same:
-        if same[-1]["outcome"] in ("failed", "interrupted", "unknown"):
-            return "retry"
-        return "repeat"
-    if any(e["outcome"] in ("failed", "interrupted", "unknown") for e in prior):
-        return "recovery"
-    return "changed_input"
+    cause, _ = _classify_relation(events, operation, stage, digest)
+    return cause
 
 
 def create_session(
@@ -440,6 +476,8 @@ def create_session(
         "write_failure": False,
         "internal_enabled": bool(internal_enabled),
         "source_has_instrumentation": bool(source_has_instrumentation),
+        "affected_consumer_digests": [],
+        "affected_consumer_overflow": False,
     }
     try:
         _write_meta(path, meta)
@@ -613,6 +651,13 @@ def active() -> bool:
     return context_from_env() is not None
 
 
+def _consumer_digest(meta: Record, key: str) -> str | None:
+    scope = meta.get("fixture_digest") or meta.get("base_sha") or meta.get("config_digest")
+    if not isinstance(scope, str) or not scope:
+        return None
+    return hashlib.sha256((scope + "\0" + key).encode("utf-8")).hexdigest()
+
+
 def record_internal(
     operation: str,
     input_digest: str | None,
@@ -620,6 +665,8 @@ def record_internal(
     duration_ms: int,
     exit_code: int | None = None,
     counts: dict[str, int] | None = None,
+    *,
+    affected_consumers: list[str] | None = None,
 ) -> None:
     """Record work an instrumented function actually performed; never alter its result."""
     context = context_from_env()
@@ -654,6 +701,24 @@ def record_internal(
             if not _append_event_unlocked(session_dir, meta, event):
                 _write_meta(session_dir, meta)
                 return
+            if affected_consumers is not None:
+                stored = meta.get("affected_consumer_digests")
+                if not isinstance(stored, list) or any(not isinstance(item, str) for item in stored):
+                    stored = []
+                union = set(stored)
+                overflow = bool(meta.get("affected_consumer_overflow", False))
+                for key in sorted({str(item) for item in affected_consumers}):
+                    item = _consumer_digest(meta, key)
+                    if item is None:
+                        overflow = True
+                        break
+                    if item not in union:
+                        if len(union) >= MAX_AFFECTED_CONSUMERS:
+                            overflow = True
+                            break
+                        union.add(item)
+                meta["affected_consumer_digests"] = sorted(union)
+                meta["affected_consumer_overflow"] = overflow
             _write_meta(session_dir, meta)
     except Exception:
         mark_write_failure(session_dir)
@@ -674,26 +739,58 @@ def _project_stats(events: list[Event]) -> Record:
     validators = [e for e in events if e["operation"] == "validator_launch"]
     ordered = sorted(events, key=lambda item: int(item["id"]))
     seen: set[tuple[str, str, str]] = set()
+    failure: dict[tuple[str, str], tuple[bool, str | None]] = {}
+    prior_scope: set[tuple[str, str]] = set()
     repeats = 0
-    failed_ops: set[tuple[str, str]] = set()
+    command_repeats = 0
+    internal_repeats = 0
     retries = 0
     recoveries = 0
+    computed_causes: dict[int, str] = {}
     for event in ordered:
         operation = str(event["operation"])
         stage = str(event["stage"])
         digest = event["input_digest"]
-        key = (operation, stage, str(digest)) if isinstance(digest, str) else None
-        if key is not None:
-            if key in seen:
-                repeats += 1
-            seen.add(key)
+        key = (operation, stage, digest) if isinstance(digest, str) else None
         op_stage = (operation, stage)
-        if op_stage in failed_ops:
+        active, failed_digest = failure.get(op_stage, (False, None))
+        repeat = key is not None and key in seen
+        if digest is None:
+            if active:
+                cause = "retry"
+            elif op_stage in prior_scope:
+                cause = "unknown_input"
+            else:
+                cause = "initial"
+        elif active:
+            if failed_digest is not None and failed_digest != digest:
+                cause = "recovery"
+            else:
+                cause = "retry"
+        elif repeat:
+            cause = "repeat"
+        elif op_stage in prior_scope:
+            cause = "changed_input"
+        else:
+            cause = "initial"
+        computed_causes[int(event["id"])] = cause
+        if repeat:
+            repeats += 1
+            if event["parent_id"] is None:
+                command_repeats += 1
+            else:
+                internal_repeats += 1
+        if cause in ("retry", "recovery"):
             retries += 1
-            if event["cause"] == "recovery":
-                recoveries += 1
-        if event["outcome"] == "failed":
-            failed_ops.add(op_stage)
+        if cause == "recovery":
+            recoveries += 1
+        if key is not None:
+            seen.add(key)
+        prior_scope.add(op_stage)
+        if event["outcome"] in ("failed", "interrupted", "unknown"):
+            failure[op_stage] = (True, digest if isinstance(digest, str) else None)
+        elif event["outcome"] in ("completed", "pending"):
+            failure[op_stage] = (False, None)
     outcomes = {name: sum(1 for e in events if e["outcome"] == name) for name in OUTCOMES}
     unfinished = sum(
         1 for e in events
@@ -713,6 +810,8 @@ def _project_stats(events: list[Event]) -> Record:
     unknown_ownership = count_max(planner, "unknown_ownership")
     validator_runs = count_sum(validators, "validator_launches")
     full_suites = sum(1 for e in commands if e["operation"] == "full_suite")
+    focused_attempts = sum(1 for e in commands if e["operation"] == "test")
+    selection_attempts = sum(1 for e in commands if e["operation"] == "test_selection")
     rebuilds = sum(1 for e in commands if e["operation"] == "build")
     typing_attempts = sum(1 for e in commands if e["operation"] == "typing")
     opaque_commands = sum(1 for e in commands if e["operation"] == "opaque")
@@ -732,7 +831,10 @@ def _project_stats(events: list[Event]) -> Record:
         "planner": planner,
         "validators": validators,
         "ordered": ordered,
+        "computed_causes": computed_causes,
         "repeats": repeats,
+        "command_repeats": command_repeats,
+        "internal_repeats": internal_repeats,
         "retries": retries,
         "recoveries": recoveries,
         "outcomes": outcomes,
@@ -745,11 +847,24 @@ def _project_stats(events: list[Event]) -> Record:
         "unknown_ownership": unknown_ownership,
         "validator_runs": validator_runs,
         "full_suites": full_suites,
+        "focused_attempts": focused_attempts,
+        "selection_attempts": selection_attempts,
         "rebuilds": rebuilds,
         "typing_attempts": typing_attempts,
         "opaque_commands": opaque_commands,
         "stage_totals": stage_totals,
     }
+
+
+def _affected_claims_value(meta: Record, stats: Record) -> int | None:
+    if not stats["planner"]:
+        return None
+    if bool(meta.get("affected_consumer_overflow", False)):
+        return None
+    stored = meta.get("affected_consumer_digests")
+    if not isinstance(stored, list) or any(not isinstance(item, str) for item in stored):
+        return None
+    return len(set(stored))
 
 
 def _coverage(meta: Record, events: list[Event], stats: Record) -> Record:
@@ -779,8 +894,16 @@ def _coverage(meta: Record, events: list[Event], stats: Record) -> Record:
         internal_reason = "no internal planner observations recorded"
     if internal_status != "available":
         missing.append({"field": "internal_instrumentation", "reason": internal_reason})
-    if stats["affected_claims"] is None:
-        reason = internal_reason if internal_status != "available" else "no planner observation in session"
+    affected_value = _affected_claims_value(meta, stats)
+    if affected_value is None:
+        if internal_status != "available":
+            reason = internal_reason
+        elif bool(meta.get("affected_consumer_overflow", False)):
+            reason = "affected consumer union exceeded bound"
+        elif not stats["planner"]:
+            reason = "no planner observation in session"
+        else:
+            reason = "affected consumer identity unavailable"
         missing.append({"field": "affected_claims", "reason": reason})
     if internal_status != "available" or (stats["opaque_commands"] and not stats["planner"]):
         reason = internal_reason if internal_status != "available" else "opaque command may hide planner work"
@@ -796,7 +919,7 @@ def _coverage(meta: Record, events: list[Event], stats: Record) -> Record:
         missing.append({"field": "variant", "reason": "workload variant not supplied"})
     if meta.get("ended_at_ms") is None:
         missing.append({"field": "elapsed_ms", "reason": "session not finished"})
-    if stats["affected_claims"] == 0:
+    if affected_value == 0:
         missing.append({"field": "cost_per_affected_claim", "reason": "zero affected claims"})
     if stats["opaque_commands"]:
         missing.append({"field": "command_classification", "reason": "opaque command recorded"})
@@ -824,45 +947,44 @@ def _coverage(meta: Record, events: list[Event], stats: Record) -> Record:
 def _summary(meta: Record, events: list[Event], stats: Record, coverage: Record) -> Record:
     warnings: list[Record] = []
     planner = stats["planner"]
-    affected = stats["affected_claims"]
     planner_calls = len(planner)
-    repeated_plans = 0
     if planner:
-        seen: set[str] = set()
+        grouped: dict[tuple[str, str | None], list[Event]] = {}
         for event in planner:
-            digest = event["input_digest"]
-            if isinstance(digest, str):
-                if digest in seen:
-                    repeated_plans += 1
-                seen.add(digest)
-    if planner:
-        fanout = any(
-            int(e["counts"].get("eligible_groups", 0)) > 0
-            and int(e["counts"].get("consumer_visits", 0)) > max(1, int(e["counts"].get("changed_digests", 0)))
-            for e in planner
-        )
-        meaningful = any(
-            int(e["counts"].get("changed_digests", 0)) > 0
-            or int(e["counts"].get("eligible_groups", 0)) > 0
-            for e in planner
-        )
-        if meaningful and (repeated_plans or fanout):
-            stages = sorted({str(e["stage"]) for e in planner})
-            stage = stages[0] if len(stages) == 1 else ",".join(stages)
-            cause = (
-                "same full plan recomputed for each consumer"
-                if planner_calls > 1 and repeated_plans
-                else "unchanged full plan requested again"
-                if repeated_plans
-                else "one eligible shared transition repeated per consumer"
+            digest_value = event["input_digest"]
+            digest_key = digest_value if isinstance(digest_value, str) else None
+            grouped.setdefault((str(event["stage"]), digest_key), []).append(event)
+        for (stage, digest_key), stage_events in sorted(
+            grouped.items(), key=lambda item: (item[0][0], item[0][1] or "")
+        ):
+            repeated_plans = max(0, len(stage_events) - 1) if digest_key is not None else 0
+            fanout = any(
+                int(e["counts"].get("eligible_groups", 0)) > 0
+                and int(e["counts"].get("consumer_visits", 0)) > max(1, int(e["counts"].get("changed_digests", 0)))
+                for e in stage_events
             )
-            warnings.append({
-                "code": "repeated_planner_work",
-                "stage": stage,
-                "cause": cause,
-                "action": "preview the existing shared-review plan with: python3 implementations/python/specmake.py shared-review --summary",
-                "automatic_action": "none; recorder never approves, suppresses or skips work",
-            })
+            meaningful = any(
+                int(e["counts"].get("changed_digests", 0)) > 0
+                or int(e["counts"].get("eligible_groups", 0)) > 0
+                for e in stage_events
+            )
+            if meaningful and (repeated_plans or fanout):
+                cause = (
+                    "same full plan recomputed for each consumer"
+                    if len(stage_events) > 1 and repeated_plans
+                    else "unchanged full plan requested again"
+                    if repeated_plans
+                    else "one eligible shared transition repeated per consumer"
+                )
+                warnings.append({
+                    "code": "repeated_planner_work",
+                    "stage": stage,
+                    "operation": "preservation_plan",
+                    "input_digest": digest_key,
+                    "cause": cause,
+                    "action": "preview the existing shared-review plan with: python3 implementations/python/specmake.py shared-review --summary",
+                    "automatic_action": "none; recorder never approves, suppresses or skips work",
+                })
     elif coverage["internal_instrumentation"] != "available":
         warnings.append({
             "code": "unknown_internal_coverage",
@@ -875,7 +997,7 @@ def _summary(meta: Record, events: list[Event], stats: Record, coverage: Record)
     internal_known = coverage.get("internal_instrumentation") == "available"
     planner_known = internal_known and not (stats["opaque_commands"] and not planner)
     validator_known = internal_known and not (stats["opaque_commands"] and not stats["validators"])
-    affected_value = stats["affected_claims"] if planner_known else None
+    affected_value = _affected_claims_value(meta, stats) if planner_known else None
     planner_calls_value: int | None = planner_calls if planner_known else None
     consumer_visits_value: int | None = stats["consumer_visits"] if planner_known else None
     possible_groups_value: int | None = stats["possible_groups"] if planner_known else None
@@ -914,6 +1036,8 @@ def _summary(meta: Record, events: list[Event], stats: Record, coverage: Record)
         "retries": stats["retries"],
         "recoveries": stats["recoveries"],
         "repeats": stats["repeats"],
+        "command_repeats": stats["command_repeats"],
+        "internal_repeats": stats["internal_repeats"],
         "commands": len(stats["commands"]),
         "planner_calls": planner_calls_value,
         "consumer_visits": consumer_visits_value,
@@ -925,6 +1049,9 @@ def _summary(meta: Record, events: list[Event], stats: Record, coverage: Record)
         "unknown_ownership": unknown_ownership_value,
         "validator_runs": validator_runs_value,
         "full_suites": stats["full_suites"],
+        "focused_attempts": stats["focused_attempts"],
+        "test_attempts": stats["focused_attempts"] + stats["full_suites"],
+        "selection_attempts": stats["selection_attempts"],
         "rebuilds": stats["rebuilds"],
         "typing_attempts": stats["typing_attempts"],
         "fixture_recovery_actions": stats["recoveries"],
@@ -939,8 +1066,12 @@ def _summary(meta: Record, events: list[Event], stats: Record, coverage: Record)
             "consumer_visits": consumer_visits_value,
             "validator_runs": validator_runs_value,
             "repeats": stats["repeats"],
+            "command_repeats": stats["command_repeats"],
+            "internal_repeats": stats["internal_repeats"],
             "retries": stats["retries"],
             "recoveries": stats["recoveries"],
+            "focused_attempts": stats["focused_attempts"],
+            "full_suites": stats["full_suites"],
         },
         "unobserved_work": {
             "human_decisions": None,
@@ -1037,7 +1168,9 @@ def format_summary(data: Record) -> str:
         f"session {data.get('session_id')} · scenario {data.get('scenario')} · outcome {data.get('outcome')}",
         f"commands {summary.get('commands', 0)} · planner calls {_format_value(summary.get('planner_calls'))}"
         f" · validator launches {_format_value(summary.get('validator_runs'))}"
-        f" · repeats {summary.get('repeats', 0)} · retries {summary.get('retries', 0)}",
+        f" · repeats {summary.get('repeats', 0)}"
+        f" (commands {summary.get('command_repeats', 0)}, internal {summary.get('internal_repeats', 0)})"
+        f" · retries {summary.get('retries', 0)}",
         f"consumer visits {_format_value(summary.get('consumer_visits'))}"
         f" · affected claims {_format_value(summary.get('affected_claims'))}"
         f" · possible shared groups {_format_value(summary.get('possible_shared_groups'))}"

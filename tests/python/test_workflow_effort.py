@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -437,6 +438,381 @@ class Recording(unittest.TestCase):
         accepted["consumers"]["FR-000"]["support"] = ["pretend-approved"]
         self.assertTrue(tool._check_shared_result(accepted, 4, "shared", "assertion-fr-000")[0])
         self.assertTrue(tool._check_shared_result(result, 4, "repeated", None)[0])
+
+
+    def _copy_source(self, label: str) -> Path:
+        destination = self.root / label
+        shutil.copytree(
+            ROOT, destination,
+            ignore=shutil.ignore_patterns(".git", ".build", "__pycache__", ".mypy_cache", ".pytest_cache"),
+        )
+        return destination
+
+    def test_replay_result_identity_and_omitted_validator_witness(self) -> None:
+        original_on = tool.replay("shared", 10, "shared", "on")
+        original_off = tool.replay("shared", 10, "shared", "off")
+        self.assertTrue(original_on["ok"], original_on.get("errors"))
+        self.assertTrue(original_off["ok"], original_off.get("errors"))
+        self.assertEqual(original_on["normalized_result_digest"], original_off["normalized_result_digest"])
+        identity_keys = {
+            "version", "instrument_version", "instrument_revision", "revision", "dirty",
+            "base_sha", "scenario", "size", "variant", "fixture_digest", "config_digest",
+            "environment",
+        }
+        for report in (original_on, original_off):
+            self.assertTrue(identity_keys <= set(report), sorted(identity_keys - set(report)))
+            self.assertEqual(set(report["environment"]), {"python", "os"})
+        self.assertEqual(tool.compare_replay_reports(original_on, original_off), [])
+        candidate_vs_base = json.loads(json.dumps(original_on))
+        candidate_vs_base.update({
+            "revision": "different-workload-revision",
+            "dirty": True,
+            "instrument_revision": "different-instrument-revision",
+            "source_instrumented": False,
+        })
+        self.assertTrue(tool.compare_replay_reports(original_on, candidate_vs_base))
+        self.assertEqual(
+            tool.compare_replay_reports(original_on, candidate_vs_base, allow_revision_change=True), []
+        )
+        for field, value in (("blockers", ["unexpected"]), ("fallback", ["ambiguous"])):
+            copy = self._copy_source("tampered-" + field)
+            workload = copy / "tests/fixtures/workflow_effort/shared_workload.py"
+            text = workload.read_text("utf-8")
+            marker = "    args.result.write_text("
+            injection = (
+                "    import os as _os\n"
+                "    if _os.environ.get('SPECMAKE_WORKFLOW_EFFORT_DIR'):\n"
+                f"        result['consumers']['FR-000']['{field}'] = {value!r}\n"
+            )
+            self.assertIn(marker, text)
+            workload.write_text(text.replace(marker, injection + marker, 1), encoding="utf-8")
+            tampered_on = tool.replay("shared", 10, "shared", "on", source=copy)
+            tampered_off = tool.replay("shared", 10, "shared", "off", source=copy)
+            self.assertFalse(tampered_on["ok"])
+            self.assertTrue(tampered_on["errors"])
+            self.assertTrue(tampered_off["ok"], tampered_off.get("errors"))
+            self.assertNotEqual(tampered_off["fixture_digest"], original_off["fixture_digest"])
+            self.assertTrue(tool.compare_replay_reports(original_on, tampered_on))
+            self.assertTrue(tool.compare_replay_reports(
+                original_on, tampered_on, allow_revision_change=True
+            ))
+        # Unavailable result differs from an empty result.
+        missing_copy = self._copy_source("missing-result")
+        workload = missing_copy / "tests/fixtures/workflow_effort/shared_workload.py"
+        workload.write_text(
+            workload.read_text("utf-8").replace(
+                "    args.result.write_text(json.dumps(result, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\")",
+                "    pass",
+            ),
+            encoding="utf-8",
+        )
+        missing = tool.replay("shared", 10, "shared", "off", source=missing_copy)
+        self.assertFalse(missing["ok"])
+        self.assertIsNone(missing["normalized_result_digest"])
+        empty_copy = self._copy_source("empty-result")
+        workload = empty_copy / "tests/fixtures/workflow_effort/shared_workload.py"
+        workload.write_text(
+            workload.read_text("utf-8").replace(
+                "    args.result.write_text(json.dumps(result, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\")",
+                "    args.result.write_text('{}', encoding=\"utf-8\")",
+            ),
+            encoding="utf-8",
+        )
+        empty = tool.replay("shared", 10, "shared", "off", source=empty_copy)
+        self.assertFalse(empty["ok"])
+        self.assertIsNotNone(empty["normalized_result_digest"])
+        # Actual validator launches: an independent fixture witness records two executions
+        # while a forged recorder claim says three; the witness must expose the omission.
+        witness_root = self.root / "validator-witness"
+        witness_root.mkdir()
+        project.initialize(witness_root, False)
+        area = witness_root / "specmake-data"
+        (area / "metadata/provenance").mkdir(parents=True, exist_ok=True)
+        with (witness_root / "specmake.toml").open("a", encoding="utf-8") as handle:
+            handle.write(
+                '\n[validators.sample]\nkind = "test"\nversion = "1"\n'
+                'command = ["{python}", "validator.py"]\ninputs = ["input.txt"]\n'
+            )
+        (witness_root / "validator.py").write_text(
+            "from pathlib import Path\nPath('runs.log').open('a').write('x\\n')\n",
+            encoding="utf-8",
+        )
+        (witness_root / "input.txt").write_text("one\n", encoding="utf-8")
+        recorder.create_session(witness_root, "witness", "shared", BASE, revision=BASE, dirty=False)
+        with recorder_child(witness_root, "witness", "verify") as (_, event_id):
+            self.assertEqual(verification.verify(witness_root, specmake.index), 0)
+            self.assertEqual(verification.verify(witness_root, specmake.index), 0)
+            (witness_root / "input.txt").write_text("two\n", encoding="utf-8")
+            self.assertEqual(verification.verify(witness_root, specmake.index), 0)
+            recorder.finish_command(
+                recorder.session_path(witness_root, "witness"), event_id, "completed", 0, 1, {"commands": 1}
+            )
+        recorder.finish_session(witness_root, "witness", "complete")
+        witness_export = recorder.export_session(witness_root, "witness")
+        actual_runs = (witness_root / "runs.log").read_text("utf-8").splitlines()
+        self.assertEqual(len(actual_runs), 3)
+        self.assertEqual(witness_export["summary"]["validator_runs"], 3)
+        recorder.create_session(witness_root, "omitted", "shared", BASE, revision=BASE, dirty=False)
+        (witness_root / "runs.log").unlink()
+        with recorder_child(witness_root, "omitted", "verify") as (_, event_id):
+            self.assertEqual(verification.verify(witness_root, specmake.index), 0)
+            self.assertEqual(verification.verify(witness_root, specmake.index), 0)
+            # Forge a third recorded launch without executing the validator.
+            recorder.record_internal("validator_launch", "a" * 64, "completed", 1, 0, {"validator_launches": 1})
+            recorder.finish_command(
+                recorder.session_path(witness_root, "omitted"), event_id, "completed", 0, 1, {"commands": 1}
+            )
+        recorder.finish_session(witness_root, "omitted", "complete")
+        omitted_export = recorder.export_session(witness_root, "omitted")
+        omitted_runs = (witness_root / "runs.log").read_text("utf-8").splitlines()
+        self.assertEqual(len(omitted_runs), 2)
+        self.assertEqual(omitted_export["summary"]["validator_runs"], 3)
+        self.assertNotEqual(len(omitted_runs), omitted_export["summary"]["validator_runs"])
+        self.assertFalse(len(omitted_runs) == 3 == omitted_export["summary"]["validator_runs"])
+
+    def test_counts_classification_union_retries_and_warnings(self) -> None:
+        recorder.create_session(self.root, "scopes", "probe", BASE, revision=BASE, dirty=False)
+        commands = [
+            ("review", [sys.executable, "implementations/python/specmake.py", "review", "FR-11"]),
+            ("review", [sys.executable, "implementations/python/specmake.py", "review", "FR-12"]),
+            ("test", [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+                      "-p", "test_development.py", "-k", "test_shared_preservation_groups"]),
+            ("test", [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+                      "-p", "test_development.py", "-k", "test_acceptance_and_mapping"]),
+        ]
+        for stage, argv in commands:
+            code, _, _, _ = tool.run_command(self.root, "scopes", stage, argv, capture=True, cwd=ROOT)
+            self.assertEqual(code, 0)
+        interim = recorder.export_session(self.root, "scopes")
+        self.assertEqual(interim["summary"]["commands"], 4)
+        self.assertEqual(interim["summary"]["focused_attempts"], 2)
+        self.assertEqual(interim["summary"]["full_suites"], 0)
+        self.assertEqual(interim["summary"]["command_repeats"], 0)
+        review_events = [e for e in interim["events"]
+                         if e["parent_id"] is None and e["operation"] == "review"]
+        self.assertEqual(len(review_events), 2)
+        self.assertNotEqual(review_events[0]["input_digest"], review_events[1]["input_digest"])
+        self.assertTrue(all(e["input_digest"] for e in review_events))
+        test_events = [e for e in interim["events"]
+                       if e["parent_id"] is None and e["operation"] == "test"]
+        self.assertEqual(len(test_events), 2)
+        self.assertNotEqual(test_events[0]["input_digest"], test_events[1]["input_digest"])
+        self.assertTrue(all(e["input_digest"] for e in test_events))
+        # Repeating exact FR-11 adds one command repeat; internal repeats stay separate.
+        code, _, _, _ = tool.run_command(
+            self.root, "scopes", "review",
+            [sys.executable, "implementations/python/specmake.py", "review", "FR-11"],
+            capture=True, cwd=ROOT,
+        )
+        self.assertEqual(code, 0)
+        recorder.finish_session(self.root, "scopes", "complete")
+        exported = recorder.export_session(self.root, "scopes")
+        self.assertEqual(exported["summary"]["command_repeats"], 1)
+        self.assertIn("internal_repeats", exported["summary"])
+        # Selection vs execution and safe classification.
+        meta = {"fixture_digest": "a" * 64, "size": 10, "variant": "repeated"}
+        selection = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "test", "FR-11", "--list"],
+            ROOT, meta,
+        )
+        self.assertEqual(selection[0], "test_selection")
+        self.assertNotIn("test_attempts", selection[2])
+        focused = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-p", "test_development.py", "-k", "test_shared_preservation_groups"],
+            ROOT, meta,
+        )
+        self.assertEqual(focused[0], "test")
+        self.assertEqual(focused[2].get("test_attempts"), 1)
+        full = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python"], ROOT, meta
+        )
+        self.assertEqual(full[0], "full_suite")
+        self.assertEqual(full[2].get("full_suites"), 1)
+        ambiguous = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-k"], ROOT, meta
+        )
+        self.assertEqual(ambiguous[0], "test")
+        self.assertIsNone(ambiguous[1])
+        safe_review = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "review", "FR-11",
+             "--reason", SENTINEL],
+            ROOT, meta,
+        )
+        self.assertNotIn(SENTINEL, json.dumps(safe_review))
+        # Distinct affected consumers across plans use a bounded privacy-safe union.
+        recorder.create_session(self.root, "union", "probe", BASE, revision=BASE, dirty=False)
+        union_code = (
+            "import sys; sys.path.insert(0, '.'); "
+            "from implementations.python import development; "
+            "from tests.fixtures.workflow_effort.shared_workload import fixture; "
+            "claims, prior = fixture(2); "
+            "[development.preservation_plan({k: claims[k]}, {k: prior[k]}, {}) for k in sorted(claims)]"
+        )
+        code, _, _, _ = tool.run_command(
+            self.root, "union", "review", [sys.executable, "-c", union_code], capture=True, cwd=ROOT,
+        )
+        self.assertEqual(code, 0)
+        recorder.finish_session(self.root, "union", "complete")
+        union = recorder.export_session(self.root, "union")
+        self.assertEqual(union["summary"]["planner_calls"], 2)
+        self.assertEqual(union["summary"]["consumer_visits"], 2)
+        self.assertEqual(union["summary"]["affected_claims"], 2)
+        recorder.create_session(self.root, "union-repeat", "probe", BASE, revision=BASE, dirty=False)
+        repeat_code = (
+            "import sys; sys.path.insert(0, '.'); "
+            "from implementations.python import development; "
+            "from tests.fixtures.workflow_effort.shared_workload import fixture; "
+            "claims, prior = fixture(2); k='FR-000'; "
+            "[development.preservation_plan({k: claims[k]}, {k: prior[k]}, {}) for _ in range(2)]"
+        )
+        code, _, _, _ = tool.run_command(
+            self.root, "union-repeat", "review", [sys.executable, "-c", repeat_code], capture=True, cwd=ROOT,
+        )
+        self.assertEqual(code, 0)
+        recorder.finish_session(self.root, "union-repeat", "complete")
+        union_repeat = recorder.export_session(self.root, "union-repeat")
+        self.assertEqual(union_repeat["summary"]["consumer_visits"], 2)
+        self.assertEqual(union_repeat["summary"]["affected_claims"], 1)
+        # A single ordinary plan visiting unaffected consumers does not warn.
+        recorder.create_session(self.root, "quiet", "probe", BASE, revision=BASE, dirty=False)
+        quiet_code = (
+            "import sys\n"
+            "sys.path.insert(0, '.')\n"
+            "from implementations.python import development\n"
+            "from tests.fixtures.workflow_effort.shared_workload import fixture\n"
+            "claims, prior = fixture(2)\n"
+            "for k in claims:\n"
+            "    prior[k]['manifest'] = claims[k]['manifest']\n"
+            "    prior[k]['inputs'] = development.review_digest(prior[k]['manifest'])\n"
+            "    claims[k]['review'] = 'current'\n"
+            "development.preservation_plan(claims, prior, {})\n"
+        )
+        code, _, _, _ = tool.run_command(
+            self.root, "quiet", "review", [sys.executable, "-c", quiet_code], capture=True, cwd=ROOT,
+        )
+        self.assertEqual(code, 0)
+        recorder.finish_session(self.root, "quiet", "complete")
+        quiet = recorder.export_session(self.root, "quiet")
+        self.assertEqual(quiet["summary"]["consumer_visits"], 2)
+        self.assertEqual(quiet["summary"]["affected_claims"], 0)
+        self.assertEqual(quiet["summary"]["warnings"], [])
+        # Retry history resets after success and unknown inputs never claim changed-input recovery.
+        recorder.create_session(self.root, "opaque-retry", "probe", BASE, revision=BASE, dirty=False)
+        for code_value in (1, 0, 0):
+            code, _, _, _ = tool.run_command(
+                self.root, "opaque-retry", "test",
+                [sys.executable, "-c", f"import sys; sys.exit({code_value})"], capture=True, cwd=ROOT,
+            )
+            self.assertEqual(code, code_value)
+        recorder.finish_session(self.root, "opaque-retry", "complete")
+        opaque_retry = recorder.export_session(self.root, "opaque-retry")
+        self.assertEqual(opaque_retry["summary"]["recoveries"], 0)
+        self.assertEqual(opaque_retry["summary"]["repeats"], 0)
+        self.assertEqual(opaque_retry["summary"]["retries"], 1)
+        # Known identical inputs: failure -> success -> success = 1 retry, 2 repeats, 0 recoveries.
+        recorder.create_session(self.root, "known-retry", "probe", BASE, revision=BASE, dirty=False)
+        session_dir = recorder.session_path(self.root, "known-retry")
+        for index, outcome in enumerate(("failed", "completed", "completed")):
+            event_id = recorder.begin_command(
+                session_dir, "test", "test", "a" * 64, {"commands": 1, "test_attempts": 1}
+            )
+            recorder.finish_command(session_dir, event_id, outcome, 0 if outcome == "completed" else 1, 1,
+                                    {"commands": 1, "test_attempts": 1})
+        recorder.finish_session(self.root, "known-retry", "complete")
+        known_retry = recorder.export_session(self.root, "known-retry")
+        self.assertEqual(known_retry["summary"]["retries"], 1)
+        self.assertEqual(known_retry["summary"]["repeats"], 2)
+        self.assertEqual(known_retry["summary"]["recoveries"], 0)
+        # Changed-input recovery is counted once and later success is not a retry.
+        recorder.create_session(self.root, "changed-retry", "probe", BASE, revision=BASE, dirty=False)
+        session_dir = recorder.session_path(self.root, "changed-retry")
+        for digest, outcome in (("a" * 64, "failed"), ("b" * 64, "completed"), ("b" * 64, "completed")):
+            event_id = recorder.begin_command(
+                session_dir, "test", "test", digest, {"commands": 1, "test_attempts": 1}
+            )
+            recorder.finish_command(session_dir, event_id, outcome, 0 if outcome == "completed" else 1, 1,
+                                    {"commands": 1, "test_attempts": 1})
+        recorder.finish_session(self.root, "changed-retry", "complete")
+        changed_retry = recorder.export_session(self.root, "changed-retry")
+        self.assertEqual(changed_retry["summary"]["retries"], 1)
+        self.assertEqual(changed_retry["summary"]["recoveries"], 1)
+        self.assertEqual(changed_retry["summary"]["repeats"], 1)
+        # Interleaved operations keep independent retry histories.
+        recorder.create_session(self.root, "interleaved", "probe", BASE, revision=BASE, dirty=False)
+        session_dir = recorder.session_path(self.root, "interleaved")
+        for operation, digest, outcome in (
+            ("test", "a" * 64, "failed"),
+            ("typing", "b" * 64, "completed"),
+            ("test", "a" * 64, "completed"),
+        ):
+            event_id = recorder.begin_command(session_dir, "test", operation, digest, {"commands": 1})
+            recorder.finish_command(session_dir, event_id, outcome, 0 if outcome == "completed" else 1, 1,
+                                    {"commands": 1})
+        recorder.finish_session(self.root, "interleaved", "complete")
+        interleaved = recorder.export_session(self.root, "interleaved")
+        self.assertEqual(interleaved["summary"]["retries"], 1)
+        self.assertEqual(interleaved["summary"]["repeats"], 1)
+        self.assertEqual(interleaved["summary"]["recoveries"], 0)
+
+    def test_invalid_session_operations_rejected_before_spawn(self) -> None:
+        recorder.create_session(self.root, "closed", "probe", BASE, revision=BASE, dirty=False)
+        marker = self.root / "marker.txt"
+        code, _, _, _ = tool.run_command(
+            self.root, "closed", "test",
+            [sys.executable, "-c", "print('ok')"], capture=True, cwd=self.root,
+        )
+        self.assertEqual(code, 0)
+        recorder.finish_session(self.root, "closed", "complete")
+        before = {
+            path.name: path.read_bytes()
+            for path in recorder.session_path(self.root, "closed").iterdir()
+            if path.is_file() and path.name != "lock"
+        }
+        with self.assertRaises(ValueError):
+            tool.run_command(
+                self.root, "closed", "test",
+                [sys.executable, "-c", f"open({str(marker)!r}, 'w').write('EXECUTED_AFTER_FINISH')"],
+                capture=True, cwd=self.root,
+            )
+        self.assertFalse(marker.exists())
+        after = {
+            path.name: path.read_bytes()
+            for path in recorder.session_path(self.root, "closed").iterdir()
+            if path.is_file() and path.name != "lock"
+        }
+        self.assertEqual(after, before)
+        # Invalid stage is rejected before spawn.
+        recorder.create_session(self.root, "stage", "probe", BASE, revision=BASE, dirty=False)
+        with self.assertRaises(ValueError):
+            tool.run_command(
+                self.root, "stage", "not-a-stage",
+                [sys.executable, "-c", f"open({str(marker)!r}, 'w').write('bad')"],
+                capture=True, cwd=self.root,
+            )
+        self.assertFalse(marker.exists())
+        # An active writer is rejected before spawn.
+        session_dir = recorder.session_path(self.root, "stage")
+        event_id = recorder.begin_command(session_dir, "test", "test", None, {"commands": 1})
+        with self.assertRaises(ValueError):
+            tool.run_command(
+                self.root, "stage", "test",
+                [sys.executable, "-c", f"open({str(marker)!r}, 'w').write('active')"],
+                capture=True, cwd=self.root,
+            )
+        self.assertFalse(marker.exists())
+        recorder.finish_command(session_dir, event_id, "completed", 0, 1, {"commands": 1})
+        # Genuine recorder I/O failure on a valid run preserves workload behaviour.
+        recorder.create_session(self.root, "iofail", "probe", BASE, revision=BASE, dirty=False)
+        with mock.patch.object(recorder, "begin_command", side_effect=OSError("disk full")):
+            code, out, _, event = tool.run_command(
+                self.root, "iofail", "test",
+                [sys.executable, "-c", "print('WORKLOAD_OK')"], capture=True, cwd=self.root,
+            )
+        self.assertEqual(code, 0)
+        self.assertIn("WORKLOAD_OK", out)
+        self.assertIsNone(event)
+        self.assertTrue(recorder.export_session(self.root, "iofail")["coverage"]["write_failure"])
 
     def test_checked_in_v1_example_and_classification(self) -> None:
         example = json.loads((ROOT / "examples/workflow-effort/export-v1.json").read_text("utf-8"))

@@ -614,7 +614,10 @@ def preservation_plan(
                               joint_required=bool(delta and not residual and not support))
     plan = dict(groups=groups, consumers=consumers)
     if tracking:
-        changed = sum(1 for entry in consumers.values() if entry.get("changes"))
+        changed_consumers = sorted(
+            key for key, entry in consumers.items() if entry.get("changes")
+        )
+        changed = len(changed_consumers)
         preserved = sum(1 for entry in consumers.values() if entry.get("support"))
         individual = sum(1 for entry in consumers.values() if entry.get("individual"))
         unknown = sum(1 for entry in consumers.values() if entry.get("fallback"))
@@ -633,6 +636,7 @@ def preservation_plan(
                 "unknown_ownership": unknown,
                 "distinct_consumers": len(consumers),
             },
+            affected_consumers=changed_consumers,
         )
     return plan
 

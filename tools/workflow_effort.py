@@ -6,6 +6,8 @@ import argparse
 import hashlib
 import json
 import os
+import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -35,13 +37,51 @@ def _config_digest() -> str:
         "instrument_version": recorder.INSTRUMENT_VERSION,
         "log_limit_bytes": recorder.MAX_LOG_BYTES,
         "max_sessions": recorder.MAX_SESSIONS,
+        "max_affected_consumers": recorder.MAX_AFFECTED_CONSUMERS,
         "operations": list(recorder.OPERATIONS),
         "stages": list(recorder.STAGES),
+        "causes": list(recorder.CAUSES),
     })
 
 
-def _fixture_digest(name: str) -> str:
-    return _digest({"fixture": name, "version": 1})
+def _environment() -> Record:
+    return {"python": platform.python_version(), "os": recorder._os_family()}
+
+
+def _fixture_digest(name: str, root: Path | None = None) -> str:
+    base = (root or ROOT).resolve()
+    files: list[tuple[str, str]] = []
+    if name == "shared":
+        folder = base / "tests/fixtures/workflow_effort"
+        if folder.is_dir():
+            files = [
+                (path.relative_to(folder).as_posix(), hashlib.sha256(path.read_bytes()).hexdigest())
+                for path in sorted(folder.rglob("*.py"))
+                if path.is_file() and not path.is_symlink() and path.name != "__init__.py"
+            ]
+    elif name == "guidance":
+        folder = base / "examples/evidence-guidance"
+        if folder.is_dir():
+            files = _tree_files(folder)
+    elif name == "typing":
+        paths = [
+            base / "tools/check_types.py",
+            base / "tests/typing/invalid.py",
+            base / "requirements-typing.txt",
+        ]
+        files = [
+            (path.relative_to(base).as_posix(), hashlib.sha256(path.read_bytes()).hexdigest())
+            for path in paths if path.is_file()
+        ]
+    elif name == "collision":
+        folder = base / "examples/evidence-guidance"
+        if folder.is_dir():
+            files = _tree_files(folder)
+        files = sorted(files) + [
+            ("fixture/specs/a.md", _digest({"heading": "FR-99 Alpha", "body": "Alpha branch addition with distinct body."})),
+            ("fixture/specs/b.md", _digest({"heading": "FR-99 Beta", "body": "Beta branch addition with distinct body."})),
+        ]
+    return _digest({"scenario": name, "fixture_files": files})
 
 
 def _git_identity(root: Path) -> tuple[str, bool]:
@@ -77,34 +117,72 @@ def _snapshot_digest(root: Path) -> str:
     return _digest(_tree_files(root))
 
 
-def _normalized_result(scenario: str, outputs: list[tuple[int, str, str]]) -> str:
+def _normalized_result(
+    scenario: str,
+    outputs: list[tuple[int, str, str]],
+    *,
+    result_data: Record | None = None,
+    result_available: bool = False,
+) -> tuple[str | None, str | None]:
     if scenario == "shared":
-        return _digest(outputs)
+        if not result_available or result_data is None:
+            return None, "shared workload result unavailable"
+        return _digest(result_data), None
     if scenario == "guidance":
         normalized: list[Record] = []
         for code, stdout, _ in outputs:
             try:
                 data = json.loads(stdout)
             except ValueError:
-                normalized.append({"exit_code": code})
+                normalized.append({"exit_code": code, "parsed": False})
                 continue
             if isinstance(data, dict) and "claims" in data:
                 claims = data.get("claims")
-                first_claim = claims[0] if isinstance(claims, list) and claims and isinstance(claims[0], dict) else {}
+                normalized_claims = []
+                if isinstance(claims, list):
+                    for claim in claims:
+                        if isinstance(claim, dict):
+                            references = claim.get("evidence_references")
+                            if isinstance(references, list):
+                                references = [
+                                    re.sub(r"run-[0-9a-f]+", "run-<id>", str(item))
+                                    for item in references
+                                ]
+                            normalized_claims.append({
+                                key: (
+                                    references if key == "evidence_references"
+                                    else claim.get(key)
+                                )
+                                for key in (
+                                    "requirement", "ac", "claim", "title", "target", "status",
+                                    "reason", "missing", "unmet_prerequisites", "evidence_references",
+                                    "counts", "witnesses", "scope", "confirmation", "next_action",
+                                )
+                            })
                 mapped = data.get("mapped_tests")
-                first_mapped = mapped[0] if isinstance(mapped, list) and mapped and isinstance(mapped[0], dict) else {}
+                normalized_mapped = []
+                if isinstance(mapped, list):
+                    for item in mapped:
+                        if isinstance(item, dict):
+                            normalized_mapped.append({
+                                "id": item.get("id"), "status": item.get("status"),
+                            })
                 normalized.append({
                     "exit_code": code,
+                    "parsed": True,
+                    "requirement": data.get("requirement"),
+                    "target": data.get("target"),
+                    "status": data.get("status"),
                     "acceptance": data.get("acceptance"),
-                    "claim": first_claim.get("claim"),
-                    "claim_status": first_claim.get("status"),
-                    "missing": first_claim.get("missing"),
-                    "mapped_status": first_mapped.get("status"),
+                    "mapped_tests": normalized_mapped,
+                    "claims": normalized_claims,
+                    "execution_summary": data.get("execution_summary"),
+                    "next_action": data.get("next_action"),
                     "killed": (data.get("counts") or {}).get("killed") if isinstance(data.get("counts"), dict) else None,
                 })
             else:
-                normalized.append({"exit_code": code})
-        return _digest(normalized)
+                normalized.append({"exit_code": code, "parsed": True, "value": data})
+        return _digest(normalized), None
     if scenario == "typing":
         normalized_typing = []
         for code, stdout, stderr in outputs:
@@ -115,7 +193,7 @@ def _normalized_result(scenario: str, outputs: list[tuple[int, str, str]]) -> st
                 "both_targets": "Checking Python 3.10" in text and "Checking Python 3.12" in text,
                 "negative_fixture": "Rejected a swapped token" in text,
             })
-        return _digest(normalized_typing)
+        return _digest(normalized_typing), None
     return _digest([
         {
             "exit_code": code,
@@ -123,7 +201,7 @@ def _normalized_result(scenario: str, outputs: list[tuple[int, str, str]]) -> st
             "five_artifacts": "5 artifacts indexed" in stdout + stderr,
         }
         for code, stdout, stderr in outputs
-    ])
+    ]), None
 
 
 def _parse_project(argv: list[str], cwd: Path) -> Path:
@@ -206,6 +284,161 @@ def _script_after_interpreter(argv: list[str]) -> tuple[str, list[str]] | None:
     return None
 
 
+SAFE_FILTER = re.compile(r"^[a-z0-9_.*?!() /+-]{1,128}$")
+SAFE_SELECTION = re.compile(r"^[a-z0-9_.:/-]{1,128}$")
+SAFE_TARGET = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
+SAFE_ID_TOKEN = re.compile(r"^[A-Z]{2,}-[0-9]+$")
+
+
+def _safe_filter(value: str | None) -> str | None:
+    if isinstance(value, str) and SAFE_FILTER.fullmatch(value):
+        return value
+    return None
+
+
+def _safe_relative_path(value: str | None) -> str | None:
+    if (
+        isinstance(value, str)
+        and not value.startswith("/")
+        and ".." not in Path(value).parts
+        and re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", value)
+    ):
+        return value
+    return None
+
+
+def _option_values(tokens: list[str], flags: set[str]) -> tuple[dict[str, str], list[str], bool]:
+    values: dict[str, str] = {}
+    positional: list[str] = []
+    ambiguous = False
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        matched = False
+        for flag in flags:
+            if token == flag:
+                if index + 1 >= len(tokens):
+                    ambiguous = True
+                    index += 1
+                    matched = True
+                    break
+                values[flag] = tokens[index + 1]
+                index += 2
+                matched = True
+                break
+            if token.startswith(flag + "="):
+                values[flag] = token.partition("=")[2]
+                index += 1
+                matched = True
+                break
+        if matched:
+            continue
+        if token.startswith("-"):
+            index += 1
+            continue
+        positional.append(token)
+        index += 1
+    return values, positional, ambiguous
+
+
+def _unittest_discover(tokens: list[str], cwd: Path) -> tuple[str, str | None, dict[str, int]]:
+    values, positional, ambiguous = _option_values(
+        tokens, {"-s", "--start-directory", "-p", "--pattern", "-t", "--top-level-directory", "-k"}
+    )
+    if positional:
+        ambiguous = True
+    start = values.get("-s", values.get("--start-directory"))
+    if start is not None and _safe_relative_path(start) is None:
+        ambiguous = True
+    pattern_raw = values.get("-p", values.get("--pattern"))
+    keyword_raw = values.get("-k")
+    pattern = _safe_filter(pattern_raw) if pattern_raw is not None else None
+    keyword = _safe_filter(keyword_raw) if keyword_raw is not None else None
+    if pattern_raw is not None and pattern is None:
+        ambiguous = True
+    if keyword_raw is not None and keyword is None:
+        ambiguous = True
+    filtered = pattern_raw is not None or keyword_raw is not None
+    if ambiguous:
+        return "test", None, {"commands": 1, "test_attempts": 1}
+    if filtered:
+        payload: Record = {
+            "operation": "test",
+            "snapshot": _snapshot_digest(cwd),
+            "pattern": pattern,
+            "keyword": keyword,
+            "start": _safe_relative_path(start) if start is not None else None,
+        }
+        return "test", _digest(payload), {"commands": 1, "test_attempts": 1}
+    payload = {"operation": "full_suite", "snapshot": _snapshot_digest(cwd)}
+    return "full_suite", _digest(payload), {"commands": 1, "full_suites": 1}
+
+
+def _specmake_subcommand(tokens: list[str]) -> tuple[str | None, list[str]]:
+    skip_next = False
+    for index, token in enumerate(tokens):
+        if skip_next:
+            skip_next = False
+            continue
+        if token in ("--project",):
+            skip_next = True
+            continue
+        if token.startswith("-"):
+            continue
+        return token, tokens[index + 1:]
+    return None, []
+
+
+def _specmake_test(tokens: list[str], cwd: Path, project_root: Path) -> tuple[str, str | None, dict[str, int]]:
+    values, positional, ambiguous = _option_values(tokens, {"--change", "--project"})
+    list_only = "--list" in tokens
+    operation = "test_selection" if list_only else "test"
+    counts = {"commands": 1} if list_only else {"commands": 1, "test_attempts": 1}
+    subjects: list[str] = []
+    for token in positional:
+        if SAFE_ID_TOKEN.fullmatch(token):
+            subjects.append(token)
+        else:
+            ambiguous = True
+    change_digest: str | None = None
+    if "--change" in values:
+        change_path = Path(values["--change"])
+        if not change_path.is_absolute():
+            change_path = cwd / change_path
+        if change_path.is_file():
+            change_digest = hashlib.sha256(change_path.read_bytes()).hexdigest()
+        else:
+            ambiguous = True
+    if ambiguous:
+        return operation, None, counts
+    payload = {
+        "operation": operation,
+        "snapshot": _snapshot_digest(project_root),
+        "subjects": sorted(set(subjects)),
+        "change_digest": change_digest,
+        "list_only": list_only,
+    }
+    return operation, _digest(payload), counts
+
+
+def _specmake_review(tokens: list[str], project_root: Path) -> tuple[str, str | None, dict[str, int]]:
+    values, positional, ambiguous = _option_values(tokens, {"--reason", "--accept", "--project"})
+    approval = "--accept" in values or "--accept" in tokens
+    operation = "review_approval" if approval else "review"
+    counts = {"commands": 1}
+    if len(positional) != 1 or not SAFE_ID_TOKEN.fullmatch(positional[0]):
+        ambiguous = True
+    requirement = positional[0] if len(positional) == 1 and SAFE_ID_TOKEN.fullmatch(positional[0]) else None
+    if ambiguous:
+        return operation, None, counts
+    payload = {
+        "operation": operation,
+        "requirement": requirement,
+        "snapshot": _snapshot_digest(project_root),
+    }
+    return operation, _digest(payload), counts
+
+
 def classify_command(argv: list[str], cwd: Path, meta: Record) -> tuple[str, str | None, dict[str, int]]:
     """Return an allowlisted operation, semantic digest and initial counts; never hash raw argv."""
     if not argv:
@@ -215,10 +448,11 @@ def classify_command(argv: list[str], cwd: Path, meta: Record) -> tuple[str, str
         if len(argv) >= 3 and argv[1] == "-m":
             module = argv[2]
             rest = argv[3:]
-            if module == "unittest" and "discover" in rest:
-                return "full_suite", _digest({
-                    "operation": "full_suite", "snapshot": _snapshot_digest(cwd),
-                }), {"commands": 1, "full_suites": 1}
+            if module == "unittest":
+                if "discover" in rest:
+                    discover_tokens = rest[rest.index("discover") + 1:]
+                    return _unittest_discover(discover_tokens, cwd)
+                return "test", None, {"commands": 1, "test_attempts": 1}
             if module == "examples.evidence-guidance.tools.evaluator":
                 return "evidence_replay", _digest({
                     "operation": "evidence_replay",
@@ -233,68 +467,64 @@ def classify_command(argv: list[str], cwd: Path, meta: Record) -> tuple[str, str
         script, rest = found
         if script.endswith("specmake.py"):
             tokens = list(rest)
-            subcommand = None
-            skip_next = False
-            for token in tokens:
-                if skip_next:
-                    skip_next = False
-                    continue
-                if token in ("--project",):
-                    skip_next = True
-                    continue
-                if token.startswith("-"):
-                    continue
-                subcommand = token
-                break
+            subcommand, sub_tokens = _specmake_subcommand(tokens)
             project_root = _parse_project(tokens, cwd)
             if subcommand == "build":
                 return "build", _digest({
                     "operation": "build", "snapshot": _snapshot_digest(project_root),
                 }), {"commands": 1, "build_attempts": 1}
             if subcommand == "test":
-                return "test", _digest({
-                    "operation": "test", "snapshot": _snapshot_digest(project_root),
-                }), {"commands": 1, "test_attempts": 1}
+                return _specmake_test(sub_tokens, cwd, project_root)
             if subcommand == "shared-review":
                 approval = any(flag in tokens for flag in ("--accept", "--revoke", "--compact"))
                 operation = "shared_review_approval" if approval else "shared_review"
-                return operation, _digest({
+                values, _, ambiguous = _option_values(
+                    sub_tokens, {"--accept", "--authority", "--reason", "--evidence", "--group", "--requirement"}
+                )
+                requirement = values.get("--requirement")
+                if requirement is not None and not SAFE_ID_TOKEN.fullmatch(requirement):
+                    ambiguous = True
+                return operation, None if ambiguous else _digest({
                     "operation": operation,
                     "snapshot": _snapshot_digest(project_root),
                     "baselines": _safe_baselines(tokens),
+                    "requirement": requirement if requirement and SAFE_ID_TOKEN.fullmatch(requirement) else None,
                 }), {"commands": 1}
             if subcommand == "next":
                 requirement = next(
-                    (token for token in tokens if recorder.re.fullmatch(r"FR-[0-9]+", token)), None
+                    (token for token in sub_tokens if SAFE_ID_TOKEN.fullmatch(token)), None
                 )
-                target = _flag_value(tokens, "--target")
-                safe_target = target if isinstance(target, str) and recorder.SAFE_ID.fullmatch(target) else None
+                target = _flag_value(sub_tokens, "--target")
+                safe_target = target if isinstance(target, str) and SAFE_TARGET.fullmatch(target) else None
                 return "guidance_inspection", _digest({
                     "operation": "guidance_inspection",
                     "snapshot": _snapshot_digest(project_root),
                     "requirement": requirement,
                     "target": safe_target,
-                    "json": "--json" in tokens,
-                    "public": "--public" in tokens,
+                    "json": "--json" in sub_tokens,
+                    "public": "--public" in sub_tokens,
                 }), {"commands": 1}
             if subcommand == "index":
                 return "index", _digest({
                     "operation": "index", "snapshot": _snapshot_digest(project_root),
                 }), {"commands": 1}
             if subcommand == "verify":
-                return "verify", _digest({
-                    "operation": "verify", "snapshot": _snapshot_digest(project_root),
+                values, positional, ambiguous = _option_values(sub_tokens, {"--project"})
+                subject = positional[0] if len(positional) == 1 and SAFE_ID_TOKEN.fullmatch(positional[0]) else None
+                if len(positional) > 1 or (positional and subject is None):
+                    ambiguous = True
+                return "verify", None if ambiguous else _digest({
+                    "operation": "verify",
+                    "snapshot": _snapshot_digest(project_root),
+                    "subject": subject,
+                    "affected": "--affected" in sub_tokens,
                 }), {"commands": 1}
             if subcommand in ("check", "plan", "status"):
                 return subcommand, _digest({
                     "operation": subcommand, "snapshot": _snapshot_digest(project_root),
                 }), {"commands": 1}
             if subcommand == "review":
-                approval = "--accept" in tokens
-                operation = "review_approval" if approval else "review"
-                return operation, _digest({
-                    "operation": operation, "snapshot": _snapshot_digest(project_root),
-                }), {"commands": 1}
+                return _specmake_review(sub_tokens, project_root)
             return "opaque", None, {"commands": 1}
         if script.endswith("check_types.py"):
             return "typing", _typing_digest(argv[0], cwd), {"commands": 1, "typing_attempts": 1}
@@ -311,9 +541,31 @@ def classify_command(argv: list[str], cwd: Path, meta: Record) -> tuple[str, str
             }), {"commands": 1}
         return "opaque", None, {"commands": 1}
     if first in ("pytest", "py.test"):
-        return "test", _digest({
-            "operation": "test", "snapshot": _snapshot_digest(cwd),
-        }), {"commands": 1, "test_attempts": 1}
+        rest = argv[1:]
+        values, positional, ambiguous = _option_values(rest, {"-k", "-m", "--rootdir", "-c"})
+        keyword = _safe_filter(values.get("-k"))
+        marker = _safe_filter(values.get("-m"))
+        if (values.get("-k") is not None and keyword is None) or (values.get("-m") is not None and marker is None):
+            ambiguous = True
+        selected: list[str] = []
+        for token in positional:
+            if SAFE_SELECTION.fullmatch(token) and ".." not in Path(token).parts and not token.startswith("/"):
+                selected.append(token)
+            else:
+                ambiguous = True
+        if ambiguous:
+            return "test", None, {"commands": 1, "test_attempts": 1}
+        if keyword is not None or marker is not None or selected:
+            return "test", _digest({
+                "operation": "test",
+                "snapshot": _snapshot_digest(cwd),
+                "keyword": keyword,
+                "marker": marker,
+                "selected": sorted(set(selected)),
+            }), {"commands": 1, "test_attempts": 1}
+        return "full_suite", _digest({
+            "operation": "full_suite", "snapshot": _snapshot_digest(cwd),
+        }), {"commands": 1, "full_suites": 1}
     if first == "mypy":
         return "typing", _typing_digest(argv[0], cwd), {"commands": 1, "typing_attempts": 1}
     return "opaque", None, {"commands": 1}
@@ -358,22 +610,32 @@ def run_command(
     cwd: Path | None = None,
 ) -> tuple[int, str, str, int | None]:
     working = cwd or Path.cwd()
+    stage_id = recorder.validate_stage(stage)
     session_dir = recorder.session_path(root, session_id)
-    meta = recorder.session_meta(root, session_id)
-    operation, digest, counts = classify_command(argv, working, meta)
+    try:
+        meta: Record | None = recorder.session_meta(root, session_id)
+    except OSError:
+        meta = None
+        recorder.mark_write_failure(session_dir)
+    if meta is not None:
+        if meta.get("outcome") is not None:
+            raise ValueError("workflow effort session is already finished")
+        if meta.get("active_command") is not None:
+            raise ValueError("workflow effort session already has an active command")
+    operation, digest, counts = classify_command(argv, working, meta or {})
     internal = _internal_enabled_from_env()
-    if not internal:
+    if not internal and meta is not None:
         try:
             recorder.set_internal_enabled(root, session_id, False)
         except Exception:
             pass
     event_id: int | None = None
     try:
-        event_id = recorder.begin_command(session_dir, stage, operation, digest, counts)
+        event_id = recorder.begin_command(session_dir, stage_id, operation, digest, counts)
     except Exception:
         recorder.mark_write_failure(session_dir)
         print("workflow effort: measurement unavailable for command", file=sys.stderr)
-    env = _child_env(session_dir if event_id is not None else None, event_id, stage, internal)
+    env = _child_env(session_dir if event_id is not None else None, event_id, stage_id, internal)
     started = time.monotonic_ns()
     spawn_error = False
     stdout_text = ""
@@ -501,6 +763,10 @@ def _check_shared_result(result: Record, size: int, variant: str, fault: str | N
             errors.append(f"consumer {key} mapping differs from oracle")
         if outcome.get("support") != [] or outcome.get("joint_required") is not False:
             errors.append(f"consumer {key} unexpectedly reports accepted preservation")
+        if outcome.get("blockers") != []:
+            errors.append(f"consumer {key} blockers differ from oracle")
+        if outcome.get("fallback") != []:
+            errors.append(f"consumer {key} fallback or unknown ownership differs from oracle")
         changes = outcome.get("changes")
         residual = outcome.get("residual")
         if not isinstance(changes, dict) or not isinstance(residual, dict):
@@ -547,6 +813,8 @@ def _check_shared_export(export: Record, size: int, variant: str, fault: str | N
         "commands": 1,
         "planner_calls": oracle["planner_calls"],
         "repeats": oracle["repeats"],
+        "command_repeats": 0,
+        "internal_repeats": oracle["repeats"],
         "consumer_visits": oracle["consumer_visits"],
         "affected_claims": oracle["changed_digests"],
         "possible_shared_groups": 1,
@@ -785,7 +1053,8 @@ def _replay_report(
     fixture_actions: list[str],
     approval_writes: int,
     source_instrumented: bool,
-    normalized_result_digest: str = "",
+    identity: Record,
+    normalized_result_digest: str | None = None,
     tracked_files_unchanged: bool = True,
     inconclusive: bool = False,
     blocked: bool = False,
@@ -794,6 +1063,8 @@ def _replay_report(
     summary = export.get("summary") if isinstance(export, dict) else None
     warnings = summary.get("warnings") if isinstance(summary, dict) else []
     return {
+        **identity,
+        "identity": identity,
         "scenario": scenario,
         "size": size,
         "variant": variant,
@@ -819,6 +1090,26 @@ def _replay_report(
         "warnings": warnings,
         "export": export,
     }
+
+
+def compare_replay_reports(
+    left: Record,
+    right: Record,
+    *,
+    allow_revision_change: bool = False,
+) -> list[str]:
+    """Compare saved replay identity before treating two runs as an equivalent pair."""
+    errors: list[str] = []
+    common = (
+        "version", "instrument_version", "scenario", "size", "variant",
+        "fixture_digest", "config_digest", "environment",
+    )
+    if not allow_revision_change:
+        common += ("revision", "dirty", "instrument_revision", "base_sha", "source_instrumented")
+    for key in common:
+        if left.get(key) != right.get(key):
+            errors.append(f"incompatible replay {key}: {left.get(key)!r} != {right.get(key)!r}")
+    return errors
 
 
 def _show(value: object) -> str:
@@ -919,6 +1210,9 @@ def replay(
         _copy_checkout(source_root, checkout)
         before_map = _tree_map(checkout)
         before_tree = _digest(sorted(before_map.items()))
+        fixture_digest = _fixture_digest(scenario, checkout)
+        config_digest = _config_digest()
+        environment = _environment()
         record_enabled = record == "on"
         session_id: str | None = None
         session_dir: Path | None = None
@@ -927,15 +1221,55 @@ def replay(
             session_dir = recorder.create_session(
                 ROOT, session_id, scenario, BASE_SHA,
                 size=size_value, variant=variant_value,
-                fixture_digest=_fixture_digest(scenario),
-                config_digest=_config_digest(),
+                fixture_digest=fixture_digest,
+                config_digest=config_digest,
                 revision=source_revision, dirty=source_dirty,
                 cache_state="cold",
                 internal_enabled=_internal_enabled_from_env(),
                 source_has_instrumentation=source_instrumented,
                 instrument_revision=tool_revision,
             )
+
+        def identity_for(export_value: Record | None) -> Record:
+            if isinstance(export_value, dict):
+                return {
+                    "version": export_value.get("version", 1),
+                    "instrument_version": export_value.get("instrument_version"),
+                    "instrument_revision": export_value.get("instrument_revision"),
+                    "revision": export_value.get("revision"),
+                    "dirty": bool(export_value.get("dirty", source_dirty)),
+                    "base_sha": export_value.get("base_sha"),
+                    "scenario": export_value.get("scenario", scenario),
+                    "size": export_value.get("size", size_value),
+                    "variant": export_value.get("variant", variant_value),
+                    "fixture_digest": export_value.get("fixture_digest"),
+                    "config_digest": export_value.get("config_digest"),
+                    "environment": export_value.get("environment"),
+                    "cache_state": export_value.get("cache_state", "cold"),
+                    "session_id": export_value.get("session_id"),
+                    "outcome": export_value.get("outcome"),
+                }
+            return {
+                "version": 1,
+                "instrument_version": recorder.INSTRUMENT_VERSION,
+                "instrument_revision": tool_revision,
+                "revision": source_revision,
+                "dirty": source_dirty,
+                "base_sha": BASE_SHA,
+                "scenario": scenario,
+                "size": size_value,
+                "variant": variant_value,
+                "fixture_digest": fixture_digest,
+                "config_digest": config_digest,
+                "environment": environment,
+                "cache_state": "cold",
+                "session_id": session_id,
+                "outcome": None if record_enabled else "unrecorded",
+            }
+
         outputs: list[tuple[int, str, str]] = []
+        result_data: Record | None = None
+        result_available = False
         external_start = time.monotonic_ns()
         errors: list[str] = []
         oracle: Record = {}
@@ -959,16 +1293,20 @@ def replay(
                     code, out, err, _ = _run_unrecorded(argv, checkout)
                 outputs.append((code, out, err))
                 if code != 0 or not result_path.is_file():
-                    errors.append("shared workload did not complete")
+                    errors.append("shared workload result unavailable")
                 else:
                     try:
-                        result = json.loads(result_path.read_text("utf-8"))
+                        parsed_result = json.loads(result_path.read_text("utf-8"))
                     except ValueError:
-                        result = None
-                    if not isinstance(result, dict):
+                        parsed_result = None
+                    if not isinstance(parsed_result, dict):
                         errors.append("shared workload result is invalid")
                     else:
-                        errors, oracle = _check_shared_result(result, size_value, variant_value, None)
+                        result_data = parsed_result
+                        result_available = True
+                        errors, oracle = _check_shared_result(
+                            parsed_result, size_value, variant_value, None
+                        )
             elif scenario == "guidance":
                 commands = [
                     [sys.executable, "implementations/python/specmake.py", "--project",
@@ -999,7 +1337,7 @@ def replay(
                         elapsed_ms=0, extra_operations=0, storage_bytes=0, export_bytes=0,
                         coverage={"internal_instrumentation": "unavailable", "internal_reason": "blocked"},
                         fixture_actions=[], approval_writes=0,
-                        source_instrumented=source_instrumented, blocked=True,
+                        source_instrumented=source_instrumented, identity=identity_for(None), blocked=True,
                     )
                 empty = base / "empty"
                 setup = subprocess.run(
@@ -1014,7 +1352,7 @@ def replay(
                         elapsed_ms=0, extra_operations=0, storage_bytes=0, export_bytes=0,
                         coverage={"internal_instrumentation": "unavailable", "internal_reason": "blocked"},
                         fixture_actions=[], approval_writes=0,
-                        source_instrumented=source_instrumented, blocked=True,
+                        source_instrumented=source_instrumented, identity=identity_for(None), blocked=True,
                     )
                 (checkout / ".build").mkdir(exist_ok=True)
                 os.symlink(recovery.resolve(), checkout / ".build/typing")
@@ -1120,12 +1458,6 @@ def replay(
                 extra_operations = len(export.get("events", [])) if isinstance(export.get("events"), list) else 0
                 storage_bytes = _session_storage_bytes(session_dir)
                 export_bytes = len(json.dumps(export, sort_keys=True, indent=2).encode("utf-8"))
-                if isinstance(export.get("coverage"), dict):
-                    if any(
-                        isinstance(item, dict) and item.get("field") == "review_writes"
-                        for item in export["coverage"].get("missing", [])
-                    ):
-                        pass
             else:
                 elapsed_ms = (time.monotonic_ns() - external_start) // 1_000_000
                 coverage = {
@@ -1148,6 +1480,11 @@ def replay(
                         "internal_instrumentation": "unavailable",
                         "internal_reason": "workload revision is uninstrumented",
                     }
+            normalized_digest, normalized_error = _normalized_result(
+                scenario, outputs, result_data=result_data, result_available=result_available
+            )
+            if normalized_error and normalized_error not in errors:
+                errors.append(normalized_error)
             return _replay_report(
                 scenario, size_value, variant_value, record,
                 errors=errors, oracle=oracle, outputs=outputs, export=export,
@@ -1156,7 +1493,8 @@ def replay(
                 coverage=coverage if isinstance(coverage, dict) else {},
                 fixture_actions=fixture_actions, approval_writes=approval_writes,
                 source_instrumented=source_instrumented,
-                normalized_result_digest=_normalized_result(scenario, outputs),
+                identity=identity_for(export),
+                normalized_result_digest=normalized_digest,
                 tracked_files_unchanged=tracked_files_unchanged,
                 inconclusive=inconclusive,
             )

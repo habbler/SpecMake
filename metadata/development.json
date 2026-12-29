@@ -51,10 +51,7 @@
     "examples/revalidation/specmake.toml",
     "examples/revalidation/rules.md",
     "examples/revalidation/metadata/*.json",
-    "examples/revalidation/metadata/dependencies/*.json",
-    "tools/workflow_effort.py",
-    "tests/fixtures/workflow_effort/*.py",
-    "examples/workflow-effort/*.json"
+    "examples/revalidation/metadata/dependencies/*.json"
   ],
   "test_links": "semantic",
   "requirements": {
