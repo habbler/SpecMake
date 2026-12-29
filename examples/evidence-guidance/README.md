@@ -9,3 +9,5 @@ python3 implementations/python/specmake.py --project examples/evidence-guidance 
 python3 implementations/python/specmake.py --project examples/evidence-guidance next FR-01 --json
 python3 implementations/python/specmake.py --project examples/evidence-guidance next FR-01 --public --json
 ```
+
+In a trusted checkout, run `python3 -m examples.evidence-guidance.tools.evaluator` from the repository root. This executes the original and mutant tests in temporary copies and writes the observation and separate ledger only under a temporary directory. Expect one kill at age 18, a supported claim and no mapped human approval. The original example stays pending.

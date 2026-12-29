@@ -6,12 +6,14 @@ import copy
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import socket
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from implementations.python import development, evidence_guidance, outputs, specmake
 
@@ -472,6 +474,11 @@ class EvidenceGuidanceTests(unittest.TestCase):
             self.assertEqual(by_id["CLM-PUBLIC"]["status"], "pending")
             self.assertEqual(rep["acceptance"], "pending")
             self.assertEqual(rep["status"], "pending")
+
+            # Even a matching ledger bundled with the candidate is not a trust root.
+            with patch.dict(os.environ, {"SPECMAKE_TRUSTED_LEDGER": ""}):
+                bundled = evidence_guidance.inspect_requirement(root, specmake.index, "FR-90")
+            self.assertEqual(bundled["claims"][0]["status"], "unverifiable")
 
             # Plausible JSON copied without trusted ledger witness -> unverifiable (offline digests ok, auth missing).
             empty_ledger = root / ".build/empty-ledger.json"
@@ -1780,13 +1787,14 @@ class EvidenceGuidanceTests(unittest.TestCase):
                     "passed": ["test_classifier.ClassifierTests.test_supplied_killed"],
                 },
             )
-            token = development.assess(root, rows, {})["requirements"]["FR-90"]["token"]
-            _accept_review(
-                root,
-                "FR-90",
-                token,
-                "Verified AC-90 with test_classifier.ClassifierTests.test_supplied_killed and full claim chain.",
-            )
+            with patch.dict(os.environ, {"SPECMAKE_TRUSTED_LEDGER": str(ledger)}):
+                token = development.assess(root, rows, {})["requirements"]["FR-90"]["token"]
+                _accept_review(
+                    root,
+                    "FR-90",
+                    token,
+                    "Verified AC-90 with test_classifier.ClassifierTests.test_supplied_killed and full claim chain.",
+                )
             done = _run_cli(root, "next", "FR-90", "--json", "--ledger", str(ledger))
             self.assertEqual(done.returncode, 0, done.stdout)
             self.assertEqual(json.loads(done.stdout)["status"], "complete")

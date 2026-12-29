@@ -16,8 +16,8 @@
       "prerequisites": [],
       "next_action": {
         "summary": "run the inclusive-boundary fixture in an isolated trusted checkout",
-        "command": "python3 implementations/python/specmake.py --project examples/evidence-guidance next FR-01",
-        "effects": ["read"]
+        "command": "python3 -m examples.evidence-guidance.tools.evaluator",
+        "effects": ["read", "execute", "write-temporary"]
       },
       "observations": [
         {

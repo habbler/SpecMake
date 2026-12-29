@@ -22,3 +22,10 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - For an authorized repair inspect `specmake repair preview` with the local candidate arguments and stop on unrelated writes.
 - Repeat `specmake relevance change.json` after scope changes and explain any newly selected obligations.
 - Before choosing an operation use `specmake capabilities request.json` to inspect prerequisites, effects and missing inputs. A plan grants no permission to execute.
+- Validate portable execution receipts offline with `specmake execution validate metadata/provenance/execution.json` before trusting stale or incomplete mappings.
+- Collect trusted Python per-test coverage with `specmake execution collect --source 'src/**/*.py'` and keep focused runs separate.
+- Query test and subject attribution with `specmake execution attribute metadata/provenance/execution.json --reverse` without merging opposite branch outcomes.
+- Reconcile declared links and observed execution with `specmake execution reconcile metadata/provenance/execution.json` while keeping incidental execution unaccepted.
+- Compare pinned snapshots and reviewed coverage policy with `specmake execution compare baseline.json candidate.json --policy coverage-policy.json`.
+- Derive fault families and prioritize tests with `specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json` before running campaigns.
+- Read integrated declared, observed and mutation views with `specmake execution report metadata/provenance/execution.json --text` and keep public redaction limits.

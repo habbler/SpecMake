@@ -174,7 +174,14 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
 <p>- For an authorized repair inspect <code>specmake repair preview</code> with the local candidate arguments and stop on unrelated writes.
 - Repeat <code>specmake relevance change.json</code> after scope changes and explain any newly selected obligations.
-- Before choosing an operation use <code>specmake capabilities request.json</code> to inspect prerequisites, effects and missing inputs. A plan grants no permission to execute.</p>
+- Before choosing an operation use <code>specmake capabilities request.json</code> to inspect prerequisites, effects and missing inputs. A plan grants no permission to execute.
+- Validate portable execution receipts offline with <code>specmake execution validate metadata/provenance/execution.json</code> before trusting stale or incomplete mappings.
+- Collect trusted Python per-test coverage with <code>specmake execution collect --source &#x27;src/**/*.py&#x27;</code> and keep focused runs separate.
+- Query test and subject attribution with <code>specmake execution attribute metadata/provenance/execution.json --reverse</code> without merging opposite branch outcomes.
+- Reconcile declared links and observed execution with <code>specmake execution reconcile metadata/provenance/execution.json</code> while keeping incidental execution unaccepted.
+- Compare pinned snapshots and reviewed coverage policy with <code>specmake execution compare baseline.json candidate.json --policy coverage-policy.json</code>.
+- Derive fault families and prioritize tests with <code>specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json</code> before running campaigns.
+- Read integrated declared, observed and mutation views with <code>specmake execution report metadata/provenance/execution.json --text</code> and keep public redaction limits.</p>
 <div class="links">Depends on <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="PROC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/SKILL.md">Source ↗</a><a class="id" href="#PROC-06">PROC-06</a><h3>generate-tests</h3>

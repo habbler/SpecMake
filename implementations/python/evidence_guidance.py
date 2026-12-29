@@ -5,6 +5,7 @@ import ast
 import heapq
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -299,7 +300,14 @@ def load_observations(
             if not isinstance(item, dict):
                 raise ValueError("invalid observation record in claims provenance")
             obs_list.append(item)
-    effective_ledger = ledger_path if ledger_path is not None else project.local(area, ".build/trusted-claims.json")
+    if ledger_path is None:
+        configured = os.environ.get("SPECMAKE_TRUSTED_LEDGER")
+        if not configured:
+            return obs_list, {}, False
+        ledger_path = Path(configured)
+        if not ledger_path.is_absolute():
+            raise ValueError("SPECMAKE_TRUSTED_LEDGER must be an absolute path")
+    effective_ledger = ledger_path
     if not effective_ledger.exists():
         return obs_list, {}, False
     raw_ledger = records.load(effective_ledger)
@@ -1839,7 +1847,7 @@ def run_reference_campaign(
     root: t.Path,
     campaign_spec: t.Record,
     *,
-    ledger_path: t.Path | None = None,
+    ledger_path: t.Path,
     write_provenance: bool = True,
 ) -> t.Record:
     """Execute an explicitly authorized reference mutation campaign inside a disposable copy."""
@@ -2049,7 +2057,7 @@ def run_reference_campaign(
             (json.dumps({"version": 1, "observations": existing}, indent=2, sort_keys=True) + "\n").encode("utf-8")
         )
 
-    effective_ledger = ledger_path if ledger_path is not None else project.local(area, ".build/trusted-claims.json")
+    effective_ledger = ledger_path
     ledger_data: t.Strings = {}
     if effective_ledger.exists():
         ledger_data = dict(records.load(effective_ledger))

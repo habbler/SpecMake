@@ -74,7 +74,10 @@
     "tests/python/test_semantic.py": "Graph",
     "tests/python/test_workflows.py": "Workflows",
     "tests/python/test_relevance_review.py": "Audit",
-    "tests/python/test_reflective_registry.py": "Vocabulary"
+    "tests/python/test_reflective_registry.py": "Vocabulary",
+    "implementations/python/execution_coverage.py": "Coverage",
+    "implementations/python/python_coverage.py": "Coverage",
+    "tests/python/test_execution_coverage.py": "Coverage"
   },
   "terms": {
     "Repair": [

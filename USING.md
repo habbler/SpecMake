@@ -74,6 +74,23 @@ Both use the same installed framework. Each pins the tested revision in requirem
 
 See [engineering obligations](ISSUES.md) for issue intake, offline queries, optional GitHub access and resolution receipts.
 
+## Runtime execution coverage
+
+Measure per-test statement, function and branch exercise separately from declared traceability links. Install the optional coverage.py development dependency with `python3 -m pip install -r requirements-coverage.txt`; the adapter also has a deterministic stdlib tracer fallback. Collection is explicit and trusted; ordinary reports never import or execute the collector.
+
+```sh
+specmake execution collect --source 'src/**/*.py' --output metadata/provenance/execution.json
+specmake execution validate metadata/provenance/execution.json
+specmake execution attribute metadata/provenance/execution.json
+specmake execution reconcile metadata/provenance/execution.json
+specmake execution compare baseline.json metadata/provenance/execution.json --baseline-root SNAPSHOT_A --candidate-root SNAPSHOT_B --policy coverage-policy.json
+specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json --changed-subject src.age.adult
+specmake execution report metadata/provenance/execution.json --baseline baseline.json --mutation-policy mutation-policy.json --text
+specmake execution report metadata/provenance/execution.json --public --html
+```
+
+Use `--test TEST_ID` for focused runs and keep them separate from full-suite evidence. Branch coverage and mutation detection are different observations: an assertion can be removed while branch coverage stays unchanged. See [runtime execution coverage](documentation/execution-coverage.md) for the receipt contract, branch semantics, reconciliation, incremental policy, mutation prioritisation and adapter extension points. A partial or stale run cannot establish global absence, incidental helper execution never creates an accepted verification link, and public reports preserve AC-27 disclosure limits.
+
 ## Ask questions about a project
 
 Use [`$specmake-explore`](.agents/skills/specmake-explore/SKILL.md) with an agent that can read the checkout and run local commands. In this repository the procedure is already present. An agent that supports repository instructions can also use it for an ordinary question.
@@ -251,6 +268,7 @@ specmake next --renewals --baseline HEAD~1
 
 - `specmake next FR-ID [--json] [--target TARGET] [--ledger PATH]` performs a pure read-only evaluation without importing project or test modules, running tests, touching the network or modifying review manifests. It keeps passing mapped unit checks visible while reporting which specific behavioural claims (`classifier_check`, `mutation_execution`, `cli_invocation`, `public_render` or pipeline stages) remain `pending`, `stale`, `unverifiable`, `disputed` or `blocked`, ordered prerequisites-first with a concrete runnable next action and declared effects.
 - Exit codes for `specmake next FR-ID`: `0` when the requirement is `complete` or `unconfigured`, `1` when configured claims or human review remain `pending` or `disputed`, and `2` when the requirement ID is `unknown` or the configuration is malformed.
+- Supply a controller-owned ledger outside the checkout via `--ledger PATH` for inspection or an absolute `SPECMAKE_TRUSTED_LEDGER` for the development gate. Keep it inaccessible to untrusted runners. The reference campaign requires an explicit ledger path. A bundled ledger never authenticates the candidate by default.
 - Offline Git checkouts verify all structural, source, test-assertion, case, evaluator, configuration, static-inventory and completion/subtest invariants, while reporting when independent producer ledger authentication requires a trusted controller witness or replay. Unresolved opted-in claims hold `verified`/`released` projection at `review required`; supported claims still require ordinary human `specmake review`.
 - `specmake next --renewals [--baseline REV] [--json]` compares current review decisions against a pinned prior snapshot, displaying changed manifest inputs, mapped checks, shared-preservation witnesses, missing claim witnesses and strictly advisory similarity groups (citation-substituted templates and shared post-citation suffixes) without inferring misconduct or altering `reviews.json`.
 - See [examples/evidence-guidance](examples/evidence-guidance/README.md) for a small runnable project demonstrating a green classifier unit test alongside an open mutation-execution claim.
