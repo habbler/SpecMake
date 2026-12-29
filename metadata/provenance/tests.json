@@ -1,5 +1,5 @@
 {
-  "inputs": "0255892b173316120d633364383ae0c987b84f8a62ff081ed29eda833f6a2042",
+  "inputs": "1b97f1591de936ecb2fc16624d6e6e1988d82bf97cc9be2935b459dcb0c690d4",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -111,6 +111,14 @@
     "test_execution_coverage.MutationIntegration.test_age_boundary_end_to_end",
     "test_execution_coverage.MutationIntegration.test_report_views_and_disclosure",
     "test_execution_coverage.Reconciliation.test_reconcile_declared_incidental_and_partial",
+    "test_execution_coverage.ReviewFixes.test_branch_outcomes_coverage_backend",
+    "test_execution_coverage.ReviewFixes.test_branch_outcomes_tracer",
+    "test_execution_coverage.ReviewFixes.test_cli_mutation_plan_report_and_public_redaction",
+    "test_execution_coverage.ReviewFixes.test_discovery_unavailable_leaves_confirmation_pending",
+    "test_execution_coverage.ReviewFixes.test_mutation_execution_age_boundary",
+    "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family",
+    "test_execution_coverage.ReviewFixes.test_pinned_snapshot_compare_and_stale_policy",
+    "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening",
     "test_exploration.Exploration.test_proposals",
     "test_exploration.Exploration.test_receipt_and_open_decision",
     "test_exploration.Exploration.test_revision",

@@ -328,7 +328,7 @@ Generated from identified sections. Edit the sources.
 | SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | ARCH-11, ARCH-12, ARCH-13, FM-01, FM-02, FM-03, FM-17, FR-41, FR-45, RULE-03 |
 | SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FM-17, FR-03, FR-19, FR-30, FR-39, FR-45, RULE-03 |
 | SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, FR-43, FR-45, RULE-03 |
-| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, RULE-03 |
+| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, FR-58, FR-59, FR-60, FR-61, FR-62, FR-63, FR-64, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FM-17, FR-06, RULE-01, RULE-03 |
 | SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, RULE-01, RULE-03 |
 | SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-08, FR-13, FR-45, RULE-03, RULE-04, RULE-05 |

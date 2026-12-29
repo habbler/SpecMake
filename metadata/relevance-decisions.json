@@ -295,7 +295,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "b3349a5d0490937a1755989a24f086fac22bc6d7cc78cd1bcbb159fa205ea7b7",
+    "fingerprint": "b0be6b91c9375dad2ff530d2d56103b34520d61b55fb5ef8f394e307dbb364c0",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -315,7 +315,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "c25ea55995668fd3cf2c746166b9d568177a51e7993f553c350aef92ca6828e4",
+    "fingerprint": "a5e68d46aab00b2c64b295e8b5386a64e5d3ab0885d47b30fd6778a1ce705bb7",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -335,7 +335,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "f896fe4a5863c527602f537766d1777a8966dec593bd902ace084f65d98f806f",
+    "fingerprint": "abed6a8f5909500240aff4c84139c8439b7b789a65f260d363604a843d259ea3",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -370,7 +370,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "5c59b442c326755be6e616fbb4e220ed3d01166f346baec35cfb02fe4f42c4c8",
+    "fingerprint": "3d31ca51458bf9d2b3a15ba7b013160166d9be27071bf01b36700fcf63f12e20",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -390,7 +390,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "aacdc9f6802ec2372e796eee1998df11179df37c8db4e662861b8887881cf87f",
+    "fingerprint": "3fe8cfe7350e6c918cdd476cdc49f4b4b28782ce0519ed151c7713ad2a9d8042",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -435,7 +435,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "693527c339396a990561a2dffd8a9fd12d6f3c6bf247bec7ebd97b83f0068489",
+    "fingerprint": "b125bc6aa80fdf7e938e79f631c78fe8d975069563450173ec4b8b1c16d1c34f",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -470,7 +470,7 @@
     "state": "intentional"
   },
   "FR-40:implements:Workspace": {
-    "fingerprint": "de8afd724d023b1362f34b95d53e88044939a7ce97aab5a6415345ad3eec88f8",
+    "fingerprint": "bbd46e15f4f7a9cefe768a02730e2387e87c2d7246b8624e0ba15ff22a5ee5c0",
     "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
@@ -485,7 +485,7 @@
     "state": "intentional"
   },
   "FR-41:implements:Workspace": {
-    "fingerprint": "a39ddbc3854c1fe6048e4a33d0221e5c0b2e4d944a6bc4638fe1ef9bc2f9ea55",
+    "fingerprint": "819b31f849cb63c29aa025b75a16dfdd15a21635fa0fed81279ce7ac2137e489",
     "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
@@ -510,7 +510,7 @@
     "state": "intentional"
   },
   "FR-42:implements:Workspace": {
-    "fingerprint": "734e86e336282a075f9299d8bea40aa751721d2033b0570a62da0c7b98f924fa",
+    "fingerprint": "8b18c5b82f9562b493dbbdc0e2974b3d702eed56f6a169d2820baeb47237f615",
     "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
@@ -545,7 +545,7 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "833dbb36d42f83f7b7ec7da8f549d43bff6b443ddd2ab10f289e35c7474a8b7d",
+    "fingerprint": "dc836959436bb572b09a913c7a6db6b4838a5e2b9555c57fb8c9a3aaea31ecf1",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
     "state": "intentional"
   },

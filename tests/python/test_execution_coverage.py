@@ -3,8 +3,12 @@
 import copy
 import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from implementations.python import execution_coverage as ec
 from implementations.python import project, python_coverage
@@ -511,6 +515,560 @@ class MutationIntegration(Fixture, unittest.TestCase):
         serialized = json.dumps(result, sort_keys=True)
         self.assertNotIn("return True", serialized)
         self.assertNotIn("return False", serialized)
+
+
+class ReviewFixes(Fixture, unittest.TestCase):
+    def _branch_cases(self):
+        (self.root / "src/loop.py").write_text(
+            "def loops(n):\n"
+            "    total = 0\n"
+            "    for i in range(n):\n"
+            "        total += i\n"
+            "    return total\n"
+            "def raises(x):\n"
+            "    if x / 0:\n"
+            "        return 1\n"
+            "    return 2\n"
+            "def same(x):\n"
+            "    return 1 if x else 2\n"
+            "def single(x):\n"
+            "    if x: return 1\n"
+            "    return 2\n",
+            encoding="utf8",
+        )
+        self.tests.write_text(
+            "import unittest\n"
+            "from src.age import adult\n"
+            "from src.loop import loops, raises, same, single\n"
+            "class BranchTests(unittest.TestCase):\n"
+            "    def test_both(self):\n"
+            "        self.assertTrue(adult(19))\n"
+            "        self.assertFalse(adult(17))\n"
+            "    def test_loop(self):\n"
+            "        self.assertEqual(loops(2), 1)\n"
+            "    def test_raise(self):\n"
+            "        with self.assertRaises(ZeroDivisionError):\n"
+            "            raises(1)\n"
+            "    def test_same(self):\n"
+            "        self.assertEqual(same(1), 1)\n"
+            "        self.assertEqual(same(0), 2)\n"
+            "    def test_single(self):\n"
+            "        self.assertEqual(single(1), 1)\n",
+            encoding="utf8",
+        )
+
+    def _assert_branch_cases(self, receipt):
+        tests = receipt["observations"]["tests"]
+        age_branch = next(
+            b for b in receipt["universe"]["files"]["src/age.py"]["branches"] if b["kind"] == "If"
+        )
+        loop_branch = next(
+            b for b in receipt["universe"]["files"]["src/loop.py"]["branches"] if b["kind"] == "For"
+        )
+        raise_branch = next(
+            b for b in receipt["universe"]["files"]["src/loop.py"]["branches"]
+            if b["kind"] == "If" and b["span"]["start_line"] == 7
+        )
+        same_branch = next(
+            b for b in receipt["universe"]["files"]["src/loop.py"]["branches"] if b["kind"] == "IfExp"
+        )
+        single_branch = next(
+            b for b in receipt["universe"]["files"]["src/loop.py"]["branches"]
+            if b["kind"] == "If" and b["span"]["start_line"] == 13
+        )
+        test_id = "test_age.BranchTests.test_both"
+        self.assertEqual(
+            sorted(tests[test_id]["branches"]),
+            sorted([age_branch["outcomes"][0]["id"], age_branch["outcomes"][1]["id"]]),
+        )
+        self.assertEqual(
+            ec.branch_distinction(receipt, age_branch["id"])["outcomes"],
+            {age_branch["outcomes"][0]["id"]: [test_id], age_branch["outcomes"][1]["id"]: [test_id]},
+        )
+        self.assertIn("src.age.adult", tests[test_id]["functions"])
+        loop_test = "test_age.BranchTests.test_loop"
+        self.assertEqual(
+            sorted(tests[loop_test]["branches"]),
+            sorted([loop_branch["outcomes"][0]["id"], loop_branch["outcomes"][1]["id"]]),
+        )
+        self.assertIn("src.loop.loops", tests[loop_test]["functions"])
+        raise_test = "test_age.BranchTests.test_raise"
+        self.assertEqual(tests[raise_test]["branches"], [])
+        self.assertIn(raise_branch["id"], tests[raise_test]["unknown_branches"])
+        self.assertIn("src.loop.raises", tests[raise_test]["functions"])
+        same_test = "test_age.BranchTests.test_same"
+        self.assertEqual(tests[same_test]["branches"], [])
+        self.assertIn(same_branch["id"], tests[same_test]["unknown_branches"])
+        single_test = "test_age.BranchTests.test_single"
+        self.assertEqual(tests[single_test]["branches"], [])
+        self.assertIn(single_branch["id"], tests[single_test]["unknown_branches"])
+        self.assertTrue(ec.validate_receipt(receipt, self.root)["valid"])
+
+    def test_branch_outcomes_tracer(self):
+        self._branch_cases()
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"], backend="trace")
+        self.assertEqual(receipt["tool"]["name"], "specmake-trace")
+        self._assert_branch_cases(receipt)
+
+    def test_branch_outcomes_coverage_backend(self):
+        self._branch_cases()
+        if python_coverage._coverage_version() is None:
+            with self.assertRaisesRegex(ValueError, "coverage.py backend requested"):
+                python_coverage.collect(self.root, source_patterns=["src/**/*.py"], backend="coverage")
+            receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"], backend="auto")
+            self.assertEqual(receipt["tool"]["name"], "specmake-trace")
+            self.assertFalse(receipt["tool"]["configuration"]["coverage_py_available"])
+            self._assert_branch_cases(receipt)
+            return
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"], backend="coverage")
+        self.assertEqual(receipt["tool"]["name"], "coverage.py")
+        self._assert_branch_cases(receipt)
+
+    def _scope_project(self):
+        project.initialize(self.root, True)
+        with (self.root / "specmake.toml").open("a", encoding="utf8") as out:
+            out.write('\n[coverage]\nsource = ["src/**/*.py"]\ntests = "tests/full"\npattern = "test*.py"\n')
+        (self.root / "tests/full").mkdir(parents=True)
+        (self.root / "tests/partial").mkdir(parents=True)
+        (self.root / "tests/full/test_a.py").write_text(
+            "import unittest\nfrom src.age import adult\nclass A(unittest.TestCase):\n"
+            "    def test_a(self): self.assertTrue(adult(19))\n",
+            encoding="utf8",
+        )
+        (self.root / "tests/full/test_b.py").write_text(
+            "import unittest\nclass B(unittest.TestCase):\n"
+            "    def test_b(self): self.assertTrue(True)\n",
+            encoding="utf8",
+        )
+        (self.root / "tests/partial/test_a.py").write_text(
+            "import unittest\nfrom src.age import adult\nclass P(unittest.TestCase):\n"
+            "    def test_p(self): self.assertTrue(adult(19))\n",
+            encoding="utf8",
+        )
+
+    def test_scope_proof_and_widening(self):
+        self._scope_project()
+        full = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        self.assertEqual(full["run"]["scope"], "full-suite")
+        self.assertEqual(full["run"]["tests"], ["test_a.A.test_a", "test_b.B.test_b"])
+        self.assertTrue(full["run"]["discovery"]["complete"])
+        pattern = python_coverage.collect(self.root, source_patterns=["src/**/*.py"], pattern="test_a.py")
+        self.assertEqual(pattern["run"]["scope"], "focused")
+        self.assertEqual(pattern["run"]["tests"], ["test_a.A.test_a"])
+        self.assertFalse(pattern["run"]["discovery"]["complete"])
+        self.assertEqual(pattern["run"]["discovery"]["configured"]["tests_dir"], "tests/full")
+        restricted = python_coverage.collect(self.root, source_patterns=["src/**/*.py"], test_dir="tests/partial")
+        self.assertEqual(restricted["run"]["scope"], "focused")
+        self.assertEqual(restricted["run"]["tests"], ["test_a.P.test_p"])
+        self.assertFalse(restricted["run"]["discovery"]["complete"])
+        self.assertEqual(restricted["run"]["discovery"]["configured"]["tests_dir"], "tests/full")
+        self.assertEqual(restricted["run"]["discovery"]["used"]["tests_dir"], "tests/partial")
+        complete_ids = python_coverage.discover(self.root)["tests"]
+        self.assertEqual(complete_ids, ["test_a.A.test_a", "test_b.B.test_b"])
+        graph = {"nodes": {"src.age.adult": {"kind": "Function"}, "FR-01": {"kind": "Requirement"}},
+                 "edges": {"impl": {"id": "impl", "source": "src.age.adult", "target": "FR-01",
+                                     "relation": "implements", "standing": "accepted"}}}
+        partial = ec.reconcile(graph, pattern, root=self.root)
+        self.assertEqual(partial["status"], "partial")
+        self.assertEqual(partial["uncovered_subjects"], [])
+        self.assertTrue(partial["unknown_subjects"])
+        mutant = {"id": "m1", "subject": "src.age.adult", "family": "boundary"}
+        plan_pattern = ec.prioritize_tests(pattern, mutant, root=self.root)
+        self.assertTrue(plan_pattern["widen"])
+        self.assertEqual(plan_pattern["tests"], complete_ids)
+        self.assertIn("focused run cannot exclude unrelated tests", plan_pattern["widen_reasons"])
+        # A new test appearing after collection is included by widening and actually executed.
+        (self.root / "tests/full/test_c.py").write_text(
+            "import unittest\nclass C(unittest.TestCase):\n"
+            "    def test_c(self): self.assertTrue(True)\n",
+            encoding="utf8",
+        )
+        plan_new = ec.prioritize_tests(full, mutant, root=self.root)
+        self.assertTrue(plan_new["widen"])
+        self.assertIn("test_c.C.test_c", plan_new["new_tests"])
+        self.assertIn("test_c.C.test_c", plan_new["tests"])
+        widened = python_coverage.collect(
+            self.root, source_patterns=["src/**/*.py"], test_names=plan_new["tests"]
+        )
+        self.assertEqual(
+            sorted(widened["observations"]["tests"]),
+            ["test_a.A.test_a", "test_b.B.test_b", "test_c.C.test_c"],
+        )
+        # Source change makes attribution stale and widens execution to current discovery.
+        (self.root / "src/age.py").write_text(
+            (self.root / "src/age.py").read_text(encoding="utf8") + "# changed\n", encoding="utf8"
+        )
+        stale = ec.prioritize_tests(full, mutant, root=self.root)
+        self.assertTrue(stale["widen"])
+        self.assertIn("stale execution evidence", stale["widen_reasons"])
+        self.assertIn("test_c.C.test_c", stale["tests"])
+
+    def test_discovery_unavailable_leaves_confirmation_pending(self):
+        self._scope_project()
+        full = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        mutant = {"id": "m1", "subject": "src.age.adult", "family": "boundary"}
+        with patch("implementations.python.python_coverage.discover",
+                   return_value={"configured": {}, "used": {}, "tests": [],
+                                 "error": "discovery unavailable: boom"}):
+            plan = ec.prioritize_tests(full, mutant, root=self.root)
+            self.assertTrue(plan["confirmation_pending"])
+            self.assertTrue(plan["widen"])
+            campaign = ec.run_mutation_campaign(
+                self.root, [{"family": "boundary", "subject": "src.age.adult"}],
+                [dict(mutant, path="src/age.py", old="age >= 18", new="age > 18")],
+                full, full=False, source_patterns=["src/**/*.py"],
+            )
+        self.assertEqual(campaign["results"][0]["outcome"], "unknown")
+        self.assertTrue(campaign["results"][0]["confirmation_pending"])
+        self.assertIn("pending", campaign["results"][0]["reason"])
+
+    def test_pinned_snapshot_compare_and_stale_policy(self):
+        base = self.root / "repo"
+        base.mkdir()
+        project.initialize(base, False)
+        area = base / "specmake-data"
+        (area / "specifications/age.md").write_text("## FR-01 Age\n## AC-01 Boundary\n", encoding="utf8")
+        (base / "src").mkdir()
+        (base / "tests").mkdir()
+        (base / "src/__init__.py").write_text("", encoding="utf8")
+        (base / "src/age.py").write_text(
+            "def adult(age):\n    if age >= 18:\n        return True\n    return False\n"
+            "def unused(x):\n    if x > 0:\n        return 1\n    return 0\n",
+            encoding="utf8",
+        )
+        (base / "tests/test_age.py").write_text(
+            "import unittest\nfrom src.age import adult\nclass T(unittest.TestCase):\n"
+            "    def test_adult(self): self.assertTrue(adult(19))\n"
+            "    def test_minor(self): self.assertFalse(adult(17))\n",
+            encoding="utf8",
+        )
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=base, text=True).strip()
+
+        git("init", "-q")
+        git("config", "user.email", "a@example.org")
+        git("config", "user.name", "Fixture")
+        git("add", ".")
+        git("commit", "-qm", "A")
+        rev_a = git("rev-parse", "HEAD")
+        r_a = python_coverage.collect(base, source_patterns=["src/**/*.py"])
+        # B loses the covered false branch, adds several covered branches and keeps
+        # the pre-existing unused gap: the aggregate rises while coverage is lost.
+        (base / "src/age.py").write_text(
+            "def adult(age):\n    if age > 18:\n        return True\n    return False\n"
+            "def unused(x):\n    if x > 0:\n        return 1\n    return 0\n",
+            encoding="utf8",
+        )
+        (base / "src/extra.py").write_text(
+            "def extra(x):\n    if x == 1:\n        return 1\n    if x == 2:\n        return 2\n"
+            "    if x == 3:\n        return 3\n    return 0\n",
+            encoding="utf8",
+        )
+        (base / "tests/test_age.py").write_text(
+            "import unittest\nfrom src.age import adult\nfrom src.extra import extra\n"
+            "class T(unittest.TestCase):\n"
+            "    def test_adult(self): self.assertTrue(adult(19))\n"
+            "    def test_extra(self):\n"
+            "        self.assertEqual(extra(1), 1)\n"
+            "        self.assertEqual(extra(2), 2)\n"
+            "        self.assertEqual(extra(3), 3)\n"
+            "        self.assertEqual(extra(0), 0)\n",
+            encoding="utf8",
+        )
+        git("add", ".")
+        git("commit", "-qm", "B")
+        rev_b = git("rev-parse", "HEAD")
+        r_b = python_coverage.collect(base, source_patterns=["src/**/*.py"])
+        snap_a = self.root / "snapA"
+        snap_b = self.root / "snapB"
+        snap_a.mkdir()
+        snap_b.mkdir()
+        for rev, snap in ((rev_a, snap_a), (rev_b, snap_b)):
+            archive = subprocess.run(["git", "archive", rev], cwd=base, check=True,
+                                     stdout=subprocess.PIPE).stdout
+            subprocess.run(["tar", "-x", "-C", str(snap)], input=archive, check=True)
+        self.assertFalse(ec.validate_receipt(r_a, snap_a)["stale"])
+        self.assertFalse(ec.validate_receipt(r_b, snap_b)["stale"])
+        report = ec.compare_receipts(r_a, r_b, baseline_root=snap_a, candidate_root=snap_b)
+        self.assertEqual(report["status"], "complete")
+        self.assertFalse(report["baseline"]["validation"]["stale"])
+        self.assertFalse(report["candidate"]["validation"]["stale"])
+        self.assertTrue(report["trend"]["branches"]["candidate_ratio"] > report["trend"]["branches"]["baseline_ratio"])
+        self.assertTrue(any(item["kind"] == "branch-outcome" for item in report["lost_coverage"]))
+        self.assertTrue(report["pre_existing_gaps"])
+        # A corrupted digest trips the corresponding stale policy; local and CLI agree.
+        corrupt_a = copy.deepcopy(r_a)
+        corrupt_a["source"]["files"]["src/age.py"] = "0" * 64
+        policy = {"version": 1, "mode": "admit"}
+        stale_a = ec.compare_receipts(
+            corrupt_a, r_b, baseline_root=snap_a, candidate_root=snap_b, policy=policy
+        )
+        self.assertFalse(stale_a["admission"]["passed"])
+        self.assertTrue(any(v["finding"] == "stale_evidence" and v["item"]["receipt"] == "baseline"
+                            for v in stale_a["admission"]["violations"]))
+        corrupt_b = copy.deepcopy(r_b)
+        corrupt_b["source"]["files"]["src/extra.py"] = "0" * 64
+        stale_b = ec.compare_receipts(
+            r_a, corrupt_b, baseline_root=snap_a, candidate_root=snap_b, policy=policy
+        )
+        self.assertTrue(any(v["finding"] == "stale_evidence" and v["item"]["receipt"] == "candidate"
+                            for v in stale_b["admission"]["violations"]))
+        # Compare the same deterministic predicate through the CLI.
+        rec_a = self.root / "a.json"
+        rec_b = self.root / "b.json"
+        policy_path = self.root / "policy.json"
+        rec_a.write_text(json.dumps(r_a), encoding="utf8")
+        rec_b.write_text(json.dumps(r_b), encoding="utf8")
+        policy_path.write_text(json.dumps(policy), encoding="utf8")
+        local = ec.compare_receipts(r_a, r_b, baseline_root=snap_a, candidate_root=snap_b, policy=policy)
+        cli = subprocess.run(
+            [sys.executable, str(ROOT / "implementations/python/specmake.py"), "--project", str(base),
+             "execution", "compare", str(rec_a), str(rec_b), "--baseline-root", str(snap_a),
+             "--candidate-root", str(snap_b), "--policy", str(policy_path)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(cli.returncode, 0 if local["admission"]["passed"] else 1)
+        self.assertEqual(json.loads(cli.stdout)["admission"], local["admission"])
+
+    def test_obligation_matching_uses_subject_and_family(self):
+        receipt = self.collect(["test_adult"])
+        required = [
+            {"family": "boundary", "subject": "adult"},
+            {"family": "boundary", "subject": "discount"},
+            {"family": "negation", "subject": "adult"},
+        ]
+        mutants = [{"id": "m1", "family": "boundary", "subject": "adult"}]
+        report = ec.mutation_report(receipt, required, mutants, {"m1": {"outcome": "survived"}},
+                                    full_replay=True)
+        outcomes = [(item.get("family"), item.get("subject"), item.get("outcome"))
+                    for item in report["classifications"]]
+        self.assertEqual(
+            outcomes,
+            [("boundary", "adult", "survived"),
+             ("boundary", "discount", "ungenerated"),
+             ("negation", "adult", "ungenerated")],
+        )
+        self.assertEqual(report["summary"]["counts"]["ungenerated"], 2)
+        self.assertEqual(report["summary"]["denominator"], 1)
+        self.assertEqual(report["summary"]["dynamic_score"], 0.0)
+
+    def test_mutation_execution_age_boundary(self):
+        (self.root / "tests/test_unrelated.py").write_text(
+            "import unittest\nclass U(unittest.TestCase):\n"
+            "    def test_unrelated(self): self.assertTrue(True)\n",
+            encoding="utf8",
+        )
+
+        def write_age_tests(boundary_assertion):
+            lines = [
+                "import unittest", "from src.age import adult", "",
+                "class AgeTests(unittest.TestCase):",
+                "    def test_adult(self):", "        self.assertTrue(adult(19))",
+                "    def test_minor(self):", "        self.assertFalse(adult(17))",
+            ]
+            if boundary_assertion is not None:
+                lines += ["    def test_boundary(self):",
+                          "        self.assertTrue(adult(18))" if boundary_assertion else "        adult(18)"]
+            (self.root / "tests/test_age.py").write_text("\n".join(lines) + "\n", encoding="utf8")
+
+        mutant = {
+            "id": "age-boundary", "family": "inclusive-boundary", "subject": "src.age.adult",
+            "path": "src/age.py", "old": "age >= 18", "new": "age > 18",
+        }
+        policy = {"version": 1, "families": [{
+            "id": "inclusive-boundary", "subjects": ["src.age.adult"],
+            "operators": ["inclusive-boundary"],
+        }]}
+        required = ec.derive_required_faults(["src.age.adult"], policy)
+        scenarios = [
+            (["adult"], "survived", None),
+            (["adult", "minor"], "survived", None),
+            (["adult", "minor", "boundary"], "killed", "test_age.AgeTests.test_boundary"),
+            (["adult", "minor", "boundary_exec"], "survived", None),
+        ]
+        # Write the four scenarios explicitly so the same calls keep only the assertion change.
+        for index, (_, expected, witness_test) in enumerate(scenarios):
+            if index == 0:
+                write_age_tests(None)
+                (self.root / "tests/test_age.py").write_text(
+                    "import unittest\nfrom src.age import adult\nclass AgeTests(unittest.TestCase):\n"
+                    "    def test_adult(self): self.assertTrue(adult(19))\n",
+                    encoding="utf8",
+                )
+            elif index == 1:
+                write_age_tests(None)
+            elif index == 2:
+                write_age_tests(True)
+            else:
+                write_age_tests(False)
+            receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+            branches = ec._coverage_counts(receipt)["branches"]
+            self.assertEqual(branches["covered"], 2 if index else 1)
+            optimized = ec.run_mutation_campaign(
+                self.root, required["required"], [mutant], receipt,
+                full=False, confirm_survivors=True, source_patterns=["src/**/*.py"],
+            )
+            full = ec.run_mutation_campaign(
+                self.root, required["required"], [mutant], receipt,
+                full=True, source_patterns=["src/**/*.py"],
+            )
+            opt_result = optimized["results"][0]
+            full_result = full["results"][0]
+            self.assertEqual(opt_result["outcome"], expected, (index, opt_result))
+            self.assertEqual(full_result["outcome"], expected, (index, full_result))
+            self.assertTrue(opt_result["executed_tests"])
+            self.assertIn("test_unrelated.U.test_unrelated", full_result["executed_tests"])
+            self.assertNotIn("test_unrelated.U.test_unrelated", opt_result["executed_tests"])
+            if expected == "survived":
+                self.assertIn("test_unrelated.U.test_unrelated",
+                              opt_result["confirmation"]["executed_tests"])
+            self.assertNotEqual(
+                full_result["source_digests"]["original"], full_result["source_digests"]["mutant"]
+            )
+            self.assertNotEqual(
+                full_result["source_digests"]["file_original"],
+                full_result["source_digests"]["file_mutant"],
+            )
+            if expected == "killed":
+                self.assertEqual(full_result["witness"]["test"], witness_test)
+                self.assertEqual(opt_result["witness"]["test"], witness_test)
+                self.assertTrue(full_result["witness"]["failure"]["assertion"])
+                self.assertIn("False", full_result["witness"]["failure"]["message"])
+            else:
+                self.assertEqual(opt_result["initial"]["outcome"], "survived")
+                self.assertEqual(opt_result["confirmation"]["outcome"], "survived")
+                self.assertEqual(full_result["outcome"], "survived")
+        # Source changed without refreshing evidence: attribution is rejected and execution widens.
+        write_age_tests(True)
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        self.source.write_text(self.source.read_text(encoding="utf8") + "\n# changed\n", encoding="utf8")
+        plan = ec.prioritize_tests(receipt, mutant, root=self.root)
+        self.assertTrue(plan["widen"])
+        self.assertIn("stale execution evidence", plan["widen_reasons"])
+        self.assertIn("test_unrelated.U.test_unrelated", plan["tests"])
+        widened = ec.run_mutation_campaign(
+            self.root, required["required"], [mutant], receipt,
+            full=False, confirm_survivors=False, source_patterns=["src/**/*.py"],
+        )
+        self.assertIn("test_unrelated.U.test_unrelated", widened["results"][0]["executed_tests"])
+
+    def test_cli_mutation_plan_report_and_public_redaction(self):
+        project.initialize(self.root, True)
+        with (self.root / "specmake.toml").open("a", encoding="utf8") as out:
+            out.write('\n[coverage]\nsource = ["src/**/*.py"]\ntests = "tests"\npattern = "test*.py"\n')
+        (self.root / "src/__init__.py").write_text("", encoding="utf8")
+        self.source.write_text(
+            "def adult(age):\n    if age >= 18:\n        return True\n    return False\n",
+            encoding="utf8",
+        )
+        self.tests.write_text(
+            "import unittest\nfrom src.age import adult\nclass AgeTests(unittest.TestCase):\n"
+            "    def test_adult(self): self.assertTrue(adult(19))\n",
+            encoding="utf8",
+        )
+        cli = [sys.executable, str(ROOT / "implementations/python/specmake.py"), "--project", str(self.root)]
+        subprocess.run(cli + ["execution", "collect", "--source", "src/**/*.py",
+                              "--output", "baseline.json"], check=True, capture_output=True, text=True)
+        self.tests.write_text(
+            "import unittest\nfrom src.age import adult\nclass AgeTests(unittest.TestCase):\n"
+            "    def test_adult(self): self.assertTrue(adult(19))\n"
+            "    def test_minor(self): self.assertFalse(adult(17))\n",
+            encoding="utf8",
+        )
+        subprocess.run(cli + ["execution", "collect", "--source", "src/**/*.py",
+                              "--output", "candidate.json"], check=True, capture_output=True, text=True)
+        candidate_path = self.root / "candidate.json"
+        candidate = json.loads(candidate_path.read_text(encoding="utf8"))
+        candidate["run"]["unmeasured"].append("PRIVATE_SENTINEL unmeasured diagnostic")
+        candidate["universe"]["unavailable"].append("PRIVATE_SENTINEL unavailable diagnostic")
+        first_test = next(iter(candidate["observations"]["tests"]))
+        candidate["observations"]["tests"][first_test]["failure"] = {
+            "kind": "failure", "type": "AssertionError",
+            "message": "PRIVATE_SENTINEL assertion diagnostic", "assertion": True,
+        }
+        candidate_path.write_text(json.dumps(candidate), encoding="utf8")
+        policy_path = self.root / "mutation-policy.json"
+        policy = {"version": 1, "families": [{
+            "id": "inclusive-boundary", "subjects": ["src.age.adult"],
+            "operators": ["inclusive-boundary"], "reason": "PRIVATE_SENTINEL policy reason",
+        }]}
+        policy_path.write_text(json.dumps(policy), encoding="utf8")
+        mutants_path = self.root / "mutants.json"
+        mutants = [{"id": "age-boundary", "family": "inclusive-boundary", "subject": "src.age.adult",
+                    "path": "src/age.py", "old": "age >= 18", "new": "age > 18"}]
+        mutants_path.write_text(json.dumps(mutants), encoding="utf8")
+        observations_path = self.root / "mutation-observations.json"
+        observations_path.write_text(json.dumps({
+            "age-boundary": {
+                "outcome": "killed",
+                "witness": {
+                    "test": first_test,
+                    "failure": {"kind": "failure", "type": "AssertionError",
+                                "message": "PRIVATE_SENTINEL mutation diagnostic", "assertion": True},
+                },
+            }
+        }), encoding="utf8")
+        plan = subprocess.run(
+            cli + ["execution", "mutation-plan", "candidate.json", "mutation-policy.json",
+                   "--changed-subject", "src.age.adult"],
+            capture_output=True, text=True, check=True,
+        )
+        planned = json.loads(plan.stdout)
+        self.assertTrue(planned["complete"])
+        self.assertEqual(planned["required"][0]["family"], "inclusive-boundary")
+        self.assertTrue(planned["prioritization"])
+        self.assertIn("test_age.AgeTests.test_adult", planned["prioritization"][0]["tests"])
+        # Required families are independent of observed hits.
+        no_hits = copy.deepcopy(candidate)
+        no_hits["observations"]["tests"] = {}
+        no_hits["run"]["tests"] = []
+        no_hits_path = self.root / "no-hits.json"
+        no_hits_path.write_text(json.dumps(no_hits), encoding="utf8")
+        planned_no_hits = json.loads(subprocess.run(
+            cli + ["execution", "mutation-plan", str(no_hits_path), "mutation-policy.json",
+                   "--changed-subject", "src.age.adult"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertEqual(planned_no_hits["required"], planned["required"])
+        self.assertTrue(planned_no_hits["prioritization"][0]["widen"])
+        report_args = [
+            "execution", "report", "candidate.json", "--baseline", "baseline.json",
+            "--mutation-policy", "mutation-policy.json", "--changed-subject", "src.age.adult",
+            "--mutants", "mutants.json", "--mutation-observations", "mutation-observations.json",
+            "--full-replay",
+        ]
+        full = json.loads(subprocess.run(cli + report_args, capture_output=True, text=True,
+                                         check=True).stdout)
+        self.assertIn("mutation", full)
+        self.assertEqual(full["mutation"]["classifications"][0]["outcome"], "killed")
+        self.assertTrue(full["mutation"]["prioritization"])
+        public_json = json.loads(subprocess.run(
+            cli + report_args + ["--public"], capture_output=True, text=True, check=True
+        ).stdout)
+        public_text = subprocess.run(
+            cli + report_args + ["--public", "--text"], capture_output=True, text=True, check=True
+        ).stdout
+        public_html = subprocess.run(
+            cli + report_args + ["--public", "--html"], capture_output=True, text=True, check=True
+        ).stdout
+        for output in (json.dumps(public_json), public_text, public_html):
+            self.assertNotIn("PRIVATE_SENTINEL", output)
+            self.assertNotIn("age >= 18", output)
+            self.assertNotIn("age > 18", output)
+        self.assertEqual(public_json["counts"], full["counts"])
+        self.assertEqual(public_json["denominators"], full["denominators"])
+        self.assertEqual(public_json["trends"], full["trends"])
+        self.assertIn("by_requirement", public_json)
+        self.assertIn("functions", public_json["observed"])
+        self.assertIn("branches", public_json["observed"])
+        self.assertIn("tests", public_json["observed"])
+        self.assertIn("classifications", public_json["mutation"])
+        self.assertTrue(public_json["uncertainty"])
+        self.assertTrue(public_json["public"])
+        self.assertIn("Counts", public_html)
+        self.assertIn("Uncertainty", public_html)
+        self.assertIn("Mutation obligations and detection", public_html)
 
 
 if __name__ == "__main__":

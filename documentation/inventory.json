@@ -3217,7 +3217,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
+    "digest": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"
@@ -3470,9 +3470,16 @@
       "FR-33",
       "FR-40",
       "FR-45",
+      "FR-58",
+      "FR-59",
+      "FR-60",
+      "FR-61",
+      "FR-62",
+      "FR-63",
+      "FR-64",
       "RULE-03"
     ],
-    "digest": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+    "digest": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
     "id": "SK-05",
     "path": ".agents/skills/implement/contract.json",
     "title": "implement contract"

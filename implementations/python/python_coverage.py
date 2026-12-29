@@ -225,13 +225,38 @@ def extract_universe(
                         "span": branch_span,
                         "outcomes": outcomes,
                     }
+                    condition_lines: list[int] = []
+                    true_start: list[int] = []
+                    false_start: list[int] = []
+                    same_line = False
                     if isinstance(node, (ast.If, ast.IfExp)):
                         branch["condition"] = _span(rel, raw, node.test)
                         branch["true_lines"] = _node_lines(node.body if isinstance(node, ast.If) else [node.body])
                         branch["false_lines"] = _node_lines(node.orelse if isinstance(node, ast.If) else [node.orelse])
+                        condition_lines = sorted(set(_node_lines([node.test]) + [node.lineno]))
+                        if isinstance(node, ast.If):
+                            true_start = sorted({stmt.lineno for stmt in node.body})
+                            false_start = sorted({stmt.lineno for stmt in node.orelse})
+                            same_line = any(stmt.lineno == node.lineno for stmt in node.body) or any(
+                                stmt.lineno == node.lineno for stmt in node.orelse)
+                        else:
+                            true_start = _node_lines([node.body])
+                            false_start = _node_lines([node.orelse])
+                            same_line = node.lineno == (node.end_lineno or node.lineno)
                     else:
                         branch["true_lines"] = _node_lines(node.body)
                         branch["false_lines"] = []
+                        if isinstance(node, (ast.For, ast.AsyncFor)):
+                            iter_end = getattr(node.iter, "end_lineno", node.iter.lineno) or node.iter.lineno
+                            condition_lines = sorted(set(range(node.lineno, iter_end + 1)))
+                        else:
+                            condition_lines = sorted(set(_node_lines([node.test]) + [node.lineno]))
+                        true_start = sorted({stmt.lineno for stmt in node.body})
+                        false_start = []
+                    branch["condition_lines"] = condition_lines
+                    branch["true_start_lines"] = true_start
+                    branch["false_start_lines"] = false_start
+                    branch["same_line"] = same_line
                     entry["branches"].append(branch)
                     index["branches"][branch_id] = {
                         "path": rel,
@@ -241,6 +266,10 @@ def extract_universe(
                         "outcomes": outcomes,
                         "true_lines": branch["true_lines"],
                         "false_lines": branch["false_lines"],
+                        "condition_lines": condition_lines,
+                        "true_start_lines": true_start,
+                        "false_start_lines": false_start,
+                        "same_line": same_line,
                         "function": self.function_owner[-1] if self.function_owner else None,
                     }
                 return super().visit(node)
@@ -332,6 +361,20 @@ class _TrackingResult(unittest.TestResult):
         self.current_test: unittest.TestCase | None = None
         self.status: dict[str, str] = {}
         self.locations: dict[str, dict[str, Any] | None] = {}
+        self.failure_details: dict[str, dict[str, Any]] = {}
+
+    def _record_failure(self, test: unittest.TestCase, err: Any, kind: str) -> None:
+        if self.current is None:
+            return
+        exc_type, exc_value = (err + (None, None))[:2] if isinstance(err, tuple) else (None, None)
+        name = getattr(exc_type, "__name__", str(exc_type) if exc_type is not None else kind)
+        message = str(exc_value) if exc_value is not None else ""
+        self.failure_details[self.current] = {
+            "kind": kind,
+            "type": name,
+            "message": message,
+            "assertion": bool(isinstance(exc_type, type) and issubclass(exc_type, AssertionError)),
+        }
 
     def startTest(self, test: unittest.TestCase) -> None:
         super().startTest(test)
@@ -356,11 +399,13 @@ class _TrackingResult(unittest.TestResult):
         super().addFailure(test, err)
         if self.current is not None:
             self.status[self.current] = "failed"
+        self._record_failure(test, err, "failure")
 
     def addError(self, test: unittest.TestCase, err: Any) -> None:
         super().addError(test, err)
         if self.current is not None:
             self.status[self.current] = "error"
+        self._record_failure(test, err, "error")
 
     def addSkip(self, test: unittest.TestCase, reason: str) -> None:
         super().addSkip(test, reason)
@@ -388,65 +433,190 @@ def _flatten(suite: unittest.TestSuite) -> list[unittest.TestCase]:
     return result
 
 
-def _discover_tests(root: Path, test_dir: Path | None, pattern: str | None) -> tuple[list[unittest.TestCase], str]:
+def _default_test_dir(root: Path, config: Mapping[str, Any]) -> Path:
+    configured = config.get("tests")
+    if isinstance(configured, str) and configured.strip():
+        candidate = Path(configured)
+        return candidate if candidate.is_absolute() else root / candidate
+    candidate = root / "tests/python"
+    if not candidate.is_dir():
+        candidate = root / "tests"
+    return candidate if candidate.is_dir() else root
+
+
+def _resolved_test_dir(root: Path, test_dir: str | Path | None, config: Mapping[str, Any]) -> Path:
     if test_dir is None:
-        candidate = root / "tests/python"
-        if not candidate.is_dir():
-            candidate = root / "tests"
-        test_dir = candidate if candidate.is_dir() else root
-    test_dir = project.local(root, test_dir.relative_to(root).as_posix()) if test_dir.is_absolute() else project.local(root, test_dir.as_posix())
-    pattern = pattern or "test*.py"
-    top = root if (test_dir / "__init__.py").is_file() else test_dir
-    loader = unittest.defaultTestLoader
-    suite = loader.discover(str(test_dir), pattern=pattern, top_level_dir=str(top))
-    return _flatten(suite), test_dir.as_posix()
+        raw = _default_test_dir(root, config)
+    else:
+        raw = Path(test_dir) if Path(test_dir).is_absolute() else root / Path(test_dir)
+    resolved = raw.resolve()
+    try:
+        relative = resolved.relative_to(root.resolve()).as_posix()
+    except ValueError as exc:
+        raise ValueError(f"test directory outside project root: {test_dir}") from exc
+    return project.local(root, relative)
 
 
-def _branch_taken(
+def _configured_discovery(root: Path, config: Mapping[str, Any]) -> dict[str, str]:
+    test_dir = _resolved_test_dir(root, None, config)
+    pattern = str(config.get("pattern")) if isinstance(config.get("pattern"), str) else "test*.py"
+    return {"tests_dir": test_dir.relative_to(root).as_posix(), "pattern": pattern}
+
+
+def _clear_project_modules(root: Path) -> None:
+    """Remove project test/source modules so each isolated execution is fresh."""
+    tool_dir = Path(__file__).resolve().parent
+    try:
+        root_resolved = root.resolve()
+    except OSError:
+        return
+    for name, module in list(sys.modules.items()):
+        filename = getattr(module, "__file__", None)
+        if not isinstance(filename, str):
+            continue
+        try:
+            path = Path(filename).resolve()
+            path.relative_to(root_resolved)
+        except (OSError, ValueError):
+            continue
+        try:
+            path.relative_to(tool_dir)
+            continue
+        except ValueError:
+            pass
+        sys.modules.pop(name, None)
+
+
+def discover(
+    root: Path,
+    *,
+    test_dir: str | Path | None = None,
+    pattern: str | None = None,
+) -> dict[str, Any]:
+    """Discover tests for an explicit execution/planning operation."""
+    root = root.resolve()
+    config = _load_config(root)
+    configured = _configured_discovery(root, config)
+    used_dir = _resolved_test_dir(root, test_dir, config)
+    used_pattern = pattern or configured["pattern"]
+    result: dict[str, Any] = {
+        "configured": configured,
+        "used": {"tests_dir": used_dir.relative_to(root).as_posix(), "pattern": used_pattern},
+        "tests": [],
+        "error": None,
+    }
+    old_path = list(sys.path)
+    _clear_project_modules(root)
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    try:
+        top = root if (used_dir / "__init__.py").is_file() else used_dir
+        suite = unittest.defaultTestLoader.discover(
+            str(used_dir), pattern=used_pattern, top_level_dir=str(top)
+        )
+        result["tests"] = sorted(test.id() for test in _flatten(suite))
+    except Exception as exc:
+        result["error"] = f"discovery unavailable: {exc}"
+    finally:
+        sys.path[:] = old_path
+        _clear_project_modules(root)
+    return result
+
+
+def _branch_observation(
     branch: Mapping[str, Any],
     executed_lines: set[int],
     arcs: set[tuple[int, int]],
-    condition_line: int | None,
-) -> list[str]:
+    exception_lines: set[int],
+) -> tuple[list[str], bool]:
+    """Return every observed outcome and whether the branch remains unknown."""
     outcomes = branch.get("outcomes", [])
     if not isinstance(outcomes, list) or len(outcomes) < 2:
-        return []
-    labels = [str(o.get("label")) for o in outcomes if isinstance(o, dict)]
-    ids = [str(o.get("id")) for o in outcomes if isinstance(o, dict)]
-    if not labels or not ids:
-        return []
+        return [], False
+    ids: dict[str, str] = {}
+    for outcome in outcomes:
+        if isinstance(outcome, dict) and isinstance(outcome.get("id"), str):
+            ids[str(outcome.get("label"))] = outcome["id"]
+    if len(ids) < 2:
+        return [], False
     kind = branch.get("kind")
-    true_lines = set(branch.get("true_lines", [])) if isinstance(branch.get("true_lines"), list) else set()
-    false_lines = set(branch.get("false_lines", [])) if isinstance(branch.get("false_lines"), list) else set()
     start_line = branch.get("start_line")
     end_line = branch.get("end_line", start_line)
     if not isinstance(start_line, int):
-        start_line = condition_line if isinstance(condition_line, int) else 0
+        start_line = 0
     if not isinstance(end_line, int):
         end_line = start_line
+    true_lines = {int(x) for x in branch.get("true_lines", []) if isinstance(x, int)}
+    false_lines = {int(x) for x in branch.get("false_lines", []) if isinstance(x, int)}
+    true_start = {int(x) for x in branch.get("true_start_lines", []) if isinstance(x, int)}
+    false_start = {int(x) for x in branch.get("false_start_lines", []) if isinstance(x, int)}
+    condition_lines = {int(x) for x in branch.get("condition_lines", []) if isinstance(x, int)}
+    if not condition_lines:
+        condition_lines = {start_line}
+    condition_executed = bool(executed_lines & condition_lines) or any(
+        src in condition_lines for src, _ in arcs
+    )
+    if not condition_executed:
+        return [], False
+    normalized_arcs = {(src, dst if dst >= 0 else -1) for src, dst in arcs}
+    exception_on_condition = bool(exception_lines & (condition_lines | set(range(start_line, end_line + 1))))
+    if kind in ("If", "IfExp"):
+        if branch.get("same_line") or (true_lines and false_lines and true_lines == false_lines):
+            return [], True
+        true_hit = bool(executed_lines & true_lines)
+        false_hit = bool(executed_lines & false_lines)
+        for src, dst in normalized_arcs:
+            if src in condition_lines or src == start_line:
+                if dst in true_lines or dst in true_start:
+                    true_hit = True
+                elif dst in false_lines or dst in false_start:
+                    false_hit = True
+                elif dst == -1 and not false_lines and not exception_on_condition:
+                    false_hit = True
+                elif dst > end_line and not false_lines and not exception_on_condition:
+                    false_hit = True
+        if not false_lines and not true_hit and not exception_on_condition:
+            # The condition ran without reaching its true destination and without
+            # raising: the fall-through false destination was taken.
+            false_hit = True
+        observed: list[str] = []
+        if true_hit and "true" in ids:
+            observed.append(ids["true"])
+        if false_hit and "false" in ids:
+            observed.append(ids["false"])
+        unknown = exception_on_condition and not observed
+        if exception_on_condition and len(observed) < 2:
+            unknown = True
+        return observed, unknown
+    if kind in ("For", "AsyncFor", "While"):
+        loop_lines = set(range(start_line, end_line + 1))
+        enter = bool(executed_lines & true_lines) or any(
+            dst in true_lines or dst in true_start for _, dst in normalized_arcs
+        )
+        exit_ = any(
+            (src in loop_lines or src in condition_lines)
+            and (dst == -1 or (dst not in loop_lines and dst not in condition_lines))
+            for src, dst in normalized_arcs
+        )
+        observed = []
+        if enter and "enter" in ids:
+            observed.append(ids["enter"])
+        if exit_ and "exit" in ids:
+            observed.append(ids["exit"])
+        unknown = False
+        if exception_on_condition and not observed:
+            unknown = True
+        elif condition_executed and not observed and not exception_on_condition:
+            unknown = True
+        return observed, unknown
     true_hit = bool(executed_lines & true_lines)
     false_hit = bool(executed_lines & false_lines)
-    if kind in ("If", "IfExp"):
-        if true_hit:
-            return [ids[0]]
-        # The condition itself executed and the true destination did not: the
-        # false destination was taken.  For if/else, an else line is direct proof.
-        if false_hit:
-            return [ids[1]]
-        if executed_lines & set(range(start_line, end_line + 1)):
-            return [ids[1]]
-        return []
-    if kind in ("For", "AsyncFor", "While"):
-        if true_hit:
-            return [ids[0]]
-        if false_hit or (executed_lines & set(range(start_line, end_line + 1))):
-            return [ids[1]]
-        return []
-    if true_hit:
-        return [ids[0]]
-    if false_hit:
-        return [ids[1]]
-    return []
+    observed = []
+    if true_hit and len(ids) >= 1:
+        observed.append(next(iter(ids.values())))
+    if false_hit and len(ids) >= 2:
+        observed.append(list(ids.values())[1])
+    return observed, not observed
 
 
 def _observation_for_lines(
@@ -454,11 +624,16 @@ def _observation_for_lines(
     lines_by_file: Mapping[str, set[int]],
     arcs_by_file: Mapping[str, set[tuple[int, int]]],
     functions: set[str] | None = None,
-) -> dict[str, list[str]]:
-    observation: dict[str, list[str]] = {"functions": [], "statements": [], "branches": []}
+    exceptions_by_file: Mapping[str, set[int]] | None = None,
+) -> dict[str, Any]:
+    observation: dict[str, Any] = {
+        "functions": [], "statements": [], "branches": [], "unknown_branches": []
+    }
     observed_functions = set(functions or ())
     statements: set[str] = set()
     branches: set[str] = set()
+    unknown_branches: set[str] = set()
+    exceptions_by_file = exceptions_by_file or {}
     for path, lines in lines_by_file.items():
         index = indexes.get(path)
         if not index:
@@ -470,12 +645,24 @@ def _observation_for_lines(
                 info = index.get("functions", {}).get(function)
                 if info and info.get("body_start", line) <= line <= info.get("body_end", line):
                     observed_functions.add(function)
+        for function, info in index.get("functions", {}).items():
+            if any(
+                isinstance(info.get("body_start"), int) and isinstance(info.get("body_end"), int)
+                and info["body_start"] <= line <= info["body_end"]
+                for line in lines
+            ):
+                observed_functions.add(function)
         for branch_id, branch in index.get("branches", {}).items():
-            taken = _branch_taken(branch, lines, arcs_by_file.get(path, set()), branch.get("start_line"))
+            taken, unknown = _branch_observation(
+                branch, lines, arcs_by_file.get(path, set()), exceptions_by_file.get(path, set())
+            )
             branches.update(taken)
+            if unknown:
+                unknown_branches.add(branch_id)
     observation["functions"] = sorted(observed_functions)
     observation["statements"] = sorted(statements)
     observation["branches"] = sorted(branches)
+    observation["unknown_branches"] = sorted(unknown_branches)
     return observation
 
 
@@ -535,17 +722,31 @@ def collect(
     start = time.monotonic()
     # Ensure imports resolve against the project root.
     old_path = list(sys.path)
+    _clear_project_modules(root)
     before_modules = set(sys.modules)
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
-    actual_test_dir: Path | None = None
-    if test_dir is not None:
-        actual_test_dir = Path(test_dir) if Path(test_dir).is_absolute() else root / Path(test_dir)
+    configured_discovery = _configured_discovery(root, config)
+    used_test_dir = _resolved_test_dir(root, test_dir, config)
+    used_pattern = pattern or configured_discovery["pattern"]
+    discovery_metadata: dict[str, Any] = {
+        "configured": configured_discovery,
+        "used": {
+            "tests_dir": used_test_dir.relative_to(root).as_posix(),
+            "pattern": used_pattern,
+        },
+        "discovered": [],
+        "selected": [],
+        "omitted": [],
+        "complete": False,
+        "error": None,
+    }
     # Run discovery/imports under the tracer as unattributed activity.
     current_test: list[str | None] = [None]
     active_phase: dict[int, str] = {}
     lines_by_bucket: dict[str, dict[str, set[int]]] = {}
     arcs_by_bucket: dict[str, dict[str, set[tuple[int, int]]]] = {}
+    exceptions_by_bucket: dict[str, dict[str, set[int]]] = {}
     functions_by_bucket: dict[str, set[str]] = {}
     last_line: dict[int, int] = {}
     frames: dict[int, dict[str, Any]] = {}
@@ -627,13 +828,25 @@ def collect(
             return tracer
         if event == "return":
             info = frames.pop(id(frame), None)
-            if info is not None and info.get("phase") in ("setup", "teardown"):
-                # Keep the parent phase for the remainder of the test.
-                pass
+            if info is not None:
+                rel = source_real.get(os.path.realpath(filename))
+                if rel is not None:
+                    phase = str(info.get("phase", "unattributed"))
+                    bucket = bucket_for(frame, phase)
+                    previous = last_line.get(id(frame))
+                    if previous is not None:
+                        arcs_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add((previous, -1))
             last_line.pop(id(frame), None)
             active_phase.pop(id(frame), None)
             return tracer
         if event == "exception":
+            info = frames.get(id(frame))
+            if info is not None:
+                rel = source_real.get(os.path.realpath(filename))
+                if rel is not None:
+                    phase = str(info.get("phase", "unattributed"))
+                    bucket = bucket_for(frame, phase)
+                    exceptions_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(frame.f_lineno)
             return tracer
         return tracer
 
@@ -641,21 +854,14 @@ def collect(
     selected_ids: list[str] = []
     run_complete = True
     runner_error: str | None = None
-    suite_dir = root
+    suite_dir = used_test_dir
     try:
         sys.settrace(tracer)
-        if test_dir is not None:
-            suite_dir = Path(test_dir) if Path(test_dir).is_absolute() else root / Path(test_dir)
-        else:
-            candidate = root / "tests/python"
-            if not candidate.is_dir():
-                candidate = root / "tests"
-            suite_dir = candidate if candidate.is_dir() else root
-        suite_dir = project.local(root, suite_dir.relative_to(root).as_posix()) if suite_dir.is_absolute() else project.local(root, suite_dir.as_posix())
-        pattern = pattern or (str(config.get("pattern")) if isinstance(config.get("pattern"), str) else "test*.py")
         top = root if (suite_dir / "__init__.py").is_file() else suite_dir
         # Discovery itself may import test modules; trace it as unattributed.
-        discovered = _flatten(unittest.defaultTestLoader.discover(str(suite_dir), pattern=pattern, top_level_dir=str(top)))
+        discovered = _flatten(unittest.defaultTestLoader.discover(
+            str(suite_dir), pattern=used_pattern, top_level_dir=str(top)
+        ))
         all_ids = [test.id() for test in discovered]
         if test_names:
             wanted = set(test_names)
@@ -674,11 +880,23 @@ def collect(
             selected = discovered
             suite = unittest.TestSuite(discovered)
         selected_ids = [test.id() for test in selected]
+        full_configuration = (
+            used_test_dir.relative_to(root).as_posix() == configured_discovery["tests_dir"]
+            and used_pattern == configured_discovery["pattern"]
+        )
+        discovery_metadata.update(
+            discovered=all_ids,
+            selected=selected_ids,
+            omitted=sorted(set(all_ids) - set(selected_ids)),
+            complete=bool(full_configuration and not test_names and selected_ids),
+        )
         result = _TrackingResult(root)
 
         # Hook startTest/stopTest to switch the current test ID in the tracer.
         original_start = result.startTest
         original_stop = result.stopTest
+
+        coverage_state: dict[str, Any] = {}
 
         def start_test(test: unittest.TestCase) -> None:
             original_start(test)
@@ -686,9 +904,27 @@ def collect(
             if cov is not None:
                 cov.erase()
                 cov.start()
+                coverage_state["orig"] = sys.gettrace()
+
+                def coverage_trace(frame: Any, event: str, arg: Any) -> Any:
+                    orig_trace = coverage_state.get("orig")
+                    if orig_trace is not None:
+                        orig_trace(frame, event, arg)
+                    if event == "exception" and current_test[0] is not None:
+                        rel = source_real.get(os.path.realpath(frame.f_code.co_filename))
+                        if rel is not None:
+                            bucket = "test:" + current_test[0]
+                            exceptions_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(frame.f_lineno)
+                    return coverage_trace
+
+                coverage_state["wrapper"] = coverage_trace
+                sys.settrace(coverage_trace)
 
         def stop_test(test: unittest.TestCase) -> None:
             if cov is not None and current_test[0] is not None:
+                orig_trace = coverage_state.get("orig")
+                if orig_trace is not None:
+                    sys.settrace(orig_trace)
                 cov.stop()
                 data = cov.get_data()
                 bucket = "test:" + current_test[0]
@@ -704,6 +940,7 @@ def collect(
                     if measured_arcs:
                         arcs_by_bucket.setdefault(bucket, {})[rel] = measured_arcs
                 cov.erase()
+                coverage_state.clear()
                 # Restore our phase tracer for fixtures between tests.
                 sys.settrace(tracer)
             original_stop(test)
@@ -715,6 +952,7 @@ def collect(
     except Exception as exc:
         run_complete = False
         runner_error = f"runner error: {exc}"
+        discovery_metadata["error"] = runner_error
     finally:
         sys.settrace(None)
         sys.path[:] = old_path
@@ -727,6 +965,7 @@ def collect(
                 except ValueError:
                     continue
                 sys.modules.pop(name, None)
+        _clear_project_modules(root)
 
     # Assemble per-test observations from traced line/arc data.
     tests_observation: dict[str, Any] = {}
@@ -736,24 +975,29 @@ def collect(
             lines = lines_by_bucket.get(key, {})
             arcs = arcs_by_bucket.get(key, {})
             functions = functions_by_bucket.get(key, set())
-            obs = _observation_for_lines(indexes, lines, arcs, functions)
+            obs = _observation_for_lines(
+                indexes, lines, arcs, functions, exceptions_by_bucket.get(key, {})
+            )
             entry: dict[str, Any] = dict(obs)
             entry["status"] = result.status.get(test_id, "passed")
             location = result.locations.get(test_id)
             if location:
                 entry["location"] = location
+            failure = result.failure_details.get(test_id)
+            if failure:
+                entry["failure"] = failure
             tests_observation[test_id] = entry
     shared_observation: dict[str, Any] = {}
     for phase in ("setup", "teardown"):
         key = "shared:" + phase
         shared_observation[phase] = _observation_for_lines(
             indexes, lines_by_bucket.get(key, {}), arcs_by_bucket.get(key, {}),
-            functions_by_bucket.get(key, set()),
+            functions_by_bucket.get(key, set()), exceptions_by_bucket.get(key, {}),
         )
-    shared_observation["other"] = {"functions": [], "statements": [], "branches": []}
+    shared_observation["other"] = {"functions": [], "statements": [], "branches": [], "unknown_branches": []}
     unattributed = _observation_for_lines(
         indexes, lines_by_bucket.get("unattributed", {}), arcs_by_bucket.get("unattributed", {}),
-        functions_by_bucket.get("unattributed", set()),
+        functions_by_bucket.get("unattributed", set()), exceptions_by_bucket.get("unattributed", {}),
     )
     combined: dict[str, list[str]] = {"functions": [], "statements": [], "branches": []}
     for entry in tests_observation.values():
@@ -765,7 +1009,8 @@ def collect(
 
     source_files = {rel: ec.sha256(raw) for rel, raw in sorted(files.items())}
     revision = ec._git_revision(root) or "worktree"
-    scope = "focused" if test_names else "full-suite"
+    complete_discovery = bool(discovery_metadata.get("complete")) and run_complete
+    scope = "full-suite" if complete_discovery else "focused"
     unmeasured: list[str] = []
     if backend_name != "coverage.py":
         unmeasured.append("subprocesses and dynamically loaded code outside the traced interpreter are not measured")
@@ -798,7 +1043,7 @@ def collect(
             "configuration": {
                 "source": list(source_patterns or ["**/*.py"]),
                 "pattern": pattern,
-                "test_dir": suite_dir.relative_to(root).as_posix() if suite_dir.is_relative_to(root) else str(suite_dir),
+                "test_dir": used_test_dir.relative_to(root).as_posix(),
                 "backend": backend_name,
                 "coverage_py_available": coverage_version is not None,
             },
@@ -817,6 +1062,7 @@ def collect(
             "scope": scope,
             "complete": run_complete,
             "tests": sorted(tests_observation),
+            "discovery": discovery_metadata,
             "unmeasured": unmeasured,
             "subprocesses": {
                 "supported": backend_name == "coverage.py",

@@ -849,7 +849,7 @@
     "reason": "AC-04 test_comparison.Comparison.test_allowed remains valid after shared runtime-coverage additions and validator input inventory changes; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-07": {
-    "inputs": "39c82ce7bcf9b8fac5859e2434161610b652031d3c3ad9737f9dc37e0ef30aca",
+    "inputs": "a1737177be1114497c0538961614af66bcb80350e2c17848aef82c5e50ddf339",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "22b2e4fe454c37bd6994e82dc58b4e7888efad744358816f23d3e238f4767d7c",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -910,7 +910,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "ebcf23051f992c925a636ca620f587ff938f29a7e2adf874f545e8697bae728c",
       "component:owners": "cd753e41654091e9bb3905d2247c439dbd5c8b658f039022317d4aa6a2b53eb5",
-      "component:relevance-decisions": "63b691a5a86cd038a9648c717305503ed4e5729babc82767cd462e9e9f3424c7",
+      "component:relevance-decisions": "ecd2b334ec309e28c1eb3e13059ca49aae35807c43c518f2a3230ecb26a81cb9",
       "contract:AC-01": "b5cba14b6a4440f8eb5a10eb5407d8c278ed28c6f76d74e96cf56e1a536b1357",
       "contract:AC-08": "36087a9c6a8adc5782eb4b6763287e89fc44e43be18c272104260e7cbff13383",
       "contract:ADR-04": "450b388bb3abb4d3a86f1cebebf18d106b8e96ce88de74deac2f4377dc148311",
@@ -1009,7 +1009,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-07": "b4b9a0d82b274807f6120928882517995fc2875401551177705e9921795be294",
@@ -1023,8 +1023,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -1143,7 +1143,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "342f0bdca3f734a3bba9028141acf3bd15ae3e4d67f86070b502684a232e4a43",
+      "validator:bindings": "129c0d2661aa51592e2b847bbd379145124b44b76b72591ddd33dd901783f1a5",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -1205,7 +1205,7 @@
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
-      "validator:bindings:implementations/python/execution_coverage.py": "309af8b48b0dc4c83d296df488b4f558f2e5ad96c36ab999cc262e0fa0afc549",
+      "validator:bindings:implementations/python/execution_coverage.py": "e1856d85df0dc783619fd761239450bbe0d2f6fbcd7e8d934206e7f60e5d2f1c",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -1221,7 +1221,7 @@
       "validator:bindings:implementations/python/ownership.py": "f24263553fb5f90ecce3fbf8e8c3af9835e37be1f0858713e0607062b61a6f4e",
       "validator:bindings:implementations/python/project.py": "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
       "validator:bindings:implementations/python/python_bindings.py": "b4a2d54d6dabaef083b18658859a454b5589986ed64bc5a45ef8975648a76e26",
-      "validator:bindings:implementations/python/python_coverage.py": "16fb0389291180e6e0a11b31865e887677582d60c7d2a70ff12be50ceb45ca94",
+      "validator:bindings:implementations/python/python_coverage.py": "209b0008db44b49d6cd0c3f7b0f51cd1615e8ac1edb513c7da141a29af7a1d71",
       "validator:bindings:implementations/python/python_facts.py": "4fa63e56cd3480b5c0f21e255f6256f1d7068ba53cf765579fe6d92b428b333e",
       "validator:bindings:implementations/python/reads.py": "b3240eaa18d8c8c0319721b67d4bacd8dffe85e8095ec1fff4a3404511353878",
       "validator:bindings:implementations/python/receipts.py": "7c41f874fd9cdbe351141ef0219c8997dd5ed59768eefcbecbc1a0e31d914f39",
@@ -1235,18 +1235,18 @@
       "validator:bindings:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "validator:bindings:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "validator:bindings:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "953bf85014ee1ece42604661a33755712e4e6ee75741fef0f409c238a9e4c5f3",
+      "validator:bindings:metadata/semantic.json": "a5924f9c2c208727561749890f2dd01e3d8e94a87baaa5a0e72f4dc017e8502e",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-01 test_bootstrap.Bootstrap.test_recover remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-09": {
-    "inputs": "478b547fc1c93602db2531a4cf0b857160632add18e890b49cb746ec8b1239ed",
+    "inputs": "757f69a640de6deb3f12a53ec7f8783b766c15a111d0b4f98b84167d494b3f9d",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "4214c8ead779dc37f5b0d3e06b0ff0754d9afcce3ff8f0ea717f6e1e94e3254c",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -1307,7 +1307,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "ebcf23051f992c925a636ca620f587ff938f29a7e2adf874f545e8697bae728c",
       "component:owners": "cd753e41654091e9bb3905d2247c439dbd5c8b658f039022317d4aa6a2b53eb5",
-      "component:relevance-decisions": "63b691a5a86cd038a9648c717305503ed4e5729babc82767cd462e9e9f3424c7",
+      "component:relevance-decisions": "ecd2b334ec309e28c1eb3e13059ca49aae35807c43c518f2a3230ecb26a81cb9",
       "contract:AC-07": "d6626c1c82b29c248cbcde557cac2a3440c55580a870efc4de96da6afab092f8",
       "contract:ARCH-04": "721cb24dce72cfd8dc86017321220169fde4cd9894158bfa96b03211aceac7af",
       "contract:ARCH-05": "41b62706ef30d1d0448e40030e0eb45405fd7f5ad5685c0172d101c86f5a9ccc",
@@ -1404,7 +1404,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-09": "3efb51ee821c1184c7204b707dc05447e32eeee4b05770085272f3c84e6072bb",
@@ -1418,8 +1418,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -1539,7 +1539,7 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-07 test_projects.Projects.test_escape remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-07 test_projects.Projects.test_escape remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-10": {
     "inputs": "a6e3dbb75fd4de98862abfa84466fe00decadf4d5283495bbf0aa4955370bcbf",
@@ -2035,7 +2035,7 @@
     "reason": "AC-09 test_development.Development.test_views passes with unchanged assertions; additive owned-oracle assertions in test_development.py and hoisted protected_paths preserve development status, obligation, and view reporting."
   },
   "FR-12": {
-    "inputs": "77eb0cc0b41457441603d175265e8491d509d5eb8a408dca1920353fcddf2d1f",
+    "inputs": "38356f9ac4d8f518040943b9478a9b9859d7741ace1ac82a626eab1f3a74c141",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "76a88e6c2f04b8be40ec8eb0671628146665a844d8a777abd0e3968c3088ad35",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -2093,7 +2093,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "185671c56bfe335a0aa45b2018e653f66c5623e3785c3028fe60a662fdabd797",
       "component:owners": "52d73a12099b05e00650ec26878c7a90761669cd02cbe427b6457ddb31d71dbd",
-      "component:relevance-decisions": "20797f1598c47e555ab965bef83c0ce68eaeeb408740fbf04862a52849a5c8ae",
+      "component:relevance-decisions": "e313dfd35a4f45144f7f2595f9bd79804c5f5c1f5226e0262f6aaf4eeb3ddebd",
       "contract:AC-10": "3f10983fd3a447d7bc645c687d48ea8c7b1cb0e9654db340f6137176dbe588ef",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -2186,7 +2186,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-12": "09a03aba4a19960ed9dd12502418cdcfad07a09afba0a93f9c891422008bc7bc",
@@ -2200,8 +2200,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -2318,7 +2318,7 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5",
-      "validator:bindings": "342f0bdca3f734a3bba9028141acf3bd15ae3e4d67f86070b502684a232e4a43",
+      "validator:bindings": "129c0d2661aa51592e2b847bbd379145124b44b76b72591ddd33dd901783f1a5",
       "validator:bindings:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "validator:bindings:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
       "validator:bindings:AC-22": "db9f39d3d75768a161623bd5062c7284bc182c32cf319cddd32bc62444db319a",
@@ -2380,7 +2380,7 @@
       "validator:bindings:implementations/python/contracts.py": "261a84ce718ca4dff0cb4e2d2b4b15743f195ef1d99a7a3df5cb81bb77d7f21b",
       "validator:bindings:implementations/python/controlled.py": "eceb5e8a134eb377b59cb2d9e5a2c127264a38dd04f35e5fe76f1ab2dca984cc",
       "validator:bindings:implementations/python/development.py": "5535bc491a6cd73ccc8fad86588467a7ee39e9202f4167c32b81eab0b52052a0",
-      "validator:bindings:implementations/python/execution_coverage.py": "309af8b48b0dc4c83d296df488b4f558f2e5ad96c36ab999cc262e0fa0afc549",
+      "validator:bindings:implementations/python/execution_coverage.py": "e1856d85df0dc783619fd761239450bbe0d2f6fbcd7e8d934206e7f60e5d2f1c",
       "validator:bindings:implementations/python/explorer.py": "b5bd3d91154462224bfb90731b723a5e1e8a34df11fecbddf64a2bd9c34b815f",
       "validator:bindings:implementations/python/focused.py": "4105291338b6ae6638ba587e3489ff1f8d6f805389abeac15c2e870c920f232f",
       "validator:bindings:implementations/python/function_coverage.py": "6e638ab7d0a0453f6d4c8645efe4d8459912736bbc086750ecd18a7480392b84",
@@ -2396,7 +2396,7 @@
       "validator:bindings:implementations/python/ownership.py": "f24263553fb5f90ecce3fbf8e8c3af9835e37be1f0858713e0607062b61a6f4e",
       "validator:bindings:implementations/python/project.py": "520a2328039df369d6e87d3e9b6edf12f72f7ae8301d56f552794f1c9f6b02ef",
       "validator:bindings:implementations/python/python_bindings.py": "b4a2d54d6dabaef083b18658859a454b5589986ed64bc5a45ef8975648a76e26",
-      "validator:bindings:implementations/python/python_coverage.py": "16fb0389291180e6e0a11b31865e887677582d60c7d2a70ff12be50ceb45ca94",
+      "validator:bindings:implementations/python/python_coverage.py": "209b0008db44b49d6cd0c3f7b0f51cd1615e8ac1edb513c7da141a29af7a1d71",
       "validator:bindings:implementations/python/python_facts.py": "4fa63e56cd3480b5c0f21e255f6256f1d7068ba53cf765579fe6d92b428b333e",
       "validator:bindings:implementations/python/reads.py": "b3240eaa18d8c8c0319721b67d4bacd8dffe85e8095ec1fff4a3404511353878",
       "validator:bindings:implementations/python/receipts.py": "7c41f874fd9cdbe351141ef0219c8997dd5ed59768eefcbecbc1a0e31d914f39",
@@ -2410,15 +2410,15 @@
       "validator:bindings:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "validator:bindings:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "validator:bindings:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "validator:bindings:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "validator:bindings:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "validator:bindings:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "validator:bindings:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "validator:bindings:metadata/implementations.json": "2aaec00b5e28c044defe5ddfa87494392f0535d6c69190553e45838bae51ab72",
-      "validator:bindings:metadata/semantic.json": "953bf85014ee1ece42604661a33755712e4e6ee75741fef0f409c238a9e4c5f3",
+      "validator:bindings:metadata/semantic.json": "a5924f9c2c208727561749890f2dd01e3d8e94a87baaa5a0e72f4dc017e8502e",
       "validator:bindings:ontology/semantic-index.json": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
       "validator:bindings:tools/selfhost.py": "21029616115cd892cf6b7cfaf5bf296c557c938631da2cdce462467047566b5f"
     },
-    "reason": "AC-10 test_adoption.Adoption.test_input_race remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-10 test_adoption.Adoption.test_input_race remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-13": {
     "inputs": "6cac77f0ddba28c3a41d1f7dd258946cca69ce902d05966c61a854e052a0428b",
@@ -2656,7 +2656,7 @@
     "reason": "AC-11 test_adoption.Adoption.test_edited_and_concurrent remains valid after shared runtime-coverage additions and validator input inventory changes; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-14": {
-    "inputs": "4f4f7f9816e3655255fd4649ea72e7cb94c52c359dd686987608baa582273a41",
+    "inputs": "9f256bb2258a9d0056e2afb74003834e6418f183f98337b699828924d8336580",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "acd432c9af8e92a06f1f51bbe07f3bf901cc7652f754d3353253670d27e4180b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -2717,7 +2717,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "ebcf23051f992c925a636ca620f587ff938f29a7e2adf874f545e8697bae728c",
       "component:owners": "cd753e41654091e9bb3905d2247c439dbd5c8b658f039022317d4aa6a2b53eb5",
-      "component:relevance-decisions": "63b691a5a86cd038a9648c717305503ed4e5729babc82767cd462e9e9f3424c7",
+      "component:relevance-decisions": "ecd2b334ec309e28c1eb3e13059ca49aae35807c43c518f2a3230ecb26a81cb9",
       "contract:AC-12": "fb5f887fa048b59a851a00076bec7268d43032d63bd1068d1ddadfded813e93c",
       "contract:ARCH-04": "721cb24dce72cfd8dc86017321220169fde4cd9894158bfa96b03211aceac7af",
       "contract:ARCH-05": "41b62706ef30d1d0448e40030e0eb45405fd7f5ad5685c0172d101c86f5a9ccc",
@@ -2814,7 +2814,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-14": "74ebbe16461e35b96999a0208641367f781dbe82095b183d5a8cc2e5f250cd4f",
@@ -2828,8 +2828,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -2949,7 +2949,7 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-12 test_adoption.Adoption.test_agent_pack remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-12 test_adoption.Adoption.test_agent_pack remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-15": {
     "inputs": "26e9343f13aab17c37384375c52c14292cc2c809dd842e024fdec8b9a71e124f",
@@ -5355,7 +5355,7 @@
     "reason": "AC-22 test_controlled.Controlled.test_blocker remains valid after shared runtime-coverage additions and validator input inventory changes; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-25": {
-    "inputs": "9352c23101381902e128c1eda31c1f75f63f66b27433e54e93cb59327644204d",
+    "inputs": "5764be4cb62a5fb462fef4232bd0ccd91a97f4f8465d32747629f62ed4c8177b",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "9f86c847d6af21cca63d514802f84ff71ce2fef562e0954380aabb41cef46a00",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -5416,7 +5416,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "ebcf23051f992c925a636ca620f587ff938f29a7e2adf874f545e8697bae728c",
       "component:owners": "cd753e41654091e9bb3905d2247c439dbd5c8b658f039022317d4aa6a2b53eb5",
-      "component:relevance-decisions": "63b691a5a86cd038a9648c717305503ed4e5729babc82767cd462e9e9f3424c7",
+      "component:relevance-decisions": "ecd2b334ec309e28c1eb3e13059ca49aae35807c43c518f2a3230ecb26a81cb9",
       "contract:AC-12": "fb5f887fa048b59a851a00076bec7268d43032d63bd1068d1ddadfded813e93c",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-24": "b008ed5839f87596a96185565f73551ca713439ecffd3937875b79f711afd668",
@@ -5522,7 +5522,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-25": "315c1369f1ebbcc780929e50c163544156bbd3fbe2f004cd46d948655c5b5c8d",
@@ -5536,8 +5536,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -5657,7 +5657,7 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-24 test_exploration.Exploration.test_proposals remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-24 test_exploration.Exploration.test_proposals remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-26": {
     "inputs": "458bc55bc2d9584f9f1c70482707e5e569ecb037e331d3c3d2b542e88c7a1bcd",
@@ -6114,7 +6114,7 @@
     "reason": "AC-26 test_selfhost.SelfHosting.test_audit remains valid after shared runtime-coverage additions and validator input inventory changes; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-30": {
-    "inputs": "36f020a7fddad5f79869ee34625e2d3ea641298702bc2f9825875524aa1d56c1",
+    "inputs": "6267e747e3a45dd97de132b058568af37886e0b0f62f9f95dafc79c2958795ec",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "cd34b761135adb021e8982689b0307fc81a0434d9ea21bbb55bed32deac675d6",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6166,7 +6166,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "de9e9065a3991bc2fb788b3bc8351cca9d03d232054139ba6effdfd61c8dd336",
       "component:owners": "938add642d421992175e84fcc6bdc2008b1be41df0fc6f52aad9da2919b34f08",
-      "component:relevance-decisions": "479e0d6e6d37ccacec486be5759d323ac2460f958bfe9cb918ab3e8ab58eb687",
+      "component:relevance-decisions": "f9890bca4f83fe519216fab0c01e428a98b878a3aa535ab7ed62c5da4380231f",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-31": "9a98983e6719969cba0cd2f7200ba0a138b08a19f2cb6c060d24ff6bf95c336a",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
@@ -6248,7 +6248,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-30": "2f288b61a9bec326bcec3185e38875b3d51ee1283afb972af7dfe8cee3a2b98c",
@@ -6262,8 +6262,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -6379,10 +6379,10 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-31 test_relevance.RelevanceTests.test_bad_selectors remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-31 test_relevance.RelevanceTests.test_bad_selectors remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-31": {
-    "inputs": "536ff032e3b31fe4ff3ecc64dbab61ec0920a53e897b241ba253252702ff8d83",
+    "inputs": "604283e1a5c958c25995c4d9a5abb39790185a382ee4883696d06c57003c05b7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "64e0d5a8ab2031ee1ca916fb45471ddfdb7089cb7272eca791248f2a74977cee",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6440,7 +6440,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "185671c56bfe335a0aa45b2018e653f66c5623e3785c3028fe60a662fdabd797",
       "component:owners": "52d73a12099b05e00650ec26878c7a90761669cd02cbe427b6457ddb31d71dbd",
-      "component:relevance-decisions": "20797f1598c47e555ab965bef83c0ce68eaeeb408740fbf04862a52849a5c8ae",
+      "component:relevance-decisions": "e313dfd35a4f45144f7f2595f9bd79804c5f5c1f5226e0262f6aaf4eeb3ddebd",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-27": "f48f123061ffdf82872f19707975c9a04eb08eeda2c3963a28dd9a11076d7ffe",
       "contract:AC-31": "9a98983e6719969cba0cd2f7200ba0a138b08a19f2cb6c060d24ff6bf95c336a",
@@ -6544,7 +6544,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-31": "415aa0a60e545e992705513147f57346673bff4059e657ba01410b2c28a6d167",
@@ -6558,8 +6558,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -6677,10 +6677,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-32 test_relevance.RelevanceTests.test_coverage_fallback remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-32": {
-    "inputs": "06b975651d7e620775a1735b51a8060c976c9b57e7ae77922b23c8d21b598e69",
+    "inputs": "2558d91883eec50f6df11ce0942911a41e1c61a7a832c8976a52bf02324432dc",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8de58a6571e5ab02cc3cc531c3557b4721928a24d199cc5e214223026da993bf",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -6740,7 +6740,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "121e8548cd6e5b0a7b6628fd97d8ea43b17b656f4288da6724a30fbf72d0256f",
       "component:owners": "94bcd13ae979e60322d50fcdf464d42e433a9a11e1ffd218704a5021178a80c5",
-      "component:relevance-decisions": "26a3d2ba0a762e9ec124ee4187d6a51f44b857c7b7228e89d554ba4570f5ddd3",
+      "component:relevance-decisions": "8202d580827b273390ed3275a04c61783c14bfe8ca8ca358c55be2d3efc638c3",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-31": "9a98983e6719969cba0cd2f7200ba0a138b08a19f2cb6c060d24ff6bf95c336a",
       "contract:AC-33": "e125aedb649bf84936a51a5cccafc1f75c9e52417bda8fd16adf98b7d75fca28",
@@ -6840,7 +6840,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-32": "2ced68de09d57e9d8e278d49e43bb1e0bdb301501c3f86d3be155e01252b3352",
@@ -6854,8 +6854,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -6974,10 +6974,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-33 test_relevance_adoption.Adoption.test_expand_brief remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-33 test_relevance_adoption.Adoption.test_expand_brief remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-33": {
-    "inputs": "aaa636b46176e0f7227056d368ad5df3b70c97e630de7b4a9066e47506175506",
+    "inputs": "3088632054ebfbaf0cd76a9b8ff051deda3eb8415f198212687de9310677a030",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "026431af8e6e36c41dd88f5ab7ec8025992c45b19a16527b77a2065879a815b2",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7038,7 +7038,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "9a7ec98f4e28daa4560535f7c4a7afb80ceaeac5af599e13d163c56fc3356407",
       "component:owners": "8d3e34e4319594b32a70c1c3a91cc893693d914cde58204edf65971a434f8355",
-      "component:relevance-decisions": "8b4d48f44d3e120a05516da3398627710a9fbfe0f59b20d3c0437f4a260ecb04",
+      "component:relevance-decisions": "413ae68596ccea130c2f5e67556200bc7e479cbc408a7b625f66664d6f26faf7",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-27": "f48f123061ffdf82872f19707975c9a04eb08eeda2c3963a28dd9a11076d7ffe",
       "contract:AC-31": "9a98983e6719969cba0cd2f7200ba0a138b08a19f2cb6c060d24ff6bf95c336a",
@@ -7150,7 +7150,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-33": "77687beadd01b518f68986996f10f94e89c72dfeb08dfb3f5d484598022ad112",
@@ -7164,8 +7164,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -7284,10 +7284,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-34 test_relevance_adoption.Adoption.test_expand_brief remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-34 test_relevance_adoption.Adoption.test_expand_brief remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-34": {
-    "inputs": "cd957a3590b9e15fa318abc67d4016aea6f1fe72ccc11a54d138033268235ca7",
+    "inputs": "af1429a356e727dcfd28e62650c00dc69ba7d112633533afe340357b1edaba87",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "c7577c8e112d6dcaa669f44f031ca849bf433f1ce7db25957e445e4177c2cb71",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7350,7 +7350,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "3a99b686aa3a068ca5a0ba401a8560fadd0f9ef7ee59d7e9cb0e8fb99a0f6d23",
       "component:owners": "623fb08908ceda94b2aa55f8bd8b427b551ac06aab6f12f7b81a116c2de4c7d7",
-      "component:relevance-decisions": "4e4d77d6df75cd784a55c86395d25f20cfc7b4a42af9e19fe815ea364921cf4d",
+      "component:relevance-decisions": "32ff0ac90ec46c30ae27f47015305304f90a893ec30bcae597504980d67b1ae1",
       "contract:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
@@ -7475,7 +7475,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-34": "7b9113c62d69f17654eb52b45776542eb55ab2b59af12da8b1022eb433961794",
@@ -7489,8 +7489,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -7611,10 +7611,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-35 test_relevance_adoption.Adoption.test_incremental_identity remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-35 test_relevance_adoption.Adoption.test_incremental_identity remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-35": {
-    "inputs": "b9a9aff11c83a7c7573da010474c2044fdb2fa6806b9ec6fb4720de585a0d0bb",
+    "inputs": "65fbe2181f0bcad26a318fa22af9f07076e550aa7706df6314a4bcd2e9b7a85f",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "69c5810205f4840ce91a36ff3bbaf0e038b558b39f5595431fb318227b1a28d6",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7675,7 +7675,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "ebcf23051f992c925a636ca620f587ff938f29a7e2adf874f545e8697bae728c",
       "component:owners": "cd753e41654091e9bb3905d2247c439dbd5c8b658f039022317d4aa6a2b53eb5",
-      "component:relevance-decisions": "63b691a5a86cd038a9648c717305503ed4e5729babc82767cd462e9e9f3424c7",
+      "component:relevance-decisions": "ecd2b334ec309e28c1eb3e13059ca49aae35807c43c518f2a3230ecb26a81cb9",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-31": "9a98983e6719969cba0cd2f7200ba0a138b08a19f2cb6c060d24ff6bf95c336a",
       "contract:AC-33": "e125aedb649bf84936a51a5cccafc1f75c9e52417bda8fd16adf98b7d75fca28",
@@ -7782,7 +7782,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-35": "d114d0963a725e9a2f47d35503596b5fa4f3a605ca9d50bff51fb4cbdeb6a25a",
@@ -7796,8 +7796,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -7917,10 +7917,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-36 test_relevance_review.Review.test_framework_omissions remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-36": {
-    "inputs": "4562ce0f47334c5b5109a40212a444923df10ab81fd16ef2d5e26b996b0ff147",
+    "inputs": "26d4a81cf89a1e987d4dfd4923507b3597c26c221ea46a036b843af0d30e4873",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "2784d9a995e6c9bd576713291378bed9950817aaa1a1ce7ae6563e2afce0fdba",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -7981,7 +7981,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "ebcf23051f992c925a636ca620f587ff938f29a7e2adf874f545e8697bae728c",
       "component:owners": "cd753e41654091e9bb3905d2247c439dbd5c8b658f039022317d4aa6a2b53eb5",
-      "component:relevance-decisions": "48dc944a3caa550c708e6a45182e7595c26ae3be4afe4cfca42bdf502e0e5d03",
+      "component:relevance-decisions": "8205a2e96a1f33fe4afeb179cea7e9a4a884a27763ffc147b0a2dd4a0ebeb7b8",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-31": "9a98983e6719969cba0cd2f7200ba0a138b08a19f2cb6c060d24ff6bf95c336a",
       "contract:AC-33": "e125aedb649bf84936a51a5cccafc1f75c9e52417bda8fd16adf98b7d75fca28",
@@ -8091,7 +8091,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-36": "cdc35ecaa038448219370dffe10139fed42316e72af0d96acb2fde6555bfb7e0",
@@ -8105,8 +8105,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -8226,10 +8226,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-37 test_relevance_review.Review.test_disposition_freshness remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-37": {
-    "inputs": "2db7169c515e95ee987faefc665fba503e24c82f4c00b1c45c47b2b84ef6211c",
+    "inputs": "5a6b92f6d67555a66d3fb97a4ec1a39728997a3fa5dbc281d55b77a90feac4ce",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "dcf9a235c0995551e86e81e275f9e74ae9cd02f892671c6c949854e027a97736",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -8293,7 +8293,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "cb64bc3013328979d778c9655ef6267a38e97bbf9ccfdd793d0f9e0a75e5890e",
       "component:owners": "65f88b4725b4e6b6f41df1918b3ff345b0ffd9bab614b9bd590ac155b2b9e951",
-      "component:relevance-decisions": "ce07f2c0eb2e42db4e0786fd062ce9eedb3185bb0c7a618754affe4bb48456b6",
+      "component:relevance-decisions": "304c2a830bb83b32e6871c17fbd82988cb4fa84067274d64e8e3ea40d77cbd26",
       "contract:AC-04": "89f5726d109520a5e16af5ba7a4b1c08b70ea41a95d8c97801f9e0f93b59bbc9",
       "contract:AC-16": "71a62851661c81b0da45510e5f7a70e4343b2b4d0c7ca11e5fc100b8c3599028",
       "contract:AC-21": "c91ba9bfd3c3faa3fa13696cf53167d84044870527f0d401c5c952b7b64b76d8",
@@ -8425,7 +8425,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-37": "bcf1f2f3a924f4cd4d0d8e7145e19f619382587717cda1aae4482f677aba28a1",
@@ -8439,8 +8439,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -8562,10 +8562,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-38 test_relevance_review.Review.test_incremental_review remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-38 test_relevance_review.Review.test_incremental_review remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-38": {
-    "inputs": "a7b07922a95a0b4c48a05bf9b03edf4fef3f62926dd3b6c7e3fc6b05bd2c00fe",
+    "inputs": "06733252dd13f18a9a80c5d6a4ec5c56f53aa399715d35b36d57bac4069718dc",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "fd8e7c9d558f9c253de6e06fc2fd00dc44faceabe6c074ceb7a2c7d2b1ee2868",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -8606,7 +8606,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "0198001f15fdc8c33c3ec1e2d045bce662892b5f49076d66818951e592d6c7bc",
       "component:owners": "30e8b63dce9ef1f6292ed464c1e9bdbddeb256599380ba2727e422b0c65ae0ee",
-      "component:relevance-decisions": "d2d71d45786f7a43f55d2be5a2fcf673a27139f8d2f06450223b10d92e34bf87",
+      "component:relevance-decisions": "9179e4dd4f4badb88183fef2325ad966b78168bc488c25913efc551137b6cb0e",
       "contract:AC-39": "b819f782ca50049abd63f4eca18380b7a7e5d2f773ceb461e7d973093c2233e6",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -8661,7 +8661,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-38": "fcc90c1cce47bf5975a46641c735db2a637042f950ecc91b8ea8216ecc4b29ff",
@@ -8675,8 +8675,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -8788,10 +8788,10 @@
       "test:tests/python/test_revalidation.py": "b9b37172ca6ae6085bc42eb8e75312a94e8f3905840638e13f73773a7452ff2f",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-39 test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-39": {
-    "inputs": "653e5ddc78a303cf38ec5523ece3067f0dfc9f4772a7799f228736ec933e18f0",
+    "inputs": "e3bbaf23459fb89ffd078b7d60620cc3a041ab1b4de939ce21cb59d3bdd38604",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a5a53d5446a7e8b6b75cdb163d551f9f2e8c446234c14aee610cabe0af5371f5",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -8852,7 +8852,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "4be0bec5aebe3d63580028c567a087c2be85f38c90f31db2dfe3eb7fd2e4a172",
       "component:owners": "a3a77587ae1726f45afd482f0a62715a4db0c0c335b9eb010635946eaf588cd4",
-      "component:relevance-decisions": "bb90a93b9d1e13c64f66e36c367052f669e7e6862f34f27df53230db9b5c6ee1",
+      "component:relevance-decisions": "a5badf9f51574002e3429956eb6a41ba42f1c1d7a025e65498db3a733ae1085b",
       "contract:AC-40": "f5ef721967f332767c02457d06ff9f0b54e0d4fb832da3cb722f8b6b13e7d71d",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -8944,7 +8944,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-39": "c02f7ca294aa7fe88a74274d71bd887bfea02a5137ec700260b108ca69f23daf",
@@ -8958,8 +8958,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -9079,10 +9079,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-40 test_relevance.RelevanceTests.test_domain_dimensions remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-40 test_relevance.RelevanceTests.test_domain_dimensions remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-40": {
-    "inputs": "77f67db911ed8405836d6698425e078369cc6160e95d6ea29b4dc910e158a435",
+    "inputs": "bb11ec7ad72ab20ea27d63f32e4036b68f4fcac4e5e4eedf540034b922d68b58",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "a3411d6ef5f85565b8d796cd2c0e51c7d23a78fafdd62ca16a67b09f2dedc8fb",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9145,7 +9145,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "b2fa331cccb5be1a40d32f473e315a6adeb09888915f89f5a96746b08ecf120e",
       "component:owners": "b07e9726725b8210e1d0c87cb20d2bee89b308922493efb3f1dbea2f9808656e",
-      "component:relevance-decisions": "49ee49ebba4eba034896a08727e7bf2f6664cb3011f5da4122e9bd0d60ceebf5",
+      "component:relevance-decisions": "f22f5367b465a823cbaa0219041c7e541ff88960623cff2bab1ada15e5774a2d",
       "contract:AC-41": "a65759481813cd6b7e1ec41fd8e45efa31d4fe86fea87a8c5559142cdf54c168",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -9239,7 +9239,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-40": "3c94fb3cdcd43ebd1d4cbb56efa42e870b20f9638b625a9c49d492501d7203b7",
@@ -9253,8 +9253,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -9375,10 +9375,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-41 test_capabilities.Capabilities.test_bindings remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-41 test_capabilities.Capabilities.test_bindings remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-41": {
-    "inputs": "665b04986b1509756012bdf17a04aeb070fd1c6233bc6b02ca233fceba3a50e7",
+    "inputs": "d43909220c80b35ea4a5debf2069552a3efc7b89efbf4bdf735cf930685d1f63",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "12afd4a16155c1c917a7f388df6dc6b5a9745646846471eced5f64c9d98f4130",
       "binding:metadata/semantic.json#implementations/python/assessment.py": "b81dcefda522c49e142bdd165aa014d0a38873f850dbd7deae76876425852546",
@@ -9424,7 +9424,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "130b6ce70d9b4eab7a68aba0cb9abb1e013339d9043abde1df3c3b03e01a5822",
       "component:owners": "8da1097acddf7336d562d8fe5cff1b908f2d6bba11695e902d7fb41e79d3a35c",
-      "component:relevance-decisions": "60e3a39d7d3bff11b76abbe9ccdda4db8c1bb4515091e9e20bfcdca1c5f34560",
+      "component:relevance-decisions": "51b57420a730dab06e72a550fab5aec5a5a007be36687fc82704317d76ffd59d",
       "contract:AC-42": "ed9ed0bc6a8e6990bb39bd130a8b6b38e41b9f8bc9421df2af5a5d0b74683129",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -9490,7 +9490,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-41": "4d26f7afec8fade95579eabebda0c3d8302f89b9d4097c94971a28bdcac1a27a",
@@ -9504,8 +9504,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -9621,10 +9621,10 @@
       "test:tests/python/test_rules.py": "3d305f84e3cbf624417d05dbf66203da76e2a20aef564ea628e21ce1cbb183af",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-42 test_rules.Rules.test_cli_isolation remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-42 test_rules.Rules.test_cli_isolation remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-42": {
-    "inputs": "4b6f08a27332c2ebb5249b6416195b63ee2059a9745eba262d64380feffc421a",
+    "inputs": "071ed4e9e147cda6a2fa3a0e87746133f5ae2addc820cebe3083abe8936bcfcc",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "294c3f5321b6b1b4bb015cb5ae74370a2e3720982f9d90dae708e933b5b414c7",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9688,7 +9688,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "dbb3385d2e89fb7eda4fdc47aafeb4157239587390296bf1f1ad56b47d499959",
       "component:owners": "aa589864b741570845d1702794b514cd0a5daf78301901e00f773f9b95808a84",
-      "component:relevance-decisions": "36a50ec1f720c2971d55f5576c6095265f21ac572f445c4cf2f0e9c642b2472a",
+      "component:relevance-decisions": "4a552ae915fa84afc57ccd84a19065385e45d07689ccf1fda807a283ad77de23",
       "contract:AC-43": "06ef0caeb82a802dba93cdfb7558c3cc6ac21b3864742d3dbbbc1091bcf4d591",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -9784,7 +9784,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-42": "992e85209eb3d707ac35ac9094623425711fa0edbfdc08312dd552fdc28fb511",
@@ -9798,8 +9798,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -9922,10 +9922,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-43 test_learning.Learning.test_history remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-43 test_learning.Learning.test_history remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-43": {
-    "inputs": "bca3a7f297f018a71852b2473b18bc10830a403f6bbc7cdaaaca681fdd0e60f3",
+    "inputs": "0dc49b5711fa48f50313f553fd712fc1119f64f36834f5bc1dcf20dab7244479",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "e02e46b192186dcd91feadeb6e103a82eb76f412d81992365b2fbdab9ec95933",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -9990,7 +9990,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "e7c7c4aa832e6432dbe3a68aa9a356152d39c067db62ebf82bac56d832eed1ec",
       "component:owners": "293283cbccc549bdfdaed58ae9931e37fd9774092ec1c422004c2eeb02a13b1d",
-      "component:relevance-decisions": "2dea00e72055f23f258970aca746341092bc000fee7780c49d735e63e7fb0ef2",
+      "component:relevance-decisions": "24eb2cb0354af836d58d40c9a7c130ecf867dd4399371d1550adb44b662a2f94",
       "contract:AC-44": "d202129b3baff8f43aadcdcca60498054d0f4b15300922c70b60ab39645b599a",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -10087,7 +10087,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-43": "10cb591762c5eaa3ef0425151fc96f70c581696eff2a1270f44e49392535c88d",
@@ -10101,8 +10101,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -10226,10 +10226,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-44 test_composition.Composition.test_ambiguity remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-44 test_composition.Composition.test_ambiguity remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-44": {
-    "inputs": "fc79cc4aef4567c42b332ce1d2cb9fdc8f08e3c476b932a23b5304838f0a3a6c",
+    "inputs": "9a198ed8d43db401d9ce701379cb5fdd43cbdfa4d7cc510687d4e33ec16b5fe5",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "8f0c81e10e96646bc92796aff78938e2f4d67c91fe941b55bfe21771a02e8f7b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10300,7 +10300,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "42411e14f04fc57c2d9a242606568f5eb86df98a5088216eb1bc3fa43631a202",
       "component:owners": "dde39a86f71b9f08baa7209db02b03d1574b5984f8f0f90601f5457b35e7dcc5",
-      "component:relevance-decisions": "939425beea0bf78753f6aefd3895b5e08209dafb61ef2c359738948bc28f93ac",
+      "component:relevance-decisions": "f2999214a3fb7e63964b9506073aac0cae82c592bad797700a4bb3e60eb0d0cc",
       "contract:AC-45": "77cd60338f56796193ad48457e5e9304d093fe5526c6e1d0361568b7858b7bde",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -10405,7 +10405,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-44": "dbf39e2c8631873f2249a96b2ac392ac137c2a90632dcc67264ffb442c3835b9",
@@ -10419,8 +10419,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -10548,10 +10548,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-45 test_assessment.Assessment.test_false_support remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-45 test_assessment.Assessment.test_false_support remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-45": {
-    "inputs": "1afd0f4e1534809bdd820e192ec20f2ffcd84279fcb312d60cb403537e97115c",
+    "inputs": "744b54c579b933e6568d253a6487dd6c6812ab869d954ff45ea0f682d065e73c",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "6d9e957a4ec239a86e1a98886836fe87b7c5727c0d44b8d7fb85c079700d7e0e",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10623,7 +10623,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "5eda481b1cf75a3ddaf58396a7726940b813f5fec2c425f080c539e6b4b98672",
       "component:owners": "4bc20e0f59127324adae2f8bb9b8b9b57d812557714e04e44d12ff3c687e525c",
-      "component:relevance-decisions": "c98b8147fce26caf8dfa2e1a2c01e822e8487f5729e9e0207cc4ef307e5f436d",
+      "component:relevance-decisions": "6445fdf6915625aec573f2d07c6d4ae85a71bee93631aaa6052dd64a82b24f56",
       "contract:AC-46": "f23eb1704cda34ced928a2d6d462ba0fa9ea88b8868d0212bf375f2bf3407db3",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -10731,7 +10731,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-45": "9de0711c40dc5883e7be823e79ab9a54e425e9b4fd7cd9ccf30ca76d7b56bdc0",
@@ -10745,8 +10745,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -10875,10 +10875,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-46 test_guidance.Guidance.test_decisions remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-46 test_guidance.Guidance.test_decisions remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-46": {
-    "inputs": "ec6077809d27e2129e72d0b26b82e0390842acf99566034a8747df8ed6af652c",
+    "inputs": "d6a1ff6cf8f007a3af3b360be54b9bdc036d1ec1af693f9e22337829c00f2c48",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "5030dfd46176c742366bb55367abce8a6e4162ba92c4561b98b283fdfb156a7b",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -10950,7 +10950,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "5eda481b1cf75a3ddaf58396a7726940b813f5fec2c425f080c539e6b4b98672",
       "component:owners": "4bc20e0f59127324adae2f8bb9b8b9b57d812557714e04e44d12ff3c687e525c",
-      "component:relevance-decisions": "51de8996eac2a3e0c33584e703bd53645d5d03d6cf10c6cf9623a4e9b001cdd9",
+      "component:relevance-decisions": "72eeb19bae478a1bc0a8425242c1a4c5a0e9053a536b5b6ad2448d3eb14e147c",
       "contract:AC-47": "23cc8b1dd689e9e07eba9f9a3fb7b75c77cfb2e828ab70616c50f7f29a423c3e",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -11059,7 +11059,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-46": "be930b385d94ee8e4de85bae93ff039dec5771bb86347a621ed085c973fd2d5f",
@@ -11073,8 +11073,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -11203,10 +11203,10 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-47 test_adoption.Adoption.test_agent_pack remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-47 test_adoption.Adoption.test_agent_pack remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   },
   "FR-47": {
-    "inputs": "2493499fef4baa6118b14c19f3f40d104b7e7c63e8737329e1f5ecaa206458e5",
+    "inputs": "53cd7b5f2947b279c198bd13601be9c1ef5db4a5ecab5e3b6703421d622eabc7",
     "manifest": {
       "binding:metadata/semantic.json#clauses": "0762731264c506b364a23882510c7fee4e5034e501643e4bde1c19101b1dafac",
       "binding:metadata/semantic.json#implementations/python/agents.py": "211a873abee029311f856ad6bdbf3975f10d772cfe36a0a35fa3cfdcf74b6322",
@@ -11278,7 +11278,7 @@
       "binding:metadata/semantic.json#tests/python/test_semantic.py": "7dc78f9fb4ce3ac315a10115a09410ad295e618121b3667f91ea6c6db225be12",
       "component:coverage": "5eda481b1cf75a3ddaf58396a7726940b813f5fec2c425f080c539e6b4b98672",
       "component:owners": "4bc20e0f59127324adae2f8bb9b8b9b57d812557714e04e44d12ff3c687e525c",
-      "component:relevance-decisions": "d94c62c34f630fbd08267e90b5a9f636ed903866370535b2346c0ef65856aa80",
+      "component:relevance-decisions": "2088a44b51ec0c91ca008e0f6564ac6a307fef413c0fc00d87cd40c645c49670",
       "contract:AC-48": "3f28872623dfd93c48d0a8e7edd9e581a80d78c6a663745ec1e4c6155247664f",
       "contract:BR-01": "6a33ac3878420b90698678a58266e97156b31ae43fdc5532f50482f66a691ea1",
       "contract:BR-02": "7c502aa607e9935ccf9f96bbf38c58705f2756b3ad2e8fae335245fae58b2a78",
@@ -11388,7 +11388,7 @@
       "implementation:implementations/python/revisions.py": "fd749981e4662d443a684d9fceb0d21701299eb3f59802b47bfd31273d2f3c17",
       "implementation:implementations/python/rules.py": "3408173a11a6f2a7989571ec6422088059296fe157658713fe5305456aa459e5",
       "implementation:implementations/python/semantic.py": "89584bc91880355cd65b7a9d248ca20563fd4c453ef5c48a4aad3dff397974ba",
-      "implementation:implementations/python/specmake.py": "57f2e9275a89f9379a3f49e314a192ac370ff5e92c290ad82dfa831832b60be6",
+      "implementation:implementations/python/specmake.py": "f3f2541921fb3a733d464173a0a3a5d3ece4fea37800847afdb92b1e50a9f095",
       "implementation:implementations/python/verification.py": "d54b558f1e685d06ab1bd189e1a0b33be293e1b725abc2d5dde0008a62a78714",
       "implementation:implementations/python/vocabulary.py": "e583e031b61ccf6495400a553f2991bc0f2ab03e3cc61f32c033b563738a9337",
       "mapping:FR-47": "9870edc5368d8cf957fca0ba6e6fbcae31808b6e3f831197dff26a72da502b0f",
@@ -11402,8 +11402,8 @@
       "shared:.agents/skills/generate-tests/contract.json": "996051c552c0267f3a0601de5609cd7762179f51089dcd4d62e82fb7c29dab1b",
       "shared:.agents/skills/impact-analysis/SKILL.md": "302ae6003ced2e2574632dbc987b9fffb97f5d5d19ec5c2ac27633923fb198c2",
       "shared:.agents/skills/impact-analysis/contract.json": "573d150221aea789c75275373208a55240fe1690150061c30706bd00917d36fe",
-      "shared:.agents/skills/implement/SKILL.md": "359906ad35c072de010182e70e1581ae929ad38f24471553183886970fd624fd",
-      "shared:.agents/skills/implement/contract.json": "b60fe3722ba91121721832f88b1d68864cfc1429777cca4109b47a50ab7bb57d",
+      "shared:.agents/skills/implement/SKILL.md": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+      "shared:.agents/skills/implement/contract.json": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
       "shared:.agents/skills/maintain-traceability/SKILL.md": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
       "shared:.agents/skills/maintain-traceability/contract.json": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
       "shared:.agents/skills/manage-target/SKILL.md": "e6df1495dfede8a8555193a2fc6f93c1154c4734003d628950aebd53a3c8ed15",
@@ -11532,6 +11532,6 @@
       "test:tests/python/test_selfhost.py": "a5b166048589b543743af24504429a5453fb5aeb9637a9b7cdbb78e367da77f4",
       "test:tests/python/test_semantic.py": "7a2b11f6ed41145429ecbdc47abac8b745ed036f8b68f722c0a8da730def74b5"
     },
-    "reason": "AC-48 test_guidance.Guidance.test_coverage remains valid after reviewed relevance-decision fingerprints for shared CLI and coverage updates; the requirement contract, assertions and mapped checks are unchanged."
+    "reason": "AC-48 test_guidance.Guidance.test_coverage remains valid after relevance decision fingerprints were refreshed for the shared CLI dispatch syntax; the requirement contract, assertions and mapped checks are unchanged."
   }
 }

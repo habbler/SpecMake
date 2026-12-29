@@ -449,43 +449,43 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <p>Define a versioned exchange format for target, stable subject, source revision and digest, source spans, executable statements, functions, branch outcomes, test IDs, run scope, tool and version, configuration and relevant environment. Include the measurable universe so zero hits are distinguishable from unavailable, excluded or incomplete data. Document branch semantics per adapter. Validate receipts offline and invalidate stale mappings. Keep language-specific fields outside core decision logic.</p>
 <a class="usage" href="usage.html#use-FR-58">How to use FR-58 →</a>
 <div class="links">Depends on <a href="br.html#BR-03">BR-03</a> <a href="#FR-06">FR-06</a> <a href="#FR-12">FR-12</a> <a href="nfr.html#NFR-01">NFR-01</a></div>
-<div class="links">Used by <a href="fm.html#FM-48">FM-48</a> <a href="#FR-59">FR-59</a> <a href="#FR-60">FR-60</a> <a href="#FR-61">FR-61</a> <a href="#FR-62">FR-62</a> <a href="#FR-63">FR-63</a> <a href="#FR-64">FR-64</a></div>
+<div class="links">Used by <a href="fm.html#FM-48">FM-48</a> <a href="#FR-59">FR-59</a> <a href="#FR-60">FR-60</a> <a href="#FR-61">FR-61</a> <a href="#FR-62">FR-62</a> <a href="#FR-63">FR-63</a> <a href="#FR-64">FR-64</a> <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="FR-59"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/execution-coverage.md">Source ↗</a><a class="id" href="#FR-59">FR-59</a><h3>Python adapter</h3>
 <p>Use coverage.py as a development dependency with unittest. Measure statement execution, function entry and branch destinations. Merely importing a function definition must not count as calling it. Cover subprocesses where supported and disclose unmeasured execution. Demonstrate use on SpecMake and a consumer fixture. Preserve ordinary reporting without importing or executing the collector. Document adapter extension points for Haskell HPC, C/C++ gcov or LLVM, JavaScript V8 and ABAP SCOV without requiring those implementations here.</p>
 <a class="usage" href="usage.html#use-FR-59">How to use FR-59 →</a>
 <div class="links">Depends on <a href="#FR-27">FR-27</a> <a href="#FR-58">FR-58</a> <a href="nfr.html#NFR-05">NFR-05</a></div>
-<div class="links">Used by <a href="fm.html#FM-49">FM-49</a> <a href="#FR-60">FR-60</a></div>
+<div class="links">Used by <a href="fm.html#FM-49">FM-49</a> <a href="#FR-60">FR-60</a> <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="FR-60"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/execution-coverage.md">Source ↗</a><a class="id" href="#FR-60">FR-60</a><h3>Per-test attribution</h3>
 <p>Map test IDs to functions, statements and branch outcomes and support reverse queries. Distinguish shared setup, teardown and unattributed activity. Verify that two tests taking opposite branches remain distinguishable, including when observations are combined. Keep focused runs separate from full-suite evidence.</p>
 <a class="usage" href="usage.html#use-FR-60">How to use FR-60 →</a>
 <div class="links">Depends on <a href="#FR-26">FR-26</a> <a href="#FR-58">FR-58</a> <a href="#FR-59">FR-59</a></div>
-<div class="links">Used by <a href="fm.html#FM-50">FM-50</a> <a href="#FR-61">FR-61</a> <a href="#FR-63">FR-63</a></div>
+<div class="links">Used by <a href="fm.html#FM-50">FM-50</a> <a href="#FR-61">FR-61</a> <a href="#FR-63">FR-63</a> <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="FR-61"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/execution-coverage.md">Source ↗</a><a class="id" href="#FR-61">FR-61</a><h3>Reconciliation and ontology</h3>
 <p>Compare declared <code>implements</code> and <code>verifies</code> links with versioned observations such as test → <code>executes</code> → function and test → <code>exercises</code> → branch outcome. Reuse existing relations where compatible. Identify declared paths with no observed exercise, undeclared execution and uncovered subjects. Show witnesses and uncertainty. Incidental execution of a helper must never automatically create an accepted verification link. A partial run cannot establish global absence.</p>
 <a class="usage" href="usage.html#use-FR-61">How to use FR-61 →</a>
 <div class="links">Depends on <a href="#FR-12">FR-12</a> <a href="#FR-26">FR-26</a> <a href="#FR-58">FR-58</a> <a href="#FR-60">FR-60</a></div>
-<div class="links">Used by <a href="fm.html#FM-51">FM-51</a> <a href="#FR-62">FR-62</a> <a href="#FR-64">FR-64</a></div>
+<div class="links">Used by <a href="fm.html#FM-51">FM-51</a> <a href="#FR-62">FR-62</a> <a href="#FR-64">FR-64</a> <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="FR-62"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/execution-coverage.md">Source ↗</a><a class="id" href="#FR-62">FR-62</a><h3>Incremental checks and admission</h3>
 <p>Compare a pinned baseline with the candidate. Report newly uncovered branches, lost coverage and pre-existing gaps separately, including when the overall percentage improves. Handle moved code conservatively. Start with reporting, then allow reviewed project rules for changed code, exclusions and missing or stale evidence. Avoid a universal 100% threshold. Use the same evidence predicate locally and in CI.</p>
 <a class="usage" href="usage.html#use-FR-62">How to use FR-62 →</a>
 <div class="links">Depends on <a href="#FR-12">FR-12</a> <a href="#FR-58">FR-58</a> <a href="#FR-61">FR-61</a></div>
-<div class="links">Used by <a href="fm.html#FM-52">FM-52</a> <a href="#FR-63">FR-63</a> <a href="#FR-64">FR-64</a></div>
+<div class="links">Used by <a href="fm.html#FM-52">FM-52</a> <a href="#FR-63">FR-63</a> <a href="#FR-64">FR-64</a> <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="FR-63"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/execution-coverage.md">Source ↗</a><a class="id" href="#FR-63">FR-63</a><h3>Mutation integration with #32 and #34</h3>
 <p>Derive required fault families from changed semantic subjects and reviewed policy independently of observed hits. Use per-test evidence to prioritize relevant tests for each mutant. Widen execution when mappings are stale, incomplete or inconclusive and confirm apparent survivors before classification. Keep uncovered runnable mutants in the survivor accounting per #32. Distinguish ungenerated obligations, unknowns and invalid mutants. Record mutant → <code>mutates</code> → subject and test → <code>detects</code> → mutant with a distinguishing witness. Compare optimized selection with full replay on reference fixtures. Retain independent checks for requirements, ontology, traceability and other non-executable artifacts.</p>
 <a class="usage" href="usage.html#use-FR-63">How to use FR-63 →</a>
 <div class="links">Depends on <a href="#FR-27">FR-27</a> <a href="#FR-58">FR-58</a> <a href="#FR-60">FR-60</a> <a href="#FR-62">FR-62</a></div>
-<div class="links">Used by <a href="fm.html#FM-53">FM-53</a> <a href="#FR-64">FR-64</a></div>
+<div class="links">Used by <a href="fm.html#FM-53">FM-53</a> <a href="#FR-64">FR-64</a> <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="FR-64"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/specifications/functional/execution-coverage.md">Source ↗</a><a class="id" href="#FR-64">FR-64</a><h3>Integrated reporting</h3>
 <p>Extend CLI, machine-readable evidence and public reports with separate views of declared links, observed execution, mutation obligations and detection. Show raw counts, denominators, exclusions, unknowns, provenance, trends and drill-down by requirement, target, function, branch, test and fault family. Preserve AC-27 and public disclosure limits. Update agent guidance and examples.</p>
 <a class="usage" href="usage.html#use-FR-64">How to use FR-64 →</a>
 <div class="links">Depends on <a href="#FR-11">FR-11</a> <a href="#FR-58">FR-58</a> <a href="#FR-61">FR-61</a> <a href="#FR-62">FR-62</a> <a href="#FR-63">FR-63</a> <a href="nfr.html#NFR-06">NFR-06</a></div>
-<div class="links">Used by <a href="fm.html#FM-54">FM-54</a></div>
+<div class="links">Used by <a href="fm.html#FM-54">FM-54</a> <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="br.html">← Product goals</a><a href="fm.html">Formal model →</a></nav>

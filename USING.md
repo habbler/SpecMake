@@ -83,8 +83,10 @@ specmake execution collect --source 'src/**/*.py' --output metadata/provenance/e
 specmake execution validate metadata/provenance/execution.json
 specmake execution attribute metadata/provenance/execution.json
 specmake execution reconcile metadata/provenance/execution.json
-specmake execution compare baseline.json metadata/provenance/execution.json --policy coverage-policy.json
-specmake execution report metadata/provenance/execution.json --baseline baseline.json --text
+specmake execution compare baseline.json metadata/provenance/execution.json --baseline-root SNAPSHOT_A --candidate-root SNAPSHOT_B --policy coverage-policy.json
+specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json --changed-subject src.age.adult
+specmake execution report metadata/provenance/execution.json --baseline baseline.json --mutation-policy mutation-policy.json --text
+specmake execution report metadata/provenance/execution.json --public --html
 ```
 
 Use `--test TEST_ID` for focused runs and keep them separate from full-suite evidence. Branch coverage and mutation detection are different observations: an assertion can be removed while branch coverage stays unchanged. See [runtime execution coverage](documentation/execution-coverage.md) for the receipt contract, branch semantics, reconciliation, incremental policy, mutation prioritisation and adapter extension points. A partial or stale run cannot establish global absence, incidental helper execution never creates an accepted verification link, and public reports preserve AC-27 disclosure limits.
