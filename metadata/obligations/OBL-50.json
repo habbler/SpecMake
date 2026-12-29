@@ -1,0 +1,34 @@
+{
+  "title": "Harden shared contract-review preservation storage, multi-baseline cohorts and review boundaries",
+  "kind": "development",
+  "question": "Can shared contract-review preservation deduplicate and compact historical binding witnesses, authenticate bifurcated multi-baseline cohorts independently, distinguish retained from current in review previews, and protect test and oracle paths by semantic and configured roles rather than lexical filename prefixes?",
+  "links": {
+    "requirement": [
+      "FR-12"
+    ],
+    "contract": [
+      "FM-29"
+    ],
+    "decision": [
+      "ADR-47"
+    ]
+  },
+  "cases": {
+    "deduplicated-witness-compaction": "Store authenticated binding_before payloads once per (entry, before_digest) in version 2 preservation.json, reject tampered witnesses or missing execution digests, and explicitly compact dead v1 inline blobs and unreferenced v2 bindings while preserving active retained claims and lightweight decision metadata in AC-10.",
+    "multi-baseline-cohorts": "Authenticate bifurcated baseline cohorts (A -> B -> C) with repeatable --baseline REV evaluated independently per revision without merging flat maps, while rejecting edited or removed historical edges in AC-10.",
+    "retained-review-preview": "Surface baseline manifest differences against reviews.json in specmake review FR-XX for retained claims and distinguish retained preservation from direct current acceptance in AC-10.",
+    "declared-oracle-protection": "Classify test and validator oracle paths by semantic Test nodes, verifies links, coverage tests patterns, tests/ directory, test:* manifest roles, differential protected files and unlinked kind=test validator inputs rather than lexical test* prefixes in AC-10."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true,
+  "resolution": {
+    "OBL-50": "c7a34bc54a823956d6dfedd05a90879cd62273811f807ffadc96c5b09367d62c",
+    "AC-10": "eef65d6c1cf59dcff78e9f6b93699a8da1fd56ab87c190a3d1cbd99ff85c19c4",
+    "ADR-47": "e5d28916eee51e5fa14cef652c2dd5c108ee89c322187f0422e5619ae7be484e",
+    "FM-29": "1876b36849b52cfc66373874b583f7a57e3441054f825a647eb93ebd39fbcfd7",
+    "FR-12": "e0fca228ef22c82931f67dfa4867e4206bd3fec37dc371c57f25b6fb79108482"
+  }
+}
