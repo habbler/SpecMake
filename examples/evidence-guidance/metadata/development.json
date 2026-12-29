@@ -1,0 +1,14 @@
+{
+  "evidence_inputs": ["src/*.py", "tests/python/test*.py", "cases/*.json", "tools/*.py"],
+  "requirements": {
+    "FR-01": [
+      "in progress",
+      "Unit classifier check passes; isolated boundary mutation replay remains pending.",
+      ["AC-01"],
+      ["test_adult.ClassifierTests.test_supplied_killed"]
+    ]
+  },
+  "milestones": [
+    ["Boundary verification", "Meet AC-01 with independent mutation replay.", [], ["FR-01"]]
+  ]
+}

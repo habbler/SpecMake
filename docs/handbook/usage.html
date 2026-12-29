@@ -132,6 +132,10 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-25">FR-25 · Ask an agent for a scoped explanation</a>
 <a href="#use-FR-26">FR-26 · Audit SpecMake itself</a>
 <a href="#use-FR-27">FR-27 · Challenge the engine with known faults</a>
+<a href="#use-FR-65">FR-65 · Separate green unit tests from behavioural claims</a>
+<a href="#use-FR-66">FR-66 · Verify replay provenance and redacted public views</a>
+<a href="#use-FR-67">FR-67 · Inspect the next unproven claim action</a>
+<a href="#use-FR-68">FR-68 · Compare review renewals and advisory groups</a>
 </details>
 <details><summary>Runtime coverage</summary>
 <a href="#use-FR-58">FR-58 · Validate portable execution evidence</a>
@@ -289,6 +293,30 @@ specmake agents check</pre>
 <h3>Detect missing instructions</h3>
 <p>At the framework root check delivered requirements. For each gap update the owning contract’s requires and guidance fields and add a matching operation under Feature guidance. Check the installed wording separately.</p>
 <pre>specmake agents coverage</pre>
+</section>
+<section id="use-FR-65">
+<small><a href="fr.html#FR-65">FR-65</a></small>
+<h3>Separate green unit tests from behavioural claims</h3>
+<p>Inspect the runnable example where a mapped classifier unit test passes while the boundary mutation-execution claim remains pending. Unconfigured projects keep their existing status projection.</p>
+<pre>specmake --project examples/evidence-guidance next FR-01</pre>
+</section>
+<section id="use-FR-66">
+<small><a href="fr.html#FR-66">FR-66</a></small>
+<h3>Verify replay provenance and redacted public views</h3>
+<p>Emit the allowlisted public projection for a target without importing candidate tests or exposing private directories, discovery diagnostics or subtest parameters.</p>
+<pre>specmake --project examples/evidence-guidance next FR-01 --target python --public --json</pre>
+</section>
+<section id="use-FR-67">
+<small><a href="fr.html#FR-67">FR-67</a></small>
+<h3>Inspect the next unproven claim action</h3>
+<p>Query dependency-ordered claim statuses, evidence references, revision-specific completion counts and the next runnable command from one read-only evaluation.</p>
+<pre>specmake --project examples/evidence-guidance next FR-01 --json</pre>
+</section>
+<section id="use-FR-68">
+<small><a href="fr.html#FR-68">FR-68</a></small>
+<h3>Compare review renewals and advisory groups</h3>
+<p>Compare current contract-review decisions against a pinned prior commit to inspect manifest deltas, shared-preservation witnesses and advisory substituted-template or shared-suffix groups.</p>
+<pre>specmake next --renewals --baseline HEAD</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="fr.html#FR-01">FR-01</a> · Partial</small>

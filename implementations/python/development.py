@@ -746,6 +746,8 @@ def assess(
     *,
     graph: t.Record | None = None,
     binding_baseline: t.Record | t.Sequence[t.Record] | None = None,
+    claim_ledger: t.Path | None = None,
+    claim_results: t.Record | None = None,
 ) -> t.Record:
     cfg, area = project.config(root)
     repo, bindings = github_issues.settings(cfg, area, groups)
@@ -761,6 +763,20 @@ def assess(
     if checks is None:
         checks = verification.inspect(root, rows)[0]
     ids = {r["id"]: r for r in rows}
+    claim_inputs: t.Records = {}
+    claim_evaluation = None
+    if project.local(area, "metadata/claims.json").exists():
+        if __package__:
+            from . import evidence_guidance
+        else:
+            import evidence_guidance
+        claim_evaluation = evidence_guidance.evaluate_claims(
+            root, rows, ledger_path=claim_ledger,
+            passed_tests=passed if record.get("result") == "passed" else set(),
+        )
+        claim_inputs = claim_evaluation["review_inputs"]
+        if claim_results is not None:
+            claim_results.update(claim_evaluation)
     keys = sorted(k for k in ids if k.startswith("FR-"))
     specs = config.get("requirements", {})
     inventory = None
@@ -888,10 +904,14 @@ def assess(
                         manifest[f"validator:{n}:{filename}"] = digest
                     for subject, value in checks[n]["scope"].items():
                         manifest[f"validator:{n}:{subject}"] = review_digest(value)
+                if key in claim_inputs:
+                    manifest["claims:" + key] = review_digest(claim_inputs[key])
                 token = t.ReviewToken(review_digest(manifest))
             else:
                 token = t.ReviewToken(review_digest([specs[key], contract, validators,
                                                      files if specs[key][3] else {}]))
+                if key in claim_inputs:
+                    token = t.ReviewToken(review_digest([token, claim_inputs[key]]))
             prior = reviews.get(key)
             decision = review_state(prior, token)
             if manifest and decision == "current" and prior is not None:
@@ -921,6 +941,8 @@ def assess(
                 claim["stage"] = specs[key][0]
         entry["review"] = claim["review"]
     verification.revalidation.gate(requirements, checks)
+    if claim_evaluation is not None:
+        evidence_guidance.apply_claim_gate(root, area, rows, requirements, evaluated=claim_evaluation)
     for key, entry in shared["consumers"].items():
         entry["ready"] = requirements[key]["ready"]
         entry["blockers"] = requirements[key]["blockers"] + requirements[key].get("blocked_by", [])

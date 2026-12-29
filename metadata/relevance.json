@@ -62,7 +62,11 @@
     "FR-61": null,
     "FR-62": null,
     "FR-63": null,
-    "FR-64": null
+    "FR-64": null,
+    "FR-65": null,
+    "FR-66": null,
+    "FR-67": null,
+    "FR-68": null
   },
   "component": {
     "SpecMake": null,
@@ -88,7 +92,8 @@
     "Status": "Delivery",
     "Admission": "Delivery",
     "Hooks": "Delivery",
-    "Coverage": "Evidence"
+    "Coverage": "Evidence",
+    "Guidance": "Evidence"
   },
   "process": {
     "Development": null,
@@ -1186,6 +1191,81 @@
       "requirement": "FR-64",
       "component": "Coverage",
       "process": "Assess"
+    },
+    "work-65-guidance": {
+      "requirement": "FR-65",
+      "component": "Guidance",
+      "process": "Verify"
+    },
+    "work-65-status": {
+      "requirement": "FR-65",
+      "component": "Status",
+      "process": "Assess"
+    },
+    "work-65-validators": {
+      "requirement": "FR-65",
+      "component": "Validators",
+      "process": "Verify"
+    },
+    "work-65-workspace": {
+      "requirement": "FR-65",
+      "component": "Workspace",
+      "process": "Configure"
+    },
+    "work-66-guidance": {
+      "requirement": "FR-66",
+      "component": "Guidance",
+      "process": "Verify"
+    },
+    "work-66-runner": {
+      "requirement": "FR-66",
+      "component": "Runner",
+      "process": "Execute"
+    },
+    "work-66-reports": {
+      "requirement": "FR-66",
+      "component": "Reports",
+      "process": "Protect"
+    },
+    "work-66-validators": {
+      "requirement": "FR-66",
+      "component": "Validators",
+      "process": "Verify"
+    },
+    "work-67-guidance": {
+      "requirement": "FR-67",
+      "component": "Guidance",
+      "process": "Explore"
+    },
+    "work-67-workflows": {
+      "requirement": "FR-67",
+      "component": "Workflows",
+      "process": "Guide"
+    },
+    "work-67-workspace": {
+      "requirement": "FR-67",
+      "component": "Workspace",
+      "process": "Configure"
+    },
+    "work-67-status": {
+      "requirement": "FR-67",
+      "component": "Status",
+      "process": "Assess"
+    },
+    "work-68-guidance": {
+      "requirement": "FR-68",
+      "component": "Guidance",
+      "process": "Assess"
+    },
+    "work-68-status": {
+      "requirement": "FR-68",
+      "component": "Status",
+      "process": "Assess"
+    },
+    "work-68-audit": {
+      "requirement": "FR-68",
+      "component": "Audit",
+      "process": "Assess"
     }
   },
   "flows": [
@@ -1302,6 +1382,24 @@
       "Admission",
       "Python",
       "Relevance findings"
+    ],
+    [
+      "Validators",
+      "Guidance",
+      "JSON",
+      "Claim observations"
+    ],
+    [
+      "Guidance",
+      "Status",
+      "Python",
+      "Claim verdicts"
+    ],
+    [
+      "Guidance",
+      "Workflows",
+      "CLI",
+      "Next actions"
     ]
   ],
   "steps": [

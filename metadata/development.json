@@ -500,6 +500,34 @@
       [
         "AC-65"
       ]
+    ],
+    "FR-65": [
+      "implemented",
+      "Declare opt-in behavioural claims, validate authenticated execution provenance and hold promotion pending while preserving unit-test results and unconfigured projects.",
+      [
+        "AC-66"
+      ]
+    ],
+    "FR-66": [
+      "implemented",
+      "Verify isolated mutation replay, strict selection/start/completion and subtest accounting, inter-phase pending confirmation, artifact perturbations and allowlisted value-level public redaction.",
+      [
+        "AC-67"
+      ]
+    ],
+    "FR-67": [
+      "implemented",
+      "Project read-only dependency-ordered text and JSON next actions from one pure claim evaluation with cold/warm invariance and zero execution side effects.",
+      [
+        "AC-68"
+      ]
+    ],
+    "FR-68": [
+      "implemented",
+      "Compare contract-review renewals against pinned prior snapshots and surface advisory normalized template and shared-suffix rationale groups alongside preservation witnesses.",
+      [
+        "AC-69"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -932,6 +960,19 @@
         "OBL-15"
       ],
       []
+    ],
+    [
+      "G4 · Behavioural evidence guidance",
+      "Meet AC-66 through AC-69 with independent fixtures, isolated replay and read-only guidance without weakening existing checks.",
+      [
+        "OBL-54"
+      ],
+      [
+        "FR-65",
+        "FR-66",
+        "FR-67",
+        "FR-68"
+      ]
     ]
   ],
   "decisions": {
