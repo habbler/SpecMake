@@ -353,6 +353,23 @@ def _rel_location(root: Path, location: dict[str, Any] | None) -> dict[str, Any]
     return {"path": rel, "line": location["line"], "name": location.get("name")}
 
 
+def _test_file_digests(root: Path, tests: Iterable[unittest.TestCase]) -> dict[str, str]:
+    paths: set[str] = set()
+    root_resolved = root.resolve()
+    for test in tests:
+        module = sys.modules.get(test.__class__.__module__)
+        filename = getattr(module, "__file__", None)
+        if not isinstance(filename, str):
+            continue
+        try:
+            relative = Path(filename).resolve().relative_to(root_resolved).as_posix()
+        except (OSError, ValueError):
+            continue
+        if project.local(root, relative).is_file():
+            paths.add(relative)
+    return {rel: ec.sha256(project.local(root, rel).read_bytes()) for rel in sorted(paths)}
+
+
 class _TrackingResult(unittest.TestResult):
     def __init__(self, root: Path) -> None:
         super().__init__()
@@ -362,65 +379,100 @@ class _TrackingResult(unittest.TestResult):
         self.status: dict[str, str] = {}
         self.locations: dict[str, dict[str, Any] | None] = {}
         self.failure_details: dict[str, dict[str, Any]] = {}
+        self.selected: set[str] = set()
+        self.started: set[str] = set()
+        self.completed: set[str] = set()
+        self.fixture_errors: list[dict[str, Any]] = []
 
-    def _record_failure(self, test: unittest.TestCase, err: Any, kind: str) -> None:
-        if self.current is None:
-            return
+    @staticmethod
+    def _exception_detail(err: Any, kind: str) -> dict[str, Any]:
         exc_type, exc_value = (err + (None, None))[:2] if isinstance(err, tuple) else (None, None)
         name = getattr(exc_type, "__name__", str(exc_type) if exc_type is not None else kind)
         message = str(exc_value) if exc_value is not None else ""
-        self.failure_details[self.current] = {
+        return {
             "kind": kind,
             "type": name,
             "message": message,
             "assertion": bool(isinstance(exc_type, type) and issubclass(exc_type, AssertionError)),
         }
 
+    def _record_failure(self, test: unittest.TestCase, err: Any, kind: str) -> None:
+        if self.current is None:
+            return
+        if self.current not in self.failure_details:
+            self.failure_details[self.current] = self._exception_detail(err, kind)
+
+    def _set_status(self, status: str) -> None:
+        if self.current is None:
+            return
+        existing = self.status.get(self.current)
+        rank = {
+            "passed": 1, "expected-failure": 1, "skipped": 2,
+            "unexpected-success": 3, "failed": 4, "error": 5,
+        }
+        if existing is None or rank.get(status, 3) >= rank.get(existing, 3):
+            self.status[self.current] = status
+
     def startTest(self, test: unittest.TestCase) -> None:
         super().startTest(test)
         self.current = test.id()
         self.current_test = test
-        self.status.setdefault(self.current, "passed")
+        self.started.add(self.current)
         self.locations[self.current] = _rel_location(self.root, _test_location(test))
 
     def stopTest(self, test: unittest.TestCase) -> None:
-        if self.current is not None and self.current not in self.status:
-            self.status[self.current] = "passed"
+        if self.current is not None:
+            self.completed.add(self.current)
+            if self.current not in self.status:
+                self.status[self.current] = "incomplete"
         self.current = None
         self.current_test = None
         super().stopTest(test)
 
     def addSuccess(self, test: unittest.TestCase) -> None:
         super().addSuccess(test)
-        if self.current is not None:
-            self.status[self.current] = "passed"
+        if self.current is not None and self.current not in self.failure_details:
+            self._set_status("passed")
 
     def addFailure(self, test: unittest.TestCase, err: Any) -> None:
         super().addFailure(test, err)
         if self.current is not None:
-            self.status[self.current] = "failed"
+            self._set_status("failed")
         self._record_failure(test, err, "failure")
 
     def addError(self, test: unittest.TestCase, err: Any) -> None:
         super().addError(test, err)
-        if self.current is not None:
-            self.status[self.current] = "error"
-        self._record_failure(test, err, "error")
+        if self.current is not None and isinstance(test, unittest.TestCase):
+            self._set_status("error")
+            self._record_failure(test, err, "error")
+        else:
+            detail = self._exception_detail(err, "error")
+            identifier = test.id() if hasattr(test, "id") else str(test)
+            self.fixture_errors.append(dict(detail, id=str(identifier), kind="fixture-error"))
+
+    def addSubTest(self, test: unittest.TestCase, subtest: Any, err: Any) -> None:
+        super().addSubTest(test, subtest, err)
+        if err is None or self.current is None:
+            return
+        detail = self._exception_detail(err, "failure" if isinstance(err, tuple)
+                                        and isinstance(err[0], type)
+                                        and issubclass(err[0], AssertionError) else "error")
+        detail["subtest"] = subtest.id() if hasattr(subtest, "id") else str(subtest)
+        if self.current not in self.failure_details:
+            self.failure_details[self.current] = detail
+        self._set_status("failed" if detail["kind"] == "failure" else "error")
 
     def addSkip(self, test: unittest.TestCase, reason: str) -> None:
         super().addSkip(test, reason)
-        if self.current is not None:
-            self.status[self.current] = "skipped"
+        self._set_status("skipped")
 
     def addExpectedFailure(self, test: unittest.TestCase, err: Any) -> None:
         super().addExpectedFailure(test, err)
-        if self.current is not None:
-            self.status[self.current] = "expected-failure"
+        self._set_status("expected-failure")
 
     def addUnexpectedSuccess(self, test: unittest.TestCase) -> None:
         super().addUnexpectedSuccess(test)
-        if self.current is not None:
-            self.status[self.current] = "unexpected-success"
+        self._set_status("unexpected-success")
 
 
 def _flatten(suite: unittest.TestSuite) -> list[unittest.TestCase]:
@@ -852,6 +904,7 @@ def collect(
 
     result: _TrackingResult | None = None
     selected_ids: list[str] = []
+    test_digests: dict[str, str] = {}
     run_complete = True
     runner_error: str | None = None
     suite_dir = used_test_dir
@@ -890,7 +943,9 @@ def collect(
             omitted=sorted(set(all_ids) - set(selected_ids)),
             complete=bool(full_configuration and not test_names and selected_ids),
         )
+        test_digests = _test_file_digests(root, discovered)
         result = _TrackingResult(root)
+        result.selected = set(selected_ids)
 
         # Hook startTest/stopTest to switch the current test ID in the tracer.
         original_start = result.startTest
@@ -979,13 +1034,18 @@ def collect(
                 indexes, lines, arcs, functions, exceptions_by_bucket.get(key, {})
             )
             entry: dict[str, Any] = dict(obs)
-            entry["status"] = result.status.get(test_id, "passed")
+            status = result.status.get(test_id)
+            if status is None:
+                status = "incomplete" if test_id in result.started or test_id in result.completed else "not-started"
+            entry["status"] = status
             location = result.locations.get(test_id)
             if location:
                 entry["location"] = location
             failure = result.failure_details.get(test_id)
             if failure:
                 entry["failure"] = failure
+            if status in ("not-started", "incomplete"):
+                entry["reason"] = "fixture error or incomplete run" if result.fixture_errors else "incomplete run"
             tests_observation[test_id] = entry
     shared_observation: dict[str, Any] = {}
     for phase in ("setup", "teardown"):
@@ -1009,6 +1069,25 @@ def collect(
 
     source_files = {rel: ec.sha256(raw) for rel, raw in sorted(files.items())}
     revision = ec._git_revision(root) or "worktree"
+    started_ids = sorted(result.started) if result is not None else []
+    completed_ids = sorted(result.completed) if result is not None else []
+    fixture_errors = list(result.fixture_errors) if result is not None else []
+    outcome_counts: dict[str, int] = {}
+    for observation in tests_observation.values():
+        status = observation.get("status") if isinstance(observation, dict) else "incomplete"
+        outcome_counts[str(status)] = outcome_counts.get(str(status), 0) + 1
+    tests_run = result.testsRun if result is not None else 0
+    run_complete = bool(
+        run_complete and result is not None and not fixture_errors
+        and not runner_error and selected_ids
+        and len(started_ids) == len(selected_ids)
+        and len(completed_ids) == len(selected_ids)
+        and tests_run == len(started_ids)
+        and all(
+            isinstance(entry, dict) and entry.get("status") not in ("not-started", "incomplete")
+            for entry in tests_observation.values()
+        )
+    )
     complete_discovery = bool(discovery_metadata.get("complete")) and run_complete
     scope = "full-suite" if complete_discovery else "focused"
     unmeasured: list[str] = []
@@ -1062,6 +1141,18 @@ def collect(
             "scope": scope,
             "complete": run_complete,
             "tests": sorted(tests_observation),
+            "selected": sorted(selected_ids),
+            "started": started_ids,
+            "completed": completed_ids,
+            "fixture_errors": fixture_errors,
+            "totals": {
+                "selected": len(selected_ids),
+                "started": len(started_ids),
+                "completed": len(completed_ids),
+                "tests_run": tests_run,
+                "outcomes": outcome_counts,
+            },
+            "test_digests": test_digests,
             "discovery": discovery_metadata,
             "unmeasured": unmeasured,
             "subprocesses": {

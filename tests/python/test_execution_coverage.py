@@ -140,6 +140,14 @@ class ExecutionEvidence(Fixture, unittest.TestCase):
             "test_age.AgeTests.test_minor": second["observations"]["tests"]["test_age.AgeTests.test_minor"]
         }
         second["run"]["tests"] = ["test_age.AgeTests.test_minor"]
+        second["run"]["selected"] = ["test_age.AgeTests.test_minor"]
+        second["run"]["started"] = ["test_age.AgeTests.test_minor"]
+        second["run"]["completed"] = ["test_age.AgeTests.test_minor"]
+        second["run"]["totals"] = {
+            "selected": 1, "started": 1, "completed": 1, "tests_run": 1,
+            "outcomes": {"passed": 1},
+        }
+        second["run"]["test_digests"] = {}
         combined = ec.combine_receipts([first, second])
         branch = self.branch_id(combined)
         distinction = ec.branch_distinction(combined, branch)
@@ -419,14 +427,35 @@ class MutationIntegration(Fixture, unittest.TestCase):
         self.assertIn("test_age.AgeTests.test_adult", plan1["tests"])
         # Optimized selection and full replay agree on the survivor.
         opt1 = ec.classify_mutation(mutant, {"outcome": "survived"}, full_replay=False)
-        full1 = ec.classify_mutation(mutant, {"outcome": "survived"}, full_replay=True)
-        self.assertEqual(opt1["outcome"], "unknown")
+        flag_only = ec.classify_mutation(mutant, {"outcome": "survived"}, full_replay=True)
+        confirmation = {
+            "outcome": "survived", "confirmation_pending": False, "confirmed": True,
+            "confirmation": {
+                "completed": True, "inventory": list(r1["run"]["tests"]),
+                "executed_tests": list(r1["run"]["tests"]), "outcome": "survived",
+                "run_complete": True, "source_digest": r1["source"]["digest"],
+                "test_digests": r1["run"].get("test_digests", {}),
+            },
+        }
+        full1 = ec.classify_mutation(mutant, confirmation, full_replay=True)
+        self.assertEqual(opt1["outcome"], "pending")
+        self.assertEqual(flag_only["outcome"], "pending")
         self.assertEqual(full1["outcome"], "survived")
+        self.assertTrue(full1["confirmed"])
         self.assertIn("uncovered", ec.mutation_summary([full1])["counts"])
         # 2. Add age 17: both outcomes execute, but the boundary mutant survives.
         r2 = self.collect(["test_adult", "test_minor"])
         self.assertTrue(ec.branch_distinction(r2, self.branch_id(r2))["distinguishable"])
-        full2 = ec.classify_mutation(mutant, {"outcome": "survived"}, full_replay=True)
+        r2_tests = list(r2["run"]["tests"])
+        full2 = ec.classify_mutation(mutant, {
+            "outcome": "survived", "confirmed": True,
+            "confirmation": {
+                "completed": True, "inventory": r2_tests, "executed_tests": r2_tests,
+                "outcome": "survived", "run_complete": True,
+                "source_digest": r2["source"]["digest"],
+                "test_digests": r2["run"].get("test_digests", {}),
+            },
+        }, full_replay=True)
         self.assertEqual(full2["outcome"], "survived")
         # 3. Add age 18 assertion: detection is attributed to that test and outcome.
         r3 = self.collect(["test_adult", "test_minor", "test_boundary"])
@@ -453,7 +482,16 @@ class MutationIntegration(Fixture, unittest.TestCase):
         r4 = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
         self.assertEqual(ec._coverage_counts(r3)["branches"]["covered"],
                          ec._coverage_counts(r4)["branches"]["covered"])
-        regressed = ec.classify_mutation(mutant, {"outcome": "survived"}, full_replay=True)
+        r4_tests = list(r4["run"]["tests"])
+        regressed = ec.classify_mutation(mutant, {
+            "outcome": "survived", "confirmed": True,
+            "confirmation": {
+                "completed": True, "inventory": r4_tests, "executed_tests": r4_tests,
+                "outcome": "survived", "run_complete": True,
+                "source_digest": r4["source"]["digest"],
+                "test_digests": r4["run"].get("test_digests", {}),
+            },
+        }, full_replay=True)
         self.assertEqual(regressed["outcome"], "survived")
         # 5. Change source without refreshing evidence: reject stale selection and widen.
         self.source.write_text(self.source.read_text(encoding="utf8") + "\n# changed\n", encoding="utf8")
@@ -488,6 +526,7 @@ class MutationIntegration(Fixture, unittest.TestCase):
         self.assertAlmostEqual(summary["dynamic_score"], 1 / 3)
 
     def test_report_views_and_disclosure(self):
+        """Synthetic renderer fixture: mutation outcomes are supplied, not executed."""
         receipt = self.collect(["test_adult", "test_minor"])
         baseline = self.collect(["test_adult"])
         required = ec.derive_required_faults(["src.age.adult"], {
@@ -839,7 +878,19 @@ class ReviewFixes(Fixture, unittest.TestCase):
             {"family": "negation", "subject": "adult"},
         ]
         mutants = [{"id": "m1", "family": "boundary", "subject": "adult"}]
-        report = ec.mutation_report(receipt, required, mutants, {"m1": {"outcome": "survived"}},
+        tests = list(receipt["run"]["tests"])
+        observation = {
+            "outcome": "survived", "confirmed": True,
+            "source_digests": {"original": receipt["source"]["digest"]},
+            "test_digests": receipt["run"].get("test_digests", {}),
+            "confirmation": {
+                "completed": True, "inventory": tests, "executed_tests": tests,
+                "outcome": "survived", "run_complete": True,
+                "source_digest": receipt["source"]["digest"],
+                "test_digests": receipt["run"].get("test_digests", {}),
+            },
+        }
+        report = ec.mutation_report(receipt, required, mutants, {"m1": observation},
                                     full_replay=True)
         outcomes = [(item.get("family"), item.get("subject"), item.get("outcome"))
                     for item in report["classifications"]]
@@ -954,6 +1005,7 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertIn("test_unrelated.U.test_unrelated", widened["results"][0]["executed_tests"])
 
     def test_cli_mutation_plan_report_and_public_redaction(self):
+        """Synthetic CLI renderer fixture: supplied outcomes test rendering/redaction only."""
         project.initialize(self.root, True)
         with (self.root / "specmake.toml").open("a", encoding="utf8") as out:
             out.write('\n[coverage]\nsource = ["src/**/*.py"]\ntests = "tests"\npattern = "test*.py"\n')
@@ -1023,6 +1075,16 @@ class ReviewFixes(Fixture, unittest.TestCase):
         no_hits = copy.deepcopy(candidate)
         no_hits["observations"]["tests"] = {}
         no_hits["run"]["tests"] = []
+        no_hits["run"]["selected"] = []
+        no_hits["run"]["started"] = []
+        no_hits["run"]["completed"] = []
+        no_hits["run"]["fixture_errors"] = []
+        no_hits["run"]["complete"] = True
+        no_hits["run"]["scope"] = "focused"
+        no_hits["run"]["totals"] = {
+            "selected": 0, "started": 0, "completed": 0, "tests_run": 0, "outcomes": {},
+        }
+        no_hits["run"]["test_digests"] = {}
         no_hits_path = self.root / "no-hits.json"
         no_hits_path.write_text(json.dumps(no_hits), encoding="utf8")
         planned_no_hits = json.loads(subprocess.run(
@@ -1068,6 +1130,464 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertTrue(public_json["public"])
         self.assertIn("Counts", public_html)
         self.assertIn("Uncertainty", public_html)
+        self.assertIn("Mutation obligations and detection", public_html)
+
+
+class RoundTwo(Fixture, unittest.TestCase):
+    def test_fixture_errors_subtests_and_run_totals(self):
+        # Broken setUpClass: zero started tests, visible fixture error, no pass.
+        (self.root / "tests/test_age.py").unlink()
+        broken = self.root / "tests/test_broken.py"
+        broken.write_text(
+            "import unittest\nclass Broken(unittest.TestCase):\n"
+            "    @classmethod\n    def setUpClass(cls):\n"
+            "        raise RuntimeError('fixture setup boom')\n"
+            "    def test_one(self): self.assertTrue(True)\n",
+            encoding="utf8",
+        )
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        self.assertEqual(receipt["run"]["selected"], ["test_broken.Broken.test_one"])
+        self.assertEqual(receipt["run"]["started"], [])
+        self.assertEqual(receipt["run"]["completed"], [])
+        self.assertFalse(receipt["run"]["complete"])
+        self.assertEqual(len(receipt["run"]["fixture_errors"]), 1)
+        self.assertIn("fixture setup boom", receipt["run"]["fixture_errors"][0]["message"])
+        self.assertTrue(receipt["run"]["fixture_errors"][0]["id"].startswith("setUpClass"))
+        self.assertEqual(receipt["run"]["totals"]["started"], 0)
+        self.assertEqual(receipt["run"]["totals"]["tests_run"], 0)
+        self.assertEqual(receipt["observations"]["tests"]["test_broken.Broken.test_one"]["status"], "not-started")
+        self.assertFalse(any(o["status"] == "passed" for o in receipt["observations"]["tests"].values()))
+        self.assertTrue(ec.validate_receipt(receipt, self.root)["valid"])
+        graph = {"nodes": {"src.age.adult": {"kind": "Function"}, "FR-01": {"kind": "Requirement"}},
+                 "edges": {"impl": {"id": "impl", "source": "src.age.adult", "target": "FR-01",
+                                     "relation": "implements", "standing": "accepted"}}}
+        rec = ec.reconcile(graph, receipt, root=self.root)
+        self.assertEqual(rec["status"], "partial")
+        self.assertEqual(rec["uncovered_subjects"], [])
+        self.assertTrue(rec["unknown_subjects"])
+        mutant = {"id": "m1", "subject": "src.age.adult", "path": "src/age.py",
+                  "old": "age >= 18", "new": "age > 18"}
+        result = ec.run_mutant(self.root, mutant, tests=receipt["run"]["tests"],
+                               source_patterns=["src/**/*.py"])
+        self.assertEqual(result["outcome"], "unknown")
+        self.assertIn("control run incomplete or fixture error", result["reason"])
+        self.assertFalse(result["control"]["run_complete"])
+        self.assertTrue(result["control"]["fixture_errors"])
+        # Passing class alongside broken class preserves partial results but no global absence.
+        (self.root / "tests/test_good.py").write_text(
+            "import unittest\nfrom src.age import adult\nclass Good(unittest.TestCase):\n"
+            "    def test_good(self): self.assertTrue(adult(19))\n",
+            encoding="utf8",
+        )
+        partial = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        self.assertFalse(partial["run"]["complete"])
+        self.assertEqual(partial["run"]["started"], ["test_good.Good.test_good"])
+        self.assertEqual(partial["run"]["completed"], ["test_good.Good.test_good"])
+        self.assertEqual(partial["observations"]["tests"]["test_good.Good.test_good"]["status"], "passed")
+        self.assertEqual(partial["observations"]["tests"]["test_broken.Broken.test_one"]["status"], "not-started")
+        self.assertEqual(len(partial["run"]["fixture_errors"]), 1)
+        partial_rec = ec.reconcile(graph, partial, root=self.root)
+        self.assertEqual(partial_rec["status"], "partial")
+        self.assertEqual(partial_rec["uncovered_subjects"], [])
+        self.assertTrue(partial_rec["unknown_subjects"])
+        # Subtest failure identifies parent test and failing subtest; later success cannot erase it.
+        broken.unlink()
+        (self.root / "tests/test_good.py").unlink()
+        (self.root / "tests/test_sub.py").write_text(
+            "import unittest\nfrom src.age import adult\nclass Sub(unittest.TestCase):\n"
+            "    def test_boundary_subtests(self):\n"
+            "        with self.subTest(age=18):\n"
+            "            self.assertTrue(adult(18))\n"
+            "        with self.subTest(age=19):\n"
+            "            self.assertTrue(adult(19))\n",
+            encoding="utf8",
+        )
+        control = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        self.assertEqual(control["observations"]["tests"]["test_sub.Sub.test_boundary_subtests"]["status"], "passed")
+        mutated = ec.run_mutant(self.root, mutant,
+                                tests=["test_sub.Sub.test_boundary_subtests"],
+                                source_patterns=["src/**/*.py"])
+        self.assertEqual(mutated["outcome"], "killed")
+        self.assertEqual(mutated["witness"]["test"], "test_sub.Sub.test_boundary_subtests")
+        self.assertTrue(mutated["witness"]["failure"]["assertion"])
+        self.assertIn("age=18", mutated["witness"]["failure"]["subtest"])
+        self.assertEqual(mutated["mutant"]["results"]["test_sub.Sub.test_boundary_subtests"]["status"], "failed")
+        # Runner totals must reconcile with recorded outcomes.
+        inconsistent = copy.deepcopy(control)
+        inconsistent["run"]["totals"]["started"] = 99
+        self.assertFalse(ec.validate_receipt(inconsistent, self.root)["valid"])
+
+    def test_confirmation_per_mutant_and_pending_status(self):
+        receipt = self.collect(["test_adult", "test_minor"])
+        full_tests = list(receipt["run"]["tests"])
+        mutant = {"id": "m1", "family": "boundary", "subject": "src.age.adult",
+                  "path": "src/age.py", "old": "age >= 18", "new": "age > 18"}
+        required = [{"family": "boundary", "subject": "src.age.adult"}]
+        ok = {"configured": {}, "used": {}, "tests": full_tests, "error": None}
+        error = {"configured": {}, "used": {}, "tests": [],
+                 "error": "discovery unavailable: confirmation failed"}
+        # Initial discovery/execution succeeds; confirmation discovery fails.
+        with patch("implementations.python.python_coverage.discover", side_effect=[ok, error]):
+            campaign = ec.run_mutation_campaign(
+                self.root, required, [mutant], receipt, full=False, confirm_survivors=True,
+                source_patterns=["src/**/*.py"],
+            )
+        result = campaign["results"][0]
+        self.assertEqual(result["outcome"], "survived")
+        self.assertTrue(result["confirmation_pending"])
+        self.assertFalse(result["confirmed"])
+        classification = campaign["report"]["classifications"][0]
+        self.assertEqual(classification["outcome"], "pending")
+        self.assertEqual(classification["apparent_outcome"], "survived")
+        self.assertFalse(classification["confirmed"])
+        self.assertTrue(classification["confirmation_pending"])
+        summary = campaign["report"]["summary"]
+        self.assertEqual(summary["confirmed_survivors"], 0)
+        self.assertEqual(summary["counts"]["survived"], 0)
+        self.assertEqual(summary["counts"]["pending"], 1)
+        self.assertEqual(summary["confirmation_pending"], 1)
+        self.assertIsNone(summary["dynamic_score"])
+        self.assertIn("\"confirmation_pending\": true", json.dumps(campaign["report"]))
+        self.assertIn("pending", ec.render_text(campaign["report"]))
+        # Two mutants: only one completes replay.
+        m2 = dict(mutant, id="m2")
+        with patch("implementations.python.python_coverage.discover",
+                   side_effect=[ok, ok, ok, error]):
+            two = ec.run_mutation_campaign(
+                self.root, required, [mutant, m2], receipt, full=False, confirm_survivors=True,
+                source_patterns=["src/**/*.py"],
+            )
+        outcomes = {item["id"]: (item["outcome"], item["confirmed"], item["confirmation_pending"])
+                    for item in two["report"]["classifications"]}
+        self.assertEqual(outcomes["m1"], ("survived", True, False))
+        self.assertEqual(outcomes["m2"], ("pending", False, True))
+        self.assertEqual(two["report"]["summary"]["confirmed_survivors"], 1)
+        self.assertEqual(two["report"]["summary"]["confirmation_pending"], 1)
+        # Empty replay cannot confirm survival.
+        empty = {"configured": {}, "used": {}, "tests": [], "error": None}
+        with patch("implementations.python.python_coverage.discover", side_effect=[ok, empty]):
+            empty_campaign = ec.run_mutation_campaign(
+                self.root, required, [mutant], receipt, full=False, confirm_survivors=True,
+                source_patterns=["src/**/*.py"],
+            )
+        self.assertEqual(empty_campaign["report"]["classifications"][0]["outcome"], "pending")
+        self.assertEqual(empty_campaign["report"]["summary"]["confirmed_survivors"], 0)
+        # Full campaign with unavailable discovery keeps runnable uncovered obligation visible and pending.
+        with patch("implementations.python.python_coverage.discover", return_value=error):
+            full_campaign = ec.run_mutation_campaign(
+                self.root, required, [mutant], receipt, full=True,
+                source_patterns=["src/**/*.py"],
+            )
+        pending_full = full_campaign["report"]["classifications"][0]
+        self.assertEqual(pending_full["outcome"], "pending")
+        self.assertEqual(pending_full["apparent_outcome"], "uncovered")
+        self.assertTrue(pending_full["runnable"])
+        self.assertEqual(full_campaign["report"]["summary"]["pending_uncovered_obligations"], 1)
+        self.assertEqual(full_campaign["report"]["summary"]["confirmed_survivors"], 0)
+
+    def test_real_campaign_cli_and_mismatch_rejection(self):
+        project.initialize(self.root, True)
+        with (self.root / "specmake.toml").open("a", encoding="utf8") as out:
+            out.write('\n[coverage]\nsource = ["src/**/*.py"]\ntests = "tests"\npattern = "test*.py"\n')
+        self.source.write_text(
+            "def adult(age):\n    if age >= 18:\n        return True\n    return False\n",
+            encoding="utf8",
+        )
+
+        def write_tests(mode):
+            lines = [
+                "import unittest", "from src.age import adult", "",
+                "class AgeTests(unittest.TestCase):",
+                "    def test_adult(self): self.assertTrue(adult(19))",
+                "    def test_minor(self): self.assertFalse(adult(17))",
+            ]
+            if mode == "boundary":
+                lines += ["    def test_boundary(self): self.assertTrue(adult(18))"]
+            elif mode == "execute_only":
+                lines += ["    def test_boundary(self): adult(18)"]
+            self.tests.write_text("\n".join(lines) + "\n", encoding="utf8")
+
+        mutant = {"id": "age-boundary", "family": "inclusive-boundary",
+                  "subject": "src.age.adult", "path": "src/age.py",
+                  "old": "age >= 18", "new": "age > 18"}
+        policy = {"version": 1, "families": [{
+            "id": "inclusive-boundary", "subjects": ["src.age.adult"],
+            "operators": ["inclusive-boundary"],
+        }]}
+        policy_path = self.root / "policy.json"
+        policy_path.write_text(json.dumps(policy), encoding="utf8")
+        mutants_path = self.root / "mutants.json"
+        mutants_path.write_text(json.dumps([mutant]), encoding="utf8")
+        cli = [sys.executable, str(ROOT / "implementations/python/specmake.py"), "--project", str(self.root)]
+        results: dict[str, dict] = {}
+        for mode, expected_outcome in (
+            ("both", "survived"), ("boundary", "killed"), ("execute_only", "survived")
+        ):
+            write_tests(mode)
+            receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+            if mode == "both":
+                self.assertEqual(ec._coverage_counts(receipt)["branches"]["covered"], 2)
+            required = ec.derive_required_faults(["src.age.adult"], policy)["required"]
+            campaign = ec.run_mutation_campaign(
+                self.root, required, [mutant], receipt, full=False, confirm_survivors=True,
+                source_patterns=["src/**/*.py"],
+            )
+            runner_report = campaign["report"]
+            runner_class = runner_report["classifications"][0]
+            self.assertEqual(runner_class["outcome"], expected_outcome)
+            if expected_outcome == "survived":
+                self.assertTrue(runner_class["confirmed"])
+                self.assertTrue(campaign["results"][0]["confirmation"]["completed"])
+            else:
+                self.assertEqual(runner_class["witness"]["test"], "test_age.AgeTests.test_boundary")
+                self.assertTrue(runner_class["witness"]["failure"]["assertion"])
+            saved = campaign["observations"]["age-boundary"]
+            self.assertEqual(saved["outcome"], runner_class["outcome"])
+            self.assertEqual(saved["confirmation_pending"], runner_class["confirmation_pending"])
+            self.assertEqual(saved["confirmed"], runner_class["confirmed"])
+            if expected_outcome == "survived":
+                self.assertEqual(
+                    saved["confirmation"]["completed"],
+                    campaign["results"][0]["confirmation"]["completed"],
+                )
+            receipt_path = self.root / "receipt.json"
+            receipt_path.write_text(json.dumps(receipt), encoding="utf8")
+            observations_path = self.root / "observations.json"
+            observations_path.write_text(json.dumps(campaign["observations"]), encoding="utf8")
+            report_args = [
+                "execution", "report", "receipt.json", "--mutation-policy", "policy.json",
+                "--changed-subject", "src.age.adult", "--mutants", "mutants.json",
+                "--mutation-observations", "observations.json",
+            ]
+            cli_json = json.loads(subprocess.run(
+                cli + report_args, capture_output=True, text=True, check=True
+            ).stdout)
+            cli_class = cli_json["mutation"]["classifications"][0]
+            self.assertEqual(cli_class["outcome"], runner_class["outcome"])
+            self.assertEqual(cli_class["confirmed"], runner_class["confirmed"])
+            self.assertEqual(cli_class["witness"], runner_class["witness"])
+            self.assertEqual(cli_json["mutation"]["summary"], runner_report["summary"])
+            self.assertEqual(cli_json["provenance"]["run"]["scope"], receipt["run"]["scope"])
+            cli_text = subprocess.run(
+                cli + report_args + ["--text"], capture_output=True, text=True, check=True
+            ).stdout
+            self.assertIn(expected_outcome, cli_text)
+            public_json = json.loads(subprocess.run(
+                cli + report_args + ["--public"], capture_output=True, text=True, check=True
+            ).stdout)
+            public_class = public_json["mutation"]["classifications"][0]
+            self.assertEqual(public_class["outcome"], expected_outcome)
+            self.assertEqual(public_class["confirmed"], runner_class["confirmed"])
+            if expected_outcome == "killed":
+                self.assertEqual(public_class["witness"]["test"], runner_class["witness"]["test"])
+                self.assertTrue(public_class["witness"]["failure"]["assertion"])
+                self.assertTrue(public_class["witness"]["failure"]["redacted"])
+                self.assertNotIn("False is not true", json.dumps(public_json))
+            else:
+                self.assertIsNone(public_class["witness"])
+            self.assertEqual(public_json["mutation"]["summary"], runner_report["summary"])
+            public_text = subprocess.run(
+                cli + report_args + ["--public", "--text"], capture_output=True, text=True, check=True
+            ).stdout
+            self.assertIn(expected_outcome, public_text)
+            if expected_outcome == "killed":
+                self.assertIn("test_age.AgeTests.test_boundary", public_text)
+            public_html = subprocess.run(
+                cli + report_args + ["--public", "--html"], capture_output=True, text=True, check=True
+            ).stdout
+            self.assertIn(expected_outcome, public_html)
+            results[mode] = {"receipt": receipt, "observations": campaign["observations"],
+                             "runner": runner_report, "cli": cli_json, "public": public_json}
+        self.assertEqual(
+            ec._coverage_counts(results["boundary"]["receipt"])["branches"],
+            ec._coverage_counts(results["execute_only"]["receipt"])["branches"],
+        )
+        # Reuse the old kill after removing only the assertion: mismatch is unverified.
+        boundary_obs = self.root / "old-kill.json"
+        boundary_obs.write_text(json.dumps(results["boundary"]["observations"]), encoding="utf8")
+        new_receipt_path = self.root / "execute-receipt.json"
+        new_receipt_path.write_text(json.dumps(results["execute_only"]["receipt"]), encoding="utf8")
+        reused = json.loads(subprocess.run(
+            cli + ["execution", "report", "execute-receipt.json", "--mutation-policy", "policy.json",
+                   "--changed-subject", "src.age.adult", "--mutants", "mutants.json",
+                   "--mutation-observations", "old-kill.json"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertEqual(reused["mutation"]["classifications"][0]["outcome"], "unverified")
+        self.assertEqual(reused["mutation"]["summary"]["counts"]["unverified"], 1)
+        self.assertEqual(reused["mutation"]["summary"]["confirmed_survivors"], 0)
+        # Absent witness ID is unverified.
+        write_tests("boundary")
+        absent = copy.deepcopy(results["boundary"]["observations"])
+        absent["age-boundary"]["witness"]["test"] = "test_age.AgeTests.absent"
+        absent_path = self.root / "absent-witness.json"
+        absent_path.write_text(json.dumps(absent), encoding="utf8")
+        boundary_receipt_path = self.root / "boundary-receipt.json"
+        boundary_receipt_path.write_text(json.dumps(results["boundary"]["receipt"]), encoding="utf8")
+        absent_report = json.loads(subprocess.run(
+            cli + ["execution", "report", "boundary-receipt.json", "--mutation-policy", "policy.json",
+                   "--changed-subject", "src.age.adult", "--mutants", "mutants.json",
+                   "--mutation-observations", "absent-witness.json"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertEqual(absent_report["mutation"]["classifications"][0]["outcome"], "unverified")
+        self.assertIn("absent", absent_report["mutation"]["classifications"][0]["reason"])
+        # A bare --full-replay flag without replay evidence cannot confirm a survivor.
+        write_tests("both")
+        bare = {"age-boundary": {
+            "outcome": "survived",
+            "source_digests": {"original": results["both"]["receipt"]["source"]["digest"]},
+            "test_digests": results["both"]["receipt"]["run"]["test_digests"],
+        }}
+        bare_path = self.root / "bare-survivor.json"
+        bare_path.write_text(json.dumps(bare), encoding="utf8")
+        both_receipt_path = self.root / "both-receipt.json"
+        both_receipt_path.write_text(json.dumps(results["both"]["receipt"]), encoding="utf8")
+        bare_report = json.loads(subprocess.run(
+            cli + ["execution", "report", "both-receipt.json", "--mutation-policy", "policy.json",
+                   "--changed-subject", "src.age.adult", "--mutants", "mutants.json",
+                   "--mutation-observations", "bare-survivor.json", "--full-replay"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertEqual(bare_report["mutation"]["classifications"][0]["outcome"], "pending")
+        self.assertFalse(bare_report["mutation"]["classifications"][0]["confirmed"])
+        self.assertEqual(bare_report["mutation"]["summary"]["confirmed_survivors"], 0)
+
+    def test_planning_and_reporting_read_only(self):
+        project.initialize(self.root, True)
+        with (self.root / "specmake.toml").open("a", encoding="utf8") as out:
+            out.write('\n[coverage]\nsource = ["src/**/*.py"]\ntests = "tests"\npattern = "test*.py"\n')
+        marker = self.root / "import-marker.txt"
+        self.tests.write_text(
+            "import unittest\nfrom pathlib import Path\n"
+            f"Path({str(marker)!r}).write_text('imported')\n"
+            "from src.age import adult\nclass AgeTests(unittest.TestCase):\n"
+            "    def test_adult(self): self.assertTrue(adult(19))\n"
+            "    def test_minor(self): self.assertFalse(adult(17))\n",
+            encoding="utf8",
+        )
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        self.assertTrue(marker.exists())
+        marker.unlink()
+        policy = {"version": 1, "families": [{
+            "id": "inclusive-boundary", "subjects": ["src.age.adult"],
+            "operators": ["inclusive-boundary"],
+        }]}
+        (self.root / "policy.json").write_text(json.dumps(policy), encoding="utf8")
+        (self.root / "receipt.json").write_text(json.dumps(receipt), encoding="utf8")
+        (self.root / "baseline.json").write_text(json.dumps(receipt), encoding="utf8")
+        cli = [sys.executable, str(ROOT / "implementations/python/specmake.py"), "--project", str(self.root)]
+        planned = json.loads(subprocess.run(
+            cli + ["execution", "mutation-plan", "receipt.json", "policy.json",
+                   "--changed-subject", "src.age.adult"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertFalse(marker.exists(), "mutation-plan imported project code")
+        self.assertTrue(planned["prioritization"])
+        self.assertIn("test_age.AgeTests.test_adult", planned["prioritization"][0]["tests"])
+        reported = json.loads(subprocess.run(
+            cli + ["execution", "report", "receipt.json", "--baseline", "baseline.json",
+                   "--mutation-policy", "policy.json", "--changed-subject", "src.age.adult",
+                   "--public"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertFalse(marker.exists(), "report imported project code")
+        self.assertTrue(reported["public"])
+        self.assertIn("prioritization", reported["mutation"])
+        # Stale evidence explains fresh discovery is needed in explicit execution.
+        self.source.write_text(
+            self.source.read_text(encoding="utf8") + "# changed\n", encoding="utf8"
+        )
+        stale = json.loads(subprocess.run(
+            cli + ["execution", "mutation-plan", "receipt.json", "policy.json",
+                   "--changed-subject", "src.age.adult"],
+            capture_output=True, text=True, check=True,
+        ).stdout)
+        self.assertFalse(marker.exists())
+        plan = stale["prioritization"][0]
+        self.assertTrue(plan["widen"])
+        self.assertTrue(plan["fresh_discovery_required"])
+        self.assertIn("fresh discovery required in explicit trusted execution", plan["widen_reasons"])
+        # Explicit execution still discovers newly added tests and executes them.
+        (self.root / "tests/test_new.py").write_text(
+            "import unittest\nclass New(unittest.TestCase):\n"
+            "    def test_new(self): self.assertTrue(True)\n",
+            encoding="utf8",
+        )
+        mutant = {"id": "age-boundary", "family": "inclusive-boundary",
+                  "subject": "src.age.adult", "path": "src/age.py",
+                  "old": "age >= 18", "new": "age > 18"}
+        campaign = ec.run_mutation_campaign(
+            self.root, [{"family": "inclusive-boundary", "subject": "src.age.adult"}],
+            [mutant], receipt, full=False, confirm_survivors=False,
+            source_patterns=["src/**/*.py"],
+        )
+        executed = campaign["results"][0]["executed_tests"]
+        self.assertIn("test_new.New.test_new", executed)
+        if marker.exists():
+            marker.unlink()
+
+    def test_public_projection_allowlist_redaction(self):
+        receipt = self.collect(["test_adult"])
+        test_id = next(iter(receipt["observations"]["tests"]))
+        markers = [
+            "MARKER_CONFIGURED", "MARKER_USED", "MARKER_DISCOVERY", "MARKER_UNMEASURED",
+            "MARKER_UNAVAILABLE", "MARKER_FAILURE", "MARKER_FAILURE_EXT", "MARKER_TOP",
+            "MARKER_TEST_NESTED", "MARKER_WITNESS_MESSAGE", "MARKER_WITNESS_EXT",
+            "MARKER_TOP_REPORT", "MARKER_NESTED_REPORT", "MARKER_LOCATION_PATH",
+        ]
+        receipt["run"]["discovery"]["configured"]["tests_dir"] = markers[0]
+        receipt["run"]["discovery"]["used"]["tests_dir"] = markers[1]
+        receipt["run"]["discovery"]["error"] = markers[2]
+        receipt["run"]["unmeasured"].append(markers[3])
+        receipt["universe"]["unavailable"].append(markers[4])
+        receipt["observations"]["tests"][test_id]["failure"] = {
+            "kind": "failure", "type": "AssertionError", "message": markers[5],
+            "assertion": True, "extension": markers[6],
+        }
+        receipt["observations"]["tests"][test_id]["location"]["path"] = markers[13]
+        receipt["observations"]["tests"][test_id]["unrecognized"] = markers[8]
+        receipt["unrecognized"] = markers[7]
+        mutant = {"id": "m1", "family": "boundary", "subject": "src.age.adult",
+                  "path": "src/age.py", "old": "age >= 18", "new": "age > 18"}
+        observation = {
+            "outcome": "killed",
+            "witness": {
+                "test": test_id, "control_status": "passed", "mutant_status": "failed",
+                "failure": {"kind": "failure", "type": "AssertionError",
+                            "message": markers[9], "assertion": True},
+                "extension": markers[10],
+            },
+        }
+        report_data = ec.report(
+            self.root, receipt, required_faults=[{"family": "boundary", "subject": "src.age.adult"}],
+            mutants=[mutant], mutation_observations={"m1": observation}, full_replay=True,
+        )
+        report_data["unrecognized"] = markers[11]
+        report_data["mutation"]["unrecognized"] = markers[12]
+        private_text = json.dumps(report_data)
+        for marker in markers:
+            self.assertIn(marker, private_text)
+        public = ec.public_report(report_data)
+        public_text = ec.render_text(public)
+        public_html = ec.render_public_html(report_data)
+        for output in (json.dumps(public), public_text, public_html):
+            for marker in markers:
+                self.assertNotIn(marker, output)
+        self.assertTrue(public["public"])
+        self.assertEqual(public["target"], "python")
+        self.assertEqual(public["subject"], receipt["subject"])
+        self.assertTrue(public["subject"])
+        self.assertIn(test_id, public["observed"]["tests"])
+        self.assertIn("src.age.adult", public["observed"]["functions"])
+        self.assertEqual(public["mutation"]["classifications"][0]["outcome"], "killed")
+        self.assertEqual(public["mutation"]["classifications"][0]["witness"]["test"], test_id)
+        self.assertTrue(public["mutation"]["classifications"][0]["witness"]["failure"]["assertion"])
+        self.assertTrue(public["mutation"]["classifications"][0]["witness"]["failure"]["redacted"])
+        self.assertNotIn("unrecognized", public)
+        self.assertNotIn("unrecognized", public["mutation"])
+        self.assertIn("Counts", public_html)
+        self.assertIn("Observed execution", public_html)
         self.assertIn("Mutation obligations and detection", public_html)
 
 

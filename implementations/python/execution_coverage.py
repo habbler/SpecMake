@@ -35,7 +35,7 @@ VERSION = 1
 SCOPES = ("full-suite", "focused")
 UNIVERSE_STATUSES = ("complete", "partial", "unavailable")
 SUBJECT_KINDS = ("functions", "statements", "branches")
-OUTCOME_STATUSES = ("passed", "failed", "error", "skipped", "expected-failure", "unexpected-success")
+OUTCOME_STATUSES = ("passed", "failed", "error", "skipped", "expected-failure", "unexpected-success", "not-started", "incomplete")
 MUTATION_OUTCOMES = (
     "killed",
     "survived",
@@ -44,6 +44,8 @@ MUTATION_OUTCOMES = (
     "invalid",
     "unknown",
     "ungenerated",
+    "pending",
+    "unverified",
 )
 
 
@@ -190,6 +192,22 @@ def validate_receipt(
         require(isinstance(run.get("unmeasured"), list)
                 and all(isinstance(x, str) for x in run["unmeasured"]),
                 "run.unmeasured must be a string array")
+        for field in ("selected", "started", "completed"):
+            if field in run:
+                values = run[field]
+                require(isinstance(values, list) and all(isinstance(x, str) for x in values),
+                        f"run.{field} must be a string array")
+        if "fixture_errors" in run:
+            fixture_errors_value = run["fixture_errors"]
+            require(isinstance(fixture_errors_value, list)
+                    and all(isinstance(item, dict) and isinstance(item.get("id"), str)
+                            and isinstance(item.get("message"), str) for item in fixture_errors_value),
+                    "run.fixture_errors must be an array of error objects")
+        if "test_digests" in run:
+            digests = run["test_digests"]
+            require(isinstance(digests, dict)
+                    and all(isinstance(k, str) and _is_hex_digest(v) for k, v in digests.items()),
+                    "run.test_digests must map paths to sha256 digests")
     universe = receipt.get("universe")
     require(isinstance(universe, dict), "universe is required")
     files = universe.get("files") if isinstance(universe, dict) else None
@@ -337,6 +355,48 @@ def validate_receipt(
                 unknown_branches = value.get("unknown_branches", [])
                 if not isinstance(unknown_branches, list) or any(not isinstance(v, str) for v in unknown_branches):
                     errors.append(f"observations.{bucket}.unknown_branches must be a string array")
+    if isinstance(run, dict) and isinstance(observations, dict) and isinstance(observations.get("tests"), dict):
+        tests_map = observations["tests"]
+        selected = run.get("selected")
+        started = run.get("started")
+        completed = run.get("completed")
+        if isinstance(selected, list) and isinstance(started, list) and isinstance(completed, list):
+            selected_set, started_set, completed_set = set(selected), set(started), set(completed)
+            require(completed_set <= started_set <= selected_set,
+                    "run started/completed IDs must be subsets of selected")
+            require(set(tests_map) <= selected_set, "observed tests must be selected tests")
+            require(not (set(tests_map) - selected_set), "observed test not in run.selected")
+            for test_id, observation in tests_map.items():
+                if not isinstance(observation, dict):
+                    continue
+                status = observation.get("status")
+                if status == "passed":
+                    require(test_id in completed_set and test_id in started_set,
+                            f"test {test_id} cannot pass without starting and completing")
+                if status == "not-started":
+                    require(test_id not in started_set, f"test {test_id} is not-started after start")
+                if status == "incomplete":
+                    require(test_id in started_set and test_id not in completed_set,
+                            f"test {test_id} is incomplete but completion disagrees")
+            totals = run.get("totals")
+            if isinstance(totals, dict):
+                require(totals.get("selected") == len(selected_set), "run.totals.selected disagrees")
+                require(totals.get("started") == len(started_set), "run.totals.started disagrees")
+                require(totals.get("completed") == len(completed_set), "run.totals.completed disagrees")
+                require(totals.get("tests_run") == len(started_set),
+                        "runner tests_run disagrees with started tests")
+                counts = totals.get("outcomes")
+                if isinstance(counts, dict):
+                    actual_counts: dict[str, int] = {}
+                    for observation in tests_map.values():
+                        if isinstance(observation, dict):
+                            status = str(observation.get("status"))
+                            actual_counts[status] = actual_counts.get(status, 0) + 1
+                    require(counts == actual_counts, "run.totals.outcomes disagrees with recorded outcomes")
+        if run.get("fixture_errors"):
+            require(run.get("complete") is False,
+                    "run with fixture errors cannot claim complete execution")
+
     stale_files: list[str] = []
     stale_revision = False
     if root is not None and isinstance(source, dict) and isinstance(source.get("files"), dict):
@@ -355,6 +415,17 @@ def validate_receipt(
             current = _git_revision(root)
             if current and current != revision:
                 stale_revision = True
+        if isinstance(run, dict) and isinstance(run.get("test_digests"), dict):
+            for path, expected in run["test_digests"].items():
+                if not isinstance(path, str) or not _is_hex_digest(expected):
+                    continue
+                try:
+                    test_file = project.local(root, path)
+                    test_actual = sha256(test_file.read_bytes()) if test_file.is_file() else None
+                except (ValueError, OSError):
+                    test_actual = None
+                if test_actual != expected and path not in stale_files:
+                    stale_files.append(path)
     reasons: list[str] = []
     if errors:
         reasons.append("invalid receipt")
@@ -525,6 +596,31 @@ def combine_receipts(
     complete = all(bool(r["run"]["complete"]) for r in receipts)
     universe_status = "complete" if all(r["universe"]["status"] == "complete" for r in receipts) else "partial"
     result = dict(first)
+    selected_all: set[str] = set()
+    started_all: set[str] = set()
+    completed_all: set[str] = set()
+    fixture_errors_all: list[Any] = []
+    test_digests: dict[str, str] = {}
+    for receipt in receipts:
+        run = receipt["run"]
+        assert isinstance(run, dict)
+        receipt_tests = list(tests.keys())
+        selected_all.update(str(x) for x in run.get("selected", receipt_tests))
+        started_all.update(str(x) for x in run.get("started", receipt_tests))
+        completed_all.update(str(x) for x in run.get("completed", receipt_tests))
+        fixture_errors_all.extend(run.get("fixture_errors", []))
+        digests = run.get("test_digests", {})
+        if isinstance(digests, dict):
+            for path, digest in digests.items():
+                if isinstance(path, str) and isinstance(digest, str):
+                    if path in test_digests and test_digests[path] != digest:
+                        raise ValueError(f"conflicting test digest for {path}")
+                    test_digests[path] = digest
+    outcome_counts: dict[str, int] = {}
+    for observation in tests.values():
+        if isinstance(observation, dict):
+            status = str(observation.get("status"))
+            outcome_counts[status] = outcome_counts.get(status, 0) + 1
     result.update(
         target=target or first["target"],
         subject=subject or first["subject"],
@@ -539,8 +635,20 @@ def combine_receipts(
         run=dict(
             first["run"],
             scope="full-suite" if scopes and all(scope == "full-suite" for scope in scopes) else "focused",
-            complete=complete,
+            complete=complete and not fixture_errors_all,
             tests=sorted(tests),
+            selected=sorted(selected_all),
+            started=sorted(started_all),
+            completed=sorted(completed_all),
+            fixture_errors=fixture_errors_all,
+            totals={
+                "selected": len(selected_all),
+                "started": len(started_all),
+                "completed": len(completed_all),
+                "tests_run": len(started_all),
+                "outcomes": outcome_counts,
+            },
+            test_digests=test_digests,
             runs=[dict(scope=r["run"]["scope"], id=r["run"].get("id"), tests=r["run"].get("tests", []))
                   for r in receipts],
         ),
@@ -1287,6 +1395,7 @@ def prioritize_tests(
     mutant: Mapping[str, Any],
     *,
     root: Path | None = None,
+    allow_discovery: bool = True,
 ) -> dict[str, Any]:
     """Select tests relevant to a mutant and widen when evidence is stale or incomplete."""
     validation = _require_valid(receipt, root)
@@ -1341,10 +1450,19 @@ def prioritize_tests(
     for subject in relevant:
         selected.update(mapping.get(subject, []))
     observed_tests = sorted(str(t) for t in receipt["observations"]["tests"].keys())
+    recorded_discovery: dict[str, Any] = (
+        run["discovery"] if isinstance(run.get("discovery"), dict) else {}
+    )
+    recorded_discovered = (
+        [str(t) for t in recorded_discovery.get("discovered", [])]
+        if isinstance(recorded_discovery.get("discovered"), list) else []
+    )
+    recorded_complete = bool(recorded_discovery.get("complete")) and run.get("scope") == "full-suite"
     discovery_available = False
     discovered_tests: list[str] = []
     discovery_error: str | None = None
-    if root is not None:
+    fresh_discovery_required = False
+    if allow_discovery and root is not None:
         try:
             if __package__:
                 from . import python_coverage
@@ -1360,9 +1478,30 @@ def prioritize_tests(
                 discovery_error = "complete discovery returned no tests"
         except Exception as exc:
             discovery_error = f"discovery unavailable: {exc}"
+    elif root is not None and not allow_discovery:
+        discovered_tests = recorded_discovered
+        discovery_error = None
+        fresh_discovery_required = True
+        # Inspect only recorded test file digests; never import project code here.
+        digests = run.get("test_digests") if isinstance(run.get("test_digests"), dict) else {}
+        if digests:
+            for rel, expected in digests.items():
+                if not isinstance(rel, str) or not isinstance(expected, str):
+                    continue
+                try:
+                    path = project.local(root, rel)
+                    actual = sha256(path.read_bytes()) if path.is_file() else None
+                except (OSError, ValueError):
+                    actual = None
+                if actual != expected:
+                    fresh_discovery_required = True
+                    break
     else:
         discovery_error = "project root unavailable for complete discovery"
-    current_tests = discovered_tests if discovery_available else observed_tests
+    if allow_discovery:
+        current_tests = discovered_tests if discovery_available else observed_tests
+    else:
+        current_tests = recorded_discovered if recorded_discovered else observed_tests
     new_tests = sorted(set(current_tests) - set(observed_tests)) if discovery_available else []
     missing_tests = sorted(set(observed_tests) - set(current_tests)) if discovery_available else []
     widen = False
@@ -1388,15 +1527,24 @@ def prioritize_tests(
         # wider replay before classification.
         widen = True
         widen_reasons.append("subject was not exercised by the selected tests")
-    if root is not None:
+    if allow_discovery and root is not None:
         if not discovery_available:
             widen = True
             widen_reasons.append(discovery_error or "complete discovery unavailable")
         elif new_tests or missing_tests:
             widen = True
             widen_reasons.append("suite membership changed since collection")
+    elif not allow_discovery and root is not None:
+        if not recorded_complete:
+            widen = True
+            widen_reasons.append("recorded discovery is incomplete")
+        if widen:
+            fresh_discovery_required = True
+            widen_reasons.append("fresh discovery required in explicit trusted execution")
     omitted_tests = sorted(set(current_tests) - selected) if widen else []
-    confirmation_pending = bool(widen and (not discovery_available or not current_tests) and root is not None)
+    confirmation_pending = bool(
+        allow_discovery and widen and (not discovery_available or not current_tests) and root is not None
+    )
     return {
         "mutant": mutant.get("id"),
         "subject": target,
@@ -1412,8 +1560,88 @@ def prioritize_tests(
         "new_tests": new_tests,
         "discovery_available": discovery_available,
         "discovery_error": discovery_error,
+        "fresh_discovery_required": fresh_discovery_required,
         "confirmation_pending": confirmation_pending,
     }
+
+
+def _confirmation_valid(observation: Mapping[str, Any], receipt: Mapping[str, Any] | None = None) -> tuple[bool, str]:
+    confirmation = observation.get("confirmation")
+    if not isinstance(confirmation, dict):
+        return False, "missing replay confirmation evidence"
+    if confirmation.get("completed") is not True:
+        return False, "replay confirmation was not completed"
+    inventory = confirmation.get("inventory")
+    if (not isinstance(inventory, list) or not inventory
+            or any(not isinstance(item, str) or not item for item in inventory)):
+        return False, "replay inventory is missing or empty"
+    executed = confirmation.get("executed_tests")
+    if (not isinstance(executed, list)
+            or any(not isinstance(item, str) for item in executed)
+            or set(executed) != set(inventory)):
+        return False, "replay did not execute the complete inventory"
+    outcome = confirmation.get("outcome")
+    if outcome not in ("survived", "killed", "uncovered"):
+        return False, "replay outcome is not conclusive"
+    if confirmation.get("run_complete") is False:
+        return False, "replay run was incomplete"
+    if receipt is not None:
+        receipt_source = receipt.get("source", {}).get("digest") if isinstance(receipt.get("source"), dict) else None
+        if isinstance(receipt_source, str) and confirmation.get("source_digest") not in (None, receipt_source):
+            return False, "replay source digest does not match the receipt"
+        receipt_digests = (
+            receipt.get("run", {}).get("test_digests")
+            if isinstance(receipt.get("run"), dict) else None
+        )
+        if isinstance(receipt_digests, dict) and receipt_digests:
+            if confirmation.get("test_digests") != receipt_digests:
+                return False, "replay test inventory digests do not match the receipt"
+    return True, ""
+
+
+def _validate_observation(receipt: Mapping[str, Any], observation: Mapping[str, Any]) -> tuple[bool, str]:
+    """Validate caller-supplied observation evidence against the current receipt."""
+    outcome = observation.get("outcome")
+    if outcome not in ("killed", "survived", "uncovered"):
+        return True, ""
+    if observation.get("confirmation_pending") is True:
+        return True, ""
+    source_digests = observation.get("source_digests")
+    receipt_source = receipt.get("source", {}).get("digest") if isinstance(receipt.get("source"), dict) else None
+    if isinstance(source_digests, dict):
+        original = source_digests.get("original")
+        if isinstance(original, str) and isinstance(receipt_source, str) and original != receipt_source:
+            return False, "observation source digest does not match the receipt"
+    if outcome == "killed":
+        witness = observation.get("witness")
+        if not isinstance(witness, dict) or not isinstance(witness.get("test"), str):
+            return False, "kill lacks a distinguishing test witness"
+        tests = receipt.get("observations", {}).get("tests", {}) if isinstance(receipt.get("observations"), dict) else {}
+        if isinstance(tests, dict) and tests and witness["test"] not in tests:
+            return False, "witness test is absent from the receipt"
+        if isinstance(tests, dict) and witness["test"] in tests:
+            observed = tests[witness["test"]]
+            if isinstance(observed, dict) and observed.get("status") != "passed":
+                return False, "witness test did not pass on the control receipt"
+    if outcome == "survived":
+        valid, reason = _confirmation_valid(observation, receipt)
+        if not valid:
+            if "missing" in reason or "not completed" in reason or "incomplete" in reason:
+                return True, ""
+            return False, reason
+    receipt_digests = (
+        receipt.get("run", {}).get("test_digests")
+        if isinstance(receipt.get("run"), dict) else None
+    )
+    if isinstance(receipt_digests, dict) and receipt_digests:
+        observed_digests = observation.get("test_digests")
+        if observed_digests is None:
+            control = observation.get("control")
+            if isinstance(control, dict):
+                observed_digests = control.get("test_digests")
+        if isinstance(observed_digests, dict) and observed_digests != receipt_digests:
+            return False, "observation test inventory digests do not match the receipt"
+    return True, ""
 
 
 def classify_mutation(
@@ -1422,55 +1650,115 @@ def classify_mutation(
     *,
     full_replay: bool = False,
 ) -> dict[str, Any]:
-    """Classify one mutant while keeping uncovered runnable mutants as survivors."""
+    """Classify one mutant from explicit execution and confirmation evidence."""
     if observation is None:
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "ungenerated", "runnable": bool(mutant.get("runnable", True)),
-                "confirmed": False, "witness": None,
-                "reason": "required fault obligation has no generated mutant"}
+                "confirmed": False, "confirmation_pending": False, "unverified": False,
+                "witness": None, "reason": "required fault obligation has no generated mutant"}
     raw = observation.get("outcome")
+    if observation.get("unverified") is True:
+        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                "outcome": "unverified", "runnable": True, "confirmed": False,
+                "confirmation_pending": False, "unverified": True,
+                "witness": observation.get("witness"),
+                "reason": str(observation.get("reason") or "mutation evidence could not be verified")}
+    if observation.get("confirmation_pending") is True:
+        apparent = observation.get("apparent_outcome", raw)
+        result = {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                  "outcome": "pending", "apparent_outcome": apparent,
+                  "runnable": True, "confirmed": False, "confirmation_pending": True,
+                  "unverified": False, "witness": observation.get("witness"),
+                  "reason": str(observation.get("reason") or "full replay confirmation pending")}
+        if apparent == "uncovered":
+            result["obligation"] = "uncovered"
+        return result
     if raw == "invalid" or observation.get("valid") is False:
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "invalid", "runnable": False, "confirmed": True,
+                "confirmation_pending": False, "unverified": False,
                 "witness": observation.get("witness"), "reason": observation.get("reason", "invalid mutant")}
     if raw in ("unknown", "inconclusive", "error", "timeout"):
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "unknown", "runnable": True, "confirmed": False,
-                "witness": observation.get("witness"), "reason": observation.get("reason", "inconclusive run")}
+                "confirmation_pending": bool(observation.get("confirmation_pending")),
+                "unverified": False, "witness": observation.get("witness"),
+                "reason": observation.get("reason", "inconclusive run")}
     if raw == "uncovered":
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                "outcome": "uncovered", "runnable": True, "confirmed": bool(full_replay),
+                "outcome": "uncovered", "runnable": True,
+                "confirmed": bool(observation.get("confirmed")),
+                "confirmation_pending": False, "unverified": False,
                 "witness": observation.get("witness"),
                 "reason": "runnable mutant was not exercised; counted as a survivor"}
     if raw == "killed":
         witness = observation.get("witness")
         if not isinstance(witness, dict) or not witness.get("test"):
             return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                    "outcome": "unknown", "runnable": True, "confirmed": False,
+                    "outcome": "unverified", "runnable": True, "confirmed": False,
+                    "confirmation_pending": False, "unverified": True,
                     "witness": witness, "reason": "kill lacks a distinguishing test witness"}
-        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
-                "outcome": "killed", "runnable": True, "confirmed": True,
-                "witness": witness, "reason": observation.get("reason", "distinguishing test failed on mutant")}
-    if raw == "survived":
-        if not full_replay:
+        if observation.get("complete") is False:
             return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                     "outcome": "unknown", "runnable": True, "confirmed": False,
-                    "witness": observation.get("witness"),
-                    "reason": "apparent survivor requires wider confirmation"}
+                    "confirmation_pending": False, "unverified": False,
+                    "witness": witness, "reason": "mutant run was incomplete"}
+        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                "outcome": "killed", "runnable": True, "confirmed": True,
+                "confirmation_pending": False, "unverified": False,
+                "witness": witness, "reason": observation.get("reason", "distinguishing test failed on mutant")}
+    if raw == "survived":
+        valid, reason = _confirmation_valid(observation)
+        if not valid:
+            if "missing" in reason or "not completed" in reason or "incomplete" in reason:
+                return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                        "outcome": "pending", "apparent_outcome": "survived",
+                        "runnable": True, "confirmed": False, "confirmation_pending": True,
+                        "unverified": False, "witness": observation.get("witness"),
+                        "reason": reason}
+            return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                    "outcome": "unverified", "runnable": True, "confirmed": False,
+                    "confirmation_pending": False, "unverified": True,
+                    "witness": observation.get("witness"), "reason": reason}
+        confirmation = observation.get("confirmation", {})
+        assert isinstance(confirmation, dict)
+        outcome = confirmation.get("outcome")
+        if outcome == "killed":
+            witness = confirmation.get("witness") or observation.get("witness")
+            if not isinstance(witness, dict) or not witness.get("test"):
+                return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                        "outcome": "unverified", "runnable": True, "confirmed": False,
+                        "confirmation_pending": False, "unverified": True,
+                        "witness": witness, "reason": "replay kill lacks a witness"}
+            return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                    "outcome": "killed", "runnable": True, "confirmed": True,
+                    "confirmation_pending": False, "unverified": False,
+                    "witness": witness, "reason": "full replay killed the apparent survivor"}
+        if outcome == "uncovered":
+            return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                    "outcome": "uncovered", "runnable": True, "confirmed": True,
+                    "confirmation_pending": False, "unverified": False,
+                    "witness": confirmation.get("witness") or observation.get("witness"),
+                    "reason": "full replay confirmed an uncovered runnable mutant"}
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "survived", "runnable": True, "confirmed": True,
-                "witness": observation.get("witness"), "reason": "full replay confirmed survivor"}
+                "confirmation_pending": False, "unverified": False,
+                "witness": observation.get("witness"),
+                "reason": "full replay confirmed survivor"}
     if raw == "equivalent":
         rationale = observation.get("rationale") or mutant.get("rationale")
         if not isinstance(rationale, str) or not rationale.strip():
             return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                     "outcome": "unknown", "runnable": True, "confirmed": False,
+                    "confirmation_pending": False, "unverified": False,
                     "witness": observation.get("witness"), "reason": "equivalence lacks reviewed rationale"}
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "equivalent", "runnable": False, "confirmed": True,
+                "confirmation_pending": False, "unverified": False,
                 "witness": observation.get("witness"), "reason": rationale}
     return {"id": mutant.get("id"), "subject": mutant.get("subject"),
             "outcome": "unknown", "runnable": True, "confirmed": False,
+            "confirmation_pending": False, "unverified": False,
             "witness": observation.get("witness"), "reason": "unrecognized mutant outcome"}
 
 
@@ -1483,13 +1771,22 @@ def mutation_summary(classifications: Sequence[Mapping[str, Any]]) -> dict[str, 
     runnable_survivors = counts["survived"] + counts["uncovered"]
     denominator = counts["killed"] + runnable_survivors
     score = counts["killed"] / denominator if denominator else None
+    pending_uncovered = sum(
+        1 for item in classifications
+        if item.get("outcome") == "pending" and item.get("apparent_outcome") == "uncovered"
+    )
     return {
         "counts": counts,
         "dynamic_score": score,
         "denominator": denominator,
+        "confirmed_survivors": counts["survived"],
         "uncovered_runnable_survivors": counts["uncovered"],
+        "pending_uncovered_obligations": pending_uncovered,
+        "runnable_uncovered_obligations": counts["uncovered"] + pending_uncovered,
+        "confirmation_pending": counts["pending"],
         "unknown": counts["unknown"] + counts["ungenerated"],
         "invalid": counts["invalid"],
+        "unverified": counts["unverified"],
     }
 
 
@@ -1560,6 +1857,10 @@ def mutation_report(
         for mutant in candidates:
             mutant_id = str(mutant.get("id"))
             observation = observations.get(mutant_id)
+            if isinstance(observation, dict):
+                valid, reason = _validate_observation(receipt, observation)
+                if not valid:
+                    observation = dict(observation, unverified=True, reason=reason)
             classified = classify_mutation(mutant, observation, full_replay=full_replay)
             classified["family"] = family
             classifications.append(classified)
@@ -1649,10 +1950,17 @@ def run_mutant(
     control_tests = control.get("observations", {}).get("tests", {})
     if not isinstance(control_tests, dict):
         control_tests = {}
+    control_run = control.get("run", {}) if isinstance(control.get("run"), dict) else {}
     selected = sorted(str(t) for t in tests) if tests is not None else sorted(str(t) for t in control_tests)
     result["selected_tests"] = selected
     result["control"] = {
         "source_digest": control.get("source", {}).get("digest"),
+        "run_complete": bool(control_run.get("complete")),
+        "selected": list(control_run.get("selected", [])),
+        "started": list(control_run.get("started", [])),
+        "completed": list(control_run.get("completed", [])),
+        "fixture_errors": list(control_run.get("fixture_errors", [])),
+        "test_digests": dict(control_run.get("test_digests", {})) if isinstance(control_run.get("test_digests"), dict) else {},
         "results": {
             test_id: {
                 "status": observation.get("status"),
@@ -1665,6 +1973,13 @@ def run_mutant(
     if not control_tests:
         result.update(
             outcome="uncovered", reason="control executed no selected tests",
+            source_digests={"original": control.get("source", {}).get("digest")},
+        )
+        return result
+    if not control_run.get("complete") or control_run.get("fixture_errors"):
+        result.update(
+            outcome="unknown",
+            reason="control run incomplete or fixture error",
             source_digests={"original": control.get("source", {}).get("digest")},
         )
         return result
@@ -1706,15 +2021,29 @@ def run_mutant(
     mutant_tests = mutant_receipt.get("observations", {}).get("tests", {})
     if not isinstance(mutant_tests, dict):
         mutant_tests = {}
+    mutant_run = mutant_receipt.get("run", {}) if isinstance(mutant_receipt.get("run"), dict) else {}
     result["executed_tests"] = sorted(set(control_tests) & set(mutant_tests))
+    result["started_tests"] = list(mutant_run.get("started", []))
+    result["completed_tests"] = list(mutant_run.get("completed", []))
     result["source_digests"] = {
         "original": control.get("source", {}).get("digest"),
         "mutant": mutant_receipt.get("source", {}).get("digest"),
         "file_original": sha256(original_bytes),
         "file_mutant": sha256(mutant_text.encode("utf8")),
+        "tests_original": dict(control_run.get("test_digests", {}))
+        if isinstance(control_run.get("test_digests"), dict) else {},
+        "tests_mutant": dict(mutant_run.get("test_digests", {}))
+        if isinstance(mutant_run.get("test_digests"), dict) else {},
     }
     result["mutant"] = {
         "source_digest": mutant_receipt.get("source", {}).get("digest"),
+        "run_complete": bool(mutant_run.get("complete")),
+        "selected": list(mutant_run.get("selected", [])),
+        "started": list(mutant_run.get("started", [])),
+        "completed": list(mutant_run.get("completed", [])),
+        "fixture_errors": list(mutant_run.get("fixture_errors", [])),
+        "test_digests": dict(mutant_run.get("test_digests", {}))
+        if isinstance(mutant_run.get("test_digests"), dict) else {},
         "results": {
             test_id: {
                 "status": observation.get("status"),
@@ -1726,6 +2055,9 @@ def run_mutant(
     }
     if not mutant_tests:
         result.update(outcome="unknown", reason="mutant run executed no selected tests")
+        return result
+    if not mutant_run.get("complete") or mutant_run.get("fixture_errors"):
+        result.update(outcome="unknown", reason="mutant run incomplete or fixture error")
         return result
     killed = sorted(
         test_id for test_id, observation in mutant_tests.items()
@@ -1760,6 +2092,42 @@ def run_mutant(
     return result
 
 
+def _confirmation_from_execution(
+    execution: Mapping[str, Any],
+    inventory: Sequence[str],
+) -> dict[str, Any]:
+    control: dict[str, Any] = (
+        execution["control"] if isinstance(execution.get("control"), dict) else {}
+    )
+    mutant: dict[str, Any] = (
+        execution["mutant"] if isinstance(execution.get("mutant"), dict) else {}
+    )
+    executed: list[Any] = (
+        execution["executed_tests"] if isinstance(execution.get("executed_tests"), list) else []
+    )
+    source_digests: dict[str, Any] = (
+        execution["source_digests"] if isinstance(execution.get("source_digests"), dict) else {}
+    )
+    outcome = execution.get("outcome")
+    completed = bool(
+        inventory and outcome in ("killed", "survived", "uncovered")
+        and control.get("run_complete") is True and mutant.get("run_complete") is True
+        and set(str(x) for x in executed) == set(inventory)
+    )
+    return {
+        "completed": completed,
+        "inventory": list(inventory),
+        "selected_tests": list(execution.get("selected_tests", [])),
+        "executed_tests": list(executed),
+        "outcome": outcome if completed else None,
+        "run_complete": bool(control.get("run_complete") and mutant.get("run_complete")),
+        "source_digest": source_digests.get("original"),
+        "test_digests": dict(control.get("test_digests", {})) if isinstance(control.get("test_digests"), dict) else {},
+        "witness": execution.get("witness"),
+        "reason": execution.get("reason"),
+    }
+
+
 def run_mutation_campaign(
     root: Path,
     required_faults: Sequence[Mapping[str, Any]],
@@ -1786,24 +2154,38 @@ def run_mutation_campaign(
         execution: dict[str, Any]
         if full:
             discovered = python_coverage.discover(root)
-            if discovered.get("error"):
+            tests = [str(t) for t in discovered.get("tests", [])] if not discovered.get("error") else []
+            if discovered.get("error") or not tests:
                 execution = {
                     "id": mutant_id, "subject": mutant.get("subject"),
                     "family": mutant.get("family"), "path": mutant.get("path"),
-                    "selected_tests": [], "executed_tests": [], "source_digests": {},
+                    "selected_tests": tests, "executed_tests": [], "source_digests": {},
                     "control": None, "mutant": None, "witness": None,
-                    "outcome": "unknown", "reason": str(discovered["error"]), "valid": True,
-                    "confirmation_pending": True,
+                    "outcome": "uncovered", "apparent_outcome": "uncovered",
+                    "reason": str(discovered.get("error") or "complete discovery returned no tests"),
+                    "valid": True, "confirmation_pending": True, "confirmed": False,
+                    "confirmation": {
+                        "completed": False, "inventory": tests, "executed_tests": [],
+                        "outcome": None, "status": "pending",
+                        "reason": str(discovered.get("error") or "empty replay inventory"),
+                    },
                 }
             else:
-                tests = list(discovered.get("tests", []))
                 execution = run_mutant(
                     root, mutant, tests=tests, source_patterns=source_patterns,
                     pattern=pattern, test_dir=test_dir, backend=backend,
                 )
-                execution["confirmation_pending"] = False
+                confirmation = _confirmation_from_execution(execution, tests)
+                execution["confirmation"] = confirmation
+                execution["confirmation_pending"] = not bool(confirmation["completed"])
+                execution["confirmed"] = bool(confirmation["completed"] and execution.get("outcome") in ("killed", "survived"))
+                if not confirmation["completed"]:
+                    execution["apparent_outcome"] = execution.get("outcome")
+                    execution["confirmed"] = False
+                    if execution.get("outcome") in ("survived", "uncovered"):
+                        execution["reason"] = "full replay was incomplete; confirmation pending"
         else:
-            plan = prioritize_tests(receipt, mutant, root=root)
+            plan = prioritize_tests(receipt, mutant, root=root, allow_discovery=True)
             if plan.get("confirmation_pending"):
                 execution = {
                     "id": mutant_id, "subject": mutant.get("subject"),
@@ -1812,7 +2194,10 @@ def run_mutation_campaign(
                     "source_digests": {}, "control": None, "mutant": None, "witness": None,
                     "outcome": "unknown",
                     "reason": "complete discovery unavailable; confirmation pending",
-                    "valid": True, "confirmation_pending": True, "plan": plan,
+                    "valid": True, "confirmation_pending": True, "confirmed": False,
+                    "confirmation": {"completed": False, "status": "pending",
+                                     "reason": str(plan.get("discovery_error") or "discovery unavailable")},
+                    "plan": plan,
                 }
             else:
                 tests = list(plan.get("tests", []))
@@ -1822,16 +2207,27 @@ def run_mutation_campaign(
                 )
                 execution["plan"] = plan
                 execution["confirmation_pending"] = False
+                execution["confirmed"] = execution.get("outcome") == "killed"
         initial_outcome = execution.get("outcome")
         if (not full and confirm_survivors and initial_outcome in ("survived", "uncovered")
                 and not execution.get("confirmation_pending")):
             discovered = python_coverage.discover(root)
-            if discovered.get("error"):
+            inventory = [str(t) for t in discovered.get("tests", [])] if not discovered.get("error") else []
+            if discovered.get("error") or not inventory:
+                execution["apparent_outcome"] = initial_outcome
                 execution["confirmation_pending"] = True
-                execution["confirmation"] = {"status": "pending", "reason": str(discovered["error"])}
+                execution["confirmed"] = False
+                execution["confirmation"] = {
+                    "completed": False, "inventory": inventory, "executed_tests": [],
+                    "outcome": None, "status": "pending",
+                    "reason": str(discovered.get("error") or "complete discovery returned no tests"),
+                }
+                execution["reason"] = (
+                    "apparent " + str(initial_outcome) + " requires full replay; confirmation pending"
+                )
             else:
-                confirmation = run_mutant(
-                    root, mutant, tests=list(discovered.get("tests", [])),
+                confirmation_result = run_mutant(
+                    root, mutant, tests=inventory,
                     source_patterns=source_patterns, pattern=pattern,
                     test_dir=test_dir, backend=backend,
                 )
@@ -1843,28 +2239,58 @@ def run_mutation_campaign(
                     "witness": execution.get("witness"),
                     "source_digests": initial_digests,
                 }
+                confirmation = _confirmation_from_execution(confirmation_result, inventory)
                 execution["confirmation"] = confirmation
-                execution["outcome"] = confirmation.get("outcome")
-                execution["witness"] = confirmation.get("witness")
-                execution["reason"] = (
-                    f"full replay confirmed {execution['outcome']}: {confirmation.get('reason')}"
-                )
-                execution["confirmation_selected_tests"] = confirmation.get("selected_tests", [])
-                execution["confirmation_executed_tests"] = confirmation.get("executed_tests", [])
-                execution["source_digests"] = confirmation.get("source_digests", initial_digests)
+                execution["confirmation_selected_tests"] = confirmation_result.get("selected_tests", [])
+                execution["confirmation_executed_tests"] = confirmation_result.get("executed_tests", [])
+                if confirmation["completed"]:
+                    execution["outcome"] = confirmation_result.get("outcome")
+                    execution["witness"] = confirmation_result.get("witness")
+                    execution["reason"] = (
+                        f"full replay completed with {execution['outcome']}: "
+                        f"{confirmation_result.get('reason')}"
+                    )
+                    execution["source_digests"] = confirmation_result.get("source_digests", initial_digests)
+                    execution["confirmation_pending"] = False
+                    execution["confirmed"] = execution.get("outcome") in ("killed", "survived")
+                else:
+                    execution["apparent_outcome"] = initial_outcome
+                    execution["confirmation_pending"] = True
+                    execution["confirmed"] = False
+                    execution["reason"] = "full replay was incomplete; confirmation pending"
+        elif (not full and initial_outcome in ("survived", "uncovered")
+              and not execution.get("confirmation_pending")):
+            execution["apparent_outcome"] = initial_outcome
+            execution["confirmation_pending"] = True
+            execution["confirmed"] = False
+            execution["confirmation"] = {"completed": False, "status": "pending",
+                                         "reason": "full replay not requested"}
         results.append(execution)
+        control: dict[str, Any] = (
+            execution["control"] if isinstance(execution.get("control"), dict) else {}
+        )
         observations[mutant_id] = {
-            key: execution.get(key)
-            for key in ("outcome", "witness", "valid", "reason", "confirmation_pending")
-            if key in execution
+            "outcome": execution.get("outcome"),
+            "apparent_outcome": execution.get("apparent_outcome"),
+            "witness": execution.get("witness"),
+            "valid": execution.get("valid", True),
+            "reason": execution.get("reason"),
+            "confirmation_pending": bool(execution.get("confirmation_pending")),
+            "confirmed": bool(execution.get("confirmed")),
+            "confirmation": execution.get("confirmation"),
+            "source_digests": execution.get("source_digests"),
+            "test_digests": control.get("test_digests"),
+            "control": execution.get("control"),
+            "mutant": execution.get("mutant"),
+            "selected_tests": execution.get("selected_tests"),
+            "executed_tests": execution.get("executed_tests"),
         }
-    effective_full = bool(full or confirm_survivors)
     return {
         "campaign": "full" if full else "optimized",
         "results": results,
         "observations": observations,
         "report": mutation_report(
-            receipt, required_faults, mutants, observations, full_replay=effective_full
+            receipt, required_faults, mutants, observations, full_replay=full
         ),
     }
 
@@ -1874,8 +2300,10 @@ def plan_mutation(
     receipt: Mapping[str, Any],
     changed_subjects: Sequence[Any],
     policy: Mapping[str, Any] | None,
+    *,
+    allow_discovery: bool = False,
 ) -> dict[str, Any]:
-    """Derive required families independently of hits, then prioritize tests from attribution."""
+    """Derive required families independently of hits, then prioritize from recorded evidence."""
     faults = derive_required_faults(changed_subjects, policy)
     prioritization: list[dict[str, Any]] = []
     for obligation in faults.get("required", []):
@@ -1887,7 +2315,9 @@ def plan_mutation(
             "subject": obligation.get("subject"),
             "path": obligation.get("path"),
         }
-        plan = prioritize_tests(receipt, mutant, root=root)
+        plan = prioritize_tests(
+            receipt, mutant, root=root, allow_discovery=allow_discovery
+        )
         plan["family"] = obligation.get("family")
         plan["obligation_subject"] = obligation.get("subject")
         prioritization.append(plan)
@@ -1937,8 +2367,16 @@ def report(
             bucket["subjects"] = sorted(bucket["subjects"])
     mutation = None
     if required_faults is not None:
+        observations = dict(mutation_observations or {})
+        if validation["stale"] and observations:
+            observations = {
+                key: dict(value, unverified=True,
+                          reason="receipt is stale; refresh source and test evidence")
+                if isinstance(value, dict) else value
+                for key, value in observations.items()
+            }
         mutation = mutation_report(receipt, required_faults, mutants or [],
-                                   mutation_observations or {}, full_replay=full_replay)
+                                   observations, full_replay=full_replay)
     by_function = {
         subject: {
             "covered": subject in _covered_subjects(receipt),
@@ -2055,23 +2493,42 @@ def render_text(data: Mapping[str, Any]) -> str:
                 lines.append(f"    waived: {item.get('finding')} {item.get('item', {}).get('subject')} "
                              f"({item.get('rule')}: {item.get('reason')})")
     mutation = data.get("mutation")
+    if not isinstance(mutation, dict) and "classifications" in data and "summary" in data:
+        mutation = data
     if isinstance(mutation, dict):
         summary = mutation.get("summary", {})
         if isinstance(summary, dict):
             lines.append(f"Mutation: dynamic score {summary.get('dynamic_score')} · "
-                         f"counts {canonical(summary.get('counts'))}")
+                         f"counts {canonical(summary.get('counts'))} · "
+                         f"confirmed survivors {summary.get('confirmed_survivors')} · "
+                         f"confirmation pending {summary.get('confirmation_pending')} · "
+                         f"unverified {summary.get('unverified')}")
         for item in mutation.get("classifications", []):
             if isinstance(item, dict):
+                witness = item.get("witness")
+                witness_text = ""
+                if isinstance(witness, dict) and isinstance(witness.get("test"), str):
+                    witness_text = f" · witness {witness['test']}"
+                    failure = witness.get("failure")
+                    if isinstance(failure, dict):
+                        if isinstance(failure.get("subtest"), str):
+                            witness_text += f" subtest {failure['subtest']}"
+                        witness_text += f" assertion={bool(failure.get('assertion'))}"
+                flags = []
+                if item.get("confirmed") is True:
+                    flags.append("confirmed")
+                if item.get("confirmation_pending") is True:
+                    flags.append("confirmation pending")
+                if item.get("unverified") is True:
+                    flags.append("unverified")
+                flag_text = f" [{' / '.join(flags)}]" if flags else ""
                 lines.append(f"  mutant {item.get('id')}: {item.get('outcome')} "
-                             f"({item.get('reason')})")
+                             f"({item.get('reason')}){witness_text}{flag_text}")
     return "\n".join(lines) + "\n"
 
 
-_SENSITIVE_KEYS = {
-    "failure", "failures", "diagnostics", "diagnostic", "message", "traceback",
-    "excerpt", "text", "prefix", "suffix", "context", "old", "new",
-    "discovery_error", "unavailable", "unmeasured", "errors",
-}
+def _as_dict(value: object) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
 
 
 def _public_category(value: object) -> str:
@@ -2081,16 +2538,20 @@ def _public_category(value: object) -> str:
                 return _public_category(value[key])
         return "unknown"
     text = str(value or "").lower()
+    if "unverified" in text or "mismatch" in text or "does not match" in text or "absent" in text:
+        return "unverified-evidence"
     if "stale" in text:
         return "stale-evidence"
     if "focused" in text:
         return "focused-run"
-    if "incomplete" in text or "incomplete run" in text:
+    if "incomplete" in text:
         return "incomplete-run"
     if "unavailable" in text or "discovery" in text:
         return "unavailable-discovery"
     if "subprocess" in text or "unmeasured" in text:
         return "unmeasured-execution"
+    if "pending" in text or "confirmation" in text or "replay" in text:
+        return "confirmation-pending"
     if "excluded" in text:
         return "excluded"
     if "uncovered" in text:
@@ -2099,99 +2560,638 @@ def _public_category(value: object) -> str:
         return "partial-universe"
     if "not exercised" in text or "no selected tests" in text:
         return "unexercised"
+    if "fixture" in text:
+        return "fixture-error"
     return "unknown"
 
 
-def _public_uncertainty(data: Mapping[str, Any]) -> list[str]:
-    categories: set[str] = set()
+def _safe_span(span: object) -> dict[str, Any] | None:
+    if not isinstance(span, dict):
+        return None
+    result: dict[str, Any] = {}
+    for key in ("path", "start", "end", "line", "column", "start_line", "end_line",
+                "start_column", "end_column", "digest"):
+        value = span.get(key)
+        if isinstance(value, str) and key in ("path", "digest"):
+            result[key] = value
+        elif type(value) is int and key not in ("path", "digest"):
+            result[key] = value
+    return result or None
+
+
+def _safe_observation(observation: object) -> dict[str, Any]:
+    if not isinstance(observation, dict):
+        return {"functions": [], "statements": [], "branches": [], "unknown_branches": []}
+    result: dict[str, Any] = {}
+    for kind in SUBJECT_KINDS + ("unknown_branches",):
+        values = observation.get(kind, [])
+        result[kind] = [str(v) for v in values if isinstance(v, str)] if isinstance(values, list) else []
+    return result
+
+
+def _safe_failure(failure: object) -> dict[str, Any] | None:
+    if not isinstance(failure, dict):
+        return None
+    result: dict[str, Any] = {
+        "assertion": bool(failure.get("assertion")),
+        "redacted": True,
+    }
+    if isinstance(failure.get("kind"), str):
+        result["kind"] = failure["kind"]
+    if isinstance(failure.get("type"), str):
+        result["type"] = failure["type"]
+    if isinstance(failure.get("subtest"), str):
+        result["subtest"] = failure["subtest"]
+    return result
+
+
+def _safe_witness(witness: object) -> dict[str, Any] | None:
+    if not isinstance(witness, dict):
+        return None
+    result: dict[str, Any] = {}
+    for key in ("test", "subject", "status", "kind", "control_status", "mutant_status",
+                "branch", "graph", "edge", "relation", "source", "target", "mutant"):
+        if isinstance(witness.get(key), str):
+            result[key] = witness[key]
+    for key in ("tests", "subjects"):
+        values = witness.get(key)
+        if isinstance(values, list):
+            result[key] = [str(v) for v in values if isinstance(v, str)]
+    span = _safe_span(witness.get("span"))
+    if span is not None:
+        result["span"] = span
+    failure = _safe_failure(witness.get("failure"))
+    if failure is not None:
+        result["failure"] = failure
+    return result or None
+
+
+def _safe_declared(item: object) -> dict[str, Any] | None:
+    if not isinstance(item, dict):
+        return None
+    result: dict[str, Any] = {}
+    for key in ("edge", "relation", "source", "target", "status", "subject", "test", "reason"):
+        value = item.get(key)
+        if isinstance(value, str):
+            result[key] = _public_category(value) if key == "reason" else value
+    for key in ("tests", "subjects"):
+        values = item.get(key)
+        if isinstance(values, list):
+            result[key] = [str(v) for v in values if isinstance(v, str)]
+    witness = _safe_witness(item.get("witness"))
+    if witness is not None:
+        result["witness"] = witness
+    return result
+
+
+def _safe_validation(validation: object) -> dict[str, Any] | None:
+    if not isinstance(validation, dict):
+        return None
+    return {
+        "valid": bool(validation.get("valid")),
+        "stale": bool(validation.get("stale")),
+        "stale_revision": bool(validation.get("stale_revision")),
+        "stale_file_count": len(validation.get("stale_files", []))
+        if isinstance(validation.get("stale_files"), list) else 0,
+        "error_count": len(validation.get("errors", []))
+        if isinstance(validation.get("errors"), list) else 0,
+        "reasons": [_public_category(r) for r in validation.get("reasons", [])]
+        if isinstance(validation.get("reasons"), list) else [],
+    }
+
+
+def _safe_discovery(discovery: object) -> dict[str, Any] | None:
+    if not isinstance(discovery, dict):
+        return None
+    discovered = discovery.get("discovered")
+    selected = discovery.get("selected")
+    omitted = discovery.get("omitted")
+    return {
+        "complete": bool(discovery.get("complete")),
+        "discovered_count": len(discovered) if isinstance(discovered, list) else 0,
+        "selected_count": len(selected) if isinstance(selected, list) else 0,
+        "omitted_count": len(omitted) if isinstance(omitted, list) else 0,
+        "error_present": bool(discovery.get("error")),
+    }
+
+
+def _safe_run(run: object) -> dict[str, Any] | None:
+    if not isinstance(run, dict):
+        return None
+    result: dict[str, Any] = {}
+    for key in ("id", "scope"):
+        if isinstance(run.get(key), str):
+            result[key] = run[key]
+    result["complete"] = bool(run.get("complete"))
+    for key in ("tests", "selected", "started", "completed"):
+        values = run.get(key)
+        if isinstance(values, list):
+            result[key] = [str(v) for v in values if isinstance(v, str)]
+    result["fixture_error_count"] = len(run.get("fixture_errors", []))         if isinstance(run.get("fixture_errors"), list) else 0
+    result["unmeasured_count"] = len(run.get("unmeasured", []))         if isinstance(run.get("unmeasured"), list) else 0
+    result["test_digest_count"] = len(run.get("test_digests", {}))         if isinstance(run.get("test_digests"), dict) else 0
+    totals = run.get("totals")
+    if isinstance(totals, dict):
+        result["totals"] = {
+            key: totals.get(key) if type(totals.get(key)) is int else 0
+            for key in ("selected", "started", "completed", "tests_run")
+        }
+        outcomes = totals.get("outcomes")
+        result["totals"]["outcomes"] = {
+            str(k): v for k, v in outcomes.items() if isinstance(v, int)
+        } if isinstance(outcomes, dict) else {}
+    discovery = _safe_discovery(run.get("discovery"))
+    if discovery is not None:
+        result["discovery"] = discovery
+    subprocesses = run.get("subprocesses")
+    if isinstance(subprocesses, dict):
+        result["subprocesses"] = {
+            "supported": bool(subprocesses.get("supported")),
+            "measured": bool(subprocesses.get("measured")),
+        }
+    return result
+
+
+def _safe_provenance(data: Mapping[str, Any]) -> dict[str, Any]:
+    provenance = _as_dict(data.get("provenance"))
+    source = _as_dict(provenance.get("source"))
+    tool = _as_dict(provenance.get("tool"))
+    environment = _as_dict(provenance.get("environment"))
+    files = _as_dict(source.get("files"))
+    configuration = _as_dict(tool.get("configuration"))
+    return {
+        "source": {
+            "revision": str(source.get("revision", "")),
+            "digest": str(source.get("digest", "")),
+            "files": {
+                str(path): str(digest) for path, digest in sorted(files.items())
+                if isinstance(path, str) and isinstance(digest, str)
+            },
+        },
+        "tool": {
+            "name": str(tool.get("name", "")),
+            "version": str(tool.get("version", "")),
+            "adapter": str(tool.get("adapter", "")),
+            "adapter_version": str(tool.get("adapter_version", "")),
+            "branch_semantics": str(tool.get("branch_semantics", "")),
+            "configuration": {
+                "backend": str(configuration.get("backend", "")),
+                "coverage_py_available": bool(configuration.get("coverage_py_available")),
+            },
+        },
+        "environment": {
+            "python": str(environment.get("python", "")),
+            "implementation": str(environment.get("implementation", "")),
+            "platform": str(environment.get("platform", "")),
+        },
+        "run": _safe_run(provenance.get("run")) or {},
+    }
+
+
+def _safe_counts(counts: object) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    if not isinstance(counts, dict):
+        return result
+    for kind in ("functions", "statements", "branches"):
+        entry = counts.get(kind)
+        if not isinstance(entry, dict):
+            continue
+        result[kind] = {
+            key: entry.get(key) if type(entry.get(key)) in (int, float) else None
+            for key in ("total", "covered", "covered_by_tests", "uncovered", "ratio")
+        }
+    return result
+
+
+def _safe_reconciliation(reconciliation: object) -> dict[str, Any] | None:
+    if not isinstance(reconciliation, dict):
+        return None
+    result: dict[str, Any] = {
+        "status": str(reconciliation.get("status", "")),
+        "reasons": [_public_category(r) for r in reconciliation.get("reasons", [])]
+        if isinstance(reconciliation.get("reasons"), list) else [],
+        "validation": _safe_validation(reconciliation.get("validation")),
+        "declared": [d for d in (_safe_declared(i) for i in reconciliation.get("declared", [])) if d],
+        "declared_without_exercise": [
+            d for d in (_safe_declared(i) for i in reconciliation.get("declared_without_exercise", [])) if d
+        ],
+        "undeclared_execution": [
+            d for d in (_safe_declared(i) for i in reconciliation.get("undeclared_execution", [])) if d
+        ],
+        "uncovered_subjects": [
+            d for d in (_safe_declared(i) for i in reconciliation.get("uncovered_subjects", [])) if d
+        ],
+        "unknown_subjects": [
+            d for d in (_safe_declared(i) for i in reconciliation.get("unknown_subjects", [])) if d
+        ],
+        "accepted_links_created": [],
+    }
+    observations = reconciliation.get("observations")
+    if isinstance(observations, dict):
+        result["observations"] = {}
+        for relation in ("executes", "exercises"):
+            items = observations.get(relation)
+            if isinstance(items, list):
+                result["observations"][relation] = [
+                    {key: str(item[key]) for key in ("source", "relation", "target", "standing")
+                     if isinstance(item, dict) and isinstance(item.get(key), str)}
+                    for item in items if isinstance(item, dict)
+                ]
+    witnesses = reconciliation.get("witnesses")
+    if isinstance(witnesses, dict):
+        result["witnesses"] = {}
+        for subject, witness in witnesses.items():
+            if isinstance(subject, str) and isinstance(witness, dict):
+                safe: dict[str, Any] = {
+                    "kind": str(witness.get("kind", "")),
+                    "tests": [str(t) for t in witness.get("tests", [])]
+                    if isinstance(witness.get("tests"), list) else [],
+                }
+                span = _safe_span(witness.get("span"))
+                if span is not None:
+                    safe["span"] = span
+                result["witnesses"][subject] = safe
+    return result
+
+
+def _safe_finding(item: object) -> dict[str, Any] | None:
+    if not isinstance(item, dict):
+        return None
+    result: dict[str, Any] = {}
+    for key in ("subject", "kind", "baseline_path", "candidate_path", "receipt"):
+        if isinstance(item.get(key), str):
+            result[key] = item[key]
+    if "reason" in item:
+        result["reason"] = _public_category(item.get("reason"))
+    if "files" in item and isinstance(item.get("files"), list):
+        result["stale_file_count"] = len(item["files"])
+    if "revision" in item:
+        result["stale_revision"] = bool(item.get("revision"))
+    span = _safe_span(item.get("span"))
+    if span is not None:
+        result["span"] = span
+    return result
+
+
+def _safe_incremental(incremental: object) -> dict[str, Any] | None:
+    if not isinstance(incremental, dict):
+        return None
+    result: dict[str, Any] = {"status": str(incremental.get("status", ""))}
+    for key in ("newly_uncovered_branches", "new_branches_uncovered", "lost_coverage",
+                "gained_coverage", "pre_existing_gaps", "changed_code_gaps", "moved",
+                "excluded", "unknowns"):
+        values = incremental.get(key)
+        if isinstance(values, list):
+            result[key] = [f for f in (_safe_finding(i) for i in values) if f]
+    for key in ("changed_files",):
+        values = incremental.get(key)
+        if isinstance(values, list):
+            result[key] = [str(v) for v in values if isinstance(v, str)]
+    for key in ("coverage", "trend"):
+        values = incremental.get(key)
+        if isinstance(values, dict):
+            if key == "coverage":
+                result[key] = {
+                    "baseline": _safe_counts(values.get("baseline")),
+                    "candidate": _safe_counts(values.get("candidate")),
+                }
+            else:
+                result[key] = {
+                    str(kind): {
+                        field: entry.get(field) if type(entry.get(field)) in (int, float) else None
+                        for field in ("baseline_ratio", "candidate_ratio", "delta", "covered_delta")
+                    }
+                    for kind, entry in values.items() if isinstance(entry, dict)
+                }
+    for key in ("baseline", "candidate"):
+        entry = incremental.get(key)
+        if isinstance(entry, dict):
+            source = _as_dict(entry.get("source"))
+            result[key] = {
+                "source": {
+                    "revision": str(source.get("revision", "")),
+                    "digest": str(source.get("digest", "")),
+                },
+                "run": _safe_run(entry.get("run")) or {},
+                "coverage": _safe_counts(entry.get("coverage")),
+                "validation": _safe_validation(entry.get("validation")),
+            }
+    admission = incremental.get("admission")
+    if isinstance(admission, dict):
+        result["admission"] = {
+            "mode": str(admission.get("mode", "")),
+            "passed": bool(admission.get("passed")),
+            "policy_version": admission.get("policy_version")
+            if type(admission.get("policy_version")) is int else None,
+            "violations": [
+                {
+                    "finding": str(item.get("finding", "")),
+                    "rule": str(item.get("rule", "")),
+                    "reason": _public_category(item.get("reason")),
+                    "item": _safe_finding(item.get("item")),
+                }
+                for item in admission.get("violations", [])
+                if isinstance(item, dict)
+            ] if isinstance(admission.get("violations"), list) else [],
+            "waived": [
+                {
+                    "finding": str(item.get("finding", "")),
+                    "rule": str(item.get("rule", "")),
+                    "reason": _public_category(item.get("reason")),
+                    "item": _safe_finding(item.get("item")),
+                }
+                for item in admission.get("waived", [])
+                if isinstance(item, dict)
+            ] if isinstance(admission.get("waived"), list) else [],
+        }
+    return result
+
+
+def _safe_mutation(mutation: object) -> dict[str, Any] | None:
+    if not isinstance(mutation, dict):
+        return None
+    result: dict[str, Any] = {}
+    faults = mutation.get("required_faults")
+    if isinstance(faults, list):
+        result["required_faults"] = [
+            {
+                "family": str(item.get("family", "")),
+                "subject": str(item.get("subject", "")),
+                "path": str(item.get("path", "")) if isinstance(item.get("path"), str) else None,
+                "operators": [str(x) for x in item.get("operators", [])]
+                if isinstance(item.get("operators"), list) else [],
+                "required": bool(item.get("required", True)),
+                "reason": _public_category(item.get("reason")),
+            }
+            for item in faults if isinstance(item, dict)
+        ]
+    mutants = mutation.get("mutants")
+    if isinstance(mutants, list):
+        result["mutants"] = [
+            {
+                "id": str(item.get("id", "")),
+                "subject": str(item.get("subject", "")),
+                "family": str(item.get("family", "")),
+                "path": str(item.get("path", "")) if isinstance(item.get("path"), str) else None,
+            }
+            for item in mutants if isinstance(item, dict)
+        ]
+    classifications = mutation.get("classifications")
+    if isinstance(classifications, list):
+        safe_classifications = []
+        for item in classifications:
+            if not isinstance(item, dict):
+                continue
+            safe_classifications.append({
+                "id": str(item.get("id", "")),
+                "subject": str(item.get("subject", "")),
+                "family": str(item.get("family", "")),
+                "outcome": str(item.get("outcome", "")),
+                "apparent_outcome": str(item.get("apparent_outcome", ""))
+                if item.get("apparent_outcome") is not None else None,
+                "runnable": bool(item.get("runnable", True)),
+                "confirmed": bool(item.get("confirmed")),
+                "confirmation_pending": bool(item.get("confirmation_pending")),
+                "unverified": bool(item.get("unverified")),
+                "obligation": str(item.get("obligation", "")) if item.get("obligation") else None,
+                "reason": _public_category(item.get("reason")),
+                "witness": _safe_witness(item.get("witness")),
+            })
+        result["classifications"] = safe_classifications
+    summary = mutation.get("summary")
+    if isinstance(summary, dict):
+        counts = summary.get("counts")
+        result["summary"] = {
+            "counts": {str(k): v for k, v in counts.items() if isinstance(v, int)}
+            if isinstance(counts, dict) else {},
+            "dynamic_score": summary.get("dynamic_score")
+            if type(summary.get("dynamic_score")) in (int, float) else None,
+            "denominator": summary.get("denominator")
+            if type(summary.get("denominator")) is int else 0,
+            "confirmed_survivors": summary.get("confirmed_survivors")
+            if type(summary.get("confirmed_survivors")) is int else 0,
+            "uncovered_runnable_survivors": summary.get("uncovered_runnable_survivors")
+            if type(summary.get("uncovered_runnable_survivors")) is int else 0,
+            "pending_uncovered_obligations": summary.get("pending_uncovered_obligations")
+            if type(summary.get("pending_uncovered_obligations")) is int else 0,
+            "runnable_uncovered_obligations": summary.get("runnable_uncovered_obligations")
+            if type(summary.get("runnable_uncovered_obligations")) is int else 0,
+            "confirmation_pending": summary.get("confirmation_pending")
+            if type(summary.get("confirmation_pending")) is int else 0,
+            "unknown": summary.get("unknown") if type(summary.get("unknown")) is int else 0,
+            "invalid": summary.get("invalid") if type(summary.get("invalid")) is int else 0,
+            "unverified": summary.get("unverified") if type(summary.get("unverified")) is int else 0,
+        }
+    relations = mutation.get("relations")
+    if isinstance(relations, list):
+        safe_relations = []
+        for item in relations:
+            if not isinstance(item, dict):
+                continue
+            safe_relations.append({
+                "source": str(item.get("source", "")),
+                "relation": str(item.get("relation", "")),
+                "target": str(item.get("target", "")),
+                "standing": str(item.get("standing", "")),
+                "witness": _safe_witness(item.get("witness")),
+            })
+        result["relations"] = safe_relations
+    result["full_replay"] = bool(mutation.get("full_replay"))
+    prioritization = mutation.get("prioritization")
+    if isinstance(prioritization, list):
+        safe_prioritization = []
+        for item in prioritization:
+            if not isinstance(item, dict):
+                continue
+            safe_prioritization.append({
+                "mutant": item.get("mutant") if isinstance(item.get("mutant"), str) else None,
+                "subject": item.get("subject") if isinstance(item.get("subject"), str) else None,
+                "family": item.get("family") if isinstance(item.get("family"), str) else None,
+                "relevant_subjects": [str(x) for x in item.get("relevant_subjects", [])]
+                if isinstance(item.get("relevant_subjects"), list) else [],
+                "tests": [str(x) for x in item.get("tests", [])]
+                if isinstance(item.get("tests"), list) else [],
+                "widen": bool(item.get("widen")),
+                "widen_reasons": [_public_category(x) for x in item.get("widen_reasons", [])]
+                if isinstance(item.get("widen_reasons"), list) else [],
+                "uncovered": bool(item.get("uncovered")),
+                "full_suite": [str(x) for x in item.get("full_suite", [])]
+                if isinstance(item.get("full_suite"), list) else [],
+                "observed_tests": [str(x) for x in item.get("observed_tests", [])]
+                if isinstance(item.get("observed_tests"), list) else [],
+                "discovered_tests": [str(x) for x in item.get("discovered_tests", [])]
+                if isinstance(item.get("discovered_tests"), list) else [],
+                "omitted_tests": [str(x) for x in item.get("omitted_tests", [])]
+                if isinstance(item.get("omitted_tests"), list) else [],
+                "new_tests": [str(x) for x in item.get("new_tests", [])]
+                if isinstance(item.get("new_tests"), list) else [],
+                "discovery_available": bool(item.get("discovery_available")),
+                "fresh_discovery_required": bool(item.get("fresh_discovery_required")),
+                "confirmation_pending": bool(item.get("confirmation_pending")),
+                "discovery_error_present": bool(item.get("discovery_error")),
+            })
+        result["prioritization"] = safe_prioritization
+    if isinstance(mutation.get("unmapped_subjects"), list):
+        result["unmapped_subjects"] = [str(x) for x in mutation["unmapped_subjects"]]
+    if "plan_complete" in mutation:
+        result["plan_complete"] = bool(mutation.get("plan_complete"))
+    return result
+
+
+def public_report(data: Mapping[str, Any]) -> dict[str, Any]:
+    """Return an explicit allowlisted public view preserving safe evidence and uncertainty."""
     unknowns = data.get("unknowns", [])
+    categories: set[str] = set()
     if isinstance(unknowns, list):
         for item in unknowns:
             categories.add(_public_category(item))
     reconciliation = data.get("reconciliation")
-    if isinstance(reconciliation, Mapping):
+    if isinstance(reconciliation, dict):
         for reason in reconciliation.get("reasons", []) or []:
             categories.add(_public_category(reason))
         for item in reconciliation.get("unknown_subjects", []) or []:
-            if isinstance(item, Mapping):
+            if isinstance(item, dict):
                 categories.add(_public_category(item.get("reason")))
     incremental = data.get("incremental")
-    if isinstance(incremental, Mapping):
+    if isinstance(incremental, dict):
         for item in incremental.get("unknowns", []) or []:
             categories.add(_public_category(item))
     mutation = data.get("mutation")
-    if isinstance(mutation, Mapping):
+    if isinstance(mutation, dict):
         for item in mutation.get("classifications", []) or []:
-            if isinstance(item, Mapping) and item.get("outcome") in ("unknown", "ungenerated"):
+            if isinstance(item, dict) and item.get("outcome") in ("unknown", "ungenerated", "pending", "unverified"):
                 categories.add(_public_category(item.get("reason")))
-    return sorted(categories)
-
-
-def _redact_public(value: Any, key: str | None = None) -> Any:
-    if isinstance(value, dict):
-        out: dict[str, Any] = {}
-        for k, v in value.items():
-            if k in ("old", "new"):
+    declared = data.get("declared", [])
+    observed = _as_dict(data.get("observed"))
+    tests = _as_dict(observed.get("tests"))
+    safe_tests: dict[str, Any] = {}
+    for test_id, observation in sorted(tests.items()):
+        if not isinstance(test_id, str) or not isinstance(observation, dict):
+            continue
+        entry = _safe_observation(observation)
+        entry["status"] = str(observation.get("status", ""))
+        failure = _safe_failure(observation.get("failure"))
+        if failure is not None:
+            entry["failure"] = failure
+        location = observation.get("location")
+        if isinstance(location, dict):
+            safe_location: dict[str, Any] = {}
+            if isinstance(location.get("name"), str):
+                safe_location["name"] = location["name"]
+            if type(location.get("line")) is int:
+                safe_location["line"] = location["line"]
+            if safe_location:
+                entry["location"] = safe_location
+        safe_tests[test_id] = entry
+    functions: dict[str, Any] = {}
+    observed_functions = _as_dict(observed.get("functions"))
+    if observed_functions:
+        for subject, entry in sorted(observed_functions.items()):
+            if isinstance(subject, str) and isinstance(entry, dict):
+                functions[subject] = {
+                    "covered": bool(entry.get("covered")),
+                    "tests": [str(t) for t in entry.get("tests", [])]
+                    if isinstance(entry.get("tests"), list) else [],
+                    "span": _safe_span(entry.get("span")),
+                }
+    branches: dict[str, Any] = {}
+    observed_branches = _as_dict(observed.get("branches"))
+    if observed_branches:
+        for subject, entry in sorted(observed_branches.items()):
+            if isinstance(subject, str) and isinstance(entry, dict):
+                branches[subject] = {
+                    "branch": entry.get("branch") if isinstance(entry.get("branch"), str) else None,
+                    "covered": bool(entry.get("covered")),
+                    "tests": [str(t) for t in entry.get("tests", [])]
+                    if isinstance(entry.get("tests"), list) else [],
+                    "span": _safe_span(entry.get("span")),
+                }
+    shared: dict[str, Any] = {}
+    observed_shared = _as_dict(observed.get("shared"))
+    if observed_shared:
+        for phase in ("setup", "teardown", "other"):
+            shared[phase] = _safe_observation(observed_shared.get(phase, {}))
+    by_requirement: dict[str, Any] = {}
+    if isinstance(data.get("by_requirement"), dict):
+        for key, bucket in sorted(data["by_requirement"].items()):
+            if not isinstance(key, str) or not isinstance(bucket, dict):
                 continue
-            if k in _SENSITIVE_KEYS:
-                if k == "failure" and isinstance(v, dict):
-                    out["failure"] = {"assertion": bool(v.get("assertion")), "redacted": True}
-                elif k in ("diagnostics", "unavailable", "errors", "unmeasured") and isinstance(v, list):
-                    out[k + "_count"] = len(v)
-                else:
-                    out[k + "_redacted"] = True
-                continue
-            if k == "reason":
-                out[k] = _public_category(v)
-                continue
-            if k in ("unknowns", "reasons", "widen_reasons") and isinstance(v, list):
-                out[k] = [
-                    _public_category(item) if isinstance(item, str) else _redact_public(item, k)
-                    for item in v
-                ]
-                continue
-            if k == "source" and isinstance(v, dict) and "files" in v:
-                out[k] = _redact_public(v, k)
-                continue
-            out[k] = _redact_public(v, k)
-        return out
-    if isinstance(value, list):
-        return [_redact_public(item, key) for item in value]
-    return value
-
-
-def public_report(data: Mapping[str, Any]) -> dict[str, Any]:
-    """Return a public view preserving counts, drill-down and uncertainty but no private diagnostics."""
-    result = _redact_public(copy.deepcopy(dict(data)))
-    if not isinstance(result, dict):
-        result = {}
-    result["public"] = True
-    result["uncertainty"] = _public_uncertainty(data)
-    provenance = result.get("provenance")
-    if isinstance(provenance, dict):
-        environment = provenance.get("environment")
-        if isinstance(environment, dict):
-            environment.pop("executable", None)
-        tool = provenance.get("tool")
-        if isinstance(tool, dict):
-            configuration = tool.get("configuration")
-            if isinstance(configuration, dict):
-                for key in ("source", "test_dir"):
-                    configuration.pop(key, None)
-    # Keep public disclosure limits explicit without exposing raw private text.
-    result["redactions"] = {
-        "code_excerpts": True,
-        "diagnostics": True,
-        "failure_messages": True,
-        "source_configuration_paths": True,
+            by_requirement[key] = {
+                "declared": [d for d in (_safe_declared(i) for i in bucket.get("declared", [])) if d]
+                if isinstance(bucket.get("declared"), list) else [],
+                "observed_tests": [str(t) for t in bucket.get("observed_tests", [])]
+                if isinstance(bucket.get("observed_tests"), list) else [],
+                "subjects": [str(s) for s in bucket.get("subjects", [])]
+                if isinstance(bucket.get("subjects"), list) else [],
+            }
+    exclusions: list[dict[str, Any]] = []
+    if isinstance(data.get("exclusions"), list):
+        for item in data["exclusions"]:
+            if isinstance(item, dict):
+                exclusions.append({
+                    "pattern": str(item.get("pattern", "")),
+                    "reason": _public_category(item.get("reason")),
+                })
+            elif isinstance(item, str):
+                exclusions.append({"pattern": item})
+    result = {
+        "format": str(data.get("format", "")),
+        "version": data.get("version") if type(data.get("version")) is int else None,
+        "target": str(data.get("target", "")),
+        "subject": str(data.get("subject", "")),
+        "public": True,
+        "counts": _safe_counts(data.get("counts")),
+        "denominators": {
+            str(k): v for k, v in (data.get("denominators") or {}).items()
+            if isinstance(k, str) and type(v) is int
+        } if isinstance(data.get("denominators"), dict) else {},
+        "exclusions": exclusions,
+        "unknowns": sorted(categories),
+        "uncertainty": sorted(categories),
+        "provenance": _safe_provenance(data),
+        "validation": _safe_validation(data.get("validation")),
+        "declared": [d for d in (_safe_declared(i) for i in declared) if d] if isinstance(declared, list) else [],
+        "reconciliation": _safe_reconciliation(reconciliation),
+        "observed": {
+            "functions": functions,
+            "branches": branches,
+            "tests": safe_tests,
+            "shared": shared,
+            "unattributed": _safe_observation(observed.get("unattributed", {})),
+        },
+        "by_requirement": by_requirement,
+        "incremental": _safe_incremental(incremental),
+        "trends": None,
+        "mutation": _safe_mutation(mutation),
+        "redactions": {
+            "code_excerpts": True,
+            "diagnostics": True,
+            "failure_messages": True,
+            "source_configuration_paths": True,
+        },
     }
+    trends = data.get("trends")
+    if isinstance(trends, dict):
+        result["trends"] = {
+            str(kind): {
+                field: entry.get(field) if type(entry.get(field)) in (int, float) else None
+                for field in ("baseline_ratio", "candidate_ratio", "delta", "covered_delta")
+            }
+            for kind, entry in trends.items() if isinstance(entry, dict)
+        }
     return result
 
 
 def render_public_html(data: Mapping[str, Any]) -> str:
     """Render a small offline public report with consistent counts and drill-down."""
-    public = public_report(data)
+    public = data if data.get("public") is True else public_report(data)
     counts = public.get("counts", {})
+    public_provenance: dict[str, Any] = (
+        public["provenance"] if isinstance(public.get("provenance"), dict) else {}
+    )
+    public_run: dict[str, Any] = (
+        public_provenance["run"] if isinstance(public_provenance.get("run"), dict) else {}
+    )
     lines = [
         "<!doctype html>",
         '<html lang="en"><head><meta charset="utf-8">',
@@ -2200,7 +3200,8 @@ def render_public_html(data: Mapping[str, Any]) -> str:
         "table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem;text-align:left}"
         "code{font-family:monospace}</style></head><body>",
         f"<h1>Execution coverage · {escape(str(public.get('subject', '')))}</h1>",
-        f"<p>Target <code>{escape(str(public.get('target', '')))}</code> · format v{escape(str(public.get('version', '')))} · public redacted view</p>",
+        f"<p>Target <code>{escape(str(public.get('target', '')))}</code> · format v{escape(str(public.get('version', '')))} · "
+        f"scope <code>{escape(str(public_run.get('scope', '')))}</code> · public redacted view</p>",
         "<h2>Counts</h2><table><tr><th>Kind</th><th>Covered</th><th>Total</th><th>Ratio</th><th>Uncovered</th></tr>",
     ]
     if isinstance(counts, dict):
@@ -2276,14 +3277,26 @@ def render_public_html(data: Mapping[str, Any]) -> str:
         summary = mutation.get("summary", {})
         if isinstance(summary, dict):
             lines.append("<p>Dynamic score: " + escape(str(summary.get("dynamic_score"))) + "</p>")
-        lines.append("<table><tr><th>ID</th><th>Subject</th><th>Family</th><th>Outcome</th></tr>")
+        lines.append("<table><tr><th>ID</th><th>Subject</th><th>Family</th><th>Outcome</th><th>Confirmed</th><th>Confirmation pending</th><th>Witness</th></tr>")
         for item in mutation.get("classifications", []):
             if isinstance(item, dict):
+                witness: dict[str, Any] = (
+                    item["witness"] if isinstance(item.get("witness"), dict) else {}
+                )
+                witness_text = str(witness.get("test", ""))
+                failure = witness.get("failure") if isinstance(witness.get("failure"), dict) else None
+                if failure:
+                    if isinstance(failure.get("subtest"), str):
+                        witness_text += " / " + failure["subtest"]
+                    witness_text += f" / assertion={bool(failure.get('assertion'))}"
                 lines.append(
                     f"<tr><td><code>{escape(str(item.get('id')))}</code></td>"
                     f"<td><code>{escape(str(item.get('subject')))}</code></td>"
                     f"<td>{escape(str(item.get('family')))}</td>"
-                    f"<td>{escape(str(item.get('outcome')))}</td></tr>"
+                    f"<td>{escape(str(item.get('outcome')))}</td>"
+                    f"<td>{escape(str(item.get('confirmed')))}</td>"
+                    f"<td>{escape(str(item.get('confirmation_pending')))}</td>"
+                    f"<td>{escape(witness_text)}</td></tr>"
                 )
         lines.append("</table>")
     lines.append("</body></html>")
