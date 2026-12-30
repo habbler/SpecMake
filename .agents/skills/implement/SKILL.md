@@ -29,3 +29,4 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Compare pinned snapshots and reviewed coverage policy with `specmake execution compare baseline.json candidate.json --policy coverage-policy.json`.
 - Derive fault families and prioritize tests with `specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json` before running campaigns.
 - Read integrated declared, observed and mutation views with `specmake execution report metadata/provenance/execution.json --text` and keep public redaction limits.
+- For admission of changed tracked inputs, establish the reviewed mutation policy, complete the ordinary evidence refresh, stage reviewed inputs and use `specmake mutation run` to evaluate required cases. Review missing obligations, survivors and policy transitions before staging the receipt.

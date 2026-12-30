@@ -1133,7 +1133,7 @@ class ReadinessTests(unittest.TestCase):
                                  "--ledger", str(five_ledger), "--json")
             self.assertEqual(four_five.returncode, 1)
             self.assertIn("AC-06", four_five.stdout)
-            # The real evaluator emits bound records and an external ledger for all seven claims.
+            # The real evaluator emits bound records and an external ledger for each enrolled claim.
             out = tmp_path / "evaluator-records.json"
             eval_ledger = tmp_path / "evaluator-ledger.json"
             proc = subprocess.run(
@@ -1143,8 +1143,11 @@ class ReadinessTests(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             produced = json.loads(out.read_text(encoding="utf-8"))["observations"]
-            self.assertEqual(len(produced), 7)
-            self.assertEqual(len(json.loads(eval_ledger.read_text(encoding="utf-8"))), 7)
+            expected_claims = {c["id"] for c in json.loads((ROOT / "metadata/claims.json").read_text())["claims"]}
+            self.assertIn("CLM-58-BOUNDARY", expected_claims)
+            self.assertEqual({o["claim_id"] for o in produced}, expected_claims)
+            self.assertEqual(len(produced), len(expected_claims))
+            self.assertEqual(len(json.loads(eval_ledger.read_text(encoding="utf-8"))), len(expected_claims))
             for record in produced:
                 self.assertTrue(record["case_sha256"])
                 self.assertTrue(record["source_sha256"])
@@ -1239,7 +1242,7 @@ class ReadinessTests(unittest.TestCase):
                 capture_output=True, text=True, check=False,
             )
             self.assertEqual(validated_clean.returncode, 0, validated_clean.stderr)
-            self.assertEqual(len(json.loads(clean_ledger.read_text(encoding="utf-8"))), 7)
+            self.assertEqual(len(json.loads(clean_ledger.read_text(encoding="utf-8"))), len(expected_claims))
             cli_path = cand / "implementations/python/specmake.py"
             cli_path.write_text(
                 cli_path.read_text(encoding="utf-8").replace(
@@ -1326,7 +1329,7 @@ class ReadinessTests(unittest.TestCase):
                 capture_output=True, text=True, check=False,
             )
             self.assertEqual(final_validate.returncode, 0, final_validate.stderr)
-            self.assertEqual(len(json.loads((split_work / "final-records.json").read_text(encoding="utf-8"))["observations"]), 7)
+            self.assertEqual(len(json.loads((split_work / "final-records.json").read_text(encoding="utf-8"))["observations"]), len(expected_claims))
 
             # F3: multi-producer safety when metadata/claims.json declares an alphabetically
             # earlier foreign producer and foreign claim.
@@ -1366,7 +1369,7 @@ class ReadinessTests(unittest.TestCase):
             )
             self.assertEqual(multi_validate.returncode, 0, multi_validate.stderr)
             multi_emitted = json.loads(multi_records.read_text(encoding="utf-8"))["observations"]
-            self.assertEqual(len(multi_emitted), 7)
+            self.assertEqual(len(multi_emitted), len(expected_claims))
             self.assertTrue(all(rec["producer"] == "readiness-runner" for rec in multi_emitted))
 
             # Local execution is for trusted inputs. Secrets must not reach
@@ -1385,6 +1388,10 @@ class ReadinessTests(unittest.TestCase):
             tmp_path = Path(tmp)
             base = tmp_path / "base"
             shutil.copytree(ROOT, base, ignore=shutil.ignore_patterns(".git", ".build", "__pycache__", "*.pyc"))
+            # This synthetic repository exercises the readiness handoff in
+            # isolation. Both revisions start without mutation enrollment.
+            config = base / "specmake.toml"
+            config.write_text(config.read_text().split("[mutation]")[0], encoding="utf-8")
             base_sha = _init_repo(base, "trusted base")
             cand = tmp_path / "candidate"
             subprocess.run(["git", "clone", "-q", str(base), str(cand)], check=True)
@@ -1428,6 +1435,26 @@ class ReadinessTests(unittest.TestCase):
             }
             env = {**base_env, "BASE": base_sha, "CANDIDATE": candidate_sha,
                    "RUNNER_TEMP": str(runner_temp), "GITHUB_OUTPUT": str(runner_temp / "outputs")}
+            # Reproduce PR #34. A stale event baseline must not override the
+            # parent of the actual merge. Push events use the previous tip.
+            merge_sha = _git(cand, "commit-tree", tree, "-p", base_sha, "-p", candidate_sha, "-m", "merge fixture")
+            for event, head, expected in (
+                ("pull_request", candidate_sha, base_sha),
+                ("pull_request", base_sha, None),
+                ("push", "", candidate_sha),
+            ):
+                output = runner_temp / "resolved-base"
+                output.write_text("")
+                resolved = _run_workflow_step("Resolve the tested baseline", cand, {
+                    **env, "GITHUB_EVENT_NAME": event, "GITHUB_SHA": merge_sha,
+                    "PR_HEAD": head, "BEFORE": candidate_sha, "GITHUB_OUTPUT": str(output),
+                })
+                if expected is None:
+                    self.assertNotEqual(resolved.returncode, 0)
+                    self.assertEqual(output.read_text(), "")
+                else:
+                    self.assertEqual(resolved.returncode, 0, resolved.stderr)
+                    self.assertEqual(output.read_text().strip(), "base=" + expected)
             selection = _run_workflow_step("Select reviewed producer", cand, env)
             self.assertEqual(selection.returncode, 0, selection.stderr)
             digest = Path(env["GITHUB_OUTPUT"]).read_text().strip().split("=")[1]

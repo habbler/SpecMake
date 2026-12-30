@@ -385,17 +385,38 @@ class _TrackingResult(unittest.TestResult):
         self.completed: set[str] = set()
         self.fixture_errors: list[dict[str, Any]] = []
 
-    @staticmethod
-    def _exception_detail(err: Any, kind: str) -> dict[str, Any]:
-        exc_type, exc_value = (err + (None, None))[:2] if isinstance(err, tuple) else (None, None)
+    def _exception_detail(self, err: Any, kind: str) -> dict[str, Any]:
+        import traceback as traceback_module
+        values = err if isinstance(err, tuple) else (None, None, None)
+        exc_type = values[0] if len(values) > 0 else None
+        exc_value = values[1] if len(values) > 1 else None
+        tb = values[2] if len(values) > 2 else None
         name = getattr(exc_type, "__name__", str(exc_type) if exc_type is not None else kind)
         message = str(exc_value) if exc_value is not None else ""
-        return {
+        detail: dict[str, Any] = {
             "kind": kind,
             "type": name,
             "message": message,
             "assertion": bool(isinstance(exc_type, type) and issubclass(exc_type, AssertionError)),
         }
+        if tb is not None:
+            try:
+                frames = traceback_module.extract_tb(tb)
+                if frames:
+                    last = frames[-1]
+                    filename = Path(last.filename).resolve()
+                    try:
+                        relative = filename.relative_to(self.root.resolve()).as_posix()
+                    except ValueError:
+                        relative = last.filename
+                    detail["location"] = {
+                        "path": relative,
+                        "line": last.lineno,
+                        "function": last.name,
+                    }
+            except Exception:
+                pass
+        return detail
 
     def _record_failure(self, test: unittest.TestCase, err: Any, kind: str) -> None:
         if self.current is None:
@@ -543,6 +564,12 @@ def _clear_project_modules(root: Path) -> None:
         except ValueError:
             pass
         sys.modules.pop(name, None)
+    for name, module in list(sys.modules.items()):
+        if getattr(module, "__file__", None) is None and (
+            name in ("tests", "implementations", "tools")
+            or name.startswith(("tests.", "implementations.", "tools."))
+        ):
+            sys.modules.pop(name, None)
 
 
 def discover(
@@ -784,6 +811,17 @@ def collect(
     before_modules = set(sys.modules)
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
+    for module_name in list(sys.modules):
+        module = sys.modules.get(module_name)
+        if (module_name in ("tests", "implementations", "tools")
+                or module_name.startswith(("tests.", "implementations.", "tools."))):
+            if getattr(module, "__file__", None) is None:
+                sys.modules.pop(module_name, None)
+    if (root / "implementations/python").is_dir():
+        for module_name in list(sys.modules):
+            if (module_name in ("implementations", "tools")
+                    or module_name.startswith(("implementations.", "tools."))):
+                sys.modules.pop(module_name, None)
     configured_discovery = _configured_discovery(root, config)
     used_test_dir = _resolved_test_dir(root, test_dir, config)
     used_pattern = pattern or configured_discovery["pattern"]
@@ -808,8 +846,8 @@ def collect(
     functions_by_bucket: dict[str, set[str]] = {}
     last_line: dict[int, int] = {}
     frames: dict[int, dict[str, Any]] = {}
-    source_real = {os.path.realpath(str(root / rel)): rel for rel in files}
-    adapter_file = os.path.realpath(__file__)
+    source_real = {str(root / rel): rel for rel in files}
+    adapter_file = str(Path(__file__).resolve())
 
     def bucket_for(frame: Any, phase: str) -> str:
         if phase in ("setup", "teardown"):
@@ -822,7 +860,7 @@ def collect(
         return "unattributed"
 
     def record_line(frame: Any, lineno: int) -> None:
-        rel = source_real.get(os.path.realpath(frame.f_code.co_filename))
+        rel = source_real.get(frame.f_code.co_filename)
         if rel is None:
             return
         info = frames.get(id(frame))
@@ -841,7 +879,7 @@ def collect(
 
     def tracer(frame: Any, event: str, arg: Any) -> Any:
         filename = frame.f_code.co_filename
-        if filename == adapter_file or os.path.realpath(filename) not in source_real:
+        if filename == adapter_file or filename not in source_real:
             return None
         if event == "call":
             name = frame.f_code.co_name
@@ -868,7 +906,7 @@ def collect(
             else:
                 phase = parent_phase if parent_phase in ("setup", "teardown") else "unattributed"
             active_phase[id(frame)] = phase
-            rel = source_real.get(os.path.realpath(filename))
+            rel = source_real.get(filename)
             function = None
             if rel is not None:
                 for candidate in indexes.get(rel, {}).get("line_functions", {}).get(frame.f_code.co_firstlineno, []):
@@ -887,7 +925,7 @@ def collect(
         if event == "return":
             info = frames.pop(id(frame), None)
             if info is not None:
-                rel = source_real.get(os.path.realpath(filename))
+                rel = source_real.get(filename)
                 if rel is not None:
                     phase = str(info.get("phase", "unattributed"))
                     bucket = bucket_for(frame, phase)
@@ -900,7 +938,7 @@ def collect(
         if event == "exception":
             info = frames.get(id(frame))
             if info is not None:
-                rel = source_real.get(os.path.realpath(filename))
+                rel = source_real.get(filename)
                 if rel is not None:
                     phase = str(info.get("phase", "unattributed"))
                     bucket = bucket_for(frame, phase)
@@ -972,7 +1010,7 @@ def collect(
                     if orig_trace is not None:
                         orig_trace(frame, event, arg)
                     if event == "exception" and current_test[0] is not None:
-                        rel = source_real.get(os.path.realpath(frame.f_code.co_filename))
+                        rel = source_real.get(frame.f_code.co_filename)
                         if rel is not None:
                             bucket = "test:" + current_test[0]
                             exceptions_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(frame.f_lineno)
@@ -1027,6 +1065,17 @@ def collect(
                     continue
                 sys.modules.pop(name, None)
         _clear_project_modules(root)
+        for module_name in list(sys.modules):
+            module = sys.modules.get(module_name)
+            if (module_name in ("tests", "implementations")
+                    or module_name.startswith(("tests.", "implementations."))):
+                if getattr(module, "__file__", None) is None:
+                    sys.modules.pop(module_name, None)
+        if (root / "implementations/python").is_dir():
+            for module_name in list(sys.modules):
+                if (module_name in ("implementations", "tools")
+                        or module_name.startswith(("implementations.", "tools."))):
+                    sys.modules.pop(module_name, None)
 
     # Assemble per-test observations from traced line/arc data.
     tests_observation: dict[str, Any] = {}

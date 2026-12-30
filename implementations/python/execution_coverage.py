@@ -40,6 +40,10 @@ MUTATION_OUTCOMES = (
     "killed",
     "survived",
     "uncovered",
+    "static",
+    "formal",
+    "propagation",
+    "preserved",
     "equivalent",
     "invalid",
     "unknown",
@@ -1410,12 +1414,43 @@ def prioritize_tests(
     path = mutant.get("path")
     span = mutant.get("span")
     relevant: set[str] = set()
-    reason = "direct subject observation"
-    if isinstance(target, str):
-        if target in subjects:
+    # Historical campaign subjects may identify a requirement or file instead
+    # of the runtime adapter's fully qualified function. Locate a unique actual
+    # replacement inside a measured function body before falling back to the
+    # entire file. Keep the semantic fault identity unchanged in the result.
+    runtime_target = target
+    old, new = mutant.get("old"), mutant.get("new")
+    if (isinstance(runtime_target, str) and runtime_target not in subjects
+            and root is not None and isinstance(path, str)
+            and isinstance(old, str) and old and isinstance(new, str) and new and old != new):
+        try:
+            raw = project.local(root, path).read_bytes()
+            original = old.encode("utf8")
+        except (OSError, ValueError, UnicodeError):
+            raw, original = b"", b""
+        if (original and raw.count(original) == 1
+                and receipt.get("source", {}).get("files", {}).get(path) == sha256(raw)):
+            offset = raw.index(original)
+            substitution_start = raw.count(b"\n", 0, offset) + 1
+            substitution_end = raw.count(b"\n", 0, offset + len(original.rstrip(b"\r\n"))) + 1
+            owners = []
+            for subject, info in subjects.items():
+                body, declaration = info.get("body"), info.get("span")
+                if (info.get("kind") == "function" and info.get("path") == path
+                        and isinstance(body, dict) and isinstance(body.get("start_line"), int)
+                        and isinstance(body.get("end_line"), int) and isinstance(declaration, dict)
+                        and isinstance(declaration.get("start_line"), int)
+                        and declaration["start_line"] < substitution_start
+                        and body["start_line"] <= substitution_start <= substitution_end <= body["end_line"]):
+                    owners.append((body["end_line"] - body["start_line"], subject))
+            owners.sort()
+            if owners and (len(owners) == 1 or owners[0][0] < owners[1][0]):
+                runtime_target = owners[0][1]
+    if isinstance(runtime_target, str):
+        if runtime_target in subjects:
             # A function includes its statements and branch outcomes.
-            if subjects[target].get("kind") == "function":
-                fspan = subjects[target].get("span", {})
+            if subjects[runtime_target].get("kind") == "function":
+                fspan = subjects[runtime_target].get("span", {})
                 for subject, info in subjects.items():
                     if info.get("kind") == "function":
                         continue
@@ -1429,7 +1464,7 @@ def prioritize_tests(
                             and isinstance(sstart, int)
                             and fstart <= sstart <= fend):
                         relevant.add(subject)
-            relevant.add(target)
+            relevant.add(runtime_target)
         elif isinstance(path, str):
             for subject, info in subjects.items():
                 sspan = info.get("span") or info.get("branch_span") or {}
@@ -1445,7 +1480,8 @@ def prioritize_tests(
                             relevant.add(subject)
                 else:
                     relevant.add(subject)
-    mapping = attribute(receipt)["subjects"]
+    attribution = attribute(receipt)
+    mapping = attribution["subjects"]
     selected: set[str] = set()
     for subject in relevant:
         selected.update(mapping.get(subject, []))
@@ -1521,6 +1557,13 @@ def prioritize_tests(
     if not relevant:
         widen = True
         widen_reasons.append("mutant subject is not mapped to an observed subject")
+    if runtime_target != target:
+        shared_functions = set(attribution["unattributed"]["functions"])
+        for observation in attribution["shared"].values():
+            shared_functions.update(observation["functions"])
+        if runtime_target in shared_functions:
+            widen = True
+            widen_reasons.append("located function has execution without per-test attribution")
     if not selected and relevant:
         # A runnable mutant whose subject was measured but never executed is a
         # survivor obligation, not a reason to silently drop it. Confirm with a
@@ -1989,6 +2032,13 @@ def classify_mutation(
                 "outcome": "invalid", "runnable": False, "confirmed": True,
                 "confirmation_pending": False, "unverified": False,
                 "witness": observation.get("witness"), "reason": observation.get("reason", "invalid mutant")}
+    if raw in ("static", "formal", "propagation", "preserved"):
+        return {"id": mutant.get("id"), "subject": mutant.get("subject"),
+                "outcome": raw, "runnable": False,
+                "confirmed": bool(observation.get("confirmed", True)),
+                "confirmation_pending": False, "unverified": False,
+                "witness": observation.get("witness"),
+                "reason": str(observation.get("reason") or f"independent {raw} observation")}
     if raw in ("unknown", "inconclusive", "error", "timeout"):
         return {"id": mutant.get("id"), "subject": mutant.get("subject"),
                 "outcome": "unknown", "runnable": True, "confirmed": False,
@@ -2150,17 +2200,33 @@ def mutation_report(
             return False
         if subject is not None and mutant.get("subject") != subject:
             return False
+        operator = obligation.get("operator")
+        if isinstance(operator, str) and mutant.get("operator") != operator:
+            return False
+        operators = obligation.get("operators")
+        if isinstance(operators, list) and operators and "operator" not in obligation:
+            if mutant.get("operator") is not None and mutant.get("operator") not in operators:
+                return False
+        for field in ("target", "kind"):
+            expected = obligation.get(field)
+            if isinstance(expected, str) and mutant.get(field) is not None and mutant.get(field) != expected:
+                return False
         return family is not None or subject is not None
 
     for obligation in required_faults:
         family = obligation.get("family")
         subject = obligation.get("subject")
+        operator = obligation.get("operator")
         candidates = [m for m in mutants if matches(obligation, m)]
+        obligation_label = f"obligation:{family}:{subject}" + (f":{operator}" if isinstance(operator, str) else "")
         if not candidates:
             classifications.append({
-                "id": f"obligation:{family}:{subject}",
+                "id": obligation_label,
                 "subject": subject,
                 "family": family,
+                **({"operator": operator} if isinstance(operator, str) else {}),
+                **({"target": obligation.get("target")} if isinstance(obligation.get("target"), str) else {}),
+                **({"kind": obligation.get("kind")} if isinstance(obligation.get("kind"), str) else {}),
                 "outcome": "ungenerated",
                 "generated": False,
                 "missing_run": False,
@@ -2201,6 +2267,12 @@ def mutation_report(
                 classified["generated"] = True
                 classified["missing_run"] = False
             classified["family"] = family
+            if isinstance(operator, str):
+                classified["operator"] = operator
+            if isinstance(obligation.get("target"), str):
+                classified["target"] = obligation.get("target")
+            if isinstance(obligation.get("kind"), str):
+                classified["kind"] = obligation.get("kind")
             classifications.append(classified)
     return {
         "required_faults": list(required_faults),
@@ -2409,6 +2481,16 @@ def run_mutant(
         return result
     if not mutant_run.get("complete") or mutant_run.get("fixture_errors"):
         result.update(outcome="unknown", reason="mutant run incomplete or fixture error")
+        return result
+    syntax_errors = sorted(
+        test_id for test_id, observation in mutant_tests.items()
+        if isinstance(observation, dict)
+        and isinstance(observation.get("failure"), dict)
+        and observation["failure"].get("type") in ("SyntaxError", "IndentationError", "TabError")
+    )
+    if syntax_errors:
+        result.update(outcome="invalid", valid=False,
+                      reason=f"mutant introduced a syntax error: {syntax_errors[0]}")
         return result
     killed = sorted(
         test_id for test_id, observation in mutant_tests.items()
