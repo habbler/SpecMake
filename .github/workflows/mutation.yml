@@ -8,7 +8,7 @@ permissions:
 jobs:
   campaign:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,8 +17,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Collect complete runtime evidence for mutation prioritization
+        run: |
+          python3 implementations/python/specmake.py execution collect --backend trace \
+            --tests-dir tests/python \
+            --source 'implementations/python/**/*.py' \
+            --source 'tools/**/*.py' \
+            --output .build/execution.json
+          python3 implementations/python/specmake.py execution validate .build/execution.json
       - name: Evaluate all required mutation cases
-        run: python3 implementations/python/specmake.py mutation run --base HEAD --full
+        run: python3 implementations/python/specmake.py mutation run --base HEAD --full --execution-receipt .build/execution.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

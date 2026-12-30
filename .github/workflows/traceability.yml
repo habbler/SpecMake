@@ -8,7 +8,7 @@ permissions:
 jobs:
   staged-contracts:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,11 +28,19 @@ jobs:
           if git diff --cached --quiet "$BASE" -- implementations/python; then
             python3 implementations/python/specmake.py check
           fi
+      - name: Collect complete runtime evidence for mutation prioritization
+        run: |
+          python3 implementations/python/specmake.py execution collect --backend trace \
+            --tests-dir tests/python \
+            --source 'implementations/python/**/*.py' \
+            --source 'tools/**/*.py' \
+            --output .build/execution.json
+          python3 implementations/python/specmake.py execution validate .build/execution.json
       - name: Re-evaluate the required mutation campaign
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          python3 implementations/python/specmake.py mutation run --base "$BASE"
+          python3 implementations/python/specmake.py mutation run --base "$BASE" --execution-receipt .build/execution.json
           git add metadata/provenance/mutation.json
           python3 implementations/python/specmake.py hooks run --base "$BASE"
       - uses: actions/upload-artifact@v4

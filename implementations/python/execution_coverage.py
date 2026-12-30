@@ -2161,17 +2161,33 @@ def mutation_report(
             return False
         if subject is not None and mutant.get("subject") != subject:
             return False
+        operator = obligation.get("operator")
+        if isinstance(operator, str) and mutant.get("operator") != operator:
+            return False
+        operators = obligation.get("operators")
+        if isinstance(operators, list) and operators and "operator" not in obligation:
+            if mutant.get("operator") is not None and mutant.get("operator") not in operators:
+                return False
+        for field in ("target", "kind"):
+            expected = obligation.get(field)
+            if isinstance(expected, str) and mutant.get(field) is not None and mutant.get(field) != expected:
+                return False
         return family is not None or subject is not None
 
     for obligation in required_faults:
         family = obligation.get("family")
         subject = obligation.get("subject")
+        operator = obligation.get("operator")
         candidates = [m for m in mutants if matches(obligation, m)]
+        obligation_label = f"obligation:{family}:{subject}" + (f":{operator}" if isinstance(operator, str) else "")
         if not candidates:
             classifications.append({
-                "id": f"obligation:{family}:{subject}",
+                "id": obligation_label,
                 "subject": subject,
                 "family": family,
+                **({"operator": operator} if isinstance(operator, str) else {}),
+                **({"target": obligation.get("target")} if isinstance(obligation.get("target"), str) else {}),
+                **({"kind": obligation.get("kind")} if isinstance(obligation.get("kind"), str) else {}),
                 "outcome": "ungenerated",
                 "generated": False,
                 "missing_run": False,
@@ -2212,6 +2228,12 @@ def mutation_report(
                 classified["generated"] = True
                 classified["missing_run"] = False
             classified["family"] = family
+            if isinstance(operator, str):
+                classified["operator"] = operator
+            if isinstance(obligation.get("target"), str):
+                classified["target"] = obligation.get("target")
+            if isinstance(obligation.get("kind"), str):
+                classified["kind"] = obligation.get("kind")
             classifications.append(classified)
     return {
         "required_faults": list(required_faults),

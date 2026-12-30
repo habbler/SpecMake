@@ -61,23 +61,41 @@ def boundary_mutants(obligation):
     return mutants
 
 
+def _covers_obligation(mutant, obligation):
+    if obligation.get("family") is not None and mutant.get("family") != obligation.get("family"):
+        return False
+    if obligation.get("subject") is not None and mutant.get("subject") != obligation.get("subject"):
+        return False
+    operator = obligation.get("operator")
+    if isinstance(operator, str) and mutant.get("operator") != operator:
+        return False
+    operators = obligation.get("operators")
+    if not isinstance(operator, str) and isinstance(operators, list) and operators:
+        if mutant.get("operator") not in operators:
+            return False
+    for field in ("target", "kind"):
+        expected = obligation.get(field)
+        if isinstance(expected, str) and mutant.get(field) not in (None, expected):
+            return False
+    return True
+
+
 def emit(request):
     cases = request.get("cases", {})
     if not isinstance(cases, dict):
         raise ValueError("cases must be an object")
     mutants = [_case_fields(key, case) for key, case in cases.items()]
-    represented = {(item["family"], item["subject"]) for item in mutants}
     for obligation in request.get("obligations", []):
         if not isinstance(obligation, dict):
             continue
-        pair = (obligation.get("family"), obligation.get("subject"))
-        if pair in represented:
+        if any(_covers_obligation(mutant, obligation) for mutant in mutants):
             continue
         if obligation.get("generator") == "inclusive-boundary":
+            operator = obligation.get("operator")
+            if isinstance(operator, str) and operator != "inclusive-boundary":
+                continue
             generated = boundary_mutants(obligation)
             mutants.extend(generated)
-            if generated:
-                represented.add(pair)
     return {"version": 2, "mutants": mutants}
 
 
@@ -208,6 +226,22 @@ print(json.dumps({'tests':r.testsRun,'failures':[t.id() for t,_ in r.failures],'
     return {"outcome": "unknown", "actual": result}
 
 
+def contract_case(key):
+    cases = {
+        "FM1": ("specifications/formal/mutation.md", "protocol version 2", "static",
+                "formal contract version must be 2"),
+        "AC1": ("tests/abstract/mutation.md", "Require every case to match", "propagation",
+                "acceptance requires every case to match"),
+        "N9": ("documentation/mutation-testing.md", "specmake mutation run --base BASE", "propagation",
+               "documented mutation command drifted"),
+    }
+    path, phrase, outcome, witness = cases[key]
+    text = (TREE / path).read_text(encoding="utf8")
+    if phrase in text:
+        return {"outcome": "pass"}
+    return {"outcome": outcome, "witness": witness}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("emit", "check"))
@@ -229,6 +263,8 @@ def main():
             result = graph_case(key)
         elif key == "N7":
             result = test_quality()
+        elif key in ("FM1", "AC1", "N9"):
+            result = contract_case(key)
         else:
             raise ValueError(f"unknown framework case {key}")
     print(json.dumps(result, sort_keys=True))

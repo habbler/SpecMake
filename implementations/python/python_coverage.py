@@ -564,6 +564,12 @@ def _clear_project_modules(root: Path) -> None:
         except ValueError:
             pass
         sys.modules.pop(name, None)
+    for name, module in list(sys.modules.items()):
+        if getattr(module, "__file__", None) is None and (
+            name in ("tests", "implementations", "tools")
+            or name.startswith(("tests.", "implementations.", "tools."))
+        ):
+            sys.modules.pop(name, None)
 
 
 def discover(

@@ -53,7 +53,7 @@
       "UC-15"
     ],
     "exit_code": 0,
-    "inputs": "5a38aee18987b1bd531f3cf33a8747504574f32ac877e99c7deec9cb21e654bb",
+    "inputs": "6eab36a5e6cebb188eb9dd74ac881d867d53c452375fca8b7254cc81b63d576f",
     "result": "passed",
     "validator": {
       "command": [
@@ -155,7 +155,7 @@
       "runtime": "python>=3.10",
       "subject": "77229731e4c49b7ee497e41af9e450a9b66fd2b882b9ac5a0389c02189e4129e",
       "target": "python",
-      "validator": "2deef336b57b5f2238b8e72b50291f4dbb2deebb0e095c4a95e61b113d09db77",
+      "validator": "bd0c09e339ef02f34b62d5c715d58f197f41d3791aa1885d7ec2a404d6c8f17d",
       "vocabulary": "def1eb617ee4ef2c91a761a765cc9926072eefdfe93b08572f1e9e0650f66e7c"
     },
     "comparison": {
@@ -497,7 +497,7 @@
         }
       },
       "errors": [],
-      "inputs": "1c6c6ac85421dcaf337463b9d49a6a25bc2fe6f5c6a47ba7f2770de488537d05",
+      "inputs": "97f0b193a0d209132892f531e08e9721b4b42f1e378cd86dfe3c1220afda8084",
       "references": [],
       "result": "passed",
       "versions": {
@@ -507,7 +507,7 @@
       "witness": null
     },
     "exit_code": 0,
-    "inputs": "1c6c6ac85421dcaf337463b9d49a6a25bc2fe6f5c6a47ba7f2770de488537d05",
+    "inputs": "97f0b193a0d209132892f531e08e9721b4b42f1e378cd86dfe3c1220afda8084",
     "recorded_runtime": [
       "cpython-314",
       "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",

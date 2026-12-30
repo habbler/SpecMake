@@ -287,4 +287,4 @@ See the [0.14 graph guide](documentation/semantic-graph.md) for typed links, reg
 
 ## Project mutation evidence
 
-Register project-owned mutation and evaluation commands with a reviewed policy to enroll a project for changed tracked inputs; ordinary unenrolled consumers are preserved. See [mutation campaigns](documentation/mutation-testing.md) for the version 2 protocol, changed-subject families, fault-history migrations, staged execution, evidence and hook integration.
+Register project-owned mutation and evaluation commands with a reviewed policy to enroll a project for changed tracked inputs; ordinary unenrolled consumers are preserved. Use `specmake mutation run --base BASE --execution-receipt PATH` to prioritize tests from validated runtime evidence (`--full-tests` for a complete test-discovery reference replay), and supply independent pinned approval material outside the candidate tree for policy transitions. See [mutation campaigns](documentation/mutation-testing.md) for the version 2 protocol, changed-subject families and functions, fault-history migrations, staged execution, evidence and hook integration.

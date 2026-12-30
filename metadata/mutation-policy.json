@@ -1,5 +1,35 @@
 {
   "cases": {
+    "AC1": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": "acceptance requires every case to match"
+      },
+      "family": "mutation-contract",
+      "input": {
+        "clause": "AC-58"
+      },
+      "kind": "test",
+      "new": "Require no case to match",
+      "old": "Require every case to match",
+      "operator": "contract-review",
+      "path": "tests/abstract/mutation.md",
+      "property": "Acceptance requires every case to match",
+      "subject": "AC-58",
+      "target": "python"
+    },
     "E1": {
       "control": {
         "outcome": "pass"
@@ -259,6 +289,111 @@
         "test_mutation.Mutation.test_unmapped_subject_visible"
       ]
     },
+    "F10": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes",
+          "type": "KeyError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "static-outcome-removed",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes"
+      },
+      "kind": "implementation",
+      "new": "MUTATION_OUTCOMES = (\n    \"killed\",\n    \"survived\",\n    \"uncovered\",",
+      "old": "MUTATION_OUTCOMES = (\n    \"killed\",\n    \"survived\",\n    \"uncovered\",\n    \"static\",",
+      "operator": "static-outcome-removed",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "static-outcome-removed is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "implementations/python/execution_coverage.py",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes"
+      ]
+    },
+    "F11": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "obligation-subject-matching-loss",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      },
+      "kind": "implementation",
+      "new": "        if False:\n            return False",
+      "old": "        if subject is not None and mutant.get(\"subject\") != subject:\n            return False",
+      "operator": "obligation-subject-matching-loss",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "obligation-subject-matching-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.mutation_report",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      ]
+    },
+    "F12": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "stale-module-cache-retention",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      },
+      "kind": "implementation",
+      "new": "    for name, module in list(sys.modules.items()):\n        if False and getattr(module, \"__file__\", None) is None and (\n            name in (\"tests\", \"implementations\", \"tools\")\n            or name.startswith((\"tests.\", \"implementations.\", \"tools.\"))\n        ):\n            sys.modules.pop(name, None)",
+      "old": "    for name, module in list(sys.modules.items()):\n        if getattr(module, \"__file__\", None) is None and (\n            name in (\"tests\", \"implementations\", \"tools\")\n            or name.startswith((\"tests.\", \"implementations.\", \"tools.\"))\n        ):\n            sys.modules.pop(name, None)",
+      "operator": "stale-module-cache-retention",
+      "path": "implementations/python/python_coverage.py",
+      "property": "stale-module-cache-retention is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage._clear_project_modules",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      ]
+    },
     "F2": {
       "control": {
         "outcome": "pass"
@@ -288,7 +423,7 @@
       "source_patterns": [
         "implementations/python/change_gate.py"
       ],
-      "subject": "implementations/python/change_gate.py",
+      "subject": "change_gate.run",
       "target": "python",
       "tests": [
         "test_change_gate.ChangeGate.test_staged_only"
@@ -323,7 +458,7 @@
       "source_patterns": [
         "implementations/python/hook_activation.py"
       ],
-      "subject": "implementations/python/hook_activation.py",
+      "subject": "hook_activation.run",
       "target": "python",
       "tests": [
         "test_mutation.Mutation.test_enrolled_hook_blocks_missing_evidence"
@@ -350,15 +485,15 @@
         "test": "test_mutation.Mutation.test_cli_mutation_run"
       },
       "kind": "implementation",
-      "new": "            return 0",
-      "old": "            return mutation.run(root, args.base, args.full)",
+      "new": "        if False and args.command == \"mutation\":",
+      "old": "        if args.command == \"mutation\":",
       "operator": "mutation-cli-bypass",
       "path": "implementations/python/specmake.py",
       "property": "mutation-cli-bypass is detected by the intended assertion",
       "source_patterns": [
         "implementations/python/specmake.py"
       ],
-      "subject": "implementations/python/specmake.py",
+      "subject": "specmake.main",
       "target": "python",
       "tests": [
         "test_mutation.Mutation.test_cli_mutation_run"
@@ -393,7 +528,7 @@
       "source_patterns": [
         "implementations/python/execution_coverage.py"
       ],
-      "subject": "implementations/python/execution_coverage.py",
+      "subject": "execution_coverage.classify_mutation",
       "target": "python",
       "tests": [
         "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes"
@@ -428,7 +563,7 @@
       "source_patterns": [
         "implementations/python/python_coverage.py"
       ],
-      "subject": "implementations/python/python_coverage.py",
+      "subject": "python_coverage._TrackingResult._exception_detail",
       "target": "python",
       "tests": [
         "test_execution_coverage.ExecutionEvidence.test_failure_location"
@@ -468,6 +603,106 @@
       "tests": [
         "test_mutation.Mutation.test_plugin_rejects_unsupported_version"
       ]
+    },
+    "F8": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_mutation.Mutation.test_omission_and_unrelated_failure",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "syntax-error-kill-credit",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_mutation.Mutation.test_omission_and_unrelated_failure"
+      },
+      "kind": "implementation",
+      "new": "    if False:",
+      "old": "    if syntax_errors:",
+      "operator": "syntax-error-kill-credit",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "syntax-error-kill-credit is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.run_mutant",
+      "target": "python",
+      "tests": [
+        "test_mutation.Mutation.test_omission_and_unrelated_failure"
+      ]
+    },
+    "F9": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ExecutionEvidence.test_failure_location",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "coverage-source-map-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ExecutionEvidence.test_failure_location"
+      },
+      "kind": "implementation",
+      "new": "    source_real = {}",
+      "old": "    source_real = {str(root / rel): rel for rel in files}",
+      "operator": "coverage-source-map-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "coverage-source-map-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.collect",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ExecutionEvidence.test_failure_location"
+      ]
+    },
+    "FM1": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "static",
+        "witness": "formal contract version must be 2"
+      },
+      "family": "mutation-contract",
+      "input": {
+        "clause": "FM-47"
+      },
+      "kind": "formal specification",
+      "new": "protocol version 1",
+      "old": "protocol version 2",
+      "operator": "contract-review",
+      "path": "specifications/formal/mutation.md",
+      "property": "Formal contract binds version 2",
+      "subject": "FM-47",
+      "target": "python"
     },
     "G1": {
       "control": {
@@ -883,6 +1118,36 @@
       "subject": "FR-12",
       "target": "python"
     },
+    "N9": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": "documented mutation command drifted"
+      },
+      "family": "documentation",
+      "input": {
+        "document": "documentation/mutation-testing.md"
+      },
+      "kind": "documentation",
+      "new": "specmake mutation run --base WRONG",
+      "old": "specmake mutation run --base BASE",
+      "operator": "documented-command",
+      "path": "documentation/mutation-testing.md",
+      "property": "Documented mutation command keeps the pinned base argument",
+      "subject": "FR-57",
+      "target": "python"
+    },
     "P1": {
       "control": {
         "outcome": "pass"
@@ -1273,23 +1538,7 @@
       "target": "python"
     }
   },
-  "dispositions": {
-    "mutation-contract|AC-58": {
-      "authority": "SpecMake maintainer review",
-      "evidence": "AC-58 and FR-57 mutation campaign results for AC-58",
-      "reason": "AC-58 is a non-executable contract/acceptance/decision subject exercised by the FR-57 admission and non-code cases."
-    },
-    "mutation-contract|ADR-55": {
-      "authority": "SpecMake maintainer review",
-      "evidence": "AC-58 and FR-57 mutation campaign results for ADR-55",
-      "reason": "ADR-55 is a non-executable contract/acceptance/decision subject exercised by the FR-57 admission and non-code cases."
-    },
-    "mutation-contract|FM-47": {
-      "authority": "SpecMake maintainer review",
-      "evidence": "AC-58 and FR-57 mutation campaign results for FM-47",
-      "reason": "FM-47 is a non-executable contract/acceptance/decision subject exercised by the FR-57 admission and non-code cases."
-    }
-  },
+  "dispositions": {},
   "environment": {
     "informational": [
       "python_minor",
@@ -1301,136 +1550,7 @@
       "toolchain.cc"
     ]
   },
-  "exclusions": {
-    ".agents/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "CI and hook wiring are bound by the input digest and exercise the same admission predicate"
-    },
-    ".build/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "Disposable indexes and caches are not reviewed inputs, but their appearance before validation still changes the input snapshot and invalidates a receipt."
-    },
-    ".githooks/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "CI and hook wiring are bound by the input digest and exercise the same admission predicate"
-    },
-    ".github/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "CI and hook wiring are bound by the input digest and exercise the same admission predicate"
-    },
-    "AGENTS.md": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "CONTRIBUTING.md": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "ISSUES.md": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "README.md": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "USING.md": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "architecture/decisions/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "decision records describe reviewed policy context; executable effects are covered by requirement and admission cases"
-    },
-    "docs/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "generated reports, handbooks and provenance receipts are derived from reviewed inputs"
-    },
-    "documentation/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "generated reports, handbooks and provenance receipts are derived from reviewed inputs"
-    },
-    "examples/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "implementations/python/*.html": {
-      "authority": "SpecMake maintainer review",
-      "reason": "generated reports, handbooks and provenance receipts are derived from reviewed inputs"
-    },
-    "metadata/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "metadata records are bound by the input digest and validated by the staged gate; non-code mutation families cover behavioural requirements"
-    },
-    "ontology/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "pyproject.toml": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "requirements-*.txt": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "rules/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "specmake.toml": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "targets/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "metadata records are bound by the input digest and validated by the staged gate; non-code mutation families cover behavioural requirements"
-    },
-    "tests/__init__.py": {
-      "authority": "SpecMake maintainer review",
-      "reason": "test-suite edits are verified by the recorded full suite and the reviewed test-quality mutation replay"
-    },
-    "tests/counterexamples/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "test-suite edits are verified by the recorded full suite and the reviewed test-quality mutation replay"
-    },
-    "tests/fixtures/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "test-suite edits are verified by the recorded full suite and the reviewed test-quality mutation replay"
-    },
-    "tests/models/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "test-suite edits are verified by the recorded full suite and the reviewed test-quality mutation replay"
-    },
-    "tests/properties/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "test-suite edits are verified by the recorded full suite and the reviewed test-quality mutation replay"
-    },
-    "tests/python/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "test-suite edits are verified by the recorded full suite and the reviewed test-quality mutation replay"
-    },
-    "tests/typing/**": {
-      "authority": "SpecMake maintainer review",
-      "reason": "test-suite edits are verified by the recorded full suite and the reviewed test-quality mutation replay"
-    },
-    "tools/mutation_baseline.py": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "tools/property_checks.py": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "tools/record_checks.py": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    },
-    "tools/selfhost.py": {
-      "authority": "SpecMake maintainer review",
-      "reason": "project configuration and policy files are bound by input digests and trigger a full campaign on revision"
-    }
-  },
+  "exclusions": {},
   "families": [
     {
       "id": "implementation-fault",
@@ -1479,6 +1599,10 @@
       "operators": [
         "change-tolerance"
       ],
+      "paths": [
+        "examples/revalidation/metadata/semantic.json",
+        "metadata/development.json"
+      ],
       "reason": "Requirement tolerance propagation and preservation",
       "required": true,
       "subjects": [
@@ -1489,6 +1613,10 @@
       "id": "formal-boundary",
       "operators": [
         "exclusive-boundary"
+      ],
+      "paths": [
+        "examples/revalidation/rules.md",
+        "rules/**"
       ],
       "reason": "Formal inclusive boundary witness",
       "required": true,
@@ -1501,6 +1629,10 @@
       "operators": [
         "invalid-endpoint"
       ],
+      "paths": [
+        "ontology/**",
+        "metadata/semantic.json"
+      ],
       "reason": "Ontology endpoint diagnostic",
       "required": true,
       "subjects": [
@@ -1511,6 +1643,9 @@
       "id": "architecture-diagnostic",
       "operators": [
         "unknown-flow-endpoint"
+      ],
+      "paths": [
+        "architecture/**"
       ],
       "reason": "Architecture flow diagnostic",
       "required": true,
@@ -1523,6 +1658,10 @@
       "operators": [
         "remove-prerequisite"
       ],
+      "paths": [
+        "examples/relevance/metadata/dependencies/trace.json",
+        "metadata/dependencies/**"
+      ],
       "reason": "Trace prerequisite propagation",
       "required": true,
       "subjects": [
@@ -1533,6 +1672,11 @@
       "id": "relevance-cycle",
       "operators": [
         "requirement-cycle"
+      ],
+      "paths": [
+        "metadata/relevance.json",
+        "metadata/relevance-evidence.json",
+        "metadata/relevance-decisions.json"
       ],
       "reason": "Relevance cycle rejection",
       "required": true,
@@ -1545,6 +1689,16 @@
       "operators": [
         "remove-boundary-assertion"
       ],
+      "paths": [
+        "examples/relevance/tests/python/test_billing.py",
+        "tests/python/**",
+        "tests/models/**",
+        "tests/properties/**",
+        "tests/counterexamples/**",
+        "tests/typing/**",
+        "tests/fixtures/**",
+        "tests/__init__.py"
+      ],
       "reason": "Lost distinguishing assertion detection",
       "required": true,
       "subjects": [
@@ -1555,6 +1709,30 @@
       "id": "validator-configuration",
       "operators": [
         "validator-version"
+      ],
+      "paths": [
+        "examples/revalidation/specmake.toml",
+        "metadata/provenance/**",
+        "metadata/github.json",
+        "metadata/obligations/**",
+        "metadata/module-requirements.json",
+        "metadata/implementations.json",
+        "metadata/competency.json",
+        "metadata/context-compilation.json",
+        "metadata/mutation-policy.json",
+        "metadata/core.json",
+        "metadata/public-trace.json",
+        "specmake.toml",
+        ".github/**",
+        ".agents/**",
+        ".githooks/**",
+        "pyproject.toml",
+        "requirements-*.txt",
+        "targets/**",
+        "tools/record_checks.py",
+        "tools/selfhost.py",
+        "tools/property_checks.py",
+        "tools/mutation_baseline.py"
       ],
       "reason": "Validator configuration invalidation",
       "required": true,
@@ -1591,10 +1769,15 @@
       "id": "framework-implementation",
       "operators": [
         "changed-subject-check-bypass",
+        "coverage-source-map-loss",
         "failure-location-loss",
         "mutation-cli-bypass",
         "non-dynamic-classification-loss",
+        "obligation-subject-matching-loss",
         "staged-mutation-bypass",
+        "stale-module-cache-retention",
+        "static-outcome-removed",
+        "syntax-error-kill-credit",
         "unmapped-subject-enforcement",
         "unsupported-plugin-version-accepted"
       ],
@@ -1619,8 +1802,28 @@
       "required": true,
       "subjects": [
         "FM-47",
-        "AC-58",
-        "ADR-55"
+        "AC-58"
+      ]
+    },
+    {
+      "id": "documentation",
+      "operators": [
+        "documented-command"
+      ],
+      "paths": [
+        "docs/**",
+        "documentation/**",
+        "implementations/python/*.html",
+        "README.md",
+        "CONTRIBUTING.md",
+        "USING.md",
+        "AGENTS.md",
+        "ISSUES.md"
+      ],
+      "reason": "Documentation changes require the documented command witness",
+      "required": true,
+      "subjects": [
+        "FR-57"
       ]
     }
   ],

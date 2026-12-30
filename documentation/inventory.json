@@ -582,7 +582,7 @@
     "depends": [
       "FM-47"
     ],
-    "digest": "a95c0117de4b1079a60c043e3bddedbb677d9b201893c93fec0e3da7d0f0cd07",
+    "digest": "966d72ae775e9764ca1599999d4d31365733702c8699d80ff95d3621f7cd5031",
     "id": "AC-58",
     "path": "tests/abstract/mutation.md",
     "title": "Distinguish mutation adequacy and detection"
@@ -1355,7 +1355,7 @@
       "FM-47",
       "FR-57"
     ],
-    "digest": "f003c290f0a34710523c8fd3538e7e6cd541e545243e136cb529f1985806f942",
+    "digest": "293e5bde79b61bbaefec41a28539369f95bd88b389ee8c4a767a344152b4660e",
     "id": "ADR-55",
     "path": "architecture/decisions/mutation.md",
     "title": "Keep mutation definitions independent of evaluation and enforce enrolled obligations"
@@ -2169,7 +2169,7 @@
     "depends": [
       "FR-57"
     ],
-    "digest": "c54d2aad2168363c3bf8c31000dfb26f2a638a92627a67d72cd79def56f3b2af",
+    "digest": "6e85f53f734759f8ee85e966e6dc8a1d74d81267bd1d274850adee4f5ee7afe1",
     "id": "FM-47",
     "path": "specifications/formal/mutation.md",
     "title": "Evaluate independent mutation cases"
@@ -2974,7 +2974,7 @@
       "FR-63",
       "FR-64"
     ],
-    "digest": "fbe47f597f6a4507ee1760baea2b58d294716078c42219ead9cbae6582b40217",
+    "digest": "f5a4b82ea47d931ca29f07b5fa01f836cf004749c638594546b90dde48040bb6",
     "id": "FR-57",
     "path": "specifications/functional/mutation.md",
     "title": "Measure and require project mutation evidence"

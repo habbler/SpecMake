@@ -32,18 +32,17 @@ print(json.dumps({'outcome':'pass'} if actual else {'outcome':'killed','witness'
         "version": 2,
         "timeout": 10,
         "mutator": ["{python}", "{controller}/fixture-mutator.py"],
-        "reviewers": ["fixture reviewer"],
         "families": [{
             "id": "fixture-boundary",
-            "subjects": ["fixture-boundary"],
-            "paths": ["fixture-rule.txt", "fixture-examples.json", "specifications/**", "specmake-data/specifications/**"],
+            "subjects": ["FR-01"],
+            "paths": ["*"],
             "operators": ["exclusive-boundary"],
             "required": True,
             "reason": "Age boundary is inclusive",
         }],
         "cases": {
             "age-boundary": {
-                "subject": "fixture-boundary",
+                "subject": "FR-01",
                 "kind": "requirement",
                 "target": "python",
                 "family": "fixture-boundary",
@@ -58,20 +57,6 @@ print(json.dumps({'outcome':'pass'} if actual else {'outcome':'killed','witness'
                 "control": {"outcome": "pass"},
                 "expected": {"outcome": "killed", "witness": 18},
             }
-        },
-        "exclusions": {
-            "specmake.toml": {"reason": "Enrollment configuration is bound by input digests", "authority": "fixture reviewer"},
-            "fixture-mutator.py": {"reason": "Mutator is bound by plugin digest and input digests", "authority": "fixture reviewer"},
-            "fixture-check.py": {"reason": "Evaluator is bound by evaluator digest and input digests", "authority": "fixture reviewer"},
-            "fixture-mutation.json": {"reason": "Policy revision triggers full campaign and transition review", "authority": "fixture reviewer"},
-            "metadata/**": {"reason": "Metadata and evidence receipts are bound by input digests", "authority": "fixture reviewer"},
-            ".githooks/**": {"reason": "Hook wiring is bound by input digests", "authority": "fixture reviewer"},
-            ".github/**": {"reason": "CI wiring is bound by input digests", "authority": "fixture reviewer"},
-            ".build/**": {"reason": "Disposable caches are not project inputs", "authority": "fixture reviewer"},
-            "specifications/**": {"reason": "Fixture specifications are mapped to the boundary subject", "authority": "fixture reviewer"},
-            "specmake-data/specifications/**": {"reason": "Fixture specifications are mapped to the boundary subject", "authority": "fixture reviewer"},
-            "*.py": {"reason": "Consumer fixture Python files are bound by input digests and the boundary oracle", "authority": "fixture reviewer"},
-            "tests/**": {"reason": "Fixture tests are bound by suite evidence", "authority": "fixture reviewer"},
         },
     }
     (root / "fixture-mutation.json").write_text(json.dumps(policy))

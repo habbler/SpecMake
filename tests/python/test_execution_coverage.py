@@ -252,8 +252,10 @@ class ExecutionEvidence(Fixture, unittest.TestCase):
         test_file = self.root / "tests/test_fail.py"
         test_file.write_text(
             "import unittest\n"
+            "from src.age import adult\n"
             "class FailTests(unittest.TestCase):\n"
             "    def test_failure(self):\n"
+            "        adult(18)\n"
             "        value = 1\n"
             "        self.assertEqual(value, 1)\n"
             "        self.assertEqual(value, 2)\n",
@@ -261,10 +263,11 @@ class ExecutionEvidence(Fixture, unittest.TestCase):
         )
         receipt = python_coverage.collect(self.root, test_names=["test_fail.FailTests.test_failure"],
                                           source_patterns=["src/**/*.py"])
+        self.assertGreater(ec._coverage_counts(receipt)["statements"]["covered"], 0)
         failure = receipt["observations"]["tests"]["test_fail.FailTests.test_failure"]["failure"]
         self.assertIn("location", failure)
         self.assertEqual(failure["location"]["path"], "tests/test_fail.py")
-        self.assertEqual(failure["location"]["line"], 6)
+        self.assertEqual(failure["location"]["line"], 8)
 
     def test_self_fixture_and_no_execution_on_validation(self):
         # Demonstrate the adapter on SpecMake itself with one focused existing test.
@@ -819,6 +822,7 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertEqual(restricted["run"]["discovery"]["used"]["tests_dir"], "tests/partial")
         complete_ids = python_coverage.discover(self.root)["tests"]
         self.assertEqual(complete_ids, ["test_a.A.test_a", "test_b.B.test_b"])
+        self.assertEqual(python_coverage.discover(self.root)["tests"], complete_ids)
         graph = {"nodes": {"src.age.adult": {"kind": "Function"}, "FR-01": {"kind": "Requirement"}},
                  "edges": {"impl": {"id": "impl", "source": "src.age.adult", "target": "FR-01",
                                      "relation": "implements", "standing": "accepted"}}}
@@ -856,6 +860,12 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertTrue(stale["widen"])
         self.assertIn("stale execution evidence", stale["widen_reasons"])
         self.assertIn("test_c.C.test_c", stale["tests"])
+        # A cached namespace package from an earlier discovery must not hide tests.
+        namespace = type(sys)("tests.python")
+        namespace.__path__ = []
+        sys.modules["tests.python"] = namespace
+        python_coverage._clear_project_modules(self.root)
+        self.assertNotIn("tests.python", sys.modules)
 
     def test_discovery_unavailable_leaves_confirmation_pending(self):
         self._scope_project()

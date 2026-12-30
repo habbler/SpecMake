@@ -318,6 +318,10 @@ def main() -> int:
     mutation_cmd.add_argument("operation", choices=["run"])
     mutation_cmd.add_argument("--base", help="comparison commit (default HEAD)")
     mutation_cmd.add_argument("--full", action="store_true", help="run all required cases")
+    mutation_cmd.add_argument("--full-tests", action="store_true",
+                              help="replay complete test discovery for every Python mutation case")
+    mutation_cmd.add_argument("--execution-receipt",
+                              help="trusted runtime execution receipt for test prioritization")
     compare = commands.add_parser("compare", help="run a trusted comparison without updating receipts")
     compare.add_argument("validator")
     compare.add_argument("--replay", metavar="FIXTURE")
@@ -581,7 +585,9 @@ def main() -> int:
                 from . import mutation
             else:
                 import mutation
-            return mutation.run(root, args.base, args.full)
+            return mutation.run(root, args.base, args.full,
+                                execution_receipt=args.execution_receipt,
+                                full_tests=args.full_tests)
         if args.command == "hooks":
             project.config(root)
             if args.operation == "run":

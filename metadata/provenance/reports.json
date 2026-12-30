@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "45f3b89c76ab0172f95c723052c614fd85bdabb04e577d9871ba6f678807ae82",
+    "sha256": "01da8eed44de1d046a2eec1d5233ee1648dc69b1fa20a2d38ed0655356ba45ee",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -105,14 +105,14 @@
   },
   "github-pages": {
     "files": {
-      "docs/handbook/ac.html": "e6ad0af2ffe0868a28579a3dd0c6e77e4cbefcf13cb64be687c7b8f019e30573",
-      "docs/handbook/adr.html": "2a5e34fddd1fd998649883fddbba9b418bf947e62edcc8203bd47991c9f11322",
+      "docs/handbook/ac.html": "e0cd6143677720c3fc8c67019059d4bbb9e2cb7fb2bf7b5bd70c94dc9d0a394f",
+      "docs/handbook/adr.html": "f7fe1a49b6a970c3cf21da49d8f50a297ec91c53c1ee03ee1a4a4a5197b2a599",
       "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
       "docs/handbook/br.html": "ccbadd428d37a80158676507f770d52bbdeaecb4255fe6ea9fdbef8390fc6c20",
-      "docs/handbook/development.html": "11ff08c90d91834a3a1c14798a5e6593ec3d02d1859702892235bdd4ccca8d0f",
+      "docs/handbook/development.html": "e70de1a4d1830bcc2f0b70a692c0bc47a6923cade1ff07ca93a46dd5f35df0d3",
       "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
-      "docs/handbook/fm.html": "e3c815718342c06aa57c4b6283fc06f3e9460b1442a2188ef87e87434c5ea956",
-      "docs/handbook/fr.html": "20ae0c929aae6938c09970053fe01d5bc3a7e1194171344eafc77a4c579fb187",
+      "docs/handbook/fm.html": "8b015ac463f0a820c060d082e232483492bde7f2556522c62b4edfe410470c88",
+      "docs/handbook/fr.html": "249883edda023fc1f149ff61b6cf9998f4c16b6f825bc7e5991d7b3e0467b853",
       "docs/handbook/inv.html": "fef36b0d841da01733a8192ea1c2adc0acb64bace5fd67a87f783bc12fd4a983",
       "docs/handbook/nfr.html": "163ff5f92d7f290e978e331d49199d5865ad024b87646750c178d772631efd90",
       "docs/handbook/ont.html": "653cfe185d53b11bde3d94097ac973030a55f305d220cccf95c08ba912290c90",
@@ -133,14 +133,14 @@
     }
   },
   "inventory": {
-    "sha256": "e0b9c3ef382e3217a69d280417908dc78c004aedc64486de6de56e0cb67184df",
+    "sha256": "237aacbb04efa36a3979ab7853b296e6741fdfdf4f3043954dbf7c4b247df90c",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "959142f8c34d37bb8334fe6f32f3cd67a4bb67e9213641e69a5ff20d39df4a2a",
+    "sha256": "9e4b0244fd99bd131e1e8d287c0c0d01c15e35402812bd23fe16f21c2ec0d127",
     "target": {
       "format": "development",
       "output": "status.md"
