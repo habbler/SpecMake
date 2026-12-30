@@ -1,0 +1,392 @@
+{
+  "claims": [
+    {
+      "case": "AC-73",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "covered_acceptance": [
+            "AC-02",
+            "AC-03"
+          ],
+          "overall": "ready",
+          "uncovered_acceptance": []
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "no behavioural claim covers FR-02/AC-03 for target python",
+        "test": "test_readiness.ReadinessTests.test_uncovered_acceptance_blocks_and_controlled_claims_are_ready"
+      },
+      "id": "CLM-73-COVERAGE",
+      "observations": [
+        {
+          "case_id": "AC-73",
+          "case_path": "tests/abstract/evidence-guidance.md",
+          "check": "test_readiness.ReadinessTests.test_uncovered_acceptance_blocks_and_controlled_claims_are_ready",
+          "config": {
+            "claim": "CLM-73-COVERAGE",
+            "scenario": "CLM-73-COVERAGE"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-73-COVERAGE",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "readiness.decide",
+              "kind": "function",
+              "path": "implementations/python/readiness.py"
+            },
+            {
+              "id": "evidence_guidance.verify_control_observation",
+              "kind": "function",
+              "path": "implementations/python/evidence_guidance.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/readiness.py",
+          "subject_kind": "function",
+          "subject_selector": "readiness.inspect_readiness",
+          "test_paths": [
+            "tests/python/test_readiness.py"
+          ]
+        }
+      ],
+      "requirement": "FR-72",
+      "target": "python",
+      "title": "Cover uncovered acceptance cases"
+    },
+    {
+      "case": "AC-73",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "gap_kinds": [],
+          "overall": "ready"
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "faulty control passed instead of failing",
+        "test": "test_readiness.ReadinessTests.test_faulty_controls_payload_changes_and_trust_boundaries"
+      },
+      "id": "CLM-73-CONTROLS",
+      "observations": [
+        {
+          "case_id": "AC-73",
+          "case_path": "tests/abstract/evidence-guidance.md",
+          "check": "test_readiness.ReadinessTests.test_faulty_controls_payload_changes_and_trust_boundaries",
+          "config": {
+            "claim": "CLM-73-CONTROLS",
+            "scenario": "CLM-73-CONTROLS"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-73-CONTROLS",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "readiness._evaluate_claim_control",
+              "kind": "function",
+              "path": "implementations/python/readiness.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/evidence_guidance.py",
+          "subject_kind": "function",
+          "subject_selector": "evidence_guidance.verify_control_observation",
+          "test_paths": [
+            "tests/python/test_readiness.py"
+          ]
+        }
+      ],
+      "requirement": "FR-72",
+      "target": "python",
+      "title": "Reject faulty controls and untrusted boundaries"
+    },
+    {
+      "case": "AC-73",
+      "expected_outcome": {
+        "exit_code": 1,
+        "result": {
+          "gap_kinds": [
+            "verifier_self_authorization"
+          ],
+          "overall": "blocked"
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)",
+        "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      },
+      "id": "CLM-73-ADMISSION",
+      "observations": [
+        {
+          "case_id": "AC-73",
+          "case_path": "tests/abstract/evidence-guidance.md",
+          "check": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize",
+          "config": {
+            "claim": "CLM-73-ADMISSION",
+            "scenario": "CLM-73-ADMISSION"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-73-ADMISSION",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "readiness.admission_errors",
+              "kind": "function",
+              "path": "implementations/python/readiness.py"
+            },
+            {
+              "id": "readiness.decide",
+              "kind": "function",
+              "path": "implementations/python/readiness.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/change_gate.py",
+          "subject_kind": "function",
+          "subject_selector": "change_gate.run",
+          "test_paths": [
+            "tests/python/test_readiness.py"
+          ]
+        }
+      ],
+      "requirement": "FR-72",
+      "target": "python",
+      "title": "Share pure decision and protect verifier"
+    },
+    {
+      "case": "AC-73",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "claims_required": false,
+          "overall": "ready",
+          "required_scope": []
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "no behavioural claim covers FR-02/AC-02 for target python",
+        "test": "test_readiness.ReadinessTests.test_legacy_framework_and_consumer_are_preserved"
+      },
+      "id": "CLM-73-LEGACY",
+      "observations": [
+        {
+          "case_id": "AC-73",
+          "case_path": "tests/abstract/evidence-guidance.md",
+          "check": "test_readiness.ReadinessTests.test_legacy_framework_and_consumer_are_preserved",
+          "config": {
+            "claim": "CLM-73-LEGACY",
+            "scenario": "CLM-73-LEGACY"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-73-LEGACY",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "readiness._claim_supporting_inputs_changed",
+              "kind": "function",
+              "path": "implementations/python/readiness.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/readiness.py",
+          "subject_kind": "function",
+          "subject_selector": "readiness.inspect_readiness",
+          "test_paths": [
+            "tests/python/test_readiness.py"
+          ]
+        }
+      ],
+      "requirement": "FR-72",
+      "target": "python",
+      "title": "Preserve legacy and consumer projects"
+    },
+    {
+      "case": "AC-74",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "affected_count": 39,
+          "count": 39,
+          "groups": 1,
+          "kind": "repeated_reason_addition"
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "no repeated_reason_addition group formed",
+        "test": "test_readiness.ReadinessTests.test_repeated_review_additions_and_shared_decision_counting"
+      },
+      "id": "CLM-74-ADDITIONS",
+      "observations": [
+        {
+          "case_id": "AC-74",
+          "case_path": "tests/abstract/evidence-guidance.md",
+          "check": "test_readiness.ReadinessTests.test_repeated_review_additions_and_shared_decision_counting",
+          "config": {
+            "claim": "CLM-74-ADDITIONS",
+            "scenario": "CLM-74-ADDITIONS"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-74-ADDITIONS",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "evidence_guidance._extract_added_passages",
+              "kind": "function",
+              "path": "implementations/python/evidence_guidance.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/evidence_guidance.py",
+          "subject_kind": "function",
+          "subject_selector": "evidence_guidance.inspect_renewals",
+          "test_paths": [
+            "tests/python/test_readiness.py"
+          ]
+        }
+      ],
+      "requirement": "FR-73",
+      "target": "python",
+      "title": "Group repeated reason additions"
+    },
+    {
+      "case": "AC-75",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "invalid_exit_code": 2,
+          "invalid_overall": "invalid",
+          "overall": "ready",
+          "staged": true,
+          "unstaged_differences": false
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "no behavioural claim covers FR-02/AC-02 for target python",
+        "test": "test_readiness.ReadinessTests.test_staged_snapshot_unstaged_edits_invalid_inputs_and_determinism"
+      },
+      "id": "CLM-75-SNAPSHOT",
+      "observations": [
+        {
+          "case_id": "AC-75",
+          "case_path": "tests/abstract/evidence-guidance.md",
+          "check": "test_readiness.ReadinessTests.test_staged_snapshot_unstaged_edits_invalid_inputs_and_determinism",
+          "config": {
+            "claim": "CLM-75-SNAPSHOT",
+            "scenario": "CLM-75-SNAPSHOT"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-75-SNAPSHOT",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "readiness._trusted_ledger_path",
+              "kind": "function",
+              "path": "implementations/python/readiness.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/readiness.py",
+          "subject_kind": "function",
+          "subject_selector": "readiness.inspect_readiness",
+          "test_paths": [
+            "tests/python/test_readiness.py"
+          ]
+        }
+      ],
+      "requirement": "FR-74",
+      "target": "python",
+      "title": "Compare staged and CI snapshots deterministically"
+    },
+    {
+      "case": "AC-75",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "generated_added": 8000,
+          "implementation_added": 2321,
+          "overall": "ready",
+          "warnings": 3
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "growth advisory thresholds were not reached",
+        "test": "test_readiness.ReadinessTests.test_growth_categories_thresholds_renames_binary_and_metrics"
+      },
+      "id": "CLM-75-GROWTH",
+      "observations": [
+        {
+          "case_id": "AC-75",
+          "case_path": "tests/abstract/evidence-guidance.md",
+          "check": "test_readiness.ReadinessTests.test_growth_categories_thresholds_renames_binary_and_metrics",
+          "config": {
+            "claim": "CLM-75-GROWTH",
+            "scenario": "CLM-75-GROWTH"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-75-GROWTH",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "GROWTH_LIMITS",
+              "kind": "constant",
+              "path": "implementations/python/readiness.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/readiness.py",
+          "subject_kind": "function",
+          "subject_selector": "readiness.growth_summary",
+          "test_paths": [
+            "tests/python/test_readiness.py"
+          ]
+        }
+      ],
+      "requirement": "FR-74",
+      "target": "python",
+      "title": "Count growth and disclose unavailable measurements"
+    }
+  ],
+  "producers": {
+    "readiness-runner": {
+      "evaluator": "tools/readiness_evidence.py",
+      "kind": "runner"
+    }
+  },
+  "version": 1
+}

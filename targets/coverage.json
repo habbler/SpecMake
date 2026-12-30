@@ -79,6 +79,8 @@
     "implementations/python/python_coverage.py",
     "tests/python/test_execution_coverage.py",
     "implementations/python/workflow_effort.py",
-    "tests/python/test_workflow_effort.py"
+    "tests/python/test_workflow_effort.py",
+    "implementations/python/readiness.py",
+    "tests/python/test_readiness.py"
   ]
 }

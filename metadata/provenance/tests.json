@@ -1,5 +1,5 @@
 {
-  "inputs": "d2f045cafb9b7f86410c0ea040cc161e43e51335177ca7f72d24d091eb22c838",
+  "inputs": "32fd8af7e781a9ddee83ba8385e45f6f86e528b7720ad6bebb0cb2581b9a6a87",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -206,6 +206,16 @@
     "test_queries.Queries.test_scope",
     "test_queries.Queries.test_signature",
     "test_queries.Queries.test_switch",
+    "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize",
+    "test_readiness.ReadinessTests.test_base_side_ci_entry_point_positive_and_missing_authority",
+    "test_readiness.ReadinessTests.test_claim_binding_clause_command_surface_threshold_and_evaluator",
+    "test_readiness.ReadinessTests.test_enrolled_claim_changes_controls_and_verifier_authorization",
+    "test_readiness.ReadinessTests.test_faulty_controls_payload_changes_and_trust_boundaries",
+    "test_readiness.ReadinessTests.test_growth_categories_thresholds_renames_binary_and_metrics",
+    "test_readiness.ReadinessTests.test_legacy_framework_and_consumer_are_preserved",
+    "test_readiness.ReadinessTests.test_repeated_review_additions_and_shared_decision_counting",
+    "test_readiness.ReadinessTests.test_staged_snapshot_unstaged_edits_invalid_inputs_and_determinism",
+    "test_readiness.ReadinessTests.test_uncovered_acceptance_blocks_and_controlled_claims_are_ready",
     "test_receipts.Receipts.test_claim_receipt",
     "test_receipts.Receipts.test_decisions",
     "test_receipts.Receipts.test_equal_witness",

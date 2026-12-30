@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "6a70dcda86764c4c98895cd58c1e0697a64524b8a96e7828df7cd898161c57a4",
+    "sha256": "35f177329fbb145a67136aadb228e74e1fcb29716d6e9b1f161e8a499739352e",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "coverage": {
-    "sha256": "f358acf786bf0d315611a4dcebf8ebf04e49d030c2f2e3584d46167cf6852c19",
+    "sha256": "cc1d1f88184af1dd37daaf21be03867bd012851c13db51c389517777f982fd5b",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -87,14 +87,16 @@
         "implementations/python/python_coverage.py",
         "tests/python/test_execution_coverage.py",
         "implementations/python/workflow_effort.py",
-        "tests/python/test_workflow_effort.py"
+        "tests/python/test_workflow_effort.py",
+        "implementations/python/readiness.py",
+        "tests/python/test_readiness.py"
       ],
       "output": "docs/coverage.html",
       "repository": "habbler/SpecMake"
     }
   },
   "explorer": {
-    "sha256": "36397e88161fd0a818400be17cc2703f6f004170cded26fdfc6f815a4d69e7be",
+    "sha256": "81a34a7f67f32f6c106fcd7c40af57011bd9a14fe0dc670781e4fc04d0d80c33",
     "target": {
       "format": "semantic-explorer",
       "manifest": "metadata/public-trace.json",
@@ -103,27 +105,27 @@
   },
   "github-pages": {
     "files": {
-      "docs/handbook/ac.html": "17850060a297ae5fab979040277b5fa896a1c81c8bcdbfb052cb0dd9414fec1b",
-      "docs/handbook/adr.html": "90db63afa09964c5f24ede83d3d8779373e7b3a28a6cdb0113216e922a0e92cb",
+      "docs/handbook/ac.html": "d6a04160771d7392def3da58c14274626ac814adc9299cc4607c2a5775c5c246",
+      "docs/handbook/adr.html": "f26295c4bef7c783c0da57c13903a911ebf8ca2cf1357d9116f75499a17d7441",
       "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
-      "docs/handbook/br.html": "c7fa3b5060e8953163b3a12c66842f5ec651f1662cb44ffa5c92598d4155febe",
-      "docs/handbook/development.html": "a2d67eebf2f4f5ee515ea6866a8a0d198f3e1a3c94089b99c3195d22e9c555a8",
+      "docs/handbook/br.html": "bf1ee9bfc40deb14a4ebc2d6c1cb1e7dbcb466c7e16b94e26e96b052327a1f5a",
+      "docs/handbook/development.html": "ba084e21597d6babc257821b2cca7fcfb6c3dc9527f1c8377fbbbabc7a0bf413",
       "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
-      "docs/handbook/fm.html": "1d1b7e6493eb2ef5815e001c35f9e640ff5aa213c64c3fea16010bda488503ff",
-      "docs/handbook/fr.html": "b9744b72093267a1380fb82fc9e42e7d05395cdc6b9351db3a05121c10818537",
+      "docs/handbook/fm.html": "618ea913a8f0daaeb9dd20d14727e13a3bc5b404c670a22af7c9ebeab6ed1d22",
+      "docs/handbook/fr.html": "1449fb4f769de15b8db8da247fece755f26b42e0d4096ac0f705d1d470a9bfab",
       "docs/handbook/inv.html": "fef36b0d841da01733a8192ea1c2adc0acb64bace5fd67a87f783bc12fd4a983",
       "docs/handbook/nfr.html": "163ff5f92d7f290e978e331d49199d5865ad024b87646750c178d772631efd90",
       "docs/handbook/ont.html": "653cfe185d53b11bde3d94097ac973030a55f305d220cccf95c08ba912290c90",
       "docs/handbook/ontology.html": "2d6c57214c65c07957801dadffb659959b6de3f90c3d3a91cab2644d17d3fb17",
       "docs/handbook/plan.html": "ef27416f88f2952a9939f54e1abf6425438a011e4344f77e2eb405c08f2716d5",
-      "docs/handbook/proc.html": "6dc5a67e5b5d206bbf02938ed47fdc949b7e3afdfe8cc57a1bca6b157aa46d07",
+      "docs/handbook/proc.html": "7829adcb9c0e2721f10a89f90f007325ef5dc5c3b649a82422f6b176c6761115",
       "docs/handbook/rule.html": "196f1ec17d5891d25b820dff1fdbc67f5ba9a4d627ceb08faf2dc6842e93f649",
-      "docs/handbook/sk.html": "fdf338fa045067d59ff41850dbe7654e38857f5b5990ef60873595db1ef3fda1",
+      "docs/handbook/sk.html": "8237a17f0aad5310b62388a3837f200b2a65350ed7be69e5604409c99a05a30b",
       "docs/handbook/uc.html": "0718e325cbb8a7b78b039c34fe838cbe6ab608f96927ebbcb6f8ea80167556e0",
-      "docs/handbook/usage.html": "d6ad0a790ec92e98c375c33b564501ac5ef297b600678971f6004f9b17442afa",
-      "docs/index.html": "9a48a8ccb8836cefe2b06b08583e35481b716e547b5095652612a38d28c5efbc"
+      "docs/handbook/usage.html": "094b410e9ef30cb331ece9907445984e9b7ffcaae3038beab3f2809eb6a64dff",
+      "docs/index.html": "ed288abdde8f9fa12d31b73d25f54e5679ff570586ddd4d0bf320b1aab396a87"
     },
-    "sha256": "9a48a8ccb8836cefe2b06b08583e35481b716e547b5095652612a38d28c5efbc",
+    "sha256": "ed288abdde8f9fa12d31b73d25f54e5679ff570586ddd4d0bf320b1aab396a87",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -131,14 +133,14 @@
     }
   },
   "inventory": {
-    "sha256": "e8beb2b5a0fa292d55aa79d1df8afe07a2d26bce7ee90dabe54ae5499a5ed7a0",
+    "sha256": "45c326a45a1aa1941c867562369220e31708816d82b8ae3e8a2b08d1219565e1",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "330636bef0d963dc75be558779c7932f56159499d389223e761d213c45bc78da",
+    "sha256": "48d56f7006480236ea05e079a75800aa3d49581cd6b2dbcf68992d82afaee857",
     "target": {
       "format": "development",
       "output": "status.md"

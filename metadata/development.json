@@ -51,7 +51,8 @@
     "examples/revalidation/specmake.toml",
     "examples/revalidation/rules.md",
     "examples/revalidation/metadata/*.json",
-    "examples/revalidation/metadata/dependencies/*.json"
+    "examples/revalidation/metadata/dependencies/*.json",
+    "tools/readiness_evidence.py"
   ],
   "test_links": "semantic",
   "requirements": {
@@ -549,6 +550,27 @@
       [
         "AC-72"
       ]
+    ],
+    "FR-72": [
+      "implemented",
+      "Require behavioural coverage with frozen expectations and rejected faulty controls for new framework delivery, with trusted scope and shared pure guidance/admission decision.",
+      [
+        "AC-73"
+      ]
+    ],
+    "FR-73": [
+      "implemented",
+      "Detect repeated added or replacement review-reason passages advisably across individual and shared decisions without rewriting reasons.",
+      [
+        "AC-74"
+      ]
+    ],
+    "FR-74": [
+      "implemented",
+      "Provide a versioned deterministic pre-PR readiness summary with growth categories, advisory thresholds, public redaction and unavailable measurements.",
+      [
+        "AC-75"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -1005,6 +1027,18 @@
         "FR-69",
         "FR-70",
         "FR-71"
+      ]
+    ],
+    [
+      "G6 \u00b7 Behavioural readiness and pre-PR summary",
+      "Meet AC-73 through AC-75 with independent fixtures, trusted controls, advisory repeated-review signal and deterministic readiness output.",
+      [
+        "OBL-56"
+      ],
+      [
+        "FR-72",
+        "FR-73",
+        "FR-74"
       ]
     ]
   ],
