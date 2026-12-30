@@ -171,6 +171,47 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_hook_activation.py -v
       - name: Run relevance and test selection controls
         run: python3 implementations/python/specmake.py test FR-30 FR-31 FR-32 FR-33 FR-34 FR-35 FR-36 FR-37
+  mutation-campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect complete runtime evidence for mutation prioritization
+        run: |
+          python3 implementations/python/specmake.py execution collect --backend trace \
+            --tests-dir tests/python \
+            --source 'implementations/python/**/*.py' \
+            --source 'tools/**/*.py' \
+            --output .build/execution.json
+          python3 implementations/python/specmake.py execution validate .build/execution.json
+      - name: Re-evaluate the required mutation campaign
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 implementations/python/specmake.py mutation run --base "$BASE" --execution-receipt .build/execution.json
+          export SPECMAKE_MUTATION_EXECUTION_RECEIPT="$PWD/.build/execution.json"
+          python3 - "$BASE" <<'PYTHON'
+          import sys, tempfile, subprocess, shutil
+          from pathlib import Path
+          from implementations.python import mutation, revisions
+          with revisions.tree(Path.cwd(), sys.argv[1]) as (base, _), tempfile.TemporaryDirectory() as tmp:
+              subprocess.run(["git", "checkout-index", "--all", "--prefix=" + tmp + "/"], check=True)
+              shutil.copyfile(mutation.RECEIPT, Path(tmp) / mutation.RECEIPT)
+              errors = mutation.violations(Path(tmp), base)
+              if errors:
+                  raise SystemExit("\n".join(errors))
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: affected-mutation-evidence
+          path: metadata/provenance/mutation.json
   runtime-matrix:
     runs-on: ubuntu-latest
     timeout-minutes: 15

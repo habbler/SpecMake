@@ -461,6 +461,65 @@ def _scenario_growth(root: Path) -> dict:
     return {"good": good, "faulty": faulty}
 
 
+def _scenario_mutation_boundary(root: Path) -> dict:
+    """An independent runnable boundary oracle and a suite with the boundary omitted."""
+    with tempfile.TemporaryDirectory(prefix="mutation-readiness-") as temp:
+        project = Path(temp)
+        (project / "specmake.toml").write_text(
+            '[project]\nname="boundary"\nschema=1\nworkspace="."\n'
+            '[sources]\nsections=[]\n[mutation]\npolicy="policy.json"\n', encoding="utf-8",
+        )
+        (project / "rule.txt").write_text("age >= 18", encoding="utf-8")
+        (project / "plugin.py").write_text(
+            "import json, sys\n"
+            "request = json.load(sys.stdin)\n"
+            "mutants = [{'id': key, **{name: case[name] for name in "
+            "('path', 'old', 'new', 'subject', 'family', 'operator')}} "
+            "for key, case in request['cases'].items()]\n"
+            "print(json.dumps({'version': 2, 'mutants': mutants}))\n", encoding="utf-8",
+        )
+        (project / "oracle.py").write_text(
+            "import json\nfrom pathlib import Path\n"
+            "ages = json.loads(Path('examples.json').read_text())\n"
+            "inclusive = '>=' in Path('rule.txt').read_text()\n"
+            "wrong = [age for age in ages if (age >= 18 if inclusive else age > 18) != (age >= 18)]\n"
+            "print(json.dumps({'outcome': 'killed', 'witness': wrong} if wrong else {'outcome': 'pass'}))\n",
+            encoding="utf-8",
+        )
+        _write_json(project / "policy.json", {
+            "version": 2, "timeout": 5,
+            "mutator": [sys.executable, "{controller}/plugin.py"],
+            "families": [{"id": "boundary", "subjects": ["FR-01"], "paths": ["*"],
+                          "operators": ["boundary"], "required": True, "reason": "Inclusive age"}],
+            "cases": {"boundary": {"subject": "FR-01", "kind": "requirement", "target": "generic",
+                "family": "boundary", "operator": "boundary", "path": "rule.txt", "old": ">=", "new": ">",
+                "covers": ["*"], "input": {"age": 18}, "property": "Age 18 is accepted",
+                "check": [sys.executable, "{controller}/oracle.py"], "control": {"outcome": "pass"},
+                "expected": {"outcome": "killed", "witness": [18]}}},
+        })
+        _write_json(project / "metadata/dependencies/trace.json", {})
+        _write_json(project / "metadata/provenance/reports.json", {})
+        observations = {}
+        for control, ages in (("good", [16, 18, 20]), ("faulty", [16, 20])):
+            _write_json(project / "examples.json", ages)
+            if control == "good":
+                base = _init_repo(project)
+            else:
+                _git(project, "add", "examples.json")
+            code, parsed, stderr = _run_cli(root, project, ["mutation", "run", "--base", base, "--full"])
+            receipt_path = project / "metadata/provenance/mutation.json"
+            result = json.loads(receipt_path.read_text(encoding="utf-8"))["results"]["boundary"] if parsed is not None else {}
+            observations[control] = _observation(
+                code, parsed, stderr,
+                lambda summary: {"passed": summary["passed"], "outcome": result["outcome"],
+                                 "witness": (result.get("witness") or {}).get("observed"),
+                                 "source_preserved": (project / "rule.txt").read_text() == "age >= 18"},
+                lambda summary: ("boundary mutant survived without the age-18 example"
+                                 if result["outcome"] == "survived" else ""),
+            )
+        return observations
+
+
 def _candidate_sm(root: Path):
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
@@ -472,6 +531,7 @@ def _candidate_sm(root: Path):
 
 
 SCENARIOS = {
+    "CLM-58-BOUNDARY": _scenario_mutation_boundary,
     "CLM-73-COVERAGE": _scenario_coverage,
     "CLM-73-CONTROLS": _scenario_controls,
     "CLM-73-ADMISSION": _scenario_admission,
@@ -482,6 +542,7 @@ SCENARIOS = {
 }
 
 EXPECTED_CASE_DIGESTS = {
+    "AC-58": "966d72ae775e9764ca1599999d4d31365733702c8699d80ff95d3621f7cd5031",
     "AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
     "AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
     "AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
@@ -491,6 +552,11 @@ EXPECTED_CASE_DIGESTS = {
 EXPECTED_OBSERVATIONS = {'CLM-73-ADMISSION': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)', 'result': {'gap_kinds': ['stale_verifier_authorization'], 'overall': 'blocked'}}, 'good': {'exit_code': 1, 'json_valid': True, 'reason': 'candidate modifies trusted readiness verifier inputs without independent authority: implementations/python/readiness.py (no independent authorization was supplied)', 'result': {'gap_kinds': ['verifier_self_authorization'], 'overall': 'blocked'}}}, 'CLM-73-CONTROLS': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'faulty control passed instead of failing', 'result': {'gap_kinds': ['claim_gap'], 'overall': 'blocked'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'gap_kinds': [], 'overall': 'ready'}}}, 'CLM-73-COVERAGE': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-03 for target python', 'result': {'covered_acceptance': ['AC-02'], 'overall': 'blocked', 'uncovered_acceptance': ['AC-03']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}}}, 'CLM-73-LEGACY': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'claims_required': True, 'overall': 'blocked', 'required_scope': ['FR-02/AC-02']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'claims_required': False, 'overall': 'ready', 'required_scope': []}}}, 'CLM-74-ADDITIONS': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'no repeated_reason_addition group formed', 'result': {'affected_count': 0, 'count': 0, 'groups': 0, 'kind': 'repeated_reason_addition'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}}}, 'CLM-75-GROWTH': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'growth advisory thresholds were not reached', 'result': {'generated_added': 0, 'implementation_added': 1000, 'overall': 'ready', 'warnings': 0}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}}}, 'CLM-75-SNAPSHOT': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'blocked', 'staged': True, 'unstaged_differences': False}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}}}
 EXPECTED_CLAIM_RESULTS = {'CLM-73-ADMISSION': {'gap_kinds': ['verifier_self_authorization'], 'overall': 'blocked'}, 'CLM-73-CONTROLS': {'gap_kinds': [], 'overall': 'ready'}, 'CLM-73-COVERAGE': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}, 'CLM-73-LEGACY': {'claims_required': False, 'overall': 'ready', 'required_scope': []}, 'CLM-74-ADDITIONS': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}, 'CLM-75-GROWTH': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}, 'CLM-75-SNAPSHOT': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}
 EXPECTED_FAULTY_REASONS = {'CLM-73-ADMISSION': 'verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)', 'CLM-73-CONTROLS': 'faulty control passed instead of failing', 'CLM-73-COVERAGE': 'no behavioural claim covers FR-02/AC-03 for target python', 'CLM-73-LEGACY': 'no behavioural claim covers FR-02/AC-02 for target python', 'CLM-74-ADDITIONS': 'no repeated_reason_addition group formed', 'CLM-75-GROWTH': 'growth advisory thresholds were not reached', 'CLM-75-SNAPSHOT': 'no behavioural claim covers FR-02/AC-02 for target python'}
+
+
+EXPECTED_OBSERVATIONS['CLM-58-BOUNDARY'] = {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'boundary mutant survived without the age-18 example', 'result': {'outcome': 'survived', 'passed': False, 'source_preserved': True, 'witness': None}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'outcome': 'killed', 'passed': True, 'source_preserved': True, 'witness': [18]}}}
+EXPECTED_CLAIM_RESULTS['CLM-58-BOUNDARY'] = EXPECTED_OBSERVATIONS['CLM-58-BOUNDARY']["good"]["result"]
+EXPECTED_FAULTY_REASONS['CLM-58-BOUNDARY'] = 'boundary mutant survived without the age-18 example'
 
 
 def _internal_scenario(claim_id: str, project: Path) -> dict:

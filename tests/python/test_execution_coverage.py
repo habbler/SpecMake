@@ -248,6 +248,27 @@ class ExecutionEvidence(Fixture, unittest.TestCase):
         self.assertEqual(distinction["outcomes"][branch + ":true"], ["test_age.AgeTests.test_adult"])
         self.assertEqual(distinction["outcomes"][branch + ":false"], ["test_age.AgeTests.test_minor"])
 
+    def test_failure_location(self):
+        test_file = self.root / "tests/test_fail.py"
+        test_file.write_text(
+            "import unittest\n"
+            "from src.age import adult\n"
+            "class FailTests(unittest.TestCase):\n"
+            "    def test_failure(self):\n"
+            "        adult(18)\n"
+            "        value = 1\n"
+            "        self.assertEqual(value, 1)\n"
+            "        self.assertEqual(value, 2)\n",
+            encoding="utf8",
+        )
+        receipt = python_coverage.collect(self.root, test_names=["test_fail.FailTests.test_failure"],
+                                          source_patterns=["src/**/*.py"])
+        self.assertGreater(ec._coverage_counts(receipt)["statements"]["covered"], 0)
+        failure = receipt["observations"]["tests"]["test_fail.FailTests.test_failure"]["failure"]
+        self.assertIn("location", failure)
+        self.assertEqual(failure["location"]["path"], "tests/test_fail.py")
+        self.assertEqual(failure["location"]["line"], 8)
+
     def test_self_fixture_and_no_execution_on_validation(self):
         # Demonstrate the adapter on SpecMake itself with one focused existing test.
         receipt = python_coverage.collect(
@@ -607,6 +628,21 @@ class MutationIntegration(Fixture, unittest.TestCase):
         self.assertEqual(summary["denominator"], 3)
         self.assertAlmostEqual(summary["dynamic_score"], 1 / 3)
 
+    def test_non_dynamic_outcomes(self):
+        for outcome in ("static", "formal", "propagation", "preserved"):
+            mutant = {"id": outcome, "subject": "src.age.adult", "family": outcome}
+            classified = ec.classify_mutation(mutant, {"outcome": outcome, "confirmed": True})
+            self.assertEqual(classified["outcome"], outcome)
+            self.assertFalse(classified["runnable"])
+        summary = ec.mutation_summary([
+            {"outcome": "static"}, {"outcome": "formal"},
+            {"outcome": "propagation"}, {"outcome": "preserved"},
+        ])
+        self.assertEqual(summary["denominator"], 0)
+        self.assertIsNone(summary["dynamic_score"])
+        for outcome in ("static", "formal", "propagation", "preserved"):
+            self.assertEqual(summary["counts"][outcome], 1)
+
     def test_report_views_and_disclosure(self):
         """Synthetic renderer fixture: mutation outcomes are supplied, not executed."""
         receipt = self.collect(["test_adult", "test_minor"])
@@ -786,6 +822,7 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertEqual(restricted["run"]["discovery"]["used"]["tests_dir"], "tests/partial")
         complete_ids = python_coverage.discover(self.root)["tests"]
         self.assertEqual(complete_ids, ["test_a.A.test_a", "test_b.B.test_b"])
+        self.assertEqual(python_coverage.discover(self.root)["tests"], complete_ids)
         graph = {"nodes": {"src.age.adult": {"kind": "Function"}, "FR-01": {"kind": "Requirement"}},
                  "edges": {"impl": {"id": "impl", "source": "src.age.adult", "target": "FR-01",
                                      "relation": "implements", "standing": "accepted"}}}
@@ -823,6 +860,12 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertTrue(stale["widen"])
         self.assertIn("stale execution evidence", stale["widen_reasons"])
         self.assertIn("test_c.C.test_c", stale["tests"])
+        # A cached namespace package from an earlier discovery must not hide tests.
+        namespace = type(sys)("tests.python")
+        namespace.__path__ = []
+        sys.modules["tests.python"] = namespace
+        python_coverage._clear_project_modules(self.root)
+        self.assertNotIn("tests.python", sys.modules)
 
     def test_discovery_unavailable_leaves_confirmation_pending(self):
         self._scope_project()
@@ -978,8 +1021,8 @@ class ReviewFixes(Fixture, unittest.TestCase):
 
     def test_mutation_execution_age_boundary(self):
         (self.root / "tests/test_unrelated.py").write_text(
-            "import unittest\nclass U(unittest.TestCase):\n"
-            "    def test_unrelated(self): self.assertTrue(True)\n",
+            "import unittest\nfrom src.age import unused\nclass U(unittest.TestCase):\n"
+            "    def test_unrelated(self): self.assertEqual(unused(), 1)\n",
             encoding="utf8",
         )
 
@@ -1028,6 +1071,19 @@ class ReviewFixes(Fixture, unittest.TestCase):
             receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
             branches = ec._coverage_counts(receipt)["branches"]
             self.assertEqual(branches["covered"], 2 if index else 1)
+            # A historical requirement ID or shortened function name still locates
+            # the changed function by its unique, pristine substitution.
+            for historical_subject in ("FR-57", "age.adult", "src/age.py"):
+                plan = ec.prioritize_tests(receipt, dict(mutant, subject=historical_subject),
+                                           root=self.root)
+                self.assertFalse(plan["widen"])
+                self.assertIn("src.age.adult", plan["relevant_subjects"])
+                self.assertNotIn("test_unrelated.U.test_unrelated", plan["tests"])
+                self.assertIn("test_age.AgeTests.test_adult", plan["tests"])
+            for ambiguous in ("missing", "return", "def adult(age):"):
+                unresolved = ec.prioritize_tests(receipt, dict(mutant, subject="FR-57", old=ambiguous),
+                                                 root=self.root)
+                self.assertIn("test_unrelated.U.test_unrelated", unresolved["tests"])
             optimized = ec.run_mutation_campaign(
                 self.root, required["required"], [mutant], receipt,
                 full=False, confirm_survivors=True, source_patterns=["src/**/*.py"],
@@ -1116,6 +1172,17 @@ class ReviewFixes(Fixture, unittest.TestCase):
                 self.assertEqual(opt_result["initial"]["outcome"], "survived")
                 self.assertEqual(opt_result["confirmation"]["outcome"], "survived")
                 self.assertEqual(full_result["outcome"], "survived")
+        # Shared setup execution cannot be attributed to an individual test.
+        write_age_tests(True)
+        self.tests.write_text(self.tests.read_text(encoding="utf8").replace(
+            "class AgeTests(unittest.TestCase):",
+            "class AgeTests(unittest.TestCase):\n    @classmethod\n"
+            "    def setUpClass(cls): adult(18)",
+        ), encoding="utf8")
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        plan = ec.prioritize_tests(receipt, dict(mutant, subject="FR-57"), root=self.root)
+        self.assertTrue(plan["widen"])
+        self.assertIn("test_unrelated.U.test_unrelated", plan["tests"])
         # Source changed without refreshing evidence: attribution is rejected and execution widens.
         write_age_tests(True)
         receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])

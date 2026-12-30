@@ -103,20 +103,22 @@ def run(root: Path, base: str | None = None) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         git(root, "checkout-index", "--all", "--prefix=" + Path(tmp).resolve().as_posix() + "/")
         candidate = Path(tmp).resolve()
-        if "relevance" in project.config(candidate)[0]:
-            if __package__:
-                from . import relevance_gate, revisions, specmake
-            else:
-                import relevance_gate
-                import revisions
-                import specmake
-            if base is None and subprocess.run(["git", "rev-parse", "--verify", "--quiet", "HEAD"],
-                                               cwd=root, stdout=subprocess.DEVNULL).returncode == 0:
-                base = "HEAD"
-            with revisions.tree(root, base) as (previous, _):
-                errors = relevance_gate.violations(candidate, specmake.index, previous if base else None)
-            if errors:
-                raise ValueError("\n".join(errors))
+        if __package__:
+            from . import mutation, relevance_gate, revisions, specmake
+        else:
+            import mutation
+            import relevance_gate
+            import revisions
+            import specmake
+        if base is None and subprocess.run(["git", "rev-parse", "--verify", "--quiet", "HEAD"],
+                                           cwd=root, stdout=subprocess.DEVNULL).returncode == 0:
+            base = "HEAD"
+        with revisions.tree(root, base) as (previous, _):
+            errors = mutation.violations(candidate, previous if base else None)
+            if "relevance" in project.config(candidate)[0]:
+                errors.extend(relevance_gate.violations(candidate, specmake.index, previous if base else None))
+        if errors:
+            raise ValueError("\n".join(errors))
         result = subprocess.run([*launcher(), "--project", tmp, "check"], cwd=root)
     if git(root, "write-tree") != tree:
         raise ValueError("index changed during staged check")

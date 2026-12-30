@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from implementations.python.specmake import ROOT
+from tests.python.mutation_fixture import install
 
 
 class Activation(unittest.TestCase):
@@ -52,10 +53,21 @@ class Activation(unittest.TestCase):
         self.cli("init")
         self.cli("build")
         self.git("add", ".")
-        self.git("commit", "-qm", "initial")
+        # Ordinary unenrolled consumers and their first commit are preserved.
+        self.git("commit", "-qm", "ordinary initial")
+        # Explicit enrollment on the next change requires fresh evidence.
+        install(self.root)
+        self.git("add", ".")
+        self.assertIn("missing evidence", self.git("commit", "-qm", "enrolled without evidence", ok=False))
+        self.cli("mutation", "run")
+        self.git("add", "metadata/provenance/mutation.json")
+        self.git("commit", "-qm", "enrolled initial")
         rule = self.root / "specmake-data/specifications/rule.md"
         rule.write_text("## FR-01 New\n")
         self.git("add", ".")
+        self.assertIn("mutation:", self.git("commit", "-qm", "rule without evidence", ok=False))
+        self.cli("mutation", "run")
+        self.git("add", "metadata/provenance/mutation.json")
         tree = self.git("write-tree")
         rule.unlink()
         self.assertIn("stale", self.git("commit", "-qm", "incomplete", ok=False))

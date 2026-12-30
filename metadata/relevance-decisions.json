@@ -295,7 +295,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "d575eccb46dffba352c4acb3e4e09abbc27ef4d0ad269c06d1c410ea646cbb97",
+    "fingerprint": "da0446e65039338747bc8385b0958cce8873f7f5cb9e79a10553c71dcb95d011",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -315,7 +315,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "ff1fe4d6262deef308a83e675a2ceab6bac14363dc98318d04edc00d1bd08696",
+    "fingerprint": "97834ae595f18b91408c85af9ff4311738bcb397c93cc7842555bf807892616c",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -335,7 +335,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "68d22aafcda2aa64c38b3dd1d0ac11ad2bd128180cce6e0df347b280725cb3d4",
+    "fingerprint": "afc07fec20a954503d35e3f2e991021ac444d61c3d88a953e87c4a34f5b68ee0",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -370,7 +370,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "2ec7f2e0512a55ed768f03bee396d34ec4901387f039f36be134e63f36c1bd3f",
+    "fingerprint": "930e3beb215fcd7ad3d5b20d6989a6a492938572899665ea0b90952346884ece",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -390,7 +390,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "571319f1f8a6cfbf2b4f66d6c248bc213d7b17c7cb7afd99dd4c7f79239b90b3",
+    "fingerprint": "5802ea4af055792cf55e42eb1e5ed1eebd1164c8f6fc6255ba0a073a52cfc3c8",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -435,7 +435,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "0aa91a67f2d87c4690444dbbc855a95df63b4a91711594d8598e0398530737a2",
+    "fingerprint": "c2aa2ca1912814231c0df46f295651a44070ca3f014d0986f5106ca8b7000ef7",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -470,7 +470,7 @@
     "state": "intentional"
   },
   "FR-40:implements:Workspace": {
-    "fingerprint": "e73341c3a3cb9ec534afe39005052f0e5baf94bad89ff84fe6639ac550a82912",
+    "fingerprint": "f703a109a8be179216eec05e1b227d7ae981bba8fe076ff232dcc0dce3325f8b",
     "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
@@ -485,7 +485,7 @@
     "state": "intentional"
   },
   "FR-41:implements:Workspace": {
-    "fingerprint": "c92ed623f34607d2734e9f1eff8c52747889f153ed7e4f6493a505dfb9d6a40d",
+    "fingerprint": "087cbad93cd8893f17ab2dfca50325485f3056937f0437372337ed86abab8967",
     "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
@@ -510,7 +510,7 @@
     "state": "intentional"
   },
   "FR-42:implements:Workspace": {
-    "fingerprint": "2262d643d70c3fd78d08b2b5c6fb816534fff2144720102cca781b14aea23a25",
+    "fingerprint": "eb11b0eb623035f4a022d0aa83c727e7104a0119692c4d4662f83d54466f69bd",
     "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
@@ -545,7 +545,7 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "5cde5d4dbe187acde3ae6849b136557791d2aca47cf345fbbd2dcfa3c51e4ceb",
+    "fingerprint": "077642a6a21cf5cc83a430752c59223ff71ba72f1a442554d230bea8b9812a36",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
     "state": "intentional"
   },
@@ -772,6 +772,26 @@
   "FR-56:dependency:FR-55": {
     "fingerprint": "3079336dfd813a207c883a467860d82bac9823937c4f86d7e6260ec1c89bc043",
     "reason": "A first translation has no earlier implementation to preserve.",
+    "state": "intentional"
+  },
+  "FR-57:dependency:BR-04": {
+    "fingerprint": "592c276b70f84ac908e5c18443f6ac9a5ae2b370aec186090f4b9fb9621bb6e1",
+    "reason": "Applying mutation evidence to SpecMake itself supports self-hosting, but mutation policy and admission changes are reviewed independently of ontology and general self-application work.",
+    "state": "intentional"
+  },
+  "FR-57:dependency:FR-63": {
+    "fingerprint": "483f4037cdd035349caac4ae66ad8bfe6d8096607e922ac85e065c5581b36428",
+    "reason": "FR-57 owns project policy, reviewed fault history and admission; FR-63 owns execution-coverage fault planning and classification. The dependency records reuse without merging their change scopes.",
+    "state": "intentional"
+  },
+  "FR-57:dependency:FR-64": {
+    "fingerprint": "20ee780620c06e9fa1d8a5be64eff3ab99bb05fa2c72de030a40ef1c362a41b4",
+    "reason": "FR-57 owns admission evidence while FR-64 owns integrated reporting views; mutation admission can change without changing report projections.",
+    "state": "intentional"
+  },
+  "FR-57:verifies:Compiler": {
+    "fingerprint": "00cc10c6620166e633b1db6e0704e08d3d2d4bb7ed4df5660306d9f4f5a1ae07",
+    "reason": "TEST-144 now stages fresh evidence even for a rejected classification and explicitly rules out mutation errors. The Compiler still diagnoses the missing FR-01 classification. Runner and Admission own the campaign and its evidence checks.",
     "state": "intentional"
   },
   "FR-58:dependency:BR-03": {
