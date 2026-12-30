@@ -450,6 +450,38 @@ class ReadinessTests(unittest.TestCase):
             self.assertEqual(excluded["overall"], "blocked")
             self.assertIn("unapproved_exclusion", [g["kind"] for g in excluded["blocking_gaps"]])
 
+            # F2: compare_controls rejects weak reasons, exit-status-only faulty payloads,
+            # descriptive string expectations against dicts, and missing expected top-level keys.
+            base_expected = {"exit_code": 0, "result": {"blockers": [], "fallback": []}}
+            for label, exp, g_case, f_case, reason in (
+                ("whitespace-reason", base_expected, good, {**faulty, "reason": "   "}, "blockers changed"),
+                ("reverse-substring", base_expected, good, {**faulty, "reason": "a"}, "blockers changed"),
+                ("exit-only-faulty", base_expected, good, {"passed": False, "exit_code": 1}, None),
+                ("string-expected-dict-result", "descriptive promise", good, faulty, None),
+                ("missing-top-level-key", {**base_expected, "extra_field": "required"}, good, faulty, None),
+            ):
+                cmp_result = evidence_guidance.compare_controls(exp, g_case, f_case, intended_reason=reason)
+                self.assertNotEqual(cmp_result["status"], "supported", label)
+
+            # F2: inspect_readiness blocks a control_comparison claim citing an unmapped test name.
+            claims["exclusions"] = []
+            claims["claims"][0]["faulty_control"] = {
+                "test": "test_case.Cases.test_unmapped",
+                "intended_reason": "blockers changed",
+            }
+            _write_json(root / "metadata/claims.json", claims)
+            unmapped_rec = observation("unmapped-check", good=good, faulty=faulty)
+            unmapped_rec["check"] = "test_case.Cases.test_unmapped"
+            unmapped_rec["control_sha256"] = evidence_guidance.outputs.sha(
+                evidence_guidance.canonical(claims["claims"][0]["faulty_control"]).encode()
+            )
+            _write_json(root / "metadata/provenance/claims.json", {"version": 1, "observations": [unmapped_rec]})
+            _write_json(ledger_path, {"runner:unmapped-check": evidence_guidance.observation_core_digest(unmapped_rec)})
+            _git(root, "add", ".")
+            unmapped = readiness.inspect_readiness(root, specmake.index, baseline=base, ledger_path=ledger_path)
+            self.assertEqual(unmapped["overall"], "blocked")
+            self.assertTrue(unmapped["blocking_gaps"])
+
     def test_staged_snapshot_unstaged_edits_invalid_inputs_and_determinism(self) -> None:
         """TEST-327 / AC-75: Staged snapshot controls local/CI parity; unstaged edits flagged; invalid exits 2."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -489,6 +521,49 @@ class ReadinessTests(unittest.TestCase):
             # Direct ambiguous inputs are invalid.
             invalid = readiness.inspect_readiness(root, specmake.index, baseline=base, candidate=base, staged=True)
             self.assertEqual(invalid["overall"], "invalid")
+
+            # F1: explicit candidate_tree is evaluated even when the repo index is reset to clean base.
+            _write_json(root / "metadata/claims.json", {"version": 1, "producers": {}, "claims": []})
+            _git(root, "add", ".")
+            broken_tree = _git(root, "write-tree")
+            _git(root, "reset", "--hard", base)
+            tree_check = readiness.inspect_readiness(
+                root, specmake.index, baseline=base, candidate_tree=broken_tree, ledger_path=ledger
+            )
+            self.assertEqual(tree_check["overall"], "blocked")
+            self.assertEqual(tree_check["candidate_tree"], broken_tree)
+            ambiguous_cli = _run_cli(
+                root, "next", "--readiness", "--baseline", base,
+                "--candidate", base, "--candidate-tree", broken_tree, "--json",
+            )
+            self.assertEqual(ambiguous_cli.returncode, 2)
+            self.assertEqual(json.loads(ambiguous_cli.stdout)["overall"], "invalid")
+
+            # F5: public_readiness preserves FR/AC IDs, scrubs filesystem paths, and strips subtest params.
+            sanitized = readiness.public_readiness({
+                "_root": "/workspace/secret-repo",
+                "overall": "blocked",
+                "blocking_gaps": [{
+                    "requirement": "FR-02", "ac": "AC-02", "target": "python", "kind": "uncovered_acceptance",
+                    "reason": "FR-02/AC-02 failed at /tmp/secret/file.py and /workspace/secret-repo/src/a.py",
+                }],
+                "coverage": [{
+                    "claim": "CLM-02", "requirement": "FR-02", "ac": "AC-02", "target": "python",
+                    "mapped_check": "test_case.Cases.test_ac_02 [param=secret]",
+                    "evidence_reference": "observation:OBS-02:run-1 [param=secret]",
+                    "disposition": "supported",
+                    "reason": "ok for FR-02/AC-02",
+                }],
+            })
+            gap_reason = sanitized["blocking_gaps"][0]["reason"]
+            self.assertIn("FR-02/AC-02", gap_reason)
+            self.assertNotIn("FR-02<path>", gap_reason)
+            self.assertNotIn("/tmp/secret/file.py", gap_reason)
+            self.assertNotIn("/workspace/secret-repo", gap_reason)
+            self.assertIn("<path>", gap_reason)
+            cov_item = sanitized["coverage"][0]
+            self.assertNotIn("[param=secret]", str(cov_item["mapped_check"]))
+            self.assertNotIn("[param=secret]", str(cov_item["evidence_reference"]))
 
     def test_growth_categories_thresholds_renames_binary_and_metrics(self) -> None:
         """TEST-328 / AC-75: Implementation/generated split, thresholds, renames, binary and unavailable timing."""
@@ -1253,6 +1328,47 @@ class ReadinessTests(unittest.TestCase):
             self.assertEqual(final_validate.returncode, 0, final_validate.stderr)
             self.assertEqual(len(json.loads((split_work / "final-records.json").read_text(encoding="utf-8"))["observations"]), 7)
 
+            # F3: multi-producer safety when metadata/claims.json declares an alphabetically
+            # earlier foreign producer and foreign claim.
+            multi_cfg = json.loads((cand / "metadata/claims.json").read_text(encoding="utf-8"))
+            multi_cfg["producers"] = {
+                "alpha-runner": {"kind": "runner", "evaluator": "tools/other.py"},
+                **multi_cfg["producers"],
+            }
+            multi_cfg["claims"] = [
+                {
+                    "id": "CLM-ALPHA", "title": "Foreign claim", "requirement": "FR-01", "case": "AC-01",
+                    "target": "python",
+                    "observations": [{
+                        "id": "OBS-ALPHA", "kind": "control_comparison",
+                        "producer": "alpha-runner", "evaluator_path": "tools/other.py",
+                    }],
+                },
+                *multi_cfg["claims"],
+            ]
+            _write_json(cand / "metadata/claims.json", multi_cfg)
+            _git(cand, "add", "metadata/claims.json")
+            multi_tree = _git(cand, "write-tree")
+            multi_obs = split_work / "multi-observations.json"
+            multi_observe = subprocess.run(
+                [sys.executable, "-B", str(trusted_producer), "--observe", "--project", str(cand),
+                 "--candidate-tree", multi_tree, "--output", str(multi_obs)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(multi_observe.returncode, 0, multi_observe.stderr)
+            multi_records = split_work / "multi-records.json"
+            multi_ledger = split_work / "multi-ledger.json"
+            multi_validate = subprocess.run(
+                [sys.executable, "-B", str(trusted_producer), "--validate", "--project", str(cand),
+                 "--candidate-tree", multi_tree, "--observations", str(multi_obs),
+                 "--output", str(multi_records), "--ledger", str(multi_ledger)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(multi_validate.returncode, 0, multi_validate.stderr)
+            multi_emitted = json.loads(multi_records.read_text(encoding="utf-8"))["observations"]
+            self.assertEqual(len(multi_emitted), 7)
+            self.assertTrue(all(rec["producer"] == "readiness-runner" for rec in multi_emitted))
+
             # Local execution is for trusted inputs. Secrets must not reach
             # scenario children. Filesystem isolation belongs to the CI runner.
             self.assertNotIn("SPECMAKE_READINESS_AUTHORIZATION", evaluator._sanitized_env(tmp))
@@ -1366,16 +1482,26 @@ class ReadinessTests(unittest.TestCase):
             approval = {"authority": "Maintainer", "reason": "Fixture scenario enrollment",
                         "base": base_sha, "candidate_tree": upgrade_tree,
                         "paths": {producer_path: upgraded_sha}}
+            multi_path_approval = {
+                **approval,
+                "paths": {"implementations/python/readiness.py": "1" * 64, producer_path: upgraded_sha},
+            }
+            tree_only_approval = {
+                "authority": "Maintainer", "reason": "Tree-bound scenario enrollment",
+                "base": base_sha, "candidate_tree": upgrade_tree,
+            }
+            accepted_entries = (approval, multi_path_approval, tree_only_approval)
             for entry in (None, {**approval, "base": "0"*40}, {**approval, "authority": "self"},
                           {**approval, "candidate_tree": tree},
-                          {**approval, "paths": {producer_path: digest}}, approval):
+                          {**approval, "paths": {producer_path: digest}},
+                          multi_path_approval, tree_only_approval, approval):
                 Path(env["GITHUB_OUTPUT"]).write_text("")
                 selection = _run_workflow_step("Select reviewed producer", cand, {
                     **env, "CANDIDATE": upgrade_tree,
                     "READINESS_AUTH_JSON": json.dumps({"version": 1, "authorizations": [entry]})
                 })
                 output = Path(env["GITHUB_OUTPUT"]).read_text().strip()
-                if entry == approval:
+                if entry in accepted_entries:
                     self.assertEqual(selection.returncode, 0, selection.stderr)
                     self.assertEqual(output, "sha=" + upgraded_sha)
                 else:
@@ -1447,7 +1573,7 @@ class ReadinessTests(unittest.TestCase):
                     decision if isinstance(decision, str) else json.dumps(decision), encoding="utf-8"
                 )
                 return subprocess.run(
-                    [sys.executable, "-", str(decision_path), str(handoff_path), base_sha, tree],
+                    [sys.executable, "-", str(decision_path), str(handoff_path), base_sha, tree, str(ROOT)],
                     input=writer, capture_output=True, text=True, check=False, cwd=cand,
                 )
 
@@ -1489,7 +1615,7 @@ class ReadinessTests(unittest.TestCase):
             })
             mini_handoff = tmp_path / "mini-handoff.json"
             result = subprocess.run(
-                [sys.executable, "-", str(mini_decision), str(mini_handoff), mini_base, mini_tree],
+                [sys.executable, "-", str(mini_decision), str(mini_handoff), mini_base, mini_tree, str(ROOT)],
                 input=writer, capture_output=True, text=True, check=False, cwd=mini,
             )
             self.assertEqual(result.returncode, 0, result.stderr)

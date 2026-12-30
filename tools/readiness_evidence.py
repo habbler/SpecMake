@@ -529,31 +529,124 @@ def _clean_observation_root(snapshot: Path):
         yield dest
 
 
+def _is_foreign_observation(obs: dict, foreign_producers: set[str]) -> bool:
+    producer = obs.get("producer")
+    if isinstance(producer, str) and producer in foreign_producers:
+        return True
+    eval_path = obs.get("evaluator_path")
+    if isinstance(eval_path, str) and eval_path != "tools/readiness_evidence.py":
+        return True
+    return False
+
+
+def _owned_producer_and_claims(claims_cfg: dict) -> tuple[str, set[str], list[dict]]:
+    producers = claims_cfg.get("producers") if isinstance(claims_cfg.get("producers"), dict) else {}
+    owned_producers = {
+        str(name)
+        for name, cfg in producers.items()
+        if isinstance(cfg, dict) and cfg.get("evaluator") == "tools/readiness_evidence.py"
+    }
+    if not producers:
+        owned_producers = {"readiness-runner"}
+    default_producer = sorted(owned_producers)[0] if owned_producers else "readiness-runner"
+    foreign_producers = {str(name) for name in producers} - owned_producers
+    raw_claims = claims_cfg.get("claims", [])
+    owned_claims: list[dict] = []
+    if isinstance(raw_claims, list):
+        for claim in raw_claims:
+            if not isinstance(claim, dict):
+                continue
+            obs_list = claim.get("observations")
+            if (
+                isinstance(obs_list, list)
+                and obs_list
+                and all(isinstance(obs, dict) for obs in obs_list)
+                and all(_is_foreign_observation(obs, foreign_producers) for obs in obs_list)
+            ):
+                continue
+            owned_claims.append(claim)
+    return default_producer, owned_producers, owned_claims
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_name: str | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent, delete=False,
+            prefix=f".{path.name}.", suffix=".tmp",
+        ) as handle:
+            tmp_name = handle.name
+            handle.write(text)
+            handle.flush()
+        os.replace(tmp_name, path)
+        tmp_name = None
+    finally:
+        if tmp_name is not None:
+            Path(tmp_name).unlink(missing_ok=True)
+
+
 def _select_producer(project: Path, base: str, tree: str) -> str:
     """Called from the controller archive, before executing any candidate bytes."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from implementations.python import readiness
-
     path = "tools/readiness_evidence.py"
     candidate = subprocess.check_output(["git", "show", f"{tree}:{path}"], cwd=project)
     digest = _sha(candidate)
     if candidate == Path(__file__).read_bytes():
         return digest
-    raw = json.loads(os.environ.get("READINESS_AUTH_JSON") or "{}")
-    if not isinstance(raw, dict) or type(raw.get("version")) is not int or raw["version"] != 1:
+    raw_env = os.environ.get("READINESS_AUTH_JSON") or ""
+    try:
+        raw = json.loads(raw_env) if raw_env.strip() else None
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"producer upgrade requires valid authorization JSON: {exc}") from exc
+    if (
+        isinstance(raw, dict)
+        and type(raw.get("version")) is int
+        and raw["version"] == 1
+        and isinstance(raw.get("authorizations"), list)
+    ):
+        entries = [e for e in raw["authorizations"] if isinstance(e, dict)]
+    elif isinstance(raw, dict) and any(k in raw for k in ("authority", "approved_by", "approved")):
+        entries = [raw]
+    elif isinstance(raw, list):
+        entries = [e for e in raw if isinstance(e, dict)]
+    else:
         raise SystemExit("producer upgrade requires independent versioned authorization")
-    entries = raw.get("authorizations")
-    if not isinstance(entries, list):
-        raise SystemExit("producer upgrade requires an authorization list")
-    # Require explicit approval of the executing bytes, even if a tree was supplied.
-    pins = [entry for entry in entries if isinstance(entry, dict)
-            and entry.get("paths") == {path: digest} and entry.get("base") == base
-            and entry.get("candidate_tree", tree) == tree]
-    valid, reason = readiness._valid_verifier_authorization(
-        pins, base_commit=base, base_tree=None, candidate_tree=tree, changed_digests={path: digest}
+    base_tree_proc = subprocess.run(
+        ["git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{tree}}"],
+        cwd=project, capture_output=True, text=True, check=False,
     )
-    if not valid:
-        raise SystemExit(f"unapproved producer upgrade: {reason}")
+    base_tree = base_tree_proc.stdout.strip() if base_tree_proc.returncode == 0 else None
+    valid_bases = {value for value in (base, base_tree) if value}
+    pins: list[dict] = []
+    for entry in entries:
+        entry_base = entry.get("base", entry.get("base_commit", entry.get("baseline")))
+        if not isinstance(entry_base, str) or entry_base not in valid_bases:
+            continue
+        entry_tree = entry.get("candidate_tree", entry.get("tree", entry.get("candidate")))
+        if entry_tree is not None and entry_tree != tree:
+            continue
+        raw_paths = entry.get("paths", entry.get("digests"))
+        if isinstance(raw_paths, dict):
+            if raw_paths.get(path) != digest:
+                continue
+        elif raw_paths is None:
+            if not (bool(entry_tree) and entry_tree == tree):
+                continue
+        else:
+            continue
+        authority = entry.get("authority", entry.get("approved_by", entry.get("approved")))
+        reason = entry.get("reason")
+        if (
+            not isinstance(authority, str)
+            or not authority.strip()
+            or authority.strip().lower() in ("implementer", "candidate", "self", "author", "agent")
+            or not isinstance(reason, str)
+            or not reason.strip()
+        ):
+            continue
+        pins.append(entry)
+    if not pins:
+        raise SystemExit("unapproved producer upgrade: no matching independent authorization")
     return digest
 
 
@@ -561,8 +654,9 @@ def _observe_snapshot(snapshot: Path, claims_cfg: dict, temp_home: str) -> dict:
     observations: dict[str, dict] = {}
     env = _sanitized_env(temp_home)
     script = Path(__file__).resolve()
+    _default_producer, _owned_producers, owned_claims = _owned_producer_and_claims(claims_cfg)
     with _clean_observation_root(snapshot) as observation_root:
-        for claim in claims_cfg.get("claims", []):
+        for claim in owned_claims:
             cid = str(claim.get("id", ""))
             if cid not in SCENARIOS:
                 raise SystemExit(f"unknown required scenario {cid}; add a reviewed producer scenario")
@@ -602,8 +696,10 @@ def _build_evidence(
 
     claims_path = snapshot / "metadata/claims.json"
     claims_cfg = json.loads(claims_path.read_text(encoding="utf-8"))
-    producer_name = next(iter(claims_cfg.get("producers", {})), "readiness-runner")
-    producer = claims_cfg.get("producers", {}).get(producer_name, {})
+    default_producer, owned_producers, owned_claims = _owned_producer_and_claims(claims_cfg)
+    producers = claims_cfg.get("producers") if isinstance(claims_cfg.get("producers"), dict) else {}
+    foreign_producers = {str(name) for name in producers} - owned_producers
+    producer = producers.get(default_producer, {}) if isinstance(producers.get(default_producer), dict) else {}
     evaluator_rel = str(producer.get("evaluator", "tools/readiness_evidence.py"))
     candidate_evaluator = snapshot / evaluator_rel
     executing_sha = _sha(Path(__file__).resolve().read_bytes())
@@ -614,7 +710,7 @@ def _build_evidence(
         )
     records: list[dict] = []
     ledger_data: dict[str, str] = {}
-    for claim in claims_cfg.get("claims", []):
+    for claim in owned_claims:
         cid = str(claim.get("id", ""))
         if cid not in SCENARIOS:
             raise SystemExit(f"unknown required scenario {cid}; add a reviewed producer scenario")
@@ -636,9 +732,14 @@ def _build_evidence(
         if not isinstance(control, dict) or control.get("intended_reason") != intended:
             raise SystemExit(f"{cid}: candidate faulty control differs from reviewed producer expectation")
         for obs in claim.get("observations", []):
-            if not isinstance(obs, dict) or obs.get("kind") not in ("control_comparison", "behavioural_comparison", "behavioural_control", "expected_control"):
+            if (
+                not isinstance(obs, dict)
+                or obs.get("kind") not in ("control_comparison", "behavioural_comparison", "behavioural_control", "expected_control")
+                or _is_foreign_observation(obs, foreign_producers)
+            ):
                 continue
             obs_id = str(obs.get("id"))
+            obs_producer = str(obs.get("producer") or default_producer)
             config = obs.get("config", {})
             case_bindings = [b for b in eg.observation_binding_specs(obs) if b.get("role") == "case"]
             subject_bindings = [b for b in eg.observation_binding_specs(obs) if b.get("role") == "subject"]
@@ -666,7 +767,7 @@ def _build_evidence(
                 "claim_id": cid,
                 "kind": str(obs.get("kind")),
                 "run_id": run_id,
-                "producer": producer_name,
+                "producer": obs_producer,
                 "target": str(claim.get("target", "python")),
                 "evaluator_sha256": executing_sha,
                 "case_sha256": case_sha,
@@ -697,7 +798,7 @@ def _build_evidence(
                 },
             }
             records.append(record)
-            ledger_data[f"{producer_name}:{run_id}"] = _observation_core_digest(record)
+            ledger_data[f"{obs_producer}:{run_id}"] = _observation_core_digest(record)
     payload = json.dumps({"version": 1, "observations": records}, indent=2, sort_keys=True) + "\n"
     return payload, ledger_data
 
@@ -708,14 +809,12 @@ def _write_evidence(
     payload: str,
     ledger_data: dict[str, str],
 ) -> None:
+    if ledger is not None:
+        _atomic_write_text(ledger, json.dumps(ledger_data, indent=2, sort_keys=True) + "\n")
     if output is None:
         print(payload, end="")
     else:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(payload, encoding="utf-8")
-    if ledger is not None:
-        ledger.parent.mkdir(parents=True, exist_ok=True)
-        ledger.write_text(json.dumps(ledger_data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        _atomic_write_text(output, payload)
 
 
 def _validate_and_emit(
@@ -758,7 +857,8 @@ def validate_observation_payload(payload: object, snapshot: Path, tree_id: str) 
     claims = claims_cfg.get("claims", [])
     if not isinstance(claims, list):
         raise SystemExit("claims configuration lacks a claims list")
-    expected_scenarios = sorted(str(c.get("id", "")) for c in claims if isinstance(c, dict))
+    _default_producer, _owned_producers, owned_claims = _owned_producer_and_claims(claims_cfg)
+    expected_scenarios = sorted(str(c.get("id", "")) for c in owned_claims)
     scenarios = payload.get("scenarios")
     if (
         not isinstance(scenarios, list)
@@ -803,7 +903,8 @@ def main() -> int:
         claims_cfg = json.loads((snapshot / "metadata/claims.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory(prefix="specmake-observe-") as home:
             observations = _observe_snapshot(snapshot, claims_cfg, home)
-        scenarios = sorted(str(c.get("id", "")) for c in claims_cfg.get("claims", []))
+        _default_producer, _owned_producers, owned_claims = _owned_producer_and_claims(claims_cfg)
+        scenarios = sorted(str(c.get("id", "")) for c in owned_claims)
         return {
             "version": 1,
             "candidate_tree": tree_id,

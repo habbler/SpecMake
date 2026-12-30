@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import fnmatch
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -392,8 +393,11 @@ def _evaluate_claim_control(
     candidate_root: Path,
     ledger_path: Path | None,
     loaded_observations: list[t.Record] | None = None,
+    requirement: str = "",
 ) -> t.Record:
     _loaded_observations = loaded_observations or []
+    fr = str(requirement or claim.get("requirement") or "this requirement")
+    cid = str(claim.get("id") or "")
     observations = claim.get("observations", [])
     obs_list = [o for o in observations if isinstance(o, dict)] if isinstance(observations, list) else []
     kinds = {str(o.get("kind")) for o in obs_list}
@@ -408,15 +412,30 @@ def _evaluate_claim_control(
         if str(o.get("kind")) in evidence_guidance.CONTROL_KINDS
         or ("faulty_control" in o and "good" in str(o)) or "expected_outcome" in o
     ]
+    declared_checks: list[str] = []
+    for key in ("mapped_check", "check"):
+        val = claim.get(key)
+        if isinstance(val, str) and val.strip():
+            declared_checks.append(val.strip())
+    raw_checks = claim.get("checks")
+    if isinstance(raw_checks, list):
+        for item in raw_checks:
+            if isinstance(item, str) and item.strip():
+                declared_checks.append(item.strip())
+    for obs in obs_list:
+        for key in ("check", "test"):
+            val = obs.get(key)
+            if isinstance(val, str) and val.strip():
+                declared_checks.append(val.strip())
     specs = _control_specs(claim)
-    control_checks: list[str] = []
     for control in specs:
         if isinstance(control, str):
-            control_checks.append(control)
+            if control.strip():
+                declared_checks.append(control.strip())
         elif isinstance(control, dict):
             test = control.get("test") or control.get("check") or control.get("mapped_check") or control.get("name")
-            if isinstance(test, str) and test:
-                control_checks.append(test)
+            if isinstance(test, str) and test.strip():
+                declared_checks.append(test.strip())
             intended = control.get("intended_reason") or control.get("expected_failure") or control.get("reason")
             if not isinstance(intended, str) or not intended.strip():
                 return {
@@ -426,14 +445,21 @@ def _evaluate_claim_control(
                 }
         else:
             return {"status": "incomplete", "reason": "malformed faulty control declaration", "next_action": None}
-    for check_name in control_checks:
-        if check_name not in mapped_tests:
+    if control_obs or (kinds & {"classifier_check", "unit_test"}) or specs:
+        for check_name in declared_checks:
+            if check_name not in mapped_tests:
+                return {
+                    "status": "stale",
+                    "reason": f"check {check_name} is not a current mapped check for {fr}",
+                    "next_action": None,
+                }
+    if control_obs:
+        if not mapped_tests:
             return {
-                "status": "stale",
-                "reason": f"faulty control check {check_name} is not a current mapped check for this requirement",
+                "status": "pending",
+                "reason": f"{fr} lacks a mapped check for behavioural claim {cid}",
                 "next_action": None,
             }
-    if control_obs:
         if specs and len(control_obs) < len(specs):
             return {
                 "status": "pending",
@@ -1002,7 +1028,7 @@ def inspect_readiness(
     baseline: str | None,
     candidate: str | None = None,
     candidate_tree: str | None = None,
-    staged: bool = True,
+    staged: bool | None = None,
     ledger_path: Path | None = None,
     authorization: Path | None = None,
     controller_verifier_digests: dict[str, str] | None = None,
@@ -1010,45 +1036,53 @@ def inspect_readiness(
 ) -> t.Record:
     """Compute the pre-PR readiness summary without executing candidate code."""
     root = root.resolve()
-    staged_mode = bool(staged and candidate is None and candidate_tree is None)
+    staged_mode = (
+        (candidate is None and candidate_tree is None)
+        if staged is None
+        else bool(staged and candidate is None and candidate_tree is None)
+    )
     invalid_reason: str | None = None
     base_commit: str | None = None
     base_tree: str | None = None
     candidate_commit: str | None = None
-    candidate_tree = None
+    resolved_tree: str | None = None
     unstaged_differences = False
     if candidate and candidate_tree:
         invalid_reason = "ambiguous comparison: choose one candidate revision or tree"
     if not baseline:
         invalid_reason = invalid_reason or "baseline revision is required for readiness comparison"
-    elif staged and (candidate or candidate_tree):
+    elif staged is True and (candidate or candidate_tree):
         invalid_reason = invalid_reason or "ambiguous comparison: choose staged snapshot or candidate revision, not both"
+    elif staged is False and not (candidate or candidate_tree):
+        invalid_reason = invalid_reason or "ambiguous comparison: supply a candidate revision or tree when staged mode is disabled"
     if invalid_reason is None:
         try:
             base_commit = _resolve_commit(root, str(baseline))
             base_tree = _resolve_tree(root, str(baseline))
             if candidate_tree:
-                candidate_tree = _resolve_tree(root, str(candidate_tree))
+                resolved_tree = _resolve_tree(root, str(candidate_tree))
                 try:
                     candidate_commit = _resolve_commit(root, str(candidate_tree))
                 except Exception:
-                    candidate_commit = candidate_tree
+                    candidate_commit = resolved_tree
             elif candidate:
                 try:
                     candidate_commit = _resolve_commit(root, str(candidate))
                 except Exception:
                     candidate_commit = _resolve_tree(root, str(candidate))
-                candidate_tree = _resolve_tree(root, str(candidate))
+                resolved_tree = _resolve_tree(root, str(candidate))
             else:
-                candidate_tree = staged_tree(root)
+                resolved_tree = staged_tree(root)
                 head_proc = _git(root, "rev-parse", "--verify", "HEAD", check=False)
-                candidate_commit = head_proc.stdout.decode().strip() or candidate_tree
+                candidate_commit = head_proc.stdout.decode().strip() or resolved_tree
                 diff_proc = _git(root, "diff", "--name-only", "--no-ext-diff", check=False)
                 unstaged_differences = bool(diff_proc.stdout.strip())
         except Exception as exc:
             invalid_reason = str(exc)
+    candidate_tree = resolved_tree
     if invalid_reason is not None:
         report = decide({
+            "_root": str(root),
             "schema_version": SCHEMA_VERSION,
             "version": SCHEMA_VERSION,
             "base": base_commit,
@@ -1072,7 +1106,7 @@ def inspect_readiness(
             "invalid_reason": invalid_reason,
             "compared": {"base": base_commit, "candidate_tree": candidate_tree, "staged": staged_mode, "unstaged_differences": unstaged_differences},
         })
-        return public_readiness(report) if public else report
+        return public_readiness(report, root=root) if public else report
 
     assert base_tree is not None and candidate_tree is not None
     blocking_gaps: list[t.Record] = []
@@ -1659,11 +1693,11 @@ def inspect_readiness(
                 # Reject unrelated passing tests used as classifier evidence.
                 for obs in claim.get("observations", []) if isinstance(claim.get("observations"), list) else []:
                     if isinstance(obs, dict) and obs.get("kind") in ("classifier_check", "unit_test"):
-                        test_name = obs.get("test")
+                        test_name = obs.get("test") or obs.get("check")
                         mapped_fr_tests = set(assessed_reqs.get(fr, {}).get("tests", []))
-                        if isinstance(test_name, str) and test_name not in mapped_fr_tests:
+                        if isinstance(test_name, str) and test_name.strip() and test_name.strip() not in mapped_fr_tests:
                             disposition = "unverifiable"
-                            reason = f"unrelated passing test {test_name} is not mapped to {fr}"
+                            reason = f"check {test_name.strip()} is not a current mapped check for {fr}"
                             next_action = {"summary": f"bind {cid} to a mapped check for {fr}/{ac}", "command": None}
                             break
                 if disposition == "supported":
@@ -1678,6 +1712,7 @@ def inspect_readiness(
                         candidate_root=cand_snap,
                         ledger_path=effective_ledger,
                         loaded_observations=observations,
+                        requirement=fr,
                     )
                     if control.get("status") != "supported":
                         raw_control_status = str(control.get("status", "incomplete"))
@@ -1758,6 +1793,7 @@ def inspect_readiness(
                 })
 
         state = {
+            "_root": str(root),
             "schema_version": SCHEMA_VERSION,
             "version": SCHEMA_VERSION,
             "base": base_commit,
@@ -1802,7 +1838,7 @@ def inspect_readiness(
             },
         }
         result = decide(state)
-        return public_readiness(result) if public else result
+        return public_readiness(result, root=root) if public else result
 
 
 def _unavailable_measurements() -> list[t.Record]:
@@ -1818,19 +1854,33 @@ def _unavailable_measurements() -> list[t.Record]:
 
 def _sanitize_text(value: object, root_strings: list[str]) -> str:
     text = str(value)
-    for raw in root_strings:
-        if raw:
-            text = text.replace(raw, "<path>")
-    text = re.sub(r"/[^\s:'\"]+", "<path>", text)
+    for raw in sorted((r for r in root_strings if r), key=len, reverse=True):
+        text = re.sub(re.escape(raw) + r"[^\s:'\")\]]*", "<path>", text)
+    text = re.sub(
+        r"(?:^|(?<=[\s('\":=\[]))/(?:tmp|var|home|Users|private|opt|usr|etc|mnt|root|run|srv|proc|sys|dev)(?:/[^\s:'\")\]]*)*",
+        "<path>",
+        text,
+    )
+    text = re.sub(r"[A-Za-z]:\\[^\s:'\")\]]+", "<path>", text)
     return text
 
 
-def public_readiness(report: t.Record) -> t.Record:
+def public_readiness(report: t.Record, *, root: Path | str | None = None) -> t.Record:
     """Allowlisted public projection with no private rationale or machine paths."""
-    roots = [str(report.get("_root", ""))] if report.get("_root") else []
+    roots: list[str] = []
+    if root is not None and str(root):
+        roots.append(str(Path(root).resolve()))
+        roots.append(str(root))
+    if report.get("_root"):
+        roots.append(str(report.get("_root")))
+    tmp_dir = tempfile.gettempdir()
+    if tmp_dir:
+        roots.append(tmp_dir)
+        roots.append(str(Path(tmp_dir).resolve()))
+    roots = list(dict.fromkeys(r for r in roots if r))
     public_gaps = []
     for gap in report.get("blocking_gaps", []):
-        item = {
+        item: t.Record = {
             "requirement": gap.get("requirement"),
             "ac": gap.get("ac"),
             "target": gap.get("target"),
@@ -1840,6 +1890,20 @@ def public_readiness(report: t.Record) -> t.Record:
             "reason": _sanitize_text(gap.get("reason", ""), roots),
             "next_action": None,
         }
+        gap_check = gap.get("mapped_check")
+        if gap_check is not None:
+            item["mapped_check"] = (
+                evidence_guidance.sanitize_public_id(gap_check)
+                if isinstance(gap_check, str) and gap_check
+                else None
+            )
+        gap_ref = gap.get("evidence_reference")
+        if gap_ref is not None:
+            item["evidence_reference"] = (
+                evidence_guidance.sanitize_public_id(gap_ref)
+                if isinstance(gap_ref, str) and gap_ref
+                else None
+            )
         nxt = gap.get("next_action")
         if isinstance(nxt, dict):
             item["next_action"] = {
@@ -1878,13 +1942,23 @@ def public_readiness(report: t.Record) -> t.Record:
     }
     coverage = []
     for item in report.get("coverage", []):
+        cov_check = item.get("mapped_check")
+        cov_ref = item.get("evidence_reference")
         coverage.append({
             "claim": item.get("claim"),
             "requirement": item.get("requirement"),
             "ac": item.get("ac"),
             "target": item.get("target"),
-            "mapped_check": item.get("mapped_check"),
-            "evidence_reference": item.get("evidence_reference"),
+            "mapped_check": (
+                evidence_guidance.sanitize_public_id(cov_check)
+                if isinstance(cov_check, str) and cov_check
+                else None
+            ),
+            "evidence_reference": (
+                evidence_guidance.sanitize_public_id(cov_ref)
+                if isinstance(cov_ref, str) and cov_ref
+                else None
+            ),
             "disposition": item.get("disposition"),
             "reason": _sanitize_text(item.get("reason", ""), roots),
             "next_action": item.get("next_action") if not isinstance(item.get("next_action"), dict) else {
@@ -2013,6 +2087,53 @@ def controller_decision_error(data: object, *, base: str, candidate_tree: str) -
     if gaps != 0:
         return "controller readiness decision reports blocking gaps"
     return None
+
+
+def write_controller_handoff(
+    decision_path: Path,
+    handoff_path: Path,
+    *,
+    base: str,
+    candidate_tree: str,
+    repo: Path,
+) -> t.Record:
+    """Validate a controller readiness decision and write the minimal handoff file."""
+    decision = json.loads(decision_path.read_text(encoding="utf-8"))
+    if not isinstance(decision, dict):
+        raise SystemExit("controller decision must be a JSON object")
+    version = decision.get("version")
+    if type(version) is not int or version != 1:
+        raise SystemExit("controller decision requires integer version 1")
+    if decision.get("base") != base or decision.get("candidate_tree") != candidate_tree:
+        raise SystemExit("controller decision does not match the exact base and candidate tree")
+    if decision.get("overall") != "ready":
+        raise SystemExit("controller decision is not ready")
+    gaps = decision.get("blocking_gaps")
+    if not isinstance(gaps, list):
+        raise SystemExit("controller decision lacks a blocking_gaps list")
+    if gaps:
+        raise SystemExit("controller decision reports blocking gaps")
+    handoff: t.Record = {
+        "version": 1,
+        "base": base,
+        "candidate_tree": candidate_tree,
+        "overall": "ready",
+        "blocking_gaps": len(gaps),
+    }
+    authorized: dict[str, str] = {}
+    for rel in PROTECTED_VERIFIER_PATHS:
+        base_blob = _git(repo, "rev-parse", f"{base}:{rel}", check=False)
+        cand_blob = _git(repo, "rev-parse", f"{candidate_tree}:{rel}", check=False)
+        if base_blob.returncode != 0 or cand_blob.returncode != 0 or base_blob.stdout != cand_blob.stdout:
+            if cand_blob.returncode == 0:
+                content = _git(repo, "show", f"{candidate_tree}:{rel}").stdout
+                authorized[rel] = hashlib.sha256(content).hexdigest()
+            else:
+                authorized[rel] = "missing"
+    if authorized:
+        handoff["authorized_verifier_paths"] = authorized
+    handoff_path.write_text(json.dumps(handoff, sort_keys=True) + "\n", encoding="utf-8")
+    return handoff
 
 
 def admission_errors(base_root: Path, candidate_root: Path, *, baseline: str | None = None,

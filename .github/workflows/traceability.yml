@@ -134,55 +134,14 @@ jobs:
             cat "$work/decision.json"
             exit "$code"
           fi
-          python3 -I - "$work/decision.json" "$decision_file" "$BASE" "$candidate_tree" <<'PY'
-          import hashlib, json, pathlib, subprocess, sys
-          decision = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          if not isinstance(decision, dict):
-              raise SystemExit("controller decision must be a JSON object")
-          version = decision.get("version")
-          if type(version) is not int or version != 1:
-              raise SystemExit("controller decision requires integer version 1")
-          if decision.get("base") != sys.argv[3] or decision.get("candidate_tree") != sys.argv[4]:
-              raise SystemExit("controller decision does not match the exact base and candidate tree")
-          if decision.get("overall") != "ready":
-              raise SystemExit("controller decision is not ready")
-          gaps = decision.get("blocking_gaps")
-          if not isinstance(gaps, list):
-              raise SystemExit("controller decision lacks a blocking_gaps list")
-          if gaps:
-              raise SystemExit("controller decision reports blocking gaps")
-          handoff = {
-              "version": 1,
-              "base": sys.argv[3],
-              "candidate_tree": sys.argv[4],
-              "overall": "ready",
-              "blocking_gaps": len(gaps),
-          }
-          protected = (
-              "implementations/python/readiness.py",
-              "implementations/python/evidence_guidance.py",
-              "implementations/python/change_gate.py",
-              "tools/readiness_evidence.py",
+          python3 -I - "$work/decision.json" "$decision_file" "$BASE" "$candidate_tree" "$trusted" <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, sys.argv[5])
+          from implementations.python import readiness
+          readiness.write_controller_handoff(
+              pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]),
+              base=sys.argv[3], candidate_tree=sys.argv[4], repo=pathlib.Path.cwd(),
           )
-          authorized = {}
-          for rel in protected:
-              base_blob = subprocess.run(
-                  ["git", "rev-parse", f"{sys.argv[3]}:{rel}"],
-                  capture_output=True, text=True, check=False,
-              )
-              cand_blob = subprocess.run(
-                  ["git", "rev-parse", f"{sys.argv[4]}:{rel}"],
-                  capture_output=True, text=True, check=False,
-              )
-              if base_blob.returncode != 0 or cand_blob.returncode != 0 or base_blob.stdout != cand_blob.stdout:
-                  if cand_blob.returncode == 0:
-                      content = subprocess.check_output(["git", "show", f"{sys.argv[4]}:{rel}"])
-                      authorized[rel] = hashlib.sha256(content).hexdigest()
-                  else:
-                      authorized[rel] = "missing"
-          if authorized:
-              handoff["authorized_verifier_paths"] = authorized
-          pathlib.Path(sys.argv[2]).write_text(json.dumps(handoff, sort_keys=True) + "\n", encoding="utf-8")
           PY
           if [ -f "$ledger" ]; then
             cp "$ledger" "$ledger_handoff"

@@ -1018,6 +1018,27 @@ def compare_controls(
         else:
             reason = f"faulty control inconclusive: {faulty_reason}"
         return {"status": "inconclusive", "reason": reason, "good": good_state, "faulty": faulty_state}
+    faulty_dict: t.Record = faulty if isinstance(faulty, dict) else {}
+    raw_reason_val = faulty_dict.get("reason")
+    if not isinstance(raw_reason_val, str) or not raw_reason_val.strip():
+        raw_reason_val = faulty_dict.get("failure_reason")
+    raw_observed_reason = raw_reason_val.strip() if isinstance(raw_reason_val, str) else ""
+    if not isinstance(faulty, dict) or not raw_observed_reason:
+        return {
+            "status": "inconclusive",
+            "reason": "faulty control lacks an explicit observed failure reason",
+            "good": good_state,
+            "faulty": faulty_state,
+        }
+    payload_keys = ("result", "observable", "payload", "output", "result_payload", "observable_result")
+    if isinstance(good, dict) and any(k in good for k in payload_keys):
+        if not any(k in faulty_dict for k in payload_keys):
+            return {
+                "status": "inconclusive",
+                "reason": "faulty control weakened to exit status without observed result payload",
+                "good": good_state,
+                "faulty": faulty_state,
+            }
     if expected is not None and expected != "":
         good_case = good if isinstance(good, dict) else {}
         good_payload = _observable_payload(good_case)
@@ -1029,7 +1050,7 @@ def compare_controls(
                 for key, value in expected.items():
                     if key == "result":
                         continue
-                    if key in good_case and canonical(good_case[key]) != canonical(value):
+                    if key not in good_case or canonical(good_case[key]) != canonical(value):
                         matched = False
                         break
         elif isinstance(expected, dict) and isinstance(good_case.get("result"), dict):
@@ -1048,10 +1069,6 @@ def compare_controls(
                 "result", good_case.get("observable", good_case.get("result_payload", good_payload.get("result", good_payload)))
             )
             matched = canonical(actual) == canonical(expected)
-            if not matched and isinstance(expected, str) and isinstance(actual, (dict, list)):
-                # A descriptive expectation names the promise; structured result comparisons
-                # still distinguish good and faulty payloads below.
-                matched = bool(expected.strip())
         if not matched:
             return {
                 "status": "stale",
@@ -1061,15 +1078,8 @@ def compare_controls(
             }
     if intended_reason:
         want = str(intended_reason).strip().lower()
-        faulty_dict: t.Record = faulty if isinstance(faulty, dict) else {}
-        got = str(
-            faulty_dict.get("reason")
-            or faulty_dict.get("failure_reason")
-            or faulty_dict.get("intended_reason")
-            or faulty_reason
-            or ""
-        ).strip().lower()
-        if want and want not in got and got not in want:
+        got = raw_observed_reason.strip().lower()
+        if want and (not got or want not in got):
             return {
                 "status": "inconclusive",
                 "reason": f"faulty control failed for a different reason: {got or 'unknown'}",
@@ -1077,7 +1087,7 @@ def compare_controls(
                 "faulty": faulty_state,
             }
     good_payload = _observable_payload(good if isinstance(good, dict) else {})
-    faulty_payload = _observable_payload(faulty if isinstance(faulty, dict) else {})
+    faulty_payload = _observable_payload(faulty_dict)
     if good_payload and faulty_payload and observable_digest(good_payload) == observable_digest(faulty_payload):
         return {
             "status": "inconclusive",
@@ -3018,14 +3028,14 @@ def run_cli(root: t.Path, index: t.Index, args: t.Namespace) -> int:
             from . import readiness
         else:
             import readiness
-        candidate = getattr(args, "candidate_tree", None) or getattr(args, "candidate", None)
         public = bool(getattr(args, "public", False))
         rep = readiness.inspect_readiness(
             root,
             index,
             baseline=getattr(args, "baseline", None),
-            candidate=candidate,
-            staged=not bool(candidate),
+            candidate=getattr(args, "candidate", None),
+            candidate_tree=getattr(args, "candidate_tree", None),
+            staged=None,
             ledger_path=ledger,
             authorization=getattr(args, "authorization", None),
             public=public,

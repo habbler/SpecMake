@@ -5,7 +5,7 @@
       "claim_id": "CLM-73-COVERAGE",
       "config_sha256": "26f8667779e15d8064483219e3b31104d68629caa56e5022804c676e43790b2d",
       "control_sha256": "ecf0d7c1a08e773c9400bca063516c5ea4594c95f656b25e829786233396ceec",
-      "evaluator_sha256": "43b45caba52d90aa429e9f7c353a0352383e5152844fefd5311877937c8c31bf",
+      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
       "exit_code": 0,
       "expectation_sha256": "0b462c3cc696157b3195cc3ad77adf165681e6c24d1f70855ebdc0743a5258e5",
       "faulty": {
@@ -43,16 +43,16 @@
         "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "f730f95e746cd94dbdc7b778077a3d790e1238c38b9815033d8cf2841dc72087",
         "input:implementations/python/readiness.py:function:readiness.decide": "94649e1d1ef295b3946f5203d93fdae70057ab1f34bae555b05ceebda1faa2cb",
         "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "79884d07cf28b306d603c99bfef5d01ecb0af13a27df72c119a05e70f84f01ce"
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-73-COVERAGE",
       "producer": "readiness-runner",
       "run_id": "run-OBS-73-COVERAGE",
-      "source_sha256": "79884d07cf28b306d603c99bfef5d01ecb0af13a27df72c119a05e70f84f01ce",
+      "source_sha256": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "f2a6ad064f8c211ebd40b8a0231ab0dacfc8bd6a1464ef5e1fbb6bf3a496f541"
+        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
       }
     },
     {
@@ -60,7 +60,7 @@
       "claim_id": "CLM-73-CONTROLS",
       "config_sha256": "cad02df2dbf1e6d07e1a45bdd3bc8ee3030abaa3649888a7e326fdf46aeb99fe",
       "control_sha256": "a62f92a5b4d6bc0ce009659e8585f1c801a2bdeea190c332973667b1fda9bc78",
-      "evaluator_sha256": "43b45caba52d90aa429e9f7c353a0352383e5152844fefd5311877937c8c31bf",
+      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
       "exit_code": 0,
       "expectation_sha256": "50c76904fdb04a8f3c78c1728c34db8c2a185c8c3388b42825bd6f2e1da31192",
       "faulty": {
@@ -88,7 +88,7 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
-        "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "4c39e6a17cdee9364d9b33e3a0c8bbb6ad75a3a768697c6a7d409fcae4d0cb63",
+        "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "7106e21a1d3a285df72e1808a0d47388458ce56bb7067c155775384a54b87b01",
         "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
         "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "f730f95e746cd94dbdc7b778077a3d790e1238c38b9815033d8cf2841dc72087"
       },
@@ -99,7 +99,7 @@
       "source_sha256": "f730f95e746cd94dbdc7b778077a3d790e1238c38b9815033d8cf2841dc72087",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "f2a6ad064f8c211ebd40b8a0231ab0dacfc8bd6a1464ef5e1fbb6bf3a496f541"
+        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
       }
     },
     {
@@ -107,7 +107,7 @@
       "claim_id": "CLM-73-ADMISSION",
       "config_sha256": "e23718a9078a4a9614e1c0a5b979d55a5da4a1d8a9848d91d469499b9fa06d58",
       "control_sha256": "6c7c54fc079b17551889f1562e966e488833620a9fadd16d4e2d9959ed664b99",
-      "evaluator_sha256": "43b45caba52d90aa429e9f7c353a0352383e5152844fefd5311877937c8c31bf",
+      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
       "exit_code": 0,
       "expectation_sha256": "eacce6a0ad583bafe4fd64d0dacd7b6bebd0ef1d956edcbc82bdd26139002927",
       "faulty": {
@@ -149,7 +149,7 @@
       "source_sha256": "aec815c83c6005f8ce3475a45930106f98de58d9f4e383721949ffa2b0987080",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "f2a6ad064f8c211ebd40b8a0231ab0dacfc8bd6a1464ef5e1fbb6bf3a496f541"
+        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
       }
     },
     {
@@ -157,7 +157,7 @@
       "claim_id": "CLM-73-LEGACY",
       "config_sha256": "1d546571178036bc189acb76717c8a14e9f89655555e33de5c4ca034db2a6eb8",
       "control_sha256": "1cc57360463e12d4e6efe9e48c94ad150f8a873f8f3310be163d04efe16e95ea",
-      "evaluator_sha256": "43b45caba52d90aa429e9f7c353a0352383e5152844fefd5311877937c8c31bf",
+      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
       "exit_code": 0,
       "expectation_sha256": "809c48b8d6535617e4193dc4aeb24c69db9602d9d87390a2a4def0a14ab4effd",
       "faulty": {
@@ -189,16 +189,16 @@
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
         "input:implementations/python/readiness.py:function:readiness._claim_supporting_inputs_changed": "a36fd556ce9e92d6a7ac31a04408760d504cb502f4e4fdc5e2efbe56cd1d7419",
         "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "79884d07cf28b306d603c99bfef5d01ecb0af13a27df72c119a05e70f84f01ce"
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-73-LEGACY",
       "producer": "readiness-runner",
       "run_id": "run-OBS-73-LEGACY",
-      "source_sha256": "79884d07cf28b306d603c99bfef5d01ecb0af13a27df72c119a05e70f84f01ce",
+      "source_sha256": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "f2a6ad064f8c211ebd40b8a0231ab0dacfc8bd6a1464ef5e1fbb6bf3a496f541"
+        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
       }
     },
     {
@@ -206,7 +206,7 @@
       "claim_id": "CLM-74-ADDITIONS",
       "config_sha256": "2a30aee1b77eed685d3ff57f1f90d84f92f7c2eb52aa21818b6eed94bffc0422",
       "control_sha256": "9dad4a78009bf0db66f3b820267edae36c4df91715ebbc0a7476d6fde9935374",
-      "evaluator_sha256": "43b45caba52d90aa429e9f7c353a0352383e5152844fefd5311877937c8c31bf",
+      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
       "exit_code": 0,
       "expectation_sha256": "64f5c7517d5fc04409ff4c8cd35496378edf03de9937f1b6ce50c204db2e7e83",
       "faulty": {
@@ -247,7 +247,7 @@
       "source_sha256": "18cf08e725b88bd7d012e5bd6a3af65741fe1a63298f60ffeeffc322ec04ed37",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "f2a6ad064f8c211ebd40b8a0231ab0dacfc8bd6a1464ef5e1fbb6bf3a496f541"
+        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
       }
     },
     {
@@ -255,7 +255,7 @@
       "claim_id": "CLM-75-SNAPSHOT",
       "config_sha256": "9718d08c47bba9507459a11b9141fb9a208773c3d21cb109a57d65e46c58039e",
       "control_sha256": "77ad3f5ead9c95114b68769b7e3fce5ea6ff07abb5385fbec6caa39e37f89839",
-      "evaluator_sha256": "43b45caba52d90aa429e9f7c353a0352383e5152844fefd5311877937c8c31bf",
+      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
       "exit_code": 0,
       "expectation_sha256": "fda91586cfe781f12a81511bc92fec2d5c71fad5f19e7e5be4ce3c739c9550ea",
       "faulty": {
@@ -289,16 +289,16 @@
         "case:tests/abstract/evidence-guidance.md:clause:AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
         "input:implementations/python/readiness.py:function:readiness._trusted_ledger_path": "684d23e8243cd14dedfd05f6d1bc7782db8ea9b93da7724c12d19c580e55cf3d",
         "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "79884d07cf28b306d603c99bfef5d01ecb0af13a27df72c119a05e70f84f01ce"
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-75-SNAPSHOT",
       "producer": "readiness-runner",
       "run_id": "run-OBS-75-SNAPSHOT",
-      "source_sha256": "79884d07cf28b306d603c99bfef5d01ecb0af13a27df72c119a05e70f84f01ce",
+      "source_sha256": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "f2a6ad064f8c211ebd40b8a0231ab0dacfc8bd6a1464ef5e1fbb6bf3a496f541"
+        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
       }
     },
     {
@@ -306,7 +306,7 @@
       "claim_id": "CLM-75-GROWTH",
       "config_sha256": "256cb27b2730f83200b3e69f3b63919ce745584eeed54993f0d8b879d7bf53eb",
       "control_sha256": "301040207db7d7621e0c3b0e03d3aa9be3121348680ab245d2a8a5d9bc83216c",
-      "evaluator_sha256": "43b45caba52d90aa429e9f7c353a0352383e5152844fefd5311877937c8c31bf",
+      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
       "exit_code": 0,
       "expectation_sha256": "fdaed2036b22f373435fc22cb047e528ba2fa41461cef9d98e360de8940891d1",
       "faulty": {
@@ -347,7 +347,7 @@
       "source_sha256": "79d7edca0c65437b7bc7de12c86559dbf6400b9db6da10bc11336b52d0bc51f0",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "f2a6ad064f8c211ebd40b8a0231ab0dacfc8bd6a1464ef5e1fbb6bf3a496f541"
+        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
       }
     }
   ],
