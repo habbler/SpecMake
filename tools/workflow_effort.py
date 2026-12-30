@@ -343,31 +343,88 @@ def _option_values(tokens: list[str], flags: set[str]) -> tuple[dict[str, str], 
 
 
 def _unittest_discover(tokens: list[str], cwd: Path) -> tuple[str, str | None, dict[str, int]]:
-    values, positional, ambiguous = _option_values(
-        tokens, {"-s", "--start-directory", "-p", "--pattern", "-t", "--top-level-directory", "-k"}
-    )
-    if positional:
+    start: str | None = None
+    top_level: str | None = None
+    pattern: str | None = None
+    keywords: list[str] = []
+    ambiguous = False
+    harmless_flags = {
+        "-v", "--verbose", "-q", "--quiet", "-f", "--failfast", "-c", "--catch",
+        "-b", "--buffer", "--locals",
+    }
+    value_flags = {
+        "-s": "start", "--start-directory": "start",
+        "-p": "pattern", "--pattern": "pattern",
+        "-t": "top", "--top-level-directory": "top",
+        "-k": "keyword",
+    }
+
+    def assign(kind: str, raw: str) -> None:
+        nonlocal start, top_level, pattern, ambiguous
+        if kind == "keyword":
+            value = _safe_filter(raw)
+            if value is None:
+                ambiguous = True
+            else:
+                keywords.append(value)
+            return
+        value = _safe_relative_path(raw)
+        if value is None:
+            ambiguous = True
+            return
+        if kind == "start":
+            start = value
+        elif kind == "top":
+            top_level = value
+        else:
+            pattern = value
+
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if token in harmless_flags:
+            index += 1
+            continue
+        if token == "--durations":
+            if index + 1 >= len(tokens):
+                ambiguous = True
+                break
+            index += 2
+            continue
+        if token.startswith("--durations="):
+            index += 1
+            continue
+        if token in value_flags:
+            if index + 1 >= len(tokens):
+                ambiguous = True
+                break
+            assign(value_flags[token], tokens[index + 1])
+            index += 2
+            continue
+        if token.startswith("--") and "=" in token:
+            name, _, raw = token.partition("=")
+            if name in value_flags and value_flags[name] != "keyword":
+                assign(value_flags[name], raw)
+                index += 1
+                continue
+            ambiguous = True
+            break
+        if token.startswith("-") and not token.startswith("--") and len(token) > 2:
+            short = "-" + token[1]
+            if short in value_flags:
+                assign(value_flags[short], token[2:])
+                index += 1
+                continue
+        if token.startswith("-"):
+            ambiguous = True
+            break
         ambiguous = True
-    start_raw = values.get("-s", values.get("--start-directory"))
-    top_raw = values.get("-t", values.get("--top-level-directory"))
-    start = _safe_relative_path(start_raw) if start_raw is not None else None
-    top_level = _safe_relative_path(top_raw) if top_raw is not None else None
-    if start_raw is not None and start is None:
-        ambiguous = True
-    if top_raw is not None and top_level is None:
-        ambiguous = True
-    pattern_raw = values.get("-p", values.get("--pattern"))
-    keyword_raw = values.get("-k")
-    pattern = _safe_filter(pattern_raw) if pattern_raw is not None else None
-    keyword = _safe_filter(keyword_raw) if keyword_raw is not None else None
-    if pattern_raw is not None and pattern is None:
-        ambiguous = True
-    if keyword_raw is not None and keyword is None:
-        ambiguous = True
+        break
     if ambiguous:
         return "test", None, {"commands": 1, "test_attempts": 1}
-    default_pattern = pattern_raw is None or pattern_raw == "test*.py"
-    filtered = keyword_raw is not None or not default_pattern
+    pattern_value = pattern
+    default_pattern = pattern_value is None or pattern_value == "test*.py"
+    filtered = bool(keywords) or not default_pattern
     canonical_full = (
         not filtered
         and start in FULL_DISCOVERY_SCOPES
@@ -379,8 +436,8 @@ def _unittest_discover(tokens: list[str], cwd: Path) -> tuple[str, str | None, d
         "snapshot": _snapshot_digest(cwd),
         "start": start,
         "top_level": top_level,
-        "pattern": pattern,
-        "keyword": keyword,
+        "pattern": pattern_value,
+        "keywords": keywords,
     }
     if canonical_full:
         return "full_suite", _digest(payload), {"commands": 1, "full_suites": 1}
@@ -1344,6 +1401,7 @@ def replay(
     record: str,
     *,
     source: Path | None = None,
+    store_root: Path | None = None,
 ) -> Record:
     if scenario not in ("shared", "guidance", "typing", "collision"):
         raise ValueError("unknown replay scenario")
@@ -1360,6 +1418,8 @@ def replay(
     if size_value < 1:
         raise ValueError("size must be positive")
     source_root = (source or ROOT).resolve()
+    session_store = (store_root or ROOT).resolve()
+    session_store.mkdir(parents=True, exist_ok=True)
     source_revision, source_dirty = _git_identity(source_root)
     tool_revision, _ = _git_identity(ROOT)
     source_instrumented = (
@@ -1382,7 +1442,7 @@ def replay(
         if record_enabled:
             session_id = f"replay-{scenario}-{size_value}-{variant_value}-{os.urandom(4).hex()}"
             session_dir = recorder.create_session(
-                ROOT, session_id, scenario, BASE_SHA,
+                session_store, session_id, scenario, BASE_SHA,
                 size=size_value, variant=variant_value,
                 fixture_digest=fixture_digest,
                 config_digest=config_digest,
@@ -1450,7 +1510,7 @@ def replay(
                 ]
                 if record_enabled and session_id is not None:
                     code, out, err, _ = run_command(
-                        ROOT, session_id, "review", argv, capture=True, cwd=checkout,
+                        session_store, session_id, "review", argv, capture=True, cwd=checkout,
                     )
                 else:
                     code, out, err, _ = _run_unrecorded(argv, checkout)
@@ -1481,7 +1541,7 @@ def replay(
                 for argv in commands:
                     if record_enabled and session_id is not None:
                         code, out, err, _ = run_command(
-                            ROOT, session_id, "guidance", argv, capture=True, cwd=checkout,
+                            session_store, session_id, "guidance", argv, capture=True, cwd=checkout,
                         )
                     else:
                         code, out, err, _ = _run_unrecorded(argv, checkout)
@@ -1526,7 +1586,7 @@ def replay(
                 for argv in commands:
                     if record_enabled and session_id is not None:
                         code, out, err, _ = run_command(
-                            ROOT, session_id, "typing", argv, capture=True, cwd=checkout,
+                            session_store, session_id, "typing", argv, capture=True, cwd=checkout,
                         )
                     else:
                         code, out, err, _ = _run_unrecorded(argv, checkout)
@@ -1555,7 +1615,7 @@ def replay(
                 ]
                 if record_enabled and session_id is not None:
                     code, out, err, _ = run_command(
-                        ROOT, session_id, "discover", argv, capture=True, cwd=checkout,
+                        session_store, session_id, "discover", argv, capture=True, cwd=checkout,
                     )
                 else:
                     code, out, err, _ = _run_unrecorded(argv, checkout)
@@ -1567,7 +1627,7 @@ def replay(
                 fixture_actions = ["edit-spec-b-FR-98"]
                 if record_enabled and session_id is not None:
                     code, out, err, _ = run_command(
-                        ROOT, session_id, "discover", argv, capture=True, cwd=checkout,
+                        session_store, session_id, "discover", argv, capture=True, cwd=checkout,
                     )
                 else:
                     code, out, err, _ = _run_unrecorded(argv, checkout)
@@ -1598,10 +1658,10 @@ def replay(
                 )
             if record_enabled and session_id is not None and session_dir is not None:
                 try:
-                    recorder.finish_session(ROOT, session_id, "complete")
+                    recorder.finish_session(session_store, session_id, "complete")
                 except Exception as exc:
                     errors.append(f"could not finish recorder session: {exc}")
-                export = recorder.export_session(ROOT, session_id)
+                export = recorder.export_session(session_store, session_id)
                 if scenario == "shared":
                     if source_instrumented:
                         errors.extend(_check_shared_export(export, size_value, variant_value, None))
@@ -1664,7 +1724,7 @@ def replay(
         finally:
             if record_enabled and session_id is not None:
                 try:
-                    recorder.remove_session(ROOT, session_id)
+                    recorder.remove_session(session_store, session_id)
                 except Exception:
                     pass
 

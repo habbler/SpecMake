@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "cc0f6b84b11a2ee089795ca470ae3b0ec3e678c5b34b60aa6fc46bcae7d88582",
+    "sha256": "72d391467a649ea1036b28bd3054ed2f35d1a2aa5fbfa72a9262e9b8d82a9d70",
     "target": {
       "format": "specification-coverage",
       "modules": [

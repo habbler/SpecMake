@@ -122,6 +122,10 @@ class Recording(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
 
+    def _replay(self, *args: object, **kwargs: object) -> dict[str, object]:
+        kwargs.setdefault("store_root", self.root / "effort-store")
+        return tool.replay(*args, **kwargs)  # type: ignore[arg-type]
+
     def test_session_lifecycle_export_and_redaction(self) -> None:
         command = [
             sys.executable, "-c",
@@ -342,7 +346,10 @@ class Recording(unittest.TestCase):
         self.assertTrue(all(e["counts"] == {"validator_launches": 1} for e in launches))
 
     def test_replay_scenarios_on_off_and_negative_controls(self) -> None:
-        store = ROOT / ".build/workflow-effort"
+        private_store = self.root / "effort-store"
+        private_store.mkdir()
+        recorder.create_session(private_store, "keep", "shared", BASE, revision=BASE, dirty=False)
+        store = private_store / ".build/workflow-effort"
         before_store = sorted(p.name for p in store.iterdir()) if store.exists() else []
         example = ROOT / "examples/evidence-guidance"
         before_example = tool._snapshot_digest(example)
@@ -350,7 +357,7 @@ class Recording(unittest.TestCase):
             for variant in ("repeated", "shared"):
                 digests = {}
                 for record in ("on", "off"):
-                    report = tool.replay("shared", size, variant, record)
+                    report = self._replay("shared", size, variant, record)
                     digests[record] = report["normalized_result_digest"]
                     self.assertTrue(report["ok"], report.get("errors"))
                     self.assertEqual(report["sample_count"], 1)
@@ -376,7 +383,7 @@ class Recording(unittest.TestCase):
         for scenario in ("guidance", "collision"):
             digests = {}
             for record in ("on", "off"):
-                report = tool.replay(scenario, None, None, record)
+                report = self._replay(scenario, None, None, record)
                 digests[record] = report["normalized_result_digest"]
                 self.assertTrue(report["ok"], report.get("errors"))
                 self.assertEqual(report["approval_writes"], 0)
@@ -392,16 +399,18 @@ class Recording(unittest.TestCase):
         self.assertEqual(tool._snapshot_digest(example), before_example)
         after_store = sorted(p.name for p in store.iterdir()) if store.exists() else []
         self.assertEqual(after_store, before_store)
+        self.assertIn("keep", after_store)
+        recorder.remove_session(private_store, "keep")
         # Typing is blocked without the separately provisioned recovery environment.
         with mock.patch.object(tool, "_typing_checker", return_value={"available": False, "version": None}):
-            blocked = tool.replay("typing", None, None, "on")
+            blocked = self._replay("typing", None, None, "on")
         self.assertTrue(blocked["blocked"])
         self.assertFalse(blocked["ok"])
         self.assertEqual(blocked["errors"], ["typing recovery environment missing or lacks mypy"])
         # If the pinned environment is provisioned, the same replay completes with two attempts.
         recovery = ROOT / ".build/typing/bin/python"
         if recovery.exists():
-            report = tool.replay("typing", None, None, "on")
+            report = self._replay("typing", None, None, "on")
             self.assertTrue(report["ok"], report.get("errors"))
             validate_export(self, report["export"])
             self.assertEqual(report["summary"]["commands"], 2)
@@ -409,11 +418,11 @@ class Recording(unittest.TestCase):
             self.assertEqual(report["summary"]["repeats"], 0)
             self.assertEqual(report["summary"]["retries"], 1)
             self.assertEqual(report["summary"]["recoveries"], 1)
-            off = tool.replay("typing", None, None, "off")
+            off = self._replay("typing", None, None, "off")
             self.assertTrue(off["ok"], off.get("errors"))
         # Unknown internal coverage prevents a claimed improvement.
         with mock.patch.dict(os.environ, {recorder.ENV_INTERNAL: "off"}):
-            disabled = tool.replay("shared", 10, "repeated", "on")
+            disabled = self._replay("shared", 10, "repeated", "on")
         self.assertFalse(disabled["ok"])
         self.assertTrue(disabled["inconclusive"])
         self.assertEqual(disabled["coverage"]["internal_instrumentation"], "unavailable")
@@ -449,8 +458,8 @@ class Recording(unittest.TestCase):
         return destination
 
     def test_replay_result_identity_and_omitted_validator_witness(self) -> None:
-        original_on = tool.replay("shared", 10, "shared", "on")
-        original_off = tool.replay("shared", 10, "shared", "off")
+        original_on = self._replay("shared", 10, "shared", "on")
+        original_off = self._replay("shared", 10, "shared", "off")
         self.assertTrue(original_on["ok"], original_on.get("errors"))
         self.assertTrue(original_off["ok"], original_off.get("errors"))
         self.assertEqual(original_on["normalized_result_digest"], original_off["normalized_result_digest"])
@@ -497,8 +506,8 @@ class Recording(unittest.TestCase):
             )
             self.assertIn(marker, text)
             workload.write_text(text.replace(marker, injection + marker, 1), encoding="utf-8")
-            tampered_on = tool.replay("shared", 10, "shared", "on", source=copy)
-            tampered_off = tool.replay("shared", 10, "shared", "off", source=copy)
+            tampered_on = self._replay("shared", 10, "shared", "on", source=copy)
+            tampered_off = self._replay("shared", 10, "shared", "off", source=copy)
             self.assertFalse(tampered_on["ok"])
             self.assertTrue(tampered_on["errors"])
             self.assertTrue(tampered_off["ok"], tampered_off.get("errors"))
@@ -517,7 +526,7 @@ class Recording(unittest.TestCase):
             ),
             encoding="utf-8",
         )
-        missing = tool.replay("shared", 10, "shared", "off", source=missing_copy)
+        missing = self._replay("shared", 10, "shared", "off", source=missing_copy)
         self.assertFalse(missing["ok"])
         self.assertIsNone(missing["normalized_result_digest"])
         empty_copy = self._copy_source("empty-result")
@@ -529,7 +538,7 @@ class Recording(unittest.TestCase):
             ),
             encoding="utf-8",
         )
-        empty = tool.replay("shared", 10, "shared", "off", source=empty_copy)
+        empty = self._replay("shared", 10, "shared", "off", source=empty_copy)
         self.assertFalse(empty["ok"])
         self.assertIsNotNone(empty["normalized_result_digest"])
         # Actual validator launches: an independent fixture witness records two executions
@@ -669,25 +678,106 @@ class Recording(unittest.TestCase):
         self.assertEqual(focused_repeat["summary"]["focused_attempts"], 2)
         self.assertEqual(focused_repeat["summary"]["full_suites"], 0)
         self.assertEqual(focused_repeat["summary"]["command_repeats"], 1)
+        # Attached/separate selectors, repeated -k, harmless verbosity and unknown switches.
+        attached = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-ptest_development.py", "-ktest_acceptance_and_mapping", "-v"],
+            ROOT, meta,
+        )
+        separate = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-p", "test_development.py", "-k", "test_acceptance_and_mapping", "-v"],
+            ROOT, meta,
+        )
+        self.assertEqual(attached[0], "test")
+        self.assertEqual(attached[1], separate[1])
+        self.assertEqual(attached[2].get("test_attempts"), 1)
+        self.assertNotIn("full_suites", attached[2])
+        multi_key = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-ptest_development.py", "-ktest_acceptance_and_mapping",
+             "-ktest_shared_preservation_groups", "-v"],
+            ROOT, meta,
+        )
+        self.assertEqual(multi_key[0], "test")
+        self.assertNotEqual(multi_key[1], attached[1])
+        self.assertNotEqual(multi_key[1], None)
+        unknown_switch = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python", "--unknown"],
+            ROOT, meta,
+        )
+        self.assertEqual(unknown_switch[0], "test")
+        self.assertIsNone(unknown_switch[1])
+        self.assertEqual(unknown_switch[2].get("test_attempts"), 1)
+        # One real child pair using attached options.
+        recorder.create_session(self.root, "attached-pair", "probe", BASE, revision=BASE, dirty=False)
+        for keyword in ("test_acceptance_and_mapping", "test_shared_preservation_groups"):
+            code, _, _, _ = tool.run_command(
+                self.root, "attached-pair", "test",
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+                 "-ptest_development.py", f"-k{keyword}", "-v"],
+                capture=True, cwd=ROOT,
+            )
+            self.assertEqual(code, 0)
+        recorder.finish_session(self.root, "attached-pair", "complete")
+        attached_export = recorder.export_session(self.root, "attached-pair")
+        self.assertEqual(attached_export["summary"]["focused_attempts"], 2)
+        self.assertEqual(attached_export["summary"]["full_suites"], 0)
+        self.assertEqual(attached_export["summary"]["command_repeats"], 0)
+        # Tiny temporary Git fixture with two commits: aliases equal, distinct commits differ,
+        # unavailable ref abstains offline.
+        git_repo = self.root / "git-fixture"
+        git_repo.mkdir()
+        def git(*args: str) -> str:
+            run = subprocess.run(["git", *args], cwd=git_repo, capture_output=True, text=True, check=False)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            return run.stdout.strip()
+        git("init", "-q")
+        git("config", "user.name", "Fixture")
+        git("config", "user.email", "fixture@example.invalid")
+        (git_repo / "state.txt").write_text("one\n", encoding="utf-8")
+        git("add", "state.txt")
+        git("commit", "-qm", "first")
+        first_commit = git("rev-parse", "HEAD")
+        (git_repo / "state.txt").write_text("two\n", encoding="utf-8")
+        git("add", "state.txt")
+        git("commit", "-qm", "second")
+        second_commit = git("rev-parse", "HEAD")
         next_head = tool.classify_command(
             [sys.executable, "implementations/python/specmake.py", "next", "--renewals",
              "--baseline", "HEAD", "--json"],
-            ROOT, meta,
+            git_repo, meta,
         )
-        next_base = tool.classify_command(
+        next_second = tool.classify_command(
             [sys.executable, "implementations/python/specmake.py", "next", "--renewals",
-             "--baseline", "0a0041e", "--json"],
-            ROOT, meta,
+             "--baseline", second_commit, "--json"],
+            git_repo, meta,
+        )
+        next_second_short = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "next", "--renewals",
+             "--baseline", second_commit[:8], "--json"],
+            git_repo, meta,
+        )
+        next_first = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "next", "--renewals",
+             "--baseline", first_commit, "--json"],
+            git_repo, meta,
+        )
+        unavailable = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "next", "--renewals",
+             "--baseline", "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef", "--json"],
+            git_repo, meta,
         )
         self.assertEqual(next_head[0], "guidance_inspection")
-        self.assertEqual(next_base[0], "guidance_inspection")
         self.assertIsNotNone(next_head[1])
-        self.assertIsNotNone(next_base[1])
-        self.assertNotEqual(next_head[1], next_base[1])
+        self.assertEqual(next_head[1], next_second[1])
+        self.assertEqual(next_head[1], next_second_short[1])
+        self.assertNotEqual(next_head[1], next_first[1])
+        self.assertIsNone(unavailable[1])
         unsupported_next = tool.classify_command(
             [sys.executable, "implementations/python/specmake.py", "next", "FR-11",
              "--ledger", f"/tmp/{SENTINEL}"],
-            ROOT, meta,
+            git_repo, meta,
         )
         self.assertIsNone(unsupported_next[1])
         self.assertNotIn(SENTINEL, json.dumps(unsupported_next))
