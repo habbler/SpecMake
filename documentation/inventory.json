@@ -682,7 +682,7 @@
       "AC-66",
       "FM-58"
     ],
-    "digest": "c58003469eb2dc59772e71364d0367da50f1bd52380a3eec55e8a56db9496eae",
+    "digest": "18a44f72d9a1cbd32b088f8ade19aa753b71ca73a133f18b7c1e7743ebe2d0af",
     "id": "AC-69",
     "path": "tests/abstract/evidence-guidance.md",
     "title": "Review renewal diffs and advisory similarity grouping"
@@ -723,6 +723,40 @@
     "id": "AC-72",
     "path": "tests/abstract/workflow-effort.md",
     "title": "Frozen scenario replays, on/off comparison and negative controls"
+  },
+  {
+    "depends": [
+      "AC-66",
+      "AC-68",
+      "FM-62"
+    ],
+    "digest": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+    "id": "AC-73",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Behavioural readiness coverage and faulty controls"
+  },
+  {
+    "depends": [
+      "AC-69",
+      "FM-63"
+    ],
+    "digest": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
+    "id": "AC-74",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Repeated added review reasons"
+  },
+  {
+    "depends": [
+      "AC-68",
+      "AC-69",
+      "AC-73",
+      "AC-74",
+      "FM-64"
+    ],
+    "digest": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
+    "id": "AC-75",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Pre-PR readiness summary, growth and determinism"
   },
   {
     "depends": [
@@ -1339,6 +1373,13 @@
     "id": "ADR-53",
     "path": "architecture/decisions/workflow-effort.md",
     "title": "Opt-in local recorder with one version 1 export projection"
+  },
+  {
+    "depends": [],
+    "digest": "487f730d95c2af3656e49434a6c5ae2e27abdb4d46e1de54b5a7509b1c9f7fd2",
+    "id": "ADR-54",
+    "path": "architecture/decisions/evidence-readiness.md",
+    "title": "Trusted behavioural readiness and advisory pre-PR summary"
   },
   {
     "depends": [
@@ -2247,7 +2288,7 @@
       "FM-55",
       "FR-68"
     ],
-    "digest": "dadfda6df00da536e99fe0467d6f9988f3bb1d0a0664ecf4791f90ba2d721429",
+    "digest": "5151a451845017370ec2643b92b30dce563c57d83a31a4122d8c77f9c4991b70",
     "id": "FM-58",
     "path": "specifications/formal/evidence-guidance.md",
     "title": "Renewal comparison and normalized rationale grouping"
@@ -2287,6 +2328,40 @@
     "id": "FM-61",
     "path": "specifications/formal/workflow-effort.md",
     "title": "Frozen replays, independent oracles and on/off comparison"
+  },
+  {
+    "depends": [
+      "FM-55",
+      "FM-57",
+      "FR-72"
+    ],
+    "digest": "a8cb96ce34eee1194fc2ca276872f4172509c5277c62526e3e67085b7bdeedd5",
+    "id": "FM-62",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Trusted behavioural readiness decision"
+  },
+  {
+    "depends": [
+      "FM-58",
+      "FR-73"
+    ],
+    "digest": "fad45dc32844032fb71d9a24ec96cb5e166f0d806adcf00b80a9033640f99f46",
+    "id": "FM-63",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Repeated reason-addition grouping"
+  },
+  {
+    "depends": [
+      "FM-57",
+      "FM-58",
+      "FM-62",
+      "FM-63",
+      "FR-74"
+    ],
+    "digest": "1254d9705d9242de993cd4e5b0b3cfcc3e0b48c2869568b5ae0930b4ae44d215",
+    "id": "FM-64",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Readiness summary projection and growth accounting"
   },
   {
     "depends": [
@@ -3071,7 +3146,7 @@
       "FR-12",
       "FR-65"
     ],
-    "digest": "166788b672d381cfac97de72be11dbd2cea9c03867c95c056c50d4ea765d6d71",
+    "digest": "6efa128e36762db32fb235a0e9dc58fb0d49e7d6c401d735333219a18a2e6e66",
     "id": "FR-68",
     "path": "specifications/functional/evidence-guidance.md",
     "title": "Inspect contract-review renewals and advisory rationale groups"
@@ -3117,6 +3192,52 @@
     "id": "FR-71",
     "path": "specifications/functional/workflow-effort.md",
     "title": "Replay frozen workflow scenarios with independent oracle checks and negative controls"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-12",
+      "FR-27",
+      "FR-28",
+      "FR-34",
+      "FR-44",
+      "FR-65",
+      "FR-67"
+    ],
+    "digest": "7e6e969008f80242a83108bf67080415e0723d4b7092da268580283f8fd06b49",
+    "id": "FR-72",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Require current behavioural coverage and distinguish faulty controls for new framework delivery"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-12",
+      "FR-68"
+    ],
+    "digest": "ee0d9e1d5c621674c7b427e03c59abaa4009adc6f62ea7ec5f258aadef218ea3",
+    "id": "FR-73",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Detect repeated added review-reason passages advisably"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-11",
+      "FR-28",
+      "FR-34",
+      "FR-67",
+      "FR-68",
+      "FR-72",
+      "FR-73"
+    ],
+    "digest": "8cdb9065e8d674ea46bd48184aace4cf75d168dcd7aac6d16f1070a13e2a0527",
+    "id": "FR-74",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Give one inexpensive versioned pre-PR readiness summary"
   },
   {
     "depends": [
@@ -3547,7 +3668,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "72ba2b6da77a71f280a07b09db76d0649834819c82f55face85f8378c84d1a16",
+    "digest": "ed0cc2c299e70e7b48d354a2ee763e7b04171648a31e2742b9856c060d7b1198",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -3619,7 +3740,7 @@
     "depends": [
       "SK-15"
     ],
-    "digest": "118fd471ce084406ace8c981066d7b18d85e302c5584170508e2348ca003e23e",
+    "digest": "c80bf1a8e3a4d534403dc007f400bf8356ab78b1cbed1822c9c641e23adc415a",
     "id": "PROC-15",
     "path": ".agents/skills/prepare-pull-request/SKILL.md",
     "title": "prepare-pull-request"
@@ -3831,10 +3952,13 @@
       "FR-69",
       "FR-70",
       "FR-71",
+      "FR-72",
+      "FR-73",
+      "FR-74",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "53eb55e9338960594a801cf222dd93d3fbadba738b11b3f66208417d3690dc6e",
+    "digest": "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"
@@ -3971,9 +4095,12 @@
       "FR-45",
       "FR-46",
       "FR-47",
+      "FR-72",
+      "FR-73",
+      "FR-74",
       "RULE-03"
     ],
-    "digest": "9311719c9368f78304d5547f25fc1338332fc6fc8d910a78d8c6e07dced51bfc",
+    "digest": "092b887a429257642186839b84aa3525aff6e2ba5c0fbd41fef63948c012be20",
     "id": "SK-15",
     "path": ".agents/skills/prepare-pull-request/contract.json",
     "title": "prepare-pull-request contract"

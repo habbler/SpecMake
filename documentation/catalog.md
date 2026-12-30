@@ -75,6 +75,9 @@ Generated from identified sections. Edit the sources.
 | AC-70 | [Opt-in recorder, bounded store, export v1 and redaction](../tests/abstract/workflow-effort.md) | AC-09, AC-10, FM-59 |
 | AC-71 | [Planner and validator instrumentation, repeat accounting and warnings](../tests/abstract/workflow-effort.md) | AC-10, AC-28, AC-70, FM-60 |
 | AC-72 | [Frozen scenario replays, on/off comparison and negative controls](../tests/abstract/workflow-effort.md) | AC-66, AC-67, AC-68, AC-69, AC-71, FM-61 |
+| AC-73 | [Behavioural readiness coverage and faulty controls](../tests/abstract/evidence-guidance.md) | AC-66, AC-68, FM-62 |
+| AC-74 | [Repeated added review reasons](../tests/abstract/evidence-guidance.md) | AC-69, FM-63 |
+| AC-75 | [Pre-PR readiness summary, growth and determinism](../tests/abstract/evidence-guidance.md) | AC-68, AC-69, AC-73, AC-74, FM-64 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -128,6 +131,7 @@ Generated from identified sections. Edit the sources.
 | ADR-51 | [Opt-in provenance-bound behavioural claims and pure single-verdict guidance](../architecture/decisions/evidence-guidance.md) | AC-66, AC-67, AC-68, ADR-01, FM-55, FM-56, FM-57, FR-65, FR-66, FR-67 |
 | ADR-52 | [Advisory normalized rationale grouping and value-level public redaction](../architecture/decisions/evidence-guidance.md) | AC-27, AC-67, AC-69, ADR-47, FM-56, FM-58, FR-66, FR-68 |
 | ADR-53 | [Opt-in local recorder with one version 1 export projection](../architecture/decisions/workflow-effort.md) | AC-70, AC-71, AC-72, ADR-01, ADR-51, FM-59, FM-60, FM-61, FR-69, FR-70, FR-71 |
+| ADR-54 | [Trusted behavioural readiness and advisory pre-PR summary](../architecture/decisions/evidence-readiness.md) |  |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -219,6 +223,9 @@ Generated from identified sections. Edit the sources.
 | FM-59 | [Bounded local session store and version 1 exchange contract](../specifications/formal/workflow-effort.md) | FM-09, FM-29, FR-69 |
 | FM-60 | [Semantic repeats, retries, instrumentation facts and advisory warnings](../specifications/formal/workflow-effort.md) | FM-29, FM-59, FR-70 |
 | FM-61 | [Frozen replays, independent oracles and on/off comparison](../specifications/formal/workflow-effort.md) | FM-55, FM-56, FM-57, FM-58, FM-60, FR-71 |
+| FM-62 | [Trusted behavioural readiness decision](../specifications/formal/evidence-guidance.md) | FM-55, FM-57, FR-72 |
+| FM-63 | [Repeated reason-addition grouping](../specifications/formal/evidence-guidance.md) | FM-58, FR-73 |
+| FM-64 | [Readiness summary projection and growth accounting](../specifications/formal/evidence-guidance.md) | FM-57, FM-58, FM-62, FM-63, FR-74 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -289,6 +296,9 @@ Generated from identified sections. Edit the sources.
 | FR-69 | [Record opt-in local workflow effort sessions and export version 1 JSON](../specifications/functional/workflow-effort.md) | BR-01, BR-03, FR-11, FR-12 |
 | FR-70 | [Instrument shared preservation planning and validator launches without changing outcomes](../specifications/functional/workflow-effort.md) | BR-01, BR-03, FR-12, FR-26, FR-27, FR-69 |
 | FR-71 | [Replay frozen workflow scenarios with independent oracle checks and negative controls](../specifications/functional/workflow-effort.md) | BR-01, BR-03, FR-65, FR-66, FR-67, FR-68, FR-69, FR-70 |
+| FR-72 | [Require current behavioural coverage and distinguish faulty controls for new framework delivery](../specifications/functional/evidence-guidance.md) | BR-01, BR-03, FR-12, FR-27, FR-28, FR-34, FR-44, FR-65, FR-67 |
+| FR-73 | [Detect repeated added review-reason passages advisably](../specifications/functional/evidence-guidance.md) | BR-01, BR-03, FR-12, FR-68 |
+| FR-74 | [Give one inexpensive versioned pre-PR readiness summary](../specifications/functional/evidence-guidance.md) | BR-01, BR-03, FR-11, FR-28, FR-34, FR-67, FR-68, FR-72, FR-73 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -354,7 +364,7 @@ Generated from identified sections. Edit the sources.
 | SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, FR-43, FR-45, RULE-03 |
 | SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, FR-58, FR-59, FR-60, FR-61, FR-62, FR-63, FR-64, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FM-17, FR-06, RULE-01, RULE-03 |
-| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, FR-65, FR-66, FR-67, FR-68, FR-69, FR-70, FR-71, RULE-01, RULE-03 |
+| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, FR-65, FR-66, FR-67, FR-68, FR-69, FR-70, FR-71, FR-72, FR-73, FR-74, RULE-01, RULE-03 |
 | SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-08, FR-13, FR-45, RULE-03, RULE-04, RULE-05 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, FM-17, FR-32, FR-38, FR-45, RULE-03 |
 | SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FM-19, FM-20, FM-21, FR-01, FR-02, FR-07, FR-15, FR-20, FR-21, FR-45, RULE-03 |
@@ -362,7 +372,7 @@ Generated from identified sections. Edit the sources.
 | SK-12 | [resolve-issue contract](../.agents/skills/resolve-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
-| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FM-17, FR-09, FR-10, FR-11, FR-14, FR-26, FR-28, FR-29, FR-34, FR-35, FR-36, FR-37, FR-44, FR-45, FR-46, FR-47, RULE-03 |
+| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FM-17, FR-09, FR-10, FR-11, FR-14, FR-26, FR-28, FR-29, FR-34, FR-35, FR-36, FR-37, FR-44, FR-45, FR-46, FR-47, FR-72, FR-73, FR-74, RULE-03 |
 | SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FM-17, FR-01, FR-16, FR-17, FR-18, FR-19, FR-21, FR-22, FR-25, FR-38, FR-45, RULE-03 |
 | SK-17 | [specmake-repair contract](../.agents/skills/specmake-repair/contract.json) | AC-22, FM-02, FM-17, FR-04, FR-05, FR-23, FR-24, FR-45, RULE-03 |
 | SK-18 | [ontology-maintenance contract](../.agents/skills/ontology-maintenance/contract.json) | FM-17, FR-38, FR-42, FR-43, FR-46, RULE-03 |

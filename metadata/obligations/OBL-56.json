@@ -1,0 +1,35 @@
+{
+  "title": "Require behavioural evidence for new framework features and flag repetitive reviews and excessive growth before PR",
+  "kind": "development",
+  "question": "How should SpecMake require trusted behavioural coverage and rejected faulty controls for new framework delivery, detect repeated added review-reason passages across individual and shared decisions, and provide one deterministic pre-PR readiness summary with advisory growth without granting candidate self-authorization or deleting tests?",
+  "links": {
+    "requirement": [
+      "FR-72",
+      "FR-73",
+      "FR-74"
+    ],
+    "contract": [
+      "FM-62",
+      "FM-63",
+      "FM-64"
+    ],
+    "acceptance": [
+      "AC-73",
+      "AC-74",
+      "AC-75"
+    ],
+    "decision": [
+      "ADR-54"
+    ]
+  },
+  "cases": {
+    "behavioural-readiness": "Block uncovered framework ACs and missing/faulty controls; preserve legacy and consumer behaviour; carry enrolled obligations; reject candidate trust/ledger/verifier self-authorization in AC-73.",
+    "repeated-reason-addition": "Group equal normalized added passages of at least eight words across at least three decisions, count shared decisions once and preserve unknown history in AC-74.",
+    "pre-pr-readiness-summary": "Project versioned deterministic readiness JSON with growth by category, trial advisory thresholds, renames, binary disclosure, unavailable measurements and public redaction in AC-75."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

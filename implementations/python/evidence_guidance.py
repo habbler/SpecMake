@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import ast
 from contextlib import contextmanager
+import difflib
+import hashlib
 import heapq
 from html import escape
 import json
@@ -176,8 +178,11 @@ def load_claims(root: t.Path, rows: t.Rows) -> t.Record | None:
     raw = records.load(path)
     if not isinstance(raw, dict) or type(raw.get("version")) is not int or raw["version"] != 1:
         raise ValueError("claims configuration requires integer version 1")
-    if set(raw) - {"version", "producers", "claims"}:
-        raise ValueError(f"unknown claims configuration fields {sorted(set(raw) - {'version', 'producers', 'claims'})}")
+    allowed_config = {"version", "producers", "claims", "exclusions"}
+    if set(raw) - allowed_config:
+        raise ValueError(f"unknown claims configuration fields {sorted(set(raw) - allowed_config)}")
+    if "exclusions" in raw and not isinstance(raw["exclusions"], list):
+        raise ValueError("claims configuration exclusions must be a list")
     producers = raw.get("producers", {})
     if not isinstance(producers, dict) or any(
         not isinstance(pid, str) or not pid.strip() or not isinstance(pspec, dict) or not isinstance(pspec.get("kind"), str)
@@ -918,6 +923,526 @@ def verify_mutation_observation(
     }
 
 
+CONTROL_KINDS = frozenset({
+    "control_comparison",
+    "behavioural_comparison",
+    "behavioural_control",
+    "expected_control",
+})
+
+
+def _observable_payload(case: t.Record) -> t.Record:
+    """Return the complete observable result without dropping blockers or fallback."""
+    if not isinstance(case, dict):
+        return {}
+    for key in ("result", "observable", "payload", "output", "result_payload", "observable_result"):
+        if key in case:
+            value = case[key]
+            if isinstance(value, dict):
+                merged = {k: v for k, v in case.items() if k not in (
+                    "run_id", "producer", "observation_id", "claim_id", "kind", "target",
+                    "evaluator_sha256", "source_sha256", "case_sha256", "config_sha256",
+                    "test_digests", "expectation_sha256", "control_sha256", "duration_ms",
+                    "elapsed_ms", "timing", "timestamp", "started_at", "finished_at",
+                )}
+                merged["result"] = value
+                return merged
+            return dict(case)
+    allowed = (
+        "result", "observable", "payload", "output", "result_payload", "observable_result", "counts", "blockers", "fallback",
+        "changes", "residuals", "support", "groups", "uncertainty", "exit_code",
+        "stdout", "stderr", "stdout_sha256", "stderr_sha256", "reason", "error",
+        "passed", "failed", "crashed", "status", "outcome", "value", "values",
+    )
+    return {k: case[k] for k in allowed if k in case}
+
+
+def observable_digest(value: object) -> str:
+    return outputs.sha(canonical(value).encode("utf-8"))
+
+
+def _case_state(case: object) -> tuple[str, str]:
+    """Classify a good or faulty case as passed, failed or inconclusive."""
+    if not isinstance(case, dict):
+        return "inconclusive", "missing case object"
+    if case.get("missing") or case.get("fixture_missing"):
+        return "inconclusive", "missing fixture"
+    if case.get("crashed") or case.get("crash") or case.get("timeout"):
+        return "inconclusive", "case crashed or timed out"
+    if case.get("error") not in (None, False, "", [], {}):
+        return "inconclusive", f"case error: {str(case.get('error'))[:120]}"
+    exit_code = case.get("exit_code")
+    if exit_code is not None:
+        if type(exit_code) is not int:
+            return "inconclusive", "invalid exit code"
+        if exit_code < 0 or exit_code >= 128:
+            return "inconclusive", f"case terminated by signal ({exit_code})"
+    if isinstance(case.get("passed"), bool):
+        if case["passed"]:
+            return "passed", "passed"
+        return "failed", str(case.get("reason") or case.get("failure_reason") or "reported failure")
+    if isinstance(case.get("failed"), bool):
+        if case["failed"]:
+            return "failed", str(case.get("reason") or case.get("failure_reason") or "reported failure")
+        return "passed", "passed"
+    if isinstance(case.get("rejected"), bool):
+        if case["rejected"]:
+            return "failed", str(case.get("reason") or case.get("failure_reason") or "reported rejection")
+        return "passed", "passed"
+    if exit_code is not None:
+        if exit_code == 0:
+            return "passed", "exit 0"
+        return "failed", str(case.get("reason") or case.get("failure_reason") or f"exit {exit_code}")
+    return "inconclusive", "missing explicit outcome"
+
+
+def compare_controls(
+    expected: object,
+    good: object,
+    faulty: object,
+    intended_reason: str | None = None,
+) -> t.Record:
+    """Pure independent comparison of a good result and a distinguishing faulty control."""
+    good_state, good_reason = _case_state(good)
+    if good_state != "passed":
+        return {
+            "status": "inconclusive",
+            "reason": f"good case did not pass: {good_reason}",
+            "good": good_state,
+            "faulty": "not_evaluated",
+        }
+    faulty_state, faulty_reason = _case_state(faulty)
+    if faulty_state != "failed":
+        if faulty_state == "passed":
+            reason = "faulty control passed instead of failing"
+        else:
+            reason = f"faulty control inconclusive: {faulty_reason}"
+        return {"status": "inconclusive", "reason": reason, "good": good_state, "faulty": faulty_state}
+    faulty_dict: t.Record = faulty if isinstance(faulty, dict) else {}
+    raw_reason_val = faulty_dict.get("reason")
+    if not isinstance(raw_reason_val, str) or not raw_reason_val.strip():
+        raw_reason_val = faulty_dict.get("failure_reason")
+    raw_observed_reason = raw_reason_val.strip() if isinstance(raw_reason_val, str) else ""
+    if not isinstance(faulty, dict) or not raw_observed_reason:
+        return {
+            "status": "inconclusive",
+            "reason": "faulty control lacks an explicit observed failure reason",
+            "good": good_state,
+            "faulty": faulty_state,
+        }
+    payload_keys = ("result", "observable", "payload", "output", "result_payload", "observable_result")
+    if isinstance(good, dict) and any(k in good for k in payload_keys):
+        if not any(k in faulty_dict for k in payload_keys):
+            return {
+                "status": "inconclusive",
+                "reason": "faulty control weakened to exit status without observed result payload",
+                "good": good_state,
+                "faulty": faulty_state,
+            }
+    if expected is not None and expected != "":
+        good_case = good if isinstance(good, dict) else {}
+        good_payload = _observable_payload(good_case)
+        matched = False
+        if isinstance(expected, dict) and "result" in expected:
+            actual_result = good_case.get("result", good_case.get("observable", good_payload.get("result")))
+            matched = canonical(actual_result) == canonical(expected["result"])
+            if matched:
+                for key, value in expected.items():
+                    if key == "result":
+                        continue
+                    if key not in good_case or canonical(good_case[key]) != canonical(value):
+                        matched = False
+                        break
+        elif isinstance(expected, dict) and isinstance(good_case.get("result"), dict):
+            actual_result = good_case["result"]
+            matched = canonical(actual_result) == canonical(expected) or all(
+                key in actual_result and canonical(actual_result[key]) == canonical(value)
+                for key, value in expected.items()
+            )
+        elif isinstance(expected, dict) and isinstance(good_payload, dict):
+            matched = canonical(good_payload) == canonical(expected) or all(
+                key in good_payload and canonical(good_payload[key]) == canonical(value)
+                for key, value in expected.items()
+            )
+        else:
+            actual = good_case.get(
+                "result", good_case.get("observable", good_case.get("result_payload", good_payload.get("result", good_payload)))
+            )
+            matched = canonical(actual) == canonical(expected)
+        if not matched:
+            return {
+                "status": "stale",
+                "reason": "observable result differs from frozen expectation",
+                "good": good_state,
+                "faulty": faulty_state,
+            }
+    if intended_reason:
+        want = str(intended_reason).strip().lower()
+        got = raw_observed_reason.strip().lower()
+        if want and (not got or want not in got):
+            return {
+                "status": "inconclusive",
+                "reason": f"faulty control failed for a different reason: {got or 'unknown'}",
+                "good": good_state,
+                "faulty": faulty_state,
+            }
+    good_payload = _observable_payload(good if isinstance(good, dict) else {})
+    faulty_payload = _observable_payload(faulty_dict)
+    if good_payload and faulty_payload and observable_digest(good_payload) == observable_digest(faulty_payload):
+        return {
+            "status": "inconclusive",
+            "reason": "good and faulty observable results are indistinguishable",
+            "good": good_state,
+            "faulty": faulty_state,
+        }
+    return {
+        "status": "supported",
+        "reason": "good case passed and faulty control failed for the intended reason",
+        "good": good_state,
+        "faulty": faulty_state,
+    }
+
+
+def _extract_control_cases(record: t.Record) -> tuple[object, object, str | None]:
+    good = record.get(
+        "good", record.get("good_result", record.get("baseline", record.get("positive", record.get("pass"))))
+    )
+    faulty = record.get(
+        "faulty", record.get("faulty_result", record.get("mutant", record.get("negative", record.get("fail"))))
+    )
+    if isinstance(record.get("cases"), list):
+        for item in record["cases"]:
+            if not isinstance(item, dict):
+                continue
+            name = str(item.get("name") or item.get("case") or item.get("kind") or "").lower()
+            if name in ("good", "baseline", "positive", "pass", "expected"):
+                good = item
+            elif name in ("faulty", "mutant", "negative", "fail", "control"):
+                faulty = item
+    elif isinstance(record.get("cases"), dict):
+        cases = record["cases"]
+        good = cases.get("good", cases.get("baseline", good))
+        faulty = cases.get("faulty", cases.get("mutant", faulty))
+    intended = (
+        record.get("intended_reason")
+        or record.get("expected_failure")
+        or record.get("failure_reason")
+        or (faulty.get("intended_reason") if isinstance(faulty, dict) else None)
+        or (faulty.get("expected_failure") if isinstance(faulty, dict) else None)
+    )
+    return good, faulty, intended
+
+
+def _markdown_clause_digest(raw: bytes, clause_id: str) -> str | None:
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    pattern = re.compile(r"^## " + re.escape(clause_id) + r"(?:[ \t].*)?$", re.M)
+    match = pattern.search(text)
+    if not match:
+        return None
+    rest = text[match.start():]
+    next_heading = re.search(r"^## ", rest[len(match.group(0)):], re.M)
+    section = rest if next_heading is None else rest[: len(match.group(0)) + next_heading.start()]
+    return outputs.sha(section.encode("utf-8"))
+
+
+def _python_qualname(node: ast.AST, path: list[str]) -> str:
+    return ".".join(path)
+
+
+def _find_python_node(tree: ast.AST, selector: str, kinds: tuple[str, ...]) -> ast.AST | None:
+    matches: list[ast.AST] = []
+
+    def walk(node: ast.AST, path: list[str]) -> None:
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                qual = _python_qualname(child, path + [child.name])
+                if "function" in kinds and (selector == qual or selector.endswith("." + qual) or qual.endswith("." + selector)):
+                    matches.append(child)
+                walk(child, path + [child.name])
+            elif isinstance(child, ast.ClassDef):
+                walk(child, path + [child.name])
+            elif isinstance(child, (ast.Assign, ast.AnnAssign)):
+                if "constant" in kinds:
+                    targets = child.targets if isinstance(child, ast.Assign) else [child.target]
+                    for target in targets:
+                        if isinstance(target, ast.Name) and target.id == selector:
+                            matches.append(child)
+                walk(child, path)
+            else:
+                walk(child, path)
+
+    walk(tree, [])
+    return matches[0] if len(matches) == 1 else None
+
+
+def binding_key(binding: t.Record) -> str:
+    role = str(binding.get("role", "input"))
+    path = str(binding.get("path", ""))
+    kind = str(binding.get("kind", "file"))
+    ident = str(binding.get("id", binding.get("selector", "")))
+    return f"{role}:{path}:{kind}:{ident}"
+
+
+def observation_binding_specs(spec: t.Record, claim_case: str | None = None) -> list[t.Record]:
+    bindings: list[t.Record] = []
+    if isinstance(spec.get("case_path"), str) and spec["case_path"]:
+        if isinstance(spec.get("case_id"), str) and spec["case_id"]:
+            bindings.append({"role": "case", "path": str(spec["case_path"]), "kind": "clause", "id": str(spec["case_id"])})
+        elif spec.get("case_kind") == "clause" and claim_case:
+            bindings.append({"role": "case", "path": str(spec["case_path"]), "kind": "clause", "id": claim_case})
+        else:
+            bindings.append({"role": "case", "path": str(spec["case_path"]), "kind": "file", "id": ""})
+    if isinstance(spec.get("subject"), str) and spec["subject"]:
+        kind = str(spec.get("subject_kind", "file"))
+        ident = spec.get("subject_selector", spec.get("subject_id", ""))
+        bindings.append({"role": "subject", "path": str(spec["subject"]), "kind": kind, "id": str(ident or "")})
+    raw_inputs = spec.get("inputs", [])
+    if isinstance(raw_inputs, list):
+        for item in raw_inputs:
+            if isinstance(item, dict) and isinstance(item.get("path"), str) and item["path"]:
+                kind = str(item.get("kind", "file"))
+                ident = item.get("id", item.get("selector", ""))
+                bindings.append({"role": "input", "path": str(item["path"]), "kind": kind, "id": str(ident or "")})
+    return bindings
+
+
+def binding_digest(root: t.Path, binding: t.Record) -> str | None:
+    try:
+        path = project.local(root, str(binding.get("path", "")))
+    except ValueError:
+        return None
+    if not path.is_file():
+        return None
+    raw = path.read_bytes()
+    kind = str(binding.get("kind", "file"))
+    ident = str(binding.get("id", binding.get("selector", "")))
+    if kind == "file":
+        return outputs.sha(raw)
+    if kind == "clause":
+        return _markdown_clause_digest(raw, ident)
+    if kind in ("function", "constant"):
+        try:
+            tree = ast.parse(raw.decode("utf-8"))
+        except (SyntaxError, UnicodeDecodeError):
+            return None
+        node = _find_python_node(tree, ident, (kind,))
+        if node is None:
+            return None
+        return outputs.sha(ast.dump(node, annotate_fields=True, include_attributes=False).encode("utf-8"))
+    return None
+
+
+def observation_binding_digests(
+    root: t.Path, spec: t.Record, claim_case: str | None = None
+) -> t.Strings:
+    result: t.Strings = {}
+    for binding in observation_binding_specs(spec, claim_case):
+        digest = binding_digest(root, binding)
+        if digest is not None:
+            result[binding_key(binding)] = digest
+    return result
+
+
+def missing_required_bindings(spec: t.Record, claim_case: str | None = None) -> list[str]:
+    specs = observation_binding_specs(spec, claim_case)
+    has_case = any(b.get("role") == "case" for b in specs)
+    has_implementation = any(b.get("role") in ("subject", "input") for b in specs)
+    missing = []
+    if not has_case:
+        missing.append("case_path")
+    if not has_implementation:
+        missing.append("subject or inputs")
+    return missing
+
+
+def verify_control_observation(
+    spec: t.Record,
+    records_for_obs: list[t.Record],
+    root: t.Path,
+    producers: t.Records,
+    ledger: t.Strings,
+    ledger_available: bool,
+    expected_target: str = "python",
+    claim_expected: object = None,
+) -> t.Record:
+    oid = str(spec["id"])
+    kind = str(spec["kind"])
+    if not records_for_obs:
+        return {
+            "id": oid,
+            "status": "pending",
+            "reason": f"missing {kind} observation {oid} with good and faulty controls",
+            "references": [],
+            "counts": {},
+            "offline_verified": False,
+        }
+    evaluated: list[t.Record] = []
+    for rec in records_for_obs:
+        run_id = str(rec.get("run_id", oid))
+        ref = f"observation:{oid}:{run_id}"
+        if rec.get("target") != expected_target:
+            evaluated.append({"status": "stale", "reason": f"wrong target {rec.get('target')!r}", "ref": ref})
+            continue
+        if rec.get("kind") not in CONTROL_KINDS and rec.get("kind") != kind:
+            evaluated.append({"status": "unverifiable", "reason": "wrong observation kind", "ref": ref})
+            continue
+        if type(rec.get("exit_code", 0)) is not int:
+            evaluated.append({"status": "unverifiable", "reason": "missing exit code", "ref": ref})
+            continue
+        claim_case = str(rec.get("claim_case") or "")
+        case_binding = next(
+            (b for b in observation_binding_specs(spec, claim_case) if b.get("role") == "case"), None
+        )
+        if case_binding is not None:
+            case_digest = binding_digest(root, case_binding)
+            if case_digest is None or case_digest != rec.get("case_sha256"):
+                evaluated.append({
+                    "status": "stale",
+                    "reason": f"missing or changed case binding {case_binding['path']}#{case_binding.get('id','')}",
+                    "ref": ref,
+                })
+                continue
+        if spec.get("test_paths"):
+            digests = rec.get("test_digests")
+            if not isinstance(digests, dict) or any(
+                not project.local(root, path).is_file()
+                or outputs.sha(project.local(root, path).read_bytes()) != digests.get(path)
+                for path in spec["test_paths"]
+            ):
+                evaluated.append({"status": "stale", "reason": "missing or changed test", "ref": ref})
+                continue
+        subject_binding = next(
+            (b for b in observation_binding_specs(spec, claim_case) if b.get("role") == "subject"), None
+        )
+        if subject_binding is not None:
+            subject_digest = binding_digest(root, subject_binding)
+            if subject_digest is None or subject_digest != rec.get("source_sha256"):
+                evaluated.append({
+                    "status": "stale",
+                    "reason": f"changed subject binding {subject_binding['path']}#{subject_binding.get('kind')}:{subject_binding.get('id','')}",
+                    "ref": ref,
+                })
+                continue
+        input_bindings = [
+            b for b in observation_binding_specs(spec, claim_case) if b.get("role") == "input"
+        ]
+        if input_bindings:
+            recorded_inputs = rec.get("input_digests")
+            if not isinstance(recorded_inputs, dict):
+                evaluated.append({"status": "stale", "reason": "missing input binding digests", "ref": ref})
+                continue
+            binding_failed = False
+            for binding in input_bindings:
+                key = binding_key(binding)
+                current = binding_digest(root, binding)
+                if current is None or recorded_inputs.get(key) != current:
+                    evaluated.append({
+                        "status": "stale",
+                        "reason": f"missing or changed input binding {binding['path']}#{binding.get('kind')}:{binding.get('id','')}",
+                        "ref": ref,
+                    })
+                    binding_failed = True
+                    break
+            if binding_failed:
+                continue
+        if spec.get("evaluator_path"):
+            efile = project.local(root, str(spec["evaluator_path"]))
+            if not efile.is_file() or outputs.sha(efile.read_bytes()) != rec.get("evaluator_sha256"):
+                evaluated.append({"status": "stale", "reason": f"changed evaluator {spec['evaluator_path']}", "ref": ref})
+                continue
+        if "config" in spec:
+            if rec.get("config_sha256") != outputs.sha(canonical(spec["config"]).encode("utf-8")):
+                evaluated.append({"status": "stale", "reason": "changed configuration digest", "ref": ref})
+                continue
+        expected = spec.get(
+            "expected_outcome",
+            spec.get("expected_result", spec.get("expected", spec.get("expected_counts", claim_expected))),
+        )
+        control = spec.get("faulty_control", spec.get("control", {}))
+        intended = None
+        if isinstance(control, dict):
+            intended = control.get("intended_reason") or control.get("expected_failure") or control.get("reason")
+        elif isinstance(control, str) and control.strip():
+            intended = control
+        if spec.get("expected_outcome", spec.get("expected_result", spec.get("expected"))) is not None:
+            if rec.get("expectation_sha256") is not None:
+                want = outputs.sha(canonical(expected).encode("utf-8"))
+                if rec.get("expectation_sha256") != want:
+                    evaluated.append({"status": "stale", "reason": "changed frozen expectation", "ref": ref})
+                    continue
+        control_spec = spec.get("faulty_control", spec.get("control"))
+        if control_spec is not None:
+            if rec.get("control_sha256") is not None:
+                want = outputs.sha(canonical(control_spec).encode("utf-8"))
+                if rec.get("control_sha256") != want:
+                    evaluated.append({"status": "stale", "reason": "changed faulty control", "ref": ref})
+                    continue
+            expected_check = None
+            if isinstance(control_spec, dict):
+                expected_check = control_spec.get("test") or control_spec.get("check") or control_spec.get("mapped_check")
+            if isinstance(expected_check, str) and expected_check.strip():
+                record_check = rec.get("check") or rec.get("test") or rec.get("mapped_check")
+                if isinstance(record_check, str) and record_check.strip() and record_check != expected_check:
+                    evaluated.append({"status": "stale", "reason": "changed faulty control check binding", "ref": ref})
+                    continue
+        auth_state, auth_note = authenticate_producer(rec, producers, root, ledger, ledger_available)
+        if auth_state == "stale":
+            evaluated.append({"status": "stale", "reason": auth_note, "ref": ref})
+            continue
+        good, faulty, rec_intended = _extract_control_cases(rec)
+        intended = intended or rec_intended or spec.get("intended_reason")
+        comparison = compare_controls(expected, good, faulty, intended)
+        if comparison["status"] != "supported":
+            evaluated.append({
+                "status": comparison["status"],
+                "reason": comparison["reason"],
+                "ref": ref,
+                "raw_ref": ref,
+                "offline_verified": False,
+            })
+            continue
+        if auth_state != "authenticated":
+            evaluated.append({
+                "status": "unverifiable",
+                "reason": auth_note,
+                "ref": ref,
+                "raw_ref": ref,
+                "offline_verified": True,
+            })
+            continue
+        evaluated.append({
+            "status": "supported",
+            "reason": f"{comparison['reason']} ({auth_note})",
+            "ref": f"{ref} ({auth_note})",
+            "raw_ref": ref,
+            "counts": rec.get("counts", {}) if isinstance(rec.get("counts"), dict) else {},
+            "offline_verified": True,
+        })
+    supported = [e for e in evaluated if e["status"] == "supported"]
+    if supported:
+        best = supported[-1]
+        return {
+            "id": oid,
+            "status": "supported",
+            "reason": best["reason"],
+            "references": [best["ref"]],
+            "counts": best.get("counts", {}),
+            "offline_verified": True,
+        }
+    latest = evaluated[-1]
+    return {
+        "id": oid,
+        "status": latest["status"],
+        "reason": latest["reason"],
+        "references": [latest.get("ref", "")],
+        "counts": {},
+        "offline_verified": bool(latest.get("offline_verified", False)),
+    }
+
+
 def verify_aux_observation(
     spec: t.Record,
     records_for_obs: list[t.Record],
@@ -993,6 +1518,10 @@ def verify_aux_observation(
         fail_reason: str | None = None
         if rec.get("exit_code", 0) != 0:
             fail_reason = f"{oid} exited with non-zero status {rec.get('exit_code')}"
+        elif "expected_outcome" in spec and canonical(rec.get("result", rec.get("observable", rec.get("counts", {})))) != canonical(spec["expected_outcome"]):
+            fail_reason = f"{oid} observable result differs from frozen expectation"
+        elif "expected_result" in spec and canonical(rec.get("result", rec.get("observable", rec.get("counts", {})))) != canonical(spec["expected_result"]):
+            fail_reason = f"{oid} observable result differs from frozen expectation"
         elif "expected_baseline" in spec and rec.get("baseline_digests") != spec["expected_baseline"]:
             fail_reason = f"{oid} baseline digests differ from pinned baseline"
         elif (
@@ -1284,6 +1813,34 @@ def evaluate_claims(
                         claim_witnesses.append(w)
                 claim_scope = str(res.get("scope", ""))
                 claim_confirmation = str(res.get("confirmation", ""))
+                if res["status"] != "supported":
+                    missing_premises.append(f"{oid}: {res['reason']}")
+                    reasons.append(res["reason"])
+            elif (kind in CONTROL_KINDS or "faulty_control" in obs_spec or "expected_outcome" in obs_spec
+                  or any(
+                      isinstance(r, dict) and any(k in r for k in ("good", "faulty", "good_result", "faulty_result"))
+                      for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)
+                  )):
+                effective_spec = dict(obs_spec)
+                if "expected_outcome" not in effective_spec:
+                    for field in ("expected_outcome", "expected_result", "expected"):
+                        if field in claim:
+                            effective_spec["expected_outcome"] = claim[field]
+                            break
+                if "faulty_control" not in effective_spec and "control" not in effective_spec:
+                    for field in ("faulty_control", "faulty_controls", "control", "controls"):
+                        if field in claim:
+                            effective_spec["faulty_control"] = claim[field]
+                            break
+                res = verify_control_observation(
+                    effective_spec, [r for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)],
+                    root, producers, ledger, ledger_available, expected_target=ctarget,
+                    claim_expected=claim.get("expected_outcome", claim.get("expected_result", claim.get("expected"))),
+                )
+                obs_statuses.append(res["status"])
+                refs.extend(res["references"])
+                if res["counts"]:
+                    counts_merged.update(res["counts"])
                 if res["status"] != "supported":
                     missing_premises.append(f"{oid}: {res['reason']}")
                     reasons.append(res["reason"])
@@ -1655,6 +2212,75 @@ def normalize_review_reason(
     return normalized, suffix
 
 
+REASON_ADDITION_MIN_WORDS = 8
+REASON_ADDITION_MIN_DECISIONS = 3
+
+
+def _extract_added_passages(
+    old_reason: str, new_reason: str, known_cases: t.Iterable[str], known_checks: t.Iterable[str]
+) -> list[t.Record]:
+    """Extract contiguous inserted or replacement passages from a reason edit."""
+    old_tokens = old_reason.split()
+    new_tokens = new_reason.split()
+    if not new_tokens or old_tokens == new_tokens:
+        return []
+    matcher = difflib.SequenceMatcher(None, old_tokens, new_tokens, autojunk=False)
+    passages: list[t.Record] = []
+    pending: list[str] = []
+
+    def flush() -> None:
+        nonlocal pending
+        if not pending:
+            return
+        raw = " ".join(pending)
+        normalized, _ = normalize_review_reason(raw, known_cases, known_checks)
+        pending = []
+        if len(normalized.split()) < REASON_ADDITION_MIN_WORDS:
+            return
+        if not any(ch.isalnum() for ch in normalized.replace("<AC>", "").replace("<CHECK>", "")):
+            return
+        excerpt = " ".join(raw.split())[:160]
+        passages.append({
+            "normalized": normalized,
+            "excerpt": excerpt,
+            "fingerprint": hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16],
+        })
+
+    for tag, _i1, _i2, j1, j2 in matcher.get_opcodes():
+        if tag in ("insert", "replace"):
+            pending.extend(new_tokens[j1:j2])
+        elif tag == "equal":
+            flush()
+        # A pure deletion leaves no added passage.
+    flush()
+    return passages
+
+
+def _decision_signature(decision: t.Record) -> str:
+    raw_entries = decision.get("entries")
+    raw_consumers = decision.get("consumers")
+    entries: t.Record = raw_entries if isinstance(raw_entries, dict) else {}
+    consumers: t.Record = raw_consumers if isinstance(raw_consumers, dict) else {}
+    return canonical([sorted(entries), sorted(consumers)])
+
+
+def _load_preservation_decisions(root: t.Path, area: t.Path) -> t.Records:
+    rel = (area.relative_to(root) / "metadata/provenance/preservation.json").as_posix()
+    path = project.local(root, rel)
+    if not path.is_file():
+        return {}
+    try:
+        raw = records.load(path)
+    except Exception:
+        return {}
+    if not isinstance(raw, dict):
+        return {}
+    raw_decisions = raw.get("decisions")
+    if raw.get("version") == 2 and isinstance(raw_decisions, dict):
+        return {str(k): v for k, v in raw_decisions.items() if isinstance(v, dict)}
+    return {str(k): v for k, v in raw.items() if isinstance(v, dict)}
+
+
 @_inspection()
 def inspect_renewals(
     root: t.Path,
@@ -1663,13 +2289,24 @@ def inspect_renewals(
     baseline: str | None = None,
     prior_reviews: t.Records | None = None,
     ledger_path: t.Path | None = None,
+    candidate_root: t.Path | None = None,
+    baseline_root: t.Path | None = None,
+    revision: str | None = None,
+    dirty: bool | None = None,
+    prior_preservation: t.Records | None = None,
 ) -> t.Record:
-    revision, dirty = _workspace_revision(root)
-    _, area = project.config(root)
+    current_root = candidate_root or root
+    if revision is None or dirty is None:
+        detected_revision, detected_dirty = _workspace_revision(root)
+        if revision is None:
+            revision = detected_revision
+        if dirty is None:
+            dirty = detected_dirty
+    _, area = project.config(current_root)
     groups: t.Records = {}
-    rows = index(root, interventions=groups)
+    rows = index(current_root, interventions=groups)
     evaluated_claims: t.Record = {"by_requirement": {}}
-    assessed = development.assess(root, rows, groups, claim_ledger=ledger_path, claim_results=evaluated_claims)
+    assessed = development.assess(current_root, rows, groups, claim_ledger=ledger_path, claim_results=evaluated_claims)
     current_reviews = development.review_store(area)[2]
 
     baseline_status = "ok"
@@ -1677,12 +2314,16 @@ def inspect_renewals(
     baseline_files: t.Strings = {}
     current_dev_path = project.local(area, "metadata/development.json")
     current_dev_cfg = records.load(current_dev_path) if current_dev_path.exists() else {}
-    current_files = development.evidence_files(root, current_dev_cfg)
+    current_files = development.evidence_files(current_root, current_dev_cfg)
+    baseline_pres_decisions: t.Records = {}
     if prior_reviews is not None:
         loaded_prior = prior_reviews
+        if prior_preservation is not None:
+            baseline_pres_decisions = prior_preservation
     elif baseline is not None:
-        with revisions.tree(root, baseline) as (snap, _):
-            rel_area = area.relative_to(root)
+        if baseline_root is not None:
+            snap = baseline_root
+            rel_area = area.relative_to(current_root)
             rel_rev = (rel_area / "metadata/provenance/reviews.json").as_posix()
             snap_file = project.local(snap, rel_rev)
             if snap_file.is_file():
@@ -1691,7 +2332,47 @@ def inspect_renewals(
                 baseline_status = "missing_prior_snapshot"
             snap_dev = project.local(snap, (rel_area / "metadata/development.json").as_posix())
             snap_cfg = records.load(snap_dev) if snap_dev.is_file() else {}
-            baseline_files = development.evidence_files(snap, snap_cfg)
+            try:
+                baseline_files = development.evidence_files(snap, snap_cfg)
+            except Exception:
+                baseline_files = {}
+            pres_path = project.local(snap, (rel_area / "metadata/provenance/preservation.json").as_posix())
+            if pres_path.is_file():
+                try:
+                    raw_pres = records.load(pres_path)
+                    if isinstance(raw_pres, dict):
+                        if raw_pres.get("version") == 2 and isinstance(raw_pres.get("decisions"), dict):
+                            baseline_pres_decisions = raw_pres["decisions"]
+                        else:
+                            baseline_pres_decisions = {k: v for k, v in raw_pres.items() if isinstance(v, dict)}
+                except Exception:
+                    baseline_pres_decisions = {}
+        else:
+            with revisions.tree(root, baseline) as (snap, _):
+                rel_area = area.relative_to(current_root)
+                rel_rev = (rel_area / "metadata/provenance/reviews.json").as_posix()
+                snap_file = project.local(snap, rel_rev)
+                if snap_file.is_file():
+                    loaded_prior = records.load(snap_file)
+                else:
+                    baseline_status = "missing_prior_snapshot"
+                snap_dev = project.local(snap, (rel_area / "metadata/development.json").as_posix())
+                snap_cfg = records.load(snap_dev) if snap_dev.is_file() else {}
+                try:
+                    baseline_files = development.evidence_files(snap, snap_cfg)
+                except Exception:
+                    baseline_files = {}
+                pres_path = project.local(snap, (rel_area / "metadata/provenance/preservation.json").as_posix())
+                if pres_path.is_file():
+                    try:
+                        raw_pres = records.load(pres_path)
+                        if isinstance(raw_pres, dict):
+                            if raw_pres.get("version") == 2 and isinstance(raw_pres.get("decisions"), dict):
+                                baseline_pres_decisions = raw_pres["decisions"]
+                            else:
+                                baseline_pres_decisions = {k: v for k, v in raw_pres.items() if isinstance(v, dict)}
+                    except Exception:
+                        baseline_pres_decisions = {}
     else:
         baseline_status = "missing_prior_snapshot"
 
@@ -1704,6 +2385,11 @@ def inspect_renewals(
     renewals: t.Records = {}
     by_template: dict[str, list[str]] = {}
     by_suffix: dict[str, list[str]] = {}
+    additions_map: dict[str, list[t.Record]] = {}
+    history_available = prior_reviews is not None or baseline_status == "ok"
+    matched_individual = 0
+    unmatched_current: list[str] = []
+    unmatched_prior: list[str] = []
 
     for req_id in sorted(set(current_reviews) | set(loaded_prior)):
         cur_entry = current_reviews.get(req_id, {})
@@ -1749,6 +2435,8 @@ def inspect_renewals(
         )
         renewals[req_id] = {
             "requirement": req_id,
+            "decision_identity": req_id,
+            "decision_origin": "individual",
             "renewed": renewed_or_active,
             "review_state": req_assess.get("review", "—"),
             "previous_reason": prev_reason,
@@ -1765,11 +2453,102 @@ def inspect_renewals(
             "normalized_template": norm_template,
             "normalized_suffix": norm_suffix,
         }
+        if cur_entry and old_entry:
+            matched_individual += 1
+            if prev_reason is not None and cur_reason and prev_reason != cur_reason:
+                for passage in _extract_added_passages(prev_reason, cur_reason, all_cases, all_checks):
+                    additions_map.setdefault(passage["normalized"], []).append({
+                        "decision_id": req_id,
+                        "origin": "reviews.json",
+                        "requirements": [req_id],
+                        "excerpt": passage["excerpt"],
+                        "fingerprint": passage["fingerprint"],
+                        "changed_inputs": manifest_diff,
+                        "reason": cur_reason,
+                        "mapped_checks": list(req_assess.get("tests", [])),
+                        "shared_preservation": {
+                            "support": list(pres.get("support", [])),
+                            "residual": sorted(pres.get("residual", {})),
+                        },
+                        "missing_witnesses": missing_witnesses,
+                    })
+        elif cur_entry and not old_entry and history_available:
+            unmatched_current.append(req_id)
         if renewed_or_active and cur_reason:
             if norm_template:
                 by_template.setdefault(norm_template, []).append(req_id)
             if norm_suffix:
                 by_suffix.setdefault(norm_suffix, []).append(req_id)
+
+    # Shared preservation decisions are matched by stable decision identity, not per covered FR.
+    current_pres_decisions = development.preservation_store(area)[2]
+    if prior_preservation is None and baseline_status == "ok" and not baseline_pres_decisions:
+        # No baseline preservation file means shared history is unavailable, not empty.
+        baseline_pres_decisions = {}
+    used_prior_shared: set[str] = set()
+    matched_shared = 0
+    shared_decisions: t.Records = {}
+    for decision_id, decision in sorted(current_pres_decisions.items()):
+        if not isinstance(decision, dict) or decision.get("revoked") or decision.get("compacted"):
+            continue
+        old_decision: t.Record | None = None
+        old_id: str | None = None
+        if decision_id in baseline_pres_decisions and isinstance(baseline_pres_decisions[decision_id], dict):
+            old_decision = baseline_pres_decisions[decision_id]
+            old_id = decision_id
+        else:
+            sig = _decision_signature(decision)
+            matches = [
+                oid for oid, odec in sorted(baseline_pres_decisions.items())
+                if oid not in used_prior_shared and isinstance(odec, dict)
+                and _decision_signature(odec) == sig
+            ]
+            if len(matches) == 1:
+                old_id = matches[0]
+                old_decision = baseline_pres_decisions[old_id]
+        if old_decision is not None and old_id is not None:
+            used_prior_shared.add(old_id)
+        consumers = sorted(decision.get("consumers", {})) if isinstance(decision.get("consumers"), dict) else []
+        cur_reason = str(decision.get("reason", ""))
+        prev_reason = str(old_decision.get("reason", "")) if old_decision is not None else None
+        shared_entry: t.Record = {
+            "decision_id": decision_id,
+            "previous_decision_id": old_id,
+            "decision_identity": decision_id,
+            "decision_origin": "preservation.json",
+            "requirements": consumers,
+            "previous_reason": prev_reason,
+            "current_reason": cur_reason or None,
+            "entries": sorted(decision.get("entries", {})) if isinstance(decision.get("entries"), dict) else [],
+            "authority": decision.get("authority"),
+        }
+        shared_decisions[decision_id] = shared_entry
+        if old_decision is not None:
+            matched_shared += 1
+            if prev_reason is not None and cur_reason and prev_reason != cur_reason:
+                changed_entries = shared_entry["entries"]
+                manifest_diff = {"available": True, "added": [], "removed": [], "changed": changed_entries}
+                for passage in _extract_added_passages(prev_reason, cur_reason, all_cases, all_checks):
+                    additions_map.setdefault(passage["normalized"], []).append({
+                        "decision_id": decision_id,
+                        "origin": "preservation.json",
+                        "requirements": consumers,
+                        "excerpt": passage["excerpt"],
+                        "fingerprint": passage["fingerprint"],
+                        "changed_inputs": manifest_diff,
+                        "reason": cur_reason,
+                        "mapped_checks": [],
+                        "shared_preservation": {"support": [decision_id], "residual": []},
+                        "missing_witnesses": [],
+                    })
+        elif history_available:
+            unmatched_current.append("shared:" + decision_id)
+
+    for old_id in sorted(baseline_pres_decisions):
+        if old_id not in used_prior_shared:
+            old_dec = baseline_pres_decisions.get(old_id)
+            if isinstance(old_dec, dict) and not old_dec.get("revoked") and not old_dec.get("compacted"):
+                unmatched_prior.append("shared:" + old_id)
 
     advisory_groups: list[t.Record] = []
     exact_grouped_pairs: set[frozenset[str]] = set()
@@ -1832,14 +2611,117 @@ def inspect_renewals(
             }
         )
 
+    # One pass over grouped additions. A decision contributes at most once per normalized passage.
+    preservation_groups = assessed.get("preservation", {}).get("groups", {})
+    for normalized, raw_members in sorted(additions_map.items()):
+        unique: dict[str, t.Record] = {}
+        for member in raw_members:
+            unique.setdefault(str(member["decision_id"]), member)
+        addition_members: list[t.Record] = [unique[k] for k in sorted(unique)]
+        if len(addition_members) < REASON_ADDITION_MIN_DECISIONS:
+            continue
+        affected_ids = sorted(str(am["decision_id"]) for am in addition_members)
+        covered_frs: list[str] = []
+        requirements_by_decision: dict[str, list[str]] = {}
+        for am in addition_members:
+            raw_reqs = am.get("requirements", [])
+            reqs = sorted(set(str(r) for r in raw_reqs)) if isinstance(raw_reqs, list) else []
+            requirements_by_decision[str(am["decision_id"])] = reqs
+            for req in reqs:
+                if req not in covered_frs:
+                    covered_frs.append(req)
+        covered_frs.sort()
+        origins = sorted({str(am["origin"]) for am in addition_members})
+        manifest_origin = origins[0] if len(origins) == 1 else "mixed"
+        member_change_sets: list[set[str]] = []
+        for am in addition_members:
+            ci = am.get("changed_inputs", {})
+            if not isinstance(ci, dict):
+                ci = {}
+            changed = ci.get("changed", []) if isinstance(ci.get("changed", []), list) else []
+            added = ci.get("added", []) if isinstance(ci.get("added", []), list) else []
+            member_change_sets.append({str(x) for x in changed} | {str(x) for x in added})
+        common_changes = sorted(set.intersection(*member_change_sets)) if member_change_sets else []
+        group_entry: t.Record = {
+            "kind": "repeated_reason_addition",
+            "advisory": True,
+            "pattern": normalized,
+            "count": len(addition_members),
+            "affected_ids": affected_ids,
+            "requirements": covered_frs,
+            "covered_frs": covered_frs,
+            "requirements_by_decision": requirements_by_decision,
+            "origin": manifest_origin,
+            "manifest_origin": manifest_origin,
+            "origins": origins,
+            "fingerprint": addition_members[0]["fingerprint"],
+            "excerpt": addition_members[0]["excerpt"],
+            "common_changes": common_changes,
+            "note": "Advisory repeated added passage only; compare each decision's manifest origin, witnesses and observed values before deciding.",
+            "members": [
+                {
+                    "decision_id": am["decision_id"],
+                    "requirement": am["decision_id"] if am["origin"] == "reviews.json" else None,
+                    "origin": am["origin"],
+                    "requirements": sorted(set(str(r) for r in am.get("requirements", []))) if isinstance(am.get("requirements", []), list) else [],
+                    "reason": am.get("reason"),
+                    "excerpt": am.get("excerpt"),
+                    "fingerprint": am.get("fingerprint"),
+                    "preservation_support": (am.get("shared_preservation", {}) if isinstance(am.get("shared_preservation"), dict) else {}).get("support", []),
+                    "missing_witnesses": am.get("missing_witnesses", []),
+                }
+                for am in addition_members
+            ],
+        }
+        # Offer the existing #35 shared-review route only when its eligibility rules hold.
+        if manifest_origin == "reviews.json" and baseline_status == "ok" and preservation_groups:
+            eligible_group = None
+            for group_id, group in sorted(preservation_groups.items()):
+                group_consumers = group.get("consumers", {}) if isinstance(group, dict) else {}
+                consumer_set = set(group_consumers) if isinstance(group_consumers, dict) else set()
+                if set(affected_ids) <= consumer_set and len(consumer_set) >= 2:
+                    if all(assessed["preservation"]["consumers"].get(k, {}).get("ready") for k in consumer_set):
+                        eligible_group = group_id
+                        break
+            if eligible_group is not None:
+                command = "python3 implementations/python/specmake.py shared-review"
+                if baseline:
+                    command += f" --baseline {baseline}"
+                group_entry["shared_review_route"] = {
+                    "group": eligible_group,
+                    "command": command,
+                    "eligible": True,
+                }
+        advisory_groups.append(group_entry)
+
+    if not history_available:
+        coverage_status = "unknown"
+        coverage_reason = "missing prior review snapshot; comparison history is unavailable, not an absence of findings"
+    elif unmatched_current or unmatched_prior:
+        coverage_status = "partial"
+        coverage_reason = "some decisions lack matched prior history; comparison coverage is unknown for those decisions"
+    else:
+        coverage_status = "complete"
+        coverage_reason = "all current decisions matched prior history"
     return {
         "version": 1,
         "revision": revision,
         "dirty": dirty,
         "baseline": baseline,
         "baseline_status": baseline_status,
+        "comparison_coverage": {
+            "status": coverage_status,
+            "reason": coverage_reason,
+            "matched_decisions": matched_individual + matched_shared,
+            "matched_individual": matched_individual,
+            "matched_shared": matched_shared,
+            "unmatched_current": sorted(unmatched_current),
+            "unmatched_prior": sorted(unmatched_prior),
+            "unknown": coverage_status != "complete",
+        },
         "active_preservation_decisions": list(assessed.get("active_preservation", [])),
         "renewals": renewals,
+        "shared_decisions": shared_decisions,
         "advisory_groups": advisory_groups,
     }
 
@@ -1851,12 +2733,22 @@ def format_renewals_text(report: t.Record) -> str:
     ]
     if report.get("active_preservation_decisions"):
         lines.append("Active shared preservation: " + ", ".join(report["active_preservation_decisions"]))
+    coverage = report.get("comparison_coverage", {})
+    if coverage:
+        lines.append(f"Comparison coverage: {coverage.get('status', 'unknown')} · {coverage.get('reason', '')}")
     for grp in report["advisory_groups"]:
-        reqs = ", ".join(m["requirement"] for m in grp["members"])
-        lines.append(f"Advisory {grp['kind']} ({len(grp['members'])}): {reqs}")
+        if "affected_ids" in grp:
+            reqs = ", ".join(str(x) for x in grp.get("requirements", grp["affected_ids"]))
+            lines.append(f"Advisory {grp['kind']} ({grp.get('count', len(grp['members']))}): {reqs}")
+            lines.append(f"  Origin: {grp.get('manifest_origin', 'mixed')} · fingerprint {grp.get('fingerprint', '')}")
+        else:
+            reqs = ", ".join(str(m.get("requirement") or m.get("decision_id")) for m in grp["members"])
+            lines.append(f"Advisory {grp['kind']} ({len(grp['members'])}): {reqs}")
         lines.append(f"  Pattern: {grp['pattern']}")
         if grp["common_changes"]:
             lines.append(f"  Common changes: {', '.join(grp['common_changes'])}")
+        if grp.get("shared_review_route"):
+            lines.append(f"  Shared review route: {grp['shared_review_route']['command']} --group {grp['shared_review_route']['group']}")
     for req_id, entry in sorted(report["renewals"].items()):
         if entry["shared_preservation"]["support"]:
             lines.append(f"Preservation witness on {req_id}: {', '.join(entry['shared_preservation']['support'])}")
@@ -2131,6 +3023,36 @@ def run_reference_campaign(
 
 def run_cli(root: t.Path, index: t.Index, args: t.Namespace) -> int:
     ledger = args.ledger.resolve() if getattr(args, "ledger", None) is not None else None
+    if getattr(args, "readiness", False):
+        if __package__:
+            from . import readiness
+        else:
+            import readiness
+        public = bool(getattr(args, "public", False))
+        rep = readiness.inspect_readiness(
+            root,
+            index,
+            baseline=getattr(args, "baseline", None),
+            candidate=getattr(args, "candidate", None),
+            candidate_tree=getattr(args, "candidate_tree", None),
+            staged=None,
+            ledger_path=ledger,
+            authorization=getattr(args, "authorization", None),
+            public=public,
+        )
+        if getattr(args, "json", False):
+            print(json.dumps(rep, indent=2, sort_keys=True))
+        elif public and getattr(args, "html", False):
+            from html import escape
+            print("<pre>" + escape(readiness.format_readiness_text(rep)) + "</pre>")
+        else:
+            print(readiness.format_readiness_text(rep), end="")
+        overall = rep.get("overall")
+        if overall == "ready":
+            return 0
+        if overall == "blocked":
+            return 1
+        return 2
     if getattr(args, "renewals", False):
         rep = inspect_renewals(root, index, baseline=getattr(args, "baseline", None), ledger_path=ledger)
         if getattr(args, "json", False):
@@ -2160,3 +3082,35 @@ def run_cli(root: t.Path, index: t.Index, args: t.Namespace) -> int:
     if rep["status"] in ("pending", "disputed"):
         return 1
     return 0
+
+
+def inspect_readiness(*args: object, **kwargs: object) -> t.Record:
+    if __package__:
+        from . import readiness
+    else:
+        import readiness
+    return readiness.inspect_readiness(*args, **kwargs)  # type: ignore[arg-type]
+
+
+def format_readiness_text(report: t.Record) -> str:
+    if __package__:
+        from . import readiness
+    else:
+        import readiness
+    return readiness.format_readiness_text(report)
+
+
+def public_readiness(report: t.Record) -> t.Record:
+    if __package__:
+        from . import readiness
+    else:
+        import readiness
+    return readiness.public_readiness(report)
+
+
+def decide_readiness(state: t.Record) -> t.Record:
+    if __package__:
+        from . import readiness
+    else:
+        import readiness
+    return readiness.decide(state)

@@ -1,1324 +1,1271 @@
 {
-  "requirement": {
-    "FR-48": null,
-    "FR-49": null,
-    "FR-50": null,
-    "FR-51": null,
-    "FR-52": null,
-    "FR-53": null,
-    "FR-54": null,
-    "FR-55": null,
-    "FR-56": null,
-    "FR-38": null,
-    "FR-39": null,
-    "FR-40": null,
-    "FR-41": null,
-    "FR-42": null,
-    "FR-43": null,
-    "FR-45": null,
-    "FR-46": null,
-    "FR-47": null,
-    "FR-44": null,
-    "FR-01": null,
-    "FR-02": null,
-    "FR-03": null,
-    "FR-04": null,
-    "FR-05": null,
-    "FR-06": null,
-    "FR-07": null,
-    "FR-08": null,
-    "FR-09": null,
-    "FR-10": null,
-    "FR-11": null,
-    "FR-12": null,
-    "FR-13": null,
-    "FR-14": null,
-    "FR-15": null,
-    "FR-16": null,
-    "FR-17": "FR-02",
-    "FR-18": null,
-    "FR-19": "FR-03",
-    "FR-20": "FR-07",
-    "FR-21": "FR-01",
-    "FR-22": "FR-18",
-    "FR-23": "FR-12",
-    "FR-24": "FR-04",
-    "FR-25": "FR-18",
-    "FR-26": null,
-    "FR-27": "FR-26",
-    "FR-28": null,
-    "FR-29": null,
-    "FR-30": null,
-    "FR-31": null,
-    "FR-32": null,
-    "FR-33": "FR-14",
-    "FR-34": null,
-    "FR-35": null,
-    "FR-36": null,
-    "FR-37": null,
-    "FR-58": null,
-    "FR-59": null,
-    "FR-60": null,
-    "FR-61": null,
-    "FR-62": null,
-    "FR-63": null,
-    "FR-64": null,
-    "FR-65": null,
-    "FR-66": null,
-    "FR-67": null,
-    "FR-68": null,
-    "FR-69": null,
-    "FR-70": null,
-    "FR-71": null
-  },
   "component": {
-    "SpecMake": null,
-    "Sources": "SpecMake",
-    "Context": "SpecMake",
-    "Evidence": "SpecMake",
-    "Delivery": "SpecMake",
-    "Workspace": "Sources",
-    "Index": "Sources",
-    "Vocabulary": "Sources",
-    "Anchors": "Sources",
-    "Python": "Sources",
-    "Graph": "Context",
-    "Queries": "Context",
-    "Compiler": "Context",
-    "Workflows": "Context",
-    "Validators": "Evidence",
-    "Runner": "Evidence",
-    "Repair": "Evidence",
-    "Audit": "Evidence",
-    "Reports": "Delivery",
-    "Obligations": "Delivery",
-    "Status": "Delivery",
     "Admission": "Delivery",
-    "Hooks": "Delivery",
+    "Anchors": "Sources",
+    "Audit": "Evidence",
+    "Compiler": "Context",
+    "Context": "SpecMake",
     "Coverage": "Evidence",
-    "Guidance": "Evidence"
-  },
-  "process": {
-    "Development": null,
-    "Adopt": "Development",
-    "Recover": "Adopt",
-    "Understand": "Development",
-    "Change": "Development",
-    "Review": "Development",
-    "Configure": "Adopt",
-    "Guide": "Adopt",
-    "Discover": "Understand",
-    "Locate": "Understand",
-    "Link": "Understand",
-    "Explore": "Understand",
-    "Compile": "Understand",
-    "Decide": "Change",
-    "Project": "Change",
-    "Validate": "Change",
-    "Repair": "Change",
-    "Execute": "Review",
-    "Verify": "Review",
-    "Revalidate": "Review",
-    "Assess": "Review",
-    "Protect": "Review",
-    "Publish": "Review",
-    "Commit": "Review"
+    "Delivery": "SpecMake",
+    "Evidence": "SpecMake",
+    "Graph": "Context",
+    "Guidance": "Evidence",
+    "Hooks": "Delivery",
+    "Index": "Sources",
+    "Obligations": "Delivery",
+    "Python": "Sources",
+    "Queries": "Context",
+    "Repair": "Evidence",
+    "Reports": "Delivery",
+    "Runner": "Evidence",
+    "Sources": "SpecMake",
+    "SpecMake": null,
+    "Status": "Delivery",
+    "Validators": "Evidence",
+    "Vocabulary": "Sources",
+    "Workflows": "Context",
+    "Workspace": "Sources"
   },
   "contexts": {
-    "work-38-vocabulary": {
-      "requirement": "FR-38",
-      "component": "Vocabulary",
-      "process": "Discover"
-    },
-    "work-38-graph": {
-      "requirement": "FR-38",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-38-queries": {
-      "requirement": "FR-38",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-38-index": {
-      "requirement": "FR-38",
-      "component": "Index",
-      "process": "Recover"
-    },
-    "work-39-graph": {
-      "requirement": "FR-39",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-39-admission": {
-      "requirement": "FR-39",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-39-audit": {
-      "requirement": "FR-39",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-39-compiler": {
-      "requirement": "FR-39",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-39-reports": {
-      "requirement": "FR-39",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-39-workspace": {
-      "requirement": "FR-39",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-39-queries": {
-      "requirement": "FR-39",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-40-workflows": {
-      "requirement": "FR-40",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-40-queries": {
-      "requirement": "FR-40",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-40-runner": {
-      "requirement": "FR-40",
-      "component": "Runner",
-      "process": "Execute"
-    },
-    "work-40-validators": {
-      "requirement": "FR-40",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-40-repair": {
-      "requirement": "FR-40",
-      "component": "Repair",
-      "process": "Validate"
-    },
-    "work-41-vocabulary": {
-      "requirement": "FR-41",
-      "component": "Vocabulary",
-      "process": "Discover"
-    },
-    "work-41-graph": {
-      "requirement": "FR-41",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-41-validators": {
-      "requirement": "FR-41",
-      "component": "Validators",
-      "process": "Revalidate"
-    },
-    "work-41-queries": {
-      "requirement": "FR-41",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-41-index": {
-      "requirement": "FR-41",
-      "component": "Index",
-      "process": "Recover"
-    },
-    "work-42-vocabulary": {
-      "requirement": "FR-42",
-      "component": "Vocabulary",
-      "process": "Discover"
-    },
-    "work-42-graph": {
-      "requirement": "FR-42",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-42-audit": {
-      "requirement": "FR-42",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-42-obligations": {
-      "requirement": "FR-42",
-      "component": "Obligations",
-      "process": "Decide"
-    },
-    "work-42-validators": {
-      "requirement": "FR-42",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-42-admission": {
-      "requirement": "FR-42",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-43-workspace": {
-      "requirement": "FR-43",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-43-vocabulary": {
-      "requirement": "FR-43",
-      "component": "Vocabulary",
-      "process": "Discover"
-    },
-    "work-43-graph": {
-      "requirement": "FR-43",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-43-queries": {
-      "requirement": "FR-43",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-43-index": {
-      "requirement": "FR-43",
-      "component": "Index",
-      "process": "Recover"
-    },
-    "work-45-workflows": {
-      "requirement": "FR-45",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-45-workspace": {
-      "requirement": "FR-45",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-45-reports": {
-      "requirement": "FR-45",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-46-workflows": {
-      "requirement": "FR-46",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-46-workspace": {
-      "requirement": "FR-46",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-46-reports": {
-      "requirement": "FR-46",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-47-workflows": {
-      "requirement": "FR-47",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-47-workspace": {
-      "requirement": "FR-47",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-47-reports": {
-      "requirement": "FR-47",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-47-admission": {
-      "requirement": "FR-47",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-47-status": {
-      "requirement": "FR-47",
-      "component": "Status",
-      "process": "Assess"
-    },
-    "work-48-vocabulary-link": {
-      "requirement": "FR-48",
-      "component": "Vocabulary",
-      "process": "Link"
-    },
-    "work-48-graph-project": {
-      "requirement": "FR-48",
-      "component": "Graph",
-      "process": "Project"
-    },
-    "work-48-validators-validate": {
-      "requirement": "FR-48",
-      "component": "Validators",
-      "process": "Validate"
-    },
-    "work-49-vocabulary-link": {
-      "requirement": "FR-49",
-      "component": "Vocabulary",
-      "process": "Link"
-    },
-    "work-49-graph-link": {
-      "requirement": "FR-49",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-49-validators-validate": {
-      "requirement": "FR-49",
-      "component": "Validators",
-      "process": "Validate"
-    },
-    "work-50-compiler-compile": {
-      "requirement": "FR-50",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-50-graph-project": {
-      "requirement": "FR-50",
-      "component": "Graph",
-      "process": "Project"
-    },
-    "work-51-validators-verify": {
-      "requirement": "FR-51",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-51-compiler-compile": {
-      "requirement": "FR-51",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-52-validators-verify": {
-      "requirement": "FR-52",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-52-obligations-decide": {
-      "requirement": "FR-52",
-      "component": "Obligations",
-      "process": "Decide"
-    },
-    "work-53-compiler-compile": {
-      "requirement": "FR-53",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-53-workflows-compile": {
-      "requirement": "FR-53",
-      "component": "Workflows",
-      "process": "Compile"
-    },
-    "work-53-repair-validate": {
-      "requirement": "FR-53",
-      "component": "Repair",
-      "process": "Validate"
-    },
-    "work-54-repair-repair": {
-      "requirement": "FR-54",
-      "component": "Repair",
-      "process": "Repair"
-    },
-    "work-54-validators-verify": {
-      "requirement": "FR-54",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-54-runner-execute": {
-      "requirement": "FR-54",
-      "component": "Runner",
-      "process": "Execute"
-    },
-    "work-55-compiler-project": {
-      "requirement": "FR-55",
-      "component": "Compiler",
-      "process": "Project"
-    },
-    "work-55-validators-verify": {
-      "requirement": "FR-55",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-55-reports-protect": {
-      "requirement": "FR-55",
-      "component": "Reports",
-      "process": "Protect"
-    },
-    "work-56-repair-repair": {
-      "requirement": "FR-56",
-      "component": "Repair",
-      "process": "Repair"
-    },
-    "work-56-repair-protect": {
-      "requirement": "FR-56",
-      "component": "Repair",
-      "process": "Protect"
-    },
-    "work-56-validators-revalidate": {
-      "requirement": "FR-56",
-      "component": "Validators",
-      "process": "Revalidate"
-    },
-    "work-44-audit": {
-      "requirement": "FR-44",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-44-validators": {
-      "requirement": "FR-44",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-44-admission": {
-      "requirement": "FR-44",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-44-hooks": {
-      "requirement": "FR-44",
-      "component": "Hooks",
-      "process": "Commit"
-    },
-    "work-44-repair": {
-      "requirement": "FR-44",
-      "component": "Repair",
-      "process": "Validate"
-    },
-    "work-44-status": {
-      "requirement": "FR-44",
-      "component": "Status",
-      "process": "Assess"
-    },
-    "work-44-reports": {
-      "requirement": "FR-44",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-44-graph": {
-      "requirement": "FR-44",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-44-index": {
-      "requirement": "FR-44",
-      "component": "Index",
-      "process": "Recover"
-    },
-    "work-44-workflows": {
-      "requirement": "FR-44",
-      "component": "Workflows",
-      "process": "Guide"
-    },
     "work-1": {
-      "requirement": "FR-01",
       "component": "Index",
-      "process": "Discover"
-    },
-    "work-2": {
-      "requirement": "FR-02",
-      "component": "Anchors",
-      "process": "Locate"
-    },
-    "work-3": {
-      "requirement": "FR-03",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-4": {
-      "requirement": "FR-04",
-      "component": "Repair",
-      "process": "Validate"
-    },
-    "work-5": {
-      "requirement": "FR-05",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-6": {
-      "requirement": "FR-06",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-7": {
-      "requirement": "FR-07",
-      "component": "Index",
-      "process": "Recover"
-    },
-    "work-8": {
-      "requirement": "FR-08",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-9": {
-      "requirement": "FR-09",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-10": {
-      "requirement": "FR-10",
-      "component": "Obligations",
-      "process": "Decide"
-    },
-    "work-11": {
-      "requirement": "FR-11",
-      "component": "Status",
-      "process": "Assess"
-    },
-    "work-12": {
-      "requirement": "FR-12",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-13": {
-      "requirement": "FR-13",
-      "component": "Reports",
-      "process": "Protect"
-    },
-    "work-14": {
-      "requirement": "FR-14",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-15": {
-      "requirement": "FR-15",
-      "component": "Vocabulary",
-      "process": "Discover"
-    },
-    "work-16": {
-      "requirement": "FR-16",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-17": {
-      "requirement": "FR-17",
-      "component": "Anchors",
-      "process": "Locate"
-    },
-    "work-18": {
-      "requirement": "FR-18",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-19": {
-      "requirement": "FR-19",
-      "component": "Graph",
-      "process": "Project"
-    },
-    "work-20": {
-      "requirement": "FR-20",
-      "component": "Index",
-      "process": "Recover"
-    },
-    "work-21": {
-      "requirement": "FR-21",
-      "component": "Python",
-      "process": "Discover"
-    },
-    "work-22": {
-      "requirement": "FR-22",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-23": {
-      "requirement": "FR-23",
-      "component": "Validators",
-      "process": "Revalidate"
-    },
-    "work-24": {
-      "requirement": "FR-24",
-      "component": "Repair",
-      "process": "Repair"
-    },
-    "work-25": {
-      "requirement": "FR-25",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-26": {
-      "requirement": "FR-26",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-27": {
-      "requirement": "FR-27",
-      "component": "Audit",
-      "process": "Verify"
-    },
-    "work-28": {
-      "requirement": "FR-28",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-29": {
-      "requirement": "FR-29",
-      "component": "Hooks",
-      "process": "Configure"
-    },
-    "work-30": {
-      "requirement": "FR-30",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-31": {
-      "requirement": "FR-31",
-      "component": "Runner",
-      "process": "Execute"
-    },
-    "work-32": {
-      "requirement": "FR-32",
-      "component": "Compiler",
-      "process": "Project"
-    },
-    "work-33": {
-      "requirement": "FR-33",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-34": {
-      "requirement": "FR-34",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-30-peer": {
-      "requirement": "FR-30",
-      "component": "Graph",
-      "process": "Compile"
-    },
-    "work-31-peer": {
-      "requirement": "FR-31",
-      "component": "Compiler",
-      "process": "Execute"
-    },
-    "work-32-peer": {
-      "requirement": "FR-32",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-33-peer": {
-      "requirement": "FR-33",
-      "component": "Workflows",
-      "process": "Compile"
-    },
-    "work-34-peer": {
-      "requirement": "FR-34",
-      "component": "Hooks",
-      "process": "Commit"
+      "process": "Discover",
+      "requirement": "FR-01"
     },
     "work-1-anchors": {
-      "requirement": "FR-01",
       "component": "Anchors",
-      "process": "Locate"
+      "process": "Locate",
+      "requirement": "FR-01"
     },
     "work-1-graph": {
-      "requirement": "FR-01",
       "component": "Graph",
-      "process": "Link"
-    },
-    "work-2-index": {
-      "requirement": "FR-02",
-      "component": "Index",
-      "process": "Locate"
-    },
-    "work-2-graph": {
-      "requirement": "FR-02",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-3-validators": {
-      "requirement": "FR-03",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-3-queries": {
-      "requirement": "FR-03",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-4-validators": {
-      "requirement": "FR-04",
-      "component": "Validators",
-      "process": "Validate"
-    },
-    "work-5-repair": {
-      "requirement": "FR-05",
-      "component": "Repair",
-      "process": "Protect"
-    },
-    "work-5-workspace": {
-      "requirement": "FR-05",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-6-runner": {
-      "requirement": "FR-06",
-      "component": "Runner",
-      "process": "Execute"
-    },
-    "work-6-status": {
-      "requirement": "FR-06",
-      "component": "Status",
-      "process": "Assess"
-    },
-    "work-7-workspace": {
-      "requirement": "FR-07",
-      "component": "Workspace",
-      "process": "Recover"
-    },
-    "work-7-graph": {
-      "requirement": "FR-07",
-      "component": "Graph",
-      "process": "Recover"
-    },
-    "work-7-obligations": {
-      "requirement": "FR-07",
-      "component": "Obligations",
-      "process": "Recover"
-    },
-    "work-7-reports": {
-      "requirement": "FR-07",
-      "component": "Reports",
-      "process": "Recover"
-    },
-    "work-7-validators": {
-      "requirement": "FR-07",
-      "component": "Validators",
-      "process": "Recover"
-    },
-    "work-8-audit": {
-      "requirement": "FR-08",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-8-graph": {
-      "requirement": "FR-08",
-      "component": "Graph",
-      "process": "Project"
-    },
-    "work-8-queries": {
-      "requirement": "FR-08",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-9-index": {
-      "requirement": "FR-09",
-      "component": "Index",
-      "process": "Discover"
-    },
-    "work-10-status": {
-      "requirement": "FR-10",
-      "component": "Status",
-      "process": "Assess"
-    },
-    "work-10-workspace": {
-      "requirement": "FR-10",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-11-reports": {
-      "requirement": "FR-11",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-11-obligations": {
-      "requirement": "FR-11",
-      "component": "Obligations",
-      "process": "Assess"
-    },
-    "work-11-audit": {
-      "requirement": "FR-11",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-12-status": {
-      "requirement": "FR-12",
-      "component": "Status",
-      "process": "Assess"
-    },
-    "work-12-graph": {
-      "requirement": "FR-12",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-12-reports": {
-      "requirement": "FR-12",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-13-repair": {
-      "requirement": "FR-13",
-      "component": "Repair",
-      "process": "Protect"
-    },
-    "work-14-workspace": {
-      "requirement": "FR-14",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-14-queries": {
-      "requirement": "FR-14",
-      "component": "Queries",
-      "process": "Guide"
-    },
-    "work-15-graph": {
-      "requirement": "FR-15",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-16-vocabulary": {
-      "requirement": "FR-16",
-      "component": "Vocabulary",
-      "process": "Link"
-    },
-    "work-17-graph": {
-      "requirement": "FR-17",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-18-graph": {
-      "requirement": "FR-18",
-      "component": "Graph",
-      "process": "Explore"
-    },
-    "work-18-index": {
-      "requirement": "FR-18",
-      "component": "Index",
-      "process": "Recover"
-    },
-    "work-19-queries": {
-      "requirement": "FR-19",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-19-validators": {
-      "requirement": "FR-19",
-      "component": "Validators",
-      "process": "Revalidate"
-    },
-    "work-20-graph": {
-      "requirement": "FR-20",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-21-graph": {
-      "requirement": "FR-21",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-21-anchors": {
-      "requirement": "FR-21",
-      "component": "Anchors",
-      "process": "Locate"
-    },
-    "work-22-reports": {
-      "requirement": "FR-22",
-      "component": "Reports",
-      "process": "Publish"
-    },
-    "work-22-graph": {
-      "requirement": "FR-22",
-      "component": "Graph",
-      "process": "Explore"
-    },
-    "work-23-graph": {
-      "requirement": "FR-23",
-      "component": "Graph",
-      "process": "Project"
-    },
-    "work-23-audit": {
-      "requirement": "FR-23",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-24-reports": {
-      "requirement": "FR-24",
-      "component": "Reports",
-      "process": "Protect"
-    },
-    "work-24-validators": {
-      "requirement": "FR-24",
-      "component": "Validators",
-      "process": "Validate"
-    },
-    "work-24-graph": {
-      "requirement": "FR-24",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-25-workflows": {
-      "requirement": "FR-25",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-25-graph": {
-      "requirement": "FR-25",
-      "component": "Graph",
-      "process": "Explore"
-    },
-    "work-26-python": {
-      "requirement": "FR-26",
-      "component": "Python",
-      "process": "Discover"
-    },
-    "work-26-graph": {
-      "requirement": "FR-26",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-26-validators": {
-      "requirement": "FR-26",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-27-graph": {
-      "requirement": "FR-27",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-27-validators": {
-      "requirement": "FR-27",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-27-repair": {
-      "requirement": "FR-27",
-      "component": "Repair",
-      "process": "Repair"
-    },
-    "work-27-queries": {
-      "requirement": "FR-27",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-28-hooks": {
-      "requirement": "FR-28",
-      "component": "Hooks",
-      "process": "Commit"
-    },
-    "work-28-audit": {
-      "requirement": "FR-28",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-28-validators": {
-      "requirement": "FR-28",
-      "component": "Validators",
-      "process": "Verify"
-    },
-    "work-29-workspace": {
-      "requirement": "FR-29",
-      "component": "Workspace",
-      "process": "Configure"
-    },
-    "work-29-admission": {
-      "requirement": "FR-29",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-30-queries": {
-      "requirement": "FR-30",
-      "component": "Queries",
-      "process": "Explore"
-    },
-    "work-30-workflows": {
-      "requirement": "FR-30",
-      "component": "Workflows",
-      "process": "Compile"
-    },
-    "work-31-audit": {
-      "requirement": "FR-31",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-32-admission": {
-      "requirement": "FR-32",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-32-graph": {
-      "requirement": "FR-32",
-      "component": "Graph",
-      "process": "Project"
-    },
-    "work-33-compiler": {
-      "requirement": "FR-33",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-33-runner": {
-      "requirement": "FR-33",
-      "component": "Runner",
-      "process": "Execute"
-    },
-    "work-34-compiler": {
-      "requirement": "FR-34",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-35-audit": {
-      "requirement": "FR-35",
-      "component": "Audit",
-      "process": "Assess"
-    },
-    "work-35-graph": {
-      "requirement": "FR-35",
-      "component": "Graph",
-      "process": "Link"
-    },
-    "work-35-compiler": {
-      "requirement": "FR-35",
-      "component": "Compiler",
-      "process": "Compile"
-    },
-    "work-36-audit": {
-      "requirement": "FR-36",
-      "component": "Audit",
-      "process": "Decide"
-    },
-    "work-36-obligations": {
-      "requirement": "FR-36",
-      "component": "Obligations",
-      "process": "Decide"
-    },
-    "work-37-admission": {
-      "requirement": "FR-37",
-      "component": "Admission",
-      "process": "Commit"
-    },
-    "work-37-hooks": {
-      "requirement": "FR-37",
-      "component": "Hooks",
-      "process": "Commit"
-    },
-    "work-37-audit": {
-      "requirement": "FR-37",
-      "component": "Audit",
-      "process": "Assess"
+      "process": "Link",
+      "requirement": "FR-01"
     },
     "work-1-workspace": {
-      "requirement": "FR-01",
       "component": "Workspace",
-      "process": "Discover"
+      "process": "Discover",
+      "requirement": "FR-01"
     },
-    "work-3-workspace": {
-      "requirement": "FR-03",
+    "work-10": {
+      "component": "Obligations",
+      "process": "Decide",
+      "requirement": "FR-10"
+    },
+    "work-10-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-10"
+    },
+    "work-10-workspace": {
       "component": "Workspace",
-      "process": "Configure"
+      "process": "Configure",
+      "requirement": "FR-10"
     },
-    "work-35-admission": {
-      "requirement": "FR-35",
-      "component": "Admission",
-      "process": "Assess"
+    "work-11": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-11"
     },
-    "work-8-repair": {
-      "requirement": "FR-08",
-      "component": "Repair",
-      "process": "Validate"
+    "work-11-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-11"
     },
-    "work-8-workspace": {
-      "requirement": "FR-08",
-      "component": "Workspace",
-      "process": "Project"
+    "work-11-obligations": {
+      "component": "Obligations",
+      "process": "Assess",
+      "requirement": "FR-11"
+    },
+    "work-11-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-11"
+    },
+    "work-12": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-12"
+    },
+    "work-12-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-12"
+    },
+    "work-12-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-12"
+    },
+    "work-12-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-12"
     },
     "work-12-workspace": {
-      "requirement": "FR-12",
       "component": "Workspace",
-      "process": "Configure"
+      "process": "Configure",
+      "requirement": "FR-12"
     },
-    "work-58-link": {
-      "requirement": "FR-58",
-      "component": "Coverage",
-      "process": "Link"
+    "work-13": {
+      "component": "Reports",
+      "process": "Protect",
+      "requirement": "FR-13"
+    },
+    "work-13-repair": {
+      "component": "Repair",
+      "process": "Protect",
+      "requirement": "FR-13"
+    },
+    "work-14": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-14"
+    },
+    "work-14-queries": {
+      "component": "Queries",
+      "process": "Guide",
+      "requirement": "FR-14"
+    },
+    "work-14-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-14"
+    },
+    "work-15": {
+      "component": "Vocabulary",
+      "process": "Discover",
+      "requirement": "FR-15"
+    },
+    "work-15-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-15"
+    },
+    "work-16": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-16"
+    },
+    "work-16-vocabulary": {
+      "component": "Vocabulary",
+      "process": "Link",
+      "requirement": "FR-16"
+    },
+    "work-17": {
+      "component": "Anchors",
+      "process": "Locate",
+      "requirement": "FR-17"
+    },
+    "work-17-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-17"
+    },
+    "work-18": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-18"
+    },
+    "work-18-graph": {
+      "component": "Graph",
+      "process": "Explore",
+      "requirement": "FR-18"
+    },
+    "work-18-index": {
+      "component": "Index",
+      "process": "Recover",
+      "requirement": "FR-18"
+    },
+    "work-19": {
+      "component": "Graph",
+      "process": "Project",
+      "requirement": "FR-19"
+    },
+    "work-19-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-19"
+    },
+    "work-19-validators": {
+      "component": "Validators",
+      "process": "Revalidate",
+      "requirement": "FR-19"
+    },
+    "work-2": {
+      "component": "Anchors",
+      "process": "Locate",
+      "requirement": "FR-02"
+    },
+    "work-2-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-02"
+    },
+    "work-2-index": {
+      "component": "Index",
+      "process": "Locate",
+      "requirement": "FR-02"
+    },
+    "work-20": {
+      "component": "Index",
+      "process": "Recover",
+      "requirement": "FR-20"
+    },
+    "work-20-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-20"
+    },
+    "work-21": {
+      "component": "Python",
+      "process": "Discover",
+      "requirement": "FR-21"
+    },
+    "work-21-anchors": {
+      "component": "Anchors",
+      "process": "Locate",
+      "requirement": "FR-21"
+    },
+    "work-21-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-21"
+    },
+    "work-22": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-22"
+    },
+    "work-22-graph": {
+      "component": "Graph",
+      "process": "Explore",
+      "requirement": "FR-22"
+    },
+    "work-22-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-22"
+    },
+    "work-23": {
+      "component": "Validators",
+      "process": "Revalidate",
+      "requirement": "FR-23"
+    },
+    "work-23-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-23"
+    },
+    "work-23-graph": {
+      "component": "Graph",
+      "process": "Project",
+      "requirement": "FR-23"
+    },
+    "work-24": {
+      "component": "Repair",
+      "process": "Repair",
+      "requirement": "FR-24"
+    },
+    "work-24-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-24"
+    },
+    "work-24-reports": {
+      "component": "Reports",
+      "process": "Protect",
+      "requirement": "FR-24"
+    },
+    "work-24-validators": {
+      "component": "Validators",
+      "process": "Validate",
+      "requirement": "FR-24"
+    },
+    "work-25": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-25"
+    },
+    "work-25-graph": {
+      "component": "Graph",
+      "process": "Explore",
+      "requirement": "FR-25"
+    },
+    "work-25-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-25"
+    },
+    "work-26": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-26"
+    },
+    "work-26-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-26"
+    },
+    "work-26-python": {
+      "component": "Python",
+      "process": "Discover",
+      "requirement": "FR-26"
+    },
+    "work-26-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-26"
+    },
+    "work-27": {
+      "component": "Audit",
+      "process": "Verify",
+      "requirement": "FR-27"
+    },
+    "work-27-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-27"
+    },
+    "work-27-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-27"
+    },
+    "work-27-repair": {
+      "component": "Repair",
+      "process": "Repair",
+      "requirement": "FR-27"
+    },
+    "work-27-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-27"
+    },
+    "work-28": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-28"
+    },
+    "work-28-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-28"
+    },
+    "work-28-hooks": {
+      "component": "Hooks",
+      "process": "Commit",
+      "requirement": "FR-28"
+    },
+    "work-28-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-28"
+    },
+    "work-29": {
+      "component": "Hooks",
+      "process": "Configure",
+      "requirement": "FR-29"
+    },
+    "work-29-admission": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-29"
+    },
+    "work-29-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-29"
+    },
+    "work-3": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-03"
+    },
+    "work-3-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-03"
+    },
+    "work-3-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-03"
+    },
+    "work-3-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-03"
+    },
+    "work-30": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-30"
+    },
+    "work-30-peer": {
+      "component": "Graph",
+      "process": "Compile",
+      "requirement": "FR-30"
+    },
+    "work-30-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-30"
+    },
+    "work-30-workflows": {
+      "component": "Workflows",
+      "process": "Compile",
+      "requirement": "FR-30"
+    },
+    "work-31": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-31"
+    },
+    "work-31-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-31"
+    },
+    "work-31-peer": {
+      "component": "Compiler",
+      "process": "Execute",
+      "requirement": "FR-31"
+    },
+    "work-32": {
+      "component": "Compiler",
+      "process": "Project",
+      "requirement": "FR-32"
+    },
+    "work-32-admission": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-32"
+    },
+    "work-32-graph": {
+      "component": "Graph",
+      "process": "Project",
+      "requirement": "FR-32"
+    },
+    "work-32-peer": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-32"
+    },
+    "work-33": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-33"
+    },
+    "work-33-compiler": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-33"
+    },
+    "work-33-peer": {
+      "component": "Workflows",
+      "process": "Compile",
+      "requirement": "FR-33"
+    },
+    "work-33-runner": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-33"
+    },
+    "work-34": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-34"
+    },
+    "work-34-compiler": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-34"
+    },
+    "work-34-peer": {
+      "component": "Hooks",
+      "process": "Commit",
+      "requirement": "FR-34"
+    },
+    "work-35-admission": {
+      "component": "Admission",
+      "process": "Assess",
+      "requirement": "FR-35"
+    },
+    "work-35-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-35"
+    },
+    "work-35-compiler": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-35"
+    },
+    "work-35-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-35"
+    },
+    "work-36-audit": {
+      "component": "Audit",
+      "process": "Decide",
+      "requirement": "FR-36"
+    },
+    "work-36-obligations": {
+      "component": "Obligations",
+      "process": "Decide",
+      "requirement": "FR-36"
+    },
+    "work-37-admission": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-37"
+    },
+    "work-37-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-37"
+    },
+    "work-37-hooks": {
+      "component": "Hooks",
+      "process": "Commit",
+      "requirement": "FR-37"
+    },
+    "work-38-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-38"
+    },
+    "work-38-index": {
+      "component": "Index",
+      "process": "Recover",
+      "requirement": "FR-38"
+    },
+    "work-38-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-38"
+    },
+    "work-38-vocabulary": {
+      "component": "Vocabulary",
+      "process": "Discover",
+      "requirement": "FR-38"
+    },
+    "work-39-admission": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-39"
+    },
+    "work-39-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-39"
+    },
+    "work-39-compiler": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-39"
+    },
+    "work-39-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-39"
+    },
+    "work-39-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-39"
+    },
+    "work-39-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-39"
+    },
+    "work-39-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-39"
+    },
+    "work-4": {
+      "component": "Repair",
+      "process": "Validate",
+      "requirement": "FR-04"
+    },
+    "work-4-validators": {
+      "component": "Validators",
+      "process": "Validate",
+      "requirement": "FR-04"
+    },
+    "work-40-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-40"
+    },
+    "work-40-repair": {
+      "component": "Repair",
+      "process": "Validate",
+      "requirement": "FR-40"
+    },
+    "work-40-runner": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-40"
+    },
+    "work-40-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-40"
+    },
+    "work-40-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-40"
+    },
+    "work-41-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-41"
+    },
+    "work-41-index": {
+      "component": "Index",
+      "process": "Recover",
+      "requirement": "FR-41"
+    },
+    "work-41-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-41"
+    },
+    "work-41-validators": {
+      "component": "Validators",
+      "process": "Revalidate",
+      "requirement": "FR-41"
+    },
+    "work-41-vocabulary": {
+      "component": "Vocabulary",
+      "process": "Discover",
+      "requirement": "FR-41"
+    },
+    "work-42-admission": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-42"
+    },
+    "work-42-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-42"
+    },
+    "work-42-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-42"
+    },
+    "work-42-obligations": {
+      "component": "Obligations",
+      "process": "Decide",
+      "requirement": "FR-42"
+    },
+    "work-42-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-42"
+    },
+    "work-42-vocabulary": {
+      "component": "Vocabulary",
+      "process": "Discover",
+      "requirement": "FR-42"
+    },
+    "work-43-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-43"
+    },
+    "work-43-index": {
+      "component": "Index",
+      "process": "Recover",
+      "requirement": "FR-43"
+    },
+    "work-43-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-43"
+    },
+    "work-43-vocabulary": {
+      "component": "Vocabulary",
+      "process": "Discover",
+      "requirement": "FR-43"
+    },
+    "work-43-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-43"
+    },
+    "work-44-admission": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-44"
+    },
+    "work-44-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-44"
+    },
+    "work-44-graph": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-44"
+    },
+    "work-44-hooks": {
+      "component": "Hooks",
+      "process": "Commit",
+      "requirement": "FR-44"
+    },
+    "work-44-index": {
+      "component": "Index",
+      "process": "Recover",
+      "requirement": "FR-44"
+    },
+    "work-44-repair": {
+      "component": "Repair",
+      "process": "Validate",
+      "requirement": "FR-44"
+    },
+    "work-44-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-44"
+    },
+    "work-44-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-44"
+    },
+    "work-44-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-44"
+    },
+    "work-44-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-44"
+    },
+    "work-45-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-45"
+    },
+    "work-45-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-45"
+    },
+    "work-45-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-45"
+    },
+    "work-46-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-46"
+    },
+    "work-46-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-46"
+    },
+    "work-46-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-46"
+    },
+    "work-47-admission": {
+      "component": "Admission",
+      "process": "Commit",
+      "requirement": "FR-47"
+    },
+    "work-47-reports": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-47"
+    },
+    "work-47-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-47"
+    },
+    "work-47-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-47"
+    },
+    "work-47-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-47"
+    },
+    "work-48-graph-project": {
+      "component": "Graph",
+      "process": "Project",
+      "requirement": "FR-48"
+    },
+    "work-48-validators-validate": {
+      "component": "Validators",
+      "process": "Validate",
+      "requirement": "FR-48"
+    },
+    "work-48-vocabulary-link": {
+      "component": "Vocabulary",
+      "process": "Link",
+      "requirement": "FR-48"
+    },
+    "work-49-graph-link": {
+      "component": "Graph",
+      "process": "Link",
+      "requirement": "FR-49"
+    },
+    "work-49-validators-validate": {
+      "component": "Validators",
+      "process": "Validate",
+      "requirement": "FR-49"
+    },
+    "work-49-vocabulary-link": {
+      "component": "Vocabulary",
+      "process": "Link",
+      "requirement": "FR-49"
+    },
+    "work-5": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-05"
+    },
+    "work-5-repair": {
+      "component": "Repair",
+      "process": "Protect",
+      "requirement": "FR-05"
+    },
+    "work-5-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-05"
+    },
+    "work-50-compiler-compile": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-50"
+    },
+    "work-50-graph-project": {
+      "component": "Graph",
+      "process": "Project",
+      "requirement": "FR-50"
+    },
+    "work-51-compiler-compile": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-51"
+    },
+    "work-51-validators-verify": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-51"
+    },
+    "work-52-obligations-decide": {
+      "component": "Obligations",
+      "process": "Decide",
+      "requirement": "FR-52"
+    },
+    "work-52-validators-verify": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-52"
+    },
+    "work-53-compiler-compile": {
+      "component": "Compiler",
+      "process": "Compile",
+      "requirement": "FR-53"
+    },
+    "work-53-repair-validate": {
+      "component": "Repair",
+      "process": "Validate",
+      "requirement": "FR-53"
+    },
+    "work-53-workflows-compile": {
+      "component": "Workflows",
+      "process": "Compile",
+      "requirement": "FR-53"
+    },
+    "work-54-repair-repair": {
+      "component": "Repair",
+      "process": "Repair",
+      "requirement": "FR-54"
+    },
+    "work-54-runner-execute": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-54"
+    },
+    "work-54-validators-verify": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-54"
+    },
+    "work-55-compiler-project": {
+      "component": "Compiler",
+      "process": "Project",
+      "requirement": "FR-55"
+    },
+    "work-55-reports-protect": {
+      "component": "Reports",
+      "process": "Protect",
+      "requirement": "FR-55"
+    },
+    "work-55-validators-verify": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-55"
+    },
+    "work-56-repair-protect": {
+      "component": "Repair",
+      "process": "Protect",
+      "requirement": "FR-56"
+    },
+    "work-56-repair-repair": {
+      "component": "Repair",
+      "process": "Repair",
+      "requirement": "FR-56"
+    },
+    "work-56-validators-revalidate": {
+      "component": "Validators",
+      "process": "Revalidate",
+      "requirement": "FR-56"
     },
     "work-58-assess": {
-      "requirement": "FR-58",
       "component": "Coverage",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-58"
+    },
+    "work-58-link": {
+      "component": "Coverage",
+      "process": "Link",
+      "requirement": "FR-58"
     },
     "work-59-discover": {
-      "requirement": "FR-59",
       "component": "Coverage",
-      "process": "Discover"
+      "process": "Discover",
+      "requirement": "FR-59"
     },
     "work-59-verify": {
-      "requirement": "FR-59",
       "component": "Coverage",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-59"
+    },
+    "work-6": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-06"
+    },
+    "work-6-runner": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-06"
+    },
+    "work-6-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-06"
     },
     "work-60-explore": {
-      "requirement": "FR-60",
       "component": "Coverage",
-      "process": "Explore"
+      "process": "Explore",
+      "requirement": "FR-60"
     },
     "work-60-verify": {
-      "requirement": "FR-60",
       "component": "Coverage",
-      "process": "Verify"
-    },
-    "work-61-link": {
-      "requirement": "FR-61",
-      "component": "Coverage",
-      "process": "Link"
+      "process": "Verify",
+      "requirement": "FR-60"
     },
     "work-61-assess": {
-      "requirement": "FR-61",
       "component": "Coverage",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-61"
     },
-    "work-62-revalidate": {
-      "requirement": "FR-62",
+    "work-61-link": {
       "component": "Coverage",
-      "process": "Revalidate"
+      "process": "Link",
+      "requirement": "FR-61"
     },
     "work-62-commit": {
-      "requirement": "FR-62",
       "component": "Coverage",
-      "process": "Commit"
+      "process": "Commit",
+      "requirement": "FR-62"
     },
-    "work-63-verify": {
-      "requirement": "FR-63",
+    "work-62-revalidate": {
       "component": "Coverage",
-      "process": "Verify"
+      "process": "Revalidate",
+      "requirement": "FR-62"
     },
     "work-63-revalidate": {
-      "requirement": "FR-63",
       "component": "Coverage",
-      "process": "Revalidate"
+      "process": "Revalidate",
+      "requirement": "FR-63"
     },
-    "work-64-publish": {
-      "requirement": "FR-64",
+    "work-63-verify": {
       "component": "Coverage",
-      "process": "Publish"
+      "process": "Verify",
+      "requirement": "FR-63"
     },
     "work-64-assess": {
-      "requirement": "FR-64",
       "component": "Coverage",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-64"
+    },
+    "work-64-publish": {
+      "component": "Coverage",
+      "process": "Publish",
+      "requirement": "FR-64"
     },
     "work-65-guidance": {
-      "requirement": "FR-65",
       "component": "Guidance",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-65"
     },
     "work-65-status": {
-      "requirement": "FR-65",
       "component": "Status",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-65"
     },
     "work-65-validators": {
-      "requirement": "FR-65",
       "component": "Validators",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-65"
     },
     "work-65-workspace": {
-      "requirement": "FR-65",
       "component": "Workspace",
-      "process": "Configure"
+      "process": "Configure",
+      "requirement": "FR-65"
     },
     "work-66-guidance": {
-      "requirement": "FR-66",
       "component": "Guidance",
-      "process": "Verify"
-    },
-    "work-66-runner": {
-      "requirement": "FR-66",
-      "component": "Runner",
-      "process": "Execute"
+      "process": "Verify",
+      "requirement": "FR-66"
     },
     "work-66-reports": {
-      "requirement": "FR-66",
       "component": "Reports",
-      "process": "Protect"
+      "process": "Protect",
+      "requirement": "FR-66"
+    },
+    "work-66-runner": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-66"
     },
     "work-66-validators": {
-      "requirement": "FR-66",
       "component": "Validators",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-66"
     },
     "work-67-guidance": {
-      "requirement": "FR-67",
       "component": "Guidance",
-      "process": "Explore"
-    },
-    "work-67-workflows": {
-      "requirement": "FR-67",
-      "component": "Workflows",
-      "process": "Guide"
-    },
-    "work-67-workspace": {
-      "requirement": "FR-67",
-      "component": "Workspace",
-      "process": "Configure"
+      "process": "Explore",
+      "requirement": "FR-67"
     },
     "work-67-status": {
-      "requirement": "FR-67",
       "component": "Status",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-67"
     },
-    "work-68-guidance": {
-      "requirement": "FR-68",
-      "component": "Guidance",
-      "process": "Assess"
+    "work-67-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-67"
     },
-    "work-68-status": {
-      "requirement": "FR-68",
-      "component": "Status",
-      "process": "Assess"
+    "work-67-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-67"
     },
     "work-68-audit": {
-      "requirement": "FR-68",
       "component": "Audit",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-68"
+    },
+    "work-68-guidance": {
+      "component": "Guidance",
+      "process": "Assess",
+      "requirement": "FR-68"
+    },
+    "work-68-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-68"
     },
     "work-69-guidance": {
-      "requirement": "FR-69",
       "component": "Guidance",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-69"
     },
     "work-69-status": {
-      "requirement": "FR-69",
       "component": "Status",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-69"
     },
     "work-69-workspace": {
-      "requirement": "FR-69",
       "component": "Workspace",
-      "process": "Configure"
+      "process": "Configure",
+      "requirement": "FR-69"
+    },
+    "work-7": {
+      "component": "Index",
+      "process": "Recover",
+      "requirement": "FR-07"
+    },
+    "work-7-graph": {
+      "component": "Graph",
+      "process": "Recover",
+      "requirement": "FR-07"
+    },
+    "work-7-obligations": {
+      "component": "Obligations",
+      "process": "Recover",
+      "requirement": "FR-07"
+    },
+    "work-7-reports": {
+      "component": "Reports",
+      "process": "Recover",
+      "requirement": "FR-07"
+    },
+    "work-7-validators": {
+      "component": "Validators",
+      "process": "Recover",
+      "requirement": "FR-07"
+    },
+    "work-7-workspace": {
+      "component": "Workspace",
+      "process": "Recover",
+      "requirement": "FR-07"
     },
     "work-70-guidance": {
-      "requirement": "FR-70",
       "component": "Guidance",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-70"
     },
     "work-70-status": {
-      "requirement": "FR-70",
       "component": "Status",
-      "process": "Assess"
+      "process": "Assess",
+      "requirement": "FR-70"
     },
     "work-70-validators": {
-      "requirement": "FR-70",
       "component": "Validators",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-70"
     },
     "work-70-workflows": {
-      "requirement": "FR-70",
       "component": "Workflows",
-      "process": "Guide"
+      "process": "Guide",
+      "requirement": "FR-70"
     },
     "work-71-guidance": {
-      "requirement": "FR-71",
       "component": "Guidance",
-      "process": "Verify"
+      "process": "Verify",
+      "requirement": "FR-71"
     },
     "work-71-runner": {
-      "requirement": "FR-71",
       "component": "Runner",
-      "process": "Execute"
+      "process": "Execute",
+      "requirement": "FR-71"
     },
     "work-71-workflows": {
-      "requirement": "FR-71",
       "component": "Workflows",
-      "process": "Guide"
+      "process": "Guide",
+      "requirement": "FR-71"
+    },
+    "work-72-admission": {
+      "component": "Admission",
+      "process": "Verify",
+      "requirement": "FR-72"
+    },
+    "work-72-guidance": {
+      "component": "Guidance",
+      "process": "Assess",
+      "requirement": "FR-72"
+    },
+    "work-72-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-72"
+    },
+    "work-73-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-73"
+    },
+    "work-73-guidance": {
+      "component": "Guidance",
+      "process": "Assess",
+      "requirement": "FR-73"
+    },
+    "work-73-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-73"
+    },
+    "work-74-guidance": {
+      "component": "Guidance",
+      "process": "Assess",
+      "requirement": "FR-74"
+    },
+    "work-74-reports": {
+      "component": "Reports",
+      "process": "Assess",
+      "requirement": "FR-74"
+    },
+    "work-74-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-74"
+    },
+    "work-8": {
+      "component": "Reports",
+      "process": "Publish",
+      "requirement": "FR-08"
+    },
+    "work-8-audit": {
+      "component": "Audit",
+      "process": "Assess",
+      "requirement": "FR-08"
+    },
+    "work-8-graph": {
+      "component": "Graph",
+      "process": "Project",
+      "requirement": "FR-08"
+    },
+    "work-8-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-08"
+    },
+    "work-8-repair": {
+      "component": "Repair",
+      "process": "Validate",
+      "requirement": "FR-08"
+    },
+    "work-8-workspace": {
+      "component": "Workspace",
+      "process": "Project",
+      "requirement": "FR-08"
+    },
+    "work-9": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-09"
+    },
+    "work-9-index": {
+      "component": "Index",
+      "process": "Discover",
+      "requirement": "FR-09"
     }
   },
   "flows": [
@@ -1455,6 +1402,107 @@
       "Next actions"
     ]
   ],
+  "process": {
+    "Adopt": "Development",
+    "Assess": "Review",
+    "Change": "Development",
+    "Commit": "Review",
+    "Compile": "Understand",
+    "Configure": "Adopt",
+    "Decide": "Change",
+    "Development": null,
+    "Discover": "Understand",
+    "Execute": "Review",
+    "Explore": "Understand",
+    "Guide": "Adopt",
+    "Link": "Understand",
+    "Locate": "Understand",
+    "Project": "Change",
+    "Protect": "Review",
+    "Publish": "Review",
+    "Recover": "Adopt",
+    "Repair": "Change",
+    "Revalidate": "Review",
+    "Review": "Development",
+    "Understand": "Development",
+    "Validate": "Change",
+    "Verify": "Review"
+  },
+  "requirement": {
+    "FR-01": null,
+    "FR-02": null,
+    "FR-03": null,
+    "FR-04": null,
+    "FR-05": null,
+    "FR-06": null,
+    "FR-07": null,
+    "FR-08": null,
+    "FR-09": null,
+    "FR-10": null,
+    "FR-11": null,
+    "FR-12": null,
+    "FR-13": null,
+    "FR-14": null,
+    "FR-15": null,
+    "FR-16": null,
+    "FR-17": "FR-02",
+    "FR-18": null,
+    "FR-19": "FR-03",
+    "FR-20": "FR-07",
+    "FR-21": "FR-01",
+    "FR-22": "FR-18",
+    "FR-23": "FR-12",
+    "FR-24": "FR-04",
+    "FR-25": "FR-18",
+    "FR-26": null,
+    "FR-27": "FR-26",
+    "FR-28": null,
+    "FR-29": null,
+    "FR-30": null,
+    "FR-31": null,
+    "FR-32": null,
+    "FR-33": "FR-14",
+    "FR-34": null,
+    "FR-35": null,
+    "FR-36": null,
+    "FR-37": null,
+    "FR-38": null,
+    "FR-39": null,
+    "FR-40": null,
+    "FR-41": null,
+    "FR-42": null,
+    "FR-43": null,
+    "FR-44": null,
+    "FR-45": null,
+    "FR-46": null,
+    "FR-47": null,
+    "FR-48": null,
+    "FR-49": null,
+    "FR-50": null,
+    "FR-51": null,
+    "FR-52": null,
+    "FR-53": null,
+    "FR-54": null,
+    "FR-55": null,
+    "FR-56": null,
+    "FR-58": null,
+    "FR-59": null,
+    "FR-60": null,
+    "FR-61": null,
+    "FR-62": null,
+    "FR-63": null,
+    "FR-64": null,
+    "FR-65": null,
+    "FR-66": null,
+    "FR-67": null,
+    "FR-68": null,
+    "FR-69": null,
+    "FR-70": null,
+    "FR-71": null,
+    "FR-72": null,
+    "FR-73": null,
+    "FR-74": null
+  },
   "steps": [
     [
       "Configure",

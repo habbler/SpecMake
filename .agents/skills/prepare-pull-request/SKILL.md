@@ -30,3 +30,5 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - When upgrading an initialized consumer, review local edits, run `specmake agents sync` with permission and inspect changes in ordinary procedures.
 - Use `specmake agents check` after installation and confirm both specmake-ontology-maintenance and specmake-ontology-reasoning are available.
 - In SpecMake run `specmake agents coverage` before publication and repair missing guidance in its owning procedure and contract.
+- Use `specmake next --readiness --baseline BASE --json` to summarize blocking behavioural evidence gaps, advisory repeated-review groups, growth by category, unavailable measurements and ordered next actions before preparing the PR draft.
+- Use `specmake next --renewals --baseline BASE --json` to inspect repeated added review-reason passages and covered FRs without inferring misconduct or changing review files.

@@ -139,6 +139,9 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-69">FR-69 · Record bounded local workflow effort</a>
 <a href="#use-FR-70">FR-70 · Instrument planner and validator work</a>
 <a href="#use-FR-71">FR-71 · Replay frozen workflow scenarios</a>
+<a href="#use-FR-72">FR-72 · Check behavioural readiness before a PR</a>
+<a href="#use-FR-73">FR-73 · Detect repeated added review reasons</a>
+<a href="#use-FR-74">FR-74 · Print the pre-PR readiness summary</a>
 </details>
 <details><summary>Runtime coverage</summary>
 <a href="#use-FR-58">FR-58 · Validate portable execution evidence</a>
@@ -342,6 +345,24 @@ python3 tools/workflow_effort.py export --session demo</pre>
 <p>Run a frozen scenario in a fresh temporary copy with an independent oracle checker, then compare the same variant with recording off. A missing pinned typing environment is blocked rather than silently skipped.</p>
 <pre>python3 tools/workflow_effort.py replay --scenario shared --size 10 --variant repeated --record on
 python3 tools/workflow_effort.py replay --scenario shared --size 10 --variant repeated --record off</pre>
+</section>
+<section id="use-FR-72">
+<small><a href="fr.html#FR-72">FR-72</a></small>
+<h3>Check behavioural readiness before a PR</h3>
+<p>Compare a pinned base with the staged snapshot or an explicit CI candidate tree. New framework delivery requires explicit claims with frozen observable expectations and rejected faulty controls; legacy unchanged work and ordinary consumer projects remain unchanged.</p>
+<pre>specmake next --readiness --baseline HEAD --json</pre>
+</section>
+<section id="use-FR-73">
+<small><a href="fr.html#FR-73">FR-73</a></small>
+<h3>Detect repeated added review reasons</h3>
+<p>Inspect equal normalized added passages of at least eight words across at least three renewed individual or shared decisions. Treat the group as advisory and keep missing history unknown.</p>
+<pre>specmake next --renewals --baseline HEAD --json</pre>
+</section>
+<section id="use-FR-74">
+<small><a href="fr.html#FR-74">FR-74</a></small>
+<h3>Print the pre-PR readiness summary</h3>
+<p>Project one versioned JSON result with blocking gaps, advisory groups, growth by category, trial size thresholds, unavailable measurements and ordered next actions. Exit codes are 0 ready, 1 blocked and 2 invalid comparison.</p>
+<pre>specmake next --readiness --baseline HEAD --candidate HEAD --json</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="fr.html#FR-01">FR-01</a> · Partial</small>

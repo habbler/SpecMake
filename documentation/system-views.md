@@ -77,13 +77,13 @@ flowchart TD
       n22["Validate / Repair, Validators"]
     end
     subgraph n20["Review"]
-      n1["Assess / Admission, Audit, Coverage, Guidance, Obligations, Status"]
+      n1["Assess / Admission, Audit, Coverage, Guidance, Obligations, Reports, Status"]
       n3["Commit / Admission, Coverage, Hooks"]
       n9["Execute / Compiler, Runner"]
       n15["Protect / Repair, Reports"]
       n16["Publish / Coverage, Reports"]
       n19["Revalidate / Coverage, Validators"]
-      n23["Verify / Audit, Coverage, Guidance, Validators"]
+      n23["Verify / Admission, Audit, Coverage, Guidance, Validators"]
     end
     subgraph n21["Understand"]
       n4["Compile / Compiler, Graph, Workflows"]

@@ -1,7 +1,7 @@
 {
   "id": "SK-15",
   "name": "prepare-pull-request",
-  "version": 3,
+  "version": 4,
   "requires": [
     "RULE-03",
     "FR-10",
@@ -21,7 +21,10 @@
     "FR-44",
     "FR-45",
     "FR-46",
-    "FR-47"
+    "FR-47",
+    "FR-72",
+    "FR-73",
+    "FR-74"
   ],
   "inputs": [
     "reviewed diff",
@@ -58,6 +61,9 @@
     "FR-44": "specmake assess --baseline BASE --candidate TIP",
     "FR-45": "specmake agents sync",
     "FR-46": "specmake agents check",
-    "FR-47": "specmake agents coverage"
+    "FR-47": "specmake agents coverage",
+    "FR-72": "specmake next --readiness --baseline BASE --json",
+    "FR-73": "specmake next --renewals --baseline BASE --json",
+    "FR-74": "specmake next --readiness --baseline BASE --json"
   }
 }
