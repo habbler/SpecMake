@@ -368,16 +368,21 @@ def _unittest_discover(tokens: list[str], cwd: Path) -> tuple[str, str | None, d
             else:
                 keywords.append(value)
             return
+        if kind == "pattern":
+            value = _safe_filter(raw)
+            if value is None:
+                ambiguous = True
+                return
+            pattern = None if value == "test*.py" else value
+            return
         value = _safe_relative_path(raw)
         if value is None:
             ambiguous = True
             return
         if kind == "start":
             start = value
-        elif kind == "top":
-            top_level = value
         else:
-            pattern = value
+            top_level = value
 
     index = 0
     while index < len(tokens):

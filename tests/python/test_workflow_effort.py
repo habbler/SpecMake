@@ -649,6 +649,66 @@ class Recording(unittest.TestCase):
         )
         self.assertEqual(full[0], "full_suite")
         self.assertEqual(full[2].get("full_suites"), 1)
+        default_forms = [
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-p", "test*.py"],
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-ptest*.py"],
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "--pattern=test*.py"],
+        ]
+        for argv in default_forms:
+            classified = tool.classify_command(argv, ROOT, meta)
+            self.assertEqual(classified[0], "full_suite")
+            self.assertEqual(classified[1], full[1])
+            self.assertEqual(classified[2].get("full_suites"), 1)
+        narrower = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-p", "test_workflow*.py"],
+            ROOT, meta,
+        )
+        self.assertEqual(narrower[0], "test")
+        self.assertIsNotNone(narrower[1])
+        self.assertEqual(narrower[2].get("test_attempts"), 1)
+        default_keyword = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+             "-p", "test*.py", "-k", "test_acceptance_and_mapping"],
+            ROOT, meta,
+        )
+        self.assertEqual(default_keyword[0], "test")
+        self.assertIsNotNone(default_keyword[1])
+        self.assertNotEqual(default_keyword[1], narrower[1])
+        self.assertNotEqual(default_keyword[1], full[1])
+        invalid_path = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "../outside",
+             "-p", "test*.py"],
+            ROOT, meta,
+        )
+        self.assertEqual(invalid_path[0], "test")
+        self.assertIsNone(invalid_path[1])
+        self.assertEqual(invalid_path[2].get("test_attempts"), 1)
+        discovery_probe = subprocess.run(
+            [sys.executable, "-c", (
+                "import json, unittest\n"
+                "def count(pattern):\n"
+                "    suite = unittest.TestLoader().discover('tests/python', pattern=pattern)\n"
+                "    def walk(items):\n"
+                "        for item in items:\n"
+                "            if isinstance(item, unittest.TestSuite):\n"
+                "                yield from walk(item)\n"
+                "            else:\n"
+                "                yield item.id()\n"
+                "    return len(list(walk(suite)))\n"
+                "print(json.dumps({'default': count('test*.py'), "
+                "'narrow': count('test_workflow*.py')}))\n"
+            )],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(discovery_probe.returncode, 0, discovery_probe.stderr)
+        counts = json.loads(discovery_probe.stdout)
+        self.assertGreater(counts["default"], 0)
+        self.assertGreater(counts["narrow"], 0)
+        self.assertLess(counts["narrow"], counts["default"])
         fixture_discovery = tool.classify_command(
             [sys.executable, "-m", "unittest", "discover", "-s", "tests/fixtures"], ROOT, meta
         )
