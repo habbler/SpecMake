@@ -1,12 +1,26 @@
-"""Independent examples for AC-58."""
+"""Independent examples for AC-58 and the revised mutation admission design."""
+from __future__ import annotations
+
+import copy
 import json
+import os
 from pathlib import Path
-import sys
-import subprocess
 import shutil
+import stat
+import subprocess
+import sys
 import tempfile
+import time
 import unittest
+from unittest.mock import patch
+
 from implementations.python import mutation
+from implementations.python import execution_coverage as ec
+
+
+def write_json(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value), encoding="utf8")
 
 
 class Mutation(unittest.TestCase):
@@ -14,175 +28,925 @@ class Mutation(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        (self.root / "specmake.toml").write_text('[project]\nname="fixture"\nschema=1\nworkspace="."\n[sources]\nsections=[]\n[mutation]\npolicy="policy.json"\n')
+        (self.root / "specmake.toml").write_text(
+            '[project]\nname="fixture"\nschema=1\nworkspace="."\n'
+            '[sources]\nsections=[]\n[mutation]\npolicy="policy.json"\n'
+        )
+        (self.root / "metadata/provenance").mkdir(parents=True)
         (self.root / "metadata/dependencies").mkdir(parents=True)
         (self.root / "metadata/dependencies/trace.json").write_text("{}")
-        (self.root / "metadata/provenance").mkdir(parents=True)
         (self.root / "metadata/provenance/reports.json").write_text("{}\n")
         (self.root / "rule.txt").write_text("age >= 18")
         (self.root / "examples.json").write_text("[16,20]")
-        (self.root / "plugin.py").write_text('''import json,sys
-request=json.load(sys.stdin)
-print(json.dumps({'version':1,'mutants':[{'id':k,'path':'rule.txt','old':'>=','new':'>'} for k in request['cases']]}))
-''')
-        (self.root / "oracle.py").write_text('''import json
-from pathlib import Path
-ages=json.loads(Path('examples.json').read_text())
-rule=Path('rule.txt').read_text()
-failures=[age for age in ages if (age >= 18 if '>=' in rule else age > 18) != (age >= 18)]
-print(json.dumps({'outcome':'killed','witness':failures} if failures else {'outcome':'pass'}))
-''')
-        self.data = {"version": 1, "timeout": 5, "minimum_score": 1,
-                     "mutator": [sys.executable, "{controller}/plugin.py"],
-                     "cases": {"boundary": {"subject": "FR-01", "kind": "requirement", "target": "generic",
-                         "operator": "boundary", "path": "rule.txt", "old": ">=", "new": ">", "covers": ["*"],
-                         "check": [sys.executable, "{controller}/oracle.py"], "control": {"outcome": "pass"},
-                         "expected": {"outcome": "killed", "witness": [18]}}}}
-        (self.root / "policy.json").write_text(json.dumps(self.data))
+        (self.root / "plugin.py").write_text(
+            "import json,sys\n"
+            "request=json.load(sys.stdin)\n"
+            "print(json.dumps({'version':2,'mutants':["
+            "{'id':k,'path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}"
+            " for k,c in request.get('cases',{}).items()]}))\n"
+        )
+        (self.root / "oracle.py").write_text(
+            "import json\nfrom pathlib import Path\n"
+            "ages=json.loads(Path('examples.json').read_text())\n"
+            "rule=Path('rule.txt').read_text()\n"
+            "failures=[age for age in ages if (age >= 18 if '>=' in rule else age > 18) != (age >= 18)]\n"
+            "print(json.dumps({'outcome':'killed','witness':failures} if failures else {'outcome':'pass'}))\n"
+        )
+        self.data = {
+            "version": 2,
+            "timeout": 5,
+            "mutator": [sys.executable, "{controller}/plugin.py"],
+            "reviewers": ["fixture reviewer"],
+            "families": [{
+                "id": "boundary", "subjects": ["FR-01"], "paths": ["rule.txt", "examples.json"],
+                "operators": ["boundary"], "required": True,
+                "reason": "Age boundary is inclusive",
+            }],
+            "cases": {
+                "boundary": {
+                    "subject": "FR-01", "kind": "requirement", "target": "generic",
+                    "family": "boundary", "operator": "boundary", "path": "rule.txt",
+                    "old": ">=", "new": ">", "covers": ["*"],
+                    "input": {"age": 18}, "property": "Age 18 remains accepted",
+                    "check": [sys.executable, "{controller}/oracle.py"],
+                    "control": {"outcome": "pass"},
+                    "expected": {"outcome": "killed", "witness": [18]},
+                }
+            },
+            "exclusions": {
+                "specmake.toml": {"reason": "Enrollment config bound by inputs", "authority": "fixture reviewer"},
+                "plugin.py": {"reason": "Plugin bound by digest", "authority": "fixture reviewer"},
+                "oracle.py": {"reason": "Evaluator bound by digest", "authority": "fixture reviewer"},
+                "policy.json": {"reason": "Policy revision triggers full campaign", "authority": "fixture reviewer"},
+                "metadata/**": {"reason": "Evidence receipt excluded from its own digest", "authority": "fixture reviewer"},
+            },
+            "environment": {"invalidating": ["python_major"], "informational": ["python_minor", "implementation", "platform"]},
+        }
+        write_json(self.root / "policy.json", self.data)
+
+    def campaign(self, required=None, **kwargs):
+        data = mutation.policy(self.root)
+        required = list(data["cases"]) if required is None else required
+        if "obligations" not in kwargs:
+            faults, _ = mutation._derive_faults(kwargs.get("base"), self.root, data)
+            kwargs["obligations"] = faults.get("required", [])
+        return mutation.campaign(self.root, data, required, [], **kwargs)
+
+    def write_receipt(self, receipt):
+        path = self.root / mutation.RECEIPT
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(receipt), encoding="utf8")
+
+    def git(self, *args, ok=True):
+        result = subprocess.run(["git", *args], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode == 0, ok, result.stderr + result.stdout)
+        return result.stdout + result.stderr
+
+    def init_git(self):
+        self.git("init", "-q")
+        self.git("config", "user.name", "Mutation fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
 
     def test_boundary_and_freshness(self):
-        first = mutation.campaign(self.root, self.data, ["boundary"], [])
-        self.assertEqual(first["summary"]["counts"], {"survived": 1})
+        first = self.campaign()
+        self.assertEqual(first["summary"]["counts"]["survived"], 1)
         self.assertFalse(first["summary"]["passed"])
+        self.assertFalse(first["summary"]["matched"])
         (self.root / "examples.json").write_text("[16,18,20]")
-        second = mutation.campaign(self.root, self.data, ["boundary"], [])
+        second = self.campaign()
         self.assertEqual(second["summary"]["dynamic_score"], 1)
         self.assertTrue(second["summary"]["passed"])
         self.assertEqual((self.root / "rule.txt").read_text(), "age >= 18")
-        path = self.root / mutation.RECEIPT
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(second))
+        self.write_receipt(second)
         self.assertEqual(mutation.violations(self.root, None), [])
         (self.root / "examples.json").write_text("[18]")
         self.assertIn("stale", mutation.violations(self.root, None)[0])
+        # An empty or trivial-only generator fails independently of the score.
+        (self.root / "plugin.py").write_text("import json; print(json.dumps({'version':2,'mutants':[]}))\n")
+        empty = self.campaign()
+        self.assertEqual(empty["summary"]["counts"]["ungenerated"], 1)
+        self.assertIsNone(empty["summary"]["dynamic_score"])
+        self.assertFalse(empty["summary"]["passed"])
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin)\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'boundary','path':'rule.txt',"
+            "'old':'never-present','new':'>','subject':'FR-01','family':'boundary','operator':'boundary'}]}))\n"
+        )
+        trivial = self.campaign()
+        self.assertFalse(trivial["summary"]["passed"])
+        self.assertFalse(trivial["summary"]["passed"])
 
     def test_omission_and_unrelated_failure(self):
         plugin = self.root / "plugin.py"
-        plugin.write_text('print(\'{"version":1,"mutants":[]}\')')
-        result = mutation.campaign(self.root, self.data, ["boundary"], [])
-        self.assertEqual(result["summary"]["counts"], {"missing": 1})
+        plugin.write_text("print('{\"version\":2,\"mutants\":[]}')\n")
+        result = self.campaign()
+        self.assertEqual(result["summary"]["counts"]["ungenerated"], 1)
         self.assertIsNone(result["summary"]["dynamic_score"])
         self.assertFalse(result["summary"]["passed"])
-        plugin.write_text('import json; print(json.dumps({"version":1,"mutants":[{"id":"boundary","path":"rule.txt","old":">=","new":">"}]}))')
+        # Correct mutant, but a different witness: no kill credit.
+        plugin.write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['boundary']\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'boundary','path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}]}))\n"
+        )
         oracle = self.root / "oracle.py"
-        oracle.write_text('import json; from pathlib import Path; print(json.dumps({"outcome":"pass"} if ">=" in Path("rule.txt").read_text() else {"outcome":"killed","witness":[99]}))')
-        result = mutation.campaign(self.root, self.data, ["boundary"], [])
-        self.assertEqual(result["summary"]["counts"], {"inconclusive": 1})
+        oracle.write_text(
+            "import json\nfrom pathlib import Path\n"
+            "rule=Path('rule.txt').read_text()\n"
+            "print(json.dumps({'outcome':'pass'} if '>=' in rule else {'outcome':'killed','witness':[99]}))\n"
+        )
+        wrong = self.campaign()
+        self.assertEqual(wrong["summary"]["counts"]["killed"], 0)
+        self.assertEqual(wrong["summary"]["counts"]["unknown"], 1)
+        self.assertFalse(wrong["summary"]["passed"])
+        # Failed control, malformed output, crash, timeout and missing test earn no credit.
+        oracle.write_text("import json; print(json.dumps({'outcome':'killed','witness':[18]}))\n")
+        failed_control = self.campaign()
+        self.assertFalse(failed_control["summary"]["passed"])
+        self.assertEqual(failed_control["summary"]["counts"]["killed"], 0)
+        oracle.write_text("print('not json')\n")
+        self.assertFalse(self.campaign()["summary"]["passed"])
+        oracle.write_text("import sys; sys.exit(3)\n")
+        self.assertFalse(self.campaign()["summary"]["passed"])
+        (self.root / "policy.json").write_text(json.dumps({**self.data, "timeout": 1}))
+        oracle.write_text("import time; time.sleep(3); print('{\"outcome\":\"pass\"}')\n")
+        timed = self.campaign()
+        self.assertFalse(timed["summary"]["passed"])
+        self.assertEqual(timed["summary"]["counts"]["unknown"], 1)
+        # A missing test selection cannot certify a kill.
+        (self.root / "src").mkdir()
+        (self.root / "src/__init__.py").write_text("")
+        (self.root / "src/rule.py").write_text("def adult(age):\n    return age >= 18\n")
+        (self.root / "tests").mkdir()
+        (self.root / "tests/test_rule.py").write_text(
+            "import unittest\nfrom src.rule import adult\n"
+            "class Rule(unittest.TestCase):\n"
+            "    def test_boundary(self):\n        self.assertTrue(adult(18))\n"
+        )
+        missing_case = {
+            "subject": "src.rule.adult", "kind": "implementation", "target": "python",
+            "family": "missing", "operator": "missing", "path": "src/rule.py",
+            "old": "return age >= 18", "new": "return age > 18",
+            "covers": ["src/rule.py"], "tests": ["does.not.Exist"],
+            "source_patterns": ["src/**/*.py"], "input": {"age": 18},
+            "property": "boundary", "expected": {"outcome": "killed"},
+        }
+        policy_missing = copy.deepcopy(self.data)
+        policy_missing["cases"] = {"missing": missing_case}
+        policy_missing["families"] = [{"id": "missing", "subjects": ["src.rule.adult"],
+                                       "operators": ["missing"], "required": True}]
+        policy_missing["exclusions"].update({
+            "src/**": {"reason": "source is the mutation subject", "authority": "fixture reviewer"},
+            "tests/**": {"reason": "tests are bound by suite evidence", "authority": "fixture reviewer"},
+        })
+        write_json(self.root / "policy.json", policy_missing)
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['missing']\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'missing','path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}]}))\n"
+        )
+        missing_result = mutation.campaign(self.root, mutation.policy(self.root), ["missing"], [])
+        self.assertNotEqual(missing_result["summary"]["counts"]["killed"], 1)
+        self.assertFalse(missing_result["summary"]["passed"])
+        # Syntax error from a Python mutation is invalid, never a kill.
+        (self.root / "tests").mkdir(exist_ok=True)
+        (self.root / "tests/test_rule.py").write_text(
+            "import unittest\nfrom src.rule import adult\n"
+            "class Rule(unittest.TestCase):\n"
+            "    def test_boundary(self):\n        self.assertTrue(adult(18))\n"
+        )
+        syntax_case = {
+            "subject": "src.rule.adult", "kind": "implementation", "target": "python",
+            "family": "syntax", "operator": "syntax", "path": "src/rule.py",
+            "old": "return age >= 18", "new": "return age >=",
+            "covers": ["src/rule.py"], "tests": ["test_rule.Rule.test_boundary"],
+            "source_patterns": ["src/**/*.py"], "input": {"age": 18},
+            "property": "boundary", "expected": {"outcome": "killed"},
+        }
+        policy = copy.deepcopy(self.data)
+        policy["cases"] = {"syntax": syntax_case}
+        policy["families"] = [{"id": "syntax", "subjects": ["src.rule.adult"], "operators": ["syntax"], "required": True}]
+        (self.root / "policy.json").write_text(json.dumps(policy))
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['syntax']\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'syntax','path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}]}))\n"
+        )
+        result = mutation.campaign(self.root, mutation.policy(self.root), ["syntax"], [])
+        self.assertNotEqual(result["summary"]["counts"]["killed"], 1)
         self.assertFalse(result["summary"]["passed"])
 
     def test_noop_and_ambiguous(self):
         case = self.data["cases"]["boundary"]
         with self.assertRaisesRegex(ValueError, "no-op"):
-            mutation.substitute(self.root, case, {"id":"boundary", "path":"rule.txt", "old":">=", "new":">="})
+            mutation.substitute(self.root, case, {
+                "id": "boundary", "path": "rule.txt", "old": ">=", "new": ">=",
+                "subject": "FR-01", "family": "boundary", "operator": "boundary",
+            })
         (self.root / "rule.txt").write_text(">= >=")
         with self.assertRaisesRegex(ValueError, "exactly once"):
-            mutation.substitute(self.root, case, {"id":"boundary", "path":"rule.txt", "old":">=", "new":">"})
+            mutation.substitute(self.root, case, {
+                "id": "boundary", "path": "rule.txt", "old": ">=", "new": ">",
+                "subject": "FR-01", "family": "boundary", "operator": "boundary",
+            })
+        # Duplicate IDs, wrong subject/family/operator and duplicate JSON keys fail.
+        (self.root / "rule.txt").write_text("age >= 18")
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['boundary']\n"
+            "m={'id':'boundary','path':'rule.txt','old':'>=','new':'>','subject':'FR-01','family':'boundary','operator':'boundary'}\n"
+            "print(json.dumps({'version':2,'mutants':[m, dict(m)]}))\n"
+        )
+        self.assertFalse(self.campaign()["summary"]["passed"])
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['boundary']\n"
+            "m={'id':'boundary','path':'rule.txt','old':'>=','new':'>','subject':'WRONG','family':'boundary','operator':'boundary'}\n"
+            "print(json.dumps({'version':2,'mutants':[m]}))\n"
+        )
+        wrong_subject = self.campaign()
+        self.assertFalse(wrong_subject["summary"]["passed"])
+        self.assertIn("wrong subject", "\n".join(wrong_subject["summary"]["errors"]))
+        # Duplicate JSON keys in a policy are rejected.
+        duplicate = self.root / "duplicate.json"
+        duplicate.write_text(
+            '{"version":2,"timeout":5,"mutator":["x"],"cases":{},'
+            '"families":[{"id":"a","subjects":["x"]},{"id":"a","subjects":["y"]}]}'
+        )
+        with self.assertRaises(ValueError):
+            mutation.validate_policy(mutation.load_unique(duplicate, "policy"), self.root)
 
     def test_staged_campaign(self):
-        def git(*args):
-            subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
-        git("init", "-q")
-        git("config", "user.name", "Mutation fixture")
-        git("config", "user.email", "fixture@example.invalid")
-        git("add", ".")
-        git("commit", "-qm", "control")
+        self.init_git()
+        self.git("add", ".")
         (self.root / "examples.json").write_text("[16,18,20]")
-        git("add", "examples.json")
-        (self.root / "examples.json").write_text("[16,20]")
+        self.git("add", ".")
+        self.git("commit", "--no-verify", "-qm", "base")
+        (self.root / "rule.txt").write_text("age >= 18\nupdated requirement\n")
+        os.chmod(self.root / "rule.txt", 0o755)
+        self.git("add", "rule.txt")
+        # Unstaged divergence is preserved and the staged snapshot is evaluated.
+        (self.root / "rule.txt").write_text("age >= 18\nupdated requirement\nunstaged\n")
         self.assertEqual(mutation.run(self.root, None, False), 0)
-        self.assertEqual((self.root / "examples.json").read_text(), "[16,20]")
-        git("add", mutation.RECEIPT)
+        self.assertEqual((self.root / "rule.txt").read_text(), "age >= 18\nupdated requirement\nunstaged\n")
+        self.git("add", mutation.RECEIPT)
         self.assertEqual(mutation.hook_activation.run(self.root), 0)
-        git("commit", "-qm", "accepted")
+        self.git("commit", "-qm", "accepted")
         receipt = self.root / mutation.RECEIPT
         original = receipt.read_bytes()
         self.assertEqual(mutation.run(self.root, None, False), 0)
         self.assertEqual(receipt.read_bytes(), original)
+        # Receipt-only edit forces a fresh full campaign.
         receipt.write_text("{}")
-        git("add", mutation.RECEIPT)
+        self.git("add", mutation.RECEIPT)
+        self.assertIn("stale or incomplete", "\n".join(mutation.violations(self.root, None)))
         self.assertEqual(mutation.run(self.root, None, False), 0)
         self.assertTrue(json.loads(receipt.read_text())["summary"]["passed"])
-        git("add", mutation.RECEIPT)
+        self.git("add", mutation.RECEIPT)
         self.assertEqual(mutation.hook_activation.run(self.root), 0)
-        (self.root / "examples.json").write_text("[17,20]")
-        git("add", "examples.json")
-        with self.assertRaisesRegex(ValueError, "stale"):
-            mutation.hook_activation.run(self.root)
+        self.git("commit", "-qm", "receipt refresh")
+        # Deleting the receipt fails.
+        receipt.unlink()
+        self.git("add", "-u")
+        self.assertIn("missing evidence", "\n".join(mutation.violations(self.root, None)))
+        # Policy removal against the committed base fails.
+        self.git("reset", "-q", "--hard", "HEAD")
+        config = self.root / "specmake.toml"
+        original_config = config.read_text()
+        config.write_text(original_config.split("[mutation]", 1)[0])
+        self.git("add", "specmake.toml")
+        from implementations.python import revisions
+        with revisions.tree(self.root, "HEAD") as (previous, _):
+            self.assertIn("existing policy removed", "\n".join(mutation.violations(self.root, previous)))
+            # Unsupported configuration is rejected.
+            config.write_text(original_config.replace("[mutation]\npolicy=\"policy.json\"", "[mutation]\npolicy=\"policy.json\"\nextra=true"))
+            self.assertIn("mutation:", "\n".join(mutation.violations(self.root, previous)))
+        config.write_text(original_config)
+        # A stale environment is rejected; informational platform changes are accepted.
+        self.git("reset", "-q", "--hard", "HEAD")
+        data = json.loads(receipt.read_text())
+        from implementations.python import revisions
+        with revisions.tree(self.root, "HEAD") as (previous, _):
+            stale = copy.deepcopy(data)
+            stale["environment"]["python_major"] = "2"
+            receipt.write_text(json.dumps(stale))
+            self.assertIn("stale environment", "\n".join(mutation.violations(self.root, previous)))
+            info = copy.deepcopy(data)
+            info["environment"]["platform"] = "different-platform"
+            info["environment"]["python_minor"] = "99"
+            receipt.write_text(json.dumps(info))
+            self.assertEqual(mutation.violations(self.root, previous), [])
+            receipt.write_text(json.dumps(data))
 
     def test_compiled_target(self):
         compiler = shutil.which("cc")
-        if compiler is None:
-            self.skipTest("C compiler unavailable")
-        (self.root / "age.c").write_text("int main(void) { int age = 18; return age >= 18 ? 0 : 1; }\n")
-        (self.root / "plugin.py").write_text('import json; print(json.dumps({"version":1,"mutants":[{"id":"boundary","path":"age.c","old":">=","new":">"}]}))')
-        (self.root / "oracle.py").write_text("import json,subprocess; subprocess.run(["+repr(compiler)+", 'age.c', '-o', 'age'], check=True); run=subprocess.run(['./age']); print(json.dumps({'outcome':'pass'} if run.returncode==0 else {'outcome':'killed','witness':[18]}))")
+        (self.root / "age.c").write_text(
+            "int main(void) { int age = 18; return age >= 18 ? 0 : 1; }\n"
+        )
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['boundary']\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'boundary','path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}]}))\n"
+        )
+        (self.root / "oracle.py").write_text(
+            "import json,subprocess,sys\n"
+            "from pathlib import Path\n"
+            "cc=sys.argv[1]\n"
+            "subprocess.run([cc,'age.c','-o','age'],check=True)\n"
+            "run=subprocess.run(['./age'])\n"
+            "print(json.dumps({'outcome':'pass'} if run.returncode==0 else {'outcome':'killed','witness':[18]}))\n"
+        )
         case = self.data["cases"]["boundary"]
-        case.update({"path":"age.c", "kind":"implementation", "target":"c"})
-        result = mutation.campaign(self.root, self.data, ["boundary"], [])
-        self.assertEqual(result["summary"]["counts"], {"killed": 1})
-        self.assertTrue(result["summary"]["passed"])
+        case.update({"path": "age.c", "kind": "implementation", "target": "c"})
+        self.data["families"][0]["paths"] = ["age.c"]
+        self.data["cases"]["boundary"]["check"] = [sys.executable, "{controller}/oracle.py", compiler or "cc"]
+        self.data["exclusions"]["age.c"] = {"reason": "compiled source is the mutation subject", "authority": "fixture reviewer"}
+        write_json(self.root / "policy.json", self.data)
+        if compiler is not None:
+            result = self.campaign()
+            self.assertEqual(result["summary"]["counts"]["killed"], 1)
+            self.assertTrue(result["summary"]["passed"])
+            self.assertIn("age >= 18", (self.root / "age.c").read_text())
+        with patch.object(mutation.shutil, "which", return_value=None):
+            missing = self.campaign()
+        self.assertFalse(missing["summary"]["passed"])
+        self.assertEqual(missing["summary"]["counts"]["unknown"], 1)
+        self.assertIn("compiler unavailable", str(missing["results"]["boundary"]["reason"]))
 
     def test_missing_policy(self):
-        config = self.root / "specmake.toml"
+        # Ordinary unenrolled consumers are preserved, including first commits.
+        ordinary = self.root.parent / f"{self.root.name}-ordinary"
+        shutil.copytree(self.root, ordinary)
+        config = ordinary / "specmake.toml"
         config.write_text(config.read_text().split("[mutation]", 1)[0])
-        self.assertIn("missing project policy", "\n".join(mutation.violations(self.root, None)))
-        # A requirement-only change must be gated, even when no code is touched.
-        with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp) / "base"
-            shutil.copytree(self.root, base)
-            self.assertEqual(mutation.violations(self.root, base), [])
-            (self.root / "rule.txt").write_text("age >= 18\nupdated requirement\n")
-            self.assertIn("missing project policy", "\n".join(mutation.violations(self.root, base)))
+        (ordinary / "policy.json").unlink()
+        (ordinary / "rule.txt").write_text("changed requirement\n")
+        self.assertEqual(mutation.violations(ordinary, None), [])
+        # An explicitly enrolled first commit requires fresh evidence.
+        first = self.root.parent / f"{self.root.name}-enrolled-first"
+        shutil.copytree(self.root, first)
+        self.assertIn("missing evidence", "\n".join(mutation.violations(first, None)))
+        # Enforcing negative control: removing an existing policy still fails.
+        base = self.root.parent / f"{self.root.name}-enrolled-base"
+        shutil.copytree(self.root, base)
+        candidate_config = self.root / "specmake.toml"
+        candidate_config.write_text(candidate_config.read_text().split("[mutation]", 1)[0])
+        self.assertIn("existing policy removed", "\n".join(mutation.violations(self.root, base)))
 
     def test_policy_removal_and_retirement(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp) / "base"
-            shutil.copytree(self.root, base)
-            config = self.root / "specmake.toml"
-            original = config.read_text()
-            config.write_text(original.split("[mutation]", 1)[0])
-            self.assertIn("existing policy removed", mutation.violations(self.root, base)[0])
-            config.write_text(original)
-            self.data["cases"]["replacement"] = self.data["cases"].pop("boundary")
-            (self.root / "policy.json").write_text(json.dumps(self.data))
-            self.assertIn("removed without reviewed rationale", mutation.violations(self.root, base)[0])
-            self.data["retirements"] = {"boundary": "Replaced by the independently reviewed replacement case"}
-            (self.root / "policy.json").write_text(json.dumps(self.data))
-            self.assertIn("missing evidence", mutation.violations(self.root, base)[0])
+        base = self.root.parent / f"{self.root.name}-base"
+        shutil.copytree(self.root, base)
+        config = self.root / "specmake.toml"
+        original_config = config.read_text()
+        config.write_text(original_config.split("[mutation]", 1)[0])
+        self.assertIn("existing policy removed", mutation.violations(self.root, base)[0])
+        config.write_text(original_config)
+        # Same-ID meaning replacement without a reviewed migration is blocked.
+        old = copy.deepcopy(self.data)
+        write_json(base / "policy.json", old)
+        replacement = copy.deepcopy(self.data)
+        replacement["cases"]["boundary"]["subject"] = "FR-99"
+        replacement["cases"]["boundary"]["old"] = "16"
+        replacement["cases"]["boundary"]["new"] = "17"
+        write_json(self.root / "policy.json", replacement)
+        self.assertIn("meaning change of case boundary", "\n".join(mutation.violations(self.root, base)))
+        # Candidate-authored authority is insufficient.
+        migration = {
+            "kind": "meaning-change",
+            "old_meaning": mutation.meaning_digest(old["cases"]["boundary"]),
+            "new_meaning": mutation.meaning_digest(replacement["cases"]["boundary"]),
+            "old_realization": mutation.realization_digest(old["cases"]["boundary"]),
+            "new_realization": mutation.realization_digest(replacement["cases"]["boundary"]),
+            "rationale": "Reviewed replacement",
+            "authority": "candidate",
+        }
+        replacement["migrations"] = {"boundary": migration}
+        write_json(self.root / "policy.json", replacement)
+        self.assertIn("not in the pinned trusted policy", "\n".join(mutation.violations(self.root, base)))
+        # Trusted migration with old/new digests is accepted at the policy layer.
+        migration["authority"] = "fixture reviewer"
+        write_json(self.root / "policy.json", replacement)
+        self.assertEqual(mutation.compare_policies(mutation.policy(base), mutation.policy(self.root)), [])
+        # Reviewed relocation preserves meaning and history.
+        relocated = copy.deepcopy(self.data)
+        (self.root / "rule2.txt").write_text("age >= 18")
+        relocated["cases"]["boundary"]["path"] = "rule2.txt"
+        relocated["families"][0]["paths"] = ["rule2.txt"]
+        relocated["migrations"] = {
+            "boundary": {
+                "kind": "relocation",
+                "old_meaning": mutation.meaning_digest(self.data["cases"]["boundary"]),
+                "new_meaning": mutation.meaning_digest(relocated["cases"]["boundary"]),
+                "old_realization": mutation.realization_digest(self.data["cases"]["boundary"]),
+                "new_realization": mutation.realization_digest(relocated["cases"]["boundary"]),
+                "rationale": "Moved the same rule",
+                "authority": "fixture reviewer",
+            }
+        }
+        write_json(self.root / "policy.json", relocated)
+        self.assertEqual(mutation.compare_policies(mutation.policy(base), mutation.policy(self.root)), [])
+        # Retirement requires old digests and trusted authority; rationale alone fails.
+        retired = copy.deepcopy(self.data)
+        retired["cases"] = {}
+        retired["families"] = []
+        retired["retirements"] = {"boundary": "Reviewed retirement"}
+        write_json(self.root / "policy.json", retired)
+        self.assertIn("retirement of case boundary", "\n".join(mutation.violations(self.root, base)))
+        retired["retirements"] = {
+            "boundary": {
+                "old_meaning": mutation.meaning_digest(self.data["cases"]["boundary"]),
+                "old_realization": mutation.realization_digest(self.data["cases"]["boundary"]),
+                "rationale": "Reviewed retirement",
+                "authority": "fixture reviewer",
+            }
+        }
+        write_json(self.root / "policy.json", retired)
+        self.assertEqual(mutation.compare_policies(mutation.policy(base), mutation.policy(self.root)), [])
+        if (self.root / "rule2.txt").exists():
+            (self.root / "rule2.txt").unlink()
+        # Unreviewed candidate exclusion is blocked.
+        write_json(self.root / "policy.json", self.data)
+        waived = copy.deepcopy(self.data)
+        waived["exclusions"]["rule.txt"] = {"reason": "Candidate waiver", "authority": "candidate"}
+        write_json(self.root / "policy.json", waived)
+        self.assertIn("not in the pinned trusted policy", "\n".join(mutation.violations(self.root, base)))
 
     def test_receipt_adequacy(self):
         (self.root / "examples.json").write_text("[16,18,20]")
-        result = mutation.campaign(self.root, self.data, ["boundary"], [])
+        base = self.root.parent / f"{self.root.name}-base"
+        shutil.copytree(self.root, base)
+        result = self.campaign(base=base)
         path = self.root / mutation.RECEIPT
-        path.write_text(json.dumps(result))
-        self.assertEqual(mutation.violations(self.root, None), [])
-        with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp) / "base"
-            shutil.copytree(self.root, base)
-            path.unlink()
-            self.assertIn("missing evidence", "\n".join(mutation.violations(self.root, base)))
-            weaker = {**result, "required": [], "results": {}}
-            path.write_text(json.dumps(weaker))
-            self.assertIn("incomplete evidence", mutation.violations(self.root, base)[0])
-            path.write_text(json.dumps(result))
-            self.assertEqual(mutation.violations(self.root, base), [])
-        result["summary"]["passed"] = False
-        path.write_text(json.dumps(result))
-        self.assertIn("failing campaign summary", mutation.violations(self.root, None)[0])
-        result["summary"]["passed"] = True
-        result["results"] = {}
-        path.write_text(json.dumps(result))
-        self.assertIn("incomplete evidence", mutation.violations(self.root, None)[0])
+        self.write_receipt(result)
+        (base / mutation.RECEIPT).parent.mkdir(parents=True, exist_ok=True)
+        (base / mutation.RECEIPT).write_text(json.dumps(result))
+        self.assertEqual(mutation.violations(self.root, base), [])
+        path.unlink()
+        self.assertIn("missing evidence", "\n".join(mutation.violations(self.root, base)))
+        weaker = copy.deepcopy(result)
+        weaker["required"] = []
+        weaker["results"] = {}
+        self.write_receipt(weaker)
+        self.assertIn("stale or incomplete evidence", "\n".join(mutation.violations(self.root, base)))
+        # Weaker summary is recomputed and rejected.
+        tampered = copy.deepcopy(result)
+        tampered["full"] = True
+        tampered["summary"]["counts"]["killed"] = 0
+        self.write_receipt(tampered)
+        self.assertIn("inconsistent campaign summary", "\n".join(mutation.violations(self.root, base)))
+        # Receipt-only edit must be refreshed by the explicit command.
+        self.write_receipt(result)
+        self.assertEqual(mutation.violations(self.root, base), [])
+        edited = copy.deepcopy(result)
+        edited["seconds"] = 0
+        self.write_receipt(edited)
+        self.assertIn("receipt-only edit", "\n".join(mutation.violations(self.root, base)))
+        # Cross-tree reuse fails on input digest.
+        other = self.root.parent / f"{self.root.name}-other"
+        shutil.copytree(self.root, other)
+        (other / "examples.json").write_text("[16,18,20,21]")
+        self.assertIn("stale or incomplete evidence", "\n".join(mutation.violations(other, base)))
+        # Index changes during execution are detected.
+        self.write_receipt(result)
+        self.init_git()
+        self.git("add", ".")
+        self.git("commit", "--no-verify", "-qm", "base")
+        (self.root / "rule.txt").write_text("age >= 18\nstaged change\n")
+        self.git("add", "rule.txt")
+        real_git = mutation.hook_activation.git
+        real_tree = real_git(self.root, "write-tree")
+        trees = iter([real_tree, "b" * 40])
+        def fake_git(root, *args, **kwargs):
+            if args and args[0] == "write-tree":
+                return next(trees)
+            return real_git(root, *args, **kwargs)
+        with patch.object(mutation.hook_activation, "git", side_effect=fake_git):
+            with self.assertRaisesRegex(ValueError, "index changed"):
+                mutation.run(self.root, None, False)
 
     def test_requirements_only_staged(self):
         (self.root / "examples.json").write_text("[16,18,20]")
+        base = self.root.parent / f"{self.root.name}-base"
+        shutil.copytree(self.root, base)
+        rule = self.root / "rule.txt"
+        rule.write_text(rule.read_text() + "\nNew requirement note\n")
+        self.assertIn("missing evidence", "\n".join(mutation.violations(self.root, base)))
+        result = self.campaign(base=base)
+        self.assertTrue(result["summary"]["passed"])
+        self.write_receipt(result)
+        self.assertEqual(mutation.violations(self.root, base), [])
+
+    def test_unmapped_subject_visible(self):
+        # With only the historical 30 cases, a changed tools function is not discharged.
+        framework = mutation.policy(Path(__file__).resolve().parents[2])
+        old_cases = {key: value for key, value in framework["cases"].items() if key[:1] in "PERNM" and key not in ("F1", "F2", "F3", "F4", "F5", "F6", "F7", "G1")}
+        old_policy = copy.deepcopy(framework)
+        old_policy["cases"] = old_cases
+        old_policy["families"] = [family for family in framework["families"]
+                                  if family["id"] == "default-discovery-glob"]
+        faults = ec.derive_required_faults(
+            [{"id": "tools.workflow_effort._unittest_discover", "path": "tools/workflow_effort.py"}],
+            old_policy,
+        )
+        self.assertTrue(faults["required"])
+        self.assertEqual(faults["required"][0]["family"], "default-discovery-glob")
+        # The family exists but the old cases emit no matching mutant.
+        self.assertTrue(all(case["subject"] != "tools.workflow_effort._unittest_discover"
+                            for case in old_cases.values()))
+        # The revised policy binds the real function and has a distinguishing case.
+        self.assertIn("G1", framework["cases"])
+        case = framework["cases"]["G1"]
+        self.assertEqual(case["subject"], "tools.workflow_effort._unittest_discover")
+        self.assertEqual(case["family"], "default-discovery-glob")
+        # Comparing inventories rather than hard-coded test counts.
+        from tools import workflow_effort
+        root = Path(__file__).resolve().parents[2]
+        clean = workflow_effort.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python"],
+            root, {"fixture_digest": "a" * 64, "size": 1, "variant": "probe"},
+        )
+        explicit = workflow_effort.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/python", "-p", "test*.py"],
+            root, {"fixture_digest": "a" * 64, "size": 1, "variant": "probe"},
+        )
+        self.assertEqual(clean[0], "full_suite")
+        self.assertEqual(explicit[0], clean[0])
+        self.assertEqual(explicit[1], clean[1])
+        # An unmapped changed subject is reported before any receipt is accepted.
+        base = self.root.parent / f"{self.root.name}-unmapped-base"
+        shutil.copytree(self.root, base)
+        (self.root / "unmapped.txt").write_text("changed without a reviewed family\n")
+        self.assertIn("unmapped changed subject unmapped.txt",
+                      "\n".join(mutation.violations(self.root, base)))
+
+    def test_requirements_trace_ontology_controls(self):
+        root = Path(__file__).resolve().parents[2]
+        cli = [sys.executable, str(root / "implementations/python/specmake.py")]
         with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp) / "base"
-            shutil.copytree(self.root, base)
-            rule = self.root / "rule.txt"
-            rule.write_text(rule.read_text() + "\nNew requirement note\n")
-            self.assertIn("missing evidence", mutation.violations(self.root, base)[0])
-            result = mutation.campaign(self.root, self.data, ["boundary"], [])
-            self.assertTrue(result["summary"]["passed"])
-            (self.root / mutation.RECEIPT).write_text(json.dumps(result))
-            self.assertEqual(mutation.violations(self.root, base), [])
+            folder = Path(tmp) / "revalidation"
+            shutil.copytree(root / "examples/revalidation", folder)
+            def run(*args):
+                result = subprocess.run([*cli, "--project", str(folder), *args],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+                return result.stdout
+            run("verify")
+            for requirement in ("FR-01", "FR-02"):
+                line = next(line for line in run("review", requirement).splitlines() if line.startswith("Review:"))
+                run("review", requirement, "--accept", line.split()[-1],
+                    "--reason", "Independent fixture control")
+            semantic = json.loads((folder / "metadata/semantic.json").read_text())
+            semantic["nodes"]["BR-01"]["properties"]["tolerance@1"] = 2
+            (folder / "metadata/semantic.json").write_text(json.dumps(semantic))
+            report = json.loads(run("revalidate"))
+            self.assertEqual(report["requirements"]["FR-01"]["review"], "stale")
+            self.assertEqual(report["requirements"]["FR-02"]["review"], "current")
+            self.assertTrue(report["requirements"]["FR-02"]["eligible"])
+            self.assertNotEqual(report["validators"]["balance"]["action"], "retain")
+            # Trace removal and relevance cycles are distinct diagnostics.
+            relevance_root = Path(tmp) / "relevance"
+            shutil.copytree(root / "examples/relevance", relevance_root)
+            trace = json.loads((relevance_root / "metadata/dependencies/trace.json").read_text())
+            trace["FM-01"] = []
+            (relevance_root / "metadata/dependencies/trace.json").write_text(json.dumps(trace))
+            closure = subprocess.run(
+                [sys.executable, "-B", "-c",
+                 "import json,sys; sys.path.insert(0, sys.argv[1]); "
+                 "from implementations.python import project, specmake; from pathlib import Path; "
+                 "print(json.dumps(sorted(project.closure(specmake.index(Path(sys.argv[2])), ['FM-01']))))",
+                 str(root), str(relevance_root)],
+                capture_output=True, text=True, check=True,
+            )
+            self.assertEqual(json.loads(closure.stdout), ["FM-01"])
+            relevance_data = json.loads((relevance_root / "metadata/relevance.json").read_text())
+            relevance_data["requirement"]["FR-01"] = "FR-02"
+            (relevance_root / "metadata/relevance.json").write_text(json.dumps(relevance_data))
+            cycle = subprocess.run(
+                [sys.executable, "-B", "-c",
+                 "import sys; sys.path.insert(0, sys.argv[1]); "
+                 "from implementations.python import records, relevance, relevance_gate, specmake; "
+                 "from pathlib import Path; root=Path(sys.argv[2]); "
+                 "graph,_=relevance.snapshot(root, lambda root, **kwargs: specmake.index(root, **kwargs)); "
+                 "model=records.load(root/'metadata/relevance.json'); "
+                 "lattice=relevance.Lattice(model, graph['nodes']); relevance_gate.views(model, lattice)",
+                 str(root), str(relevance_root)],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(cycle.returncode, 0)
+            self.assertIn("cycle", (cycle.stderr + cycle.stdout).lower())
+            # Reordering equivalent declarations preserves semantic results.
+            clean_root = Path(tmp) / "reordered-a"
+            reordered = Path(tmp) / "reordered-b"
+            shutil.copytree(root / "examples/relevance", clean_root)
+            shutil.copytree(root / "examples/relevance", reordered)
+            model = json.loads((reordered / "metadata/relevance.json").read_text())
+            model = {key: (dict(reversed(list(value.items()))) if isinstance(value, dict) else value)
+                     for key, value in reversed(list(model.items()))}
+            (reordered / "metadata/relevance.json").write_text(json.dumps(model))
+            def snapshot_digest(path):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c",
+                     "import json,sys; sys.path.insert(0, sys.argv[1]); "
+                     "from implementations.python import records, relevance, specmake; "
+                     "from pathlib import Path; root=Path(sys.argv[2]); "
+                     "graph,_=relevance.snapshot(root, lambda root, **kwargs: specmake.index(root, **kwargs)); "
+                     "model=records.load(root/'metadata/relevance.json'); "
+                     "print(json.dumps({'nodes': sorted(graph['nodes']), 'edges': sorted(graph['edges'])}))",
+                     str(root), str(path)],
+                    capture_output=True, text=True, check=True,
+                )
+                return result.stdout
+            self.assertEqual(snapshot_digest(clean_root), snapshot_digest(reordered))
+            # Removing the sole boundary assertion loses protection against a frozen fault.
+            billing = Path(tmp) / "billing"
+            shutil.copytree(root / "examples/relevance", billing)
+            def run_billing():
+                probe = subprocess.run(
+                    [sys.executable, "-B", "-c",
+                     "import sys,unittest; sys.path.insert(0,'.'); sys.path.insert(0,'tests/python'); "
+                     "r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromName('test_billing.Billing.test_amount')); "
+                     "sys.exit(0 if r.wasSuccessful() else 1)"],
+                    cwd=billing, capture_output=True, text=True,
+                )
+                return probe.returncode == 0
+            posting = billing / "posting.py"
+            posting.write_text(posting.read_text().replace("return -amount", "return amount"))
+            self.assertFalse(run_billing())
+            test_file = billing / "tests/python/test_billing.py"
+            test_file.write_text(test_file.read_text().replace("self.assertEqual(reverse(11), -11)", "pass"))
+            self.assertTrue(run_billing())
+
+    def test_consumer_protocol_missing_non_code_blocks(self):
+        # A required non-code family with no emitted case blocks despite all code kills.
+        (self.root / "src").mkdir()
+        (self.root / "src/__init__.py").write_text("")
+        (self.root / "src/rule.py").write_text("def adult(age):\n    return age >= 18\n")
+        (self.root / "tests").mkdir()
+        (self.root / "tests/test_rule.py").write_text(
+            "import unittest\nfrom src.rule import adult\n"
+            "class Rule(unittest.TestCase):\n"
+            "    def test_boundary(self):\n        self.assertTrue(adult(18))\n"
+        )
+        code_case = {
+            "subject": "src.rule.adult", "kind": "implementation", "target": "python",
+            "family": "boundary", "operator": "boundary", "path": "src/rule.py",
+            "old": "return age >= 18", "new": "return age > 18", "covers": ["src/rule.py"],
+            "tests": ["test_rule.Rule.test_boundary"], "source_patterns": ["src/**/*.py"],
+            "input": {"age": 18}, "property": "Age 18 remains accepted",
+            "expected": {"outcome": "killed", "witness": {"test": "test_rule.Rule.test_boundary"}},
+        }
+        policy = copy.deepcopy(self.data)
+        policy["cases"] = {"code": code_case}
+        policy["families"] = [
+            {"id": "boundary", "subjects": ["src.rule.adult"], "paths": ["src/rule.py"],
+             "operators": ["boundary"], "required": True},
+            {"id": "non-code", "subjects": ["docs/policy.md"], "paths": ["docs/policy.md"],
+             "operators": ["policy"], "required": True,
+             "expected": {"outcome": "static"}, "input": {"doc": "policy"},
+             "property": "policy diagnostic"},
+        ]
+        policy["exclusions"].update({
+            "src/**": {"reason": "source is covered by the code case", "authority": "fixture reviewer"},
+            "tests/**": {"reason": "tests are bound by suite evidence", "authority": "fixture reviewer"},
+            "docs/**": {"reason": "docs are bound by non-code obligation", "authority": "fixture reviewer"},
+        })
+        (self.root / "docs").mkdir()
+        (self.root / "docs/policy.md").write_text("policy >= 1\n")
+        write_json(self.root / "policy.json", policy)
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['code']\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'code','path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}]}))\n"
+        )
+        data = mutation.policy(self.root)
+        faults = ec.derive_required_faults(
+            [{"id": "src.rule.adult", "path": "src/rule.py"}, {"id": "docs/policy.md", "path": "docs/policy.md"}],
+            data,
+        )
+        self.assertTrue(faults["complete"])
+        result = mutation.campaign(self.root, data, ["code"], [], obligations=faults["required"])
+        self.assertEqual(result["summary"]["counts"]["killed"], 1)
+        self.assertFalse(result["summary"]["passed"])
+        self.assertGreaterEqual(result["summary"]["counts"]["ungenerated"], 1)
+
+    def test_selection_and_cost(self):
+        (self.root / "examples.json").write_text("[16,18,20]")
+        (self.root / "other.txt").write_text("other >= 1")
+        (self.root / "other-oracle.py").write_text(
+            "import json\nfrom pathlib import Path\n"
+            "rule=Path('other.txt').read_text()\n"
+            "print(json.dumps({'outcome':'pass'} if '>=' in rule else {'outcome':'killed','witness':[1]}))\n"
+        )
+        policy = copy.deepcopy(self.data)
+        policy["cases"]["boundary"]["covers"] = ["rule.txt", "examples.json"]
+        policy["cases"]["other"] = {
+            **policy["cases"]["boundary"],
+            "subject": "FR-02", "path": "other.txt", "old": ">=", "new": ">",
+            "covers": ["other.txt"], "input": {"age": 1},
+            "check": [sys.executable, "{controller}/other-oracle.py"],
+            "expected": {"outcome": "killed", "witness": [1]},
+        }
+        policy["families"].append({
+            "id": "boundary", "subjects": ["FR-02"], "paths": ["other.txt"],
+            "operators": ["boundary"], "required": True,
+        })
+        # Duplicate family IDs are invalid; use a distinct id for the second family.
+        policy["families"][-1]["id"] = "other-boundary"
+        policy["cases"]["other"]["family"] = "other-boundary"
+        policy["exclusions"]["other.txt"] = {"reason": "boundary subject", "authority": "fixture reviewer"}
+        write_json(self.root / "policy.json", policy)
+        data = mutation.policy(self.root)
+        before = mutation.inputs(self.root)
+        (self.root / "other.txt").write_text("other > 1")
+        after = mutation.inputs(self.root)
+        required, errors = mutation.admission_scope(data, data, before, after)
+        self.assertEqual(required, ["other"])
+        self.assertEqual(errors, [])
+        (self.root / "other.txt").write_text("other >= 1")
+        # --full runs every configured case; affected selection runs only the matching one.
+        selected = mutation.campaign(self.root, data, required, [], obligations=[
+            {"family": "other-boundary", "subject": "FR-02", "path": "other.txt",
+             "operators": ["boundary"], "required": True},
+        ])
+        self.assertEqual(selected["summary"]["cases"], 1)
+        self.assertGreaterEqual(selected["seconds"], 0)
+        full = mutation.campaign(self.root, data, sorted(data["cases"]), [], full=True,
+                                 obligations=[
+                                     {"family": "other-boundary", "subject": "FR-02", "path": "other.txt",
+                                      "operators": ["boundary"], "required": True},
+                                 ])
+        self.assertEqual(full["summary"]["cases"], 2)
+        self.assertTrue(full["summary"]["passed"])
+        self.assertGreaterEqual(full["seconds"], selected["seconds"] * 0)
+
+    def test_plugin_rejects_unsupported_version(self):
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[2] / "tools/mutation_catalogue.py"), "emit"],
+            input=json.dumps({"version": 3, "cases": {}}), text=True, capture_output=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_enrolled_hook_blocks_missing_evidence(self):
+        self.init_git()
+        self.git("add", ".")
+        self.git("commit", "--no-verify", "-qm", "base")
+        (self.root / "rule.txt").write_text("age >= 18\nchanged\n")
+        self.git("add", "rule.txt")
+        with self.assertRaisesRegex(ValueError, "missing evidence"):
+            mutation.hook_activation.run(self.root)
+
+    def test_cli_mutation_run(self):
+        root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "cli"
+            shutil.copytree(self.root, folder)
+            (folder / "examples.json").write_text("[16,18,20]")
+            self.init_git_for(folder)
+            self.git_for(folder, "add", ".")
+            self.git_for(folder, "commit", "--no-verify", "-qm", "base")
+            (folder / "rule.txt").write_text("age >= 18\nchanged\n")
+            self.git_for(folder, "add", "rule.txt")
+            result = subprocess.run(
+                [sys.executable, str(root / "implementations/python/specmake.py"),
+                 "--project", str(folder), "mutation", "run"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            self.assertTrue(result.stdout.strip(), "mutation run must print its summary")
+            self.assertTrue(json.loads(result.stdout)["passed"])
+
+    def test_wrong_assertion_in_same_test(self):
+        (self.root / "src").mkdir()
+        (self.root / "src/__init__.py").write_text("")
+        (self.root / "src/rule.py").write_text("def adult(age):\n    return age >= 18\n")
+        (self.root / "tests").mkdir()
+        (self.root / "tests/test_age.py").write_text(
+            "import unittest\nfrom src.rule import adult\n\nclass AgeTests(unittest.TestCase):\n"
+            "    def test_boundary(self):\n"
+            "        self.assertEqual(adult(18), True)\n"
+            "        self.assertTrue(adult(18))\n"
+        )
+        case = {
+            "subject": "src.rule.adult", "kind": "implementation", "target": "python",
+            "family": "boundary", "operator": "boundary", "path": "src/rule.py",
+            "old": "return age >= 18", "new": "return age > 18", "covers": ["src/rule.py"],
+            "tests": ["test_age.AgeTests.test_boundary"], "source_patterns": ["src/**/*.py"],
+            "input": {"age": 18}, "property": "Age 18 remains accepted",
+            "expected": {"outcome": "killed", "witness": {
+                "test": "test_age.AgeTests.test_boundary", "type": "AssertionError", "line": 7,
+            }},
+        }
+        policy = copy.deepcopy(self.data)
+        policy["cases"] = {"boundary": case}
+        policy["families"] = [{"id": "boundary", "subjects": ["src.rule.adult"],
+                               "paths": ["src/rule.py"], "operators": ["boundary"], "required": True}]
+        policy["exclusions"].update({
+            "src/**": {"reason": "source is the mutation subject", "authority": "fixture reviewer"},
+            "tests/**": {"reason": "tests are bound by suite evidence", "authority": "fixture reviewer"},
+        })
+        write_json(self.root / "policy.json", policy)
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['boundary']\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'boundary','path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}]}))\n"
+        )
+        result = self.campaign(["boundary"], obligations=[{
+            "family": "boundary", "subject": "src.rule.adult", "path": "src/rule.py",
+            "operators": ["boundary"], "required": True,
+        }])
+        self.assertEqual(result["summary"]["counts"]["killed"], 0)
+        self.assertFalse(result["summary"]["passed"])
+        self.assertIn("witness failure line differs", result["results"]["boundary"]["reason"])
+
+    def test_survivor_confirmation_widens_to_discovery(self):
+        (self.root / "src").mkdir()
+        (self.root / "src/__init__.py").write_text("")
+        (self.root / "src/rule.py").write_text("def adult(age):\n    return age >= 18\n")
+        (self.root / "tests").mkdir()
+        (self.root / "tests/test_age.py").write_text(
+            "import unittest\nfrom src.rule import adult\nclass AgeTests(unittest.TestCase):\n"
+            "    def test_adult(self):\n        self.assertTrue(adult(19))\n"
+            "    def test_boundary(self):\n        self.assertTrue(adult(18))\n"
+        )
+        case = {
+            "subject": "src.rule.adult", "kind": "implementation", "target": "python",
+            "family": "boundary", "operator": "boundary", "path": "src/rule.py",
+            "old": "return age >= 18", "new": "return age > 18", "covers": ["src/rule.py"],
+            "tests": ["test_age.AgeTests.test_adult"], "source_patterns": ["src/**/*.py"],
+            "input": {"age": 18}, "property": "Age 18 remains accepted",
+            "expected": {"outcome": "killed", "witness": {
+                "test": "test_age.AgeTests.test_boundary", "type": "AssertionError",
+            }},
+        }
+        policy = copy.deepcopy(self.data)
+        policy["cases"] = {"boundary": case}
+        policy["families"] = [{"id": "boundary", "subjects": ["src.rule.adult"],
+                               "paths": ["src/rule.py"], "operators": ["boundary"], "required": True}]
+        policy["exclusions"].update({
+            "src/**": {"reason": "source is the mutation subject", "authority": "fixture reviewer"},
+            "tests/**": {"reason": "tests are bound by suite evidence", "authority": "fixture reviewer"},
+        })
+        write_json(self.root / "policy.json", policy)
+        (self.root / "plugin.py").write_text(
+            "import json,sys; r=json.load(sys.stdin); c=r['cases']['boundary']\n"
+            "print(json.dumps({'version':2,'mutants':[{'id':'boundary','path':c['path'],'old':c['old'],'new':c['new'],"
+            "'subject':c['subject'],'family':c['family'],'operator':c['operator']}]}))\n"
+        )
+        obligations = [{"family": "boundary", "subject": "src.rule.adult",
+                        "path": "src/rule.py", "operators": ["boundary"], "required": True}]
+        optimized = self.campaign(["boundary"], obligations=obligations)
+        full = self.campaign(["boundary"], obligations=obligations, full=True)
+        self.assertEqual(optimized["results"]["boundary"]["outcome"], "killed")
+        self.assertEqual(optimized["results"]["boundary"]["witness"]["test"],
+                         "test_age.AgeTests.test_boundary")
+        self.assertTrue(optimized["summary"]["passed"])
+        self.assertEqual(full["results"]["boundary"]["outcome"], optimized["results"]["boundary"]["outcome"])
+        self.assertEqual(full["results"]["boundary"]["witness"], optimized["results"]["boundary"]["witness"])
+        self.assertEqual(set(optimized["results"]["boundary"]["executed_tests"]),
+                         {"test_age.AgeTests.test_adult", "test_age.AgeTests.test_boundary"})
+
+    def test_default_discovery_fault(self):
+        # Without the new case the obligation remains visibly ungenerated.
+        old = copy.deepcopy(self.data)
+        old["cases"] = {}
+        old["families"] = [{"id": "default-discovery-glob",
+                            "subjects": ["tools.workflow_effort._unittest_discover"],
+                            "operators": ["default-discovery-glob"], "required": True}]
+        write_json(self.root / "policy.json", old)
+        result = mutation.campaign(self.root, mutation.policy(self.root), [], [], obligations=[{
+            "family": "default-discovery-glob",
+            "subject": "tools.workflow_effort._unittest_discover",
+            "path": "tools/workflow_effort.py",
+            "operators": ["default-discovery-glob"], "required": True,
+        }])
+        self.assertFalse(result["summary"]["passed"])
+        self.assertEqual(result["summary"]["counts"]["ungenerated"], 1)
+        # The revised policy binds the real function and detects the faulty control.
+        root = Path(__file__).resolve().parents[2]
+        policy = mutation.policy(root)
+        self.assertIn("G1", policy["cases"])
+        faults = ec.derive_required_faults(
+            [{"id": "tools.workflow_effort._unittest_discover", "path": "tools/workflow_effort.py"}],
+            policy,
+        )
+        self.assertTrue(faults["complete"])
+        campaign = mutation.campaign(
+            root, policy, ["G1"], [], obligations=faults["required"],
+        )
+        self.assertTrue(campaign["summary"]["passed"])
+        self.assertEqual(campaign["results"]["G1"]["outcome"], "killed")
+        self.assertEqual(campaign["results"]["G1"]["witness"]["test"],
+                         "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings")
+
+    @staticmethod
+    def init_git_for(root: Path):
+        for args in (("init", "-q"), ("config", "user.name", "Mutation fixture"),
+                     ("config", "user.email", "fixture@example.invalid")):
+            subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+    @staticmethod
+    def git_for(root: Path, *args: str):
+        subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

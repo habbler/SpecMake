@@ -23,11 +23,21 @@ Alternatively, run `python3 implementations/python/specmake.py hooks install` fo
 
 Python claim validators default to `runtime = "compatible"` (`python >= 3.10`) and record the active interpreter build in `recorded_runtime` provenance, so contributors on any supported Python 3.10+ interpreter or platform can run `check`, hooks, and verification without downloading a pinned Linux x86-64 tarball. Validators that require tighter build parity can configure `runtime = "minor"` or `runtime = "exact"` (which report an explicit runtime mismatch when the active interpreter differs), while CI exercises the supported Python minor-version matrix in [.github/workflows/traceability.yml](.github/workflows/traceability.yml).
 
-FR-57 requires a current mutation campaign receipt for any changed tracked framework input. Complete the report and evidence refresh, stage the reviewed inputs, run `python3 implementations/python/specmake.py mutation run`, stage `metadata/provenance/mutation.json`, and run the staged gate. See [the campaign policy](documentation/mutation-testing.md).
+FR-57 requires a current mutation campaign receipt for changed tracked framework inputs. Complete the report and evidence refresh, stage the reviewed inputs, run `python3 implementations/python/specmake.py mutation run --base BASE`, stage `metadata/provenance/mutation.json`, and run the staged gate. Explicitly enrolled consumer projects follow the same rule; ordinary unenrolled consumers and first commits are preserved. See [the campaign policy](documentation/mutation-testing.md).
 
 The check runs before a local commit. It uses the staged engine and evidence, so stage the complete reviewed change including generated files. It does not rerun or approve the suite. Follow the evidence refresh sequence below first. Only use the hook on code you trust. Git clones do not enable hooks automatically. CI compares the merge result with the PR base or the main push with its previous tip. A push check cannot undo a direct push. For API writes run the hook locally on the exact candidate first.
 
 [FR-28](specifications/functional/commit-check.md) and [FM-12](specifications/formal/commit-check.md) apply to Python engine sources. Link function declarations with accepted Python implements edges and tests with verifies edges. Map each requirement to an AC that depends on its governing FM, which depends on that FR. New FRs need an obligation. For a deletion or a module-only syntax change without changed functions, map the relative file path to its governing FR in metadata/module-requirements.json. Review mixed module and function edits manually too. Reuse an existing contract for a repair when it covers the behavior. A structural match cannot establish that the chosen rule is the right one.
+
+## Check runtime execution evidence
+
+For changes touching coverage evidence, run the focused adapter checks without making collection part of ordinary reporting:
+
+```sh
+python3 -m unittest tests.python.test_execution_coverage -v
+```
+
+Collect receipts only explicitly in a trusted checkout. Install `requirements-coverage.txt` when exercising the optional coverage.py backend; the stdlib tracer remains the portable fallback. Never treat focused runs or partial universes as global absence, and keep declared links, observed execution and mutation results separate.
 
 ## Check Python types
 

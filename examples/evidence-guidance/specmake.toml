@@ -1,0 +1,7 @@
+[project]
+name = "EvidenceGuidanceExample"
+schema = 1
+workspace = "."
+
+[sources]
+sections = ["specs/*.md"]

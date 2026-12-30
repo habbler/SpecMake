@@ -74,6 +74,23 @@ Both use the same installed framework. Each pins the tested revision in requirem
 
 See [engineering obligations](ISSUES.md) for issue intake, offline queries, optional GitHub access and resolution receipts.
 
+## Runtime execution coverage
+
+Measure per-test statement, function and branch exercise separately from declared traceability links. Install the optional coverage.py development dependency with `python3 -m pip install -r requirements-coverage.txt`; the adapter also has a deterministic stdlib tracer fallback. Collection is explicit and trusted; ordinary reports never import or execute the collector.
+
+```sh
+specmake execution collect --source 'src/**/*.py' --output metadata/provenance/execution.json
+specmake execution validate metadata/provenance/execution.json
+specmake execution attribute metadata/provenance/execution.json
+specmake execution reconcile metadata/provenance/execution.json
+specmake execution compare baseline.json metadata/provenance/execution.json --baseline-root SNAPSHOT_A --candidate-root SNAPSHOT_B --policy coverage-policy.json
+specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json --changed-subject src.age.adult
+specmake execution report metadata/provenance/execution.json --baseline baseline.json --mutation-policy mutation-policy.json --text
+specmake execution report metadata/provenance/execution.json --public --html
+```
+
+Use `--test TEST_ID` for focused runs and keep them separate from full-suite evidence. Branch coverage and mutation detection are different observations: an assertion can be removed while branch coverage stays unchanged. See [runtime execution coverage](documentation/execution-coverage.md) for the receipt contract, branch semantics, reconciliation, incremental policy, mutation prioritisation and adapter extension points. A partial or stale run cannot establish global absence, incidental helper execution never creates an accepted verification link, and public reports preserve AC-27 disclosure limits.
+
 ## Ask questions about a project
 
 Use [`$specmake-explore`](.agents/skills/specmake-explore/SKILL.md) with an agent that can read the checkout and run local commands. In this repository the procedure is already present. An agent that supports repository instructions can also use it for an ordinary question.
@@ -233,6 +250,29 @@ Include one listed acceptance ID and one exact mapped check name as separate wor
 
 The review covers the requirement mapping, clause and prerequisite closure, mapped validator configurations and inputs, and whole files selected by accepted implementation and test links, transitive calls and imports, and declared component membership. This is a declared dependency boundary. Record cross-component dependencies explicitly. Unassigned files and bootstrap configuration stay shared. Missing links or unresolved bindings trigger a wider check. A validator covering the whole engine can still invalidate several reviews. A new suite receipt is required after any change to the full execution boundary even if a scoped review stays current. Explicit test lists and validator-only projects retain their previous digest format. Repository permissions govern reviewer independence.
 
+### Shared preservation review
+
+Run `specmake shared-review --summary` to list groups of exact changed manifest entries, or omit `--summary` for the JSON plan. `--requirement FR-01` drills into one consumer while retaining the complete plan token. Inspect the old approval, mapped independent checks, all affected paths and residual differences. A group can cover part of a claim. Acceptance remains pending until a single reviewed group covers its complete difference, including interacting shared changes. Changed contracts, mappings, components, test assertions, validator oracles (including paths declared via optional `oracles = [...]` on `[validators.<name>]`) and removed or edited dependency declarations need individual review. Whole implementation files can be reviewed as explicit shared transitions with independent preservation evidence. Use `specmake shared-review --baseline REV` (repeatable for bifurcated baseline cohorts) to recover an additive binding group's original payload from each pinned accepted Git revision independently without merging revisions. The original manifest digest must match exactly, and every original node and edge must survive unchanged. Unknown bindings and missing baselines require wider review.
+
+After independent review, use `specmake shared-review --group GROUP --accept TOKEN --authority REVIEWER --reason EXPLANATION --evidence REFERENCE` with the exact displayed group and token. Include the same `--baseline REV` flag(s) if used for planning. The `version: 2` preservation store deduplicates authenticated binding payloads by `(entry, before_digest)` so staged assessment can verify them without Git. The evidence reference identifies the independently reviewed comparison and its observed results. Reviewers must have authority under the repository's existing review policy, especially for changes to verification or admission code. The resulting `metadata/provenance/preservation.json` records the transition and affected consumer witnesses separately from original approvals. Previewing a retained claim with `specmake review FR-XX` displays the manifest differences from `reviews.json` and reports retained status rather than direct current approval. Revoke a decision with `specmake shared-review --revoke DECISION --accept TOKEN`. Compact superseded or revoked replay payloads with `specmake shared-review --compact --accept TOKEN` to prune unreferenced `bindings` blobs and replace dead legacy inline payloads with digest summaries while preserving lightweight decision provenance. Refresh the plan first. Staged and ordinary assessment both recompute support. A retained review can still have stale execution evidence; rerunning checks alone cannot repair missing preservation support.
+
+### Behavioural evidence claims, next actions and renewal inspection
+
+Projects that want stronger assurance than unit-test link presence can declare opt-in behavioural claims in `metadata/claims.json` (`version: 1`) paired with recorded observations in `metadata/provenance/claims.json` and an independent producer ledger (default `.build/trusted-claims.json` or `--ledger PATH`). Projects without `metadata/claims.json` keep their existing assessment and report behaviour unchanged.
+
+```sh
+specmake next FR-01
+specmake next FR-01 --json
+specmake next --renewals --baseline HEAD~1
+```
+
+- `specmake next FR-ID [--json] [--target TARGET] [--ledger PATH]` performs a pure read-only evaluation without importing project or test modules, running tests, touching the network or modifying review manifests. It keeps passing mapped unit checks visible while reporting which specific behavioural claims (`classifier_check`, `mutation_execution`, `cli_invocation`, `public_render` or pipeline stages) remain `pending`, `stale`, `unverifiable`, `disputed` or `blocked`, ordered prerequisites-first with a concrete runnable next action and declared effects.
+- Exit codes for `specmake next FR-ID`: `0` when the requirement is `complete` or `unconfigured`, `1` when configured claims or human review remain `pending` or `disputed`, and `2` when the requirement ID is `unknown` or the configuration is malformed.
+- Supply a controller-owned ledger outside the checkout via `--ledger PATH` for inspection or an absolute `SPECMAKE_TRUSTED_LEDGER` for the development gate. Keep it inaccessible to untrusted runners. The reference campaign requires an explicit ledger path. A bundled ledger never authenticates the candidate by default.
+- Offline Git checkouts verify all structural, source, test-assertion, case, evaluator, configuration, static-inventory and completion/subtest invariants, while reporting when independent producer ledger authentication requires a trusted controller witness or replay. Unresolved opted-in claims hold `verified`/`released` projection at `review required`; supported claims still require ordinary human `specmake review`.
+- `specmake next --renewals [--baseline REV] [--json]` compares current review decisions against a pinned prior snapshot, displaying changed manifest inputs, mapped checks, shared-preservation witnesses, missing claim witnesses and strictly advisory similarity groups (citation-substituted templates and shared post-citation suffixes) without inferring misconduct or altering `reviews.json`.
+- See [examples/evidence-guidance](examples/evidence-guidance/README.md) for a small runnable project demonstrating a green classifier unit test alongside an open mutation-execution claim.
+
 ## Semantic graph
 
 Use [property validators](documentation/revalidation.md) in 0.11 to plan checks and distinguish counterexamples from inconclusive results.
@@ -247,4 +287,4 @@ See the [0.14 graph guide](documentation/semantic-graph.md) for typed links, reg
 
 ## Project mutation evidence
 
-Register project-owned mutation and evaluation commands with a reviewed policy before admitting changed tracked inputs. See [mutation campaigns](documentation/mutation-testing.md) for the JSON protocol, staged execution, evidence and hook integration.
+Register project-owned mutation and evaluation commands with a reviewed policy to enroll a project for changed tracked inputs; ordinary unenrolled consumers are preserved. See [mutation campaigns](documentation/mutation-testing.md) for the version 2 protocol, changed-subject families, fault-history migrations, staged execution, evidence and hook integration.

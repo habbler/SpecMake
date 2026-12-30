@@ -1,0 +1,7 @@
+{
+  "inputs": "9bf8c63bda49371c8515451db5da09b6b9b76b30d8ecbacd56a4587affd8a37c",
+  "passed": [
+    "test_adult.ClassifierTests.test_supplied_killed"
+  ],
+  "result": "passed"
+}

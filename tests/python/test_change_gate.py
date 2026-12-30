@@ -92,13 +92,12 @@ class ChangeGate(unittest.TestCase):
             self.assertFalse(helper.exists())
             git("reset", "-q", "HEAD")
             helper.write_text("def unbound(): return 42\n")
-            (root / "note.md").write_text("Documentation only.\n")
-            git("add", "note.md")
-            self.assertIn("mutation: stale or incomplete evidence", git("commit", "-qm", "docs without evidence", ok=False))
-            run = subprocess.run([sys.executable, str(root / "implementations/python/specmake.py"), "mutation", "run"], cwd=root, capture_output=True, text=True)
-            self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
-            git("add", "metadata/provenance/mutation.json")
-            git("commit", "-qm", "docs")
+            (root / "docs").mkdir(exist_ok=True)
+            (root / "docs/note.md").write_text("Documentation only.\n")
+            git("add", "docs/note.md")
+            # The enrolled framework requires mutation evidence for the changed input.
+            result = git("commit", "-qm", "docs without evidence", ok=False)
+            self.assertIn("mutation:", result)
             self.assertTrue(helper.exists())
             self.assertNotEqual(subprocess.run(["sh", ".githooks/pre-commit", "missing-base"],
                                                cwd=root, capture_output=True).returncode, 0)
@@ -111,12 +110,16 @@ class ChangeGate(unittest.TestCase):
             install(root)
             base = Path(tmp) / "base"
             shutil.copytree(root, base)
-            (root / "changed.txt").write_text("applicable input")
+            (root / "fixture-examples.json").write_text("[16,18,20,21]\n")
             data = mutation.policy(root)
-            receipt = mutation.campaign(root, data, ["age-boundary"], [])
+            faults = mutation._derive_faults(base, root, data)[0]
+            receipt = mutation.campaign(
+                root, data, ["age-boundary"], [],
+                base=base, obligations=faults.get("required", []),
+            )
             self.assertTrue(receipt["summary"]["passed"])
             path = root / mutation.RECEIPT
-            path.parent.mkdir(parents=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(receipt))
 
             @contextmanager
@@ -125,7 +128,7 @@ class ChangeGate(unittest.TestCase):
 
             def index_checks(old, candidate, changes):
                 for folder in (old, candidate):
-                    (folder / ".build").mkdir()
+                    (folder / ".build").mkdir(exist_ok=True)
                     (folder / ".build/index.sqlite").write_text("disposable")
                 return []
 

@@ -1,0 +1,32 @@
+{
+  "title": "Deliver shared contract-review preservation under the whole-file evidence boundary",
+  "kind": "development",
+  "question": "Can explicit shared preservation decisions retain unchanged contract approvals across shared, validator, implementation and additive binding transitions without rewriting original reviews or weakening individual semantic, test and oracle checks?",
+  "links": {
+    "requirement": [
+      "FR-12"
+    ],
+    "contract": [
+      "FM-29"
+    ],
+    "decision": [
+      "ADR-47"
+    ]
+  },
+  "cases": {
+    "shared-review-replay": "Reproduce the 39/20/39 historical manifest deltas and 11/7/1/1 role groups and scale one explicit shared decision across 1, 10 and 100 consumers without rewriting original approvals in AC-10.",
+    "shared-review-preservation": "Plan and record explicit role-based transitions and authenticated additive binding proofs against a pinned plan token under workspace lock serialization while leaving semantic, modified-dependency, test and oracle differences pending for individual review in AC-10."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true,
+  "resolution": {
+    "OBL-51": "902865e33bd64e9f9adcf53e71e0565edc8364fbc7fbb39401e681768df1241a",
+    "AC-10": "1f5f0cccd7d64db95f7b7492a7fc73d3802783977ab0ed095ba88b693335ed94",
+    "ADR-47": "b2a747f4940bb8b2b0bbc8b8bf463391f3ae206b45c3639c5329f2372c97e478",
+    "FM-29": "d2e41b071e9129d766e344b5ba4c6db4c37b72579be195328f5e7fc554e95252",
+    "FR-12": "e0fca228ef22c82931f67dfa4867e4206bd3fec37dc371c57f25b6fb79108482"
+  }
+}

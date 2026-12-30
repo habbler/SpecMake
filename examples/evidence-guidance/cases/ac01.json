@@ -1,0 +1,5 @@
+{
+  "subject": "src/adult.py",
+  "boundary": 18,
+  "operator": "ge_to_gt"
+}

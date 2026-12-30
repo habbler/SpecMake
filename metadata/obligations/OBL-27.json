@@ -22,9 +22,9 @@
   "escalate": false,
   "resolution": {
     "OBL-27": "a10c9f2a9729b2fcfc430abb202c048f583a9392bf8156ecf1f64cefcfe75bc5",
-    "AC-38": "a8e295a171adf87c038650bcb96a4d52e75964d95dbe2b89fc9f07a0fc3c8d24",
-    "ADR-35": "99f7f32c5f4324467b804aeed3ef8bffe09528ed562ad463fde81b7c55e731c6",
-    "FM-21": "a5e5833045e6fa1aa9c3191448ef33aeafdadc680343d4e1107bb82003278d3e",
-    "FR-37": "f8efa91aa4ab690f64b7bd61873a5d5a19daa6406820692d5b43713b4e03c946"
+    "AC-38": "4f3cc6e079456ce6fdf45358f02c96c2be8374a9f0efd0c81f4498ef75a93c15",
+    "ADR-35": "8047b7ce6c32d6818fe4f3dc103579d5bd4888706f4ea4a3867dfe3c109ad27f",
+    "FM-21": "ade12be1963fa803cd5773ee9c62ed211a2fb7c5fcb346fa8a4c97c0ad852dad",
+    "FR-37": "b7a9d9dd8356c7ed29ab7aa9f9ecaa3fcba44a586c37a37aefc7005a7da14ea1"
   }
 }

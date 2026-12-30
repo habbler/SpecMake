@@ -1,81 +1,57 @@
 # Project mutation campaigns
 
-FR-57 / FM-47 / AC-58 define the mutation campaign and admission contract. Issue #32 remains open while further operator families, trend reporting and independent policy review remain open. The framework now requires a full campaign for any changed tracked input; the C target trial and consumer staged enforcement are covered by unit tests.
+FR-57 / FM-47 / AC-58 define the mutation campaign, changed-subject adequacy, fault history and staged admission contract. The design reuses FR-63 execution-coverage planning, prioritisation, execution and classification and FR-64 integrated reporting. Issue #32 remains open for broad compulsory consumer adoption, additional operator families, trend reporting and independent policy review.
 
 ## Configure a consumer
 
-Add to `specmake.toml`:
+Add to `specmake.toml` to enroll a project explicitly:
 
 ```toml
 [mutation]
 policy = "mutation-policy.json"
 ```
 
-The policy is reviewed independently of the plugin. Version 1 accepts a JSON document of this form:
+Ordinary projects without a `[mutation]` section are not enrolled and keep their previous checks, including first commits. Removing or disabling an existing enrollment fails against trusted history. An explicitly enrolled first commit requires fresh evidence.
 
-```json
-{
-  "version": 1,
-  "timeout": 30,
-  "minimum_score": 1,
-  "mutator": ["python3", "{controller}/mutator.py"],
-  "exclusions": {"README.md": "Editorial documentation only"},
-  "cases": {
-    "age-boundary": {
-      "subject": "FR-01",
-      "kind": "Implementation",
-      "target": "python",
-      "operator": "inclusive-boundary",
-      "path": "src/age.py",
-      "old": "age >= 18",
-      "new": "age > 18",
-      "covers": ["src/age.py", "tests/*", "mutator.py", "oracle.py", "mutation-policy.json", "specmake.toml"],
-      "check": ["python3", "{controller}/oracle.py"],
-      "control": {"outcome": "pass"},
-      "expected": {"outcome": "killed", "witness": "age 18"}
-    }
-  }
-}
-```
+The reviewed policy is version 2 (version 1 policies migrate through the same validation path). It contains:
 
-`covers` is a list of project-relative glob patterns matched against added, changed and removed staged files. Each matching case is required. Unmatched changes block admission unless a reviewed exclusion explains why they are inapplicable. Use a broad pattern when selection is uncertain. A full input digest conservatively invalidates evidence when any tracked file other than the receipt changes. Review exclusions, the policy and the evaluator as rigorously as test assertions.
+- `families`: reviewed required fault families selected by `subjects`, `paths` or `selectors`, with `operators`, optional `generator`, and family defaults for checks, tests and expected observations. A wildcard case selector may schedule historical regressions, but only a reviewed family obligation or exact disposition discharges changed-subject adequacy.
+- `cases`: stable fault IDs with `subject`, `kind`, `target`, `family`, `operator`, `path`, exact UTF-8 `old`/`new` substitution, `covers`, distinguishing `input`, `property`, `check` or `tests`, `control` and independent `expected` observation. Python executable cases name their focused `tests` and `source_patterns`; project-owned and non-code cases provide a JSON evaluator command.
+- `reviewers`, `migrations`, `retirements`, `transitions`, `exclusions`, `dispositions` and `environment`: reviewed policy evolution and explicit boundaries. Changed meaning, relocation, exemption, equivalence and retirement require old/new digests, rationale and an authority named by the pinned trusted policy. Candidate-authored authority is rejected.
+- `function_subjects`: paths whose changed Python functions are semantic subjects rather than path-level subjects, such as `tools/workflow_effort.py`.
 
-The mutator receives one JSON document on stdin with version 1 and a `cases` object of selected case definitions. It must return a versioned JSON object on stdout, for example:
+Stable fault identity is separate from realization and reviewed expectation. `meaning` binds subject, kind, target, family, operator, distinguishing input, property, check and expected observation. `realization` binds path and old/new text. Plugin, evaluator, configuration, source, test and runtime digests are recorded separately. A relocation preserving meaning keeps history only with a reviewed relocation entry.
 
-```json
-{"version":1,"mutants":[{"id":"age-boundary","path":"src/age.py","old":"age >= 18","new":"age > 18"}]}
-```
+## Protocol and execution
 
-Only one exact UTF-8 substitution per case is supported in version 1. The emitted substitution must agree with the independently reviewed old and new strings in the required case. The mutator may use any executable that accepts JSON, including a compiled C executable, Haskell program, Shen-JIT launcher or Node.js script. Use command arrays and `{controller}` for the frozen check and plugin paths, and `{tree}` for the disposable trial tree. The evaluator's working directory is the trial tree. It receives JSON containing the case ID and subject. It must exercise the selected artifact and return an exact JSON observation. Use a successful process exit for a valid observation, including an intended rejection. A crash or timeout is inconclusive. An unrelated diagnostic must differ from the expected observation. The evaluator should invoke the target's actual build, tests or semantic checks and verify specific witnesses. It must not infer the expected observation from mutated source. For a test-quality mutation, replay the same independently frozen faulty implementation against the original and modified tests.
+The mutator receives one JSON document on stdin with version 2, selected cases and required obligations, and prints only one JSON document on stdout; diagnostics belong on stderr. It emits full mutant descriptors (`id`, `path`, `old`, `new`, `subject`, `family`, `operator`). Historical cases retain exact UTF-8 substitutions; families may use a generative operator such as `inclusive-boundary`, implemented by the project plugin (`tools/mutation_catalogue.py` scans actual source bytes for inclusive comparisons). Reject duplicate IDs, duplicate mutations, no-ops, ambiguous matches, omitted required cases, unexpected output and wrong subject/family/operator.
 
-The `expected.outcome` values are `killed`, `static`, `formal`, `propagation`, `preserved`, and `equivalent`. Equivalence requires reviewed rationale. A dynamic survivor matches the passing control or explicitly reports `survived`. The report separates these outcomes, missing and invalid cases, and inconclusive runs. An empty dynamic denominator yields JSON null. Every required case must match its expected observation independently of the score.
+Each trial runs in a fresh disposable tree with controller, evaluator, expectations and complete discovery frozen outside trial copies. Python executable trials delegate to `execution_coverage.run_mutant`; project-owned and compiled cases use the same observation envelope and `execution_coverage.classify_mutation`, `mutation_summary` and `mutation_report` paths. A kill requires a clean control and a matching failure witness including test, failure type and expected line/message or structured property/input/observed difference. Wrong assertions in the same test, failed controls, missing tests, timeouts, malformed output, crashes and syntax errors earn no credit. Apparent survivors are confirmed against complete trusted discovery; focused or stale evidence widens.
+
+Dynamic score is kills divided by kills plus confirmed runnable non-equivalent survivors including uncovered runnable cases counted once; an empty denominator is unavailable. Static, formal, propagation, preserved, equivalent, invalid, unknown and ungenerated outcomes remain separate. Every required obligation must match independently; a perfect historical score does not hide a missing family.
 
 ## Run and admit
 
-Complete the ordinary evidence refresh and report build first, then stage the complete input candidate before execution. Use trusted executable inputs only. Each trial runs in a temporary directory, with ordinary process permissions. This is isolation from accidental source edits; it is not an operating-system sandbox for hostile code.
+Complete the ordinary evidence refresh and report build first, then stage the complete input candidate before execution. Use trusted executable inputs only.
 
 ```sh
 git add <reviewed-inputs>
-specmake mutation run
+specmake mutation run --base BASE
 # Review metadata/provenance/mutation.json and the printed summary.
 git add metadata/provenance/mutation.json
-specmake hooks run
+specmake hooks run --base BASE
 ```
 
-To compare against a PR base, use `specmake mutation run --base BASE` and `specmake hooks run --base BASE`. To replay all configured cases, add `--full` to the mutation run. The same receipt is checked by the framework and consumer staged hooks when a mutation policy is configured. Ordinary reporting never executes a plugin. A project without a mutation policy cannot admit changed tracked inputs, including on the first commit. Install or upgrade by introducing a reviewed policy before committing changes. Removing an existing policy is rejected. Removing an independently required case requires an explicit `retirements` entry with its stable ID and reviewed rationale. A changed policy triggers a full campaign.
+`--full` replays every configured case. Ordinary reporting, indexing and `check` never execute plugins. Admission validates receipts offline on pristine staged inputs before disposable indexes or validators run. It binds base and candidate input digests, policy, plugin, evaluator, configuration, expectations, source/test digests, outcomes, discovery inventory and toolchain versions. The receipt exclusion is limited to `metadata/provenance/mutation.json`. Receipt-only edits require a full refresh; deletion, stale inputs, cross-tree reuse, weaker or tampered summaries, index changes during execution and unsupported configuration fail. The same predicate evaluates locally and in CI against the actual merge tree. Python major version and a recorded compiler toolchain are invalidating; Python minor, implementation and platform are recorded as informational.
 
-CI can run a campaign on the staged merge result, stage the generated local receipt, and check hooks against the same base. Retain the report as a CI artifact. A periodic full campaign can use the same command with `--full`. Choose scheduling and thresholds using measured project cost and independent required cases. The Python boundary fixture is in `tests/python/test_mutation.py`.
+`environment_fields` in the receipt documents those choices. CI runs the affected campaign on the pinned merge snapshot and the nightly workflow retains a measured full reference campaign. CI executes no untrusted plugin with secrets; independent controller authorization for protected policy/evaluator inputs remains a review requirement.
 
-## Historical catalogue experiment
+## Framework policy, migration and measurements
 
-On commit `08fc7db94bbfd500aa10956d152265b61649eb32` a diagnostic replay used all 19 cases from `tools/mutation_baseline.py` through protocol version 1. The frozen focused checks detected 19 of 19 in 27.159 seconds of serial campaign time, including a separate clean control per case. The dynamic score was 1.0, with no survivors or invalid or inconclusive results in the final run. E6 uses the previously documented relocated `receipts.py` predicate. The first run rejected R5 as inconclusive because the evaluator expected a single test ID rather than the four independently named subtests (`before`, `omit-0`, `omit-1`, `after`). The final evaluation required all four exact subtest failures. The existing three property replays still passed with their original fixtures.
+`metadata/mutation-policy.json` registers `tools/mutation_catalogue.py` and keeps the historical 30 cases plus seven framework implementation-path cases (`F1`–`F7`) and the real default-discovery regression (`G1`, `tools.workflow_effort._unittest_discover`). The original 30 identities are preserved: 19 historical implementation faults (`P1`–`P7`, `E1`–`E7`, `R1`–`R5`), three self-admission faults (`M1`–`M3`) and eight independent non-code checks (`N1`–`N8`). Python test cases delegate to `execution_coverage` with focused witnesses; `E2` and `R5` keep their independent command evaluator. `M1` now realizes missing-evidence enforcement in the enrolled admission predicate with the same `test_missing_policy` witness; `M2` keeps receipt-only bypass detection and `M3` keeps snapshot-before-index verification. `N1`–`N8` keep their original paths, witnesses and static/formal/propagation outcomes. No original identity was silently retired; the two contract/acceptance subjects `FM-47` and `AC-58` have exact reviewed dispositions backed by the admission and non-code cases.
 
-This is evidence for the implementation catalogue and the focused evaluator. It does not establish coverage of all changed subjects or non-code operator families. A 27-second full implementation campaign makes a full replay on each framework PR a reasonable candidate cadence. Require every policy-mandated case and an explicit score threshold of 1.0 for this fault catalogue. The framework now extends this catalogue with independent non-code observations and runs the full set for any applicable change. The CI workflow reruns campaigns against the comparison base and nightly.
+On the updated branch the full framework campaign receipt in `metadata/provenance/mutation.json` records the measured elapsed time and matched 38 required cases: 30 dynamic kills (19 historical, three self-admission, seven framework implementation cases and the discovery regression), three static rejections, one formal observation, four propagation observations and zero survivors, invalid, unknown or ungenerated results. Dynamic score was 1.0 with denominator 30; static, formal and propagation observations do not inflate it. Two contract/acceptance dispositions were recorded separately. The default-discovery regression compares complete discovery inventories rather than hard-coding a test count, and with only the historical cases the changed `tools.workflow_effort._unittest_discover` obligation is visibly ungenerated.
 
-The diagnostic used `git archive HEAD` to obtain a disposable copy. The plugin emitted the independently listed `FAULTS` substitutions, with the established E6 relocation. For each case the evaluator ran its corresponding `FOCUSED` test and credited only its assertion failure, with no errors and a passing unmodified control. E2 directly queried the `review_state` predicate on a whitespace-only approval, requiring stale in the control and detecting current in the mutant. R5 required the four exact subtest witnesses. The historical adapter and automatic property replays remain available without alteration.
+## Historical replay evidence
 
-## Framework policy and CI
-
-The checked-in `metadata/mutation-policy.json` registers `tools/mutation_catalogue.py` as the JSON adapter and independent evaluator. All changed tracked paths select all required cases. This conservative policy includes implementation faults, requirement propagation, a formal boundary, ontology and architecture diagnostics, traceability, relevance, test quality and validator configuration. Changes that remove a required case without recorded rationale fail admission. Generated outputs, policy and other evidence inputs participate in the staged digest. Only `metadata/provenance/mutation.json` is omitted from its own digest.
-
-Run `specmake mutation run` after staging reviewed framework inputs, then stage the receipt and run `specmake hooks run`. For a PR CI re-evaluates the staged merge snapshot against the PR base, stages the fresh CI receipt and invokes the same offline gate. It also uploads the campaign report. A scheduled nightly run selects all required cases. The first enforced full campaign matched all 28 cases in 35.348 seconds: 20 dynamic kills, three static rejections, one formal rejection and four propagation or preservation witnesses. Dynamic score was 1.0, with all nine artifact kinds represented and no misses. The 19 historic faults are included, with the established E6 relocation and four R5 subtest witnesses. M1 exercises missing-policy rejection itself, M2 exercises receipt-only admission, and M3 detects verification performed after disposable indexes are created. A no-change campaign retains existing evidence, while deleting the receipt or substituting a weaker result fails admission. Run `python3 implementations/python/specmake.py mutation run --full` on the staged checkout to reproduce the campaign. The conservative full selection avoids skipping unknown scope; broader operator families and per-subject adequacy remain areas for policy growth under OBL-50.
+The historic 19-fault baseline in `tools/mutation_baseline.py` and its focused checks remain available. The original catalogue diagnostic at commit `08fc7db94bbfd500aa10956d152265b61649eb32` detected 19 of 19 cases in 27.159 seconds; the earlier full campaign matched 28 cases in 35.348 seconds before changed-subject adequacy and the seven framework cases were added. The current full campaign above supersedes those timings while preserving every original identity and witness.

@@ -93,7 +93,7 @@
       "FM-29",
       "FM-46"
     ],
-    "digest": "988554061f1d3692b0e45dfd4c5b40b539c9d2f681feddd8e187849ac635b9f5",
+    "digest": "dac61c48f3745fb746e809b58602eb03a25c6f1c323cba5efd0a4b98707a4e42",
     "id": "AC-10",
     "path": "tests/abstract/acceptance.md",
     "title": "Verification and safe adoption"
@@ -582,10 +582,156 @@
     "depends": [
       "FM-47"
     ],
-    "digest": "a82c85ac43daebfebd8c651d5458cb2d9efabc2785fb642e168ce67dace2f823",
+    "digest": "a95c0117de4b1079a60c043e3bddedbb677d9b201893c93fec0e3da7d0f0cd07",
     "id": "AC-58",
     "path": "tests/abstract/mutation.md",
     "title": "Distinguish mutation adequacy and detection"
+  },
+  {
+    "depends": [
+      "FM-48"
+    ],
+    "digest": "95c5612da4232bf13bdc7a652a9b733763fc58387edc2feeb3b1ed0adc2bdc4b",
+    "id": "AC-59",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Validate portable receipts"
+  },
+  {
+    "depends": [
+      "FM-49"
+    ],
+    "digest": "dbb2ec65eaec9bb597fd6aeeda2a98afa4cd34f841ffbc4cfcba42382d1b3c99",
+    "id": "AC-60",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Measure Python execution per test"
+  },
+  {
+    "depends": [
+      "FM-50"
+    ],
+    "digest": "1ae099d39319f228027ffb4b3f164b27e97333460b23f141a0737e355443ce90",
+    "id": "AC-61",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Attribute and reverse-query observations"
+  },
+  {
+    "depends": [
+      "FM-51"
+    ],
+    "digest": "f89ee5f7c570f1d0ad14833b302c6814ad5491df043f0e20d0dfd44696ed126a",
+    "id": "AC-62",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Reconcile links and uncertainty"
+  },
+  {
+    "depends": [
+      "FM-52"
+    ],
+    "digest": "b3a3071181e5e43d114268e99ddf872a9afd6ffde7d14834397951b1511863d8",
+    "id": "AC-63",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Compare baseline and candidate conservatively"
+  },
+  {
+    "depends": [
+      "FM-53"
+    ],
+    "digest": "3383d158abd476be1c83c9b398d39aac1b694eaa1f2aad6a39d4ca83c41e60b1",
+    "id": "AC-64",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Prioritize mutation tests and confirm survivors"
+  },
+  {
+    "depends": [
+      "FM-54"
+    ],
+    "digest": "115385ef85e28e3514663d5e92949e38927dd9f90f77d494a0d2fe514031572a",
+    "id": "AC-65",
+    "path": "tests/abstract/execution-coverage.md",
+    "title": "Report declared, observed and mutation views"
+  },
+  {
+    "depends": [
+      "AC-09",
+      "AC-10",
+      "FM-55"
+    ],
+    "digest": "17f78b4ee34579be53799b4f4c543198d16c01ab977845564d18a6081e37879f",
+    "id": "AC-66",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Opt-in claim provenance and promotion gate"
+  },
+  {
+    "depends": [
+      "AC-27",
+      "AC-28",
+      "AC-66",
+      "FM-56"
+    ],
+    "digest": "57ef11bf613112a2f9f33b2dcf062c9b05034c73ea2a814153a2a7e2bda289d8",
+    "id": "AC-67",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Independent mutation replay, artifact perturbations and public redaction"
+  },
+  {
+    "depends": [
+      "AC-46",
+      "AC-48",
+      "AC-66",
+      "FM-57"
+    ],
+    "digest": "e874fb773f35066b1627d2738d5add7755d202d90827dcb831d492b8c446af26",
+    "id": "AC-68",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Read-only dependency-ordered next-action guidance"
+  },
+  {
+    "depends": [
+      "AC-10",
+      "AC-66",
+      "FM-58"
+    ],
+    "digest": "c58003469eb2dc59772e71364d0367da50f1bd52380a3eec55e8a56db9496eae",
+    "id": "AC-69",
+    "path": "tests/abstract/evidence-guidance.md",
+    "title": "Review renewal diffs and advisory similarity grouping"
+  },
+  {
+    "depends": [
+      "AC-09",
+      "AC-10",
+      "FM-59"
+    ],
+    "digest": "019e631cab1b9544a515cc7dc183c6650ba94e0e8d9c167db6a80c0d072e54ac",
+    "id": "AC-70",
+    "path": "tests/abstract/workflow-effort.md",
+    "title": "Opt-in recorder, bounded store, export v1 and redaction"
+  },
+  {
+    "depends": [
+      "AC-10",
+      "AC-28",
+      "AC-70",
+      "FM-60"
+    ],
+    "digest": "aa2cefef8b0aea4cac1baed8485679198fa57885155a0175f57d93802ca3afa2",
+    "id": "AC-71",
+    "path": "tests/abstract/workflow-effort.md",
+    "title": "Planner and validator instrumentation, repeat accounting and warnings"
+  },
+  {
+    "depends": [
+      "AC-66",
+      "AC-67",
+      "AC-68",
+      "AC-69",
+      "AC-71",
+      "FM-61"
+    ],
+    "digest": "78d9836101a5ada004f1f7d1ad7e480a64e3b47422c157a1c35f6a2da1a18af7",
+    "id": "AC-72",
+    "path": "tests/abstract/workflow-effort.md",
+    "title": "Frozen scenario replays, on/off comparison and negative controls"
   },
   {
     "depends": [
@@ -1090,7 +1236,7 @@
       "FR-23",
       "FR-36"
     ],
-    "digest": "26c1cd50e06d2fc0541041b9f8d3c28ebc62995064c8e85e703e2a7cfb87a6a5",
+    "digest": "770b753095e010c9099e7cbcf19b8d959b3ec2ba7df3b7c0cebcba77419555dc",
     "id": "ADR-45",
     "path": "architecture/decisions/revalidation.md",
     "title": "Separate canonical syntax, target runtime policy and owned review assets"
@@ -1120,13 +1266,99 @@
   },
   {
     "depends": [
-      "AC-58",
-      "FM-47"
+      "AC-10",
+      "FM-29",
+      "FR-12"
     ],
-    "digest": "e1da97423daff63be811c7ba1280a3b71642d55257a08aec365023b4b1e600b2",
+    "digest": "219e1bbc6e90a09c00f4205dff9a57e72289911afe5af899ae2280331dec7c46",
     "id": "ADR-47",
+    "path": "architecture/decisions/revalidation.md",
+    "title": "Deduplicate shared-review witnesses, support multi-baseline cohorts and classify oracle paths by role"
+  },
+  {
+    "depends": [],
+    "digest": "513a72204402eaf3e3ae99eab92ab82bdfa4b5a1c303ae1ae64c1365b4d562f3",
+    "id": "ADR-48",
+    "path": "architecture/decisions/execution-coverage.md",
+    "title": "Portable per-test execution evidence with adapter semantics"
+  },
+  {
+    "depends": [],
+    "digest": "26b9fdcc8ad3ac03900e2672ef3bd597328a9931508fc446f89b76bf1ee7b6ac",
+    "id": "ADR-49",
+    "path": "architecture/decisions/execution-coverage.md",
+    "title": "Separate per-test attribution, reconciliation and conservative incremental admission"
+  },
+  {
+    "depends": [],
+    "digest": "85977be4701af67972deb7d420cec52c426d4db3fd5ac7e0f2d42e884fcc4678",
+    "id": "ADR-50",
+    "path": "architecture/decisions/execution-coverage.md",
+    "title": "Derive mutation obligations independently and prioritize tests from evidence"
+  },
+  {
+    "depends": [
+      "AC-66",
+      "AC-67",
+      "AC-68",
+      "ADR-01",
+      "FM-55",
+      "FM-56",
+      "FM-57",
+      "FR-65",
+      "FR-66",
+      "FR-67"
+    ],
+    "digest": "ef4721902537584b09ad13471ba61ebdc5dba6aa431874e043b6b10f5d2abe02",
+    "id": "ADR-51",
+    "path": "architecture/decisions/evidence-guidance.md",
+    "title": "Opt-in provenance-bound behavioural claims and pure single-verdict guidance"
+  },
+  {
+    "depends": [
+      "AC-27",
+      "AC-67",
+      "AC-69",
+      "ADR-47",
+      "FM-56",
+      "FM-58",
+      "FR-66",
+      "FR-68"
+    ],
+    "digest": "b918a3a3c878d2c526962d99122d3d542888ac6cf0df11fbe8a9ecd520594c12",
+    "id": "ADR-52",
+    "path": "architecture/decisions/evidence-guidance.md",
+    "title": "Advisory normalized rationale grouping and value-level public redaction"
+  },
+  {
+    "depends": [
+      "AC-70",
+      "AC-71",
+      "AC-72",
+      "ADR-01",
+      "ADR-51",
+      "FM-59",
+      "FM-60",
+      "FM-61",
+      "FR-69",
+      "FR-70",
+      "FR-71"
+    ],
+    "digest": "87922e4d3ed92b601c139593b5ae75a3af843d068d4c4fd03fcafc4082a0bca2",
+    "id": "ADR-53",
+    "path": "architecture/decisions/workflow-effort.md",
+    "title": "Opt-in local recorder with one version 1 export projection"
+  },
+  {
+    "depends": [
+      "AC-58",
+      "FM-47",
+      "FR-57"
+    ],
+    "digest": "f003c290f0a34710523c8fd3538e7e6cd541e545243e136cb529f1985806f942",
+    "id": "ADR-55",
     "path": "architecture/decisions/mutation.md",
-    "title": "Keep mutation definitions independent of evaluation"
+    "title": "Keep mutation definitions independent of evaluation and enforce enrolled obligations"
   },
   {
     "depends": [
@@ -1761,7 +1993,7 @@
     "depends": [
       "FR-12"
     ],
-    "digest": "7261e13218979e02f230aea31e047033a1ce8b9b1273ef127aee46837e8d6260",
+    "digest": "f9339a2b4a41eda8b5cd4094a008e8efdcab11a605405583559bcd2d1f922c6e",
     "id": "FM-29",
     "path": "specifications/formal/contract-review.md",
     "title": "Contract review inputs"
@@ -1937,10 +2169,153 @@
     "depends": [
       "FR-57"
     ],
-    "digest": "2349354ae365356de0a47ec5247f42f7cbaec327b98a246830cfd2d79d54058f",
+    "digest": "c54d2aad2168363c3bf8c31000dfb26f2a638a92627a67d72cd79def56f3b2af",
     "id": "FM-47",
     "path": "specifications/formal/mutation.md",
     "title": "Evaluate independent mutation cases"
+  },
+  {
+    "depends": [
+      "FR-58"
+    ],
+    "digest": "f4618649ceef52a1627cac7a697eb1c84838efaaf686bfba9d98ed6f2aa230da",
+    "id": "FM-48",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Portable execution receipt"
+  },
+  {
+    "depends": [
+      "FR-59"
+    ],
+    "digest": "ebd02ce8084e5ec629d5019f2881c5be4bbc4d6661162beab9fc290260fe8632",
+    "id": "FM-49",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Python collection semantics"
+  },
+  {
+    "depends": [
+      "FR-60"
+    ],
+    "digest": "9b47235e77648d7ea9d67dcc073a030772fcfe42fc71bdad1a294f26fb4dd197",
+    "id": "FM-50",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Per-test attribution and combination"
+  },
+  {
+    "depends": [
+      "FR-61"
+    ],
+    "digest": "4ed94a8b615d2fd0af43539c3763ae09b7789a98564d991a967819eb35288bc7",
+    "id": "FM-51",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Reconciliation with declared links"
+  },
+  {
+    "depends": [
+      "FR-62"
+    ],
+    "digest": "6002ca424aa9b501fbbf134a72f83b115890fc36101939c1f93e957ec618e95c",
+    "id": "FM-52",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Incremental comparison and admission"
+  },
+  {
+    "depends": [
+      "FR-63"
+    ],
+    "digest": "62227d25bb970bdc1d49fe5ff4a598a53ee6c6429059a498e9aaf645768b3e17",
+    "id": "FM-53",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Mutation selection and detection"
+  },
+  {
+    "depends": [
+      "FR-64"
+    ],
+    "digest": "2adb3959928eaa243719f7be29c48cf574dab6a7fef0c2135cfb4fe80d7fbf01",
+    "id": "FM-54",
+    "path": "specifications/formal/execution-coverage.md",
+    "title": "Integrated execution reporting"
+  },
+  {
+    "depends": [
+      "FM-09",
+      "FM-29",
+      "FR-65"
+    ],
+    "digest": "418520aa51102bdcf8926d3d70a2db7020835fecec87f40645e9cff4c34da546",
+    "id": "FM-55",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Opt-in claim lattice and provenance evaluation"
+  },
+  {
+    "depends": [
+      "FM-11",
+      "FM-55",
+      "FR-66"
+    ],
+    "digest": "0c4dfbd1fdd06f3a0f14cd786a549f97377fb972a62b043e69efc92afbe5abeb",
+    "id": "FM-56",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Observation continuity, completion accounting and public redaction"
+  },
+  {
+    "depends": [
+      "FM-55",
+      "FM-56",
+      "FR-67"
+    ],
+    "digest": "dcdfc1195fbc3d27dcc3aaede211a8600406eb6556e8657f10bf30731d9f21c0",
+    "id": "FM-57",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Pure dependency-ordered guidance projection"
+  },
+  {
+    "depends": [
+      "FM-29",
+      "FM-55",
+      "FR-68"
+    ],
+    "digest": "dadfda6df00da536e99fe0467d6f9988f3bb1d0a0664ecf4791f90ba2d721429",
+    "id": "FM-58",
+    "path": "specifications/formal/evidence-guidance.md",
+    "title": "Renewal comparison and normalized rationale grouping"
+  },
+  {
+    "depends": [
+      "FM-09",
+      "FM-29",
+      "FR-69"
+    ],
+    "digest": "3a598567a6d2e258d200f78cbb98270a0419b9ba99c950abb00dd374a88171fe",
+    "id": "FM-59",
+    "path": "specifications/formal/workflow-effort.md",
+    "title": "Bounded local session store and version 1 exchange contract"
+  },
+  {
+    "depends": [
+      "FM-29",
+      "FM-59",
+      "FR-70"
+    ],
+    "digest": "f1ecbfc98e016e95b0f7a0d3c6835ed9769f5e5c2db4e76cce436dbcb83206a1",
+    "id": "FM-60",
+    "path": "specifications/formal/workflow-effort.md",
+    "title": "Semantic repeats, retries, instrumentation facts and advisory warnings"
+  },
+  {
+    "depends": [
+      "FM-55",
+      "FM-56",
+      "FM-57",
+      "FM-58",
+      "FM-60",
+      "FR-71"
+    ],
+    "digest": "6d4f0f79cf6b3b534b3decfe598834fe1e620f8a9a204e2b92d50d859c1f1aed",
+    "id": "FM-61",
+    "path": "specifications/formal/workflow-effort.md",
+    "title": "Frozen replays, independent oracles and on/off comparison"
   },
   {
     "depends": [
@@ -2053,7 +2428,7 @@
       "BR-01",
       "BR-03"
     ],
-    "digest": "7a6b2dbcad70c787292126d167ea420fdb4b0059c8383c347cf513713acd36a2",
+    "digest": "ab1fba4c5738b21eb5919965fec283dcfaec3c05813efc476575a54e413d42cc",
     "id": "FR-12",
     "path": "specifications/functional/system.md",
     "title": "Verify changes across declared dependencies"
@@ -2595,12 +2970,193 @@
   },
   {
     "depends": [
-      "BR-04"
+      "BR-04",
+      "FR-63",
+      "FR-64"
     ],
-    "digest": "9e4e739f68decb7914d150a00ba1c4e2f90f35ba76ad30584ea1a7c1b12e706e",
+    "digest": "fbe47f597f6a4507ee1760baea2b58d294716078c42219ead9cbae6582b40217",
     "id": "FR-57",
     "path": "specifications/functional/mutation.md",
     "title": "Measure and require project mutation evidence"
+  },
+  {
+    "depends": [
+      "BR-03",
+      "FR-06",
+      "FR-12",
+      "NFR-01"
+    ],
+    "digest": "764a62cb8da9b50f61ed9fca1ef9d45cb92cd05a50926933037ecf4ca05ed4f7",
+    "id": "FR-58",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Portable execution evidence"
+  },
+  {
+    "depends": [
+      "FR-27",
+      "FR-58",
+      "NFR-05"
+    ],
+    "digest": "e00ac6ee39474ad43a3d78d5de07922f123fbde1eebf846f9cd31405067f8d78",
+    "id": "FR-59",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Python adapter"
+  },
+  {
+    "depends": [
+      "FR-26",
+      "FR-58",
+      "FR-59"
+    ],
+    "digest": "0571c5f07a94a861eeed884cb6a5b832d0158dd20b5945cf6883cf94e6ea3bc1",
+    "id": "FR-60",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Per-test attribution"
+  },
+  {
+    "depends": [
+      "FR-12",
+      "FR-26",
+      "FR-58",
+      "FR-60"
+    ],
+    "digest": "eca44891d946a4382661cbbf50a4dc9de5be9fd577b2c05286c9d0c2480a7d0d",
+    "id": "FR-61",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Reconciliation and ontology"
+  },
+  {
+    "depends": [
+      "FR-12",
+      "FR-58",
+      "FR-61"
+    ],
+    "digest": "104a5923b75bfff1d212879f29a069d7306534f0f8e201152fb846c2bbc50797",
+    "id": "FR-62",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Incremental checks and admission"
+  },
+  {
+    "depends": [
+      "FR-27",
+      "FR-58",
+      "FR-60",
+      "FR-62"
+    ],
+    "digest": "a57e3630c5d6a50f10fd01c8e1ddbdc833f8557df4f849730618d5a7d02dbe78",
+    "id": "FR-63",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Mutation integration with #32 and #34"
+  },
+  {
+    "depends": [
+      "FR-11",
+      "FR-58",
+      "FR-61",
+      "FR-62",
+      "FR-63",
+      "NFR-06"
+    ],
+    "digest": "d913b353809495c9c4be713e7fcd5ddd9344e14556bcac566c6212698e9e6305",
+    "id": "FR-64",
+    "path": "specifications/functional/execution-coverage.md",
+    "title": "Integrated reporting"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-11",
+      "FR-12",
+      "FR-27",
+      "FR-44"
+    ],
+    "digest": "103504803a260ddd3bbaaf1df75152ea78f0a60e4f7a11c5d12f9fdae7d059a2",
+    "id": "FR-65",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Represent opt-in behavioural claims and provenance-bound evidence"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-26",
+      "FR-27",
+      "FR-65"
+    ],
+    "digest": "d972bea5a8d8a57b1f4432424069092426121f23afce432908781afb3e34eb47",
+    "id": "FR-66",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Verify behavioural observations across replay, completion and redaction boundaries"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-33",
+      "FR-45",
+      "FR-47",
+      "FR-65",
+      "FR-66"
+    ],
+    "digest": "d47ab30bc15fe5adcbf32faf6ac544845fe80ba0d75d152a6cfae457447667d3",
+    "id": "FR-67",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Guide read-only next actions for unproven acceptance claims"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-12",
+      "FR-65"
+    ],
+    "digest": "166788b672d381cfac97de72be11dbd2cea9c03867c95c056c50d4ea765d6d71",
+    "id": "FR-68",
+    "path": "specifications/functional/evidence-guidance.md",
+    "title": "Inspect contract-review renewals and advisory rationale groups"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-11",
+      "FR-12"
+    ],
+    "digest": "1747f25b05b0225159846670e4d826f8ed7d956eecad901bb2e1aebc77041a5d",
+    "id": "FR-69",
+    "path": "specifications/functional/workflow-effort.md",
+    "title": "Record opt-in local workflow effort sessions and export version 1 JSON"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-12",
+      "FR-26",
+      "FR-27",
+      "FR-69"
+    ],
+    "digest": "4b7dfca9c3fc493501d82410fc2b73d6b94d1d03ebf54362317b5719418fbb96",
+    "id": "FR-70",
+    "path": "specifications/functional/workflow-effort.md",
+    "title": "Instrument shared preservation planning and validator launches without changing outcomes"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-65",
+      "FR-66",
+      "FR-67",
+      "FR-68",
+      "FR-69",
+      "FR-70"
+    ],
+    "digest": "5954c3dadebd8c7c7084715acbbe680b42ff0a3584c5060e030a068713dfa02f",
+    "id": "FR-71",
+    "path": "specifications/functional/workflow-effort.md",
+    "title": "Replay frozen workflow scenarios with independent oracle checks and negative controls"
   },
   {
     "depends": [
@@ -3013,7 +3569,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "97491a1ff7167879cc73e5f8d5bc8476ed56fff7b3b52ac83fdc68a682c3b433",
+    "digest": "2add8f62e551ebf5ced8144dadd30e3c9b879102a73658393b173b0f3b67ffee",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"
@@ -3031,7 +3587,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "272199da99798127d016d1d0e75e7519d4c81b1ba2ad126f42b34dd792f249f3",
+    "digest": "72ba2b6da77a71f280a07b09db76d0649834819c82f55face85f8378c84d1a16",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -3267,9 +3823,16 @@
       "FR-40",
       "FR-45",
       "FR-57",
+      "FR-58",
+      "FR-59",
+      "FR-60",
+      "FR-61",
+      "FR-62",
+      "FR-63",
+      "FR-64",
       "RULE-03"
     ],
-    "digest": "8bd347729c737bba9287bacadeef8e702740d3b235b610f8b31daf630e4ae328",
+    "digest": "f685b8603f4576239796ff08173d3b246c8306d857021d2767fd093d5c810ff3",
     "id": "SK-05",
     "path": ".agents/skills/implement/contract.json",
     "title": "implement contract"
@@ -3302,10 +3865,17 @@
       "FR-31",
       "FR-44",
       "FR-45",
+      "FR-65",
+      "FR-66",
+      "FR-67",
+      "FR-68",
+      "FR-69",
+      "FR-70",
+      "FR-71",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "f6fdba5ba43555901c91a4ae9d98c805f3b43029b5268dfb0e89c2a7bfec2f47",
+    "digest": "53eb55e9338960594a801cf222dd93d3fbadba738b11b3f66208417d3690dc6e",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"

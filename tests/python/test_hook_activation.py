@@ -53,15 +53,19 @@ class Activation(unittest.TestCase):
         self.cli("init")
         self.cli("build")
         self.git("add", ".")
-        self.assertIn("missing project policy", self.git("commit", "-qm", "no policy", ok=False))
+        # Ordinary unenrolled consumers and their first commit are preserved.
+        self.git("commit", "-qm", "ordinary initial")
+        # Explicit enrollment on the next change requires fresh evidence.
         install(self.root)
         self.git("add", ".")
+        self.assertIn("missing evidence", self.git("commit", "-qm", "enrolled without evidence", ok=False))
         self.cli("mutation", "run")
         self.git("add", "metadata/provenance/mutation.json")
-        self.git("commit", "-qm", "initial")
+        self.git("commit", "-qm", "enrolled initial")
         rule = self.root / "specmake-data/specifications/rule.md"
         rule.write_text("## FR-01 New\n")
         self.git("add", ".")
+        self.assertIn("mutation:", self.git("commit", "-qm", "rule without evidence", ok=False))
         self.cli("mutation", "run")
         self.git("add", "metadata/provenance/mutation.json")
         tree = self.git("write-tree")

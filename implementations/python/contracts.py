@@ -21,6 +21,7 @@ Fragment = tuple[str, str, str, int, int, int, str, str, str, str, str]
 ReviewToken = NewType("ReviewToken", str)
 RepairToken = NewType("RepairToken", str)
 Review = Literal["missing", "stale", "current"]
+EffectiveReview = Review | Literal["retained", "—"]
 Receipt = Literal["missing", "stale", "unknown", "passed", "failed"]
 Verdict = Literal["unknown", "passed", "failed"]
 

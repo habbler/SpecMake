@@ -1,0 +1,19 @@
+{
+  "title": "Require measurable mutation testing with project-supplied mutators and traceable evidence",
+  "kind": "development",
+  "question": "Can projects independently measure and require mutation evidence for applicable code and non-code changes, including changed-subject adequacy and reviewed fault history?",
+  "cases": {
+    "mutation-protocol": "Demonstrate independent control, adequacy, outcomes and staged freshness.",
+    "mutation-subject-adequacy": "Derive required fault families from changed semantic subjects and keep missing obligations visible at a perfect historical score.",
+    "mutation-evolution": "Preserve fault meaning across policy revisions with reviewed migrations, relocations and retirements.",
+    "mutation-rollout": "Enforce enrolled framework and consumer projects while preserving ordinary unenrolled consumers and first commits."
+  },
+  "links": {
+    "requirement": ["FR-57"],
+    "contract": ["FM-47"],
+    "acceptance": ["AC-58"]
+  },
+  "targets": ["python"],
+  "blocked_by": [],
+  "escalate": true
+}

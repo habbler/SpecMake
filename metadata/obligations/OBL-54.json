@@ -1,0 +1,40 @@
+{
+  "title": "Guide agents with independent behavioural evidence and actionable acceptance gaps",
+  "kind": "development",
+  "question": "How should SpecMake represent opt-in behavioural claims beyond unit-test passes, verify end-to-end execution and completion provenance without trusting candidate assertions, project read-only dependency-ordered next actions, and expose contract-review renewal diffs and advisory similarity groups while preserving unconfigured projects and public redaction boundaries?",
+  "links": {
+    "requirement": [
+      "FR-65",
+      "FR-66",
+      "FR-67",
+      "FR-68"
+    ],
+    "contract": [
+      "FM-55",
+      "FM-56",
+      "FM-57",
+      "FM-58"
+    ],
+    "acceptance": [
+      "AC-66",
+      "AC-67",
+      "AC-68",
+      "AC-69"
+    ],
+    "decision": [
+      "ADR-51",
+      "ADR-52"
+    ]
+  },
+  "cases": {
+    "claim-provenance-gate": "Keep green unit classifier checks visible while holding opt-in behavioural claims pending until authenticated observations match current source, test, case, evaluator and configuration digests in AC-66.",
+    "replay-completion-redaction": "Verify isolated mutation replay, strict selection/start/completion and subtest accounting, inter-phase confirmation pending states, artifact perturbations and allowlisted value-level public redaction in AC-67.",
+    "readonly-next-guidance": "Project dependency-ordered read-only text and JSON next actions from one pure evaluation without candidate imports, live discovery or workspace writes in AC-68.",
+    "advisory-renewal-inspection": "Compare review renewals against pinned prior snapshots and group substituted templates and shared suffixes advisably alongside shared-preservation witnesses in AC-69."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

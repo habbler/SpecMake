@@ -22,11 +22,63 @@ TESTS["M2"] = "test_mutation.Mutation.test_receipt_adequacy"
 TESTS["M3"] = "test_change_gate.ChangeGate.test_mutation_snapshot_precedes_index"
 
 
+def _case_fields(key, case):
+    return {
+        "id": key,
+        "path": case["path"],
+        "old": case["old"],
+        "new": case["new"],
+        "subject": case["subject"],
+        "family": case["family"],
+        "operator": case["operator"],
+    }
+
+
+def boundary_mutants(obligation):
+    """Generate inclusive-boundary substitutions from actual source bytes."""
+    path = obligation.get("path")
+    subject = obligation.get("subject")
+    family = obligation.get("family")
+    if not all(isinstance(value, str) and value for value in (path, subject, family)):
+        raise ValueError("generative obligation needs path, subject and family")
+    source = (TREE / path).read_text(encoding="utf8")
+    mutants = []
+    for number, line in enumerate(source.splitlines(), 1):
+        for operator, replacement in ((">=", ">"), ("<=", "<")):
+            if operator in line:
+                old = operator
+                new = replacement
+                mutants.append({
+                    "id": f"generated:{family}:{subject}:{number}:{operator}",
+                    "path": path,
+                    "old": old,
+                    "new": new,
+                    "subject": subject,
+                    "family": family,
+                    "operator": "inclusive-boundary",
+                })
+                break
+    return mutants
+
+
 def emit(request):
-    return {"version": 1, "mutants": [
-        {"id": key, **{field: case[field] for field in ("path", "old", "new")}}
-        for key, case in request["cases"].items()
-    ]}
+    cases = request.get("cases", {})
+    if not isinstance(cases, dict):
+        raise ValueError("cases must be an object")
+    mutants = [_case_fields(key, case) for key, case in cases.items()]
+    represented = {(item["family"], item["subject"]) for item in mutants}
+    for obligation in request.get("obligations", []):
+        if not isinstance(obligation, dict):
+            continue
+        pair = (obligation.get("family"), obligation.get("subject"))
+        if pair in represented:
+            continue
+        if obligation.get("generator") == "inclusive-boundary":
+            generated = boundary_mutants(obligation)
+            mutants.extend(generated)
+            if generated:
+                represented.add(pair)
+    return {"version": 2, "mutants": mutants}
 
 
 def focused(key):
@@ -161,7 +213,7 @@ def main():
     parser.add_argument("operation", choices=("emit", "check"))
     args = parser.parse_args()
     request = json.load(sys.stdin)
-    if request.get("version") != 1:
+    if request.get("version") not in (1, 2):
         raise ValueError("unsupported mutation request")
     if args.operation == "emit":
         result = emit(request)

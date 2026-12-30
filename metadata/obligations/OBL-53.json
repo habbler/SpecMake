@@ -1,0 +1,50 @@
+{
+  "title": "Deliver per-test runtime coverage and integrate it with traceability and mutation testing",
+  "kind": "development",
+  "question": "Can SpecMake measure per-test statement, function and branch exercise, reconcile it with declared links and use it to plan and evaluate mutation testing for SpecMake and consumer projects?",
+  "links": {
+    "requirement": [
+      "FR-58",
+      "FR-59",
+      "FR-60",
+      "FR-61",
+      "FR-62",
+      "FR-63",
+      "FR-64"
+    ],
+    "contract": [
+      "FM-48",
+      "FM-49",
+      "FM-50",
+      "FM-51",
+      "FM-52",
+      "FM-53",
+      "FM-54"
+    ],
+    "acceptance": [
+      "AC-59",
+      "AC-60",
+      "AC-61",
+      "AC-62",
+      "AC-63",
+      "AC-64",
+      "AC-65"
+    ],
+    "decision": [
+      "ADR-48",
+      "ADR-49",
+      "ADR-50"
+    ]
+  },
+  "cases": {
+    "portable-contract": "Validate a complete receipt offline, reject malformed or unknown subjects, preserve exclusions and disclose stale source mappings.",
+    "age-boundary": "Demonstrate missing false branch, surviving inclusive-boundary mutant, boundary-test kill, assertion-removal regression and stale widening.",
+    "consumer-and-self": "Collect focused evidence on a consumer fixture and SpecMake itself without importing the collector during ordinary reports.",
+    "incremental-and-mutation": "Separate lost coverage from pre-existing gaps, preserve moved code conservatively and keep uncovered runnable mutants in survivor accounting."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

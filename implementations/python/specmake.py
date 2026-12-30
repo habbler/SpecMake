@@ -139,10 +139,13 @@ def index(
     root = root.resolve()
     cfg, area = project.config(root)
     revisions.require_merged(root)
-    cache = project.local(area, ".build")
-    project.local(cache, "index.sqlite")
-    cache.mkdir(exist_ok=True)
-    db = sqlite3.connect(cache / "index.sqlite")
+    if project.inspection.get():
+        db = sqlite3.connect(":memory:")
+    else:
+        cache = project.local(area, ".build")
+        project.local(cache, "index.sqlite")
+        cache.mkdir(exist_ok=True)
+        db = sqlite3.connect(cache / "index.sqlite")
     try:
         with db:
             db.execute("BEGIN")
@@ -379,11 +382,33 @@ def main() -> int:
     anchor.add_argument("path")
     anchor.add_argument("start", type=int)
     anchor.add_argument("end", type=int)
+    next_cmd = commands.add_parser("next", help="inspect behavioural evidence gaps, next actions or review renewals")
+    next_cmd.add_argument("requirement", nargs="?", help="requirement ID (e.g. FR-65)")
+    next_cmd.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    next_cmd.add_argument("--public", action="store_true", help="emit allowlisted and redacted public projection")
+    next_cmd.add_argument("--html", action="store_true", help="emit HTML when combined with --public")
+    next_cmd.add_argument("--target", help="target dimension filter")
+    next_cmd.add_argument("--ledger", type=Path, help="trusted producer ledger path")
+    next_cmd.add_argument("--renewals", action="store_true", help="compare contract-review renewals and advisory groups")
+    next_cmd.add_argument("--baseline", help="pinned Git revision for prior review snapshot")
     commands.add_parser("plan").add_argument("--diff", action="store_true")
     review = commands.add_parser("review", help="inspect or accept a requirement's contract and checks")
     review.add_argument("requirement")
     review.add_argument("--accept", type=t.ReviewToken, metavar="DIGEST")
     review.add_argument("--reason")
+    shared_review = commands.add_parser("shared-review", help="preview or explicitly review shared preservation")
+    shared_review.add_argument("--group")
+    shared_review.add_argument("--baseline", action="append", default=[],
+                               help="Git revision containing an accepted declaration payload (repeatable)")
+    shared_review.add_argument("--summary", action="store_true")
+    shared_review.add_argument("--requirement")
+    shared_review.add_argument("--accept")
+    shared_review.add_argument("--authority")
+    shared_review.add_argument("--reason")
+    shared_review.add_argument("--evidence")
+    shared_review.add_argument("--revoke")
+    shared_review.add_argument("--compact", action="store_true",
+                               help="prune unreferenced binding payloads and compact superseded inline payloads")
     commands.add_parser("revalidate", help="plan property checks and review decisions without executing validators")
     verify = commands.add_parser("verify")
     selection = verify.add_mutually_exclusive_group()
@@ -392,6 +417,52 @@ def main() -> int:
     commands.add_parser("agents").add_argument("operation", choices=["init", "sync", "check", "coverage"])
     for name in ("index", "discover", "build", "check", "status", "progress", "roadmap", "coverage"):
         commands.add_parser(name)
+    execution = commands.add_parser("execution", help="collect, validate and reconcile runtime execution evidence")
+    execution_ops = execution.add_subparsers(dest="operation", required=True)
+    collect = execution_ops.add_parser("collect", help="run a trusted test suite with a language adapter")
+    collect.add_argument("--test", action="append", help="test ID or module/class prefix to run (repeatable)")
+    collect.add_argument("--source", action="append", help="source glob to measure (repeatable)")
+    collect.add_argument("--pattern", help="unittest discovery pattern")
+    collect.add_argument("--tests-dir", help="project-relative test directory")
+    collect.add_argument("--output", help="write the receipt to a project-relative path")
+    collect.add_argument("--backend", choices=("auto", "coverage", "trace"), default="auto")
+    validate_cmd = execution_ops.add_parser("validate")
+    validate_cmd.add_argument("receipt")
+    attribute = execution_ops.add_parser("attribute")
+    attribute.add_argument("receipt")
+    attribute.add_argument("query", nargs="?")
+    attribute.add_argument("--reverse", action="store_true")
+    attribute.add_argument("--kind", choices=("functions", "statements", "branches"))
+    attribute.add_argument("--branch", help="show per-test outcomes for one branch")
+    reconcile_cmd = execution_ops.add_parser("reconcile")
+    reconcile_cmd.add_argument("receipt")
+    compare = execution_ops.add_parser("compare")
+    compare.add_argument("baseline")
+    compare.add_argument("candidate")
+    compare.add_argument("--policy")
+    compare.add_argument("--baseline-root", help="snapshot root for the pinned baseline receipt")
+    compare.add_argument("--candidate-root", help="snapshot root for the candidate receipt")
+    compare.add_argument("--changed-path", action="append")
+    report_cmd = execution_ops.add_parser("report")
+    report_cmd.add_argument("receipt")
+    report_cmd.add_argument("--baseline")
+    report_cmd.add_argument("--baseline-root")
+    report_cmd.add_argument("--candidate-root")
+    report_cmd.add_argument("--graph", action="store_true", default=True)
+    report_cmd.add_argument("--policy")
+    report_cmd.add_argument("--changed-path", action="append")
+    report_cmd.add_argument("--mutation-policy")
+    report_cmd.add_argument("--changed-subject", action="append")
+    report_cmd.add_argument("--mutants")
+    report_cmd.add_argument("--mutation-observations")
+    report_cmd.add_argument("--full-replay", action="store_true")
+    report_cmd.add_argument("--public", action="store_true", help="redact private diagnostics and code excerpts")
+    report_cmd.add_argument("--html", action="store_true", help="render the public HTML view")
+    report_cmd.add_argument("--text", action="store_true")
+    mutation_plan = execution_ops.add_parser("mutation-plan")
+    mutation_plan.add_argument("receipt")
+    mutation_plan.add_argument("policy")
+    mutation_plan.add_argument("--changed-subject", action="append")
     for name in ("impact", "explain"):
         commands.add_parser(name).add_argument("artifact")
     resolution = commands.add_parser("resolution")
@@ -460,6 +531,12 @@ def main() -> int:
             else:
                 import focused
             return focused.run(root, index, args)
+        if args.command == "execution":
+            if __package__:
+                from . import execution_coverage
+            else:
+                import execution_coverage
+            return execution_coverage.run(root, index, args)
         if args.command == "relevance-review":
             if __package__:
                 from . import relevance_review
@@ -519,6 +596,14 @@ def main() -> int:
             return 0
         if args.command == "agents":
             return agents.run(root, args.operation)
+        if args.command == "next":
+            if __package__:
+                from . import evidence_guidance
+            else:
+                import evidence_guidance
+            return evidence_guidance.run_cli(root, index, args)
+        if args.command == "shared-review":
+            return development.shared_review(root, index, vars(args))
         if args.command == "review":
             return development.review(root, index, args.requirement, args.accept, args.reason)
         if args.command == "revalidate":

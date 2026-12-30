@@ -6,10 +6,13 @@ if __package__:
     from . import contracts as t
 else:
     import contracts as t
+from contextvars import ContextVar
 import json
 import re
 import sys
 from pathlib import Path
+
+inspection = ContextVar("inspection", default=False)
 
 if sys.version_info >= (3, 11):
     import tomllib

@@ -283,9 +283,12 @@ def snapshot(
     base_spec, profile_meta = vocabulary.resolve_profile(root, historical=historical)
     schema = vocabulary.registry(data.get("vocabulary"), base_spec=base_spec)
     extension_path = project.local(area, "metadata/semantic.json").relative_to(root).as_posix()
-    path = project.local(area, ".build/semantic.sqlite")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(path)
+    if project.inspection.get():
+        db = sqlite3.connect(":memory:")
+    else:
+        path = project.local(area, ".build/semantic.sqlite")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        db = sqlite3.connect(path)
     try:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS meta (id TEXT PRIMARY KEY,value TEXT)")

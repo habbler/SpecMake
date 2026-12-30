@@ -1,109 +1,1033 @@
 {
-  "evidence_inputs": ["metadata/competency.json", "metadata/relevance-evidence.json", "metadata/relevance-decisions.json", "metadata/relevance.json", "metadata/context-compilation.json", "documentation/system-views.md", "examples/relevance/**/*.json", "examples/relevance/**/*.py", "examples/relevance/**/*.md", "examples/relevance/*.toml", ".githooks/pre-commit", "metadata/module-requirements.json", "implementations/python/**/*.py", "implementations/python/workflows.json", ".agents/skills/*/SKILL.md", ".agents/skills/*/contract.json", "implementations/python/*.html", "tests/python/*.py", "tests/__init__.py", "tests/models/*.py", "tests/properties/*.py", "tests/counterexamples/*.json", "tools/property_checks.py", "tools/mutation_baseline.py", "tools/mutation_catalogue.py", "metadata/mutation-policy.json", ".github/workflows/mutation.yml", ".github/workflows/traceability.yml", "tools/record_checks.py", "tools/core_contract.py", "tools/core_adapter.py", "tools/selfhost.py", "metadata/core.json", "targets/coverage.json", "metadata/implementations.json", "ontology/semantic-index.json", "metadata/semantic.json", "specmake.toml", "pyproject.toml", "examples/posting/project/*.toml", "examples/posting/project/*.md", "examples/posting/project/**/*.py", "examples/posting/project/**/*.json", "examples/posting/candidate/src/*.py", "examples/posting/candidate/config/*.json", "examples/differential/*.py", "examples/differential/specmake.toml", "examples/differential/rules.md", "examples/differential/*.json", "examples/differential/metadata/*.json", "examples/differential/metadata/dependencies/*.json", "examples/revalidation/*.py", "examples/revalidation/specmake.toml", "examples/revalidation/rules.md", "examples/revalidation/metadata/*.json", "examples/revalidation/metadata/dependencies/*.json"],
+  "evidence_inputs": [
+    "metadata/competency.json",
+    "metadata/relevance-evidence.json",
+    "metadata/relevance-decisions.json",
+    "metadata/relevance.json",
+    "metadata/context-compilation.json",
+    "documentation/system-views.md",
+    "examples/relevance/**/*.json",
+    "examples/relevance/**/*.py",
+    "examples/relevance/**/*.md",
+    "examples/relevance/*.toml",
+    ".githooks/pre-commit",
+    "metadata/module-requirements.json",
+    "implementations/python/**/*.py",
+    "implementations/python/workflows.json",
+    ".agents/skills/*/SKILL.md",
+    ".agents/skills/*/contract.json",
+    "implementations/python/*.html",
+    "tests/python/*.py",
+    "tests/__init__.py",
+    "tests/models/*.py",
+    "tests/properties/*.py",
+    "tests/counterexamples/*.json",
+    "tools/property_checks.py",
+    "tools/mutation_baseline.py",
+    "tools/record_checks.py",
+    "tools/core_contract.py",
+    "tools/core_adapter.py",
+    "tools/selfhost.py",
+    "metadata/core.json",
+    "targets/coverage.json",
+    "metadata/implementations.json",
+    "ontology/semantic-index.json",
+    "metadata/semantic.json",
+    "specmake.toml",
+    "pyproject.toml",
+    "examples/posting/project/*.toml",
+    "examples/posting/project/*.md",
+    "examples/posting/project/**/*.py",
+    "examples/posting/project/**/*.json",
+    "examples/posting/candidate/src/*.py",
+    "examples/posting/candidate/config/*.json",
+    "examples/differential/*.py",
+    "examples/differential/specmake.toml",
+    "examples/differential/rules.md",
+    "examples/differential/*.json",
+    "examples/differential/metadata/*.json",
+    "examples/differential/metadata/dependencies/*.json",
+    "examples/revalidation/*.py",
+    "examples/revalidation/specmake.toml",
+    "examples/revalidation/rules.md",
+    "examples/revalidation/metadata/*.json",
+    "examples/revalidation/metadata/dependencies/*.json",
+    "tools/mutation_catalogue.py",
+    "metadata/mutation-policy.json",
+    ".github/workflows/mutation.yml",
+    ".github/workflows/traceability.yml"
+  ],
   "test_links": "semantic",
   "requirements": {
-    "FR-57": ["in progress", "Project-owned mutation protocol and obligatory staged admission for applicable changes. Framework-wide full campaigns and CI; further operator families and receipt trend analysis remain open.", ["AC-58"]],
-    "FR-48": ["proposed","Preserve identities and expose partial, ambiguous and lossy representations.",["AC-49"]],
-    "FR-49": ["proposed","Derive indexed results and effects from explicit, consistent premises.",["AC-50"]],
-    "FR-50": ["proposed","Represent scoped programs, effects, failure paths and incomplete terms.",["AC-51"]],
-    "FR-51": ["proposed","Reconstruct judgments without trusting or executing a candidate.",["AC-52"]],
-    "FR-52": ["proposed","Distinguish proof, bounded checks, runtime guards and unmet obligations.",["AC-53"]],
-    "FR-53": ["proposed","Find admissible compositions and explain search limits and alternatives.",["AC-54"]],
-    "FR-54": ["proposed","Replay independent witnesses and bound isolated repair attempts.",["AC-55"]],
-    "FR-55": ["proposed","Preserve observable results, failures and effects in a declared target subset.",["AC-56"]],
-    "FR-56": ["proposed","Revalidate affected work, protect valid source and converge to an empty patch.",["AC-57"]],
-    "FR-45": ["verified","Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.",["AC-46"]],
-    "FR-46": ["verified","Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.",["AC-47"]],
-    "FR-47": ["verified","Report missing guidance for every delivered framework feature and block incomplete staged changes.",["AC-48"]],
-    "FR-38": ["verified","Project definitions as stable typed facts without duplicate authority.",["AC-39"]],
-    "FR-39": ["verified","Unify architecture and generalized relevance with legacy parity.",["AC-40"]],
-    "FR-40": ["verified","Discover typed capabilities and plan without granting effects.",["AC-41"]],
-    "FR-41": ["verified","Evaluate finite scoped rules with witnesses and explicit unknowns.",["AC-42"]],
-    "FR-42": ["verified","Propose and revise knowledge using independent evidence.",["AC-43"]],
-    "FR-43": ["verified","Compose versioned ontologies with explicit scoped mappings.",["AC-44"]],
-    "FR-44": ["verified","Compare scoped competency answers and protect independent admission.",["AC-45"]],
-    "FR-35": ["verified", "Compare ownership, dependencies, processes, interfaces, text and history.", ["AC-36"]],
-    "FR-36": ["verified", "Invalidate decisions when evidence changes.", ["AC-37"]],
-    "FR-37": ["verified", "Compare staged and CI decisions against the same base.", ["AC-38"]],
-    "FR-32": ["verified", "Classify SpecMake and publish its component and process views.", ["AC-33"]],
-    "FR-33": ["verified", "Maintain and consume relevancy in agent workflows.", ["AC-34"]],
-    "FR-34": ["verified", "Enforce complete or incremental relevancy coverage in Git and CI.", ["AC-35"]],
-    "FR-30": ["verified", "Compile declared scopes, trace evidence and draw component and process views.", ["AC-31"]],
-    "FR-31": ["verified", "Preview and run linked Python tests without certifying a full suite.", ["AC-32"]],
-    "FR-29": ["implemented", "Install and check Git hooks at project roots. External manager delegation needs local review.", ["AC-30"]],
-    "FR-28": ["implemented", "Check staged Python changes against framework requirements, formal clauses, abstract cases and test evidence.", ["AC-29"]],
-    "FR-27": ["in progress", "Strict engine typing, typed read and verdict interfaces and 19 fault checks. Independent bounded histories, graph checks and three minimized fault replays. Effect isolation remains open.", ["AC-28"]],
-    "FR-15": ["verified", "Validate schema 1, additive kinds, signatures and invalid candidates before graph publication.", ["AC-13"]],
-    "FR-16": ["verified", "Preserve legacy pairs, distinct typed edges, provenance and standing with explicit gaps.", ["AC-14"]],
-    "FR-17": ["verified", "Resolve UTF-8 region sets by quotation and context. Ambiguity blocks binding. Record explicit split lineage.", ["AC-15"]],
-    "FR-18": ["verified", "Scoped witnesses, Git revisions, gap reports and reviewed link changes.", ["AC-16"]],
-    "FR-21": ["verified", "Opt-in syntax analysis locates definitions, signatures, assertions, imports and proposed calls. Shadowing and ambiguous dispatch remain explicit.", ["AC-19"]],
-    "FR-19": ["verified", "Versioned selectors record active branches, collections, absence and environment values in advisory plans.", ["AC-17"]],
-    "FR-20": ["verified", "Reuse declared nodes and Python parses, relink consumers and compare evidence. Full scans remain. Partial projections preserve the last complete generation.", ["AC-18"]],
-    "FR-23": ["verified", "Opt-in property validators retain equal observations, refresh reads and block circular support. Review remains independent.", ["AC-21"]],
-    "FR-24": ["verified", "Stage an allowlisted multi-file repair with independent checks, protected regions, counterexamples and an empty second plan.", ["AC-22"]],
-    "FR-26": ["verified", "Audit direct implementation and test links, show verification evidence, compare three core decisions and repair a stale approval in isolation.", ["AC-26", "AC-27"]],
-    "FR-25": ["verified", "Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review.", ["AC-24"]],
-    "FR-22": ["in progress", "The offline trace filters public content and links approved IDs. Keyboard parity, target and revision filters and export review remain deferred under M8. FR-25 covers agent queries.", ["AC-20"]],
-    "FR-12": ["verified", "Passing evidence and a separate versioned review gate verified and released claims.", ["AC-10"]],
-    "FR-13": ["verified", "Protected report writes with mixed sections and best-effort rollback.", ["AC-11"]],
-    "FR-14": ["verified", "Portable agent procedures with configurable language and local guidance.", ["AC-12"]],
-    "FR-01": ["in progress", "Stable IDs cover headings, files and ordered external regions. General detection of scope and visibility changes after moves remains open.", ["AC-01"]],
-    "FR-02": ["in progress", "Exact quotations and context relocate anonymous regions across declared paths. Missing, ambiguous and conflicting matches are distinct. Unchanged anchors still require a search.", ["AC-01"]],
-    "FR-03": ["in progress", "Named reads track branches, absence and collections. Opt-in property checks reuse equal results. General scheduling still relies on declared file and subject boundaries.", ["AC-02"]],
-    "FR-04": ["verified", "Trusted proposals require a failing covering check for replacements, a passing candidate and fresh write preconditions.", ["AC-03"]],
-    "FR-05": ["verified", "Resolve versioned dimensions and explicit owners. Guard sharing and competing writers. Release ownership while retaining orphans for review.", ["AC-04"]],
-    "FR-06": ["verified", "Executable contracts generate finite cases. Check each required target against allowed outcomes, report historical differences and replay individual discrepancies. Proof and approval remain separate.", ["AC-04", "AC-08", "AC-25"]],
-    "FR-07": ["verified", "Reconstruct obligations and validator state after a branch switch, duplicate binding, merge resolution or shallow clone.", ["AC-01", "AC-08"]],
-    "FR-08": ["in progress", "Graph changes record decisions and orphaned links. Repair previews show scoped diffs and owners. A common review history for arbitrary source edits and weakened assumptions remains open.", ["AC-05", "AC-06"]],
-    "FR-09": ["verified", "Initialization, discovery and in-place adoption work across independent roots.", ["AC-07"]],
-    "FR-10": ["verified", "Offline groups, tracker previews, reconciliation and guarded publication work. Live CLI authentication is outside the automated suite.", ["AC-08"]],
-    "FR-11": ["verified", "The CLI, Markdown and handbook use one development model.", ["AC-09"]]
+    "FR-48": [
+      "proposed",
+      "Preserve identities and expose partial, ambiguous and lossy representations.",
+      [
+        "AC-49"
+      ]
+    ],
+    "FR-49": [
+      "proposed",
+      "Derive indexed results and effects from explicit, consistent premises.",
+      [
+        "AC-50"
+      ]
+    ],
+    "FR-50": [
+      "proposed",
+      "Represent scoped programs, effects, failure paths and incomplete terms.",
+      [
+        "AC-51"
+      ]
+    ],
+    "FR-51": [
+      "proposed",
+      "Reconstruct judgments without trusting or executing a candidate.",
+      [
+        "AC-52"
+      ]
+    ],
+    "FR-52": [
+      "proposed",
+      "Distinguish proof, bounded checks, runtime guards and unmet obligations.",
+      [
+        "AC-53"
+      ]
+    ],
+    "FR-53": [
+      "proposed",
+      "Find admissible compositions and explain search limits and alternatives.",
+      [
+        "AC-54"
+      ]
+    ],
+    "FR-54": [
+      "proposed",
+      "Replay independent witnesses and bound isolated repair attempts.",
+      [
+        "AC-55"
+      ]
+    ],
+    "FR-55": [
+      "proposed",
+      "Preserve observable results, failures and effects in a declared target subset.",
+      [
+        "AC-56"
+      ]
+    ],
+    "FR-56": [
+      "proposed",
+      "Revalidate affected work, protect valid source and converge to an empty patch.",
+      [
+        "AC-57"
+      ]
+    ],
+    "FR-45": [
+      "verified",
+      "Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.",
+      [
+        "AC-46"
+      ]
+    ],
+    "FR-46": [
+      "verified",
+      "Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.",
+      [
+        "AC-47"
+      ]
+    ],
+    "FR-47": [
+      "verified",
+      "Report missing guidance for every delivered framework feature and block incomplete staged changes.",
+      [
+        "AC-48"
+      ]
+    ],
+    "FR-38": [
+      "verified",
+      "Project definitions as stable typed facts without duplicate authority.",
+      [
+        "AC-39"
+      ]
+    ],
+    "FR-39": [
+      "verified",
+      "Unify architecture and generalized relevance with legacy parity.",
+      [
+        "AC-40"
+      ]
+    ],
+    "FR-40": [
+      "verified",
+      "Discover typed capabilities and plan without granting effects.",
+      [
+        "AC-41"
+      ]
+    ],
+    "FR-41": [
+      "verified",
+      "Evaluate finite scoped rules with witnesses and explicit unknowns.",
+      [
+        "AC-42"
+      ]
+    ],
+    "FR-42": [
+      "verified",
+      "Propose and revise knowledge using independent evidence.",
+      [
+        "AC-43"
+      ]
+    ],
+    "FR-43": [
+      "verified",
+      "Compose versioned ontologies with explicit scoped mappings.",
+      [
+        "AC-44"
+      ]
+    ],
+    "FR-44": [
+      "verified",
+      "Compare scoped competency answers and protect independent admission.",
+      [
+        "AC-45"
+      ]
+    ],
+    "FR-35": [
+      "verified",
+      "Compare ownership, dependencies, processes, interfaces, text and history.",
+      [
+        "AC-36"
+      ]
+    ],
+    "FR-36": [
+      "verified",
+      "Invalidate decisions when evidence changes.",
+      [
+        "AC-37"
+      ]
+    ],
+    "FR-37": [
+      "verified",
+      "Compare staged and CI decisions against the same base.",
+      [
+        "AC-38"
+      ]
+    ],
+    "FR-32": [
+      "verified",
+      "Classify SpecMake and publish its component and process views.",
+      [
+        "AC-33"
+      ]
+    ],
+    "FR-33": [
+      "verified",
+      "Maintain and consume relevancy in agent workflows.",
+      [
+        "AC-34"
+      ]
+    ],
+    "FR-34": [
+      "verified",
+      "Enforce complete or incremental relevancy coverage in Git and CI.",
+      [
+        "AC-35"
+      ]
+    ],
+    "FR-30": [
+      "verified",
+      "Compile declared scopes, trace evidence and draw component and process views.",
+      [
+        "AC-31"
+      ]
+    ],
+    "FR-31": [
+      "verified",
+      "Preview and run linked Python tests without certifying a full suite.",
+      [
+        "AC-32"
+      ]
+    ],
+    "FR-29": [
+      "implemented",
+      "Install and check Git hooks at project roots. External manager delegation needs local review.",
+      [
+        "AC-30"
+      ]
+    ],
+    "FR-28": [
+      "implemented",
+      "Check staged Python changes against framework requirements, formal clauses, abstract cases and test evidence.",
+      [
+        "AC-29"
+      ]
+    ],
+    "FR-27": [
+      "in progress",
+      "Strict engine typing, typed read and verdict interfaces and 19 fault checks. Independent bounded histories, graph checks and three minimized fault replays. Effect isolation remains open.",
+      [
+        "AC-28"
+      ]
+    ],
+    "FR-15": [
+      "verified",
+      "Validate schema 1, additive kinds, signatures and invalid candidates before graph publication.",
+      [
+        "AC-13"
+      ]
+    ],
+    "FR-16": [
+      "verified",
+      "Preserve legacy pairs, distinct typed edges, provenance and standing with explicit gaps.",
+      [
+        "AC-14"
+      ]
+    ],
+    "FR-17": [
+      "verified",
+      "Resolve UTF-8 region sets by quotation and context. Ambiguity blocks binding. Record explicit split lineage.",
+      [
+        "AC-15"
+      ]
+    ],
+    "FR-18": [
+      "verified",
+      "Scoped witnesses, Git revisions, gap reports and reviewed link changes.",
+      [
+        "AC-16"
+      ]
+    ],
+    "FR-21": [
+      "verified",
+      "Opt-in syntax analysis locates definitions, signatures, assertions, imports and proposed calls. Shadowing and ambiguous dispatch remain explicit.",
+      [
+        "AC-19"
+      ]
+    ],
+    "FR-19": [
+      "verified",
+      "Versioned selectors record active branches, collections, absence and environment values in advisory plans.",
+      [
+        "AC-17"
+      ]
+    ],
+    "FR-20": [
+      "verified",
+      "Reuse declared nodes and Python parses, relink consumers and compare evidence. Full scans remain. Partial projections preserve the last complete generation.",
+      [
+        "AC-18"
+      ]
+    ],
+    "FR-23": [
+      "verified",
+      "Opt-in property validators retain equal observations, refresh reads and block circular support. Review remains independent.",
+      [
+        "AC-21"
+      ]
+    ],
+    "FR-24": [
+      "verified",
+      "Stage an allowlisted multi-file repair with independent checks, protected regions, counterexamples and an empty second plan.",
+      [
+        "AC-22"
+      ]
+    ],
+    "FR-26": [
+      "verified",
+      "Audit direct implementation and test links, show verification evidence, compare three core decisions and repair a stale approval in isolation.",
+      [
+        "AC-26",
+        "AC-27"
+      ]
+    ],
+    "FR-25": [
+      "verified",
+      "Read-only exploration workflow with scoped CLI evidence. Agent reasoning still requires review.",
+      [
+        "AC-24"
+      ]
+    ],
+    "FR-22": [
+      "in progress",
+      "The offline trace filters public content and links approved IDs. Keyboard parity, target and revision filters and export review remain deferred under M8. FR-25 covers agent queries.",
+      [
+        "AC-20"
+      ]
+    ],
+    "FR-12": [
+      "verified",
+      "Passing evidence and a separate versioned review gate verified and released claims.",
+      [
+        "AC-10"
+      ]
+    ],
+    "FR-13": [
+      "verified",
+      "Protected report writes with mixed sections and best-effort rollback.",
+      [
+        "AC-11"
+      ]
+    ],
+    "FR-14": [
+      "verified",
+      "Portable agent procedures with configurable language and local guidance.",
+      [
+        "AC-12"
+      ]
+    ],
+    "FR-01": [
+      "in progress",
+      "Stable IDs cover headings, files and ordered external regions. General detection of scope and visibility changes after moves remains open.",
+      [
+        "AC-01"
+      ]
+    ],
+    "FR-02": [
+      "in progress",
+      "Exact quotations and context relocate anonymous regions across declared paths. Missing, ambiguous and conflicting matches are distinct. Unchanged anchors still require a search.",
+      [
+        "AC-01"
+      ]
+    ],
+    "FR-03": [
+      "in progress",
+      "Named reads track branches, absence and collections. Opt-in property checks reuse equal results. General scheduling still relies on declared file and subject boundaries.",
+      [
+        "AC-02"
+      ]
+    ],
+    "FR-04": [
+      "verified",
+      "Trusted proposals require a failing covering check for replacements, a passing candidate and fresh write preconditions.",
+      [
+        "AC-03"
+      ]
+    ],
+    "FR-05": [
+      "verified",
+      "Resolve versioned dimensions and explicit owners. Guard sharing and competing writers. Release ownership while retaining orphans for review.",
+      [
+        "AC-04"
+      ]
+    ],
+    "FR-06": [
+      "verified",
+      "Executable contracts generate finite cases. Check each required target against allowed outcomes, report historical differences and replay individual discrepancies. Proof and approval remain separate.",
+      [
+        "AC-04",
+        "AC-08",
+        "AC-25"
+      ]
+    ],
+    "FR-07": [
+      "verified",
+      "Reconstruct obligations and validator state after a branch switch, duplicate binding, merge resolution or shallow clone.",
+      [
+        "AC-01",
+        "AC-08"
+      ]
+    ],
+    "FR-08": [
+      "in progress",
+      "Graph changes record decisions and orphaned links. Repair previews show scoped diffs and owners. A common review history for arbitrary source edits and weakened assumptions remains open.",
+      [
+        "AC-05",
+        "AC-06"
+      ]
+    ],
+    "FR-09": [
+      "verified",
+      "Initialization, discovery and in-place adoption work across independent roots.",
+      [
+        "AC-07"
+      ]
+    ],
+    "FR-10": [
+      "verified",
+      "Offline groups, tracker previews, reconciliation and guarded publication work. Live CLI authentication is outside the automated suite.",
+      [
+        "AC-08"
+      ]
+    ],
+    "FR-11": [
+      "verified",
+      "The CLI, Markdown and handbook use one development model.",
+      [
+        "AC-09"
+      ]
+    ],
+    "FR-58": [
+      "in progress",
+      "Versioned portable execution evidence contract, offline validation and stale mapping detection.",
+      [
+        "AC-59"
+      ]
+    ],
+    "FR-59": [
+      "in progress",
+      "Python unittest adapter with coverage.py development support, branch semantics and unmeasured disclosure; other language adapters documented as extension points.",
+      [
+        "AC-60"
+      ]
+    ],
+    "FR-60": [
+      "in progress",
+      "Per-test functions, statements and branch outcomes with reverse queries, shared setup/teardown separation and focused-run isolation.",
+      [
+        "AC-61"
+      ]
+    ],
+    "FR-61": [
+      "in progress",
+      "Reconciliation of accepted implements and verifies links with observed execution, incidental execution and partial-run uncertainty.",
+      [
+        "AC-62"
+      ]
+    ],
+    "FR-62": [
+      "in progress",
+      "Baseline/candidate coverage comparison, conservative moved code, reviewed policy rules and shared local/CI admission predicate.",
+      [
+        "AC-63"
+      ]
+    ],
+    "FR-63": [
+      "in progress",
+      "Fault-family derivation, per-test prioritisation, wider replay confirmation and observed mutation relations for issue #32 and #34.",
+      [
+        "AC-64"
+      ]
+    ],
+    "FR-64": [
+      "in progress",
+      "Integrated CLI, machine-readable and human-readable views of declared links, observed execution and mutation obligations and detection.",
+      [
+        "AC-65"
+      ]
+    ],
+    "FR-65": [
+      "implemented",
+      "Declare opt-in behavioural claims, validate authenticated execution provenance and hold promotion pending while preserving unit-test results and unconfigured projects.",
+      [
+        "AC-66"
+      ]
+    ],
+    "FR-66": [
+      "implemented",
+      "Verify isolated mutation replay, strict selection/start/completion and subtest accounting, inter-phase pending confirmation, artifact perturbations and allowlisted value-level public redaction.",
+      [
+        "AC-67"
+      ]
+    ],
+    "FR-67": [
+      "implemented",
+      "Project read-only dependency-ordered text and JSON next actions from one pure claim evaluation with cold/warm invariance and zero execution side effects.",
+      [
+        "AC-68"
+      ]
+    ],
+    "FR-68": [
+      "implemented",
+      "Compare contract-review renewals against pinned prior snapshots and surface advisory normalized template and shared-suffix rationale groups alongside preservation witnesses.",
+      [
+        "AC-69"
+      ]
+    ],
+    "FR-69": [
+      "implemented",
+      "Opt-in bounded local session recorder, redaction and version 1 JSON export with pure summary projection.",
+      [
+        "AC-70"
+      ]
+    ],
+    "FR-70": [
+      "implemented",
+      "Real shared-preservation consumer visit and validator launch instrumentation, repeat and retry accounting, advisory warnings and unknown coverage.",
+      [
+        "AC-71"
+      ]
+    ],
+    "FR-71": [
+      "implemented",
+      "Frozen shared, guidance, typing and collision replays with independent oracle checks, on/off comparison, historical base coverage and negative controls.",
+      [
+        "AC-72"
+      ]
+    ],
+    "FR-57": [
+      "in progress",
+      "Project-owned mutation protocol, changed-subject adequacy, reviewed fault history, staged admission and enrolled rollout; broad compulsory consumer adoption remains open in #32.",
+      [
+        "AC-58"
+      ]
+    ]
   },
-  "deferred_milestones": ["M8 · Trace explorer", "Engine replacement"],
+  "deferred_milestones": [
+    "M8 \u00b7 Trace explorer",
+    "Engine replacement"
+  ],
   "milestones": [
-    ["R1 · Reflective registry", "Meet AC-39 with independent evidence. Project definitions as stable typed facts without duplicate authority.", ["OBL-28"], ["FR-38"]],
-    ["R2 · Model integration", "Meet AC-40 with independent evidence. Unify architecture and generalized relevance with legacy parity.", ["OBL-29"], ["FR-39"]],
-    ["R3 · Typed capabilities", "Meet AC-41 with independent evidence. Discover typed capabilities and plan without granting effects.", ["OBL-30"], ["FR-40"]],
-    ["R4 · Declarative rules", "Meet AC-42 with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns.", ["OBL-31"], ["FR-41"]],
-    ["R5 · Ontology learning", "Meet AC-43 with independent evidence. Propose and revise knowledge using independent evidence.", ["OBL-32"], ["FR-42"]],
-    ["R6 · Ontology composition", "Meet AC-44 with independent evidence. Compose versioned ontologies with explicit scoped mappings.", ["OBL-33"], ["FR-43"]],
-    ["S1 · Formal ontology-to-type mappings","Meet AC-49. Preserve identities and expose partial, ambiguous and lossy representations.",["OBL-39"],["FR-48"]],
-    ["S2 · Declarative domain-specific typing rules","Meet AC-50. Derive indexed results and effects from explicit, consistent premises.",["OBL-40"],["FR-49"]],
-    ["S3 · Typed intermediate representation","Meet AC-51. Represent scoped programs, effects, failure paths and incomplete terms.",["OBL-41"],["FR-50"]],
-    ["S4 · Independent type checker","Meet AC-52. Reconstruct judgments without trusting or executing a candidate.",["OBL-42"],["FR-51"]],
-    ["S5 · Refinement predicates and proof obligations","Meet AC-53. Distinguish proof, bounded checks, runtime guards and unmet obligations.",["OBL-43"],["FR-52"]],
-    ["S6 · Type-directed synthesis and function composition","Meet AC-54. Find admissible compositions and explain search limits and alternatives.",["OBL-44"],["FR-53"]],
-    ["S7 · Counterexample-guided implementation generation","Meet AC-55. Replay independent witnesses and bound isolated repair attempts.",["OBL-45"],["FR-54"]],
-    ["S8 · Target-language generation and semantic preservation","Meet AC-56. Preserve observable results, failures and effects in a declared target subset.",["OBL-46"],["FR-55"]],
-    ["S9 · Incremental regeneration preserving existing valid implementations","Meet AC-57. Revalidate affected work, protect valid source and converge to an empty patch.",["OBL-47"],["FR-56"]],
-    ["G1 · Use ontology in ordinary workflows", "Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.", ["OBL-36"], ["FR-45"]],
-    ["G2 · Maintain and reason over ontologies", "Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.", ["OBL-37"], ["FR-46"]],
-    ["G3 · Detect missing agent guidance", "Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes.", ["OBL-38"], ["FR-47"]],
-    ["R7 · Independent self-description", "Meet AC-45 with independent evidence. Compare scoped competency answers and protect independent admission.", ["OBL-34"], ["FR-44"]],
-    ["Bootstrap and adoption", "Rebuild reports and inspect independent projects, decisions and status.", [], ["FR-09","FR-10","FR-11"]],
-    ["0.4 · Reusable agent-assisted development", "Check affected inputs, protect authored work and install portable skills.", [], ["FR-12","FR-13","FR-14"]],
-    ["M0 · Design review", "Record a disposition for every disputed decision and accept the minimum M1 scope.", ["OBL-10"], []],
-    ["M1 · Vocabulary", "Accept the valid extension and reject all malformed variants in AC-13.", ["OBL-11"], ["FR-15"]],
-    ["M2 · Typed graph", "Preserve every old pair and pass endpoint, provenance and parallel-edge cases.", ["OBL-12"], ["FR-16"]],
-    ["M3 · External identity", "Preserve moved identities and refuse ambiguous or incomplete bindings.", ["OBL-01"], ["FR-17"]],
-    ["M4 · Graph queries", "Match scoped witnesses and distinguish partial, unknown and empty results.", ["OBL-04"], ["FR-18"]],
-    ["M5 · Property reads", "Demonstrate selective invalidation and replacement of reads with equal results.", ["OBL-02"], ["FR-19"]],
-    ["M6 · Incremental index", "Zero cold versus warm discrepancies on EX-04 including branch and merge trials.", ["OBL-03"], ["FR-20"]],
-    ["M7 · Python facts", "Pass AC-19 with no source edits or execution. Compare with a provider adapter.", ["OBL-13"], ["FR-21"]],
-    ["Agent exploration", "Answer project questions with scoped paths, evidence and explicit limits.", [], ["FR-25"]],
-    ["M8 · Trace explorer", "All visible paths agree with snapshot queries and AC-20 exposes no private data.", ["OBL-14"], ["FR-22"]],
-    ["M9 · Semantic revalidation", "Demonstrate safe cutoff, unknown handling and rejection of circular support.", ["OBL-06"], ["FR-23"]],
-    ["M10 · Controlled repair", "Preserve protected work and obtain a clean second plan after AC-22.", ["OBL-05", "OBL-07"], ["FR-24"]],
-    ["Specification-driven comparison", "Check one or more targets against independent allowed outcomes and replay disagreements.", ["OBL-07","OBL-08"], ["FR-06"]],
-    ["Hook activation", "Pass staged and hook coexistence controls.", ["OBL-19"], ["FR-29"]],
-    ["Relevance review", "Challenge scope with independent evidence and gate unresolved findings.", ["OBL-25","OBL-26","OBL-27"], ["FR-35","FR-36","FR-37"]],
-    ["Relevance adoption", "Use the framework model throughout development and check it in Git and CI.", ["OBL-22","OBL-23","OBL-24"], ["FR-32","FR-33","FR-34"]],
-    ["Relevance and focused tests", "Meet AC-31 and AC-32 on the billing example.", ["OBL-20","OBL-21"], ["FR-30","FR-31"]],
-    ["Commit traceability", "Pass the staged positive and negative controls in AC-29.", ["OBL-18"], ["FR-28"]],
-    ["Self-hosting", "Audit direct bindings, check FM-10 and demonstrate isolated repair.", ["OBL-09"], ["FR-26"]],
-    ["Practical engine correctness", "Meet AC-28 and reproduce detection of three isolated faults without new runtime dependencies.", ["OBL-17"], ["FR-27"]],
-    ["Engine replacement", "Compare an independent engine on both project histories before migration.", ["OBL-15"], []]
+    [
+      "R1 \u00b7 Reflective registry",
+      "Meet AC-39 with independent evidence. Project definitions as stable typed facts without duplicate authority.",
+      [
+        "OBL-28"
+      ],
+      [
+        "FR-38"
+      ]
+    ],
+    [
+      "R2 \u00b7 Model integration",
+      "Meet AC-40 with independent evidence. Unify architecture and generalized relevance with legacy parity.",
+      [
+        "OBL-29"
+      ],
+      [
+        "FR-39"
+      ]
+    ],
+    [
+      "R3 \u00b7 Typed capabilities",
+      "Meet AC-41 with independent evidence. Discover typed capabilities and plan without granting effects.",
+      [
+        "OBL-30"
+      ],
+      [
+        "FR-40"
+      ]
+    ],
+    [
+      "R4 \u00b7 Declarative rules",
+      "Meet AC-42 with independent evidence. Evaluate finite scoped rules with witnesses and explicit unknowns.",
+      [
+        "OBL-31"
+      ],
+      [
+        "FR-41"
+      ]
+    ],
+    [
+      "R5 \u00b7 Ontology learning",
+      "Meet AC-43 with independent evidence. Propose and revise knowledge using independent evidence.",
+      [
+        "OBL-32"
+      ],
+      [
+        "FR-42"
+      ]
+    ],
+    [
+      "R6 \u00b7 Ontology composition",
+      "Meet AC-44 with independent evidence. Compose versioned ontologies with explicit scoped mappings.",
+      [
+        "OBL-33"
+      ],
+      [
+        "FR-43"
+      ]
+    ],
+    [
+      "S1 \u00b7 Formal ontology-to-type mappings",
+      "Meet AC-49. Preserve identities and expose partial, ambiguous and lossy representations.",
+      [
+        "OBL-39"
+      ],
+      [
+        "FR-48"
+      ]
+    ],
+    [
+      "S2 \u00b7 Declarative domain-specific typing rules",
+      "Meet AC-50. Derive indexed results and effects from explicit, consistent premises.",
+      [
+        "OBL-40"
+      ],
+      [
+        "FR-49"
+      ]
+    ],
+    [
+      "S3 \u00b7 Typed intermediate representation",
+      "Meet AC-51. Represent scoped programs, effects, failure paths and incomplete terms.",
+      [
+        "OBL-41"
+      ],
+      [
+        "FR-50"
+      ]
+    ],
+    [
+      "S4 \u00b7 Independent type checker",
+      "Meet AC-52. Reconstruct judgments without trusting or executing a candidate.",
+      [
+        "OBL-42"
+      ],
+      [
+        "FR-51"
+      ]
+    ],
+    [
+      "S5 \u00b7 Refinement predicates and proof obligations",
+      "Meet AC-53. Distinguish proof, bounded checks, runtime guards and unmet obligations.",
+      [
+        "OBL-43"
+      ],
+      [
+        "FR-52"
+      ]
+    ],
+    [
+      "S6 \u00b7 Type-directed synthesis and function composition",
+      "Meet AC-54. Find admissible compositions and explain search limits and alternatives.",
+      [
+        "OBL-44"
+      ],
+      [
+        "FR-53"
+      ]
+    ],
+    [
+      "S7 \u00b7 Counterexample-guided implementation generation",
+      "Meet AC-55. Replay independent witnesses and bound isolated repair attempts.",
+      [
+        "OBL-45"
+      ],
+      [
+        "FR-54"
+      ]
+    ],
+    [
+      "S8 \u00b7 Target-language generation and semantic preservation",
+      "Meet AC-56. Preserve observable results, failures and effects in a declared target subset.",
+      [
+        "OBL-46"
+      ],
+      [
+        "FR-55"
+      ]
+    ],
+    [
+      "S9 \u00b7 Incremental regeneration preserving existing valid implementations",
+      "Meet AC-57. Revalidate affected work, protect valid source and converge to an empty patch.",
+      [
+        "OBL-47"
+      ],
+      [
+        "FR-56"
+      ]
+    ],
+    [
+      "G1 \u00b7 Use ontology in ordinary workflows",
+      "Meet AC-46. Route development tasks to relevant ontology operations in repository and installed instructions. Preserve evidence limits and authority boundaries.",
+      [
+        "OBL-36"
+      ],
+      [
+        "FR-45"
+      ]
+    ],
+    [
+      "G2 \u00b7 Maintain and reason over ontologies",
+      "Meet AC-47. Provide installable procedures for maintaining versioned definitions and reasoning with scoped facts.",
+      [
+        "OBL-37"
+      ],
+      [
+        "FR-46"
+      ]
+    ],
+    [
+      "G3 \u00b7 Detect missing agent guidance",
+      "Meet AC-48. Report missing guidance for every delivered framework feature and block incomplete staged changes.",
+      [
+        "OBL-38"
+      ],
+      [
+        "FR-47"
+      ]
+    ],
+    [
+      "R7 \u00b7 Independent self-description",
+      "Meet AC-45 with independent evidence. Compare scoped competency answers and protect independent admission.",
+      [
+        "OBL-34"
+      ],
+      [
+        "FR-44"
+      ]
+    ],
+    [
+      "Bootstrap and adoption",
+      "Rebuild reports and inspect independent projects, decisions and status.",
+      [],
+      [
+        "FR-09",
+        "FR-10",
+        "FR-11"
+      ]
+    ],
+    [
+      "0.4 \u00b7 Reusable agent-assisted development",
+      "Check affected inputs, protect authored work and install portable skills.",
+      [],
+      [
+        "FR-12",
+        "FR-13",
+        "FR-14"
+      ]
+    ],
+    [
+      "M0 \u00b7 Design review",
+      "Record a disposition for every disputed decision and accept the minimum M1 scope.",
+      [
+        "OBL-10"
+      ],
+      []
+    ],
+    [
+      "M1 \u00b7 Vocabulary",
+      "Accept the valid extension and reject all malformed variants in AC-13.",
+      [
+        "OBL-11"
+      ],
+      [
+        "FR-15"
+      ]
+    ],
+    [
+      "M2 \u00b7 Typed graph",
+      "Preserve every old pair and pass endpoint, provenance and parallel-edge cases.",
+      [
+        "OBL-12"
+      ],
+      [
+        "FR-16"
+      ]
+    ],
+    [
+      "M3 \u00b7 External identity",
+      "Preserve moved identities and refuse ambiguous or incomplete bindings.",
+      [
+        "OBL-01"
+      ],
+      [
+        "FR-17"
+      ]
+    ],
+    [
+      "M4 \u00b7 Graph queries",
+      "Match scoped witnesses and distinguish partial, unknown and empty results.",
+      [
+        "OBL-04"
+      ],
+      [
+        "FR-18"
+      ]
+    ],
+    [
+      "M5 \u00b7 Property reads",
+      "Demonstrate selective invalidation and replacement of reads with equal results.",
+      [
+        "OBL-02"
+      ],
+      [
+        "FR-19"
+      ]
+    ],
+    [
+      "M6 \u00b7 Incremental index",
+      "Zero cold versus warm discrepancies on EX-04 including branch and merge trials.",
+      [
+        "OBL-03"
+      ],
+      [
+        "FR-20"
+      ]
+    ],
+    [
+      "M7 \u00b7 Python facts",
+      "Pass AC-19 with no source edits or execution. Compare with a provider adapter.",
+      [
+        "OBL-13"
+      ],
+      [
+        "FR-21"
+      ]
+    ],
+    [
+      "Agent exploration",
+      "Answer project questions with scoped paths, evidence and explicit limits.",
+      [],
+      [
+        "FR-25"
+      ]
+    ],
+    [
+      "M8 \u00b7 Trace explorer",
+      "All visible paths agree with snapshot queries and AC-20 exposes no private data.",
+      [
+        "OBL-14"
+      ],
+      [
+        "FR-22"
+      ]
+    ],
+    [
+      "M9 \u00b7 Semantic revalidation",
+      "Demonstrate safe cutoff, unknown handling and rejection of circular support.",
+      [
+        "OBL-06"
+      ],
+      [
+        "FR-23"
+      ]
+    ],
+    [
+      "M10 \u00b7 Controlled repair",
+      "Preserve protected work and obtain a clean second plan after AC-22.",
+      [
+        "OBL-05",
+        "OBL-07"
+      ],
+      [
+        "FR-24"
+      ]
+    ],
+    [
+      "Specification-driven comparison",
+      "Check one or more targets against independent allowed outcomes and replay disagreements.",
+      [
+        "OBL-07",
+        "OBL-08"
+      ],
+      [
+        "FR-06"
+      ]
+    ],
+    [
+      "Hook activation",
+      "Pass staged and hook coexistence controls.",
+      [
+        "OBL-19"
+      ],
+      [
+        "FR-29"
+      ]
+    ],
+    [
+      "Relevance review",
+      "Challenge scope with independent evidence and gate unresolved findings.",
+      [
+        "OBL-25",
+        "OBL-26",
+        "OBL-27"
+      ],
+      [
+        "FR-35",
+        "FR-36",
+        "FR-37"
+      ]
+    ],
+    [
+      "Relevance adoption",
+      "Use the framework model throughout development and check it in Git and CI.",
+      [
+        "OBL-22",
+        "OBL-23",
+        "OBL-24"
+      ],
+      [
+        "FR-32",
+        "FR-33",
+        "FR-34"
+      ]
+    ],
+    [
+      "Relevance and focused tests",
+      "Meet AC-31 and AC-32 on the billing example.",
+      [
+        "OBL-20",
+        "OBL-21"
+      ],
+      [
+        "FR-30",
+        "FR-31"
+      ]
+    ],
+    [
+      "Commit traceability",
+      "Pass the staged positive and negative controls in AC-29.",
+      [
+        "OBL-18"
+      ],
+      [
+        "FR-28"
+      ]
+    ],
+    [
+      "Self-hosting",
+      "Audit direct bindings, check FM-10 and demonstrate isolated repair.",
+      [
+        "OBL-09"
+      ],
+      [
+        "FR-26"
+      ]
+    ],
+    [
+      "Practical engine correctness",
+      "Meet AC-28 and reproduce detection of three isolated faults without new runtime dependencies.",
+      [
+        "OBL-17"
+      ],
+      [
+        "FR-27"
+      ]
+    ],
+    [
+      "Engine replacement",
+      "Compare an independent engine on both project histories before migration.",
+      [
+        "OBL-15"
+      ],
+      []
+    ],
+    [
+      "G4 \u00b7 Behavioural evidence guidance",
+      "Meet AC-66 through AC-69 with independent fixtures, isolated replay and read-only guidance without weakening existing checks.",
+      [
+        "OBL-54"
+      ],
+      [
+        "FR-65",
+        "FR-66",
+        "FR-67",
+        "FR-68"
+      ]
+    ],
+    [
+      "G5 \u00b7 Workflow effort measurement",
+      "Meet AC-70 through AC-72 with bounded local recording, real internal facts, frozen replays and independent checks without changing workload outcomes.",
+      [
+        "OBL-55"
+      ],
+      [
+        "FR-69",
+        "FR-70",
+        "FR-71"
+      ]
+    ],
+    [
+      "G6 \u00b7 Mutation evidence and admission",
+      "Meet AC-58 with changed-subject adequacy, reviewed fault history, staged evidence validation and enrolled rollout.",
+      [
+        "OBL-57"
+      ],
+      [
+        "FR-57"
+      ]
+    ]
   ],
   "decisions": {
     "OBL-10": "Which of the proposed semantics, exclusions and milestone dependencies should be accepted, revised or deferred?",
@@ -111,14 +1035,14 @@
     "OBL-12": "When may a precise property read replace a whole-artifact dependency?",
     "OBL-13": "Can an existing provider meet the cold-rebuild and non-execution requirements, including dynamic dispatch?",
     "OBL-14": "Which fields may be public and can a staged StrictDoc export preserve the same filtered paths?",
-    "OBL-01":"When is an anonymous match strong enough to accept?",
-    "OBL-02":"Which scheduler and representation should track collection membership?",
-    "OBL-06":"Which formal language and checker should express the first business predicate?"
+    "OBL-01": "When is an anonymous match strong enough to accept?",
+    "OBL-02": "Which scheduler and representation should track collection membership?",
+    "OBL-06": "Which formal language and checker should express the first business predicate?"
   },
   "history": {
-    "cb831bf8f9384f8fc1cd95e72ced3546cd12f4ac":"Development status and evidence reporting",
-    "adb3dbcff5607a915e4042d687e54e3970f6f5b7":"Searchable handbook",
-    "97c076b87cac386b82b6bad579841875966d0e38":"Reusable CLI and adoption",
-    "8e595a07e44d7164da0d1d21e01bb668c1973c59":"Obligations and GitHub reconciliation"
+    "cb831bf8f9384f8fc1cd95e72ced3546cd12f4ac": "Development status and evidence reporting",
+    "adb3dbcff5607a915e4042d687e54e3970f6f5b7": "Searchable handbook",
+    "97c076b87cac386b82b6bad579841875966d0e38": "Reusable CLI and adoption",
+    "8e595a07e44d7164da0d1d21e01bb668c1973c59": "Obligations and GitHub reconciliation"
   }
 }

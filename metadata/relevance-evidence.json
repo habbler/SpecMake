@@ -9,6 +9,7 @@
     "implementations/python/contracts.py": "Vocabulary",
     "implementations/python/controlled.py": "Repair",
     "implementations/python/development.py": "Status",
+    "implementations/python/evidence_guidance.py": "Guidance",
     "implementations/python/explorer.py": "Queries",
     "implementations/python/focused.py": "Runner",
     "implementations/python/function_coverage.py": "Audit",
@@ -51,6 +52,7 @@
     "tests/python/test_comparison.py": "Validators",
     "tests/python/test_controlled.py": "Repair",
     "tests/python/test_development.py": "Status",
+    "tests/python/test_evidence_guidance.py": "Guidance",
     "tests/python/test_exploration.py": "Queries",
     "tests/python/test_histories.py": "Audit",
     "tests/python/test_hook_activation.py": "Hooks",
@@ -73,6 +75,11 @@
     "tests/python/test_workflows.py": "Workflows",
     "tests/python/test_relevance_review.py": "Audit",
     "tests/python/test_reflective_registry.py": "Vocabulary",
+    "implementations/python/execution_coverage.py": "Coverage",
+    "implementations/python/python_coverage.py": "Coverage",
+    "tests/python/test_execution_coverage.py": "Coverage",
+    "implementations/python/workflow_effort.py": "Guidance",
+    "tests/python/test_workflow_effort.py": "Guidance",
     "implementations/python/mutation.py": "Runner",
     "tests/python/test_mutation.py": "Runner",
     "tools/mutation_catalogue.py": "Runner",
@@ -113,6 +120,11 @@
     ],
     "Status": [
       "development status"
+    ],
+    "Guidance": [
+      "behavioural claims",
+      "next actions",
+      "advisory rationale groups"
     ]
   },
   "history": {
