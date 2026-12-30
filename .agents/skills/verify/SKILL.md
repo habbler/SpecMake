@@ -36,6 +36,7 @@ Read the previous decision and follow every applicable item in the review previe
 
 ## Feature guidance
 
+
 Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.
 
 - Use `specmake compare NAME` with a trusted differential validator and report any counterexample.
@@ -49,3 +50,6 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Use `specmake next FR-ID --target TARGET` to verify end-to-end behavioural provenance, completion accounting, per-mutant confirmation and public redaction for a specific target dimension while leaving ambiguous evidence pending.
 - Query `specmake next FR-ID --json` for dependency-ordered machine-readable claim verdicts, evidence references and runnable next-action commands without importing candidate tests or modifying workspace state.
 - Inspect `specmake next --renewals --baseline REV` against a pinned prior commit to review changed manifest inputs, preservation witnesses and advisory substituted-template or shared-suffix rationale groups without bulk-renewing digests.
+- Open a bounded local effort session with `python3 tools/workflow_effort.py start --session demo --scenario current-review --base BASE`, then use `run`, `finish`, `summary`, `export` or explicit `remove` in a trusted checkout; recording never approves work or writes outside ignored `.build/workflow-effort/<session>/`.
+- Inspect a short pure projection with `python3 tools/workflow_effort.py summary --session demo`; repeated full plans and per-consumer eligible shared transitions warn with the triggering stage and point to the existing shared-review preview without suppressing work.
+- Replay frozen shared, guidance, typing or collision fixtures with `python3 tools/workflow_effort.py replay --scenario shared --size 10 --variant repeated --record on` and compare the identical `--record off` control; expected failures remain visible and unknown coverage cannot support a claimed improvement.

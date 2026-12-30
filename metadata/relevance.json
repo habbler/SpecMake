@@ -66,7 +66,10 @@
     "FR-65": null,
     "FR-66": null,
     "FR-67": null,
-    "FR-68": null
+    "FR-68": null,
+    "FR-69": null,
+    "FR-70": null,
+    "FR-71": null
   },
   "component": {
     "SpecMake": null,
@@ -1266,6 +1269,56 @@
       "requirement": "FR-68",
       "component": "Audit",
       "process": "Assess"
+    },
+    "work-69-guidance": {
+      "requirement": "FR-69",
+      "component": "Guidance",
+      "process": "Verify"
+    },
+    "work-69-status": {
+      "requirement": "FR-69",
+      "component": "Status",
+      "process": "Assess"
+    },
+    "work-69-workspace": {
+      "requirement": "FR-69",
+      "component": "Workspace",
+      "process": "Configure"
+    },
+    "work-70-guidance": {
+      "requirement": "FR-70",
+      "component": "Guidance",
+      "process": "Verify"
+    },
+    "work-70-status": {
+      "requirement": "FR-70",
+      "component": "Status",
+      "process": "Assess"
+    },
+    "work-70-validators": {
+      "requirement": "FR-70",
+      "component": "Validators",
+      "process": "Verify"
+    },
+    "work-70-workflows": {
+      "requirement": "FR-70",
+      "component": "Workflows",
+      "process": "Guide"
+    },
+    "work-71-guidance": {
+      "requirement": "FR-71",
+      "component": "Guidance",
+      "process": "Verify"
+    },
+    "work-71-runner": {
+      "requirement": "FR-71",
+      "component": "Runner",
+      "process": "Execute"
+    },
+    "work-71-workflows": {
+      "requirement": "FR-71",
+      "component": "Workflows",
+      "process": "Guide"
     }
   },
   "flows": [

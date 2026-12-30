@@ -1023,5 +1023,95 @@
     "fingerprint": "514cf6608fe1aa57ff3b8fc7cb000deb260aafd24834c99169f34855157b32f1",
     "reason": "Renewal inspection cross-references unresolved behavioural claim witnesses without changing claim configuration parsing or producer authentication.",
     "state": "intentional"
+  },
+  "FR-69:dependency:BR-01": {
+    "fingerprint": "a766b25c9378d16edbc52c81d4bfb28a7e1893328134d10f4d3ac40834396bef",
+    "reason": "Bounded local recording preserves stored decisions and working trees without expanding recorder storage rules into general decision-preservation modules.",
+    "state": "intentional"
+  },
+  "FR-69:dependency:BR-03": {
+    "fingerprint": "909d906832396c3f1446045fc3f092b5e09cefd4c943ec844ffd07ebf66557e9",
+    "reason": "Opt-in local export stays Git-recoverable offline without changing SQLite index or obligation recovery semantics.",
+    "state": "intentional"
+  },
+  "FR-69:dependency:FR-11": {
+    "fingerprint": "b852cc5419e47fb2dc6822e5bf2de00e11383c315c2729fd4f60d146cb199dfb",
+    "reason": "Version 1 effort export is a separate local development tool view and does not alter the shared status, Markdown and Pages development projection.",
+    "state": "intentional"
+  },
+  "FR-69:dependency:FR-12": {
+    "fingerprint": "3b3a69b28c285a9d45aeb079202bcaa0213b7593aff124d9955f59fbc4cf6d3d",
+    "reason": "Recorder sessions observe workflow attempts read-only without changing contract review tokens, review stores or preservation decisions.",
+    "state": "intentional"
+  },
+  "FR-70:dependency:BR-01": {
+    "fingerprint": "46ecb0d447731bc5cc626f5ede722e028439a178626443c491641da730d34dcd",
+    "reason": "Advisory effort warnings and instrumentation preserve workload outcomes and accepted decisions without changing general decision-preservation rules.",
+    "state": "intentional"
+  },
+  "FR-70:dependency:BR-03": {
+    "fingerprint": "69a991c4a1cb596bb268668fa435c3856f13ecbb7b6536d1861eb03d225342c2",
+    "reason": "Aggregate event facts remain offline and disposable without altering index reconstruction or obligation recovery.",
+    "state": "intentional"
+  },
+  "FR-70:dependency:FR-12": {
+    "fingerprint": "4672fe96efc1b12153a4d4e077931cee8880bcfe5fd1492a9531a51f150e97c3",
+    "reason": "Planner and validator instrumentation observe existing preservation and verification work without changing review acceptance or shared preservation policy.",
+    "state": "intentional"
+  },
+  "FR-70:dependency:FR-26": {
+    "fingerprint": "709c209552baa3f34a08d4944e241e09dcd3d0af4bdfb916f539686efaba9927",
+    "reason": "Instrumentation counts real function work and validator launches without changing self-hosting function-binding audits or core contract decisions.",
+    "state": "intentional"
+  },
+  "FR-70:dependency:FR-27": {
+    "fingerprint": "869d9e4ae66d60ed81fd029032937760818fe9abe9b18aa8d1767b68c7647f24",
+    "reason": "Recorder write failures preserve workload results and unknown coverage stays explicit without modifying property-testing and fault-injection harnesses.",
+    "state": "intentional"
+  },
+  "FR-70:dependency:FR-69": {
+    "fingerprint": "06715d3b03cf0080550b9144cd5f5a1402a76e61734c874c76ce0cf9c0777cd3",
+    "reason": "Internal instrumentation consumes the bounded recorder and event contract without changing session storage, export schema or removal rules.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:BR-01": {
+    "fingerprint": "6c1fbc6c5d916d571ea07c5dadb2d1a7f63a8bb5475267000508db0eec5bbda6",
+    "reason": "Frozen replay fixtures and oracles exercise decisions on disposable copies without changing decision-preservation implementation.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:BR-03": {
+    "fingerprint": "bd0db96947bfcb0aa79d21c8df28ff1309a4fa37c187746fe8fc25f131e948c6",
+    "reason": "Replay copies and fixed inputs remain offline and reproducible without changing general recovery or obligation merge semantics.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:FR-65": {
+    "fingerprint": "c6c62c16a9f5aa45ae22faf0936f9bfbae4b903676816d912485ea314f01384b",
+    "reason": "Guidance replay checks existing pending behavioural claims without changing claim schema, provenance evaluation or promotion gates.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:FR-66": {
+    "fingerprint": "8da577002d9d7e78b5dfb0e6abe6e305db6e46d453e3170b4f77572de90d385e",
+    "reason": "Guidance replay observes the existing evaluator round trip without changing isolated mutation replay or public redaction rules.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:FR-67": {
+    "fingerprint": "a99b313a6e465e2cb767ba03e1e292b614af53381584dfa3ba3d67c4a44e5b88",
+    "reason": "Guidance replay checks pending and supported next-action output without altering pure dependency-ordered guidance projection.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:FR-68": {
+    "fingerprint": "2e2079ee39d15540e53354eba38cfa752aaa45fdf77d8f9513c256305fa2fecd",
+    "reason": "Replay scope excludes review renewal inspection and does not modify renewal diff or advisory grouping behavior.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:FR-69": {
+    "fingerprint": "377526918c499b9917f2d9b0d229a0062376b4187e24f5ba3eba08ea3e23947e",
+    "reason": "Frozen replays exercise the local recorder and version 1 export without changing bounded storage or redaction rules.",
+    "state": "intentional"
+  },
+  "FR-71:dependency:FR-70": {
+    "fingerprint": "1e1d4cc45e53497614baeb91ecb387f26328d1cd3e980fe77e26e00576fe2444",
+    "reason": "Replay oracles validate internal planner and validator facts without changing instrumentation accounting or warning behavior.",
+    "state": "intentional"
   }
 }

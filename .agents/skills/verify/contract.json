@@ -1,7 +1,7 @@
 {
   "id": "SK-07",
   "name": "verify",
-  "version": 6,
+  "version": 7,
   "requires": [
     "RULE-03",
     "FM-01",
@@ -20,7 +20,10 @@
     "FR-65",
     "FR-66",
     "FR-67",
-    "FR-68"
+    "FR-68",
+    "FR-69",
+    "FR-70",
+    "FR-71"
   ],
   "inputs": [
     "claim",
@@ -56,6 +59,9 @@
     "FR-65": "specmake next FR-ID",
     "FR-66": "specmake next FR-ID --target TARGET",
     "FR-67": "specmake next FR-ID --json",
-    "FR-68": "specmake next --renewals --baseline REV"
+    "FR-68": "specmake next --renewals --baseline REV",
+    "FR-69": "python3 tools/workflow_effort.py start --session demo --scenario current-review --base BASE",
+    "FR-70": "python3 tools/workflow_effort.py summary --session demo",
+    "FR-71": "python3 tools/workflow_effort.py replay --scenario shared --size 10 --variant repeated --record on"
   }
 }

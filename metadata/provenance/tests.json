@@ -1,5 +1,5 @@
 {
-  "inputs": "b1c441d8a73b3e9fb26c151d91f8338c7f1383d7bccf7ed4ceb3622a103b2eac",
+  "inputs": "d2f045cafb9b7f86410c0ea040cc161e43e51335177ca7f72d24d091eb22c838",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -288,6 +288,15 @@
     "test_semantic.Graph.test_static",
     "test_semantic.Graph.test_trial",
     "test_semantic.Graph.test_warm_cold",
+    "test_workflow_effort.Recording.test_checked_in_v1_example_and_classification",
+    "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings",
+    "test_workflow_effort.Recording.test_event_repeat_retry_recovery_and_planner_warning",
+    "test_workflow_effort.Recording.test_invalid_session_operations_rejected_before_spawn",
+    "test_workflow_effort.Recording.test_replay_result_identity_and_omitted_validator_witness",
+    "test_workflow_effort.Recording.test_replay_scenarios_on_off_and_negative_controls",
+    "test_workflow_effort.Recording.test_session_lifecycle_export_and_redaction",
+    "test_workflow_effort.Recording.test_storage_safety_capacity_truncation_and_incomplete",
+    "test_workflow_effort.Recording.test_validator_launch_fixture",
     "test_workflows.Workflows.test_bad_version",
     "test_workflows.Workflows.test_dependency_chain",
     "test_workflows.Workflows.test_duplicate",

@@ -77,7 +77,9 @@
     "tests/python/test_reflective_registry.py": "Vocabulary",
     "implementations/python/execution_coverage.py": "Coverage",
     "implementations/python/python_coverage.py": "Coverage",
-    "tests/python/test_execution_coverage.py": "Coverage"
+    "tests/python/test_execution_coverage.py": "Coverage",
+    "implementations/python/workflow_effort.py": "Guidance",
+    "tests/python/test_workflow_effort.py": "Guidance"
   },
   "terms": {
     "Repair": [

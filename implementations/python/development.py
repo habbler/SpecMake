@@ -6,6 +6,7 @@ import fnmatch
 import hashlib
 import json
 import sqlite3
+import time
 from collections import Counter
 from contextlib import contextmanager, nullcontext
 from html import escape
@@ -13,7 +14,7 @@ from urllib.parse import quote
 
 if __package__:
     from . import contracts as t
-    from . import github_issues, outputs, project, records, revisions, verification
+    from . import github_issues, outputs, project, records, revisions, verification, workflow_effort
 else:
     import contracts as t
     import github_issues
@@ -22,6 +23,7 @@ else:
     import records
     import revisions
     import verification
+    import workflow_effort
 
 
 STAGES = ("proposed", "accepted", "in progress", "implemented", "verified", "released")
@@ -471,6 +473,49 @@ def preservation_witness(prior: t.Record, claim: t.Record, entries: t.Record) ->
                 cases=claim["cases"], checks=claim["tests"])
 
 
+def _preservation_input_digest(
+    requirements: t.Records,
+    reviews: t.Records,
+    decisions: t.Record,
+    baseline: t.Record | t.Sequence[t.Record] | None,
+    store_bindings: dict[str, t.Records] | None,
+) -> str:
+    normalized_requirements = {
+        key: {
+            "manifest": review_digest(claim.get("manifest", {})),
+            "token": claim.get("token"),
+            "review": claim.get("review"),
+            "evidence": claim.get("evidence"),
+            "ready": claim.get("ready"),
+            "cases": claim.get("cases", []),
+            "tests": claim.get("tests", []),
+            "fallback": claim.get("fallback", []),
+            "blockers": claim.get("blockers", []),
+        }
+        for key, claim in sorted(requirements.items())
+    }
+    normalized_reviews = {
+        key: {
+            "inputs": value.get("inputs"),
+            "manifest": review_digest(value.get("manifest", {}))
+            if isinstance(value.get("manifest"), dict) else None,
+        }
+        for key, value in sorted(reviews.items()) if isinstance(value, dict)
+    }
+    normalized_baseline: object = baseline
+    if isinstance(baseline, dict):
+        normalized_baseline = review_digest(baseline)
+    elif isinstance(baseline, (list, tuple)):
+        normalized_baseline = [review_digest(item) for item in baseline]
+    return review_digest({
+        "requirements": normalized_requirements,
+        "reviews": normalized_reviews,
+        "decisions": review_digest(decisions),
+        "baseline": normalized_baseline,
+        "store_bindings": review_digest(store_bindings or {}),
+    })
+
+
 def preservation_plan(
     requirements: t.Records,
     reviews: t.Records,
@@ -479,11 +524,16 @@ def preservation_plan(
     store_bindings: dict[str, t.Records] | None = None,
     active_decisions: set[str] | None = None,
 ) -> t.Record:
+    tracking = workflow_effort.active()
+    started = time.monotonic_ns() if tracking else 0
     if (store_bindings is None and "version" in decisions and decisions.get("version") == 2
             and isinstance(decisions.get("decisions"), dict)
             and isinstance(decisions.get("bindings"), dict)):
         store_bindings = decisions["bindings"]
         decisions = decisions["decisions"]
+    planner_input = _preservation_input_digest(
+        requirements, reviews, decisions, baseline, store_bindings
+    ) if tracking else None
     table_bindings = store_bindings or {}
     groups: t.Records = {}
     consumers: t.Records = {}
@@ -515,7 +565,9 @@ def preservation_plan(
             continue
         for key in decision["consumers"]:
             by_consumer.setdefault(key, {})[identifier] = decision
+    visited = 0
     for key, claim in sorted(requirements.items()):
+        visited += 1
         if not claim["token"]:
             continue
         prior = reviews.get(key, {})
@@ -560,7 +612,33 @@ def preservation_plan(
                               fallback=claim["fallback"], blockers=claim.get("blockers", []),
                               individual=(not delta and claim["review"] != "current") or bool(set(delta) - allowed),
                               joint_required=bool(delta and not residual and not support))
-    return dict(groups=groups, consumers=consumers)
+    plan = dict(groups=groups, consumers=consumers)
+    if tracking:
+        changed_consumers = sorted(
+            key for key, entry in consumers.items() if entry.get("changes")
+        )
+        changed = len(changed_consumers)
+        preserved = sum(1 for entry in consumers.values() if entry.get("support"))
+        individual = sum(1 for entry in consumers.values() if entry.get("individual"))
+        unknown = sum(1 for entry in consumers.values() if entry.get("fallback"))
+        workflow_effort.record_internal(
+            "preservation_plan",
+            planner_input,
+            "completed",
+            (time.monotonic_ns() - started) // 1_000_000,
+            None,
+            {
+                "consumer_visits": visited,
+                "changed_digests": changed,
+                "eligible_groups": len(groups),
+                "preserved_consumers": preserved,
+                "individual_consumers": individual,
+                "unknown_ownership": unknown,
+                "distinct_consumers": len(consumers),
+            },
+            affected_consumers=changed_consumers,
+        )
+    return plan
 
 
 def preservation_store(area: t.Path) -> tuple[t.Path, bytes | None, t.Records, dict[str, t.Records]]:
