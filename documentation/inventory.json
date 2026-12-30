@@ -1376,7 +1376,7 @@
   },
   {
     "depends": [],
-    "digest": "4a72833e5b1ef9b6cbc2cc510155ea468076e4f983d9646cf0f974fc507b1c16",
+    "digest": "487f730d95c2af3656e49434a6c5ae2e27abdb4d46e1de54b5a7509b1c9f7fd2",
     "id": "ADR-54",
     "path": "architecture/decisions/evidence-readiness.md",
     "title": "Trusted behavioural readiness and advisory pre-PR summary"

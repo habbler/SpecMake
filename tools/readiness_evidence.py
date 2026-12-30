@@ -1,7 +1,7 @@
 """Independent evaluator and controller evidence producer for FR-72..FR-74 readiness claims.
 
-Observation runs candidate code only in an isolated subprocess with a sanitized environment
-and never receives controller secrets, ledger paths or authorization material. Validation
+Observation executes trusted local code or runs on a separate disposable CI worker
+with a sanitized child environment. The caller provides filesystem isolation. Validation
 runs trusted base-archive code only, compares observations with frozen expectations and
 scoped AC revisions, and writes bound records plus an external trusted ledger.
 """
@@ -503,6 +503,7 @@ def _sanitized_env(home: str) -> dict[str, str]:
     return {
         "PATH": os.environ.get("PATH", ""),
         "HOME": home,
+        "TMPDIR": home,
         "LANG": "C.UTF-8",
         "PYTHONIOENCODING": "utf-8",
         "PYTHONDONTWRITEBYTECODE": "1",
@@ -528,44 +529,32 @@ def _clean_observation_root(snapshot: Path):
         yield dest
 
 
-def _sandbox_command(script: Path, snapshot: Path, claim_id: str, env: dict[str, str]) -> list[str]:
-    bwrap = shutil.which("bwrap")
-    if not bwrap:
-        raise SystemExit("isolated candidate observation requires bubblewrap (bwrap)")
-    args = [
-        bwrap, "--die-with-parent", "--new-session", "--clearenv",
-        "--unshare-user", "--unshare-pid", "--unshare-net", "--unshare-ipc", "--unshare-uts",
-        "--uid", "65534", "--gid", "65534",
-    ]
-    bound = ["/usr", "/lib", "/lib64", "/etc"]
-    for path in bound:
-        if Path(path).exists():
-            args += ["--ro-bind", path, path]
-    for link, target in (("/bin", "usr/bin"), ("/sbin", "usr/sbin")):
-        if Path(link).is_symlink():
-            args += ["--symlink", target, link]
-    args += ["--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp"]
-    prefixes = {Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve()}
-    for prefix in sorted(prefixes, key=str):
-        if any(prefix == Path(path) or Path(path) in prefix.parents for path in bound):
-            continue
-        args += ["--ro-bind", str(prefix), str(prefix)]
-    executable = Path(sys.executable).resolve()
-    if not any(executable == Path(path) or Path(path) in executable.parents for path in bound + [str(prefix) for prefix in prefixes]):
-        args += ["--ro-bind", str(executable.parent), str(executable.parent)]
-    args += [
-        "--dir", "/producer", "--dir", "/producer/tools",
-        "--ro-bind", str(script.resolve()), "/producer/tools/readiness_evidence.py",
-        "--ro-bind", str(snapshot.resolve()), "/candidate",
-        "--chdir", "/candidate",
-    ]
-    for key, value in env.items():
-        args += ["--setenv", key, "/tmp" if key == "HOME" else value]
-    args += [
-        sys.executable, "-B", "/producer/tools/readiness_evidence.py",
-        "--internal-scenario", claim_id, "--project", "/candidate",
-    ]
-    return args
+def _select_producer(project: Path, base: str, tree: str) -> str:
+    """Called from the controller archive, before executing any candidate bytes."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from implementations.python import readiness
+
+    path = "tools/readiness_evidence.py"
+    candidate = subprocess.check_output(["git", "show", f"{tree}:{path}"], cwd=project)
+    digest = _sha(candidate)
+    if candidate == Path(__file__).read_bytes():
+        return digest
+    raw = json.loads(os.environ.get("READINESS_AUTH_JSON") or "{}")
+    if not isinstance(raw, dict) or type(raw.get("version")) is not int or raw["version"] != 1:
+        raise SystemExit("producer upgrade requires independent versioned authorization")
+    entries = raw.get("authorizations")
+    if not isinstance(entries, list):
+        raise SystemExit("producer upgrade requires an authorization list")
+    # Require explicit approval of the executing bytes, even if a tree was supplied.
+    pins = [entry for entry in entries if isinstance(entry, dict)
+            and entry.get("paths") == {path: digest} and entry.get("base") == base
+            and entry.get("candidate_tree", tree) == tree]
+    valid, reason = readiness._valid_verifier_authorization(
+        pins, base_commit=base, base_tree=None, candidate_tree=tree, changed_digests={path: digest}
+    )
+    if not valid:
+        raise SystemExit(f"unapproved producer upgrade: {reason}")
+    return digest
 
 
 def _observe_snapshot(snapshot: Path, claims_cfg: dict, temp_home: str) -> dict:
@@ -577,7 +566,8 @@ def _observe_snapshot(snapshot: Path, claims_cfg: dict, temp_home: str) -> dict:
             cid = str(claim.get("id", ""))
             if cid not in SCENARIOS:
                 raise SystemExit(f"unknown required scenario {cid}; add a reviewed producer scenario")
-            command = _sandbox_command(script, observation_root, cid, env)
+            command = [sys.executable, "-I", "-B", str(script), "--internal-scenario", cid,
+                       "--project", str(observation_root)]
             proc = subprocess.run(
                 command,
                 cwd=observation_root,
@@ -789,9 +779,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=Path.cwd())
     parser.add_argument("--candidate-tree")
+    parser.add_argument("--select-producer", metavar="BASE", help="check the producer pin from the trusted base")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--ledger", type=Path)
-    parser.add_argument("--observe", action="store_true", help="run candidate scenarios in an unprivileged subprocess")
+    parser.add_argument("--observe", action="store_true", help="execute candidate scenarios only on a trusted checkout or disposable worker")
     parser.add_argument("--validate", action="store_true", help="validate observations and emit records/ledger")
     parser.add_argument("--observations", type=Path, help="observations JSON for --validate")
     parser.add_argument("--internal-scenario")
@@ -801,6 +792,11 @@ def main() -> int:
         print(json.dumps(result, sort_keys=True))
         return 0
     project = args.project.resolve()
+    if args.select_producer:
+        if not args.candidate_tree:
+            raise SystemExit("--select-producer requires --candidate-tree")
+        print(_select_producer(project, args.select_producer, args.candidate_tree))
+        return 0
     if args.observe and args.validate:
         raise SystemExit("choose --observe or --validate")
     def observe_payload(snapshot: Path, tree_id: str) -> dict:
@@ -841,7 +837,7 @@ def main() -> int:
         with _materialized(project, args.candidate_tree) as (snapshot, _commit, resolved_tree):
             observations = validate_payload(payload, snapshot, tree_identity(snapshot, resolved_tree))
             return _validate_and_emit(snapshot, observations, args.output, args.ledger)
-    # Local convenience: observe in an isolated subprocess with a sanitized environment,
+    # Local convenience: observe in a subprocess with a sanitized environment,
     # then validate in this trusted process. CI uses --observe and --validate separately.
     with _materialized(project, args.candidate_tree) as (snapshot, _commit, resolved_tree):
         tree_id = tree_identity(snapshot, resolved_tree)

@@ -6,7 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  staged-contracts:
+  select-producer:
+    outputs:
+      sha: ${{ steps.select.outputs.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -17,20 +19,83 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Ensure isolated candidate observation sandbox
+      - name: Select reviewed producer
+        id: select
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CANDIDATE: ${{ github.sha }}
+          READINESS_AUTH_JSON: ${{ secrets.SPECMAKE_READINESS_AUTHORIZATION }}
         run: |
-          if ! command -v bwrap >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq bubblewrap
+          git cat-file -e "$BASE^{commit}"
+          if ! git cat-file -e "$BASE:implementations/python/readiness.py" 2>/dev/null; then
+            echo "Bootstrap on a base without readiness."
+            exit 0
           fi
-          if ! bwrap --unshare-user --ro-bind / / /bin/true >/dev/null 2>&1; then
-            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-          fi
-          bwrap --unshare-user --ro-bind / / /bin/true
+          trusted=$(mktemp -d)
+          trap 'rm -rf "$trusted"' EXIT
+          git archive "$BASE" | tar -x -C "$trusted"
+          tree=$(git rev-parse "$CANDIDATE^{tree}")
+          sha=$(python3 -I "$trusted/tools/readiness_evidence.py" --select-producer "$BASE" --candidate-tree "$tree")
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  observe-readiness:
+    needs: select-producer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Observe candidate on a disposable runner
+        if: needs.select-producer.outputs.sha != ''
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CANDIDATE: ${{ github.sha }}
+          PRODUCER_SHA: ${{ needs.select-producer.outputs.sha }}
+        run: |
+          trusted=$(mktemp -d)
+          trap 'rm -rf "$trusted"' EXIT
+          git archive "$BASE" | tar -x -C "$trusted"
+          candidate_tree=$(git rev-parse "$CANDIDATE^{tree}")
+          producer=tools/readiness_evidence.py
+          git show "$candidate_tree:$producer" > "$trusted/$producer"
+          test "$(sha256sum "$trusted/$producer" | cut -d' ' -f1)" = "$PRODUCER_SHA"
+          python3 -I "$trusted/$producer" --observe --project . --candidate-tree "$candidate_tree" \
+            --output "$RUNNER_TEMP/observations.json"
+      - uses: actions/upload-artifact@v4
+        if: needs.select-producer.outputs.sha != ''
+        with:
+          name: readiness-observations
+          path: ${{ runner.temp }}/observations.json
+          if-no-files-found: error
+          retention-days: 1
+
+  staged-contracts:
+    needs: [select-producer, observe-readiness]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        if: needs.select-producer.outputs.sha != ''
+        with:
+          name: readiness-observations
+          path: ${{ runner.temp }}/readiness-input
       - name: Check pre-PR readiness with the trusted base verifier
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           CANDIDATE: ${{ github.sha }}
+          PRODUCER_SHA: ${{ needs.select-producer.outputs.sha }}
           READINESS_AUTH_JSON: ${{ secrets.SPECMAKE_READINESS_AUTHORIZATION }}
         run: |
           decision_file="$RUNNER_TEMP/specmake-readiness-decision.json"
@@ -47,24 +112,12 @@ jobs:
           git archive "$BASE" | tar -x -C "$trusted"
           candidate_tree=$(git rev-parse "$CANDIDATE^{tree}")
           ledger="$work/trusted-ledger.json"
-          if [ -f "$trusted/tools/readiness_evidence.py" ]; then
-            # Unprivileged observation: the producer runs candidate code only inside an
-            # isolated read-only mount namespace with a sanitized environment, no
-            # controller secret, ledger, authorization or decision storage.
-            env -i PATH="$PATH" HOME="$work/home" LANG=C.UTF-8 \
-              PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 \
-              python3 "$trusted/tools/readiness_evidence.py" --observe \
-              --project . --candidate-tree "$candidate_tree" \
-              --output "$work/observations.json"
-            # Trusted validation: base-archive code only, no candidate execution.
-            python3 "$trusted/tools/readiness_evidence.py" --validate \
-              --project . --candidate-tree "$candidate_tree" \
-              --observations "$work/observations.json" \
-              --output "$work/controller-observations.json" --ledger "$ledger"
-            ledger_args=(--ledger "$ledger")
-          else
-            ledger_args=()
-          fi
+          producer=tools/readiness_evidence.py
+          git show "$candidate_tree:$producer" > "$trusted/$producer"
+          test "$(sha256sum "$trusted/$producer" | cut -d' ' -f1)" = "$PRODUCER_SHA"
+          python3 -I "$trusted/$producer" --validate --project . --candidate-tree "$candidate_tree" \
+            --observations "$RUNNER_TEMP/readiness-input/observations.json" \
+            --output "$work/controller-observations.json" --ledger "$ledger"
           auth_args=()
           if [ -n "$READINESS_AUTH_JSON" ]; then
             auth_file="$work/authorization.json"
@@ -74,14 +127,14 @@ jobs:
           set +e
           python3 "$trusted/implementations/python/specmake.py" --project . next --readiness \
             --baseline "$BASE" --candidate-tree "$candidate_tree" \
-            "${ledger_args[@]}" "${auth_args[@]}" --json > "$work/decision.json"
+            --ledger "$ledger" "${auth_args[@]}" --json > "$work/decision.json"
           code=$?
           set -e
           if [ "$code" -ne 0 ]; then
             cat "$work/decision.json"
             exit "$code"
           fi
-          python3 - "$work/decision.json" "$decision_file" "$BASE" "$candidate_tree" <<'PY'
+          python3 -I - "$work/decision.json" "$decision_file" "$BASE" "$candidate_tree" <<'PY'
           import hashlib, json, pathlib, subprocess, sys
           decision = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           if not isinstance(decision, dict):
@@ -146,6 +199,10 @@ jobs:
           git config --local core.hooksPath .githooks
           python3 implementations/python/specmake.py hooks status
           sh .githooks/pre-commit "$BASE"
+      - name: Check reports when the staged hook did not already check them
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
           if git diff --cached --quiet "$BASE" -- implementations/python; then
             python3 implementations/python/specmake.py check
           fi

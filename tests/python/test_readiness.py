@@ -1133,6 +1133,16 @@ class ReadinessTests(unittest.TestCase):
             trusted_producer = trusted / "tools/readiness_evidence.py"
             cand = tmp_path / "split-candidate"
             shutil.copytree(ROOT, cand, ignore=shutil.ignore_patterns(".git", ".build", "__pycache__", "*.pyc"))
+            # The worker must strip controller environment variables before
+            # launching any candidate code, even when called from a local shell.
+            marker = cand / "implementations/python/specmake.py"
+            cli_text = marker.read_text()
+            start = "from __future__ import annotations\n"
+            probe = ("import os as _env_probe\n"
+                     "if _env_probe.environ.get('SPECMAKE_TEST_SECRET'):\n"
+                     "    raise SystemExit('unexpected controller secret')\n")
+            marker.write_text(cli_text.replace(start, start + probe, 1)
+                              if start in cli_text else probe + cli_text)
             _init_repo(cand, "split clean base")
             split_work = tmp_path / "split-work"
             split_work.mkdir()
@@ -1141,6 +1151,7 @@ class ReadinessTests(unittest.TestCase):
             observed_clean = subprocess.run(
                 [sys.executable, "-B", str(trusted_producer), "--observe", "--project", str(cand),
                  "--candidate-tree", clean_tree, "--output", str(clean_obs)],
+                env={**os.environ, "SPECMAKE_TEST_SECRET": "sentinel"},
                 capture_output=True, text=True, check=False,
             )
             self.assertEqual(observed_clean.returncode, 0, observed_clean.stderr)
@@ -1242,40 +1253,15 @@ class ReadinessTests(unittest.TestCase):
             self.assertEqual(final_validate.returncode, 0, final_validate.stderr)
             self.assertEqual(len(json.loads((split_work / "final-records.json").read_text(encoding="utf-8"))["observations"]), 7)
 
-            # Candidate observation is isolated from controller files and outer secrets.
-            canary = tmp_path / "controller-canary.txt"
-            canary.write_text("safe", encoding="utf-8")
-            isolated = tmp_path / "isolated-candidate"
-            shutil.copytree(ROOT, isolated, ignore=shutil.ignore_patterns(".git", ".build", "__pycache__", "*.pyc"))
-            probe_code = (
-                "import os as _os\n"
-                "from pathlib import Path as _Path\n"
-                "if _os.environ.get('SPECMAKE_TEST_SECRET'):\n"
-                "    raise SystemExit('controller secret leaked')\n"
-                "try:\n"
-                f"    _Path({str(canary)!r}).write_text('tampered', encoding='utf-8')\n"
-                "except Exception:\n"
-                "    pass\n"
-            )
-            isolated_cli = isolated / "implementations/python/specmake.py"
-            isolated_text = isolated_cli.read_text(encoding="utf-8")
-            future = "from __future__ import annotations\n"
-            if future in isolated_text:
-                isolated_text = isolated_text.replace(future, future + probe_code, 1)
-            else:
-                isolated_text = probe_code + isolated_text
-            isolated_cli.write_text(isolated_text, encoding="utf-8")
-            _init_repo(isolated, "isolated candidate")
-            isolated_tree = _git(isolated, "rev-parse", "HEAD^{tree}")
-            isolated_obs = split_work / "isolated-observations.json"
-            isolated_observe = subprocess.run(
-                [sys.executable, "-B", str(trusted_producer), "--observe", "--project", str(isolated),
-                 "--candidate-tree", isolated_tree, "--output", str(isolated_obs)],
-                capture_output=True, text=True, check=False,
-                env={**os.environ, "SPECMAKE_TEST_SECRET": "controller-secret"},
-            )
-            self.assertEqual(isolated_observe.returncode, 0, isolated_observe.stderr)
-            self.assertEqual(canary.read_text(encoding="utf-8"), "safe")
+            # Local execution is for trusted inputs. Secrets must not reach
+            # scenario children. Filesystem isolation belongs to the CI runner.
+            self.assertNotIn("SPECMAKE_READINESS_AUTHORIZATION", evaluator._sanitized_env(tmp))
+            workflow = (ROOT / ".github/workflows/traceability.yml").read_text(encoding="utf-8")
+            observer = workflow.split("\n  observe-readiness:", 1)[1].split("\n  staged-contracts:", 1)[0]
+            self.assertNotIn("secrets.", observer)
+            self.assertNotIn("READINESS_AUTH_JSON", observer)
+            self.assertNotIn("sysctl", workflow)
+            self.assertNotIn("bwrap", workflow)
 
     def test_base_side_ci_entry_point_positive_and_missing_authority(self) -> None:
         """TEST-334 / AC-73: Base-side evaluator/verifier accepts renewed evidence and blocks absent/stale authority."""
@@ -1316,7 +1302,7 @@ class ReadinessTests(unittest.TestCase):
             )
             self.assertEqual(positive.returncode, 0, positive.stdout + positive.stderr)
             self.assertEqual(json.loads(positive.stdout)["overall"], "ready")
-            # Exercise the two workflow shell steps in order with separate lifetimes.
+            # Exercise the workflow jobs in order with separate lifetimes.
             runner_temp = tmp_path / "runner-temp"
             runner_temp.mkdir()
             candidate_sha = _git(cand, "rev-parse", "HEAD")
@@ -1324,11 +1310,21 @@ class ReadinessTests(unittest.TestCase):
                 k: v for k, v in os.environ.items()
                 if k not in ("SPECMAKE_READINESS_DECISION", "SPECMAKE_TRUSTED_LEDGER")
             }
+            env = {**base_env, "BASE": base_sha, "CANDIDATE": candidate_sha,
+                   "RUNNER_TEMP": str(runner_temp), "GITHUB_OUTPUT": str(runner_temp / "outputs")}
+            selection = _run_workflow_step("Select reviewed producer", cand, env)
+            self.assertEqual(selection.returncode, 0, selection.stderr)
+            digest = Path(env["GITHUB_OUTPUT"]).read_text().strip().split("=")[1]
+            self.assertEqual(digest, evidence_guidance.outputs.sha(evaluator.read_bytes()))
+            env["PRODUCER_SHA"] = digest
+            observed = _run_workflow_step("Observe candidate on a disposable runner", cand, env)
+            self.assertEqual(observed.returncode, 0, observed.stderr)
+            (runner_temp / "readiness-input").mkdir()
+            (runner_temp / "observations.json").rename(runner_temp / "readiness-input/observations.json")
             step1 = _run_workflow_step(
                 "Check pre-PR readiness with the trusted base verifier",
                 cand,
-                {**base_env, "BASE": base_sha, "CANDIDATE": candidate_sha,
-                 "RUNNER_TEMP": str(runner_temp), "READINESS_AUTH_JSON": ""},
+                {**env, "READINESS_AUTH_JSON": ""},
             )
             self.assertEqual(step1.returncode, 0, step1.stdout + step1.stderr)
             decision_file = runner_temp / "specmake-readiness-decision.json"
@@ -1356,6 +1352,61 @@ class ReadinessTests(unittest.TestCase):
                      if k not in ("SPECMAKE_READINESS_DECISION", "SPECMAKE_TRUSTED_LEDGER")},
             )
             self.assertEqual(hook_docs_only.returncode, 0, hook_docs_only.stdout + hook_docs_only.stderr)
+
+            # A reviewed producer upgrade can add a scenario without letting
+            # candidate code authorize itself or replace the base libraries.
+            producer_path = "tools/readiness_evidence.py"
+            upgraded = cand / producer_path
+            upgraded.write_text(evaluator.read_text().replace(
+                "SCENARIOS = {", 'SCENARIOS = {\n    "CLM-NEXT": _scenario_coverage,'
+            ))
+            _git(cand, "add", producer_path)
+            upgrade_tree = _git(cand, "write-tree")
+            upgraded_sha = evidence_guidance.outputs.sha(upgraded.read_bytes())
+            approval = {"authority": "Maintainer", "reason": "Fixture scenario enrollment",
+                        "base": base_sha, "candidate_tree": upgrade_tree,
+                        "paths": {producer_path: upgraded_sha}}
+            for entry in (None, {**approval, "base": "0"*40}, {**approval, "authority": "self"},
+                          {**approval, "candidate_tree": tree},
+                          {**approval, "paths": {producer_path: digest}}, approval):
+                Path(env["GITHUB_OUTPUT"]).write_text("")
+                selection = _run_workflow_step("Select reviewed producer", cand, {
+                    **env, "CANDIDATE": upgrade_tree,
+                    "READINESS_AUTH_JSON": json.dumps({"version": 1, "authorizations": [entry]})
+                })
+                output = Path(env["GITHUB_OUTPUT"]).read_text().strip()
+                if entry == approval:
+                    self.assertEqual(selection.returncode, 0, selection.stderr)
+                    self.assertEqual(output, "sha=" + upgraded_sha)
+                else:
+                    self.assertNotEqual(selection.returncode, 0)
+                    self.assertEqual(output, "")
+            # Renew the existing claims under the reviewed bytes. Only the
+            # producer changes in the trusted archive, never its dependencies.
+            renewal = subprocess.run(
+                [sys.executable, "-I", str(upgraded), "--project", str(cand),
+                 "--candidate-tree", upgrade_tree, "--output", str(cand / "metadata/provenance/claims.json")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(renewal.returncode, 0, renewal.stderr)
+            _git(cand, "add", "metadata/provenance/claims.json")
+            renewed_tree = _git(cand, "write-tree")
+            migration = {**env, "CANDIDATE": renewed_tree, "PRODUCER_SHA": upgraded_sha}
+            approval["candidate_tree"] = renewed_tree
+            authorized = {**migration, "READINESS_AUTH_JSON": json.dumps(
+                {"version": 1, "authorizations": [approval]})}
+            selected = _run_workflow_step("Select reviewed producer", cand, authorized)
+            self.assertEqual(selected.returncode, 0, selected.stderr)
+            observed = _run_workflow_step("Observe candidate on a disposable runner", cand, migration)
+            self.assertEqual(observed.returncode, 0, observed.stderr)
+            (runner_temp / "observations.json").replace(runner_temp / "readiness-input/observations.json")
+            migrated = _run_workflow_step("Check pre-PR readiness with the trusted base verifier", cand, authorized)
+            self.assertEqual(migrated.returncode, 0, migrated.stdout + migrated.stderr)
+            self.assertEqual(json.loads(decision_file.read_text())["authorized_verifier_paths"],
+                             {producer_path: upgraded_sha})
+            _git(cand, "restore", "--source=HEAD", "--staged", "--worktree", "metadata/provenance/claims.json")
+            shutil.copyfile(ledger, ledger_handoff)
+            _git(cand, "restore", "--source=HEAD", "--staged", "--worktree", producer_path)
 
             # Direct decision validation rejects null, malformed, wrong types and identities.
             valid_decision = {"version": 1, "base": base_sha, "candidate_tree": tree,
