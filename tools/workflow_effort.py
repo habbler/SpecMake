@@ -287,6 +287,7 @@ def _script_after_interpreter(argv: list[str]) -> tuple[str, list[str]] | None:
 SAFE_FILTER = re.compile(r"^[a-z0-9_.*?!() /+-]{1,128}$")
 SAFE_SELECTION = re.compile(r"^[a-z0-9_.:/-]{1,128}$")
 SAFE_TARGET = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
+FULL_DISCOVERY_SCOPES = {"tests/python"}
 SAFE_ID_TOKEN = re.compile(r"^[A-Z]{2,}-[0-9]+$")
 
 
@@ -347,8 +348,13 @@ def _unittest_discover(tokens: list[str], cwd: Path) -> tuple[str, str | None, d
     )
     if positional:
         ambiguous = True
-    start = values.get("-s", values.get("--start-directory"))
-    if start is not None and _safe_relative_path(start) is None:
+    start_raw = values.get("-s", values.get("--start-directory"))
+    top_raw = values.get("-t", values.get("--top-level-directory"))
+    start = _safe_relative_path(start_raw) if start_raw is not None else None
+    top_level = _safe_relative_path(top_raw) if top_raw is not None else None
+    if start_raw is not None and start is None:
+        ambiguous = True
+    if top_raw is not None and top_level is None:
         ambiguous = True
     pattern_raw = values.get("-p", values.get("--pattern"))
     keyword_raw = values.get("-k")
@@ -358,20 +364,27 @@ def _unittest_discover(tokens: list[str], cwd: Path) -> tuple[str, str | None, d
         ambiguous = True
     if keyword_raw is not None and keyword is None:
         ambiguous = True
-    filtered = pattern_raw is not None or keyword_raw is not None
     if ambiguous:
         return "test", None, {"commands": 1, "test_attempts": 1}
-    if filtered:
-        payload: Record = {
-            "operation": "test",
-            "snapshot": _snapshot_digest(cwd),
-            "pattern": pattern,
-            "keyword": keyword,
-            "start": _safe_relative_path(start) if start is not None else None,
-        }
-        return "test", _digest(payload), {"commands": 1, "test_attempts": 1}
-    payload = {"operation": "full_suite", "snapshot": _snapshot_digest(cwd)}
-    return "full_suite", _digest(payload), {"commands": 1, "full_suites": 1}
+    default_pattern = pattern_raw is None or pattern_raw == "test*.py"
+    filtered = keyword_raw is not None or not default_pattern
+    canonical_full = (
+        not filtered
+        and start in FULL_DISCOVERY_SCOPES
+        and top_level in (None, start)
+    )
+    payload: Record = {
+        "operation": "full_suite" if canonical_full else "test",
+        "runner": "unittest.discover",
+        "snapshot": _snapshot_digest(cwd),
+        "start": start,
+        "top_level": top_level,
+        "pattern": pattern,
+        "keyword": keyword,
+    }
+    if canonical_full:
+        return "full_suite", _digest(payload), {"commands": 1, "full_suites": 1}
+    return "test", _digest(payload), {"commands": 1, "test_attempts": 1}
 
 
 def _specmake_subcommand(tokens: list[str]) -> tuple[str | None, list[str]]:
@@ -439,6 +452,109 @@ def _specmake_review(tokens: list[str], project_root: Path) -> tuple[str, str | 
     return operation, _digest(payload), counts
 
 
+def _resolve_git_commit(ref: str, cwd: Path) -> str | None:
+    if (
+        not isinstance(ref, str)
+        or not re.fullmatch(r"[A-Za-z0-9_./-]{1,128}", ref)
+        or ref.startswith("-")
+        or ".." in ref
+    ):
+        return None
+    run = subprocess.run(
+        ["git", "rev-parse", "--verify", f"{ref}^{{commit}}"],
+        cwd=cwd, capture_output=True, text=True, check=False,
+    )
+    resolved = run.stdout.strip()
+    if run.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", resolved):
+        return None
+    return resolved
+
+
+def _specmake_next(
+    tokens: list[str], cwd: Path, project_root: Path
+) -> tuple[str, str | None, dict[str, int]]:
+    values: dict[str, str] = {}
+    baselines_raw: list[str] = []
+    positional: list[str] = []
+    boolean_flags = {"--json", "--public", "--html", "--renewals"}
+    value_flags = {"--target", "--ledger", "--baseline", "--project"}
+    ambiguous = False
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if token in boolean_flags:
+            values[token] = "1"
+            index += 1
+            continue
+        matched = False
+        for flag in value_flags:
+            if token == flag:
+                if index + 1 >= len(tokens):
+                    ambiguous = True
+                    index += 1
+                    matched = True
+                    break
+                value = tokens[index + 1]
+                if flag == "--baseline":
+                    baselines_raw.append(value)
+                else:
+                    values[flag] = value
+                index += 2
+                matched = True
+                break
+            if token.startswith(flag + "="):
+                value = token.partition("=")[2]
+                if flag == "--baseline":
+                    baselines_raw.append(value)
+                else:
+                    values[flag] = value
+                index += 1
+                matched = True
+                break
+        if matched:
+            continue
+        if token.startswith("-"):
+            ambiguous = True
+            index += 1
+            continue
+        positional.append(token)
+        index += 1
+    if "--ledger" in values:
+        ambiguous = True
+    if len(positional) > 1:
+        ambiguous = True
+    requirement = None
+    if positional:
+        if SAFE_ID_TOKEN.fullmatch(positional[0]):
+            requirement = positional[0]
+        else:
+            ambiguous = True
+    target_raw = values.get("--target")
+    if target_raw is not None and not SAFE_TARGET.fullmatch(target_raw):
+        ambiguous = True
+    resolved_baselines: list[str] = []
+    for raw in baselines_raw:
+        resolved = _resolve_git_commit(raw, project_root)
+        if resolved is None:
+            ambiguous = True
+            break
+        resolved_baselines.append(resolved)
+    if ambiguous:
+        return "guidance_inspection", None, {"commands": 1}
+    payload = {
+        "operation": "guidance_inspection",
+        "mode": "renewals" if "--renewals" in values else "guidance",
+        "snapshot": _snapshot_digest(project_root),
+        "requirement": requirement,
+        "target": target_raw if target_raw and SAFE_TARGET.fullmatch(target_raw) else None,
+        "baselines": sorted(set(resolved_baselines)),
+        "json": "--json" in values,
+        "public": "--public" in values,
+        "html": "--html" in values,
+    }
+    return "guidance_inspection", _digest(payload), {"commands": 1}
+
+
 def classify_command(argv: list[str], cwd: Path, meta: Record) -> tuple[str, str | None, dict[str, int]]:
     """Return an allowlisted operation, semantic digest and initial counts; never hash raw argv."""
     if not argv:
@@ -491,19 +607,7 @@ def classify_command(argv: list[str], cwd: Path, meta: Record) -> tuple[str, str
                     "requirement": requirement if requirement and SAFE_ID_TOKEN.fullmatch(requirement) else None,
                 }), {"commands": 1}
             if subcommand == "next":
-                requirement = next(
-                    (token for token in sub_tokens if SAFE_ID_TOKEN.fullmatch(token)), None
-                )
-                target = _flag_value(sub_tokens, "--target")
-                safe_target = target if isinstance(target, str) and SAFE_TARGET.fullmatch(target) else None
-                return "guidance_inspection", _digest({
-                    "operation": "guidance_inspection",
-                    "snapshot": _snapshot_digest(project_root),
-                    "requirement": requirement,
-                    "target": safe_target,
-                    "json": "--json" in sub_tokens,
-                    "public": "--public" in sub_tokens,
-                }), {"commands": 1}
+                return _specmake_next(sub_tokens, cwd, project_root)
             if subcommand == "index":
                 return "index", _digest({
                     "operation": "index", "snapshot": _snapshot_digest(project_root),
@@ -1092,17 +1196,76 @@ def _replay_report(
     }
 
 
+REPLAY_IDENTITY_FIELDS = (
+    "version", "instrument_version", "instrument_revision", "revision", "dirty",
+    "base_sha", "scenario", "size", "variant", "fixture_digest", "config_digest",
+    "environment", "cache_state",
+)
+
+
+def _validate_replay_identity(report: Record) -> list[str]:
+    if not isinstance(report, dict):
+        return ["invalid replay report"]
+    errors: list[str] = []
+    missing = [key for key in REPLAY_IDENTITY_FIELDS if key not in report]
+    if missing:
+        errors.append("missing replay identity fields: " + ", ".join(missing))
+        return errors
+    if type(report.get("version")) is not int or report.get("version") != 1:
+        errors.append("invalid replay version")
+    if not isinstance(report.get("instrument_version"), str) or not report["instrument_version"].strip():
+        errors.append("invalid instrument_version")
+    if not isinstance(report.get("instrument_revision"), str) or not re.fullmatch(
+        r"[A-Za-z0-9_.-]{1,128}", report["instrument_revision"]
+    ):
+        errors.append("invalid instrument_revision")
+    if not isinstance(report.get("revision"), str) or not re.fullmatch(
+        r"[A-Za-z0-9_.-]{1,128}", report["revision"]
+    ):
+        errors.append("invalid revision")
+    if not isinstance(report.get("dirty"), bool):
+        errors.append("invalid dirty state")
+    if not isinstance(report.get("base_sha"), str) or not recorder.SAFE_SHA.fullmatch(report["base_sha"]):
+        errors.append("invalid base_sha")
+    if not isinstance(report.get("scenario"), str) or not recorder.SAFE_ID.fullmatch(report["scenario"]):
+        errors.append("invalid scenario")
+    if type(report.get("size")) is not int or report["size"] < 0:
+        errors.append("invalid size")
+    if not isinstance(report.get("variant"), str) or not recorder.SAFE_ID.fullmatch(report["variant"]):
+        errors.append("invalid variant")
+    if not isinstance(report.get("fixture_digest"), str) or not recorder.SHA256.fullmatch(report["fixture_digest"]):
+        errors.append("invalid fixture_digest")
+    if not isinstance(report.get("config_digest"), str) or not recorder.SHA256.fullmatch(report["config_digest"]):
+        errors.append("invalid config_digest")
+    environment = report.get("environment")
+    if (
+        not isinstance(environment, dict)
+        or set(environment) != {"python", "os"}
+        or any(not isinstance(environment.get(key), str) or not environment[key].strip() for key in ("python", "os"))
+    ):
+        errors.append("invalid environment")
+    if not isinstance(report.get("cache_state"), str) or not recorder.SAFE_ID.fullmatch(report["cache_state"]):
+        errors.append("invalid cache_state")
+    return errors
+
+
 def compare_replay_reports(
     left: Record,
     right: Record,
     *,
     allow_revision_change: bool = False,
 ) -> list[str]:
-    """Compare saved replay identity before treating two runs as an equivalent pair."""
+    """Validate saved v1 identity before treating two replay runs as an equivalent pair."""
     errors: list[str] = []
+    left_errors = _validate_replay_identity(left)
+    right_errors = _validate_replay_identity(right)
+    if left_errors or right_errors:
+        errors.extend(f"left: {item}" for item in left_errors)
+        errors.extend(f"right: {item}" for item in right_errors)
+        return errors
     common = (
         "version", "instrument_version", "scenario", "size", "variant",
-        "fixture_digest", "config_digest", "environment",
+        "fixture_digest", "config_digest", "environment", "cache_state",
     )
     if not allow_revision_change:
         common += ("revision", "dirty", "instrument_revision", "base_sha", "source_instrumented")

@@ -474,6 +474,17 @@ class Recording(unittest.TestCase):
         self.assertEqual(
             tool.compare_replay_reports(original_on, candidate_vs_base, allow_revision_change=True), []
         )
+        self.assertTrue(tool.compare_replay_reports({}, {}))
+        missing_fixture = [json.loads(json.dumps(original_on)), json.loads(json.dumps(original_off))]
+        for report in missing_fixture:
+            report.pop("fixture_digest")
+            if isinstance(report.get("identity"), dict):
+                report["identity"].pop("fixture_digest", None)
+        self.assertTrue(tool.compare_replay_reports(*missing_fixture))
+        cache_pair = [json.loads(json.dumps(original_on)), json.loads(json.dumps(original_off))]
+        cache_pair[0]["cache_state"] = "cold"
+        cache_pair[1]["cache_state"] = "warm"
+        self.assertTrue(tool.compare_replay_reports(*cache_pair))
         for field, value in (("blockers", ["unexpected"]), ("fallback", ["ambiguous"])):
             copy = self._copy_source("tampered-" + field)
             workload = copy / "tests/fixtures/workflow_effort/shared_workload.py"
@@ -629,6 +640,57 @@ class Recording(unittest.TestCase):
         )
         self.assertEqual(full[0], "full_suite")
         self.assertEqual(full[2].get("full_suites"), 1)
+        fixture_discovery = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/fixtures"], ROOT, meta
+        )
+        typing_discovery = tool.classify_command(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests/typing"], ROOT, meta
+        )
+        self.assertNotEqual(fixture_discovery[0], "full_suite")
+        self.assertNotEqual(typing_discovery[0], "full_suite")
+        self.assertEqual(fixture_discovery[2].get("full_suites", 0), 0)
+        self.assertEqual(typing_discovery[2].get("full_suites", 0), 0)
+        self.assertIsNotNone(fixture_discovery[1])
+        self.assertIsNotNone(typing_discovery[1])
+        self.assertNotEqual(fixture_discovery[1], typing_discovery[1])
+        # Repeating the same focused selection is a positive command-repeat control.
+        recorder.create_session(self.root, "focused-repeat", "probe", BASE, revision=BASE, dirty=False)
+        focused_argv = [
+            sys.executable, "-m", "unittest", "discover", "-s", "tests/python",
+            "-p", "test_development.py", "-k", "test_acceptance_and_mapping",
+        ]
+        for _ in range(2):
+            code, _, _, _ = tool.run_command(
+                self.root, "focused-repeat", "test", focused_argv, capture=True, cwd=ROOT,
+            )
+            self.assertEqual(code, 0)
+        recorder.finish_session(self.root, "focused-repeat", "complete")
+        focused_repeat = recorder.export_session(self.root, "focused-repeat")
+        self.assertEqual(focused_repeat["summary"]["focused_attempts"], 2)
+        self.assertEqual(focused_repeat["summary"]["full_suites"], 0)
+        self.assertEqual(focused_repeat["summary"]["command_repeats"], 1)
+        next_head = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "next", "--renewals",
+             "--baseline", "HEAD", "--json"],
+            ROOT, meta,
+        )
+        next_base = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "next", "--renewals",
+             "--baseline", "0a0041e", "--json"],
+            ROOT, meta,
+        )
+        self.assertEqual(next_head[0], "guidance_inspection")
+        self.assertEqual(next_base[0], "guidance_inspection")
+        self.assertIsNotNone(next_head[1])
+        self.assertIsNotNone(next_base[1])
+        self.assertNotEqual(next_head[1], next_base[1])
+        unsupported_next = tool.classify_command(
+            [sys.executable, "implementations/python/specmake.py", "next", "FR-11",
+             "--ledger", f"/tmp/{SENTINEL}"],
+            ROOT, meta,
+        )
+        self.assertIsNone(unsupported_next[1])
+        self.assertNotIn(SENTINEL, json.dumps(unsupported_next))
         ambiguous = tool.classify_command(
             [sys.executable, "-m", "unittest", "discover", "-k"], ROOT, meta
         )
