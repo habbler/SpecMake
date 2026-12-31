@@ -739,7 +739,7 @@
       "AC-68",
       "FM-62"
     ],
-    "digest": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+    "digest": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
     "id": "AC-73",
     "path": "tests/abstract/evidence-guidance.md",
     "title": "Behavioural readiness coverage and faulty controls"
@@ -762,7 +762,7 @@
       "AC-74",
       "FM-64"
     ],
-    "digest": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
+    "digest": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
     "id": "AC-75",
     "path": "tests/abstract/evidence-guidance.md",
     "title": "Pre-PR readiness summary, growth and determinism"
@@ -1385,7 +1385,7 @@
   },
   {
     "depends": [],
-    "digest": "487f730d95c2af3656e49434a6c5ae2e27abdb4d46e1de54b5a7509b1c9f7fd2",
+    "digest": "076470ff35f66de289c1ea6f5da8ac8ca1b4422bac5d76731bca18e3e98e797a",
     "id": "ADR-54",
     "path": "architecture/decisions/evidence-readiness.md",
     "title": "Trusted behavioural readiness and advisory pre-PR summary"
@@ -2364,7 +2364,7 @@
       "FM-57",
       "FR-72"
     ],
-    "digest": "a8cb96ce34eee1194fc2ca276872f4172509c5277c62526e3e67085b7bdeedd5",
+    "digest": "31f0f510e6a79272fac00ad2f88a58be7d004a0abf97fd5476995a688753541e",
     "id": "FM-62",
     "path": "specifications/formal/evidence-guidance.md",
     "title": "Trusted behavioural readiness decision"
@@ -2387,7 +2387,7 @@
       "FM-63",
       "FR-74"
     ],
-    "digest": "1254d9705d9242de993cd4e5b0b3cfcc3e0b48c2869568b5ae0930b4ae44d215",
+    "digest": "97bf44b8a183f91be7de35c87f59d0c04fb5c33c3d2fab6ddf45e0aae5d0550a",
     "id": "FM-64",
     "path": "specifications/formal/evidence-guidance.md",
     "title": "Readiness summary projection and growth accounting"
@@ -3245,7 +3245,7 @@
       "FR-65",
       "FR-67"
     ],
-    "digest": "7e6e969008f80242a83108bf67080415e0723d4b7092da268580283f8fd06b49",
+    "digest": "2d22c3278a8742af76924bb62d8337036543684cfb3d2b80d57f9bb0d0ccc719",
     "id": "FR-72",
     "path": "specifications/functional/evidence-guidance.md",
     "title": "Require current behavioural coverage and distinguish faulty controls for new framework delivery"
@@ -3274,7 +3274,7 @@
       "FR-72",
       "FR-73"
     ],
-    "digest": "8cdb9065e8d674ea46bd48184aace4cf75d168dcd7aac6d16f1070a13e2a0527",
+    "digest": "239df30a0f270b9d4741cdca85ed1b589eff1126398c0e83e729b5aca12d64e8",
     "id": "FR-74",
     "path": "specifications/functional/evidence-guidance.md",
     "title": "Give one inexpensive versioned pre-PR readiness summary"
@@ -3708,7 +3708,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "ed0cc2c299e70e7b48d354a2ee763e7b04171648a31e2742b9856c060d7b1198",
+    "digest": "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -3780,7 +3780,7 @@
     "depends": [
       "SK-15"
     ],
-    "digest": "c80bf1a8e3a4d534403dc007f400bf8356ab78b1cbed1822c9c641e23adc415a",
+    "digest": "4d08d2319d6e4deff5cd0406d0058d6743ce8a5ee71956bccfc31deef856a0cb",
     "id": "PROC-15",
     "path": ".agents/skills/prepare-pull-request/SKILL.md",
     "title": "prepare-pull-request"

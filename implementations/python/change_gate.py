@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import ast
-import json
-import os
 import sys
 from pathlib import Path
 
@@ -117,13 +115,20 @@ def violations(base: Path, root: Path, changes: list[str]) -> list[str]:
     return sorted(errors)
 
 
-def run(root: Path, repo: Path, revision: str) -> int:
+def run(root: Path, repo: Path, revision: str, candidate_root: Path | None = None) -> int:
+    """Check the candidate snapshot against the accepted Git revision.
+
+    When invoked from a trusted base archive, ``root`` is the base root and
+    ``candidate_root`` is the materialized candidate snapshot; imports and the
+    readiness decision therefore come from the accepted base revision.
+    """
+    candidate = candidate_root or root
     with revisions.tree(repo, revision) as (base, commit):
-        changes = subjects(base, root)
-        errors = violations(base, root, changes) if changes else []
-        errors.extend(guidance.violations(root))
+        changes = subjects(base, candidate)
+        errors = violations(base, candidate, changes) if changes else []
+        errors.extend(guidance.violations(candidate))
         try:
-            errors.extend(relevance_gate.violations(root, specmake.index, base, framework=True))
+            errors.extend(relevance_gate.violations(candidate, specmake.index, base, framework=True))
         except (ValueError, KeyError, OSError) as exc:
             errors.append(f"Relevance: {exc}")
         # Bootstrap: the trusted base must already contain the readiness verifier.
@@ -132,49 +137,9 @@ def run(root: Path, repo: Path, revision: str) -> int:
         if (base / "implementations/python/readiness.py").is_file():
             try:
                 candidate_tree = readiness.staged_tree(repo)
-                decision_env = os.environ.get("SPECMAKE_READINESS_DECISION")
-                controller_verifier_digests = None
-                if decision_env is not None:
-                    if not decision_env:
-                        errors.append("Readiness: controller readiness decision path is empty")
-                    else:
-                        decision_path = Path(decision_env)
-                        if not decision_path.is_absolute():
-                            decision_path = repo / decision_path
-                        decision_path = decision_path.resolve()
-                        decision_error = None
-                        if decision_path.is_relative_to(repo.resolve()):
-                            decision_error = "controller readiness decision must be outside the candidate checkout"
-                        elif not decision_path.is_file():
-                            decision_error = "controller readiness decision file is missing"
-                        else:
-                            try:
-                                decision = json.loads(decision_path.read_text(encoding="utf-8"))
-                            except Exception as exc:
-                                decision_error = f"controller readiness decision is invalid: {exc}"
-                            else:
-                                decision_error = readiness.controller_decision_error(
-                                    decision, base=commit, candidate_tree=candidate_tree
-                                )
-                                if decision_error is None and isinstance(decision, dict):
-                                    approved = decision.get("authorized_verifier_paths", {})
-                                    if not isinstance(approved, dict) or any(
-                                        not isinstance(k, str) or not isinstance(v, str)
-                                        for k, v in approved.items()
-                                    ):
-                                        decision_error = "controller readiness decision has malformed authorized_verifier_paths"
-                                    else:
-                                        controller_verifier_digests = dict(approved)
-                        if decision_error:
-                            errors.append(f"Readiness: {decision_error}")
-                # A controller decision never replaces admission: it must be valid for the
-                # exact objects, and readiness is still recomputed from controller evidence
-                # (the external ledger when supplied). Normal local hooks have no handoff
-                # and perform the same offline verification.
                 errors.extend(readiness.admission_errors(
-                    base, root, repo=repo, baseline=revision, candidate_tree=candidate_tree,
+                    base, candidate, repo=repo, baseline=revision, candidate_tree=candidate_tree,
                     index_fn=specmake.index,
-                    controller_verifier_digests=controller_verifier_digests,
                 ))
             except (ValueError, KeyError, OSError) as exc:
                 errors.append(f"Readiness: {exc}")
@@ -186,6 +151,7 @@ def run(root: Path, repo: Path, revision: str) -> int:
 
 if __name__ == "__main__":
     try:
-        sys.exit(run(Path(__file__).resolve().parents[2], Path.cwd(), sys.argv[1]))
+        candidate = Path(sys.argv[2]) if len(sys.argv) > 2 else None
+        sys.exit(run(Path(__file__).resolve().parents[2], Path.cwd(), sys.argv[1], candidate))
     except (OSError, ValueError, KeyError) as exc:
         sys.exit(f"FR-28/FR-34: {exc}")

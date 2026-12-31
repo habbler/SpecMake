@@ -11,9 +11,17 @@ if grep -Ev '^(100644|100755) blob ' "$snapshot/entries" >&2; then
     echo "FR-28 requires regular tracked files" >&2
     exit 1
 fi
-mkdir "$snapshot/project"
+mkdir "$snapshot/project" "$snapshot/base"
 git checkout-index --all --prefix="$snapshot/project/"
-python3 -B "$snapshot/project/implementations/python/change_gate.py" "$base"
+git archive "$base" | tar -x -C "$snapshot/base"
+base_gate="$snapshot/base/implementations/python/change_gate.py"
+# Run the accepted base's gate so readiness and verifier policy are base-owned.
+python3 -B "$base_gate" "$base" "$snapshot/project"
+if ! grep -q 'candidate_root' "$base_gate"; then
+    # Legacy base: the old gate above enforces its authorization rule against the
+    # staged index; the candidate gate supplies the ordinary evidence checks.
+    python3 -B "$snapshot/project/implementations/python/change_gate.py" "$base"
+fi
 if ! git diff --cached --quiet --no-ext-diff "$base" -- implementations/python; then
     python3 -B "$snapshot/project/implementations/python/specmake.py" --project "$snapshot/project" check
 fi

@@ -826,6 +826,7 @@ def assess(
     binding_baseline: t.Record | t.Sequence[t.Record] | None = None,
     claim_ledger: t.Path | None = None,
     claim_results: t.Record | None = None,
+    trusted_root: t.Path | None = None,
 ) -> t.Record:
     cfg, area = project.config(root)
     repo, bindings = github_issues.settings(cfg, area, groups)
@@ -851,6 +852,7 @@ def assess(
         claim_evaluation = evidence_guidance.evaluate_claims(
             root, rows, ledger_path=claim_ledger,
             passed_tests=passed if record.get("result") == "passed" else set(),
+            trusted_root=trusted_root,
         )
         claim_inputs = claim_evaluation["review_inputs"]
         if claim_results is not None:

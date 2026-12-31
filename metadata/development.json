@@ -556,7 +556,7 @@
     ],
     "FR-72": [
       "implemented",
-      "Require behavioural coverage with frozen expectations and rejected faulty controls for new framework delivery, with trusted scope and shared pure guidance/admission decision.",
+      "Require behavioural coverage with frozen expectations and rejected faulty controls for new framework delivery, with a trusted Git baseline, base-owned evaluator, review_required reporting for protected verifier changes and shared pure guidance/admission decision.",
       [
         "AC-73"
       ]
@@ -570,7 +570,7 @@
     ],
     "FR-74": [
       "implemented",
-      "Provide a versioned deterministic pre-PR readiness summary with growth categories, advisory thresholds, public redaction and unavailable measurements.",
+      "Provide a versioned deterministic pre-PR readiness summary with independent-review-required status, growth categories, advisory thresholds, public redaction and unavailable measurements.",
       [
         "AC-75"
       ]
@@ -1043,7 +1043,8 @@
       "G6 · Behavioural readiness and pre-PR summary",
       "Meet AC-73 through AC-75 with independent fixtures, trusted controls, advisory repeated-review signal and deterministic readiness output.",
       [
-        "OBL-56"
+        "OBL-56",
+        "OBL-58"
       ],
       [
         "FR-72",

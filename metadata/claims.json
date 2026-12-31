@@ -114,16 +114,15 @@
     {
       "case": "AC-73",
       "expected_outcome": {
-        "exit_code": 1,
+        "exit_code": 0,
         "result": {
-          "gap_kinds": [
-            "verifier_self_authorization"
-          ],
-          "overall": "blocked"
+          "gap_kinds": [],
+          "overall": "ready",
+          "review_required": true
         }
       },
       "faulty_control": {
-        "intended_reason": "verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)",
+        "intended_reason": "no behavioural claim covers FR-02/AC-02 for target python",
         "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
       },
       "id": "CLM-73-ADMISSION",

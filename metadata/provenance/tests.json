@@ -1,5 +1,5 @@
 {
-  "inputs": "6c7ef403ace1e2b9ce7e52041350cc467c2af488ba77abd1e25f7082039c80ec",
+  "inputs": "211f8dd5bb986f552dd15db2a2ce65fe72230d77eece143fc5c5723242209099",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -240,6 +240,7 @@
     "test_readiness.ReadinessTests.test_faulty_controls_payload_changes_and_trust_boundaries",
     "test_readiness.ReadinessTests.test_growth_categories_thresholds_renames_binary_and_metrics",
     "test_readiness.ReadinessTests.test_legacy_framework_and_consumer_are_preserved",
+    "test_readiness.ReadinessTests.test_local_no_secret_flow_and_two_integration_cycles",
     "test_readiness.ReadinessTests.test_repeated_review_additions_and_shared_decision_counting",
     "test_readiness.ReadinessTests.test_staged_snapshot_unstaged_edits_invalid_inputs_and_determinism",
     "test_readiness.ReadinessTests.test_uncovered_acceptance_blocks_and_controlled_claims_are_ready",

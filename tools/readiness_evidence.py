@@ -297,23 +297,33 @@ def _scenario_admission(root: Path) -> dict:
         (project / "implementations/python").mkdir(parents=True)
         (project / "implementations/python/readiness.py").write_text("# verifier v1\n", encoding="utf-8")
         base = _init_repo(project)
-        (project / "implementations/python/readiness.py").write_text("# verifier v2\n", encoding="utf-8")
+        _add_fr(project, acs=("AC-02",))
+        (project / "implementations/python/readiness.py").write_text("# verifier v2 always ready\n", encoding="utf-8")
+        ledger = _controlled_claims(project, _candidate_sm(root), ("AC-02",))
         _git(project, "add", ".")
         tree = _git(project, "write-tree")
-        rc, parsed, err = _run_cli(root, project, ["next", "--readiness", "--baseline", base, "--candidate-tree", tree, "--json"])
-        good = _observation(rc, parsed, err, lambda p: {
-            "overall": p.get("overall"),
-            "gap_kinds": sorted({str(g.get("kind")) for g in p.get("blocking_gaps", [])}),
-        }, _first_gap_reason)
-        auth = Path(tmp) / "auth.json"
-        _write_json(auth, {"version": 1, "authorizations": [{
-            "authority": "implementer", "reason": "self approved", "base": base, "candidate_tree": tree,
-        }]})
-        rc2, parsed2, err2 = _run_cli(root, project, ["next", "--readiness", "--baseline", base, "--candidate-tree", tree, "--authorization", str(auth), "--json"])
-        faulty = _observation(rc2, parsed2, err2, lambda p: {
-            "overall": p.get("overall"),
-            "gap_kinds": sorted({str(g.get("kind")) for g in p.get("blocking_gaps", [])}),
-        }, _first_gap_reason)
+        rc, parsed, err = _run_cli(
+            root, project,
+            ["next", "--readiness", "--baseline", base, "--candidate-tree", tree, "--ledger", str(ledger), "--json"],
+        )
+        def admission_payload(p: dict) -> dict:
+            review = p.get("review_required") if isinstance(p.get("review_required"), dict) else {}
+            return {
+                "overall": p.get("overall"),
+                "gap_kinds": sorted({str(g.get("kind")) for g in p.get("blocking_gaps", [])}),
+                "review_required": bool(review.get("required")),
+            }
+        good = _observation(rc, parsed, err, admission_payload, lambda p: "")
+        cfg = json.loads((project / "metadata/claims.json").read_text(encoding="utf-8"))
+        cfg["claims"] = []
+        _write_json(project / "metadata/claims.json", cfg)
+        _git(project, "add", ".")
+        tree2 = _git(project, "write-tree")
+        rc2, parsed2, err2 = _run_cli(
+            root, project,
+            ["next", "--readiness", "--baseline", base, "--candidate-tree", tree2, "--ledger", str(ledger), "--json"],
+        )
+        faulty = _observation(rc2, parsed2, err2, admission_payload, _first_gap_reason)
     return {"good": good, "faulty": faulty}
 
 
@@ -544,15 +554,15 @@ SCENARIOS = {
 
 EXPECTED_CASE_DIGESTS = {
     "AC-58": "4d93bbb7d09a2f8fb83d9d66a56571afa29a8f896d16cde3de1ecfe84ac31f3e",
-    "AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+    "AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
     "AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
-    "AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
+    "AC-75": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
 }
 
 # Independently frozen from evaluator-owned fixtures and reviewed acceptance revisions.
-EXPECTED_OBSERVATIONS = {'CLM-73-ADMISSION': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)', 'result': {'gap_kinds': ['stale_verifier_authorization'], 'overall': 'blocked'}}, 'good': {'exit_code': 1, 'json_valid': True, 'reason': 'candidate modifies trusted readiness verifier inputs without independent authority: implementations/python/readiness.py (no independent authorization was supplied)', 'result': {'gap_kinds': ['verifier_self_authorization'], 'overall': 'blocked'}}}, 'CLM-73-CONTROLS': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'faulty control passed instead of failing', 'result': {'gap_kinds': ['claim_gap'], 'overall': 'blocked'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'gap_kinds': [], 'overall': 'ready'}}}, 'CLM-73-COVERAGE': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-03 for target python', 'result': {'covered_acceptance': ['AC-02'], 'overall': 'blocked', 'uncovered_acceptance': ['AC-03']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}}}, 'CLM-73-LEGACY': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'claims_required': True, 'overall': 'blocked', 'required_scope': ['FR-02/AC-02']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'claims_required': False, 'overall': 'ready', 'required_scope': []}}}, 'CLM-74-ADDITIONS': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'no repeated_reason_addition group formed', 'result': {'affected_count': 0, 'count': 0, 'groups': 0, 'kind': 'repeated_reason_addition'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}}}, 'CLM-75-GROWTH': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'growth advisory thresholds were not reached', 'result': {'generated_added': 0, 'implementation_added': 1000, 'overall': 'ready', 'warnings': 0}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}}}, 'CLM-75-SNAPSHOT': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'blocked', 'staged': True, 'unstaged_differences': False}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}}}
-EXPECTED_CLAIM_RESULTS = {'CLM-73-ADMISSION': {'gap_kinds': ['verifier_self_authorization'], 'overall': 'blocked'}, 'CLM-73-CONTROLS': {'gap_kinds': [], 'overall': 'ready'}, 'CLM-73-COVERAGE': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}, 'CLM-73-LEGACY': {'claims_required': False, 'overall': 'ready', 'required_scope': []}, 'CLM-74-ADDITIONS': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}, 'CLM-75-GROWTH': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}, 'CLM-75-SNAPSHOT': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}
-EXPECTED_FAULTY_REASONS = {'CLM-73-ADMISSION': 'verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)', 'CLM-73-CONTROLS': 'faulty control passed instead of failing', 'CLM-73-COVERAGE': 'no behavioural claim covers FR-02/AC-03 for target python', 'CLM-73-LEGACY': 'no behavioural claim covers FR-02/AC-02 for target python', 'CLM-74-ADDITIONS': 'no repeated_reason_addition group formed', 'CLM-75-GROWTH': 'growth advisory thresholds were not reached', 'CLM-75-SNAPSHOT': 'no behavioural claim covers FR-02/AC-02 for target python'}
+EXPECTED_OBSERVATIONS = {'CLM-73-ADMISSION': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'gap_kinds': ['uncovered_acceptance'], 'overall': 'blocked', 'review_required': True}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'gap_kinds': [], 'overall': 'ready', 'review_required': True}}}, 'CLM-73-CONTROLS': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'faulty control passed instead of failing', 'result': {'gap_kinds': ['claim_gap'], 'overall': 'blocked'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'gap_kinds': [], 'overall': 'ready'}}}, 'CLM-73-COVERAGE': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-03 for target python', 'result': {'covered_acceptance': ['AC-02'], 'overall': 'blocked', 'uncovered_acceptance': ['AC-03']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}}}, 'CLM-73-LEGACY': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'claims_required': True, 'overall': 'blocked', 'required_scope': ['FR-02/AC-02']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'claims_required': False, 'overall': 'ready', 'required_scope': []}}}, 'CLM-74-ADDITIONS': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'no repeated_reason_addition group formed', 'result': {'affected_count': 0, 'count': 0, 'groups': 0, 'kind': 'repeated_reason_addition'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}}}, 'CLM-75-GROWTH': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'growth advisory thresholds were not reached', 'result': {'generated_added': 0, 'implementation_added': 1000, 'overall': 'ready', 'warnings': 0}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}}}, 'CLM-75-SNAPSHOT': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'blocked', 'staged': True, 'unstaged_differences': False}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}}}
+EXPECTED_CLAIM_RESULTS = {'CLM-73-ADMISSION': {'gap_kinds': [], 'overall': 'ready', 'review_required': True}, 'CLM-73-CONTROLS': {'gap_kinds': [], 'overall': 'ready'}, 'CLM-73-COVERAGE': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}, 'CLM-73-LEGACY': {'claims_required': False, 'overall': 'ready', 'required_scope': []}, 'CLM-74-ADDITIONS': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}, 'CLM-75-GROWTH': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}, 'CLM-75-SNAPSHOT': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}
+EXPECTED_FAULTY_REASONS = {'CLM-73-ADMISSION': 'no behavioural claim covers FR-02/AC-02 for target python', 'CLM-73-CONTROLS': 'faulty control passed instead of failing', 'CLM-73-COVERAGE': 'no behavioural claim covers FR-02/AC-03 for target python', 'CLM-73-LEGACY': 'no behavioural claim covers FR-02/AC-02 for target python', 'CLM-74-ADDITIONS': 'no repeated_reason_addition group formed', 'CLM-75-GROWTH': 'growth advisory thresholds were not reached', 'CLM-75-SNAPSHOT': 'no behavioural claim covers FR-02/AC-02 for target python'}
 
 
 EXPECTED_OBSERVATIONS['CLM-58-BOUNDARY'] = {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'boundary mutant survived without the age-18 example', 'result': {'outcome': 'survived', 'passed': False, 'source_preserved': True, 'witness': None}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'outcome': 'killed', 'passed': True, 'source_preserved': True, 'witness': [18]}}}
@@ -654,67 +664,13 @@ def _atomic_write_text(path: Path, text: str) -> None:
 
 
 def _select_producer(project: Path, base: str, tree: str) -> str:
-    """Called from the controller archive, before executing any candidate bytes."""
+    """Select the trusted evaluator from the accepted base revision, never the candidate."""
     path = "tools/readiness_evidence.py"
-    candidate = subprocess.check_output(["git", "show", f"{tree}:{path}"], cwd=project)
-    digest = _sha(candidate)
-    if candidate == Path(__file__).read_bytes():
-        return digest
-    raw_env = os.environ.get("READINESS_AUTH_JSON") or ""
-    try:
-        raw = json.loads(raw_env) if raw_env.strip() else None
-    except json.JSONDecodeError as exc:
-        raise SystemExit(f"producer upgrade requires valid authorization JSON: {exc}") from exc
-    if (
-        isinstance(raw, dict)
-        and type(raw.get("version")) is int
-        and raw["version"] == 1
-        and isinstance(raw.get("authorizations"), list)
-    ):
-        entries = [e for e in raw["authorizations"] if isinstance(e, dict)]
-    elif isinstance(raw, dict) and any(k in raw for k in ("authority", "approved_by", "approved")):
-        entries = [raw]
-    elif isinstance(raw, list):
-        entries = [e for e in raw if isinstance(e, dict)]
-    else:
-        raise SystemExit("producer upgrade requires independent versioned authorization")
-    base_tree_proc = subprocess.run(
-        ["git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{tree}}"],
-        cwd=project, capture_output=True, text=True, check=False,
-    )
-    base_tree = base_tree_proc.stdout.strip() if base_tree_proc.returncode == 0 else None
-    valid_bases = {value for value in (base, base_tree) if value}
-    pins: list[dict] = []
-    for entry in entries:
-        entry_base = entry.get("base", entry.get("base_commit", entry.get("baseline")))
-        if not isinstance(entry_base, str) or entry_base not in valid_bases:
-            continue
-        entry_tree = entry.get("candidate_tree", entry.get("tree", entry.get("candidate")))
-        if entry_tree is not None and entry_tree != tree:
-            continue
-        raw_paths = entry.get("paths", entry.get("digests"))
-        if isinstance(raw_paths, dict):
-            if raw_paths.get(path) != digest:
-                continue
-        elif raw_paths is None:
-            if not (bool(entry_tree) and entry_tree == tree):
-                continue
-        else:
-            continue
-        authority = entry.get("authority", entry.get("approved_by", entry.get("approved")))
-        reason = entry.get("reason")
-        if (
-            not isinstance(authority, str)
-            or not authority.strip()
-            or authority.strip().lower() in ("implementer", "candidate", "self", "author", "agent")
-            or not isinstance(reason, str)
-            or not reason.strip()
-        ):
-            continue
-        pins.append(entry)
-    if not pins:
-        raise SystemExit("unapproved producer upgrade: no matching independent authorization")
-    return digest
+    base_bytes = subprocess.check_output(["git", "show", f"{base}:{path}"], cwd=project)
+    executing = Path(__file__).resolve().read_bytes()
+    if base_bytes != executing:
+        raise SystemExit("trusted producer does not match the accepted base revision")
+    return _sha(base_bytes)
 
 
 def _observe_snapshot(snapshot: Path, claims_cfg: dict, temp_home: str) -> dict:
@@ -751,31 +707,6 @@ def _validate_observations(claim_id: str, observation: dict) -> None:
         raise SystemExit(
             f"{claim_id}: observed {_canonical(observation)} != frozen expectation {_canonical(expected)}"
         )
-
-
-def _py312_ast_dump(node: object) -> str:
-    """Reproduce Python 3.12 ast.dump(node, annotate_fields=True, include_attributes=False)."""
-    if isinstance(node, ast.AST):
-        cls = type(node)
-        args: list[str] = []
-        fields = node._fields
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and "type_params" not in fields:
-            fields = (*fields, "type_params")
-        for name in fields:
-            if name == "type_params" and not hasattr(node, name):
-                value: object = []
-            else:
-                try:
-                    value = getattr(node, name)
-                except AttributeError:
-                    continue
-            if value is None and getattr(cls, name, ...) is None:
-                continue
-            args.append(f"{name}={_py312_ast_dump(value)}")
-        return f"{cls.__name__}({', '.join(args)})"
-    if isinstance(node, list):
-        return "[" + ", ".join(_py312_ast_dump(item) for item in node) + "]"
-    return repr(node)
 
 
 def _binding_modules():
@@ -821,17 +752,6 @@ def _canonical_ast_binding_digest(
     )
 
 
-def _py312_ast_dump_binding_digest(snapshot: Path, binding: dict, *, eg=None) -> str | None:
-    if eg is None:
-        eg, _ = _binding_modules()
-    return _binding_digest_with(
-        snapshot,
-        binding,
-        eg,
-        lambda node: _sha(_py312_ast_dump(node).encode("utf-8")),
-    )
-
-
 def _observation_binding_digests_with(snapshot: Path, spec: dict, eg, digest_fn) -> dict[str, str]:
     result: dict[str, str] = {}
     for binding in eg.observation_binding_specs(spec):
@@ -844,8 +764,6 @@ def _observation_binding_digests_with(snapshot: Path, spec: dict, eg, digest_fn)
 def _build_evidence(
     snapshot: Path,
     observations: dict,
-    *,
-    include_py312_compat_records: bool = False,
 ) -> tuple[str, dict[str, str]]:
     eg, python_facts = _binding_modules()
 
@@ -855,14 +773,7 @@ def _build_evidence(
     producers = claims_cfg.get("producers") if isinstance(claims_cfg.get("producers"), dict) else {}
     foreign_producers = {str(name) for name in producers} - owned_producers
     producer = producers.get(default_producer, {}) if isinstance(producers.get(default_producer), dict) else {}
-    evaluator_rel = str(producer.get("evaluator", "tools/readiness_evidence.py"))
-    candidate_evaluator = snapshot / evaluator_rel
     executing_sha = _sha(Path(__file__).resolve().read_bytes())
-    candidate_sha = _sha(candidate_evaluator.read_bytes()) if candidate_evaluator.is_file() else ""
-    if candidate_sha != executing_sha:
-        raise SystemExit(
-            "candidate evaluator differs from the executing trusted producer; independent producer migration required"
-        )
     records: list[dict] = []
     ledger_data: dict[str, str] = {}
     for claim in owned_claims:
@@ -910,7 +821,6 @@ def _build_evidence(
                     f"{cid}: reviewed acceptance clause {case_id} changed; update independent scenario review before renewal"
                 )
             source_sha = ""
-            py312_source_sha = ""
             if subject_bindings:
                 digest = _canonical_ast_binding_digest(
                     snapshot, subject_bindings[0], eg=eg, python_facts=python_facts
@@ -918,21 +828,11 @@ def _build_evidence(
                 if digest is None:
                     raise SystemExit(f"{cid}: missing subject binding {subject_bindings[0]}")
                 source_sha = digest
-                py312_digest = _py312_ast_dump_binding_digest(snapshot, subject_bindings[0], eg=eg)
-                if py312_digest is None:
-                    raise SystemExit(f"{cid}: missing subject binding {subject_bindings[0]}")
-                py312_source_sha = py312_digest
             input_digests = _observation_binding_digests_with(
                 snapshot,
                 obs,
                 eg,
                 lambda root, b: _canonical_ast_binding_digest(root, b, eg=eg, python_facts=python_facts),
-            )
-            py312_input_digests = _observation_binding_digests_with(
-                snapshot,
-                obs,
-                eg,
-                lambda root, b: _py312_ast_dump_binding_digest(root, b, eg=eg),
             )
             run_id = f"run-{obs_id}"
             record = {
@@ -970,18 +870,8 @@ def _build_evidence(
                     "result": expected_faulty["result"],
                 },
             }
-            compat_run_id = f"run-{obs_id}-py312-base"
-            compat_record = {
-                **record,
-                "run_id": compat_run_id,
-                "source_sha256": py312_source_sha,
-                "input_digests": py312_input_digests,
-            }
-            if include_py312_compat_records:
-                records.append(compat_record)
             records.append(record)
             ledger_data[f"{obs_producer}:{run_id}"] = _observation_core_digest(record)
-            ledger_data[f"{obs_producer}:{compat_run_id}"] = _observation_core_digest(compat_record)
     payload = json.dumps({"version": 1, "observations": records}, indent=2, sort_keys=True) + "\n"
     return payload, ledger_data
 
@@ -1127,9 +1017,7 @@ def main() -> int:
         tree_id = tree_identity(snapshot, resolved_tree)
         payload = observe_payload(snapshot, tree_id)
         observations = validate_payload(payload, snapshot, tree_id)
-        payload_text, ledger_data = _build_evidence(
-            snapshot, observations, include_py312_compat_records=True
-        )
+        payload_text, ledger_data = _build_evidence(snapshot, observations)
         output_in_snapshot = (
             args.output is not None
             and not args.candidate_tree
@@ -1145,7 +1033,7 @@ def main() -> int:
                 final_payload = observe_payload(snapshot, final_tree_id)
                 final_observations = validate_payload(final_payload, snapshot, final_tree_id)
                 payload_text, ledger_data = _build_evidence(
-                    snapshot, final_observations, include_py312_compat_records=True
+                    snapshot, final_observations
                 )
             except BaseException:
                 if previous is None:

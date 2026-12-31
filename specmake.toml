@@ -3,7 +3,7 @@ name = "SpecMake"
 schema = 1
 workspace = "."
 workflows = true
-framework_hook_sha256 = "633ee13445ce1a4e3b6f4a8ad27e1a1814071805900496759e8b80ed2a5af5db"
+framework_hook_sha256 = "e78e6bfa705454daeef5aa055e4707e45c31a63efa309c12b55a8ae9ca2d90c8"
 
 [sources]
 sections = ["specifications/**/*.md", "architecture/**/*.md", "rules/**/*.md", "tests/abstract/**/*.md"]

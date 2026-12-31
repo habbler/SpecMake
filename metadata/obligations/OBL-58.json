@@ -1,0 +1,32 @@
+{
+  "title": "Simplify behavioural readiness around a trusted Git baseline and independent integration review",
+  "kind": "development",
+  "question": "Can readiness run from an accepted Git revision without approval secrets, per-file authorization or GitHub infrastructure, report protected verifier changes as review_required without claiming automatic authorization, and keep frozen-base behavioural evidence controlling?",
+  "links": {
+    "requirement": [
+      "FR-72",
+      "FR-74"
+    ],
+    "contract": [
+      "FM-62",
+      "FM-64"
+    ],
+    "acceptance": [
+      "AC-73",
+      "AC-75"
+    ],
+    "decision": [
+      "ADR-54"
+    ]
+  },
+  "cases": {
+    "trusted-git-baseline": "Run local and CI readiness from a pinned accepted commit with its evaluator, policy and frozen expectations, without a remote, network, hosting CLI, approval file or credentials.",
+    "review-required-boundary": "Report changes to base-protected verifier, evaluator, hook or trust inputs as review_required with reasons and changed paths while genuine missing, stale, contradictory or unsupported evidence still blocks.",
+    "no-authorization-ceremony": "Remove authorization files, secrets, environment variables, handoff decisions and candidate producer promotion while preserving snapshot-bound trusted observations, ledger provenance and candidate-data validation."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}
