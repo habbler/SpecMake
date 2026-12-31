@@ -1,0 +1,29 @@
+{
+  "title": "Report identity collisions and validate cross-branch identity reservations",
+  "kind": "development",
+  "question": "Can SpecMake report cross-branch identity collisions from an offline inventory, preview a Git-reviewed reservation ledger without writing, and preflight candidate identifier additions against an unchanged ledger without adding a new gate?",
+  "links": {
+    "requirement": [
+      "FR-76"
+    ],
+    "contract": [
+      "FM-66"
+    ],
+    "acceptance": [
+      "AC-77"
+    ],
+    "decision": [
+      "ADR-57"
+    ]
+  },
+  "cases": {
+    "historical-collisions": "Report exact historical collision sets and reviewed merged-main remaps with incoming reference witnesses without executing historical code.",
+    "reservation-ledger": "Validate optional ledger schema, immutable allocations, deterministic normalization, append-only one-way retirement and read-only preview with stale-ref rejection.",
+    "preflight-controls": "Validate candidate descent, unchanged ledger, active issue allocations, consumed and remaining identifiers, negative controls and legacy advisory output."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

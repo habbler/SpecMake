@@ -5,7 +5,7 @@
       "claim_id": "CLM-73-COVERAGE",
       "config_sha256": "26f8667779e15d8064483219e3b31104d68629caa56e5022804c676e43790b2d",
       "control_sha256": "ecf0d7c1a08e773c9400bca063516c5ea4594c95f656b25e829786233396ceec",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "0b462c3cc696157b3195cc3ad77adf165681e6c24d1f70855ebdc0743a5258e5",
       "faulty": {
@@ -42,7 +42,7 @@
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "c5d6eda3344dd72a60921ec376e3cbf0afcb0ee20c61cf978f15dd29d12fef3a",
         "input:implementations/python/readiness.py:function:readiness.decide": "45bfbf14b36431ba614834f29310cc8ed747a56532a11eb5610cccde06a3b741",
-        "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
         "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "4e9c89f499fa6e5c4913ec83a50b5ddb28c270bc85a7e25b7db2bce37d142566"
       },
       "kind": "control_comparison",
@@ -60,7 +60,7 @@
       "claim_id": "CLM-73-CONTROLS",
       "config_sha256": "cad02df2dbf1e6d07e1a45bdd3bc8ee3030abaa3649888a7e326fdf46aeb99fe",
       "control_sha256": "a62f92a5b4d6bc0ce009659e8585f1c801a2bdeea190c332973667b1fda9bc78",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "50c76904fdb04a8f3c78c1728c34db8c2a185c8c3388b42825bd6f2e1da31192",
       "faulty": {
@@ -89,7 +89,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "af0bc6213018d6d9ba83be01bf5dd365f56302ce252517c131e1166224d66d0b",
-        "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
         "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "c5d6eda3344dd72a60921ec376e3cbf0afcb0ee20c61cf978f15dd29d12fef3a"
       },
       "kind": "control_comparison",
@@ -107,7 +107,7 @@
       "claim_id": "CLM-73-ADMISSION",
       "config_sha256": "e23718a9078a4a9614e1c0a5b979d55a5da4a1d8a9848d91d469499b9fa06d58",
       "control_sha256": "1a8db9dbee991dd0e95101643409881da6e04d5ca8f229dc7c47f8ae7aca5355",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "f277065f18b86bdbc5c0c0b33596c9fdc7c7f58ccbeab9a9a5173fb4b06fdf53",
       "faulty": {
@@ -139,7 +139,7 @@
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/readiness.py:function:readiness.admission_errors": "87891ad012674e5055aa0831db2f2b86f4ff7c696ae33769f6790ce572388b88",
         "input:implementations/python/readiness.py:function:readiness.decide": "45bfbf14b36431ba614834f29310cc8ed747a56532a11eb5610cccde06a3b741",
-        "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
         "subject:implementations/python/change_gate.py:function:change_gate.run": "3e62ca7f2ee2b2897cd8aead1648a29a3a3727f9bbe6a9bfe79606835b9eb132"
       },
       "kind": "control_comparison",
@@ -157,7 +157,7 @@
       "claim_id": "CLM-73-LEGACY",
       "config_sha256": "1d546571178036bc189acb76717c8a14e9f89655555e33de5c4ca034db2a6eb8",
       "control_sha256": "1cc57360463e12d4e6efe9e48c94ad150f8a873f8f3310be163d04efe16e95ea",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "809c48b8d6535617e4193dc4aeb24c69db9602d9d87390a2a4def0a14ab4effd",
       "faulty": {
@@ -188,7 +188,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/readiness.py:function:readiness._claim_supporting_inputs_changed": "0bd4217e48aa9d2c121fd26355702d6837b0a31ed3189ac724d63c89e7194a45",
-        "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
         "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "4e9c89f499fa6e5c4913ec83a50b5ddb28c270bc85a7e25b7db2bce37d142566"
       },
       "kind": "control_comparison",
@@ -206,7 +206,7 @@
       "claim_id": "CLM-74-ADDITIONS",
       "config_sha256": "2a30aee1b77eed685d3ff57f1f90d84f92f7c2eb52aa21818b6eed94bffc0422",
       "control_sha256": "9dad4a78009bf0db66f3b820267edae36c4df91715ebbc0a7476d6fde9935374",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "64f5c7517d5fc04409ff4c8cd35496378edf03de9937f1b6ce50c204db2e7e83",
       "faulty": {
@@ -237,7 +237,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
         "input:implementations/python/evidence_guidance.py:function:evidence_guidance._extract_added_passages": "6fd39f257f6d768bd382bef3bc7dd6f241d24d5baa6efea02b97e9d9cac31163",
-        "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
         "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.inspect_renewals": "879dcc565f9f96ecf26ee7866d5a9abbb0793916f2fac80c348a1f56a34692dc"
       },
       "kind": "control_comparison",
@@ -255,7 +255,7 @@
       "claim_id": "CLM-75-SNAPSHOT",
       "config_sha256": "9718d08c47bba9507459a11b9141fb9a208773c3d21cb109a57d65e46c58039e",
       "control_sha256": "77ad3f5ead9c95114b68769b7e3fce5ea6ff07abb5385fbec6caa39e37f89839",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "fda91586cfe781f12a81511bc92fec2d5c71fad5f19e7e5be4ce3c739c9550ea",
       "faulty": {
@@ -288,7 +288,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-75": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
         "input:implementations/python/readiness.py:function:readiness._trusted_ledger_path": "c8e11a2539a2e90b171a194c1836d756c436618bf0896cdba1937008d247d65e",
-        "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
         "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "4e9c89f499fa6e5c4913ec83a50b5ddb28c270bc85a7e25b7db2bce37d142566"
       },
       "kind": "control_comparison",
@@ -306,7 +306,7 @@
       "claim_id": "CLM-75-GROWTH",
       "config_sha256": "256cb27b2730f83200b3e69f3b63919ce745584eeed54993f0d8b879d7bf53eb",
       "control_sha256": "301040207db7d7621e0c3b0e03d3aa9be3121348680ab245d2a8a5d9bc83216c",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "fdaed2036b22f373435fc22cb047e528ba2fa41461cef9d98e360de8940891d1",
       "faulty": {
@@ -337,7 +337,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-75": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
         "input:implementations/python/readiness.py:constant:GROWTH_LIMITS": "bd94abc4d737e933cdd8811c11239d14fe7c3af8ef3d26bd9b00c56e74bcb3d1",
-        "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
         "subject:implementations/python/readiness.py:function:readiness.growth_summary": "4962201f9f8090084483bfa9f26a81f32808fc34d36fbe89cda17c6b997bcd2c"
       },
       "kind": "control_comparison",
@@ -355,7 +355,7 @@
       "claim_id": "CLM-58-BOUNDARY",
       "config_sha256": "277afd4fd272a59c7f7c207dcd11e318ad39996c7f7cddf4f4724ad140fe25ac",
       "control_sha256": "5d2b77e12a8f151fdff021bbe3192bb441eb31e38c7648e805e911b8a6cb9fa2",
-      "evaluator_sha256": "107a8cda538af48497ad83f2b23b3cad8c783670bf923eaa32783342219852b2",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
       "exit_code": 0,
       "expectation_sha256": "98bfb6678627a7b4431547888a8d86b0c9a85572347e3657e216f1ffc5cc7239",
       "faulty": {
@@ -399,6 +399,129 @@
       "target": "python",
       "test_digests": {
         "tests/python/test_mutation.py": "76dce16c3bb29ddae456f3a6b71702d7460adf58032a21b39d6e091c0d2bcbc0"
+      }
+    },
+    {
+      "case_sha256": "700819db8fa2e5c564726b48755c9eab58c41f35fb4ae808077950db81aba80e",
+      "claim_id": "CLM-77-IDENTITY",
+      "config_sha256": "0255bb9a61d494fdfc4a3aa89742e041890ddcd7e09f707a9710856c0cb48cef",
+      "control_sha256": "df1725027f67b89253661cf96c4e5e39ee65b8cdb011c01db7e39a96cb2a2710",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+      "exit_code": 0,
+      "expectation_sha256": "1c685a35bc982fc3ba27f0df56e7917696c10d6e586c7cf4e0e627d33bc52b3f",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "FR-02 is reserved for issue [50], not requested issue 51",
+        "result": {
+          "ok": false,
+          "status": "invalid",
+          "wrong_owner_rejected": true
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "collisions": {
+            "ancestor": {
+              "clean": true,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [
+                "inherited_edit"
+              ],
+              "known": [],
+              "unknown": []
+            },
+            "distinct": {
+              "clean": false,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [],
+              "known": [
+                "FR-01"
+              ],
+              "unknown": []
+            },
+            "identical": {
+              "clean": false,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [],
+              "known": [
+                "FR-01"
+              ],
+              "unknown": []
+            },
+            "inherited_move": {
+              "clean": true,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [
+                "inherited_move"
+              ],
+              "known": [],
+              "unknown": []
+            },
+            "uncertain_reuse": {
+              "clean": false,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [],
+              "known": [],
+              "unknown": [
+                "FR-00"
+              ]
+            }
+          },
+          "reservation": {
+            "cas_loser_rejected": true,
+            "cas_winner": true,
+            "check_ok": true,
+            "consumed_after_declaration": [
+              "FR-03"
+            ],
+            "consumed_before_declaration": [],
+            "initial_available": [
+              "FR-02"
+            ],
+            "initial_consumed": [],
+            "previews_overlap": true,
+            "read_only_clean": true,
+            "remaining_after_declaration": [],
+            "retry_available": [
+              "FR-03"
+            ],
+            "stale_expected_rejected": true,
+            "wrong_owner_rejected": true
+          }
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/identity-reservations.md:clause:AC-77": "700819db8fa2e5c564726b48755c9eab58c41f35fb4ae808077950db81aba80e",
+        "input:implementations/python/identities.py:function:identities.check": "c0e08ca1bc427593121ab827a162679c08b251e51163526e63b03d9706538fba",
+        "input:implementations/python/identities.py:function:identities.collisions": "ee849f3dadcc7340e124ea13cac66f0d143e61f3e4cec633c5b6b848fb9fdcc1",
+        "input:implementations/python/identities.py:function:identities.reserve": "65d49e7bafeec019b2a69163f8f1447a2747af8d04615403c1ed12677dbb8d0c",
+        "input:implementations/python/identities.py:function:identities.validate_ledger": "0cf9087ec63aff946b458eb352f7b03f92ebc57a7dbcd0c07c4acf8171dcb016",
+        "input:implementations/python/identities.py:function:identities.validate_transition": "cbd0551f3505e2a8b717908f1027e241ac85b7ac42e92d64b9359e899b287a72",
+        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:tests/fixtures/issue50/historical-remaps.json:file:": "7da7afc290504748d9b3c45eac55023387d8e49cce60ba5709b13009eb898d97",
+        "subject:implementations/python/identities.py:function:identities.run": "2c252705722fdbc773ac7842312371c0e53783ac8d07f9e4fd0e2805afcb421b"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-77-IDENTITY",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-77-IDENTITY",
+      "source_sha256": "2c252705722fdbc773ac7842312371c0e53783ac8d07f9e4fd0e2805afcb421b",
+      "target": "python",
+      "test_digests": {
+        "tests/fixtures/issue50/historical-remaps.json": "7da7afc290504748d9b3c45eac55023387d8e49cce60ba5709b13009eb898d97",
+        "tests/python/test_identities.py": "4fa166a57f6ff2432434d7ae13bcd32383a99fed39fbae0c130748c7e9fc5930"
       }
     }
   ],

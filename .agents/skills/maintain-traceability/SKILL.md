@@ -24,3 +24,4 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Inspect `specmake graph schema` for allowed endpoint kinds before adding a relation.
 - Check cached facts with `specmake graph snapshot --audit --stats` and investigate divergence before reuse.
 - Use `specmake graph python PATH` to inspect extracted declarations. Review observations before accepting them.
+- Use `specmake identities collisions LEFT RIGHT` to inspect cross-branch declarations before reserving, then preview with `specmake identities reserve` and check a candidate with `specmake identities check`.

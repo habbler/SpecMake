@@ -1,0 +1,27 @@
+{
+  "note": "Historical suggestions are obsolete. Production collision reports leave independent additions pending; this reviewed mapping is documentation and fixture data only.",
+  "remaps": {
+    "ADR-47": "ADR-55",
+    "OBL-50": "OBL-57",
+    "TEST-228": "TEST-361",
+    "TEST-229": "TEST-362",
+    "TEST-230": "TEST-335",
+    "TEST-231": "TEST-336",
+    "TEST-232": "TEST-337",
+    "TEST-233": "TEST-338",
+    "TEST-234": "TEST-339",
+    "TEST-235": "TEST-340",
+    "TEST-236": "TEST-341",
+    "TEST-237": null
+  },
+  "reviewed": "2026-12-31",
+  "source": "PR #34 (eb7d754) merged into main (3bc17eb) with common base f1fc5e2",
+  "unchanged": [
+    "FR-57",
+    "AC-58",
+    "FM-47"
+  ],
+  "unresolved": {
+    "TEST-237": "original test test_mutation_snapshot_precedes_index absent from merged main; preserve unresolved coverage and provenance"
+  }
+}

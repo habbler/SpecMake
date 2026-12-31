@@ -422,6 +422,24 @@ def main() -> int:
     selection.add_argument("subject", nargs="?")
     selection.add_argument("--affected", action="store_true")
     commands.add_parser("agents").add_argument("operation", choices=["init", "sync", "check", "coverage"])
+    identities_cmd = commands.add_parser("identities", help="report identity collisions or validate reservations")
+    identities_ops = identities_cmd.add_subparsers(dest="operation", required=True)
+    collisions_cmd = identities_ops.add_parser("collisions")
+    collisions_cmd.add_argument("left")
+    collisions_cmd.add_argument("right")
+    reserve_cmd = identities_ops.add_parser("reserve")
+    reserve_cmd.add_argument("--authority-ref", required=True)
+    reserve_cmd.add_argument("--expect", required=True)
+    reserve_cmd.add_argument("--issue", type=int, required=True)
+    reserve_cmd.add_argument("--ids", nargs="+", required=True)
+    check_cmd = identities_ops.add_parser("check")
+    check_cmd.add_argument("--authority", required=True)
+    check_cmd.add_argument("--candidate", required=True)
+    check_cmd.add_argument("--issue", type=int, required=True)
+    ledger_cmd = identities_ops.add_parser("ledger")
+    ledger_cmd.add_argument("--old")
+    ledger_cmd.add_argument("--new", required=True)
+    ledger_cmd.add_argument("--authority")
     for name in ("index", "discover", "build", "check", "status", "progress", "roadmap", "coverage"):
         commands.add_parser(name)
     execution = commands.add_parser("execution", help="collect, validate and reconcile runtime execution evidence")
@@ -605,6 +623,12 @@ def main() -> int:
             return 0
         if args.command == "agents":
             return agents.run(root, args.operation)
+        if args.command == "identities":
+            if __package__:
+                from . import identities
+            else:
+                import identities
+            return identities.run(root, args)
         if args.command == "next":
             if __package__:
                 from . import evidence_guidance

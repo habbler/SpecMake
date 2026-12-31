@@ -287,6 +287,10 @@ See [SpecMake checking its own engine](documentation/self-hosting.md) for a comp
 
 See the [0.14 graph guide](documentation/semantic-graph.md) for typed links, region anchors, snapshot comparisons, the optional Python provider, public traces and trusted repair trials.
 
+## Stable identity reservations
+
+Use the optional offline identity workflow before adding new global IDs on parallel branches. `specmake identities collisions BASE HEAD` reports cross-branch declarations and reviewed historical proposals; `specmake identities reserve` previews a ledger-only change without writing files or refs; `specmake identities check` preflights candidate additions against an unchanged authority ledger. See [identity reservations](documentation/identity-reservations.md) for the coordinator workflow, Git compare-and-swap discipline, ledger transition check and legacy advisory behaviour. No new hook or index gate is enabled.
+
 ## Project mutation evidence
 
 Register project-owned mutation and evaluation commands with a reviewed policy to configure optional campaigns. Use `specmake mutation run --base BASE --execution-receipt PATH` to prioritize tests from validated runtime evidence (`--full-tests` for a complete test-discovery reference replay), and supply independent pinned approval material outside the candidate tree for policy transitions. See [mutation campaigns](documentation/mutation-testing.md) for the version 2 protocol, changed-subject families and functions, fault-history migrations, staged execution and explicit receipt validation. Mutation receipts are optional and ordinary hooks and CI do not evaluate them.

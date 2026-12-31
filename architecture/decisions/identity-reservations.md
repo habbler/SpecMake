@@ -1,0 +1,7 @@
+# Identity reservations and collision review
+
+## ADR-57 Optional offline reservation ledger with Git-reviewed integration
+
+Reuse the existing revision materializer, project source discovery, fragment/workflow readers, obligation validation and semantic data to build one small offline identity inventory and collision report. Keep the reservation ledger an optional workspace JSON file; previews and preflight are read-only and no admission hook or index gate is added. Explicit identifiers are sufficient, so no allocator service or automatic numbering is introduced. Ledger transitions are append-only or one-way retirement, reviewed through ordinary Git integration; the coordinator uses an expected current tip and Git compare-and-swap in disposable fixtures, while production commands never update refs. This keeps existing projects supported, avoids network and candidate execution, and prevents two same-base reservations from landing simultaneously.
+
+Rejected alternatives: a mandatory global ID allocator adds availability and trust dependencies to offline work; a per-file ID namespace or prefix-only uniqueness check misses cross-branch collisions; automatically rewriting references or inferring destinations from raw strings can silently change meaning; and placing enforcement directly in the index or hook would break legacy projects and existing admission before owners review enforcement. Reconsider enforcement or an allocator only after reviewed ledger usage shows manual coordinator serialization is insufficient.

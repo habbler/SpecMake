@@ -166,6 +166,43 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_hook_activation.py -v
       - name: Run relevance and test selection controls
         run: python3 implementations/python/specmake.py test FR-30 FR-31 FR-32 FR-33 FR-34 FR-35 FR-36 FR-37
+
+  identity-advisory:
+    needs: select-producer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Report identity collisions and ledger transition advisably
+        continue-on-error: true
+        env:
+          BASE: ${{ needs.select-producer.outputs.base }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null || ! git cat-file -e "$HEAD^{commit}" 2>/dev/null; then
+            echo "identity advisory unavailable: comparison refs missing; unknown"
+            exit 0
+          fi
+          echo "Advisory identity report only; not a required gate."
+          python3 implementations/python/specmake.py identities collisions "$BASE" "$HEAD" || true
+          if git cat-file -e "$BASE:metadata/identity-reservations.json" 2>/dev/null; then
+            old=$(mktemp)
+            trap 'rm -f "$old"' EXIT
+            git show "$BASE:metadata/identity-reservations.json" > "$old"
+            python3 implementations/python/specmake.py identities ledger --old "$old" --new metadata/identity-reservations.json --authority "$BASE" || true
+          elif [ -f metadata/identity-reservations.json ]; then
+            python3 implementations/python/specmake.py identities ledger --new metadata/identity-reservations.json --authority "$BASE" || true
+          else
+            echo "identity reservations ledger unavailable; advisory only"
+          fi
+
   runtime-matrix:
     runs-on: ubuntu-latest
     timeout-minutes: 15

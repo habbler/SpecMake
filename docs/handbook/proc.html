@@ -282,7 +282,8 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - After switching revisions run <code>specmake index</code> and investigate missing sources before accepting links.
 - Inspect <code>specmake graph schema</code> for allowed endpoint kinds before adding a relation.
 - Check cached facts with <code>specmake graph snapshot --audit --stats</code> and investigate divergence before reuse.
-- Use <code>specmake graph python PATH</code> to inspect extracted declarations. Review observations before accepting them.</p>
+- Use <code>specmake graph python PATH</code> to inspect extracted declarations. Review observations before accepting them.
+- Use <code>specmake identities collisions LEFT RIGHT</code> to inspect cross-branch declarations before reserving, then preview with <code>specmake identities reserve</code> and check a candidate with <code>specmake identities check</code>.</p>
 <div class="links">Depends on <a href="sk.html#SK-10">SK-10</a></div>
 </article>
 <article id="PROC-11"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/triage-issue/SKILL.md">Source ↗</a><a class="id" href="#PROC-11">PROC-11</a><h3>triage-issue</h3>
