@@ -18,6 +18,7 @@
     ".agents/skills/*/contract.json",
     "implementations/python/*.html",
     "tests/python/*.py",
+    "tests/fixtures/issue50/historical-remaps.json",
     "tests/__init__.py",
     "tests/models/*.py",
     "tests/properties/*.py",
@@ -581,6 +582,13 @@
       [
         "AC-58"
       ]
+    ],
+    "FR-76": [
+      "implemented",
+      "Provide an offline identity inventory, cross-branch collision report, optional reservation ledger preview and candidate preflight; enforcement remains advisory until owner review.",
+      [
+        "AC-77"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -1060,6 +1068,16 @@
       ],
       [
         "FR-57"
+      ]
+    ],
+    [
+      "G7 · Stable identity reservations",
+      "Meet AC-77 with historical collision oracles, disposable Git fixtures and reservation negative controls.",
+      [
+        "OBL-60"
+      ],
+      [
+        "FR-76"
       ]
     ]
   ],

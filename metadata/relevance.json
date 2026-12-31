@@ -1267,6 +1267,36 @@
       "process": "Assess",
       "requirement": "FR-74"
     },
+    "work-76-admission": {
+      "component": "Admission",
+      "process": "Verify",
+      "requirement": "FR-76"
+    },
+    "work-76-anchors": {
+      "component": "Anchors",
+      "process": "Locate",
+      "requirement": "FR-76"
+    },
+    "work-76-index": {
+      "component": "Index",
+      "process": "Discover",
+      "requirement": "FR-76"
+    },
+    "work-76-obligations": {
+      "component": "Obligations",
+      "process": "Decide",
+      "requirement": "FR-76"
+    },
+    "work-76-workflows": {
+      "component": "Workflows",
+      "process": "Compile",
+      "requirement": "FR-76"
+    },
+    "work-76-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-76"
+    },
     "work-8": {
       "component": "Reports",
       "process": "Publish",
@@ -1542,7 +1572,8 @@
     "FR-71": null,
     "FR-72": null,
     "FR-73": null,
-    "FR-74": null
+    "FR-74": null,
+    "FR-76": null
   },
   "steps": [
     [

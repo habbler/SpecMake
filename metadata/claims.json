@@ -434,6 +434,153 @@
       "requirement": "FR-57",
       "target": "python",
       "title": "Distinguish a confirmed survivor from an intended boundary kill"
+    },
+    {
+      "case": "AC-77",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "collisions": {
+            "ancestor": {
+              "clean": true,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [
+                "inherited_edit"
+              ],
+              "known": [],
+              "unknown": []
+            },
+            "distinct": {
+              "clean": false,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [],
+              "known": [
+                "FR-01"
+              ],
+              "unknown": []
+            },
+            "identical": {
+              "clean": false,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [],
+              "known": [
+                "FR-01"
+              ],
+              "unknown": []
+            },
+            "inherited_move": {
+              "clean": true,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [
+                "inherited_move"
+              ],
+              "known": [],
+              "unknown": []
+            },
+            "uncertain_reuse": {
+              "clean": false,
+              "complete": true,
+              "exit_code": 0,
+              "inherited": [],
+              "known": [],
+              "unknown": [
+                "FR-00"
+              ]
+            }
+          },
+          "reservation": {
+            "cas_loser_rejected": true,
+            "cas_winner": true,
+            "check_ok": true,
+            "consumed_after_declaration": [
+              "FR-03"
+            ],
+            "consumed_before_declaration": [],
+            "initial_available": [
+              "FR-02"
+            ],
+            "initial_consumed": [],
+            "previews_overlap": true,
+            "read_only_clean": true,
+            "remaining_after_declaration": [],
+            "retry_available": [
+              "FR-03"
+            ],
+            "stale_expected_rejected": true,
+            "wrong_owner_rejected": true
+          }
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "FR-02 is reserved for issue [50], not requested issue 51",
+        "test": "test_identities.Reservations.test_check_wrong_issue_nonreserved_exhausted_retired_fail"
+      },
+      "id": "CLM-77-IDENTITY",
+      "observations": [
+        {
+          "case_id": "AC-77",
+          "case_path": "tests/abstract/identity-reservations.md",
+          "check": "test_identities.Reservations.test_check_wrong_issue_nonreserved_exhausted_retired_fail",
+          "config": {
+            "claim": "CLM-77-IDENTITY",
+            "scenario": "CLM-77-IDENTITY"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-77-IDENTITY",
+          "inputs": [
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "identities.collisions",
+              "kind": "function",
+              "path": "implementations/python/identities.py"
+            },
+            {
+              "id": "identities.reserve",
+              "kind": "function",
+              "path": "implementations/python/identities.py"
+            },
+            {
+              "id": "identities.check",
+              "kind": "function",
+              "path": "implementations/python/identities.py"
+            },
+            {
+              "id": "identities.validate_ledger",
+              "kind": "function",
+              "path": "implementations/python/identities.py"
+            },
+            {
+              "id": "identities.validate_transition",
+              "kind": "function",
+              "path": "implementations/python/identities.py"
+            },
+            {
+              "kind": "file",
+              "path": "tests/fixtures/issue50/historical-remaps.json"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/identities.py",
+          "subject_kind": "function",
+          "subject_selector": "identities.run",
+          "test_paths": [
+            "tests/python/test_identities.py",
+            "tests/fixtures/issue50/historical-remaps.json"
+          ]
+        }
+      ],
+      "requirement": "FR-76",
+      "target": "python",
+      "title": "Report identity collisions and validate reservations"
     }
   ],
   "producers": {

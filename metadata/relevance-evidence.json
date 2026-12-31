@@ -247,6 +247,7 @@
     "implementations/python/handbook.html": "Reports",
     "implementations/python/handbook.py": "Reports",
     "implementations/python/hook_activation.py": "Hooks",
+    "implementations/python/identities.py": "Index",
     "implementations/python/incremental.py": "Index",
     "implementations/python/learning.py": "Audit",
     "implementations/python/mutation.py": "Runner",
@@ -291,6 +292,7 @@
     "tests/python/test_guidance.py": "Workflows",
     "tests/python/test_histories.py": "Audit",
     "tests/python/test_hook_activation.py": "Hooks",
+    "tests/python/test_identities.py": "Index",
     "tests/python/test_incremental.py": "Index",
     "tests/python/test_learning.py": "Audit",
     "tests/python/test_mutation.py": "Runner",
@@ -328,6 +330,10 @@
     ],
     "Hooks": [
       "hook activation"
+    ],
+    "Index": [
+      "identity reservations",
+      "collision report"
     ],
     "Obligations": [
       "unresolved obligations"

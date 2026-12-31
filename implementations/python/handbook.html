@@ -183,6 +183,7 @@ specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kin
 <a href="#use-FR-72">FR-72 · Check behavioural readiness before a PR</a>
 <a href="#use-FR-73">FR-73 · Detect repeated added review reasons</a>
 <a href="#use-FR-74">FR-74 · Print the pre-PR readiness summary</a>
+<a href="#use-FR-76">FR-76 · Report identity collisions and reservations</a>
 </details>
 <details><summary>Runtime coverage</summary>
 <a href="#use-FR-57">FR-57 · Measure mutation evidence</a>
@@ -405,6 +406,14 @@ python3 tools/workflow_effort.py replay --scenario shared --size 10 --variant re
 <h3>Print the pre-PR readiness summary</h3>
 <p>Project one versioned JSON result with blocking gaps, advisory groups, growth by category, trial size thresholds, unavailable measurements and ordered next actions. Exit codes are 0 ready, 1 blocked and 2 invalid comparison.</p>
 <pre>specmake next --readiness --baseline HEAD --candidate HEAD --json</pre>
+</section>
+<section id="use-FR-76">
+<small><a href="#FR-76">FR-76</a></small>
+<h3>Report identity collisions and validate reservations</h3>
+<p>Compare two pinned revisions offline, preview a reviewed ledger-only reservation against the exact authority tip, and preflight candidate additions against the unchanged ledger. Projects without a ledger remain advisory.</p>
+<pre>specmake identities collisions BASE HEAD
+specmake identities reserve --authority-ref main --expect FULL_SHA --issue 50 --ids FR-76
+specmake identities check --authority main --candidate HEAD --issue 50</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="#FR-01">FR-01</a> · Partial</small>

@@ -1,0 +1,7 @@
+# Stable identity collisions and reservations
+
+## FR-76 Report identity collisions and validate reservations before integration
+
+Provide an offline identity inventory for declared project sources, whole-file artifacts, workflow contracts, obligations and semantic global nodes. Report cross-branch identity collisions between two revisions using an explicit unique merge base, classifying inherited edits and moves separately from independent introductions and reporting uncertain lineage with witnesses. Preserve declaration anchors, locators, target contexts and incoming structured trace and semantic references without executing candidate code or writing tracked files. Never automatically remap a reference.
+
+Provide an optional workspace ledger `metadata/identity-reservations.json` with immutable allocation owner, base and identifiers and one-way retirement. Preview a proposed ledger from an explicit local authority ref and expected full commit SHA without writing files or refs, rejecting stale refs, declared identifiers, reused or retired identifiers and malformed input. Validate a candidate descendant of a pinned authority against an unchanged ledger, active issue allocations, consumed and remaining identifiers, with actionable diagnostics and nonzero failure for missing, wrong-owner, retired, exhausted, stale or tampered cases. Keep projects without a ledger advisory and keep admission and hooks unchanged.

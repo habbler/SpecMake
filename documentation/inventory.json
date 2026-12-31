@@ -769,6 +769,16 @@
   },
   {
     "depends": [
+      "AC-01",
+      "FM-66"
+    ],
+    "digest": "700819db8fa2e5c564726b48755c9eab58c41f35fb4ae808077950db81aba80e",
+    "id": "AC-77",
+    "path": "tests/abstract/identity-reservations.md",
+    "title": "Historical collisions, fixtures and reservation controls"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1400,6 +1410,17 @@
     "id": "ADR-55",
     "path": "architecture/decisions/mutation.md",
     "title": "Keep mutation definitions independent of evaluation with optional campaigns"
+  },
+  {
+    "depends": [
+      "AC-77",
+      "FM-66",
+      "FR-76"
+    ],
+    "digest": "27039d0fa56b6d1374e267e337cdcbb0f9f32c9543974f164d54560fe473104b",
+    "id": "ADR-57",
+    "path": "architecture/decisions/identity-reservations.md",
+    "title": "Optional offline reservation ledger with Git-reviewed integration"
   },
   {
     "depends": [
@@ -2415,6 +2436,16 @@
   },
   {
     "depends": [
+      "FM-06",
+      "FR-76"
+    ],
+    "digest": "88fb65210e6e976e1947953e9d94aedeec3d24ef4a07689cbe20894b71022946",
+    "id": "FM-66",
+    "path": "specifications/formal/identity-reservations.md",
+    "title": "Cross-revision collision and reservation validation"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -3302,6 +3333,21 @@
   },
   {
     "depends": [
+      "BR-01",
+      "BR-03",
+      "FM-06",
+      "FR-01",
+      "FR-02",
+      "FR-04",
+      "FR-28"
+    ],
+    "digest": "81bdb1cbb4bbd0d75d4e53bffe85faaddb723d64c2b27b0dc81a1a8ee472be87",
+    "id": "FR-76",
+    "path": "specifications/functional/identity-reservations.md",
+    "title": "Report identity collisions and validate reservations before integration"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -3756,7 +3802,7 @@
     "depends": [
       "SK-10"
     ],
-    "digest": "79087057ca6bf863cc97733626fd781c4d116c2eb74d3aa43ad82be5a2f66284",
+    "digest": "5098c8ce90edbde0c2b3b0d53a8517acecb288de4760ab78b2453ee03d92cb1f",
     "id": "PROC-10",
     "path": ".agents/skills/maintain-traceability/SKILL.md",
     "title": "maintain-traceability"
@@ -4076,9 +4122,10 @@
       "FR-20",
       "FR-21",
       "FR-45",
+      "FR-76",
       "RULE-03"
     ],
-    "digest": "4f42e5dde11cf9b2edd49117ec05bcb2a4e44577e85bafa3f5e03a55ca37aa58",
+    "digest": "f504cba9bf1e01b41530ac8f0b31ccc574c69c36ffcfd9df00c33aad594080b6",
     "id": "SK-10",
     "path": ".agents/skills/maintain-traceability/contract.json",
     "title": "maintain-traceability contract"
