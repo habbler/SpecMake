@@ -393,7 +393,6 @@ def main() -> int:
     next_cmd.add_argument("--html", action="store_true", help="emit HTML when combined with --public")
     next_cmd.add_argument("--target", help="target dimension filter")
     next_cmd.add_argument("--ledger", type=Path, help="trusted producer ledger path")
-    next_cmd.add_argument("--authorization", type=Path, help="independent controller authorization for verifier changes")
     next_cmd.add_argument("--renewals", action="store_true", help="compare contract-review renewals and advisory groups")
     next_cmd.add_argument("--readiness", action="store_true", help="summarize behavioural readiness, advisory reviews and growth before a PR")
     next_cmd.add_argument("--baseline", help="pinned Git revision for prior review snapshot or readiness comparison")

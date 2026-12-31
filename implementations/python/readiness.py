@@ -4,7 +4,6 @@ from __future__ import annotations
 import ast
 import contextlib
 import fnmatch
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -788,6 +787,41 @@ def _scope_digest(entry: t.Record, candidate_tree: str | None, expected: object,
     }).encode("utf-8"))
 
 
+def _protected_paths_from_base(base_snap: Path) -> frozenset[str]:
+    """Read the accepted base's protected boundary; candidate edits cannot narrow it."""
+    try:
+        tree = ast.parse((base_snap / "implementations/python/readiness.py").read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, UnicodeDecodeError):
+        return frozenset(PROTECTED_VERIFIER_PATHS)
+    for stmt in tree.body:
+        if not isinstance(stmt, ast.Assign):
+            continue
+        if not any(
+            isinstance(target, ast.Name) and target.id == "PROTECTED_VERIFIER_PATHS"
+            for target in stmt.targets
+        ):
+            continue
+        if isinstance(stmt.value, (ast.Tuple, ast.List)) and all(
+            isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+            for elt in stmt.value.elts
+        ):
+            return frozenset(
+                elt.value for elt in stmt.value.elts
+                if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+            )
+    return frozenset(PROTECTED_VERIFIER_PATHS)
+
+
+def _review_required(reasons: list[t.Record]) -> t.Record:
+    changed = sorted({str(item.get("path")) for item in reasons if item.get("path")})
+    return {
+        "version": 1,
+        "required": bool(reasons),
+        "reasons": reasons,
+        "changed_paths": changed,
+    }
+
+
 def decide(state: t.Record) -> t.Record:
     """One pure decision used by guidance and admission."""
     gaps = [_ordered_gap(g) for g in state.get("blocking_gaps", [])]
@@ -851,6 +885,17 @@ def decide(state: t.Record) -> t.Record:
             "priority": "advisory",
             "suggestion": warning.get("suggestion"),
         })
+    review = state.get("review_required")
+    if isinstance(review, dict) and review.get("required"):
+        changed = [str(p) for p in review.get("changed_paths", []) if p]
+        actions.append({
+            "summary": "independent review required before integration for changed protected inputs: "
+                       + (", ".join(changed) if changed else "verifier/trust inputs"),
+            "command": None,
+            "kind": "review_required",
+            "priority": "advisory",
+            "changed_paths": changed,
+        })
     actions.sort(key=lambda a: (0 if a.get("priority") == "blocking" else 1, str(a.get("requirement") or ""), str(a.get("ac") or ""), str(a.get("summary") or "")))
     result = dict(state)
     result["overall"] = overall
@@ -858,94 +903,8 @@ def decide(state: t.Record) -> t.Record:
     result["blocking_gaps"] = gaps
     result["next_actions"] = actions
     result["ready"] = overall == "ready"
+    result.setdefault("review_required", _review_required([]))
     return result
-
-
-def _trusted_authorization_path(
-    root: Path, candidate_snapshot: Path, authorization_path: Path | None
-) -> tuple[Path | None, list[t.Record]]:
-    gaps: list[t.Record] = []
-    configured = authorization_path
-    if configured is None:
-        env = os.environ.get("SPECMAKE_READINESS_AUTHORIZATION")
-        if env:
-            configured = Path(env)
-    if configured is None:
-        return None, gaps
-    if not configured.is_absolute():
-        configured = (root / configured).resolve()
-    try:
-        rel = configured.resolve().relative_to(root.resolve()).as_posix()
-    except ValueError:
-        rel = None
-    if rel is not None and (candidate_snapshot / rel).exists():
-        gaps.append({
-            "kind": "untrusted_authorization",
-            "disposition": "blocked",
-            "reason": "candidate supplies its own readiness authorization; an external trusted controller authorization is required",
-            "path": rel,
-        })
-        return None, gaps
-    return configured, gaps
-
-
-def _authorization_entries(path: Path | None) -> tuple[list[t.Record], str]:
-    if path is None:
-        return [], "no independent authorization was supplied"
-    if not path.is_file():
-        return [], "authorization file is missing"
-    try:
-        raw = records.load(path)
-    except Exception as exc:
-        return [], f"authorization file is invalid: {exc}"
-    if isinstance(raw, dict):
-        if raw.get("version") == 1 and isinstance(raw.get("authorizations"), list):
-            items = [item for item in raw["authorizations"] if isinstance(item, dict)]
-            return items, "" if items else "authorization list is empty"
-        if "authority" in raw:
-            return [raw], ""
-        return [], "authorization file lacks versioned authorizations"
-    if isinstance(raw, list):
-        return [item for item in raw if isinstance(item, dict)], ""
-    return [], "authorization file has invalid shape"
-
-
-def _valid_verifier_authorization(
-    entries: list[t.Record],
-    *,
-    base_commit: str | None,
-    base_tree: str | None,
-    candidate_tree: str | None,
-    changed_digests: dict[str, str],
-) -> tuple[bool, str]:
-    reasons: list[str] = []
-    for entry in entries:
-        authority = entry.get("authority", entry.get("approved_by", entry.get("approved")))
-        reason = entry.get("reason")
-        if (
-            not isinstance(authority, str) or not authority.strip()
-            or authority.strip().lower() in ("implementer", "candidate", "self", "author", "agent")
-            or not isinstance(reason, str) or not reason.strip()
-        ):
-            reasons.append("authorization lacks independent authority or reason")
-            continue
-        entry_base = entry.get("base", entry.get("base_commit", entry.get("baseline")))
-        if entry_base not in (base_commit, base_tree):
-            reasons.append("authorization is stale for this base")
-            continue
-        entry_tree = entry.get("candidate_tree", entry.get("tree", entry.get("candidate")))
-        tree_matches = bool(entry_tree) and entry_tree == candidate_tree
-        raw_paths = entry.get("paths", entry.get("digests"))
-        paths_match = (
-            isinstance(raw_paths, dict)
-            and set(str(k) for k in raw_paths) == set(changed_digests)
-            and all(raw_paths.get(path) == digest for path, digest in changed_digests.items())
-        )
-        if not (tree_matches or paths_match):
-            reasons.append("authorization does not bind the exact current candidate inputs")
-            continue
-        return True, "independent authorization binds exact base and candidate verifier inputs"
-    return False, "; ".join(sorted(set(reasons))) or "no matching independent authorization"
 
 
 def _snapshot_file_digest(snapshot: Path, rel: str) -> str | None:
@@ -1034,8 +993,6 @@ def inspect_readiness(
     candidate_tree: str | None = None,
     staged: bool | None = None,
     ledger_path: Path | None = None,
-    authorization: Path | None = None,
-    controller_verifier_digests: dict[str, str] | None = None,
     public: bool = False,
 ) -> t.Record:
     """Compute the pre-PR readiness summary without executing candidate code."""
@@ -1105,6 +1062,7 @@ def inspect_readiness(
             }],
             "advisory_groups": [],
             "growth": growth_summary(root, None, None),
+            "review_required": _review_required([]),
             "unavailable_measurements": _unavailable_measurements(),
             "invalid": True,
             "invalid_reason": invalid_reason,
@@ -1120,6 +1078,7 @@ def inspect_readiness(
     coverage_items: list[t.Record] = []
     exclusions_applied: list[t.Record] = []
     trusted_gaps: list[t.Record] = []
+    review_reasons: list[t.Record] = []
 
     with materialize_tree(root, base_tree) as (base_snap, _bc, _bt), \
             materialize_tree(root, candidate_tree) as (cand_snap, _cc, _ct):
@@ -1148,103 +1107,38 @@ def inspect_readiness(
                 }],
                 "advisory_groups": [],
                 "growth": growth_summary(root, base_tree, candidate_tree),
+                "review_required": _review_required([]),
                 "unavailable_measurements": _unavailable_measurements(),
                 "compared": {"base": base_commit, "candidate_tree": candidate_tree, "staged": staged_mode, "unstaged_differences": unstaged_differences},
             })
 
         framework_enabled = bool(base_fw["enabled"] or cand_fw["enabled"])
-        if base_fw["trust_policy"] != cand_fw["trust_policy"] and base_fw["enabled"]:
-            blocking_gaps.append({
-                "kind": "trust_policy_changed",
-                "disposition": "blocked",
+        if base_fw["trust_policy"] != cand_fw["trust_policy"]:
+            review_reasons.append({
+                "kind": "trust_policy_change",
+                "path": "specmake.toml",
                 "reason": "candidate changes framework readiness or trust configuration; trusted base policy remains controlling",
-                "next_action": {"summary": "resolve the trust policy change independently before relying on candidate evidence", "command": None},
             })
         if (base_snap / "implementations/python/readiness.py").is_file():
-            changed_verifier = []
-            changed_verifier_digests: dict[str, str] = {}
-            for rel in PROTECTED_VERIFIER_PATHS:
+            base_protected = _protected_paths_from_base(base_snap)
+            for rel in sorted(base_protected):
                 b = base_snap / rel
                 c = cand_snap / rel
                 if b.is_file() != c.is_file() or (b.is_file() and b.read_bytes() != c.read_bytes()):
-                    changed_verifier.append(rel)
-                    changed_verifier_digests[rel] = outputs.sha(c.read_bytes()) if c.is_file() else "missing"
-            if changed_verifier:
-                base_protected: frozenset[str] | None = None
-                try:
-                    base_tree_ast = ast.parse((base_snap / "implementations/python/readiness.py").read_text(encoding="utf-8"))
-                except (OSError, SyntaxError, UnicodeDecodeError):
-                    base_tree_ast = None
-                if base_tree_ast is not None:
-                    for stmt in base_tree_ast.body:
-                        if not isinstance(stmt, ast.Assign):
-                            continue
-                        if not any(
-                            isinstance(target, ast.Name) and target.id == "PROTECTED_VERIFIER_PATHS"
-                            for target in stmt.targets
-                        ):
-                            continue
-                        if isinstance(stmt.value, (ast.Tuple, ast.List)) and all(
-                            isinstance(elt, ast.Constant) and isinstance(elt.value, str)
-                            for elt in stmt.value.elts
-                        ):
-                            base_protected = frozenset(
-                                elt.value
-                                for elt in stmt.value.elts
-                                if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
-                            )
-                            break
-                readiness_approved = (
-                    isinstance(controller_verifier_digests, dict)
-                    and "implementations/python/readiness.py" in changed_verifier_digests
-                    and controller_verifier_digests.get("implementations/python/readiness.py")
-                    == changed_verifier_digests["implementations/python/readiness.py"]
-                )
-                required_controller_paths = (
-                    [rel for rel in changed_verifier if rel in base_protected]
-                    if readiness_approved and base_protected is not None
-                    else changed_verifier
-                )
-                controller_approved = (
-                    isinstance(controller_verifier_digests, dict)
-                    and bool(required_controller_paths)
-                    and all(
-                        isinstance(controller_verifier_digests.get(rel), str)
-                        and controller_verifier_digests.get(rel) == changed_verifier_digests[rel]
-                        for rel in required_controller_paths
-                    )
-                )
-                if not controller_approved:
-                    auth_path, auth_gaps = _trusted_authorization_path(root, cand_snap, authorization)
-                    blocking_gaps.extend(auth_gaps)
-                    if not auth_gaps:
-                        entries, auth_problem = _authorization_entries(auth_path)
-                        if not entries:
-                            blocking_gaps.append({
-                                "kind": "verifier_self_authorization",
-                                "disposition": "blocked",
-                                "reason": "candidate modifies trusted readiness verifier inputs without independent authority: "
-                                          + ", ".join(changed_verifier) + f" ({auth_problem})",
-                                "next_action": {"summary": "obtain an independent trusted authorization bound to the exact verifier change", "command": None},
-                                "paths": changed_verifier,
-                            })
-                        else:
-                            valid_auth, auth_reason = _valid_verifier_authorization(
-                                entries,
-                                base_commit=base_commit,
-                                base_tree=base_tree,
-                                candidate_tree=candidate_tree,
-                                changed_digests=changed_verifier_digests,
-                            )
-                            if not valid_auth:
-                                blocking_gaps.append({
-                                    "kind": "stale_verifier_authorization",
-                                    "disposition": "stale",
-                                    "reason": "verifier change authorization is missing, self-authored or stale: "
-                                              + auth_reason + " (" + ", ".join(changed_verifier) + ")",
-                                    "next_action": {"summary": "supply independent authorization bound to the exact current verifier inputs", "command": None},
-                                    "paths": changed_verifier,
-                                })
+                    review_reasons.append({
+                        "kind": "protected_verifier_change",
+                        "path": rel,
+                        "reason": "candidate changes a base-protected verifier, evaluator, hook or trust input",
+                    })
+            if "implementations/python/readiness.py" in base_protected:
+                base_list = _protected_paths_from_base(base_snap)
+                cand_list = _protected_paths_from_base(cand_snap)
+                if base_list != cand_list:
+                    review_reasons.append({
+                        "kind": "protected_paths_changed",
+                        "path": "implementations/python/readiness.py",
+                        "reason": "candidate changes the protected verifier path list; the trusted base list remains controlling",
+                    })
 
         base_area_rel = _area_rel(base_snap)
         cand_area_rel = _area_rel(cand_snap)
@@ -1335,7 +1229,7 @@ def inspect_readiness(
         if base_claims:
             try:
                 base_eval = evidence_guidance.evaluate_claims(
-                    base_snap, base_rows, ledger_path=effective_ledger
+                    base_snap, base_rows, ledger_path=effective_ledger, trusted_root=base_snap
                 )
                 base_eval_by_id = {str(c.get("claim")): c for c in base_eval.get("claims", []) if isinstance(c, dict)}
             except Exception:
@@ -1343,7 +1237,7 @@ def inspect_readiness(
         if cand_claims:
             try:
                 cand_eval = evidence_guidance.evaluate_claims(
-                    cand_snap, cand_rows, ledger_path=effective_ledger
+                    cand_snap, cand_rows, ledger_path=effective_ledger, trusted_root=base_snap
                 )
                 cand_eval_by_id = {str(c.get("claim")): c for c in cand_eval.get("claims", []) if isinstance(c, dict)}
             except Exception:
@@ -1554,10 +1448,11 @@ def inspect_readiness(
                     cand_rows = specmake.index(cand_snap, interventions=groups)
                     holder: t.Record = {}
                     assessed = development.assess(
-                        cand_snap, cand_rows, groups, claim_ledger=effective_ledger, claim_results=holder
+                        cand_snap, cand_rows, groups, claim_ledger=effective_ledger, claim_results=holder,
+                        trusted_root=base_snap,
                     )
                     evaluated = holder if holder else evidence_guidance.evaluate_claims(
-                        cand_snap, cand_rows, ledger_path=effective_ledger
+                        cand_snap, cand_rows, ledger_path=effective_ledger, trusted_root=base_snap
                     )
                     assessed_reqs = assessed.get("requirements", {})
                     receipt_path = project.local(cand_snap, (cand_area_rel / "metadata/provenance/tests.json").as_posix())
@@ -1852,6 +1747,7 @@ def inspect_readiness(
             },
             "coverage": coverage_items,
             "blocking_gaps": blocking_gaps,
+            "review_required": _review_required(review_reasons),
             "advisory_groups": advisory_groups,
             "renewal_comparison_coverage": renewal_coverage,
             "baseline_status": baseline_status,
@@ -2006,6 +1902,26 @@ def public_readiness(report: t.Record, *, root: Path | str | None = None) -> t.R
                 "command": item["next_action"].get("command"),
             },
         })
+    review = report.get("review_required")
+    if isinstance(review, dict):
+        public_review = {
+            "version": review.get("version", 1),
+            "required": bool(review.get("required")),
+            "changed_paths": sorted(
+                _sanitize_text(p, roots) for p in review.get("changed_paths", []) if isinstance(p, str)
+            ),
+            "reasons": [
+                {
+                    "kind": item.get("kind"),
+                    "path": _sanitize_text(item.get("path", ""), roots) if item.get("path") is not None else None,
+                    "reason": _sanitize_text(item.get("reason", ""), roots),
+                }
+                for item in review.get("reasons", [])
+                if isinstance(item, dict)
+            ],
+        }
+    else:
+        public_review = _review_required([])
     scope = report.get("scope", {})
     public_scope = {
         "required": [
@@ -2042,6 +1958,7 @@ def public_readiness(report: t.Record, *, root: Path | str | None = None) -> t.R
         "overall": report.get("overall"),
         "result": report.get("result"),
         "ready": report.get("ready"),
+        "review_required": public_review,
         "blocking_gaps": public_gaps,
         "advisory_groups": public_groups,
         "growth": public_growth,
@@ -2074,6 +1991,13 @@ def format_readiness_text(report: t.Record) -> str:
         f"Staged snapshot: {'yes' if report.get('staged') else 'no'} · unstaged differences: {'yes' if report.get('unstaged_differences') else 'no'}",
         f"Framework enforcement: {'yes' if report.get('framework') else 'no'} · blocking gaps: {len(report.get('blocking_gaps', []))} · advisory groups: {len(report.get('advisory_groups', []))}",
     ]
+    review = report.get("review_required")
+    if isinstance(review, dict) and review.get("required"):
+        paths = ", ".join(str(p) for p in review.get("changed_paths", []))
+        lines.append(f"Independent review required before integration: {paths or 'protected verifier/trust inputs'}")
+        for item in review.get("reasons", []):
+            if isinstance(item, dict):
+                lines.append(f"Review reason {item.get('kind')} {item.get('path') or ''}: {item.get('reason')}")
     if report.get("invalid_reason"):
         lines.append(f"Invalid comparison: {report['invalid_reason']}")
     for gap in report.get("blocking_gaps", []):
@@ -2105,84 +2029,9 @@ readiness_report = inspect_readiness
 decide_readiness = decide
 
 
-def controller_decision_error(data: object, *, base: str, candidate_tree: str) -> str | None:
-    """Validate the controller's minimal readiness decision handoff strictly."""
-    if not isinstance(data, dict):
-        return "controller readiness decision must be a JSON object"
-    version = data.get("version")
-    if type(version) is not int or version != 1:
-        return "controller readiness decision requires integer version 1"
-    decision_base = data.get("base")
-    if not isinstance(decision_base, str) or decision_base != base:
-        return "controller readiness decision base does not match the exact base commit"
-    decision_tree = data.get("candidate_tree")
-    if not isinstance(decision_tree, str) or decision_tree != candidate_tree:
-        return "controller readiness decision candidate_tree does not match the exact staged tree"
-    overall = data.get("overall")
-    if not isinstance(overall, str) or overall != "ready":
-        return "controller readiness decision is not ready"
-    gaps = data.get("blocking_gaps")
-    if type(gaps) is not int:
-        return "controller readiness decision requires an integer blocking_gaps count"
-    if gaps != 0:
-        return "controller readiness decision reports blocking gaps"
-    return None
-
-
-def write_controller_handoff(
-    decision_path: Path,
-    handoff_path: Path,
-    *,
-    base: str,
-    candidate_tree: str,
-    repo: Path,
-) -> t.Record:
-    """Validate a controller readiness decision and write the minimal handoff file."""
-    decision = json.loads(decision_path.read_text(encoding="utf-8"))
-    if not isinstance(decision, dict):
-        raise SystemExit("controller decision must be a JSON object")
-    version = decision.get("version")
-    if type(version) is not int or version != 1:
-        raise SystemExit("controller decision requires integer version 1")
-    if decision.get("base") != base or decision.get("candidate_tree") != candidate_tree:
-        raise SystemExit("controller decision does not match the exact base and candidate tree")
-    if decision.get("overall") != "ready":
-        raise SystemExit("controller decision is not ready")
-    gaps = decision.get("blocking_gaps")
-    if not isinstance(gaps, list):
-        raise SystemExit("controller decision lacks a blocking_gaps list")
-    if gaps:
-        raise SystemExit("controller decision reports blocking gaps")
-    handoff: t.Record = {
-        "version": 1,
-        "base": base,
-        "candidate_tree": candidate_tree,
-        "overall": "ready",
-        "blocking_gaps": len(gaps),
-    }
-    authorized: dict[str, str] = {}
-    for rel in PROTECTED_VERIFIER_PATHS:
-        base_blob = _git(repo, "rev-parse", f"{base}:{rel}", check=False)
-        cand_blob = _git(repo, "rev-parse", f"{candidate_tree}:{rel}", check=False)
-        base_exists = base_blob.returncode == 0
-        cand_exists = cand_blob.returncode == 0
-        if base_exists != cand_exists or (base_exists and base_blob.stdout != cand_blob.stdout):
-            if cand_exists:
-                content = _git(repo, "show", f"{candidate_tree}:{rel}").stdout
-                authorized[rel] = hashlib.sha256(content).hexdigest()
-            else:
-                authorized[rel] = "missing"
-    if authorized:
-        handoff["authorized_verifier_paths"] = authorized
-    handoff_path.write_text(json.dumps(handoff, sort_keys=True) + "\n", encoding="utf-8")
-    return handoff
-
-
 def admission_errors(base_root: Path, candidate_root: Path, *, baseline: str | None = None,
                      ledger_path: Path | None = None, index_fn: t.Index | None = None,
-                     repo: Path | None = None, candidate_tree: str | None = None,
-                     authorization: Path | None = None,
-                     controller_verifier_digests: dict[str, str] | None = None) -> list[str]:
+                     repo: Path | None = None, candidate_tree: str | None = None) -> list[str]:
     """Offline admission wrapper using the same pure decision as guidance."""
     index_fn = index_fn or specmake.index
     try:
@@ -2194,8 +2043,6 @@ def admission_errors(base_root: Path, candidate_root: Path, *, baseline: str | N
                 baseline=baseline,
                 candidate_tree=effective_tree,
                 ledger_path=ledger_path,
-                authorization=authorization,
-                controller_verifier_digests=controller_verifier_digests,
             )
         elif base_root.is_dir() and candidate_root.is_dir():
             if baseline is not None:

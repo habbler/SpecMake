@@ -337,6 +337,7 @@ def authenticate_producer(
     root: t.Path,
     ledger: t.Strings,
     ledger_available: bool,
+    trusted_root: t.Path | None = None,
 ) -> tuple[str, str]:
     producer_id = record.get("producer")
     run_id = record.get("run_id")
@@ -347,7 +348,8 @@ def authenticate_producer(
     pspec = producers[producer_id]
     eval_rel = pspec.get("evaluator")
     if isinstance(eval_rel, str) and eval_rel:
-        eval_file = project.local(root, eval_rel)
+        eval_root = trusted_root or root
+        eval_file = project.local(eval_root, eval_rel)
         if not eval_file.is_file():
             return "unauthenticated", f"missing declared producer evaluator {eval_rel}"
         expected_eval = outputs.sha(eval_file.read_bytes())
@@ -543,6 +545,7 @@ def verify_mutation_observation(
     ledger: t.Strings,
     ledger_available: bool,
     expected_target: str = "python",
+    trusted_root: t.Path | None = None,
 ) -> t.Record:
     oid = str(spec["id"])
     if not records_for_obs:
@@ -624,7 +627,7 @@ def verify_mutation_observation(
                 )
                 continue
         if spec.get("evaluator_path"):
-            efile = project.local(root, str(spec["evaluator_path"]))
+            efile = project.local(trusted_root or root, str(spec["evaluator_path"]))
             if not efile.is_file() or outputs.sha(efile.read_bytes()) != rec.get("evaluator_sha256"):
                 evaluated.append(
                     {"status": "stale", "reason": f"changed evaluator: {spec['evaluator_path']}", "ref": ref, "counts": {}}
@@ -826,7 +829,7 @@ def verify_mutation_observation(
             if pending_confirmations > 0 or ungenerated > 0 or unexecuted > 0
             else "confirmed"
         )
-        auth_state, auth_note = authenticate_producer(rec, producers, root, ledger, ledger_available)
+        auth_state, auth_note = authenticate_producer(rec, producers, root, ledger, ledger_available, trusted_root)
         if problems:
             evaluated.append(
                 {
@@ -1268,6 +1271,7 @@ def verify_control_observation(
     ledger_available: bool,
     expected_target: str = "python",
     claim_expected: object = None,
+    trusted_root: t.Path | None = None,
 ) -> t.Record:
     oid = str(spec["id"])
     kind = str(spec["kind"])
@@ -1350,7 +1354,7 @@ def verify_control_observation(
             if binding_failed:
                 continue
         if spec.get("evaluator_path"):
-            efile = project.local(root, str(spec["evaluator_path"]))
+            efile = project.local(trusted_root or root, str(spec["evaluator_path"]))
             if not efile.is_file() or outputs.sha(efile.read_bytes()) != rec.get("evaluator_sha256"):
                 evaluated.append({"status": "stale", "reason": f"changed evaluator {spec['evaluator_path']}", "ref": ref})
                 continue
@@ -1389,7 +1393,7 @@ def verify_control_observation(
                 if isinstance(record_check, str) and record_check.strip() and record_check != expected_check:
                     evaluated.append({"status": "stale", "reason": "changed faulty control check binding", "ref": ref})
                     continue
-        auth_state, auth_note = authenticate_producer(rec, producers, root, ledger, ledger_available)
+        auth_state, auth_note = authenticate_producer(rec, producers, root, ledger, ledger_available, trusted_root)
         if auth_state == "stale":
             evaluated.append({"status": "stale", "reason": auth_note, "ref": ref})
             continue
@@ -1452,6 +1456,7 @@ def verify_aux_observation(
     ledger: t.Strings,
     ledger_available: bool,
     expected_target: str = "python",
+    trusted_root: t.Path | None = None,
 ) -> t.Record:
     oid = str(spec["id"])
     kind = str(spec["kind"])
@@ -1495,7 +1500,7 @@ def verify_aux_observation(
                 evaluated.append({"status": "stale", "reason": f"changed subject {spec['subject']}", "ref": ref})
                 continue
         if spec.get("evaluator_path"):
-            efile = project.local(root, str(spec["evaluator_path"]))
+            efile = project.local(trusted_root or root, str(spec["evaluator_path"]))
             if not efile.is_file() or outputs.sha(efile.read_bytes()) != rec.get("evaluator_sha256"):
                 evaluated.append({"status": "stale", "reason": f"changed evaluator {spec['evaluator_path']}", "ref": ref})
                 continue
@@ -1504,7 +1509,7 @@ def verify_aux_observation(
                 evaluated.append({"status": "stale", "reason": "changed configuration digest", "ref": ref})
                 continue
 
-        auth_state, auth_note = authenticate_producer(rec, producers, root, ledger, ledger_available)
+        auth_state, auth_note = authenticate_producer(rec, producers, root, ledger, ledger_available, trusted_root)
         if auth_state == "stale":
             evaluated.append({"status": "stale", "reason": auth_note, "ref": ref})
             continue
@@ -1734,6 +1739,7 @@ def evaluate_claims(
     *,
     ledger_path: t.Path | None = None,
     passed_tests: set[str] | None = None,
+    trusted_root: t.Path | None = None,
 ) -> t.Record:
     config = load_claims(root, rows)
     if config is None:
@@ -1803,7 +1809,8 @@ def evaluate_claims(
             elif kind == "mutation_execution":
                 res = verify_mutation_observation(
                     obs_spec, [r for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)],
-                    root, producers, ledger, ledger_available, expected_target=ctarget
+                    root, producers, ledger, ledger_available, expected_target=ctarget,
+                    trusted_root=trusted_root,
                 )
                 obs_statuses.append(res["status"])
                 refs.extend(res["references"])
@@ -1837,6 +1844,7 @@ def evaluate_claims(
                     effective_spec, [r for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)],
                     root, producers, ledger, ledger_available, expected_target=ctarget,
                     claim_expected=claim.get("expected_outcome", claim.get("expected_result", claim.get("expected"))),
+                    trusted_root=trusted_root,
                 )
                 obs_statuses.append(res["status"])
                 refs.extend(res["references"])
@@ -1848,7 +1856,8 @@ def evaluate_claims(
             else:
                 res = verify_aux_observation(
                     obs_spec, [r for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)],
-                    root, producers, ledger, ledger_available, expected_target=ctarget
+                    root, producers, ledger, ledger_available, expected_target=ctarget,
+                    trusted_root=trusted_root,
                 )
                 obs_statuses.append(res["status"])
                 refs.extend(res["references"])
@@ -3038,7 +3047,6 @@ def run_cli(root: t.Path, index: t.Index, args: t.Namespace) -> int:
             candidate_tree=getattr(args, "candidate_tree", None),
             staged=None,
             ledger_path=ledger,
-            authorization=getattr(args, "authorization", None),
             public=public,
         )
         if getattr(args, "json", False):

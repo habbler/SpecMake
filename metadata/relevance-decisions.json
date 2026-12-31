@@ -295,7 +295,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "da0446e65039338747bc8385b0958cce8873f7f5cb9e79a10553c71dcb95d011",
+    "fingerprint": "38a4d3a654f419746df2b6362710c2ab1560b9bc1a5af1d02faaf092f32ed03b",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -315,7 +315,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "97834ae595f18b91408c85af9ff4311738bcb397c93cc7842555bf807892616c",
+    "fingerprint": "266d33d38dc54cf8c1b27cf78c71ee88c7e7d0c2692f5c7b5a6475d0b8f5f41d",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -335,7 +335,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "afc07fec20a954503d35e3f2e991021ac444d61c3d88a953e87c4a34f5b68ee0",
+    "fingerprint": "7be99ae997381bee4faea342ed9e985eaec2efca81b041d5c346e7044b838c3d",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -370,7 +370,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "930e3beb215fcd7ad3d5b20d6989a6a492938572899665ea0b90952346884ece",
+    "fingerprint": "16cb0ad6ebf29393a5f4868026bc65b6e5ccded18ef66c17b628178f504d717c",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -390,7 +390,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "5802ea4af055792cf55e42eb1e5ed1eebd1164c8f6fc6255ba0a073a52cfc3c8",
+    "fingerprint": "cb97fbc84075732b5e6c2c150c9b17a1c4014e41276784b760933d81c0277e53",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -435,7 +435,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "c2aa2ca1912814231c0df46f295651a44070ca3f014d0986f5106ca8b7000ef7",
+    "fingerprint": "409d8ecc2075e31ea5382a76806abce8d44cdf71c3833790c5669b9f6c3db01f",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -470,7 +470,7 @@
     "state": "intentional"
   },
   "FR-40:implements:Workspace": {
-    "fingerprint": "f703a109a8be179216eec05e1b227d7ae981bba8fe076ff232dcc0dce3325f8b",
+    "fingerprint": "b0e181de25ba48c5c6ae6767d3dc6092901b88a6c0d89362d33ce2b63ade1ec0",
     "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
@@ -485,7 +485,7 @@
     "state": "intentional"
   },
   "FR-41:implements:Workspace": {
-    "fingerprint": "087cbad93cd8893f17ab2dfca50325485f3056937f0437372337ed86abab8967",
+    "fingerprint": "3dc2ef36b414b3bb7718c945f068ae8986c4cdaf89f371745f7d31d65b49585c",
     "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
@@ -510,7 +510,7 @@
     "state": "intentional"
   },
   "FR-42:implements:Workspace": {
-    "fingerprint": "eb11b0eb623035f4a022d0aa83c727e7104a0119692c4d4662f83d54466f69bd",
+    "fingerprint": "410d8720533e2b2270d82504b2d2566e5f849db725cf0089d133d82941ddf6b1",
     "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
@@ -545,7 +545,7 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "077642a6a21cf5cc83a430752c59223ff71ba72f1a442554d230bea8b9812a36",
+    "fingerprint": "7a35930e678086ef3d3558b9af0319bb259240f8cc75d424d84ec92fdb598ce7",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
     "state": "intentional"
   },
@@ -1130,47 +1130,47 @@
     "state": "intentional"
   },
   "FR-72:dependency:BR-01": {
-    "fingerprint": "1e8d0072b23def4ddbeb45ebdd8cb351ec7bc9597d739d643188dfdf997c923f",
+    "fingerprint": "127818eefc6a834017fb0cea6cab03b23a2f8973de612ec2abdf3148a4807b7b",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:BR-03": {
-    "fingerprint": "37ea45f7600aa339095dc533fa17d98778ef8825333ecc934def217c7efa5b74",
+    "fingerprint": "1d7cc44430465a16996c2c57ddd2274faf5ad19429276840e8679fa483d3b86b",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:FR-12": {
-    "fingerprint": "8779a5f48dc20d341334a0448870c31411cb131081efe9a5fc319776a2247242",
+    "fingerprint": "ff6d4b45a04f2609764fb682fbc3d0efb7e608d15a5f5d1a45bc8250b965d725",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:FR-27": {
-    "fingerprint": "4bee3a99a88c68446486058560ecc1987a959c8cceb24e5646c91f9f3c15cc4f",
+    "fingerprint": "fd2e494e563a1747b1d3d6cedcf62d0b4bcff6100d378f01b967ee6091dacf76",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:FR-28": {
-    "fingerprint": "187c0a2412cc98d81f05552fa8d2938acbb9b745497bc52c87cd74540cbb62ea",
+    "fingerprint": "1034240bda7b62c941209712c9964269398417741a6f6b93111278e13e497a6e",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:FR-34": {
-    "fingerprint": "012f2d2eb7635cc968d73e9213a7d8187a82c4be1da33dd3d7976e3137be7e44",
+    "fingerprint": "e0d8896f65e0d244b4b0871250e32b822be62cb5bab53e82af4b887e8a2e0f80",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:FR-44": {
-    "fingerprint": "c5464116ab05fafad2f2e36219c56805b642533a79c95219953ed2a7f20323be",
+    "fingerprint": "a38d754120fa9ca7cf406d02a7a09dc1146be97f8dca6bafb8d3d7fd922edf0a",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:FR-65": {
-    "fingerprint": "bbb859e3523ebb0470442a031cb2c977fbedbeae4d511705e367e085d883b810",
+    "fingerprint": "b04ba03e16155635714c538aacb4bb7dd3ed6ea5a448d0161c4ea1568620e23a",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-72:dependency:FR-67": {
-    "fingerprint": "56c93c10087452afa40c982a0dc66356bf8034c1e6789b589d2972b200cc767c",
+    "fingerprint": "a0cdda258e0336e0e8a35bede271853d6ba64bb1cbce4c61532293149b6c129a",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
@@ -1195,47 +1195,47 @@
     "state": "intentional"
   },
   "FR-74:dependency:BR-01": {
-    "fingerprint": "b783baf482948d96726f323a034d96744dcb284d5e19085813f87d26a371368e",
+    "fingerprint": "92cad05e51bee1fdbb37a421bacfc60bfa2eef1a998f832a65bb849bbbdcf79e",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:BR-03": {
-    "fingerprint": "9af36a63a63affd8b21c0b68a167d3a53724b82f61d31151c2718c9aa8dff7c8",
+    "fingerprint": "adc591a84926ee547fd5450d6b901074a046bf7ed848abcdb2826896d477e193",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:FR-11": {
-    "fingerprint": "5e5bb77db280f4a48bd19d121e6dbf028440a1b4c4b213fcfc05ff9103de6847",
+    "fingerprint": "64804096d28edb4a9f3187b9df932fab5e35e52ac39e5c35da9420ac44c50f53",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:FR-28": {
-    "fingerprint": "5ca476582938f6a478dbd90aa14f2788490dc325b31ab977fe24d522aa3973c5",
+    "fingerprint": "e729b0794802e26ab7d59b89d217082ad8a7cf8c4dc2b00426f39850c7e25886",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:FR-34": {
-    "fingerprint": "0c8787210d7842751974188ee7ef8f1355ddab97289d74e436db752a58ef8cc9",
+    "fingerprint": "4934fdad34f61cf4c97f44f02dcfaa9afeed8dbedcb7d3f50c0f792943f38fb5",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:FR-67": {
-    "fingerprint": "bafe8ee50a7027c5b18fcd6a3bb90fd809471c74e30eebf6c58e01332fd4eba1",
+    "fingerprint": "fe553a32b64e8c74a1a3fdf25dc36414fdf1e1e83213dfb2394e5db0d7471007",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:FR-68": {
-    "fingerprint": "2bde63bbf9a015b19c93a9c3e2628cb20a3cc0aa92a1d915b5cad4e664c87e6b",
+    "fingerprint": "106acc32dcce11cfb855edf194bc7e67d9b35247eb4cb7aa975e016e975b6aa7",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:FR-72": {
-    "fingerprint": "08379cc03946036d1c41f044f4d29c89b34b49eb39f87780684d29d48581e424",
+    "fingerprint": "0ac48d1f64c7c2a25ad00831a89f54c1ea3042381b1b3c52725e0a030f7c0ce3",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   },
   "FR-74:dependency:FR-73": {
-    "fingerprint": "9d7c9aa18ac26527e8abdb03ad3877796d1d557b7da9ce91a2f43dcdc4e40bcb",
+    "fingerprint": "438d5fb9bf69dd1bb22aa064b26eed64a6003d97a37ccbaf56f6e8d3dc2029e5",
     "reason": "Intentional readiness/verification scope covered by FR-72 through FR-74 and AC-73 through AC-75; candidate cannot self-authorize.",
     "state": "intentional"
   }
