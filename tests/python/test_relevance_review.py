@@ -170,7 +170,11 @@ class Review(unittest.TestCase):
             self.decisions.write_text(json.dumps({key:dict(state=state, reason="Separate ledger review.",
                                                            fingerprint=fingerprint)}))
             self.git("add", ".")
-            self.command(*CLI, "hooks", "run", "--base", base, ok=ok)
+            result = self.command(*CLI, "hooks", "run", "--base", base, ok=ok)
+            if not ok:
+                expected = "confirmed" if fingerprint == digest else "obsolete"
+                self.assertIn(f"{key}: {expected} relevance finding", result)
+                self.assertNotIn("mutation:", result)
         self.assertTrue(relevance_gate.violations(self.root, specmake.index, None))
         # Isolate complete review from missing legacy coverage.
         config.write_text(config.read_text().replace("incremental", "complete"))

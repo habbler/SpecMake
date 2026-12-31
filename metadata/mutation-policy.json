@@ -1,0 +1,2146 @@
+{
+  "cases": {
+    "AC1": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": "acceptance requires every case to match"
+      },
+      "family": "mutation-contract",
+      "input": {
+        "clause": "AC-58"
+      },
+      "kind": "test",
+      "new": "Require no case to match",
+      "old": "Require every case to match",
+      "operator": "contract-review",
+      "path": "tests/abstract/mutation.md",
+      "property": "Acceptance requires every case to match",
+      "subject": "AC-58",
+      "target": "python"
+    },
+    "E1": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_adoption.Adoption.test_one_cent"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "E1",
+        "path": "implementations/python/development.py",
+        "test": "test_adoption.Adoption.test_one_cent"
+      },
+      "kind": "implementation",
+      "new": "if isinstance(decision, dict) and",
+      "old": "if decision.get(\"inputs\") == token and",
+      "operator": "E1",
+      "path": "implementations/python/development.py",
+      "property": "E1 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/development.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_adoption.Adoption.test_one_cent"
+      ]
+    },
+    "E2": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "blank approval accepted"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "new": ":",
+        "old": "and reason.strip():",
+        "path": "implementations/python/development.py"
+      },
+      "kind": "implementation",
+      "new": ":",
+      "old": "and reason.strip():",
+      "operator": "E2",
+      "path": "implementations/python/development.py",
+      "property": "E2 produces the reviewed independent observation",
+      "subject": "FR-27",
+      "target": "python"
+    },
+    "E3": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_development.Development.test_blocker"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "E3",
+        "path": "implementations/python/development.py",
+        "test": "test_development.Development.test_blocker"
+      },
+      "kind": "implementation",
+      "new": "and bool(cases)",
+      "old": "and not active and bool(cases)",
+      "operator": "E3",
+      "path": "implementations/python/development.py",
+      "property": "E3 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/development.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_development.Development.test_blocker"
+      ]
+    },
+    "E4": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_adoption.Adoption.test_validator_version"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "E4",
+        "path": "implementations/python/verification.py",
+        "test": "test_adoption.Adoption.test_validator_version"
+      },
+      "kind": "implementation",
+      "new": "encode([{k:v for k,v in spec.items() if k != \"version\"}, scope, files])",
+      "old": "encode([spec, scope, files])",
+      "operator": "E4",
+      "path": "implementations/python/verification.py",
+      "property": "E4 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/verification.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_adoption.Adoption.test_validator_version"
+      ]
+    },
+    "E5": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_revalidation.Revalidation.test_unknown"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "E5",
+        "path": "implementations/python/verification.py",
+        "test": "test_revalidation.Revalidation.test_unknown"
+      },
+      "kind": "implementation",
+      "new": "code, result = 0, \"passed\"",
+      "old": "code, result = None, \"unknown\"",
+      "operator": "E5",
+      "path": "implementations/python/verification.py",
+      "property": "E5 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/verification.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_revalidation.Revalidation.test_unknown"
+      ]
+    },
+    "E6": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_receipts.Receipts.test_claim_receipt"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "E6",
+        "path": "implementations/python/receipts.py",
+        "test": "test_receipts.Receipts.test_claim_receipt"
+      },
+      "kind": "implementation",
+      "new": "if not isinstance(exit_code, int):",
+      "old": "if type(exit_code) is not int:",
+      "operator": "E6",
+      "path": "implementations/python/receipts.py",
+      "property": "E6 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/receipts.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_receipts.Receipts.test_claim_receipt"
+      ]
+    },
+    "E7": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_receipts.Receipts.test_equal_witness"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "E7",
+        "path": "implementations/python/revalidation.py",
+        "test": "test_receipts.Receipts.test_equal_witness"
+      },
+      "kind": "implementation",
+      "new": "and True",
+      "old": "and not observations.same(witness[\"expected\"], witness[\"actual\"])",
+      "operator": "E7",
+      "path": "implementations/python/revalidation.py",
+      "property": "E7 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/revalidation.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_receipts.Receipts.test_equal_witness"
+      ]
+    },
+    "F1": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_mutation.Mutation.test_unmapped_subject_visible",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "unmapped-subject-enforcement",
+        "path": "implementations/python/mutation.py",
+        "test": "test_mutation.Mutation.test_unmapped_subject_visible"
+      },
+      "kind": "implementation",
+      "new": "    if False:\n        for subject in faults[\"unmapped_subjects\"]:\n            errors.append(f\"mutation: unmapped changed subject {subject}\")",
+      "old": "    if faults.get(\"unmapped_subjects\"):\n        for subject in faults[\"unmapped_subjects\"]:\n            errors.append(f\"mutation: unmapped changed subject {subject}\")",
+      "operator": "unmapped-subject-enforcement",
+      "path": "implementations/python/mutation.py",
+      "property": "unmapped-subject-enforcement is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/mutation.py"
+      ],
+      "subject": "implementations/python/mutation.py",
+      "target": "python",
+      "tests": [
+        "test_mutation.Mutation.test_unmapped_subject_visible"
+      ]
+    },
+    "F10": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes",
+          "type": "KeyError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "static-outcome-removed",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes"
+      },
+      "kind": "implementation",
+      "new": "MUTATION_OUTCOMES = (\n    \"killed\",\n    \"survived\",\n    \"uncovered\",",
+      "old": "MUTATION_OUTCOMES = (\n    \"killed\",\n    \"survived\",\n    \"uncovered\",\n    \"static\",",
+      "operator": "static-outcome-removed",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "static-outcome-removed is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "implementations/python/execution_coverage.py",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes"
+      ]
+    },
+    "F11": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "obligation-subject-matching-loss",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      },
+      "kind": "implementation",
+      "new": "        if False:\n            return False",
+      "old": "        if subject is not None and mutant.get(\"subject\") != subject:\n            return False",
+      "operator": "obligation-subject-matching-loss",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "obligation-subject-matching-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.mutation_report",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      ]
+    },
+    "F12": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "stale-module-cache-retention",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      },
+      "kind": "implementation",
+      "new": "    for name, module in list(sys.modules.items()):\n        if False and getattr(module, \"__file__\", None) is None and (\n            name in (\"tests\", \"implementations\", \"tools\")\n            or name.startswith((\"tests.\", \"implementations.\", \"tools.\"))\n        ):\n            sys.modules.pop(name, None)",
+      "old": "    for name, module in list(sys.modules.items()):\n        if getattr(module, \"__file__\", None) is None and (\n            name in (\"tests\", \"implementations\", \"tools\")\n            or name.startswith((\"tests.\", \"implementations.\", \"tools.\"))\n        ):\n            sys.modules.pop(name, None)",
+      "operator": "stale-module-cache-retention",
+      "path": "implementations/python/python_coverage.py",
+      "property": "stale-module-cache-retention is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage._clear_project_modules",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      ]
+    },
+    "F13": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_mutation_execution_age_boundary",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "runtime-function-attribution-loss",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_mutation_execution_age_boundary"
+      },
+      "kind": "implementation",
+      "new": "runtime_target = target",
+      "old": "runtime_target = owners[0][1]",
+      "operator": "runtime-function-attribution-loss",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "A unique changed function excludes the unrelated function in the same file from priority.",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.prioritize_tests",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_mutation_execution_age_boundary"
+      ]
+    },
+    "F14": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_python_provider.PythonProvider.test_canonical_ast_across_versions",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "binding-digest-canonical-ast-loss",
+        "path": "implementations/python/evidence_guidance.py",
+        "test": "test_python_provider.PythonProvider.test_canonical_ast_across_versions"
+      },
+      "kind": "implementation",
+      "new": "        return outputs.sha(b\"constant-digest\")",
+      "old": "        return outputs.sha(canonical(python_facts.canonical_ast(node)).encode(\"utf-8\"))",
+      "operator": "binding-digest-canonical-ast-loss",
+      "path": "implementations/python/evidence_guidance.py",
+      "property": "binding-digest-canonical-ast-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/evidence_guidance.py"
+      ],
+      "subject": "evidence_guidance.binding_digest",
+      "target": "python",
+      "tests": [
+        "test_python_provider.PythonProvider.test_canonical_ast_across_versions"
+      ]
+    },
+    "F15": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_evidence_guidance.EvidenceGuidanceTests.test_roundtrip_fresh_cli_and_public_redaction",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "public-id-pattern-loss",
+        "path": "implementations/python/evidence_guidance.py",
+        "test": "test_evidence_guidance.EvidenceGuidanceTests.test_roundtrip_fresh_cli_and_public_redaction"
+      },
+      "kind": "implementation",
+      "new": "SAFE_PUBLIC_ID = re.compile(r\"^$\")",
+      "old": "SAFE_PUBLIC_ID = re.compile(r\"^[A-Za-z0-9_.:-]+$\")",
+      "operator": "public-id-pattern-loss",
+      "path": "implementations/python/evidence_guidance.py",
+      "property": "public-id-pattern-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/evidence_guidance.py"
+      ],
+      "subject": "implementations/python/evidence_guidance.py",
+      "target": "python",
+      "tests": [
+        "test_evidence_guidance.EvidenceGuidanceTests.test_roundtrip_fresh_cli_and_public_redaction"
+      ]
+    },
+    "F16": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_readiness.ReadinessTests.test_enrolled_claim_changes_controls_and_verifier_authorization",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "protected-mutation-verifier-loss",
+        "path": "implementations/python/readiness.py",
+        "test": "test_readiness.ReadinessTests.test_enrolled_claim_changes_controls_and_verifier_authorization"
+      },
+      "kind": "implementation",
+      "new": "    \"implementations/python/nonexistent_verifier.py\",\n",
+      "old": "    \"implementations/python/mutation.py\",\n",
+      "operator": "protected-mutation-verifier-loss",
+      "path": "implementations/python/readiness.py",
+      "property": "protected-mutation-verifier-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/readiness.py"
+      ],
+      "subject": "implementations/python/readiness.py",
+      "target": "python",
+      "tests": [
+        "test_readiness.ReadinessTests.test_enrolled_claim_changes_controls_and_verifier_authorization"
+      ]
+    },
+    "F17": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "verifier-self-authorization-bypass",
+        "path": "implementations/python/readiness.py",
+        "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      },
+      "kind": "implementation",
+      "new": "            if False:",
+      "old": "            if changed_verifier:",
+      "operator": "verifier-self-authorization-bypass",
+      "path": "implementations/python/readiness.py",
+      "property": "verifier-self-authorization-bypass is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/readiness.py"
+      ],
+      "subject": "readiness.inspect_readiness",
+      "target": "python",
+      "tests": [
+        "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      ]
+    },
+    "F18": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "handoff-both-absent-pin-regression",
+        "path": "implementations/python/readiness.py",
+        "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      },
+      "kind": "implementation",
+      "new": "        if not base_exists or not cand_exists or base_blob.stdout != cand_blob.stdout:",
+      "old": "        if base_exists != cand_exists or (base_exists and base_blob.stdout != cand_blob.stdout):",
+      "operator": "handoff-both-absent-pin-regression",
+      "path": "implementations/python/readiness.py",
+      "property": "handoff-both-absent-pin-regression is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/readiness.py"
+      ],
+      "subject": "readiness.write_controller_handoff",
+      "target": "python",
+      "tests": [
+        "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      ]
+    },
+    "F19": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "discover-inventory-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      },
+      "kind": "implementation",
+      "new": "        result[\"tests\"] = []",
+      "old": "        result[\"tests\"] = sorted(test.id() for test in _flatten(suite))",
+      "operator": "discover-inventory-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "discover-inventory-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.discover",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      ]
+    },
+    "F2": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_change_gate.ChangeGate.test_staged_only",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "changed-subject-check-bypass",
+        "path": "implementations/python/change_gate.py",
+        "test": "test_change_gate.ChangeGate.test_staged_only"
+      },
+      "kind": "implementation",
+      "new": "        errors = []",
+      "old": "        errors = violations(base, root, changes) if changes else []",
+      "operator": "changed-subject-check-bypass",
+      "path": "implementations/python/change_gate.py",
+      "property": "changed-subject-check-bypass is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/change_gate.py"
+      ],
+      "subject": "change_gate.run",
+      "target": "python",
+      "tests": [
+        "test_change_gate.ChangeGate.test_staged_only"
+      ]
+    },
+    "F20": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "obligation-family-matching-loss",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      },
+      "kind": "implementation",
+      "new": "        if False:\n            return False",
+      "old": "        if family is not None and mutant.get(\"family\") != family:\n            return False",
+      "operator": "obligation-family-matching-loss",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "obligation-family-matching-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.mutation_report.matches",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      ]
+    },
+    "F21": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "record-line-bucket-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
+      },
+      "kind": "implementation",
+      "new": "        pass",
+      "old": "        lines_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(lineno)",
+      "operator": "record-line-bucket-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "record-line-bucket-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.collect.record_line",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
+      ]
+    },
+    "F22": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "reentrant-tracer-delegation-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
+      },
+      "kind": "implementation",
+      "new": "        if False:",
+      "old": "        if previous_trace is not None and previous_trace is not tracer:",
+      "operator": "reentrant-tracer-delegation-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "reentrant-tracer-delegation-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.collect.tracer",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
+      ]
+    },
+    "F4": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_mutation.Mutation.test_cli_mutation_run",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "mutation-cli-bypass",
+        "path": "implementations/python/specmake.py",
+        "test": "test_mutation.Mutation.test_cli_mutation_run"
+      },
+      "kind": "implementation",
+      "new": "        if False and args.command == \"mutation\":",
+      "old": "        if args.command == \"mutation\":",
+      "operator": "mutation-cli-bypass",
+      "path": "implementations/python/specmake.py",
+      "property": "mutation-cli-bypass is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/specmake.py"
+      ],
+      "subject": "specmake.main",
+      "target": "python",
+      "tests": [
+        "test_mutation.Mutation.test_cli_mutation_run"
+      ]
+    },
+    "F5": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "non-dynamic-classification-loss",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes"
+      },
+      "kind": "implementation",
+      "new": "    if False:",
+      "old": "    if raw in (\"static\", \"formal\", \"propagation\", \"preserved\"):",
+      "operator": "non-dynamic-classification-loss",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "non-dynamic-classification-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.classify_mutation",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.MutationIntegration.test_non_dynamic_outcomes"
+      ]
+    },
+    "F6": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ExecutionEvidence.test_failure_location",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "failure-location-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ExecutionEvidence.test_failure_location"
+      },
+      "kind": "implementation",
+      "new": "        if False:",
+      "old": "        if tb is not None:",
+      "operator": "failure-location-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "failure-location-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage._TrackingResult._exception_detail",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ExecutionEvidence.test_failure_location"
+      ]
+    },
+    "F7": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_mutation.Mutation.test_plugin_rejects_unsupported_version",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "unsupported-plugin-version-accepted",
+        "path": "tools/mutation_catalogue.py",
+        "test": "test_mutation.Mutation.test_plugin_rejects_unsupported_version"
+      },
+      "kind": "implementation",
+      "new": "    if False:",
+      "old": "    if request.get(\"version\") not in (1, 2):",
+      "operator": "unsupported-plugin-version-accepted",
+      "path": "tools/mutation_catalogue.py",
+      "property": "unsupported-plugin-version-accepted is detected by the intended assertion",
+      "source_patterns": [
+        "tools/mutation_catalogue.py"
+      ],
+      "subject": "tools/mutation_catalogue.py",
+      "target": "python",
+      "tests": [
+        "test_mutation.Mutation.test_plugin_rejects_unsupported_version"
+      ]
+    },
+    "F8": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_mutation.Mutation.test_omission_and_unrelated_failure",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "syntax-error-kill-credit",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_mutation.Mutation.test_omission_and_unrelated_failure"
+      },
+      "kind": "implementation",
+      "new": "    if False:",
+      "old": "    if syntax_errors:",
+      "operator": "syntax-error-kill-credit",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "syntax-error-kill-credit is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.run_mutant",
+      "target": "python",
+      "tests": [
+        "test_mutation.Mutation.test_omission_and_unrelated_failure"
+      ]
+    },
+    "F9": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ExecutionEvidence.test_failure_location",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "coverage-source-map-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ExecutionEvidence.test_failure_location"
+      },
+      "kind": "implementation",
+      "new": "    source_real = {}",
+      "old": "    source_real = {str(root / rel): rel for rel in files}",
+      "operator": "coverage-source-map-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "coverage-source-map-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.collect",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ExecutionEvidence.test_failure_location"
+      ]
+    },
+    "FM1": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "static",
+        "witness": "formal contract version must be 2"
+      },
+      "family": "mutation-contract",
+      "input": {
+        "clause": "FM-47"
+      },
+      "kind": "formal specification",
+      "new": "protocol version 1",
+      "old": "protocol version 2",
+      "operator": "contract-review",
+      "path": "specifications/formal/mutation.md",
+      "property": "Formal contract binds version 2",
+      "subject": "FM-47",
+      "target": "python"
+    },
+    "G1": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings",
+          "type": "AssertionError"
+        }
+      },
+      "family": "default-discovery-glob",
+      "input": {
+        "operator": "default-discovery-glob",
+        "path": "tools/workflow_effort.py",
+        "test": "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings"
+      },
+      "kind": "implementation",
+      "new": "        if kind == \"pattern\":\n            value = _safe_relative_path(raw)",
+      "old": "        if kind == \"pattern\":\n            value = _safe_filter(raw)",
+      "operator": "default-discovery-glob",
+      "path": "tools/workflow_effort.py",
+      "property": "default-discovery-glob is detected by the intended assertion",
+      "source_patterns": [
+        "tools/workflow_effort.py"
+      ],
+      "subject": "tools.workflow_effort._unittest_discover",
+      "target": "python",
+      "tests": [
+        "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings"
+      ]
+    },
+    "M1": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_mutation.Mutation.test_missing_policy"
+      },
+      "family": "mutation-admission",
+      "input": {
+        "operator": "missing-policy",
+        "path": "implementations/python/mutation.py",
+        "test": "test_mutation.Mutation.test_missing_policy"
+      },
+      "kind": "implementation",
+      "new": "    if current_bytes is None:\n        return []",
+      "old": "    if current_bytes is None:\n        return [\"mutation: missing evidence; run specmake mutation run\"]",
+      "operator": "missing-policy",
+      "path": "implementations/python/mutation.py",
+      "property": "missing-policy mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/mutation.py"
+      ],
+      "subject": "FR-57",
+      "target": "python",
+      "tests": [
+        "test_mutation.Mutation.test_missing_policy"
+      ]
+    },
+    "M2": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_mutation.Mutation.test_receipt_adequacy"
+      },
+      "family": "mutation-admission",
+      "input": {
+        "operator": "receipt-only-bypass",
+        "path": "implementations/python/mutation.py",
+        "test": "test_mutation.Mutation.test_receipt_adequacy"
+      },
+      "kind": "implementation",
+      "new": "if False:",
+      "old": "if current_bytes != prior_bytes and not required:",
+      "operator": "receipt-only-bypass",
+      "path": "implementations/python/mutation.py",
+      "property": "receipt-only-bypass mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/mutation.py"
+      ],
+      "subject": "FR-57",
+      "target": "python",
+      "tests": [
+        "test_mutation.Mutation.test_receipt_adequacy"
+      ]
+    },
+    "N1": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": {
+          "FR-01": "stale",
+          "FR-02": true,
+          "accepted": [
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "amount": "retain",
+          "balance": "recheck"
+        }
+      },
+      "family": "requirement-propagation",
+      "input": {
+        "new": "\"tolerance@1\": 1",
+        "old": "\"tolerance@1\": 0",
+        "path": "examples/revalidation/metadata/semantic.json"
+      },
+      "kind": "requirement",
+      "new": "\"tolerance@1\": 1",
+      "old": "\"tolerance@1\": 0",
+      "operator": "change-tolerance",
+      "path": "examples/revalidation/metadata/semantic.json",
+      "property": "change-tolerance produces the reviewed independent observation",
+      "subject": "FR-23",
+      "target": "python"
+    },
+    "N2": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "formal",
+        "witness": {
+          "actual": false,
+          "credit": 99,
+          "debit": 100,
+          "expected": true
+        }
+      },
+      "family": "formal-boundary",
+      "input": {
+        "new": "within the exclusive tolerance.",
+        "old": "within the inclusive tolerance.",
+        "path": "examples/revalidation/rules.md"
+      },
+      "kind": "formal specification",
+      "new": "within the exclusive tolerance.",
+      "old": "within the inclusive tolerance.",
+      "operator": "exclusive-boundary",
+      "path": "examples/revalidation/rules.md",
+      "property": "exclusive-boundary produces the reviewed independent observation",
+      "subject": "FR-06",
+      "target": "python"
+    },
+    "N3": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "static",
+        "witness": "relations.implements: invalid signature"
+      },
+      "family": "ontology-diagnostic",
+      "input": {
+        "new": "\"source\": \"UndefinedImplementation\",\n      \"target\": \"Artifact\",",
+        "old": "\"source\": \"Implementation\",\n      \"target\": \"Artifact\",",
+        "path": "ontology/semantic-index.json"
+      },
+      "kind": "ontology",
+      "new": "\"source\": \"UndefinedImplementation\",\n      \"target\": \"Artifact\",",
+      "old": "\"source\": \"Implementation\",\n      \"target\": \"Artifact\",",
+      "operator": "invalid-endpoint",
+      "path": "ontology/semantic-index.json",
+      "property": "invalid-endpoint produces the reviewed independent observation",
+      "subject": "FR-15",
+      "target": "python"
+    },
+    "N4": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "static",
+        "witness": "flows[0]: unknown or unused component Ghost"
+      },
+      "family": "architecture-diagnostic",
+      "input": {
+        "new": "[\"Gateway\",\"Ghost\",\"HTTPS POST\",\"ReversalRequest\"]",
+        "old": "[\"Gateway\",\"Ledger\",\"HTTPS POST\",\"ReversalRequest\"]",
+        "path": "examples/relevance/metadata/relevance.json"
+      },
+      "kind": "architecture",
+      "new": "[\"Gateway\",\"Ghost\",\"HTTPS POST\",\"ReversalRequest\"]",
+      "old": "[\"Gateway\",\"Ledger\",\"HTTPS POST\",\"ReversalRequest\"]",
+      "operator": "unknown-flow-endpoint",
+      "path": "examples/relevance/metadata/relevance.json",
+      "property": "unknown-flow-endpoint produces the reviewed independent observation",
+      "subject": "FR-39",
+      "target": "python"
+    },
+    "N5": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": [
+          "FM-01"
+        ]
+      },
+      "family": "traceability-diagnostic",
+      "input": {
+        "new": "\"FM-01\":[]",
+        "old": "\"FM-01\":[\"FR-02\"]",
+        "path": "examples/relevance/metadata/dependencies/trace.json"
+      },
+      "kind": "traceability",
+      "new": "\"FM-01\":[]",
+      "old": "\"FM-01\":[\"FR-02\"]",
+      "operator": "remove-prerequisite",
+      "path": "examples/relevance/metadata/dependencies/trace.json",
+      "property": "remove-prerequisite produces the reviewed independent observation",
+      "subject": "FR-03",
+      "target": "python"
+    },
+    "N6": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "static",
+        "witness": [
+          "FR-01",
+          "FR-02"
+        ]
+      },
+      "family": "relevance-cycle",
+      "input": {
+        "new": "\"FR-01\":\"FR-02\"",
+        "old": "\"FR-01\":null",
+        "path": "examples/relevance/metadata/relevance.json"
+      },
+      "kind": "relevance",
+      "new": "\"FR-01\":\"FR-02\"",
+      "old": "\"FR-01\":null",
+      "operator": "requirement-cycle",
+      "path": "examples/relevance/metadata/relevance.json",
+      "property": "requirement-cycle produces the reviewed independent observation",
+      "subject": "FR-30",
+      "target": "python"
+    },
+    "N7": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": "frozen reversal fault survived"
+      },
+      "family": "test-quality",
+      "input": {
+        "new": "pass",
+        "old": "self.assertEqual(reverse(11), -11)",
+        "path": "examples/relevance/tests/python/test_billing.py"
+      },
+      "kind": "test",
+      "new": "pass",
+      "old": "self.assertEqual(reverse(11), -11)",
+      "operator": "remove-boundary-assertion",
+      "path": "examples/relevance/tests/python/test_billing.py",
+      "property": "remove-boundary-assertion produces the reviewed independent observation",
+      "subject": "FR-57",
+      "target": "python"
+    },
+    "N8": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": {
+          "FR-01": "stale",
+          "FR-02": true,
+          "amount": "retain",
+          "balance": "recheck"
+        }
+      },
+      "family": "validator-configuration",
+      "input": {
+        "new": "version = \"2\"\nsubjects = [\"FR-01\", \"AC-01\"]",
+        "old": "version = \"1\"\nsubjects = [\"FR-01\", \"AC-01\"]",
+        "path": "examples/revalidation/specmake.toml"
+      },
+      "kind": "configuration",
+      "new": "version = \"2\"\nsubjects = [\"FR-01\", \"AC-01\"]",
+      "old": "version = \"1\"\nsubjects = [\"FR-01\", \"AC-01\"]",
+      "operator": "validator-version",
+      "path": "examples/revalidation/specmake.toml",
+      "property": "validator-version produces the reviewed independent observation",
+      "subject": "FR-12",
+      "target": "python"
+    },
+    "N9": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "propagation",
+        "witness": "documented mutation command drifted"
+      },
+      "family": "documentation",
+      "input": {
+        "document": "documentation/mutation-testing.md"
+      },
+      "kind": "documentation",
+      "new": "specmake mutation run --base WRONG",
+      "old": "specmake mutation run --base BASE",
+      "operator": "documented-command",
+      "path": "documentation/mutation-testing.md",
+      "property": "Documented mutation command keeps the pinned base argument",
+      "subject": "FR-57",
+      "target": "python"
+    },
+    "P1": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_revalidation.Revalidation.test_switch"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "P1",
+        "path": "implementations/python/verification.py",
+        "test": "test_revalidation.Revalidation.test_switch"
+      },
+      "kind": "implementation",
+      "new": "pass",
+      "old": "saved[name][\"active\"] = c[\"active\"]",
+      "operator": "P1",
+      "path": "implementations/python/verification.py",
+      "property": "P1 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/verification.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_revalidation.Revalidation.test_switch"
+      ]
+    },
+    "P2": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_removed_edge"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "P2",
+        "path": "implementations/python/observations.py",
+        "test": "test_queries.Queries.test_removed_edge"
+      },
+      "kind": "implementation",
+      "new": "for eid in sorted(right.keys())",
+      "old": "for eid in sorted(left.keys() | right.keys())",
+      "operator": "P2",
+      "path": "implementations/python/observations.py",
+      "property": "P2 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/observations.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_queries.Queries.test_removed_edge"
+      ]
+    },
+    "P3": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_collection"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "P3",
+        "path": "implementations/python/observations.py",
+        "test": "test_queries.Queries.test_collection"
+      },
+      "kind": "implementation",
+      "new": "uncertain",
+      "old": "uncertain or any(q[\"output\"][\"state\"] != \"known\" for q in (a, b))",
+      "operator": "P3",
+      "path": "implementations/python/observations.py",
+      "property": "P3 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/observations.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_queries.Queries.test_collection"
+      ]
+    },
+    "P4": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_incremental.Replay.test_diamond"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "P4",
+        "path": "implementations/python/observations.py",
+        "test": "test_incremental.Replay.test_diamond"
+      },
+      "kind": "implementation",
+      "new": "if False:",
+      "old": "if u not in pending:",
+      "operator": "P4",
+      "path": "implementations/python/observations.py",
+      "property": "P4 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/observations.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_incremental.Replay.test_diamond"
+      ]
+    },
+    "P5": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_switch"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "P5",
+        "path": "implementations/python/reads.py",
+        "test": "test_queries.Queries.test_switch"
+      },
+      "kind": "implementation",
+      "new": "condition[\"value\"] == expr[\"equals\"]",
+      "old": "observations.same(condition[\"value\"], expr[\"equals\"])",
+      "operator": "P5",
+      "path": "implementations/python/reads.py",
+      "property": "P5 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/reads.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_queries.Queries.test_switch"
+      ]
+    },
+    "P6": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_retired_member"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "P6",
+        "path": "implementations/python/reads.py",
+        "test": "test_queries.Queries.test_retired_member"
+      },
+      "kind": "implementation",
+      "new": "and True",
+      "old": "and n.get(\"resolution\") != \"retired\"",
+      "operator": "P6",
+      "path": "implementations/python/reads.py",
+      "property": "P6 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/reads.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_queries.Queries.test_retired_member"
+      ]
+    },
+    "P7": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_queries.Queries.test_incomplete_absence"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "P7",
+        "path": "implementations/python/reads.py",
+        "test": "test_queries.Queries.test_incomplete_absence"
+      },
+      "kind": "implementation",
+      "new": "and not node",
+      "old": "and not node and not graph[\"diagnostics\"]",
+      "operator": "P7",
+      "path": "implementations/python/reads.py",
+      "property": "P7 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/reads.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_queries.Queries.test_incomplete_absence"
+      ]
+    },
+    "R1": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_obsolete"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "R1",
+        "path": "implementations/python/controlled.py",
+        "test": "test_controlled.Controlled.test_obsolete"
+      },
+      "kind": "implementation",
+      "new": "check(True,",
+      "old": "check(accept is None or accept == token,",
+      "operator": "R1",
+      "path": "implementations/python/controlled.py",
+      "property": "R1 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/controlled.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_controlled.Controlled.test_obsolete"
+      ]
+    },
+    "R2": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_workspace_addition"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "R2",
+        "path": "implementations/python/controlled.py",
+        "test": "test_controlled.Controlled.test_workspace_addition"
+      },
+      "kind": "implementation",
+      "new": "True",
+      "old": "snapshot(root) == base",
+      "operator": "R2",
+      "path": "implementations/python/controlled.py",
+      "property": "R2 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/controlled.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_controlled.Controlled.test_workspace_addition"
+      ]
+    },
+    "R3": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_unnecessary"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "R3",
+        "path": "implementations/python/controlled.py",
+        "test": "test_controlled.Controlled.test_unnecessary"
+      },
+      "kind": "implementation",
+      "new": "True",
+      "old": "any(initial[k] == states[k] == \"failed\" for k in required)",
+      "operator": "R3",
+      "path": "implementations/python/controlled.py",
+      "property": "R3 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/controlled.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_controlled.Controlled.test_unnecessary"
+      ]
+    },
+    "R4": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": "test_controlled.Controlled.test_candidate_edit"
+      },
+      "family": "implementation-fault",
+      "input": {
+        "operator": "R4",
+        "path": "implementations/python/controlled.py",
+        "test": "test_controlled.Controlled.test_candidate_edit"
+      },
+      "kind": "implementation",
+      "new": "and True",
+      "old": "and proposal(root, folder, inputs[\"outputs\"])[0] == patch",
+      "operator": "R4",
+      "path": "implementations/python/controlled.py",
+      "property": "R4 mutation is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/controlled.py"
+      ],
+      "subject": "FR-27",
+      "target": "python",
+      "tests": [
+        "test_controlled.Controlled.test_candidate_edit"
+      ]
+    },
+    "R5": {
+      "check": [
+        "{python}",
+        "-B",
+        "{controller}/tools/mutation_catalogue.py",
+        "check"
+      ],
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": [
+          "test_controlled.Controlled.test_staged_writes (stage='before')",
+          "test_controlled.Controlled.test_staged_writes (stage='omit-0')",
+          "test_controlled.Controlled.test_staged_writes (stage='omit-1')",
+          "test_controlled.Controlled.test_staged_writes (stage='after')"
+        ]
+      },
+      "family": "implementation-fault",
+      "input": {
+        "new": "check(True,",
+        "old": "check(expected == observed,",
+        "path": "implementations/python/controlled.py"
+      },
+      "kind": "implementation",
+      "new": "check(True,",
+      "old": "check(expected == observed,",
+      "operator": "R5",
+      "path": "implementations/python/controlled.py",
+      "property": "R5 produces the reviewed independent observation",
+      "subject": "FR-27",
+      "target": "python"
+    }
+  },
+  "dispositions": {},
+  "environment": {
+    "informational": [
+      "python_minor",
+      "implementation",
+      "platform"
+    ],
+    "invalidating": [
+      "python_major",
+      "toolchain.cc"
+    ]
+  },
+  "exclusions": {},
+  "families": [
+    {
+      "id": "implementation-fault",
+      "operators": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "reason": "Historical engine fault catalogue and independent checks",
+      "required": true,
+      "subjects": [
+        "FR-27"
+      ]
+    },
+    {
+      "id": "mutation-admission",
+      "operators": [
+        "missing-policy",
+        "receipt-only-bypass"
+      ],
+      "reason": "Reviewed explicit mutation evidence validation behaviour",
+      "required": true,
+      "subjects": [
+        "FR-57"
+      ]
+    },
+    {
+      "id": "requirement-propagation",
+      "operators": [
+        "change-tolerance"
+      ],
+      "paths": [
+        "examples/revalidation/metadata/semantic.json",
+        "metadata/development.json"
+      ],
+      "reason": "Requirement tolerance propagation and preservation",
+      "required": true,
+      "subjects": [
+        "FR-23"
+      ]
+    },
+    {
+      "id": "formal-boundary",
+      "operators": [
+        "exclusive-boundary"
+      ],
+      "paths": [
+        "examples/revalidation/rules.md",
+        "rules/**"
+      ],
+      "reason": "Formal inclusive boundary witness",
+      "required": true,
+      "subjects": [
+        "FR-06"
+      ]
+    },
+    {
+      "id": "ontology-diagnostic",
+      "operators": [
+        "invalid-endpoint"
+      ],
+      "paths": [
+        "ontology/**",
+        "metadata/semantic.json"
+      ],
+      "reason": "Ontology endpoint diagnostic",
+      "required": true,
+      "subjects": [
+        "FR-15"
+      ]
+    },
+    {
+      "id": "architecture-diagnostic",
+      "operators": [
+        "unknown-flow-endpoint"
+      ],
+      "paths": [
+        "architecture/**"
+      ],
+      "reason": "Architecture flow diagnostic",
+      "required": true,
+      "subjects": [
+        "FR-39"
+      ]
+    },
+    {
+      "id": "traceability-diagnostic",
+      "operators": [
+        "remove-prerequisite"
+      ],
+      "paths": [
+        "examples/relevance/metadata/dependencies/trace.json",
+        "metadata/dependencies/**"
+      ],
+      "reason": "Trace prerequisite propagation",
+      "required": true,
+      "subjects": [
+        "FR-03"
+      ]
+    },
+    {
+      "id": "relevance-cycle",
+      "operators": [
+        "requirement-cycle"
+      ],
+      "paths": [
+        "metadata/relevance.json",
+        "metadata/relevance-evidence.json",
+        "metadata/relevance-decisions.json"
+      ],
+      "reason": "Relevance cycle rejection",
+      "required": true,
+      "subjects": [
+        "FR-30"
+      ]
+    },
+    {
+      "id": "test-quality",
+      "operators": [
+        "remove-boundary-assertion"
+      ],
+      "paths": [
+        "examples/relevance/tests/python/test_billing.py",
+        "tests/python/**",
+        "tests/models/**",
+        "tests/properties/**",
+        "tests/counterexamples/**",
+        "tests/typing/**",
+        "tests/fixtures/**",
+        "tests/__init__.py"
+      ],
+      "reason": "Lost distinguishing assertion detection",
+      "required": true,
+      "subjects": [
+        "FR-57"
+      ]
+    },
+    {
+      "id": "validator-configuration",
+      "operators": [
+        "validator-version"
+      ],
+      "paths": [
+        "examples/revalidation/specmake.toml",
+        "metadata/provenance/**",
+        "metadata/github.json",
+        "metadata/obligations/**",
+        "metadata/module-requirements.json",
+        "metadata/implementations.json",
+        "metadata/competency.json",
+        "metadata/context-compilation.json",
+        "metadata/mutation-policy.json",
+        "metadata/core.json",
+        "metadata/claims.json",
+        "tools/readiness_evidence.py",
+        "metadata/public-trace.json",
+        "specmake.toml",
+        ".github/**",
+        ".agents/**",
+        ".githooks/**",
+        "pyproject.toml",
+        "requirements-*.txt",
+        "targets/**",
+        "tools/record_checks.py",
+        "tools/selfhost.py",
+        "tools/property_checks.py",
+        "tools/mutation_baseline.py"
+      ],
+      "reason": "Validator configuration invalidation",
+      "required": true,
+      "subjects": [
+        "FR-12"
+      ]
+    },
+    {
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings",
+          "type": "AssertionError"
+        }
+      },
+      "id": "default-discovery-glob",
+      "input": {
+        "pattern": "test*.py"
+      },
+      "operators": [
+        "default-discovery-glob"
+      ],
+      "property": "Explicit default discovery pattern keeps complete inventory identity",
+      "reason": "Explicit default discovery pattern keeps full-suite identity",
+      "required": true,
+      "subjects": [
+        "tools.workflow_effort._unittest_discover"
+      ],
+      "tests": [
+        "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings"
+      ]
+    },
+    {
+      "id": "framework-implementation",
+      "operators": [
+        "binding-digest-canonical-ast-loss",
+        "changed-subject-check-bypass",
+        "coverage-source-map-loss",
+        "discover-inventory-loss",
+        "failure-location-loss",
+        "handoff-both-absent-pin-regression",
+        "mutation-cli-bypass",
+        "non-dynamic-classification-loss",
+        "obligation-family-matching-loss",
+        "obligation-subject-matching-loss",
+        "protected-mutation-verifier-loss",
+        "public-id-pattern-loss",
+        "record-line-bucket-loss",
+        "reentrant-tracer-delegation-loss",
+        "runtime-function-attribution-loss",
+        "stale-module-cache-retention",
+        "static-outcome-removed",
+        "syntax-error-kill-credit",
+        "unmapped-subject-enforcement",
+        "unsupported-plugin-version-accepted",
+        "verifier-self-authorization-bypass"
+      ],
+      "paths": [
+        "implementations/python/mutation.py",
+        "implementations/python/change_gate.py",
+        "implementations/python/hook_activation.py",
+        "implementations/python/specmake.py",
+        "implementations/python/execution_coverage.py",
+        "implementations/python/python_coverage.py",
+        "tools/mutation_catalogue.py",
+        "implementations/python/evidence_guidance.py",
+        "implementations/python/readiness.py"
+      ],
+      "reason": "Framework implementation changes require exercised trial evidence",
+      "required": true
+    },
+    {
+      "id": "mutation-contract",
+      "operators": [
+        "contract-review"
+      ],
+      "reason": "Formal contract, acceptance and decision records are exercised by FR-57 admission cases and reviewed policy transitions",
+      "required": true,
+      "subjects": [
+        "FM-47",
+        "AC-58"
+      ]
+    },
+    {
+      "id": "documentation",
+      "operators": [
+        "documented-command"
+      ],
+      "paths": [
+        "docs/**",
+        "documentation/**",
+        "implementations/python/*.html",
+        "README.md",
+        "CONTRIBUTING.md",
+        "USING.md",
+        "AGENTS.md",
+        "ISSUES.md"
+      ],
+      "reason": "Documentation changes require the documented command witness",
+      "required": true,
+      "subjects": [
+        "FR-57"
+      ]
+    }
+  ],
+  "function_subjects": [
+    "tools/workflow_effort.py"
+  ],
+  "migrations": {},
+  "mutator": [
+    "{python}",
+    "-B",
+    "{controller}/tools/mutation_catalogue.py",
+    "emit"
+  ],
+  "retirements": {},
+  "reviewers": [
+    "SpecMake maintainer review"
+  ],
+  "source_patterns": [
+    "implementations/python/**/*.py",
+    "tools/**/*.py"
+  ],
+  "timeout": 120,
+  "transitions": {},
+  "version": 2
+}

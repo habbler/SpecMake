@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from implementations.python.specmake import ROOT
+from tests.python.mutation_fixture import install
 
 
 class Activation(unittest.TestCase):
@@ -52,7 +53,22 @@ class Activation(unittest.TestCase):
         self.cli("init")
         self.cli("build")
         self.git("add", ".")
-        self.git("commit", "-qm", "initial")
+        # Ordinary unenrolled consumers and their first commit are preserved.
+        self.git("commit", "-qm", "ordinary initial")
+        # Optional mutation policy does not alter ordinary hook admission.
+        install(self.root)
+        self.git("add", ".")
+        self.git("commit", "-qm", "configured without receipt")
+        examples = self.root / "fixture-examples.json"
+        examples.write_text("[16,18,20,21]\n")
+        self.git("add", ".")
+        self.cli("mutation", "run")
+        receipt = self.root / "metadata/provenance/mutation.json"
+        original_receipt = receipt.read_bytes()
+        examples.write_text("[16,18,20,21,22]\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "configured with stale receipt")
+        self.assertEqual(receipt.read_bytes(), original_receipt)
         rule = self.root / "specmake-data/specifications/rule.md"
         rule.write_text("## FR-01 New\n")
         self.git("add", ".")

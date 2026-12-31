@@ -83,7 +83,7 @@ flowchart TD
       n15["Protect / Repair, Reports"]
       n16["Publish / Coverage, Reports"]
       n19["Revalidate / Coverage, Validators"]
-      n23["Verify / Admission, Audit, Coverage, Guidance, Validators"]
+      n23["Verify / Admission, Audit, Coverage, Guidance, Python, Validators"]
     end
     subgraph n21["Understand"]
       n4["Compile / Compiler, Graph, Workflows"]

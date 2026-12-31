@@ -380,6 +380,61 @@
       "requirement": "FR-74",
       "target": "python",
       "title": "Count growth and disclose unavailable measurements"
+    },
+    {
+      "case": "AC-58",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "outcome": "killed",
+          "passed": true,
+          "source_preserved": true,
+          "witness": [
+            18
+          ]
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "boundary mutant survived without the age-18 example",
+        "test": "test_mutation.Mutation.test_boundary_and_freshness"
+      },
+      "id": "CLM-58-BOUNDARY",
+      "observations": [
+        {
+          "case_id": "AC-58",
+          "case_path": "tests/abstract/mutation.md",
+          "check": "test_mutation.Mutation.test_boundary_and_freshness",
+          "config": {
+            "claim": "CLM-58-BOUNDARY",
+            "scenario": "CLM-58-BOUNDARY"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-58-BOUNDARY",
+          "inputs": [
+            {
+              "id": "mutation.run",
+              "kind": "function",
+              "path": "implementations/python/mutation.py"
+            },
+            {
+              "id": "mutation._command_case_result",
+              "kind": "function",
+              "path": "implementations/python/mutation.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/mutation.py",
+          "subject_kind": "function",
+          "subject_selector": "mutation.campaign",
+          "test_paths": [
+            "tests/python/test_mutation.py"
+          ]
+        }
+      ],
+      "requirement": "FR-57",
+      "target": "python",
+      "title": "Distinguish a confirmed survivor from an intended boundary kill"
     }
   ],
   "producers": {

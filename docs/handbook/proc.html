@@ -181,7 +181,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 - Reconcile declared links and observed execution with <code>specmake execution reconcile metadata/provenance/execution.json</code> while keeping incidental execution unaccepted.
 - Compare pinned snapshots and reviewed coverage policy with <code>specmake execution compare baseline.json candidate.json --policy coverage-policy.json</code>.
 - Derive fault families and prioritize tests with <code>specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json</code> before running campaigns.
-- Read integrated declared, observed and mutation views with <code>specmake execution report metadata/provenance/execution.json --text</code> and keep public redaction limits.</p>
+- Read integrated declared, observed and mutation views with <code>specmake execution report metadata/provenance/execution.json --text</code> and keep public redaction limits.
+- When mutation testing is explicitly requested, establish the reviewed mutation policy, stage reviewed inputs and use <code>specmake mutation run</code> to evaluate required cases. Review missing obligations, survivors and policy transitions before retaining the optional receipt.</p>
 <div class="links">Depends on <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="PROC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/SKILL.md">Source ↗</a><a class="id" href="#PROC-06">PROC-06</a><h3>generate-tests</h3>
