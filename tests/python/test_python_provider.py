@@ -7,8 +7,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from implementations.python import project, python_facts, semantic, specmake
+from implementations.python import evidence_guidance, incremental, outputs, project, python_facts, semantic, specmake
 
 
 class PythonProvider(unittest.TestCase):
@@ -258,6 +259,32 @@ class PythonProvider(unittest.TestCase):
             node_312.future_none = None
             node_312.future_list = []
             self.assertEqual(python_facts.canonical_ast(node_312), baseline)
+
+            if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                binding = {"role": "subject", "path": "pkg/sample.py", "kind": "function", "id": stmt.name}
+                sample_file = self.root / "pkg/sample.py"
+                sample_file.write_text(sample, encoding="utf-8")
+                expected_digest = outputs.sha(incremental.canonical(baseline).encode("utf-8"))
+                self.assertEqual(evidence_guidance.binding_digest(self.root, binding), expected_digest)
+                with patch.object(
+                    evidence_guidance.ast, "parse", return_value=ast.Module(body=[node_310], type_ignores=[])
+                ):
+                    digest_310 = evidence_guidance.binding_digest(self.root, binding)
+                with patch.object(
+                    evidence_guidance.ast, "parse", return_value=ast.Module(body=[node_312], type_ignores=[])
+                ):
+                    digest_312 = evidence_guidance.binding_digest(self.root, binding)
+                self.assertEqual(digest_310, expected_digest)
+                self.assertEqual(digest_312, expected_digest)
+
+        const_file = self.root / "pkg/constants.py"
+        const_binding = {"role": "input", "path": "pkg/constants.py", "kind": "constant", "id": "LIMIT"}
+        const_file.write_text("LIMIT = 1\n", encoding="utf-8")
+        const_base = evidence_guidance.binding_digest(self.root, const_binding)
+        const_file.write_text("# comment\nLIMIT = 1  # unchanged\n", encoding="utf-8")
+        self.assertEqual(evidence_guidance.binding_digest(self.root, const_binding), const_base)
+        const_file.write_text("LIMIT = 2\n", encoding="utf-8")
+        self.assertNotEqual(evidence_guidance.binding_digest(self.root, const_binding), const_base)
 
         # Distinct constant scalar types never collide.
         constants = [True, 1, 1.0, 0.0, -0.0, "", b"", None, ...]

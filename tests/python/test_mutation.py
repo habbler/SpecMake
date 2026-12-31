@@ -323,6 +323,7 @@ class Mutation(unittest.TestCase):
             info = copy.deepcopy(data)
             info["environment"]["platform"] = "different-platform"
             info["environment"]["python_minor"] = "99"
+            info["environment"]["toolchain"] = {"cc": "different-cc 99.0"}
             receipt.write_text(json.dumps(info))
             self.assertEqual(mutation.violations(self.root, previous), [])
             receipt.write_text(json.dumps(data))
@@ -351,10 +352,52 @@ class Mutation(unittest.TestCase):
         self.data["cases"]["boundary"]["check"] = [sys.executable, "{controller}/oracle.py", compiler or "cc"]
         write_json(self.root / "policy.json", self.data)
         if compiler is not None:
-            result = self.campaign()
+            base = self.root.parent / f"{self.root.name}-compiled-base"
+            shutil.copytree(self.root, base)
+            (self.root / "age.c").write_text(
+                "int main(void) { int age = 18; /* changed */ return age >= 18 ? 0 : 1; }\n"
+            )
+            result = self.campaign(base=base)
             self.assertEqual(result["summary"]["counts"]["killed"], 1)
             self.assertTrue(result["summary"]["passed"])
             self.assertIn("age >= 18", (self.root / "age.c").read_text())
+            self.assertEqual(
+                result["environment_fields"]["toolchain.cc"],
+                "invalidating for c/c++ targets; informational otherwise",
+            )
+            self.write_receipt(result)
+            self.assertEqual(mutation.violations(self.root, base), [])
+            stale_cc = copy.deepcopy(result)
+            stale_cc["environment"]["toolchain"] = {"cc": "other-compiler 0.0"}
+            self.write_receipt(stale_cc)
+            self.assertIn(
+                "stale environment (compiler toolchain changed)",
+                "\n".join(mutation.violations(self.root, base)),
+            )
+            self.write_receipt(result)
+        else:
+            synthetic = {
+                "environment": {"python_major": sys.version_info.major, "toolchain": {"cc": "gcc 13"}},
+                "results": {"boundary": {"target": "c"}},
+            }
+            self.assertIn(
+                "stale environment (compiler toolchain changed)",
+                "\n".join(mutation._admission_environment(
+                    synthetic, {"python_major": sys.version_info.major, "toolchain": {"cc": "clang 17"}},
+                    compiled_active=True,
+                )),
+            )
+        # Non-compiled targets ignore toolchain.cc mismatches.
+        py_receipt = {
+            "environment": {"python_major": sys.version_info.major, "toolchain": {"cc": "gcc 13"}},
+            "results": {"py": {"target": "python"}},
+        }
+        self.assertEqual(
+            mutation._admission_environment(
+                py_receipt, {"python_major": sys.version_info.major, "toolchain": {"cc": "clang 17"}},
+            ),
+            [],
+        )
         with patch.object(mutation.shutil, "which", return_value=None):
             missing = self.campaign()
         self.assertFalse(missing["summary"]["passed"])
@@ -1318,6 +1361,182 @@ class Mutation(unittest.TestCase):
             mutants, errors = mutation._validate_emitted(data, {}, [obligation], valid, root)
             self.assertEqual(errors, [])
             self.assertIn("gen3", mutants)
+
+            # Nested classes and nested functions are detected recursively and span-checked.
+            (root / "implementations/python/nested.py").write_text(
+                "class Outer:\n"
+                "    class Inner:\n"
+                "        def method(self, x):\n"
+                "            return x >= 1\n\n"
+                "def outer(y):\n"
+                "    def inner(z):\n"
+                "        return z <= 2\n"
+                "    return inner(y)\n",
+                encoding="utf8",
+            )
+            nested_old = (root / "implementations/python/nested.py").read_bytes()
+            nested_new = nested_old.replace(b"x >= 1", b"x >= 2").replace(b"z <= 2", b"z <= 3")
+            changed_names, mod_changed = mutation._changed_python_functions(nested_old, nested_new)
+            self.assertIn("Outer.Inner.method", changed_names)
+            self.assertIn("outer.inner", changed_names)
+            self.assertFalse(mod_changed)
+            self.assertIsNotNone(mutation._subject_span(root, "implementations/python/nested.py", "nested.Outer.Inner.method"))
+            self.assertIsNotNone(mutation._subject_span(root, "implementations/python/nested.py", "nested.outer.inner"))
+
+            # Multibyte UTF-8 byte offsets and full [start, end] span bounds in _substitution_in_subject.
+            (root / "mod.py").write_text(
+                'def f(x):\n    currency = "€€€€€€€€€€"\n    return x >= 1\n\n'
+                'def g(y):\n    return y <= 2\n',
+                encoding="utf8",
+            )
+            ok, reason = mutation._substitution_in_subject(root, "mod.py", "mod.f", "return y <= 2")
+            self.assertFalse(ok)
+            self.assertIn("outside the required subject", reason)
+            cross_old = "return x >= 1\n\ndef g(y):\n    return y <= 2"
+            ok_cross, reason_cross = mutation._substitution_in_subject(root, "mod.py", "mod.f", cross_old)
+            self.assertFalse(ok_cross)
+            self.assertIn("outside the required subject", reason_cross)
+            ok_inside, _ = mutation._substitution_in_subject(root, "mod.py", "mod.f", "return x >= 1")
+            self.assertTrue(ok_inside)
+
+            # Consumer function_subjects applies to arbitrary packages on both modified and new files.
+            consumer = Path(tmp) / "consumer"
+            consumer_base = Path(tmp) / "consumer-base"
+            (consumer / "pkg").mkdir(parents=True)
+            (consumer / "pkg/__init__.py").write_text("", encoding="utf8")
+            (consumer / "pkg/billing.py").write_text(
+                "def charge(amount):\n    return amount >= 10\n", encoding="utf8"
+            )
+            consumer_base.mkdir(parents=True)
+            consumer_policy = {
+                "version": 2, "timeout": 10,
+                "mutator": [sys.executable, "{controller}/plugin.py"],
+                "function_subjects": ["pkg/billing.py"],
+                "families": [{
+                    "id": "billing", "subjects": ["pkg.billing.charge"],
+                    "paths": ["pkg/billing.py"], "operators": ["inclusive-boundary"], "required": True,
+                }],
+                "cases": {},
+            }
+            new_subjects = mutation.changed_subjects(consumer_base, consumer, consumer_policy)
+            self.assertIn(
+                {"id": "pkg.billing.charge", "path": "pkg/billing.py", "kind": "function"},
+                new_subjects,
+            )
+            shutil.copytree(consumer, consumer_base, dirs_exist_ok=True)
+            (consumer / "pkg/billing.py").write_text(
+                "def charge(amount):\n    return amount >= 20\n", encoding="utf8"
+            )
+            mod_subjects = mutation.changed_subjects(consumer_base, consumer, consumer_policy)
+            self.assertIn(
+                {"id": "pkg.billing.charge", "path": "pkg/billing.py", "kind": "function"},
+                mod_subjects,
+            )
+
+            # End-to-end generative inclusive-boundary with multiple >= across two functions,
+            # comments/strings/>>= ignored, validated through emit, substitute and _validate_case_result.
+            gen_root = Path(tmp) / "gen"
+            gen_root.mkdir()
+            (gen_root / "specmake.toml").write_text(
+                '[project]\nname="gen"\nschema=1\nworkspace="."\n'
+                '[sources]\nsections=[]\n[mutation]\npolicy="policy.json"\n',
+                encoding="utf8",
+            )
+            (gen_root / "pkg").mkdir()
+            (gen_root / "pkg/__init__.py").write_text("", encoding="utf8")
+            (gen_root / "pkg/rules.py").write_text(
+                "def adult(age):\n"
+                "    # comment >= 0 and text = 'a >= b'\n"
+                "    shifted = age\n"
+                "    shifted >>= 0\n"
+                "    return age >= 18\n\n"
+                "def mirror(age):\n"
+                "    return age >= 18\n",
+                encoding="utf8",
+            )
+            (gen_root / "tests").mkdir()
+            (gen_root / "tests/test_rules.py").write_text(
+                "import unittest\nfrom pkg.rules import adult, mirror\n"
+                "class RulesTest(unittest.TestCase):\n"
+                "    def test_adult(self):\n        self.assertTrue(adult(18))\n"
+                "    def test_mirror(self):\n        self.assertTrue(mirror(18))\n",
+                encoding="utf8",
+            )
+            catalogue = Path(__file__).resolve().parents[2] / "tools/mutation_catalogue.py"
+            gen_policy = {
+                "version": 2, "timeout": 10,
+                "mutator": [sys.executable, "-B", str(catalogue), "emit"],
+                "function_subjects": ["pkg/rules.py"],
+                "families": [{
+                    "id": "boundary",
+                    "subjects": ["pkg.rules.adult", "pkg.rules.mirror"],
+                    "paths": ["pkg/rules.py"],
+                    "operators": ["inclusive-boundary"],
+                    "generator": "inclusive-boundary",
+                    "required": True,
+                    "tests": ["test_rules.RulesTest.test_adult", "test_rules.RulesTest.test_mirror"],
+                    "source_patterns": ["pkg/**/*.py"],
+                    "expected": {"outcome": "killed"},
+                }],
+                "cases": {},
+            }
+            write_json(gen_root / "policy.json", gen_policy)
+            gen_data = mutation.policy(gen_root)
+            gen_obligations = mutation.enrich_obligations(gen_data, [
+                {"family": "boundary", "subject": "pkg.rules.adult", "path": "pkg/rules.py",
+                 "operators": ["inclusive-boundary"], "required": True},
+                {"family": "boundary", "subject": "pkg.rules.mirror", "path": "pkg/rules.py",
+                 "operators": ["inclusive-boundary"], "required": True},
+            ])
+            emitted_raw = subprocess.run(
+                [sys.executable, "-B", str(catalogue), "emit"],
+                cwd=gen_root,
+                input=json.dumps({"version": 2, "cases": {}, "obligations": gen_obligations}),
+                text=True, capture_output=True, check=True,
+            )
+            emitted_payload = json.loads(emitted_raw.stdout)
+            self.assertEqual(len(emitted_payload["mutants"]), 2)
+            gen_mutants, gen_errors = mutation._validate_emitted(
+                gen_data, {}, gen_obligations, emitted_payload, gen_root,
+            )
+            self.assertEqual(gen_errors, [])
+            self.assertEqual(len(gen_mutants), 2)
+            # Exercise substitute on a disposable copy.
+            trial_copy = Path(tmp) / "gen-trial"
+            shutil.copytree(gen_root, trial_copy)
+            first_mutant = next(iter(gen_mutants.values()))
+            old_sha, new_sha = mutation.substitute(trial_copy, first_mutant, first_mutant)
+            self.assertNotEqual(old_sha, new_sha)
+            # Full campaign + admission verification passes end-to-end.
+            gen_receipt = mutation.campaign(gen_root, gen_data, [], [], obligations=gen_obligations)
+            self.assertTrue(gen_receipt["summary"]["passed"], gen_receipt["summary"]["errors"])
+            self.assertEqual(gen_receipt["summary"]["counts"]["killed"], 2)
+            for mid, mres in gen_receipt["results"].items():
+                ob = next(o for o in gen_obligations if o["subject"] == mres["subject"])
+                matched, outcome, errs = mutation._validate_case_result(
+                    gen_root, gen_data, None, ob, mres,
+                    mres["discovery"]["inventory"], gen_receipt["execution_receipt"],
+                )
+                self.assertEqual(errs, [], f"{mid}: {errs}")
+                self.assertTrue(matched)
+                self.assertEqual(outcome, "killed")
+            # Reject shift-assignment (>>=), comments (# >=), and strings ("a >= b") for inclusive-boundary.
+            self.assertFalse(mutation._realizes_operator("inclusive-boundary", "    shifted >>= 0", "    shifted >> 0"))
+            self.assertFalse(mutation._realizes_operator("inclusive-boundary", "    # comment >= 0", "    # comment > 0"))
+            self.assertFalse(mutation._realizes_operator("inclusive-boundary", '    msg = "a >= b"', '    msg = "a > b"'))
+            bad_emit = {"version": 2, "mutants": [{
+                "id": "bad-shift", "path": "pkg/rules.py",
+                "old": "    shifted >>= 0", "new": "    shifted >> 0",
+                "subject": "pkg.rules.adult", "family": "boundary", "operator": "inclusive-boundary",
+            }, {
+                "id": "bad-comment", "path": "pkg/rules.py",
+                "old": "    # comment >= 0 and text = 'a >= b'",
+                "new": "    # comment > 0 and text = 'a >= b'",
+                "subject": "pkg.rules.adult", "family": "boundary", "operator": "inclusive-boundary",
+            }]}
+            _, bad_errors = mutation._validate_emitted(gen_data, {}, gen_obligations, bad_emit, gen_root)
+            self.assertTrue(any("bad-shift" in e and "inclusive-boundary" in e for e in bad_errors), bad_errors)
+            self.assertTrue(any("bad-comment" in e and "inclusive-boundary" in e for e in bad_errors), bad_errors)
 
     def test_required_operators_do_not_merge(self):
         (self.root / "rule.py").write_text("def adult(age):\n    return age >= 18\n")

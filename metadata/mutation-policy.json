@@ -429,6 +429,216 @@
         "test_execution_coverage.ReviewFixes.test_mutation_execution_age_boundary"
       ]
     },
+    "F14": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_python_provider.PythonProvider.test_canonical_ast_across_versions",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "binding-digest-canonical-ast-loss",
+        "path": "implementations/python/evidence_guidance.py",
+        "test": "test_python_provider.PythonProvider.test_canonical_ast_across_versions"
+      },
+      "kind": "implementation",
+      "new": "        return outputs.sha(b\"constant-digest\")",
+      "old": "        return outputs.sha(canonical(python_facts.canonical_ast(node)).encode(\"utf-8\"))",
+      "operator": "binding-digest-canonical-ast-loss",
+      "path": "implementations/python/evidence_guidance.py",
+      "property": "binding-digest-canonical-ast-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/evidence_guidance.py"
+      ],
+      "subject": "evidence_guidance.binding_digest",
+      "target": "python",
+      "tests": [
+        "test_python_provider.PythonProvider.test_canonical_ast_across_versions"
+      ]
+    },
+    "F15": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_evidence_guidance.EvidenceGuidanceTests.test_roundtrip_fresh_cli_and_public_redaction",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "public-id-pattern-loss",
+        "path": "implementations/python/evidence_guidance.py",
+        "test": "test_evidence_guidance.EvidenceGuidanceTests.test_roundtrip_fresh_cli_and_public_redaction"
+      },
+      "kind": "implementation",
+      "new": "SAFE_PUBLIC_ID = re.compile(r\"^$\")",
+      "old": "SAFE_PUBLIC_ID = re.compile(r\"^[A-Za-z0-9_.:-]+$\")",
+      "operator": "public-id-pattern-loss",
+      "path": "implementations/python/evidence_guidance.py",
+      "property": "public-id-pattern-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/evidence_guidance.py"
+      ],
+      "subject": "implementations/python/evidence_guidance.py",
+      "target": "python",
+      "tests": [
+        "test_evidence_guidance.EvidenceGuidanceTests.test_roundtrip_fresh_cli_and_public_redaction"
+      ]
+    },
+    "F16": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_readiness.ReadinessTests.test_enrolled_claim_changes_controls_and_verifier_authorization",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "protected-mutation-verifier-loss",
+        "path": "implementations/python/readiness.py",
+        "test": "test_readiness.ReadinessTests.test_enrolled_claim_changes_controls_and_verifier_authorization"
+      },
+      "kind": "implementation",
+      "new": "    \"implementations/python/nonexistent_verifier.py\",\n",
+      "old": "    \"implementations/python/mutation.py\",\n",
+      "operator": "protected-mutation-verifier-loss",
+      "path": "implementations/python/readiness.py",
+      "property": "protected-mutation-verifier-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/readiness.py"
+      ],
+      "subject": "implementations/python/readiness.py",
+      "target": "python",
+      "tests": [
+        "test_readiness.ReadinessTests.test_enrolled_claim_changes_controls_and_verifier_authorization"
+      ]
+    },
+    "F17": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "verifier-self-authorization-bypass",
+        "path": "implementations/python/readiness.py",
+        "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      },
+      "kind": "implementation",
+      "new": "            if False:",
+      "old": "            if changed_verifier:",
+      "operator": "verifier-self-authorization-bypass",
+      "path": "implementations/python/readiness.py",
+      "property": "verifier-self-authorization-bypass is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/readiness.py"
+      ],
+      "subject": "readiness.inspect_readiness",
+      "target": "python",
+      "tests": [
+        "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      ]
+    },
+    "F18": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "handoff-both-absent-pin-regression",
+        "path": "implementations/python/readiness.py",
+        "test": "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      },
+      "kind": "implementation",
+      "new": "        if not base_exists or not cand_exists or base_blob.stdout != cand_blob.stdout:",
+      "old": "        if base_exists != cand_exists or (base_exists and base_blob.stdout != cand_blob.stdout):",
+      "operator": "handoff-both-absent-pin-regression",
+      "path": "implementations/python/readiness.py",
+      "property": "handoff-both-absent-pin-regression is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/readiness.py"
+      ],
+      "subject": "readiness.write_controller_handoff",
+      "target": "python",
+      "tests": [
+        "test_readiness.ReadinessTests.test_admission_shares_decision_and_verifier_cannot_self_authorize"
+      ]
+    },
+    "F19": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "discover-inventory-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      },
+      "kind": "implementation",
+      "new": "        result[\"tests\"] = []",
+      "old": "        result[\"tests\"] = sorted(test.id() for test in _flatten(suite))",
+      "operator": "discover-inventory-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "discover-inventory-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.discover",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_scope_proof_and_widening"
+      ]
+    },
     "F2": {
       "control": {
         "outcome": "pass"
@@ -462,6 +672,111 @@
       "target": "python",
       "tests": [
         "test_change_gate.ChangeGate.test_staged_only"
+      ]
+    },
+    "F20": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "obligation-family-matching-loss",
+        "path": "implementations/python/execution_coverage.py",
+        "test": "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      },
+      "kind": "implementation",
+      "new": "        if False:\n            return False",
+      "old": "        if family is not None and mutant.get(\"family\") != family:\n            return False",
+      "operator": "obligation-family-matching-loss",
+      "path": "implementations/python/execution_coverage.py",
+      "property": "obligation-family-matching-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/execution_coverage.py"
+      ],
+      "subject": "execution_coverage.mutation_report.matches",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ReviewFixes.test_obligation_matching_uses_subject_and_family"
+      ]
+    },
+    "F21": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "record-line-bucket-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
+      },
+      "kind": "implementation",
+      "new": "        pass",
+      "old": "        lines_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(lineno)",
+      "operator": "record-line-bucket-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "record-line-bucket-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.collect.record_line",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
+      ]
+    },
+    "F22": {
+      "control": {
+        "outcome": "pass"
+      },
+      "covers": [
+        "*"
+      ],
+      "expected": {
+        "outcome": "killed",
+        "witness": {
+          "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution",
+          "type": "AssertionError"
+        }
+      },
+      "family": "framework-implementation",
+      "input": {
+        "operator": "reentrant-tracer-delegation-loss",
+        "path": "implementations/python/python_coverage.py",
+        "test": "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
+      },
+      "kind": "implementation",
+      "new": "        if False:",
+      "old": "        if previous_trace is not None and previous_trace is not tracer:",
+      "operator": "reentrant-tracer-delegation-loss",
+      "path": "implementations/python/python_coverage.py",
+      "property": "reentrant-tracer-delegation-loss is detected by the intended assertion",
+      "source_patterns": [
+        "implementations/python/python_coverage.py"
+      ],
+      "subject": "python_coverage.collect.tracer",
+      "target": "python",
+      "tests": [
+        "test_execution_coverage.ExecutionEvidence.test_python_adapter_per_test_attribution"
       ]
     },
     "F3": {
@@ -1805,19 +2120,28 @@
     {
       "id": "framework-implementation",
       "operators": [
+        "binding-digest-canonical-ast-loss",
         "changed-subject-check-bypass",
         "coverage-source-map-loss",
+        "discover-inventory-loss",
         "failure-location-loss",
+        "handoff-both-absent-pin-regression",
         "mutation-cli-bypass",
         "non-dynamic-classification-loss",
+        "obligation-family-matching-loss",
         "obligation-subject-matching-loss",
+        "protected-mutation-verifier-loss",
+        "public-id-pattern-loss",
+        "record-line-bucket-loss",
+        "reentrant-tracer-delegation-loss",
         "runtime-function-attribution-loss",
         "staged-mutation-bypass",
         "stale-module-cache-retention",
         "static-outcome-removed",
         "syntax-error-kill-credit",
         "unmapped-subject-enforcement",
-        "unsupported-plugin-version-accepted"
+        "unsupported-plugin-version-accepted",
+        "verifier-self-authorization-bypass"
       ],
       "paths": [
         "implementations/python/mutation.py",
@@ -1826,7 +2150,9 @@
         "implementations/python/specmake.py",
         "implementations/python/execution_coverage.py",
         "implementations/python/python_coverage.py",
-        "tools/mutation_catalogue.py"
+        "tools/mutation_catalogue.py",
+        "implementations/python/evidence_guidance.py",
+        "implementations/python/readiness.py"
       ],
       "reason": "Framework implementation changes require exercised trial evidence",
       "required": true

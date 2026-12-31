@@ -591,12 +591,20 @@ def discover(
         "error": None,
     }
     old_path = list(sys.path)
+    saved_modules = {
+        name: mod for name, mod in sys.modules.items()
+        if isinstance(getattr(mod, "__file__", None), str)
+    }
     _clear_project_modules(root)
-    if str(root) not in sys.path:
+    if used_dir.is_dir():
+        for candidate_py in used_dir.rglob("*.py"):
+            if candidate_py.stem != "__init__":
+                sys.modules.pop(candidate_py.stem, None)
+    if not sys.path or sys.path[0] != str(root):
         sys.path.insert(0, str(root))
     try:
         top = root if (used_dir / "__init__.py").is_file() else used_dir
-        suite = unittest.defaultTestLoader.discover(
+        suite = unittest.TestLoader().discover(
             str(used_dir), pattern=used_pattern, top_level_dir=str(top)
         )
         result["tests"] = sorted(test.id() for test in _flatten(suite))
@@ -605,6 +613,10 @@ def discover(
     finally:
         sys.path[:] = old_path
         _clear_project_modules(root)
+        for name, mod in saved_modules.items():
+            mod_file = getattr(mod, "__file__", None)
+            if isinstance(mod_file, str) and Path(mod_file).is_file():
+                sys.modules.setdefault(name, mod)
     return result
 
 
@@ -807,9 +819,14 @@ def collect(
     start = time.monotonic()
     # Ensure imports resolve against the project root.
     old_path = list(sys.path)
-    _clear_project_modules(root)
+    previous_trace: Any = sys.gettrace()
+    saved_modules = {
+        name: mod for name, mod in sys.modules.items()
+        if isinstance(getattr(mod, "__file__", None), str)
+    }
     before_modules = set(sys.modules)
-    if str(root) not in sys.path:
+    _clear_project_modules(root)
+    if not sys.path or sys.path[0] != str(root):
         sys.path.insert(0, str(root))
     for module_name in list(sys.modules):
         module = sys.modules.get(module_name)
@@ -824,6 +841,10 @@ def collect(
                 sys.modules.pop(module_name, None)
     configured_discovery = _configured_discovery(root, config)
     used_test_dir = _resolved_test_dir(root, test_dir, config)
+    if used_test_dir.is_dir():
+        for candidate_py in used_test_dir.rglob("*.py"):
+            if candidate_py.stem != "__init__":
+                sys.modules.pop(candidate_py.stem, None)
     used_pattern = pattern or configured_discovery["pattern"]
     discovery_metadata: dict[str, Any] = {
         "configured": configured_discovery,
@@ -846,7 +867,9 @@ def collect(
     functions_by_bucket: dict[str, set[str]] = {}
     last_line: dict[int, int] = {}
     frames: dict[int, dict[str, Any]] = {}
+    delegates: dict[int, Any] = {}
     source_real = {str(root / rel): rel for rel in files}
+    resolved_paths: dict[str, str | None] = {}
     adapter_file = str(Path(__file__).resolve())
 
     def bucket_for(frame: Any, phase: str) -> str:
@@ -860,7 +883,15 @@ def collect(
         return "unattributed"
 
     def record_line(frame: Any, lineno: int) -> None:
-        rel = source_real.get(frame.f_code.co_filename)
+        filename = frame.f_code.co_filename
+        rel = source_real.get(filename)
+        if rel is None and source_real:
+            if filename not in resolved_paths:
+                try:
+                    resolved_paths[filename] = source_real.get(os.path.realpath(filename))
+                except OSError:
+                    resolved_paths[filename] = None
+            rel = resolved_paths[filename]
         if rel is None:
             return
         info = frames.get(id(frame))
@@ -878,9 +909,34 @@ def collect(
             functions_by_bucket.setdefault(bucket, set()).add(function)
 
     def tracer(frame: Any, event: str, arg: Any) -> Any:
+        frame_id = id(frame)
+        if previous_trace is not None and previous_trace is not tracer:
+            if event == "call":
+                delegates.pop(frame_id, None)
+                delegate = previous_trace(frame, "call", arg)
+                if delegate is not None:
+                    delegates[frame_id] = delegate
+            else:
+                delegate = delegates.get(frame_id)
+                if delegate is not None:
+                    next_delegate = delegate(frame, event, arg)
+                    if event == "return" or next_delegate is None:
+                        delegates.pop(frame_id, None)
+                    else:
+                        delegates[frame_id] = next_delegate
         filename = frame.f_code.co_filename
-        if filename == adapter_file or filename not in source_real:
-            return None
+        if filename == adapter_file:
+            return tracer if frame_id in delegates else None
+        rel = source_real.get(filename)
+        if rel is None and source_real:
+            if filename not in resolved_paths:
+                try:
+                    resolved_paths[filename] = source_real.get(os.path.realpath(filename))
+                except OSError:
+                    resolved_paths[filename] = None
+            rel = resolved_paths[filename]
+        if rel is None:
+            return tracer if frame_id in delegates else None
         if event == "call":
             name = frame.f_code.co_name
             parent_phase = active_phase.get(id(frame.f_back), "unattributed") if frame.f_back else "unattributed"
@@ -905,16 +961,14 @@ def collect(
                 phase = "test"
             else:
                 phase = parent_phase if parent_phase in ("setup", "teardown") else "unattributed"
-            active_phase[id(frame)] = phase
-            rel = source_real.get(filename)
+            active_phase[frame_id] = phase
             function = None
-            if rel is not None:
-                for candidate in indexes.get(rel, {}).get("line_functions", {}).get(frame.f_code.co_firstlineno, []):
-                    info = indexes[rel]["functions"].get(candidate)
-                    if info and info.get("name") == name:
-                        function = candidate
-                        break
-            frames[id(frame)] = {"phase": phase, "function": function}
+            for candidate in indexes.get(rel, {}).get("line_functions", {}).get(frame.f_code.co_firstlineno, []):
+                info = indexes[rel]["functions"].get(candidate)
+                if info and info.get("name") == name:
+                    function = candidate
+                    break
+            frames[frame_id] = {"phase": phase, "function": function}
             if function is not None:
                 bucket = bucket_for(frame, phase)
                 functions_by_bucket.setdefault(bucket, set()).add(function)
@@ -923,26 +977,22 @@ def collect(
             record_line(frame, frame.f_lineno)
             return tracer
         if event == "return":
-            info = frames.pop(id(frame), None)
+            info = frames.pop(frame_id, None)
             if info is not None:
-                rel = source_real.get(filename)
-                if rel is not None:
-                    phase = str(info.get("phase", "unattributed"))
-                    bucket = bucket_for(frame, phase)
-                    previous = last_line.get(id(frame))
-                    if previous is not None:
-                        arcs_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add((previous, -1))
-            last_line.pop(id(frame), None)
-            active_phase.pop(id(frame), None)
+                phase = str(info.get("phase", "unattributed"))
+                bucket = bucket_for(frame, phase)
+                previous = last_line.get(frame_id)
+                if previous is not None:
+                    arcs_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add((previous, -1))
+            last_line.pop(frame_id, None)
+            active_phase.pop(frame_id, None)
             return tracer
         if event == "exception":
-            info = frames.get(id(frame))
+            info = frames.get(frame_id)
             if info is not None:
-                rel = source_real.get(filename)
-                if rel is not None:
-                    phase = str(info.get("phase", "unattributed"))
-                    bucket = bucket_for(frame, phase)
-                    exceptions_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(frame.f_lineno)
+                phase = str(info.get("phase", "unattributed"))
+                bucket = bucket_for(frame, phase)
+                exceptions_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(frame.f_lineno)
             return tracer
         return tracer
 
@@ -956,7 +1006,7 @@ def collect(
         sys.settrace(tracer)
         top = root if (suite_dir / "__init__.py").is_file() else suite_dir
         # Discovery itself may import test modules; trace it as unattributed.
-        discovered = _flatten(unittest.defaultTestLoader.discover(
+        discovered = _flatten(unittest.TestLoader().discover(
             str(suite_dir), pattern=used_pattern, top_level_dir=str(top)
         ))
         all_ids = [test.id() for test in discovered]
@@ -1010,7 +1060,15 @@ def collect(
                     if orig_trace is not None:
                         orig_trace(frame, event, arg)
                     if event == "exception" and current_test[0] is not None:
-                        rel = source_real.get(frame.f_code.co_filename)
+                        filename = frame.f_code.co_filename
+                        rel = source_real.get(filename)
+                        if rel is None and source_real:
+                            if filename not in resolved_paths:
+                                try:
+                                    resolved_paths[filename] = source_real.get(os.path.realpath(filename))
+                                except OSError:
+                                    resolved_paths[filename] = None
+                            rel = resolved_paths[filename]
                         if rel is not None:
                             bucket = "test:" + current_test[0]
                             exceptions_by_bucket.setdefault(bucket, {}).setdefault(rel, set()).add(frame.f_lineno)
@@ -1018,6 +1076,8 @@ def collect(
 
                 coverage_state["wrapper"] = coverage_trace
                 sys.settrace(coverage_trace)
+            else:
+                sys.settrace(tracer)
 
         def stop_test(test: unittest.TestCase) -> None:
             if cov is not None and current_test[0] is not None:
@@ -1042,6 +1102,8 @@ def collect(
                 coverage_state.clear()
                 # Restore our phase tracer for fixtures between tests.
                 sys.settrace(tracer)
+            elif cov is None:
+                sys.settrace(tracer)
             original_stop(test)
             current_test[0] = None
 
@@ -1053,7 +1115,7 @@ def collect(
         runner_error = f"runner error: {exc}"
         discovery_metadata["error"] = runner_error
     finally:
-        sys.settrace(None)
+        sys.settrace(previous_trace)
         sys.path[:] = old_path
         for name in list(set(sys.modules) - before_modules):
             module = sys.modules.get(name)
@@ -1076,6 +1138,10 @@ def collect(
                 if (module_name in ("implementations", "tools")
                         or module_name.startswith(("implementations.", "tools."))):
                     sys.modules.pop(module_name, None)
+        for name, mod in saved_modules.items():
+            mod_file = getattr(mod, "__file__", None)
+            if isinstance(mod_file, str) and Path(mod_file).is_file():
+                sys.modules.setdefault(name, mod)
 
     # Assemble per-test observations from traced line/arc data.
     tests_observation: dict[str, Any] = {}

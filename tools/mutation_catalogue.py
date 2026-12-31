@@ -1,13 +1,17 @@
 """Project-owned JSON mutator and independent checks for the framework policy."""
 
 import argparse
+import ast
 from contextlib import redirect_stdout
+import io
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import tokenize
 import unittest
 from graphlib import CycleError
 
@@ -34,6 +38,118 @@ def _case_fields(key, case):
     }
 
 
+def _module_subject(path):
+    if path.startswith("implementations/python/"):
+        stem = path[len("implementations/python/"):-3]
+    else:
+        stem = path[:-3]
+    return stem.replace("/", ".")
+
+
+def _line_offsets(raw):
+    offsets = [3 if raw.startswith(b"\xef\xbb\xbf") else 0]
+    offsets.extend(match.end() for match in re.finditer(rb"\r\n?|\n", raw))
+    return offsets
+
+
+def _python_subject_span(raw, path, subject, line_offsets):
+    if not path.endswith(".py"):
+        return None
+    module = _module_subject(path)
+    if not subject.startswith(module + "."):
+        return None
+    qualname = subject[len(module) + 1:]
+    if not qualname:
+        return None
+    try:
+        tree = ast.parse(raw.decode("utf-8-sig"))
+    except (SyntaxError, UnicodeDecodeError, ValueError):
+        return None
+
+    def node_span(node):
+        decorators = getattr(node, "decorator_list", None) or []
+        first = decorators[0] if decorators else node
+        start_line = getattr(first, "lineno", 1)
+        start_col = getattr(first, "col_offset", 0)
+        line_start = line_offsets[start_line - 1]
+        start_byte = line_start + start_col
+        if decorators:
+            at_pos = raw.rfind(b"@", line_start, start_byte)
+            if at_pos != -1:
+                start_byte = at_pos
+        end_line = getattr(node, "end_lineno", start_line) or start_line
+        end_col = getattr(node, "end_col_offset", start_col)
+        if end_col is None:
+            end_col = start_col
+        return (start_byte, line_offsets[end_line - 1] + end_col)
+
+    body = tree.body
+    parts = qualname.split(".")
+    for index, part in enumerate(parts):
+        found = None
+        for node in body:
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == part:
+                found = node
+                break
+        if found is None:
+            return None
+        if index == len(parts) - 1:
+            return node_span(found)
+        body = found.body
+    return None
+
+
+def _unique_boundary_substitution(
+    raw, source, line_offsets, span_start, span_end, tok_start, tok_end, lineno, operator, replacement
+):
+    if source.count(operator) == 1:
+        return operator, replacement
+    num_lines = len(line_offsets) - (1 if line_offsets[-1] == len(raw) and len(raw) > 0 else 0)
+    if num_lines <= 0:
+        return None
+    line_starts = line_offsets[:num_lines]
+    line_ends = [line_offsets[i + 1] if i + 1 < len(line_offsets) else len(raw) for i in range(num_lines)]
+    min_line = 0
+    for i in range(num_lines):
+        if line_starts[i] <= span_start < line_ends[i]:
+            min_line = i
+            break
+    max_line = num_lines - 1
+    end_probe = max(span_start, span_end - 1)
+    for i in range(num_lines - 1, -1, -1):
+        if line_starts[i] <= end_probe < line_ends[i]:
+            max_line = i
+            break
+    lo = hi = max(min_line, min(max_line, lineno - 1))
+    repl_bytes = replacement.encode("utf8")
+    step = 0
+    while True:
+        chunk_start = max(span_start, line_starts[lo])
+        chunk_end = min(span_end, line_ends[hi])
+        chunk = raw[chunk_start:chunk_end]
+        trimmed = chunk.rstrip(b"\r\n")
+        if tok_end <= chunk_start + len(trimmed) and raw.count(trimmed) == 1:
+            old_bytes = trimmed
+        elif raw.count(chunk) == 1:
+            old_bytes = chunk
+        else:
+            old_bytes = None
+        if old_bytes is not None:
+            rel_start = tok_start - chunk_start
+            rel_end = tok_end - chunk_start
+            new_bytes = old_bytes[:rel_start] + repl_bytes + old_bytes[rel_end:]
+            return old_bytes.decode("utf8"), new_bytes.decode("utf8")
+        if lo == min_line and hi == max_line:
+            return None
+        if step % 2 == 0 and lo > min_line:
+            lo -= 1
+        elif hi < max_line:
+            hi += 1
+        elif lo > min_line:
+            lo -= 1
+        step += 1
+
+
 def boundary_mutants(obligation):
     """Generate inclusive-boundary substitutions from actual source bytes."""
     path = obligation.get("path")
@@ -41,15 +157,80 @@ def boundary_mutants(obligation):
     family = obligation.get("family")
     if not all(isinstance(value, str) and value for value in (path, subject, family)):
         raise ValueError("generative obligation needs path, subject and family")
-    source = (TREE / path).read_text(encoding="utf8")
+    raw = (TREE / path).read_bytes()
+    source = raw.decode("utf-8-sig")
+    line_offsets = _line_offsets(raw)
     mutants = []
+    used_ids = set()
+    if path.endswith(".py"):
+        span = _python_subject_span(raw, path, subject, line_offsets)
+        if span is None and subject.startswith(_module_subject(path) + "."):
+            return []
+        span_start, span_end = span if span is not None else (0, len(raw))
+        try:
+            tokens = list(tokenize.tokenize(io.BytesIO(raw).readline))
+        except (tokenize.TokenError, IndentationError):
+            tokens = []
+        for tok in tokens:
+            if tok.type != tokenize.OP or tok.string not in (">=", "<="):
+                continue
+            lineno = tok.start[0]
+            tok_start = line_offsets[lineno - 1] + len(tok.line[:tok.start[1]].encode("utf8"))
+            tok_end = line_offsets[tok.end[0] - 1] + len(tok.line[:tok.end[1]].encode("utf8"))
+            if not (span_start <= tok_start and tok_end <= span_end):
+                continue
+            operator = tok.string
+            replacement = operator[0]
+            pair = _unique_boundary_substitution(
+                raw, source, line_offsets, span_start, span_end,
+                tok_start, tok_end, lineno, operator, replacement,
+            )
+            if pair is None:
+                continue
+            old, new = pair
+            mutant_id = f"generated:{family}:{subject}:{lineno}:{operator}"
+            if mutant_id in used_ids:
+                mutant_id = f"generated:{family}:{subject}:{lineno}:{tok.start[1]}:{operator}"
+            used_ids.add(mutant_id)
+            mutants.append({
+                "id": mutant_id,
+                "path": path,
+                "old": old,
+                "new": new,
+                "subject": subject,
+                "family": family,
+                "operator": "inclusive-boundary",
+            })
+        return mutants
+    span_start, span_end = 0, len(raw)
     for number, line in enumerate(source.splitlines(), 1):
+        line_start = line_offsets[number - 1]
         for operator, replacement in ((">=", ">"), ("<=", "<")):
-            if operator in line:
-                old = operator
-                new = replacement
+            search_from = 0
+            while True:
+                col = line.find(operator, search_from)
+                if col == -1:
+                    break
+                search_from = col + 1
+                prev_ok = col == 0 or line[col - 1] not in "><!="
+                next_ok = col + 2 == len(line) or line[col + 2] not in "><="
+                if not (prev_ok and next_ok):
+                    continue
+                tok_start = line_start + len(line[:col].encode("utf8"))
+                tok_end = tok_start + len(operator.encode("utf8"))
+                pair = _unique_boundary_substitution(
+                    raw, source, line_offsets, span_start, span_end,
+                    tok_start, tok_end, number, operator, replacement,
+                )
+                if pair is None:
+                    continue
+                old, new = pair
+                mutant_id = f"generated:{family}:{subject}:{number}:{operator}"
+                if mutant_id in used_ids:
+                    mutant_id = f"generated:{family}:{subject}:{number}:{col}:{operator}"
+                used_ids.add(mutant_id)
                 mutants.append({
-                    "id": f"generated:{family}:{subject}:{number}:{operator}",
+                    "id": mutant_id,
                     "path": path,
                     "old": old,
                     "new": new,

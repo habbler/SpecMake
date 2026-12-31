@@ -226,6 +226,130 @@ class ExecutionEvidence(Fixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate test observation"):
             ec.combine_receipts([receipt, focused])
 
+        # Nested trace collection preserves outer tracing, delegates active frames,
+        # and restores sys.modules even when the inner root has implementations/python.
+        outer_root = self.root / "nested_outer"
+        inner_root = self.root / "nested_inner"
+        (outer_root / "outer_pkg").mkdir(parents=True)
+        (outer_root / "tests").mkdir(parents=True)
+        (outer_root / "outer_pkg/__init__.py").write_text("", encoding="utf8")
+        (outer_root / "outer_pkg/ops.py").write_text(
+            "def alpha():\n"
+            "    return 1\n"
+            "\n"
+            "def during_inner():\n"
+            "    return 2\n"
+            "\n"
+            "def during_after_inner():\n"
+            "    return 3\n"
+            "\n"
+            "def zeta():\n"
+            "    return 4\n",
+            encoding="utf8",
+        )
+        (inner_root / "implementations/python").mkdir(parents=True)
+        (inner_root / "tests").mkdir(parents=True)
+        (inner_root / "implementations/python/__init__.py").write_text("", encoding="utf8")
+        (inner_root / "implementations/python/inner_mod.py").write_text(
+            "def inner_fn():\n"
+            "    return 42\n",
+            encoding="utf8",
+        )
+        (inner_root / "tests/test_inner.py").write_text(
+            "import unittest\n"
+            "from implementations.python.inner_mod import inner_fn\n"
+            "from outer_pkg.ops import during_inner\n"
+            "\n"
+            "class InnerTests(unittest.TestCase):\n"
+            "    def test_inner(self):\n"
+            "        self.assertEqual(inner_fn(), 42)\n"
+            "        self.assertEqual(during_inner(), 2)\n",
+            encoding="utf8",
+        )
+        (outer_root / "tests/test_1_nested.py").write_text(
+            "from pathlib import Path\n"
+            "import sys\n"
+            "import unittest\n"
+            "from implementations.python import python_coverage\n"
+            "from outer_pkg.ops import alpha, during_after_inner\n"
+            "\n"
+            "class NestedTests(unittest.TestCase):\n"
+            "    def test_nested(self):\n"
+            "        self.assertEqual(alpha(), 1)\n"
+            f"        inner_receipt = python_coverage.collect(\n"
+            f"            Path({str(inner_root)!r}),\n"
+            "            source_patterns=['implementations/python/**/*.py'],\n"
+            "            backend='trace',\n"
+            "        )\n"
+            "        self.assertIn(\n"
+            "            'implementations.python.inner_mod.inner_fn',\n"
+            "            inner_receipt['observations']['tests']['test_inner.InnerTests.test_inner']['functions'],\n"
+            "        )\n"
+            "        self.assertIs(sys.modules.get('implementations.python.python_coverage'), python_coverage)\n"
+            "        self.assertEqual(during_after_inner(), 3)\n",
+            encoding="utf8",
+        )
+        (outer_root / "tests/test_2_after.py").write_text(
+            "import unittest\n"
+            "from outer_pkg.ops import zeta\n"
+            "\n"
+            "class AfterTests(unittest.TestCase):\n"
+            "    def test_after(self):\n"
+            "        self.assertEqual(zeta(), 4)\n",
+            encoding="utf8",
+        )
+        outer_receipt = python_coverage.collect(
+            outer_root,
+            source_patterns=["outer_pkg/**/*.py"],
+            backend="trace",
+        )
+        self.assertIs(sys.modules.get("implementations.python.python_coverage"), python_coverage)
+        outer_tests = outer_receipt["observations"]["tests"]
+        nested_obs = outer_tests["test_1_nested.NestedTests.test_nested"]
+        after_obs = outer_tests["test_2_after.AfterTests.test_after"]
+        self.assertEqual(nested_obs["status"], "passed")
+        self.assertEqual(after_obs["status"], "passed")
+        self.assertIn("outer_pkg.ops.alpha", nested_obs["functions"])
+        self.assertIn("outer_pkg.ops.during_inner", nested_obs["functions"])
+        self.assertIn("outer_pkg.ops.during_after_inner", nested_obs["functions"])
+        self.assertTrue(nested_obs["statements"])
+        self.assertIn("outer_pkg.ops.zeta", after_obs["functions"])
+        self.assertTrue(after_obs["statements"])
+
+        # Symlinked project root normalizes cleanly for trace attribution.
+        real_root = self.root / "sym_real"
+        link_root = self.root / "sym_link"
+        (real_root / "src").mkdir(parents=True)
+        (real_root / "tests").mkdir(parents=True)
+        (real_root / "src/__init__.py").write_text("", encoding="utf8")
+        (real_root / "src/sym_mod.py").write_text(
+            "def inc(value):\n"
+            "    return value + 1\n",
+            encoding="utf8",
+        )
+        (real_root / "tests/test_sym.py").write_text(
+            "import unittest\n"
+            "from src.sym_mod import inc\n"
+            "\n"
+            "class SymTests(unittest.TestCase):\n"
+            "    def test_inc(self):\n"
+            "        self.assertEqual(inc(1), 2)\n",
+            encoding="utf8",
+        )
+        link_root.symlink_to(real_root, target_is_directory=True)
+        sym_receipt = python_coverage.collect(
+            link_root,
+            source_patterns=["src/**/*.py"],
+            backend="trace",
+        )
+        sym_obs = sym_receipt["observations"]["tests"]["test_sym.SymTests.test_inc"]
+        self.assertEqual(sym_obs["status"], "passed")
+        self.assertIn("src.sym_mod.inc", sym_obs["functions"])
+        self.assertTrue(sym_obs["statements"])
+        sym_validation = ec.validate_receipt(sym_receipt, real_root)
+        self.assertTrue(sym_validation["valid"], sym_validation["errors"])
+        self.assertFalse(sym_validation["stale"])
+
     def test_combine_keeps_opposite_branches(self):
         first = self.collect(["test_adult"])
         second = self.collect(["test_minor"])

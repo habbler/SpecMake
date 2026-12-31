@@ -8,6 +8,7 @@ scoped AC revisions, and writes bound records plus an external trusted ledger.
 from __future__ import annotations
 
 import argparse
+import ast
 import contextlib
 import hashlib
 import json
@@ -752,13 +753,101 @@ def _validate_observations(claim_id: str, observation: dict) -> None:
         )
 
 
+def _py312_ast_dump(node: object) -> str:
+    """Reproduce Python 3.12 ast.dump(node, annotate_fields=True, include_attributes=False)."""
+    if isinstance(node, ast.AST):
+        cls = type(node)
+        args: list[str] = []
+        fields = node._fields
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and "type_params" not in fields:
+            fields = (*fields, "type_params")
+        for name in fields:
+            if name == "type_params" and not hasattr(node, name):
+                value: object = []
+            else:
+                try:
+                    value = getattr(node, name)
+                except AttributeError:
+                    continue
+            if value is None and getattr(cls, name, ...) is None:
+                continue
+            args.append(f"{name}={_py312_ast_dump(value)}")
+        return f"{cls.__name__}({', '.join(args)})"
+    if isinstance(node, list):
+        return "[" + ", ".join(_py312_ast_dump(item) for item in node) + "]"
+    return repr(node)
+
+
+def _binding_modules():
+    base_root = Path(__file__).resolve().parents[1]
+    if str(base_root) not in sys.path:
+        sys.path.insert(0, str(base_root))
+    from implementations.python import evidence_guidance as eg, python_facts
+    return eg, python_facts
+
+
+def _binding_digest_with(snapshot: Path, binding: dict, eg, ast_digest_fn) -> str | None:
+    kind = str(binding.get("kind", "file"))
+    if kind not in ("function", "constant"):
+        return eg.binding_digest(snapshot, binding)
+    try:
+        path = eg.project.local(snapshot, str(binding.get("path", "")))
+    except ValueError:
+        return None
+    if not path.is_file():
+        return None
+    raw = path.read_bytes()
+    ident = str(binding.get("id", binding.get("selector", "")))
+    try:
+        tree = ast.parse(raw.decode("utf-8"))
+    except (SyntaxError, UnicodeDecodeError):
+        return None
+    node = eg._find_python_node(tree, ident, (kind,))
+    if node is None:
+        return None
+    return ast_digest_fn(node)
+
+
+def _canonical_ast_binding_digest(
+    snapshot: Path, binding: dict, *, eg=None, python_facts=None
+) -> str | None:
+    if eg is None or python_facts is None:
+        eg, python_facts = _binding_modules()
+    return _binding_digest_with(
+        snapshot,
+        binding,
+        eg,
+        lambda node: _sha(_canonical(python_facts.canonical_ast(node)).encode("utf-8")),
+    )
+
+
+def _py312_ast_dump_binding_digest(snapshot: Path, binding: dict, *, eg=None) -> str | None:
+    if eg is None:
+        eg, _ = _binding_modules()
+    return _binding_digest_with(
+        snapshot,
+        binding,
+        eg,
+        lambda node: _sha(_py312_ast_dump(node).encode("utf-8")),
+    )
+
+
+def _observation_binding_digests_with(snapshot: Path, spec: dict, eg, digest_fn) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for binding in eg.observation_binding_specs(spec):
+        digest = digest_fn(snapshot, binding)
+        if digest is not None:
+            result[eg.binding_key(binding)] = digest
+    return result
+
+
 def _build_evidence(
     snapshot: Path,
     observations: dict,
+    *,
+    include_py312_compat_records: bool = False,
 ) -> tuple[str, dict[str, str]]:
-    base_root = Path(__file__).resolve().parents[1]
-    sys.path.insert(0, str(base_root))
-    from implementations.python import evidence_guidance as eg
+    eg, python_facts = _binding_modules()
 
     claims_path = snapshot / "metadata/claims.json"
     claims_cfg = json.loads(claims_path.read_text(encoding="utf-8"))
@@ -821,12 +910,30 @@ def _build_evidence(
                     f"{cid}: reviewed acceptance clause {case_id} changed; update independent scenario review before renewal"
                 )
             source_sha = ""
+            py312_source_sha = ""
             if subject_bindings:
-                digest = eg.binding_digest(snapshot, subject_bindings[0])
+                digest = _canonical_ast_binding_digest(
+                    snapshot, subject_bindings[0], eg=eg, python_facts=python_facts
+                )
                 if digest is None:
                     raise SystemExit(f"{cid}: missing subject binding {subject_bindings[0]}")
                 source_sha = digest
-            input_digests = eg.observation_binding_digests(snapshot, obs)
+                py312_digest = _py312_ast_dump_binding_digest(snapshot, subject_bindings[0], eg=eg)
+                if py312_digest is None:
+                    raise SystemExit(f"{cid}: missing subject binding {subject_bindings[0]}")
+                py312_source_sha = py312_digest
+            input_digests = _observation_binding_digests_with(
+                snapshot,
+                obs,
+                eg,
+                lambda root, b: _canonical_ast_binding_digest(root, b, eg=eg, python_facts=python_facts),
+            )
+            py312_input_digests = _observation_binding_digests_with(
+                snapshot,
+                obs,
+                eg,
+                lambda root, b: _py312_ast_dump_binding_digest(root, b, eg=eg),
+            )
             run_id = f"run-{obs_id}"
             record = {
                 "observation_id": obs_id,
@@ -863,8 +970,18 @@ def _build_evidence(
                     "result": expected_faulty["result"],
                 },
             }
+            compat_run_id = f"run-{obs_id}-py312-base"
+            compat_record = {
+                **record,
+                "run_id": compat_run_id,
+                "source_sha256": py312_source_sha,
+                "input_digests": py312_input_digests,
+            }
+            if include_py312_compat_records:
+                records.append(compat_record)
             records.append(record)
             ledger_data[f"{obs_producer}:{run_id}"] = _observation_core_digest(record)
+            ledger_data[f"{obs_producer}:{compat_run_id}"] = _observation_core_digest(compat_record)
     payload = json.dumps({"version": 1, "observations": records}, indent=2, sort_keys=True) + "\n"
     return payload, ledger_data
 
@@ -1010,7 +1127,9 @@ def main() -> int:
         tree_id = tree_identity(snapshot, resolved_tree)
         payload = observe_payload(snapshot, tree_id)
         observations = validate_payload(payload, snapshot, tree_id)
-        payload_text, ledger_data = _build_evidence(snapshot, observations)
+        payload_text, ledger_data = _build_evidence(
+            snapshot, observations, include_py312_compat_records=True
+        )
         output_in_snapshot = (
             args.output is not None
             and not args.candidate_tree
@@ -1025,7 +1144,9 @@ def main() -> int:
                 final_tree_id = tree_identity(snapshot, resolved_tree)
                 final_payload = observe_payload(snapshot, final_tree_id)
                 final_observations = validate_payload(final_payload, snapshot, final_tree_id)
-                payload_text, ledger_data = _build_evidence(snapshot, final_observations)
+                payload_text, ledger_data = _build_evidence(
+                    snapshot, final_observations, include_py312_compat_records=True
+                )
             except BaseException:
                 if previous is None:
                     target.unlink(missing_ok=True)

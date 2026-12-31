@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import fnmatch
 import hashlib
+import io
 import json
 import os
 import platform
@@ -14,16 +15,19 @@ import subprocess
 import sys
 import tempfile
 import time
+import tokenize
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 if __package__:
     from . import execution_coverage as ec
-    from . import hook_activation, project, records, revisions
+    from . import hook_activation, incremental, project, python_facts, records, revisions
 else:
     import execution_coverage as ec
     import hook_activation
+    import incremental
     import project
+    import python_facts
     import records
     import revisions
 
@@ -500,36 +504,48 @@ def _generated_obligation_case(
 
 def _changed_python_functions(old: bytes | None, new: bytes | None) -> tuple[list[str], bool]:
     import ast
+    empty_module = incremental.canonical(
+        python_facts.canonical_ast(ast.Module(body=[], type_ignores=[]))
+    )
+
     def functions(raw: bytes | None) -> tuple[dict[str, str], str]:
         if raw is None:
-            return {}, ""
+            return {}, empty_module
         try:
-            tree = ast.parse(raw.decode("utf8"))
+            tree = ast.parse(raw.decode("utf-8-sig"))
         except (SyntaxError, UnicodeDecodeError, ValueError):
-            return {}, ""
+            return {}, sha256(raw)
         result: dict[str, str] = {}
-        class Visitor(ast.NodeVisitor):
-            def visit_ClassDef(self, node: ast.ClassDef) -> None:
-                for child in node.body:
-                    if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        result[node.name + "." + child.name] = ast.dump(child, include_attributes=False)
-                for base in node.bases:
-                    self.visit(base)
-            def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
-                result[node.name] = ast.dump(node, include_attributes=False)
-            def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
-                result[node.name] = ast.dump(node, include_attributes=False)
-        for node in tree.body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                Visitor().visit(node)
+        stack: list[tuple[Sequence[ast.stmt], str]] = [(tree.body, "")]
+        while stack:
+            body, prefix = stack.pop()
+            for node in body:
+                if isinstance(node, ast.ClassDef):
+                    qualname = f"{prefix}.{node.name}" if prefix else node.name
+                    stack.append((node.body, qualname))
+                elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    qualname = f"{prefix}.{node.name}" if prefix else node.name
+                    result[qualname] = incremental.canonical(python_facts.canonical_ast(node))
+                    stack.append((node.body, qualname))
         module_body = [node for node in tree.body
                        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
-        return result, ast.dump(ast.Module(body=module_body, type_ignores=[]), include_attributes=False)
+        return result, incremental.canonical(
+            python_facts.canonical_ast(ast.Module(body=module_body, type_ignores=[]))
+        )
     before, before_module = functions(old)
     after, after_module = functions(new)
     changed = sorted(name for name, value in after.items() if before.get(name) != value)
     changed.extend(sorted(name for name in before if name not in after))
     return changed, before_module != after_module
+
+
+def _matches_function_subjects(path: str, function_paths: Sequence[str] | set[str]) -> bool:
+    if path.startswith("implementations/python/"):
+        return True
+    return any(
+        isinstance(pattern, str) and (path == pattern or fnmatch.fnmatchcase(path, pattern))
+        for pattern in function_paths
+    )
 
 
 def _module_subject(path: str) -> str:
@@ -594,11 +610,12 @@ def changed_subjects(
             else:
                 for identifier in _markdown_subjects(old, new, path):
                     subjects.append({"id": identifier, "path": path, "kind": "requirement"})
-        elif path.endswith(".py") and (
-            path.startswith("implementations/python/")
-            or (path.startswith("tools/") and path in function_paths)
-        ):
-            if old is None:
+        elif path.endswith(".py") and _matches_function_subjects(path, function_paths):
+            explicit_function_path = any(
+                isinstance(pattern, str) and (path == pattern or fnmatch.fnmatchcase(path, pattern))
+                for pattern in function_paths
+            )
+            if old is None and not explicit_function_path:
                 subjects.append({"id": path, "path": path, "kind": "file"})
             else:
                 module = _module_subject(path)
@@ -1108,34 +1125,38 @@ def _subject_span(root: Path, path: str, subject: str) -> tuple[int, int] | None
     import ast
     try:
         raw = project.local(root, path).read_bytes()
-        text = raw.decode("utf8")
-        tree = ast.parse(text)
+        tree = ast.parse(raw.decode("utf-8-sig"))
     except (OSError, ValueError, UnicodeDecodeError, SyntaxError):
         return None
-    lines = text.splitlines(keepends=True)
-    offsets = [0]
-    for line in lines:
-        offsets.append(offsets[-1] + len(line))
+    # AST col_offset / end_col_offset count UTF-8 bytes within each physical line.
+    line_offsets = [3 if raw.startswith(b"\xef\xbb\xbf") else 0]
+    line_offsets.extend(match.end() for match in re.finditer(rb"\r\n?|\n", raw))
 
     def span(node: ast.AST) -> tuple[int, int]:
-        start_line = getattr(node, "lineno", 1)
+        decorators = getattr(node, "decorator_list", None) or []
+        first = decorators[0] if decorators else node
+        start_line = getattr(first, "lineno", 1)
+        start_col = getattr(first, "col_offset", 0)
+        line_start = line_offsets[start_line - 1]
+        start_byte = line_start + start_col
+        if decorators:
+            at_pos = raw.rfind(b"@", line_start, start_byte)
+            if at_pos != -1:
+                start_byte = at_pos
         end_line = getattr(node, "end_lineno", start_line) or start_line
-        start_col = getattr(node, "col_offset", 0)
-        end_col = getattr(node, "end_col_offset", start_col) or start_col
-        return (offsets[start_line - 1] + start_col, offsets[end_line - 1] + end_col)
+        end_col = getattr(node, "end_col_offset", start_col)
+        if end_col is None:
+            end_col = start_col
+        return (start_byte, line_offsets[end_line - 1] + end_col)
 
-    def find(body: list[ast.stmt], parts: list[str]) -> tuple[int, int] | None:
+    def find(body: Sequence[ast.stmt], parts: list[str]) -> tuple[int, int] | None:
         if not parts:
             return None
         for node in body:
-            if isinstance(node, ast.ClassDef) and node.name == parts[0]:
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == parts[0]:
                 if len(parts) == 1:
                     return span(node)
                 return find(node.body, parts[1:])
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == parts[0]:
-                if len(parts) == 1:
-                    return span(node)
-                return None
         return None
     return find(tree.body, qualname.split("."))
 
@@ -1143,20 +1164,84 @@ def _subject_span(root: Path, path: str, subject: str) -> tuple[int, int] | None
 def _substitution_in_subject(root: Path, path: str, subject: str, old: str) -> tuple[bool, str]:
     try:
         raw = project.local(root, path).read_bytes()
-        text = raw.decode("utf8")
+        raw.decode("utf8")
     except (OSError, ValueError, UnicodeDecodeError) as exc:
         return False, f"cannot read mutant source: {exc}"
-    if text.count(old) != 1:
+    old_bytes = old.encode("utf8")
+    if raw.count(old_bytes) != 1:
         return False, "mutation must match exactly once"
-    index = text.index(old)
+    byte_index = raw.index(old_bytes)
     span = _subject_span(root, path, subject)
     if span is None and path.endswith(".py") and subject.startswith(_module_subject(path) + "."):
         return False, f"required subject {subject} is not defined in {path}"
-    if span is not None and not (span[0] <= index < span[1]):
+    if span is not None and not (span[0] <= byte_index and byte_index + len(old_bytes) <= span[1]):
         return False, f"mutation is outside the required subject {subject}"
     if path.endswith(".py") and "." in subject and subject != path and not subject.startswith(_module_subject(path) + "."):
         return False, f"subject {subject} does not belong to path {path}"
     return True, ""
+
+
+def _realizes_operator(operator: str, old: str, new: str) -> bool:
+    if operator != "inclusive-boundary":
+        return True
+    if (old, new) in ((">=", ">"), ("<=", "<")):
+        return True
+    if len(old) != len(new) + 1:
+        return False
+    candidate: tuple[int, str, str] | None = None
+    for op, repl in ((">=", ">"), ("<=", "<")):
+        start = 0
+        while True:
+            idx = old.find(op, start)
+            if idx == -1:
+                break
+            prev_ok = idx == 0 or old[idx - 1] not in "><!="
+            next_ok = idx + 2 == len(old) or old[idx + 2] not in "><="
+            if prev_ok and next_ok and old[:idx] + repl + old[idx + 2:] == new:
+                candidate = (idx, op, repl)
+                break
+            start = idx + 1
+        if candidate is not None:
+            break
+    if candidate is None:
+        return False
+    idx, op, repl = candidate
+    line_start = old.rfind("\n", 0, idx) + 1
+    old_line_end = old.find("\n", idx)
+    old_line = old[line_start:] if old_line_end == -1 else old[line_start:old_line_end]
+    new_line_end = new.find("\n", idx)
+    new_line = new[line_start:] if new_line_end == -1 else new[line_start:new_line_end]
+    for old_text, new_text in ((old, new), (old_line, new_line)):
+        pair: list[tuple[list[tuple[int, str]], str | None]] = []
+        for text in (old_text, new_text):
+            tokens: list[tuple[int, str]] = []
+            err: str | None = None
+            try:
+                for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+                    if tok.type != tokenize.ENDMARKER:
+                        tokens.append((tok.type, tok.string))
+            except IndentationError:
+                err = "indent"
+            except tokenize.TokenError as exc:
+                message = str(exc.args[0]) if exc.args else ""
+                if "string" in message:
+                    err = "string"
+                elif "multi-line statement" not in message:
+                    err = "token"
+            pair.append((tokens, err))
+        (old_tokens, old_err), (new_tokens, new_err) = pair
+        if old_err == "string" or new_err == "string":
+            return False
+        if old_err is None and new_err is None:
+            if len(old_tokens) != len(new_tokens):
+                return False
+            diffs = [
+                (old_tok, new_tok)
+                for old_tok, new_tok in zip(old_tokens, new_tokens)
+                if old_tok != new_tok
+            ]
+            return len(diffs) == 1 and diffs[0] == ((tokenize.OP, op), (tokenize.OP, repl))
+    return True
 
 
 def _validate_emitted(
@@ -1246,10 +1331,9 @@ def _validate_emitted(
             if not ok:
                 errors.append(f"mutant {identifier}: {reason}")
                 continue
-            if operator == "inclusive-boundary":
-                if not ((item["old"] == ">=" and item["new"] == ">") or (item["old"] == "<=" and item["new"] == "<")):
-                    errors.append(f"mutant {identifier} does not realize the inclusive-boundary operator")
-                    continue
+            if operator == "inclusive-boundary" and not _realizes_operator(operator, str(item["old"]), str(item["new"])):
+                errors.append(f"mutant {identifier} does not realize the inclusive-boundary operator")
+                continue
             mutant = {k: item.get(k) for k in ("id", "path", "old", "new", "subject", "family", "operator")}
             if isinstance(obligation.get("target"), str):
                 mutant["target"] = obligation.get("target")
@@ -1801,9 +1885,16 @@ def _validate_case_result(
             errors.append("result does not match the required obligation")
         if not isinstance(result.get("path"), str) or result.get("path") != obligation.get("path"):
             errors.append("generated result path does not match the required obligation")
+        raw_desc = result.get("descriptor")
+        descriptor_obj: Mapping[str, Any] = raw_desc if isinstance(raw_desc, Mapping) else {}
         generated_case = _generated_obligation_case(data, obligation)
-        generated_case.update({"path": result.get("path"), "old": result.get("old"),
-                               "new": result.get("new")})
+        generated_case.update({
+            "path": result.get("path"),
+            "old": result.get("old") if result.get("old") is not None else descriptor_obj.get("old"),
+            "new": result.get("new") if result.get("new") is not None else descriptor_obj.get("new"),
+        })
+        if isinstance(result.get("operator"), str) and _operator_allowed(obligation, result.get("operator")):
+            generated_case["operator"] = result.get("operator")
         case = generated_case
         expected = generated_case["expected"]
         if result.get("expected") != expected:
@@ -1845,7 +1936,7 @@ def _validate_case_result(
     if not ok:
         errors.append(reason)
     if obligation is not None and case.get("operator") == "inclusive-boundary":
-        if (case["old"], case["new"]) not in ((">=", ">"), ("<=", "<")):
+        if not _realizes_operator("inclusive-boundary", case["old"], case["new"]):
             errors.append("mutation does not realize the inclusive-boundary operator")
     source = project.local(root, str(case["path"])).read_bytes()
     source_digests = result.get("source_digests")
@@ -2121,17 +2212,47 @@ def _validate_execution_binding(
     return errors
 
 
-def _admission_environment(receipt: Mapping[str, Any], current: Mapping[str, Any]) -> list[str]:
+def _uses_compiled_target(
+    data: Mapping[str, Any] | None,
+    required: Sequence[str],
+    obligations: Sequence[Mapping[str, Any]],
+    receipt: Mapping[str, Any],
+) -> bool:
+    cases = data.get("cases", {}) if isinstance(data, Mapping) else {}
+    for identifier in required:
+        case = cases.get(identifier) if isinstance(cases, Mapping) else None
+        if isinstance(case, Mapping) and case.get("target") in ("c", "c++"):
+            return True
+    for obligation in obligations:
+        if isinstance(obligation, Mapping) and obligation.get("target") in ("c", "c++"):
+            return True
+    results = receipt.get("results")
+    if isinstance(results, Mapping):
+        for result in results.values():
+            if isinstance(result, Mapping) and result.get("target") in ("c", "c++"):
+                return True
+    return False
+
+
+def _admission_environment(
+    receipt: Mapping[str, Any],
+    current: Mapping[str, Any],
+    *,
+    compiled_active: bool | None = None,
+) -> list[str]:
     environment = receipt.get("environment")
     if not isinstance(environment, dict):
         return ["mutation: missing environment provenance"]
     errors: list[str] = []
     if str(environment.get("python_major")) != str(current.get("python_major")):
         errors.append("mutation: stale environment (Python major version changed)")
-    recorded_cc = (environment.get("toolchain") or {}).get("cc") if isinstance(environment.get("toolchain"), dict) else None
-    current_cc = (current.get("toolchain") or {}).get("cc") if isinstance(current.get("toolchain"), dict) else None
-    if recorded_cc is not None and recorded_cc != current_cc:
-        errors.append("mutation: stale environment (compiler toolchain changed)")
+    if compiled_active is None:
+        compiled_active = _uses_compiled_target(None, (), (), receipt)
+    if compiled_active:
+        recorded_cc = (environment.get("toolchain") or {}).get("cc") if isinstance(environment.get("toolchain"), dict) else None
+        current_cc = (current.get("toolchain") or {}).get("cc") if isinstance(current.get("toolchain"), dict) else None
+        if recorded_cc is None or recorded_cc != current_cc:
+            errors.append("mutation: stale environment (compiler toolchain changed)")
     return errors
 
 
@@ -2257,12 +2378,17 @@ def campaign(
             matching = next((o for o in active_obligations
                              if o.get("family") == mutant.get("family")
                              and o.get("subject") == mutant.get("subject")
-                             and _operator_allowed(o, mutant.get("operator"))), None)
+                             and _operator_allowed(o, mutant.get("operator"))
+                             and all(not isinstance(o.get(field), str)
+                                     or mutant.get(field) in (None, o.get(field))
+                                     for field in ("target", "kind"))), None)
             if matching is None:
                 continue
             generated_case = _generated_obligation_case(data, matching)
             generated_case.update({"path": mutant["path"], "old": mutant["old"],
                                    "new": mutant["new"]})
+            if isinstance(mutant.get("operator"), str):
+                generated_case["operator"] = mutant["operator"]
             if "tests" in generated_case:
                 result = _python_case_result(root, generated_case, mutant, full=full, full_tests=full_tests,
                                              frozen_discovery=frozen_discovery, receipt=execution_receipt,
@@ -2278,8 +2404,9 @@ def campaign(
             result.update({
                 "id": identifier, "subject": mutant["subject"], "family": mutant["family"],
                 "operator": mutant["operator"], "path": mutant["path"],
-                "target": mutant.get("target", matching.get("target")),
-                "kind": mutant.get("kind", matching.get("kind")),
+                "old": mutant["old"], "new": mutant["new"],
+                "target": mutant.get("target") or matching.get("target") or generated_case.get("target"),
+                "kind": mutant.get("kind") or matching.get("kind") or generated_case.get("kind"),
                 "expected": generated_case["expected"],
                 "meaning": meaning_digest(generated_case),
                 "realization": realization_digest(generated_case),
@@ -2309,8 +2436,7 @@ def campaign(
         })
         case = selected_cases.get(identifier) or (
             _generated_obligation_case(data, next(
-                (o for o in active_obligations if o.get("family") == result.get("family")
-                 and o.get("subject") == result.get("subject")), {}))
+                (o for o in active_obligations if _result_matches_obligation(result, o)), {}))
         )
         observation_map[identifier] = _observation_from_result(result, case)
     required_for_report: list[dict[str, Any]] = []
@@ -2352,7 +2478,7 @@ def campaign(
             "python_minor": "informational",
             "implementation": "informational",
             "platform": "informational",
-            "toolchain.cc": "invalidating when recorded",
+            "toolchain.cc": "invalidating for c/c++ targets; informational otherwise",
         },
         "full": bool(full),
         "full_tests": bool(full_tests),
@@ -2583,7 +2709,8 @@ def violations(root: Path, base: Path | None) -> list[str]:
         bound_base = receipt.get("base")
         if not isinstance(bound_base, dict) or bound_base.get("inputs_digest") != digest(before):
             return ["mutation: stale base binding"]
-    environment_errors = _admission_environment(receipt, environment())
+    compiled_active = _uses_compiled_target(data, required, active_obligations, receipt)
+    environment_errors = _admission_environment(receipt, environment(), compiled_active=compiled_active)
     if environment_errors:
         return environment_errors
     errors.extend(_validate_receipt_evidence(
@@ -2679,8 +2806,14 @@ def _validate_receipt_evidence(
         case = data["cases"].get(identifier)
         if case is None:
             obligation = next((o for o in obligations if _result_matches_obligation(result, o)), {})
+            raw_desc = result.get("descriptor")
+            descriptor_obj: Mapping[str, Any] = raw_desc if isinstance(raw_desc, Mapping) else {}
             case = _generated_obligation_case(data, obligation)
-            case.update({"path": result.get("path"), "old": result.get("old"), "new": result.get("new")})
+            case.update({
+                "path": result.get("path"),
+                "old": result.get("old") if result.get("old") is not None else descriptor_obj.get("old"),
+                "new": result.get("new") if result.get("new") is not None else descriptor_obj.get("new"),
+            })
         observation_map[identifier] = _observation_from_result(result, case)
     required_for_report: list[dict[str, Any]] = []
     seen: set[tuple[str, str, str, str, str]] = set()
@@ -2840,9 +2973,16 @@ def run(
             raise ValueError("mutation: index changed during campaign")
         path = project.local(root, RECEIPT)
         path.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf8", dir=path.parent, delete=False) as output:
-            json.dump(receipt, output, indent=2, sort_keys=True)
-            output.write("\n")
-        Path(output.name).replace(path)
+        temp_path: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf8", dir=path.parent, delete=False) as output:
+                temp_path = Path(output.name)
+                json.dump(receipt, output, indent=2, sort_keys=True)
+                output.write("\n")
+            temp_path.replace(path)
+        except BaseException:
+            if temp_path is not None:
+                temp_path.unlink(missing_ok=True)
+            raise
         print(json.dumps(receipt["summary"], indent=2, sort_keys=True))
         return int(not receipt["summary"]["passed"])

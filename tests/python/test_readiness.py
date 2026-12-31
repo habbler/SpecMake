@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from implementations.python import development, evidence_guidance, readiness, specmake
 
@@ -784,6 +785,24 @@ class ReadinessTests(unittest.TestCase):
             report = readiness.inspect_readiness(root, specmake.index, baseline=verifier_base)
             kinds = [g["kind"] for g in report["blocking_gaps"]]
             self.assertIn("verifier_self_authorization", kinds)
+            # write_controller_handoff only pins changed protected paths, never both-absent ones.
+            cand_tree = _git(root, "write-tree")
+            decision_path = Path(tmp) / "handoff-decision.json"
+            handoff_path = Path(tmp) / "handoff.json"
+            _write_json(decision_path, {
+                "version": 1, "base": verifier_base, "candidate_tree": cand_tree,
+                "overall": "ready", "blocking_gaps": [],
+            })
+            handoff = readiness.write_controller_handoff(
+                decision_path, handoff_path,
+                base=verifier_base, candidate_tree=cand_tree, repo=root,
+            )
+            self.assertEqual(
+                handoff["authorized_verifier_paths"],
+                {"implementations/python/readiness.py": evidence_guidance.outputs.sha(
+                    (root / "implementations/python/readiness.py").read_bytes()
+                )},
+            )
 
     def test_enrolled_claim_changes_controls_and_verifier_authorization(self) -> None:
         """TEST-331 / AC-73: Changed expectations/controls, missing authority and verifier updates are bounded."""
@@ -990,6 +1009,94 @@ class ReadinessTests(unittest.TestCase):
             self.assertNotIn("stale_verifier_authorization", [g["kind"] for g in unrelated["blocking_gaps"]])
             self.assertEqual(unrelated["overall"], "ready")
 
+            # Mutation verifier, hook activation and pre-commit hook are also protected verifier paths.
+            for protected_rel in (
+                "implementations/python/mutation.py",
+                "implementations/python/hook_activation.py",
+                ".githooks/pre-commit",
+            ):
+                pfile = verifier / protected_rel
+                pfile.parent.mkdir(parents=True, exist_ok=True)
+                pfile.write_text("# base protected\n", encoding="utf-8")
+            _git(verifier, "add", ".")
+            _git(verifier, "commit", "--no-verify", "-qm", "add protected mutation and hook paths")
+            protected_base = _git(verifier, "rev-parse", "HEAD")
+            for protected_rel in (
+                "implementations/python/mutation.py",
+                "implementations/python/hook_activation.py",
+                ".githooks/pre-commit",
+            ):
+                pfile = verifier / protected_rel
+                pfile.write_text("# candidate tampered\n", encoding="utf-8")
+                _git(verifier, "add", protected_rel)
+                ptree = _git(verifier, "write-tree")
+                blocked_prot = readiness.inspect_readiness(verifier, specmake.index, baseline=protected_base)
+                self.assertIn(
+                    "verifier_self_authorization",
+                    [g["kind"] for g in blocked_prot["blocking_gaps"]],
+                    protected_rel,
+                )
+                psha = evidence_guidance.outputs.sha(pfile.read_bytes())
+                _write_json(auth_path, {"version": 1, "authorizations": [{
+                    "authority": "Maintainer", "reason": f"Reviewed {protected_rel} update",
+                    "base": protected_base, "candidate_tree": ptree,
+                    "paths": {protected_rel: psha},
+                }]})
+                allowed_prot = readiness.inspect_readiness(
+                    verifier, specmake.index, baseline=protected_base, authorization=auth_path
+                )
+                self.assertNotIn(
+                    "verifier_self_authorization",
+                    [g["kind"] for g in allowed_prot["blocking_gaps"]],
+                    protected_rel,
+                )
+                self.assertEqual(allowed_prot["overall"], "ready", protected_rel)
+                _git(verifier, "checkout", "HEAD", "--", protected_rel)
+
+            # Transitional base handoff: a base whose readiness.py declared a narrower
+            # PROTECTED_VERIFIER_PATHS can authorize a readiness.py upgrade alongside newly
+            # protected files, whereas once base includes mutation.py it must be pinned too.
+            (verifier / "implementations/python/readiness.py").write_text(
+                'PROTECTED_VERIFIER_PATHS = ("implementations/python/readiness.py",)\n',
+                encoding="utf-8",
+            )
+            _git(verifier, "add", "implementations/python/readiness.py")
+            _git(verifier, "commit", "--no-verify", "-qm", "narrow base protected paths")
+            narrow_base = _git(verifier, "rev-parse", "HEAD")
+            (verifier / "implementations/python/readiness.py").write_text(
+                'PROTECTED_VERIFIER_PATHS = ("implementations/python/readiness.py", "implementations/python/mutation.py")\n',
+                encoding="utf-8",
+            )
+            (verifier / "implementations/python/mutation.py").write_text("# expanded\n", encoding="utf-8")
+            _git(verifier, "add", "implementations/python/readiness.py", "implementations/python/mutation.py")
+            expanded_rsha = evidence_guidance.outputs.sha(
+                (verifier / "implementations/python/readiness.py").read_bytes()
+            )
+            transitional = readiness.inspect_readiness(
+                verifier, specmake.index, baseline=narrow_base,
+                controller_verifier_digests={"implementations/python/readiness.py": expanded_rsha},
+            )
+            self.assertEqual(transitional["overall"], "ready")
+            _git(verifier, "commit", "--no-verify", "-qm", "expanded base protected paths")
+            expanded_base = _git(verifier, "rev-parse", "HEAD")
+            (verifier / "implementations/python/readiness.py").write_text(
+                'PROTECTED_VERIFIER_PATHS = ("implementations/python/readiness.py", "implementations/python/mutation.py")\n# v3\n',
+                encoding="utf-8",
+            )
+            (verifier / "implementations/python/mutation.py").write_text("# tampered after expansion\n", encoding="utf-8")
+            _git(verifier, "add", "implementations/python/readiness.py", "implementations/python/mutation.py")
+            rsha_v3 = evidence_guidance.outputs.sha(
+                (verifier / "implementations/python/readiness.py").read_bytes()
+            )
+            must_pin_mutation = readiness.inspect_readiness(
+                verifier, specmake.index, baseline=expanded_base,
+                controller_verifier_digests={"implementations/python/readiness.py": rsha_v3},
+            )
+            self.assertIn(
+                "verifier_self_authorization",
+                [g["kind"] for g in must_pin_mutation["blocking_gaps"]],
+            )
+
     def test_claim_binding_clause_command_surface_threshold_and_evaluator(self) -> None:
         """TEST-333 / AC-73: Claims bind clause, command surface and constants; evaluator emits real records."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -1143,16 +1250,64 @@ class ReadinessTests(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             produced = json.loads(out.read_text(encoding="utf-8"))["observations"]
-            expected_claims = {c["id"] for c in json.loads((ROOT / "metadata/claims.json").read_text())["claims"]}
+            eval_ledger_data = json.loads(eval_ledger.read_text(encoding="utf-8"))
+            claims_cfg = json.loads((ROOT / "metadata/claims.json").read_text(encoding="utf-8"))
+            expected_claims = {c["id"] for c in claims_cfg["claims"]}
             self.assertIn("CLM-58-BOUNDARY", expected_claims)
             self.assertEqual({o["claim_id"] for o in produced}, expected_claims)
-            self.assertEqual(len(produced), len(expected_claims))
-            self.assertEqual(len(json.loads(eval_ledger.read_text(encoding="utf-8"))), len(expected_claims))
+            primary_records = [o for o in produced if not str(o["run_id"]).endswith("-py312-base")]
+            compat_records = [o for o in produced if str(o["run_id"]).endswith("-py312-base")]
+            self.assertEqual(len(primary_records), len(expected_claims))
+            self.assertEqual(len(compat_records), len(expected_claims))
+            self.assertEqual(len(eval_ledger_data), 2 * len(expected_claims))
             for record in produced:
                 self.assertTrue(record["case_sha256"])
                 self.assertTrue(record["source_sha256"])
                 self.assertTrue(record["input_digests"])
                 self.assertNotEqual(record["good"]["result"], record["faulty"]["result"])
+                self.assertEqual(
+                    eval_ledger_data.get(f"{record['producer']}:{record['run_id']}"),
+                    evidence_guidance.observation_core_digest(record),
+                )
+
+            # Both the canonical_ast verifier and a simulated Python 3.12 ast.dump base verifier
+            # accept the emitted records and ledger.
+            producers_cfg = claims_cfg["producers"]
+            sample_claim = next(c for c in claims_cfg["claims"] if c["id"] == "CLM-73-COVERAGE")
+            sample_obs = sample_claim["observations"][0]
+            sample_recs = [r for r in produced if r["observation_id"] == sample_obs["id"]]
+            self.assertEqual(len(sample_recs), 2)
+            subject_binding = next(
+                b for b in evidence_guidance.observation_binding_specs(sample_obs) if b.get("role") == "subject"
+            )
+            self.assertEqual(
+                evidence_guidance.binding_digest(ROOT, subject_binding),
+                evaluator._canonical_ast_binding_digest(ROOT, subject_binding),
+            )
+            self.assertNotEqual(
+                evaluator._canonical_ast_binding_digest(ROOT, subject_binding),
+                evaluator._py312_ast_dump_binding_digest(ROOT, subject_binding),
+            )
+            canonical_verdict = evidence_guidance.verify_control_observation(
+                sample_obs, sample_recs, ROOT, producers_cfg, eval_ledger_data, True,
+                expected_target="python", claim_expected=sample_claim.get("expected_outcome"),
+            )
+            self.assertEqual(canonical_verdict["status"], "supported")
+            orig_binding_digest = evidence_guidance.binding_digest
+            with patch.object(
+                evidence_guidance,
+                "binding_digest",
+                side_effect=lambda root, b: (
+                    evaluator._py312_ast_dump_binding_digest(root, b)
+                    if b.get("kind") in ("function", "constant")
+                    else orig_binding_digest(root, b)
+                ),
+            ):
+                py312_verdict = evidence_guidance.verify_control_observation(
+                    sample_obs, sample_recs, ROOT, producers_cfg, eval_ledger_data, True,
+                    expected_target="python", claim_expected=sample_claim.get("expected_outcome"),
+                )
+            self.assertEqual(py312_verdict["status"], "supported")
 
             # Direct validation branches for the split observation handoff.
             payload_snapshot = tmp_path / "payload-snapshot"
@@ -1242,7 +1397,14 @@ class ReadinessTests(unittest.TestCase):
                 capture_output=True, text=True, check=False,
             )
             self.assertEqual(validated_clean.returncode, 0, validated_clean.stderr)
-            self.assertEqual(len(json.loads(clean_ledger.read_text(encoding="utf-8"))), len(expected_claims))
+            self.assertEqual(
+                len(json.loads(clean_records.read_text(encoding="utf-8"))["observations"]),
+                len(expected_claims),
+            )
+            self.assertEqual(
+                len(json.loads(clean_ledger.read_text(encoding="utf-8"))),
+                2 * len(expected_claims),
+            )
             cli_path = cand / "implementations/python/specmake.py"
             cli_path.write_text(
                 cli_path.read_text(encoding="utf-8").replace(
@@ -1392,6 +1554,13 @@ class ReadinessTests(unittest.TestCase):
             # isolation. Both revisions start without mutation enrollment.
             config = base / "specmake.toml"
             config.write_text(config.read_text().split("[mutation]")[0], encoding="utf-8")
+            evaluator = base / "tools/readiness_evidence.py"
+            seed_base = subprocess.run(
+                [sys.executable, "-B", str(evaluator), "--project", str(base),
+                 "--output", str(base / "metadata/provenance/claims.json")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(seed_base.returncode, 0, seed_base.stderr)
             base_sha = _init_repo(base, "trusted base")
             cand = tmp_path / "candidate"
             subprocess.run(["git", "clone", "-q", str(base), str(cand)], check=True)
@@ -1399,7 +1568,6 @@ class ReadinessTests(unittest.TestCase):
             _git(cand, "config", "user.email", "probe@example.invalid")
             readme = cand / "README.md"
             readme.write_text(readme.read_text(encoding="utf-8") + "\n<!-- renewal marker -->\n", encoding="utf-8")
-            evaluator = base / "tools/readiness_evidence.py"
             run_tool = subprocess.run(
                 [sys.executable, "-B", str(evaluator), "--project", str(cand),
                  "--output", str(cand / "metadata/provenance/claims.json")],

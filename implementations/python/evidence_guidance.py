@@ -19,13 +19,14 @@ import uuid
 
 if __package__:
     from . import contracts as t
-    from . import development, outputs, project, records, revisions
+    from . import development, outputs, project, python_facts, records, revisions
     from .incremental import canonical
 else:
     import contracts as t
     import development
     import outputs
     import project
+    import python_facts
     import records
     import revisions
     from incremental import canonical
@@ -1231,7 +1232,7 @@ def binding_digest(root: t.Path, binding: t.Record) -> str | None:
         node = _find_python_node(tree, ident, (kind,))
         if node is None:
             return None
-        return outputs.sha(ast.dump(node, annotate_fields=True, include_attributes=False).encode("utf-8"))
+        return outputs.sha(canonical(python_facts.canonical_ast(node)).encode("utf-8"))
     return None
 
 
