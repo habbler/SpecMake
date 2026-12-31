@@ -308,6 +308,7 @@
     "tests/python/test_rules.py": "Graph",
     "tests/python/test_selfhost.py": "Audit",
     "tests/python/test_semantic.py": "Graph",
+    "tests/python/test_trusted_producer.py": "Guidance",
     "tests/python/test_workflow_effort.py": "Guidance",
     "tests/python/test_workflows.py": "Workflows",
     "tools/mutation_catalogue.py": "Runner"
