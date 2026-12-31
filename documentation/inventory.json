@@ -580,6 +580,15 @@
   },
   {
     "depends": [
+      "FM-47"
+    ],
+    "digest": "4d93bbb7d09a2f8fb83d9d66a56571afa29a8f896d16cde3de1ecfe84ac31f3e",
+    "id": "AC-58",
+    "path": "tests/abstract/mutation.md",
+    "title": "Distinguish mutation adequacy and detection"
+  },
+  {
+    "depends": [
       "FM-48"
     ],
     "digest": "95c5612da4232bf13bdc7a652a9b733763fc58387edc2feeb3b1ed0adc2bdc4b",
@@ -1380,6 +1389,17 @@
     "id": "ADR-54",
     "path": "architecture/decisions/evidence-readiness.md",
     "title": "Trusted behavioural readiness and advisory pre-PR summary"
+  },
+  {
+    "depends": [
+      "AC-58",
+      "FM-47",
+      "FR-57"
+    ],
+    "digest": "0ee7bee0a713877e5024868d3f4705edad58245830cd8d01ee909be80f03706f",
+    "id": "ADR-55",
+    "path": "architecture/decisions/mutation.md",
+    "title": "Keep mutation definitions independent of evaluation with optional campaigns"
   },
   {
     "depends": [
@@ -2185,6 +2205,15 @@
     "id": "FM-46",
     "path": "specifications/formal/relevance.md",
     "title": "Language-agnostic semantic test inventory and validator-backed evidence"
+  },
+  {
+    "depends": [
+      "FR-57"
+    ],
+    "digest": "a61a64657dc0c80b3e90a1ca7945b7d33a7ed8261cb01a16cd9bd5a029ff29a6",
+    "id": "FM-47",
+    "path": "specifications/formal/mutation.md",
+    "title": "Evaluate independent mutation cases"
   },
   {
     "depends": [
@@ -3016,6 +3045,17 @@
   },
   {
     "depends": [
+      "BR-04",
+      "FR-63",
+      "FR-64"
+    ],
+    "digest": "8562272c2dc6a9ecad5d8e3337c4ddf0b443dc832b09d0894c8cdc199ab57bcc",
+    "id": "FR-57",
+    "path": "specifications/functional/mutation.md",
+    "title": "Measure project mutation evidence through optional campaigns"
+  },
+  {
+    "depends": [
       "BR-03",
       "FR-06",
       "FR-12",
@@ -3650,7 +3690,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "946e672023fa7ebcca9d50ca1d5289c8272b62f3ea008b2924fd22da14aeae55",
+    "digest": "2427c78bb5055deedb488e7f1d049e87585b741de84079130df8f1b4c7e3c951",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"
@@ -3903,6 +3943,7 @@
       "FR-33",
       "FR-40",
       "FR-45",
+      "FR-57",
       "FR-58",
       "FR-59",
       "FR-60",
@@ -3912,7 +3953,7 @@
       "FR-64",
       "RULE-03"
     ],
-    "digest": "4a41d7c16ca87a08958306cc134141a9417a6521c6f8624b1d37abb1fd758f55",
+    "digest": "f685b8603f4576239796ff08173d3b246c8306d857021d2767fd093d5c810ff3",
     "id": "SK-05",
     "path": ".agents/skills/implement/contract.json",
     "title": "implement contract"

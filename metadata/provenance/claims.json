@@ -5,7 +5,7 @@
       "claim_id": "CLM-73-COVERAGE",
       "config_sha256": "26f8667779e15d8064483219e3b31104d68629caa56e5022804c676e43790b2d",
       "control_sha256": "ecf0d7c1a08e773c9400bca063516c5ea4594c95f656b25e829786233396ceec",
-      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
       "exit_code": 0,
       "expectation_sha256": "0b462c3cc696157b3195cc3ad77adf165681e6c24d1f70855ebdc0743a5258e5",
       "faulty": {
@@ -40,19 +40,74 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
-        "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "f730f95e746cd94dbdc7b778077a3d790e1238c38b9815033d8cf2841dc72087",
-        "input:implementations/python/readiness.py:function:readiness.decide": "94649e1d1ef295b3946f5203d93fdae70057ab1f34bae555b05ceebda1faa2cb",
-        "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2"
+        "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "d9db25742bd932e870d5e37085e5e22153f44271ddfdb01d5fb5c3252076339c",
+        "input:implementations/python/readiness.py:function:readiness.decide": "bf824f00b214ad89fe59081164996949139f43847043d1dbe7f38e4ac4ea15dd",
+        "input:implementations/python/specmake.py:function:specmake.main": "6471659c78711497be02073cdfa518e787a45fc632d251eb91e391f9e8f5c36d",
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "7ef29c277fb11404c08542db76354198eb6be0d06f632fcba0824531cf2d6f21"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-73-COVERAGE",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-73-COVERAGE-py312-base",
+      "source_sha256": "7ef29c277fb11404c08542db76354198eb6be0d06f632fcba0824531cf2d6f21",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+      "claim_id": "CLM-73-COVERAGE",
+      "config_sha256": "26f8667779e15d8064483219e3b31104d68629caa56e5022804c676e43790b2d",
+      "control_sha256": "ecf0d7c1a08e773c9400bca063516c5ea4594c95f656b25e829786233396ceec",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "0b462c3cc696157b3195cc3ad77adf165681e6c24d1f70855ebdc0743a5258e5",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "no behavioural claim covers FR-02/AC-03 for target python",
+        "result": {
+          "covered_acceptance": [
+            "AC-02"
+          ],
+          "overall": "blocked",
+          "uncovered_acceptance": [
+            "AC-03"
+          ]
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "covered_acceptance": [
+            "AC-02",
+            "AC-03"
+          ],
+          "overall": "ready",
+          "uncovered_acceptance": []
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+        "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "8caa170bae297b9a95ecec4d50c950a2136c83903ebec4447c109288bb889707",
+        "input:implementations/python/readiness.py:function:readiness.decide": "f3ded14f7b7efd69faf548c75efb4a360862b75dd3d637bb6130ffa92b3c7689",
+        "input:implementations/python/specmake.py:function:specmake.main": "3ca32b945e18455bf13d0ac44d40dcc6ec6643db41943985fac4134eafbf2c15",
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "1a72a0e54706b6b87049a38f5708102a92bd89579abada4847084a08e14535a3"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-73-COVERAGE",
       "producer": "readiness-runner",
       "run_id": "run-OBS-73-COVERAGE",
-      "source_sha256": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2",
+      "source_sha256": "1a72a0e54706b6b87049a38f5708102a92bd89579abada4847084a08e14535a3",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
       }
     },
     {
@@ -60,7 +115,7 @@
       "claim_id": "CLM-73-CONTROLS",
       "config_sha256": "cad02df2dbf1e6d07e1a45bdd3bc8ee3030abaa3649888a7e326fdf46aeb99fe",
       "control_sha256": "a62f92a5b4d6bc0ce009659e8585f1c801a2bdeea190c332973667b1fda9bc78",
-      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
       "exit_code": 0,
       "expectation_sha256": "50c76904fdb04a8f3c78c1728c34db8c2a185c8c3388b42825bd6f2e1da31192",
       "faulty": {
@@ -88,18 +143,65 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
-        "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "7106e21a1d3a285df72e1808a0d47388458ce56bb7067c155775384a54b87b01",
-        "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "f730f95e746cd94dbdc7b778077a3d790e1238c38b9815033d8cf2841dc72087"
+        "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "a1bded9e7bdc2d0258b97c73520cb3c0e9c85b36b54e540d7df18a85874a38ed",
+        "input:implementations/python/specmake.py:function:specmake.main": "6471659c78711497be02073cdfa518e787a45fc632d251eb91e391f9e8f5c36d",
+        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "d9db25742bd932e870d5e37085e5e22153f44271ddfdb01d5fb5c3252076339c"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-73-CONTROLS",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-73-CONTROLS-py312-base",
+      "source_sha256": "d9db25742bd932e870d5e37085e5e22153f44271ddfdb01d5fb5c3252076339c",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+      "claim_id": "CLM-73-CONTROLS",
+      "config_sha256": "cad02df2dbf1e6d07e1a45bdd3bc8ee3030abaa3649888a7e326fdf46aeb99fe",
+      "control_sha256": "a62f92a5b4d6bc0ce009659e8585f1c801a2bdeea190c332973667b1fda9bc78",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "50c76904fdb04a8f3c78c1728c34db8c2a185c8c3388b42825bd6f2e1da31192",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "faulty control passed instead of failing",
+        "result": {
+          "gap_kinds": [
+            "claim_gap"
+          ],
+          "overall": "blocked"
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "gap_kinds": [],
+          "overall": "ready"
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+        "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "af0bc6213018d6d9ba83be01bf5dd365f56302ce252517c131e1166224d66d0b",
+        "input:implementations/python/specmake.py:function:specmake.main": "3ca32b945e18455bf13d0ac44d40dcc6ec6643db41943985fac4134eafbf2c15",
+        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "8caa170bae297b9a95ecec4d50c950a2136c83903ebec4447c109288bb889707"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-73-CONTROLS",
       "producer": "readiness-runner",
       "run_id": "run-OBS-73-CONTROLS",
-      "source_sha256": "f730f95e746cd94dbdc7b778077a3d790e1238c38b9815033d8cf2841dc72087",
+      "source_sha256": "8caa170bae297b9a95ecec4d50c950a2136c83903ebec4447c109288bb889707",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
       }
     },
     {
@@ -107,7 +209,7 @@
       "claim_id": "CLM-73-ADMISSION",
       "config_sha256": "e23718a9078a4a9614e1c0a5b979d55a5da4a1d8a9848d91d469499b9fa06d58",
       "control_sha256": "6c7c54fc079b17551889f1562e966e488833620a9fadd16d4e2d9959ed664b99",
-      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
       "exit_code": 0,
       "expectation_sha256": "eacce6a0ad583bafe4fd64d0dacd7b6bebd0ef1d956edcbc82bdd26139002927",
       "faulty": {
@@ -137,19 +239,69 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
-        "input:implementations/python/readiness.py:function:readiness.admission_errors": "95bb72e231a434883deb893ceb4cc917b523c35520c447e28c011db075ccbc24",
-        "input:implementations/python/readiness.py:function:readiness.decide": "94649e1d1ef295b3946f5203d93fdae70057ab1f34bae555b05ceebda1faa2cb",
-        "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/change_gate.py:function:change_gate.run": "aec815c83c6005f8ce3475a45930106f98de58d9f4e383721949ffa2b0987080"
+        "input:implementations/python/readiness.py:function:readiness.admission_errors": "889757ca2ab5a140a4a0f4ee272870ea2bb03190896a6bc95a2a7c91e3199ba6",
+        "input:implementations/python/readiness.py:function:readiness.decide": "bf824f00b214ad89fe59081164996949139f43847043d1dbe7f38e4ac4ea15dd",
+        "input:implementations/python/specmake.py:function:specmake.main": "6471659c78711497be02073cdfa518e787a45fc632d251eb91e391f9e8f5c36d",
+        "subject:implementations/python/change_gate.py:function:change_gate.run": "588c7813c128965dbe2c8e5c876db6f2da501704a92803fb9d62c663a775849a"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-73-ADMISSION",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-73-ADMISSION-py312-base",
+      "source_sha256": "588c7813c128965dbe2c8e5c876db6f2da501704a92803fb9d62c663a775849a",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+      "claim_id": "CLM-73-ADMISSION",
+      "config_sha256": "e23718a9078a4a9614e1c0a5b979d55a5da4a1d8a9848d91d469499b9fa06d58",
+      "control_sha256": "6c7c54fc079b17551889f1562e966e488833620a9fadd16d4e2d9959ed664b99",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "eacce6a0ad583bafe4fd64d0dacd7b6bebd0ef1d956edcbc82bdd26139002927",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)",
+        "result": {
+          "gap_kinds": [
+            "stale_verifier_authorization"
+          ],
+          "overall": "blocked"
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 1,
+        "passed": true,
+        "result": {
+          "gap_kinds": [
+            "verifier_self_authorization"
+          ],
+          "overall": "blocked"
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+        "input:implementations/python/readiness.py:function:readiness.admission_errors": "81be8eddead14b586dc9a5795c470c5c8f628cb3e10875e527995eace22eca55",
+        "input:implementations/python/readiness.py:function:readiness.decide": "f3ded14f7b7efd69faf548c75efb4a360862b75dd3d637bb6130ffa92b3c7689",
+        "input:implementations/python/specmake.py:function:specmake.main": "3ca32b945e18455bf13d0ac44d40dcc6ec6643db41943985fac4134eafbf2c15",
+        "subject:implementations/python/change_gate.py:function:change_gate.run": "f103685ae3eb24ef7ea77cffa08405e286e7b23012716739aad1dbc0207710e0"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-73-ADMISSION",
       "producer": "readiness-runner",
       "run_id": "run-OBS-73-ADMISSION",
-      "source_sha256": "aec815c83c6005f8ce3475a45930106f98de58d9f4e383721949ffa2b0987080",
+      "source_sha256": "f103685ae3eb24ef7ea77cffa08405e286e7b23012716739aad1dbc0207710e0",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
       }
     },
     {
@@ -157,7 +309,7 @@
       "claim_id": "CLM-73-LEGACY",
       "config_sha256": "1d546571178036bc189acb76717c8a14e9f89655555e33de5c4ca034db2a6eb8",
       "control_sha256": "1cc57360463e12d4e6efe9e48c94ad150f8a873f8f3310be163d04efe16e95ea",
-      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
       "exit_code": 0,
       "expectation_sha256": "809c48b8d6535617e4193dc4aeb24c69db9602d9d87390a2a4def0a14ab4effd",
       "faulty": {
@@ -187,18 +339,67 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
-        "input:implementations/python/readiness.py:function:readiness._claim_supporting_inputs_changed": "a36fd556ce9e92d6a7ac31a04408760d504cb502f4e4fdc5e2efbe56cd1d7419",
-        "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2"
+        "input:implementations/python/readiness.py:function:readiness._claim_supporting_inputs_changed": "b0ab44aef046cd6226b1137ff76bdd6389dbd73e5a401a2e66ca29b19be56e7c",
+        "input:implementations/python/specmake.py:function:specmake.main": "6471659c78711497be02073cdfa518e787a45fc632d251eb91e391f9e8f5c36d",
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "7ef29c277fb11404c08542db76354198eb6be0d06f632fcba0824531cf2d6f21"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-73-LEGACY",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-73-LEGACY-py312-base",
+      "source_sha256": "7ef29c277fb11404c08542db76354198eb6be0d06f632fcba0824531cf2d6f21",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+      "claim_id": "CLM-73-LEGACY",
+      "config_sha256": "1d546571178036bc189acb76717c8a14e9f89655555e33de5c4ca034db2a6eb8",
+      "control_sha256": "1cc57360463e12d4e6efe9e48c94ad150f8a873f8f3310be163d04efe16e95ea",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "809c48b8d6535617e4193dc4aeb24c69db9602d9d87390a2a4def0a14ab4effd",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "no behavioural claim covers FR-02/AC-02 for target python",
+        "result": {
+          "claims_required": true,
+          "overall": "blocked",
+          "required_scope": [
+            "FR-02/AC-02"
+          ]
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "claims_required": false,
+          "overall": "ready",
+          "required_scope": []
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/evidence-guidance.md:clause:AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
+        "input:implementations/python/readiness.py:function:readiness._claim_supporting_inputs_changed": "0bd4217e48aa9d2c121fd26355702d6837b0a31ed3189ac724d63c89e7194a45",
+        "input:implementations/python/specmake.py:function:specmake.main": "3ca32b945e18455bf13d0ac44d40dcc6ec6643db41943985fac4134eafbf2c15",
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "1a72a0e54706b6b87049a38f5708102a92bd89579abada4847084a08e14535a3"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-73-LEGACY",
       "producer": "readiness-runner",
       "run_id": "run-OBS-73-LEGACY",
-      "source_sha256": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2",
+      "source_sha256": "1a72a0e54706b6b87049a38f5708102a92bd89579abada4847084a08e14535a3",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
       }
     },
     {
@@ -206,7 +407,7 @@
       "claim_id": "CLM-74-ADDITIONS",
       "config_sha256": "2a30aee1b77eed685d3ff57f1f90d84f92f7c2eb52aa21818b6eed94bffc0422",
       "control_sha256": "9dad4a78009bf0db66f3b820267edae36c4df91715ebbc0a7476d6fde9935374",
-      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
       "exit_code": 0,
       "expectation_sha256": "64f5c7517d5fc04409ff4c8cd35496378edf03de9937f1b6ce50c204db2e7e83",
       "faulty": {
@@ -236,18 +437,67 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
-        "input:implementations/python/evidence_guidance.py:function:evidence_guidance._extract_added_passages": "e1e8d587f368e5378b71cc5455c09296a16660a55d01a216edda2bbbed1c17d6",
-        "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.inspect_renewals": "18cf08e725b88bd7d012e5bd6a3af65741fe1a63298f60ffeeffc322ec04ed37"
+        "input:implementations/python/evidence_guidance.py:function:evidence_guidance._extract_added_passages": "5a0ca1f528d8e6d0e332b25e67878fe9fa38f9099c76034239d97f87a10d484b",
+        "input:implementations/python/specmake.py:function:specmake.main": "6471659c78711497be02073cdfa518e787a45fc632d251eb91e391f9e8f5c36d",
+        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.inspect_renewals": "f0eed3f2263cf8881bc8b27eb51d26455772b445a5988f42f84a2a9fc7adbd64"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-74-ADDITIONS",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-74-ADDITIONS-py312-base",
+      "source_sha256": "f0eed3f2263cf8881bc8b27eb51d26455772b445a5988f42f84a2a9fc7adbd64",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
+      "claim_id": "CLM-74-ADDITIONS",
+      "config_sha256": "2a30aee1b77eed685d3ff57f1f90d84f92f7c2eb52aa21818b6eed94bffc0422",
+      "control_sha256": "9dad4a78009bf0db66f3b820267edae36c4df91715ebbc0a7476d6fde9935374",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "64f5c7517d5fc04409ff4c8cd35496378edf03de9937f1b6ce50c204db2e7e83",
+      "faulty": {
+        "exit_code": 0,
+        "passed": false,
+        "reason": "no repeated_reason_addition group formed",
+        "result": {
+          "affected_count": 0,
+          "count": 0,
+          "groups": 0,
+          "kind": "repeated_reason_addition"
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "affected_count": 39,
+          "count": 39,
+          "groups": 1,
+          "kind": "repeated_reason_addition"
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/evidence-guidance.md:clause:AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
+        "input:implementations/python/evidence_guidance.py:function:evidence_guidance._extract_added_passages": "6fd39f257f6d768bd382bef3bc7dd6f241d24d5baa6efea02b97e9d9cac31163",
+        "input:implementations/python/specmake.py:function:specmake.main": "3ca32b945e18455bf13d0ac44d40dcc6ec6643db41943985fac4134eafbf2c15",
+        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.inspect_renewals": "879dcc565f9f96ecf26ee7866d5a9abbb0793916f2fac80c348a1f56a34692dc"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-74-ADDITIONS",
       "producer": "readiness-runner",
       "run_id": "run-OBS-74-ADDITIONS",
-      "source_sha256": "18cf08e725b88bd7d012e5bd6a3af65741fe1a63298f60ffeeffc322ec04ed37",
+      "source_sha256": "879dcc565f9f96ecf26ee7866d5a9abbb0793916f2fac80c348a1f56a34692dc",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
       }
     },
     {
@@ -255,7 +505,7 @@
       "claim_id": "CLM-75-SNAPSHOT",
       "config_sha256": "9718d08c47bba9507459a11b9141fb9a208773c3d21cb109a57d65e46c58039e",
       "control_sha256": "77ad3f5ead9c95114b68769b7e3fce5ea6ff07abb5385fbec6caa39e37f89839",
-      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
       "exit_code": 0,
       "expectation_sha256": "fda91586cfe781f12a81511bc92fec2d5c71fad5f19e7e5be4ce3c739c9550ea",
       "faulty": {
@@ -287,18 +537,69 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
-        "input:implementations/python/readiness.py:function:readiness._trusted_ledger_path": "684d23e8243cd14dedfd05f6d1bc7782db8ea9b93da7724c12d19c580e55cf3d",
-        "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2"
+        "input:implementations/python/readiness.py:function:readiness._trusted_ledger_path": "18fb47d5e6d1daf2a3a2522e98f65217d492b7325a9ccd18ab3e70421c932170",
+        "input:implementations/python/specmake.py:function:specmake.main": "6471659c78711497be02073cdfa518e787a45fc632d251eb91e391f9e8f5c36d",
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "7ef29c277fb11404c08542db76354198eb6be0d06f632fcba0824531cf2d6f21"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-75-SNAPSHOT",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-75-SNAPSHOT-py312-base",
+      "source_sha256": "7ef29c277fb11404c08542db76354198eb6be0d06f632fcba0824531cf2d6f21",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
+      "claim_id": "CLM-75-SNAPSHOT",
+      "config_sha256": "9718d08c47bba9507459a11b9141fb9a208773c3d21cb109a57d65e46c58039e",
+      "control_sha256": "77ad3f5ead9c95114b68769b7e3fce5ea6ff07abb5385fbec6caa39e37f89839",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "fda91586cfe781f12a81511bc92fec2d5c71fad5f19e7e5be4ce3c739c9550ea",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "no behavioural claim covers FR-02/AC-02 for target python",
+        "result": {
+          "invalid_exit_code": 2,
+          "invalid_overall": "invalid",
+          "overall": "blocked",
+          "staged": true,
+          "unstaged_differences": false
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "invalid_exit_code": 2,
+          "invalid_overall": "invalid",
+          "overall": "ready",
+          "staged": true,
+          "unstaged_differences": false
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/evidence-guidance.md:clause:AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
+        "input:implementations/python/readiness.py:function:readiness._trusted_ledger_path": "c8e11a2539a2e90b171a194c1836d756c436618bf0896cdba1937008d247d65e",
+        "input:implementations/python/specmake.py:function:specmake.main": "3ca32b945e18455bf13d0ac44d40dcc6ec6643db41943985fac4134eafbf2c15",
+        "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "1a72a0e54706b6b87049a38f5708102a92bd89579abada4847084a08e14535a3"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-75-SNAPSHOT",
       "producer": "readiness-runner",
       "run_id": "run-OBS-75-SNAPSHOT",
-      "source_sha256": "0503469592db16fcfa82557fdc6f7a26d7cbd7fb58721c9914497496c04d0db2",
+      "source_sha256": "1a72a0e54706b6b87049a38f5708102a92bd89579abada4847084a08e14535a3",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
       }
     },
     {
@@ -306,7 +607,7 @@
       "claim_id": "CLM-75-GROWTH",
       "config_sha256": "256cb27b2730f83200b3e69f3b63919ce745584eeed54993f0d8b879d7bf53eb",
       "control_sha256": "301040207db7d7621e0c3b0e03d3aa9be3121348680ab245d2a8a5d9bc83216c",
-      "evaluator_sha256": "01c842ebe0fb1d01fe7e1378c2a6e1826add2f5d356f6bcc912d968c7e57df74",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
       "exit_code": 0,
       "expectation_sha256": "fdaed2036b22f373435fc22cb047e528ba2fa41461cef9d98e360de8940891d1",
       "faulty": {
@@ -337,17 +638,168 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
         "input:implementations/python/readiness.py:constant:GROWTH_LIMITS": "22e20680974f459519adb076d29fbf6e2de24078ac9b61f46152c25760a56acc",
-        "input:implementations/python/specmake.py:function:specmake.main": "177355a6d3921595f7734c1eb56489deca107f9f35762a549132425e627ddf37",
-        "subject:implementations/python/readiness.py:function:readiness.growth_summary": "79d7edca0c65437b7bc7de12c86559dbf6400b9db6da10bc11336b52d0bc51f0"
+        "input:implementations/python/specmake.py:function:specmake.main": "6471659c78711497be02073cdfa518e787a45fc632d251eb91e391f9e8f5c36d",
+        "subject:implementations/python/readiness.py:function:readiness.growth_summary": "8415a69391207fbcf1c93f55ed612acd8e1f15bc4e624ac636403e5d692c857e"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-75-GROWTH",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-75-GROWTH-py312-base",
+      "source_sha256": "8415a69391207fbcf1c93f55ed612acd8e1f15bc4e624ac636403e5d692c857e",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
+      "claim_id": "CLM-75-GROWTH",
+      "config_sha256": "256cb27b2730f83200b3e69f3b63919ce745584eeed54993f0d8b879d7bf53eb",
+      "control_sha256": "301040207db7d7621e0c3b0e03d3aa9be3121348680ab245d2a8a5d9bc83216c",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "fdaed2036b22f373435fc22cb047e528ba2fa41461cef9d98e360de8940891d1",
+      "faulty": {
+        "exit_code": 0,
+        "passed": false,
+        "reason": "growth advisory thresholds were not reached",
+        "result": {
+          "generated_added": 0,
+          "implementation_added": 1000,
+          "overall": "ready",
+          "warnings": 0
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "generated_added": 8000,
+          "implementation_added": 2321,
+          "overall": "ready",
+          "warnings": 3
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/evidence-guidance.md:clause:AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
+        "input:implementations/python/readiness.py:constant:GROWTH_LIMITS": "bd94abc4d737e933cdd8811c11239d14fe7c3af8ef3d26bd9b00c56e74bcb3d1",
+        "input:implementations/python/specmake.py:function:specmake.main": "3ca32b945e18455bf13d0ac44d40dcc6ec6643db41943985fac4134eafbf2c15",
+        "subject:implementations/python/readiness.py:function:readiness.growth_summary": "4962201f9f8090084483bfa9f26a81f32808fc34d36fbe89cda17c6b997bcd2c"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-75-GROWTH",
       "producer": "readiness-runner",
       "run_id": "run-OBS-75-GROWTH",
-      "source_sha256": "79d7edca0c65437b7bc7de12c86559dbf6400b9db6da10bc11336b52d0bc51f0",
+      "source_sha256": "4962201f9f8090084483bfa9f26a81f32808fc34d36fbe89cda17c6b997bcd2c",
       "target": "python",
       "test_digests": {
-        "tests/python/test_readiness.py": "0023508ae92590f456f267e5d3e64a4817a8471897fc60eb5472a4d91fe4fbc1"
+        "tests/python/test_readiness.py": "136954df560dc44fee1a3db72b2ea263fe3328f5b8632ea75cf5e655f7b873a7"
+      }
+    },
+    {
+      "case_sha256": "4d93bbb7d09a2f8fb83d9d66a56571afa29a8f896d16cde3de1ecfe84ac31f3e",
+      "claim_id": "CLM-58-BOUNDARY",
+      "config_sha256": "277afd4fd272a59c7f7c207dcd11e318ad39996c7f7cddf4f4724ad140fe25ac",
+      "control_sha256": "5d2b77e12a8f151fdff021bbe3192bb441eb31e38c7648e805e911b8a6cb9fa2",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "98bfb6678627a7b4431547888a8d86b0c9a85572347e3657e216f1ffc5cc7239",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "boundary mutant survived without the age-18 example",
+        "result": {
+          "outcome": "survived",
+          "passed": false,
+          "source_preserved": true,
+          "witness": null
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "outcome": "killed",
+          "passed": true,
+          "source_preserved": true,
+          "witness": [
+            18
+          ]
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/mutation.md:clause:AC-58": "4d93bbb7d09a2f8fb83d9d66a56571afa29a8f896d16cde3de1ecfe84ac31f3e",
+        "input:implementations/python/mutation.py:function:mutation._command_case_result": "0b9deb5979d3ab2c68bbc77e35948da89e6294868aeb783d9255c7e9950a3843",
+        "input:implementations/python/mutation.py:function:mutation.run": "f7237e3e7532d4b25f313bed20f24d6164d16965b14a20bcd93bf76ac3552c22",
+        "subject:implementations/python/mutation.py:function:mutation.campaign": "6321feb7dc7ec158f480eb9355401fc1bf8b778da70c5b251c16d5a41292679f"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-58-BOUNDARY",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-58-BOUNDARY-py312-base",
+      "source_sha256": "6321feb7dc7ec158f480eb9355401fc1bf8b778da70c5b251c16d5a41292679f",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_mutation.py": "76dce16c3bb29ddae456f3a6b71702d7460adf58032a21b39d6e091c0d2bcbc0"
+      }
+    },
+    {
+      "case_sha256": "4d93bbb7d09a2f8fb83d9d66a56571afa29a8f896d16cde3de1ecfe84ac31f3e",
+      "claim_id": "CLM-58-BOUNDARY",
+      "config_sha256": "277afd4fd272a59c7f7c207dcd11e318ad39996c7f7cddf4f4724ad140fe25ac",
+      "control_sha256": "5d2b77e12a8f151fdff021bbe3192bb441eb31e38c7648e805e911b8a6cb9fa2",
+      "evaluator_sha256": "964f0118ff8ae75aabbd43edbee60d76d4012e84fb9b72b136e529fdfd208420",
+      "exit_code": 0,
+      "expectation_sha256": "98bfb6678627a7b4431547888a8d86b0c9a85572347e3657e216f1ffc5cc7239",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "boundary mutant survived without the age-18 example",
+        "result": {
+          "outcome": "survived",
+          "passed": false,
+          "source_preserved": true,
+          "witness": null
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "outcome": "killed",
+          "passed": true,
+          "source_preserved": true,
+          "witness": [
+            18
+          ]
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/mutation.md:clause:AC-58": "4d93bbb7d09a2f8fb83d9d66a56571afa29a8f896d16cde3de1ecfe84ac31f3e",
+        "input:implementations/python/mutation.py:function:mutation._command_case_result": "c54e0fecaafef630a7791de6c04b5b5397c53c6c2e727d9c90f889b38f1ecf49",
+        "input:implementations/python/mutation.py:function:mutation.run": "ece661b8de726fd46f2dbf6f93873b9fa36388a21411b5ae962ace444d2b50d4",
+        "subject:implementations/python/mutation.py:function:mutation.campaign": "b04f708d81c65ec606fb168d7d64c3dadb92eedcef9aad8451eb59a2d7e85665"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-58-BOUNDARY",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-58-BOUNDARY",
+      "source_sha256": "b04f708d81c65ec606fb168d7d64c3dadb92eedcef9aad8451eb59a2d7e85665",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_mutation.py": "76dce16c3bb29ddae456f3a6b71702d7460adf58032a21b39d6e091c0d2bcbc0"
       }
     }
   ],

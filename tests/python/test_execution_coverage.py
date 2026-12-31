@@ -226,6 +226,130 @@ class ExecutionEvidence(Fixture, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate test observation"):
             ec.combine_receipts([receipt, focused])
 
+        # Nested trace collection preserves outer tracing, delegates active frames,
+        # and restores sys.modules even when the inner root has implementations/python.
+        outer_root = self.root / "nested_outer"
+        inner_root = self.root / "nested_inner"
+        (outer_root / "outer_pkg").mkdir(parents=True)
+        (outer_root / "tests").mkdir(parents=True)
+        (outer_root / "outer_pkg/__init__.py").write_text("", encoding="utf8")
+        (outer_root / "outer_pkg/ops.py").write_text(
+            "def alpha():\n"
+            "    return 1\n"
+            "\n"
+            "def during_inner():\n"
+            "    return 2\n"
+            "\n"
+            "def during_after_inner():\n"
+            "    return 3\n"
+            "\n"
+            "def zeta():\n"
+            "    return 4\n",
+            encoding="utf8",
+        )
+        (inner_root / "implementations/python").mkdir(parents=True)
+        (inner_root / "tests").mkdir(parents=True)
+        (inner_root / "implementations/python/__init__.py").write_text("", encoding="utf8")
+        (inner_root / "implementations/python/inner_mod.py").write_text(
+            "def inner_fn():\n"
+            "    return 42\n",
+            encoding="utf8",
+        )
+        (inner_root / "tests/test_inner.py").write_text(
+            "import unittest\n"
+            "from implementations.python.inner_mod import inner_fn\n"
+            "from outer_pkg.ops import during_inner\n"
+            "\n"
+            "class InnerTests(unittest.TestCase):\n"
+            "    def test_inner(self):\n"
+            "        self.assertEqual(inner_fn(), 42)\n"
+            "        self.assertEqual(during_inner(), 2)\n",
+            encoding="utf8",
+        )
+        (outer_root / "tests/test_1_nested.py").write_text(
+            "from pathlib import Path\n"
+            "import sys\n"
+            "import unittest\n"
+            "from implementations.python import python_coverage\n"
+            "from outer_pkg.ops import alpha, during_after_inner\n"
+            "\n"
+            "class NestedTests(unittest.TestCase):\n"
+            "    def test_nested(self):\n"
+            "        self.assertEqual(alpha(), 1)\n"
+            f"        inner_receipt = python_coverage.collect(\n"
+            f"            Path({str(inner_root)!r}),\n"
+            "            source_patterns=['implementations/python/**/*.py'],\n"
+            "            backend='trace',\n"
+            "        )\n"
+            "        self.assertIn(\n"
+            "            'implementations.python.inner_mod.inner_fn',\n"
+            "            inner_receipt['observations']['tests']['test_inner.InnerTests.test_inner']['functions'],\n"
+            "        )\n"
+            "        self.assertIs(sys.modules.get('implementations.python.python_coverage'), python_coverage)\n"
+            "        self.assertEqual(during_after_inner(), 3)\n",
+            encoding="utf8",
+        )
+        (outer_root / "tests/test_2_after.py").write_text(
+            "import unittest\n"
+            "from outer_pkg.ops import zeta\n"
+            "\n"
+            "class AfterTests(unittest.TestCase):\n"
+            "    def test_after(self):\n"
+            "        self.assertEqual(zeta(), 4)\n",
+            encoding="utf8",
+        )
+        outer_receipt = python_coverage.collect(
+            outer_root,
+            source_patterns=["outer_pkg/**/*.py"],
+            backend="trace",
+        )
+        self.assertIs(sys.modules.get("implementations.python.python_coverage"), python_coverage)
+        outer_tests = outer_receipt["observations"]["tests"]
+        nested_obs = outer_tests["test_1_nested.NestedTests.test_nested"]
+        after_obs = outer_tests["test_2_after.AfterTests.test_after"]
+        self.assertEqual(nested_obs["status"], "passed")
+        self.assertEqual(after_obs["status"], "passed")
+        self.assertIn("outer_pkg.ops.alpha", nested_obs["functions"])
+        self.assertIn("outer_pkg.ops.during_inner", nested_obs["functions"])
+        self.assertIn("outer_pkg.ops.during_after_inner", nested_obs["functions"])
+        self.assertTrue(nested_obs["statements"])
+        self.assertIn("outer_pkg.ops.zeta", after_obs["functions"])
+        self.assertTrue(after_obs["statements"])
+
+        # Symlinked project root normalizes cleanly for trace attribution.
+        real_root = self.root / "sym_real"
+        link_root = self.root / "sym_link"
+        (real_root / "src").mkdir(parents=True)
+        (real_root / "tests").mkdir(parents=True)
+        (real_root / "src/__init__.py").write_text("", encoding="utf8")
+        (real_root / "src/sym_mod.py").write_text(
+            "def inc(value):\n"
+            "    return value + 1\n",
+            encoding="utf8",
+        )
+        (real_root / "tests/test_sym.py").write_text(
+            "import unittest\n"
+            "from src.sym_mod import inc\n"
+            "\n"
+            "class SymTests(unittest.TestCase):\n"
+            "    def test_inc(self):\n"
+            "        self.assertEqual(inc(1), 2)\n",
+            encoding="utf8",
+        )
+        link_root.symlink_to(real_root, target_is_directory=True)
+        sym_receipt = python_coverage.collect(
+            link_root,
+            source_patterns=["src/**/*.py"],
+            backend="trace",
+        )
+        sym_obs = sym_receipt["observations"]["tests"]["test_sym.SymTests.test_inc"]
+        self.assertEqual(sym_obs["status"], "passed")
+        self.assertIn("src.sym_mod.inc", sym_obs["functions"])
+        self.assertTrue(sym_obs["statements"])
+        sym_validation = ec.validate_receipt(sym_receipt, real_root)
+        self.assertTrue(sym_validation["valid"], sym_validation["errors"])
+        self.assertFalse(sym_validation["stale"])
+
     def test_combine_keeps_opposite_branches(self):
         first = self.collect(["test_adult"])
         second = self.collect(["test_minor"])
@@ -247,6 +371,27 @@ class ExecutionEvidence(Fixture, unittest.TestCase):
         distinction = ec.branch_distinction(combined, branch)
         self.assertEqual(distinction["outcomes"][branch + ":true"], ["test_age.AgeTests.test_adult"])
         self.assertEqual(distinction["outcomes"][branch + ":false"], ["test_age.AgeTests.test_minor"])
+
+    def test_failure_location(self):
+        test_file = self.root / "tests/test_fail.py"
+        test_file.write_text(
+            "import unittest\n"
+            "from src.age import adult\n"
+            "class FailTests(unittest.TestCase):\n"
+            "    def test_failure(self):\n"
+            "        adult(18)\n"
+            "        value = 1\n"
+            "        self.assertEqual(value, 1)\n"
+            "        self.assertEqual(value, 2)\n",
+            encoding="utf8",
+        )
+        receipt = python_coverage.collect(self.root, test_names=["test_fail.FailTests.test_failure"],
+                                          source_patterns=["src/**/*.py"])
+        self.assertGreater(ec._coverage_counts(receipt)["statements"]["covered"], 0)
+        failure = receipt["observations"]["tests"]["test_fail.FailTests.test_failure"]["failure"]
+        self.assertIn("location", failure)
+        self.assertEqual(failure["location"]["path"], "tests/test_fail.py")
+        self.assertEqual(failure["location"]["line"], 8)
 
     def test_self_fixture_and_no_execution_on_validation(self):
         # Demonstrate the adapter on SpecMake itself with one focused existing test.
@@ -607,6 +752,21 @@ class MutationIntegration(Fixture, unittest.TestCase):
         self.assertEqual(summary["denominator"], 3)
         self.assertAlmostEqual(summary["dynamic_score"], 1 / 3)
 
+    def test_non_dynamic_outcomes(self):
+        for outcome in ("static", "formal", "propagation", "preserved"):
+            mutant = {"id": outcome, "subject": "src.age.adult", "family": outcome}
+            classified = ec.classify_mutation(mutant, {"outcome": outcome, "confirmed": True})
+            self.assertEqual(classified["outcome"], outcome)
+            self.assertFalse(classified["runnable"])
+        summary = ec.mutation_summary([
+            {"outcome": "static"}, {"outcome": "formal"},
+            {"outcome": "propagation"}, {"outcome": "preserved"},
+        ])
+        self.assertEqual(summary["denominator"], 0)
+        self.assertIsNone(summary["dynamic_score"])
+        for outcome in ("static", "formal", "propagation", "preserved"):
+            self.assertEqual(summary["counts"][outcome], 1)
+
     def test_report_views_and_disclosure(self):
         """Synthetic renderer fixture: mutation outcomes are supplied, not executed."""
         receipt = self.collect(["test_adult", "test_minor"])
@@ -786,6 +946,7 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertEqual(restricted["run"]["discovery"]["used"]["tests_dir"], "tests/partial")
         complete_ids = python_coverage.discover(self.root)["tests"]
         self.assertEqual(complete_ids, ["test_a.A.test_a", "test_b.B.test_b"])
+        self.assertEqual(python_coverage.discover(self.root)["tests"], complete_ids)
         graph = {"nodes": {"src.age.adult": {"kind": "Function"}, "FR-01": {"kind": "Requirement"}},
                  "edges": {"impl": {"id": "impl", "source": "src.age.adult", "target": "FR-01",
                                      "relation": "implements", "standing": "accepted"}}}
@@ -823,6 +984,12 @@ class ReviewFixes(Fixture, unittest.TestCase):
         self.assertTrue(stale["widen"])
         self.assertIn("stale execution evidence", stale["widen_reasons"])
         self.assertIn("test_c.C.test_c", stale["tests"])
+        # A cached namespace package from an earlier discovery must not hide tests.
+        namespace = type(sys)("tests.python")
+        namespace.__path__ = []
+        sys.modules["tests.python"] = namespace
+        python_coverage._clear_project_modules(self.root)
+        self.assertNotIn("tests.python", sys.modules)
 
     def test_discovery_unavailable_leaves_confirmation_pending(self):
         self._scope_project()
@@ -978,8 +1145,8 @@ class ReviewFixes(Fixture, unittest.TestCase):
 
     def test_mutation_execution_age_boundary(self):
         (self.root / "tests/test_unrelated.py").write_text(
-            "import unittest\nclass U(unittest.TestCase):\n"
-            "    def test_unrelated(self): self.assertTrue(True)\n",
+            "import unittest\nfrom src.age import unused\nclass U(unittest.TestCase):\n"
+            "    def test_unrelated(self): self.assertEqual(unused(), 1)\n",
             encoding="utf8",
         )
 
@@ -1028,6 +1195,19 @@ class ReviewFixes(Fixture, unittest.TestCase):
             receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
             branches = ec._coverage_counts(receipt)["branches"]
             self.assertEqual(branches["covered"], 2 if index else 1)
+            # A historical requirement ID or shortened function name still locates
+            # the changed function by its unique, pristine substitution.
+            for historical_subject in ("FR-57", "age.adult", "src/age.py"):
+                plan = ec.prioritize_tests(receipt, dict(mutant, subject=historical_subject),
+                                           root=self.root)
+                self.assertFalse(plan["widen"])
+                self.assertIn("src.age.adult", plan["relevant_subjects"])
+                self.assertNotIn("test_unrelated.U.test_unrelated", plan["tests"])
+                self.assertIn("test_age.AgeTests.test_adult", plan["tests"])
+            for ambiguous in ("missing", "return", "def adult(age):"):
+                unresolved = ec.prioritize_tests(receipt, dict(mutant, subject="FR-57", old=ambiguous),
+                                                 root=self.root)
+                self.assertIn("test_unrelated.U.test_unrelated", unresolved["tests"])
             optimized = ec.run_mutation_campaign(
                 self.root, required["required"], [mutant], receipt,
                 full=False, confirm_survivors=True, source_patterns=["src/**/*.py"],
@@ -1116,6 +1296,17 @@ class ReviewFixes(Fixture, unittest.TestCase):
                 self.assertEqual(opt_result["initial"]["outcome"], "survived")
                 self.assertEqual(opt_result["confirmation"]["outcome"], "survived")
                 self.assertEqual(full_result["outcome"], "survived")
+        # Shared setup execution cannot be attributed to an individual test.
+        write_age_tests(True)
+        self.tests.write_text(self.tests.read_text(encoding="utf8").replace(
+            "class AgeTests(unittest.TestCase):",
+            "class AgeTests(unittest.TestCase):\n    @classmethod\n"
+            "    def setUpClass(cls): adult(18)",
+        ), encoding="utf8")
+        receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])
+        plan = ec.prioritize_tests(receipt, dict(mutant, subject="FR-57"), root=self.root)
+        self.assertTrue(plan["widen"])
+        self.assertIn("test_unrelated.U.test_unrelated", plan["tests"])
         # Source changed without refreshing evidence: attribution is rejected and execution widens.
         write_age_tests(True)
         receipt = python_coverage.collect(self.root, source_patterns=["src/**/*.py"])

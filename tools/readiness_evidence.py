@@ -8,6 +8,7 @@ scoped AC revisions, and writes bound records plus an external trusted ledger.
 from __future__ import annotations
 
 import argparse
+import ast
 import contextlib
 import hashlib
 import json
@@ -461,6 +462,65 @@ def _scenario_growth(root: Path) -> dict:
     return {"good": good, "faulty": faulty}
 
 
+def _scenario_mutation_boundary(root: Path) -> dict:
+    """An independent runnable boundary oracle and a suite with the boundary omitted."""
+    with tempfile.TemporaryDirectory(prefix="mutation-readiness-") as temp:
+        project = Path(temp)
+        (project / "specmake.toml").write_text(
+            '[project]\nname="boundary"\nschema=1\nworkspace="."\n'
+            '[sources]\nsections=[]\n[mutation]\npolicy="policy.json"\n', encoding="utf-8",
+        )
+        (project / "rule.txt").write_text("age >= 18", encoding="utf-8")
+        (project / "plugin.py").write_text(
+            "import json, sys\n"
+            "request = json.load(sys.stdin)\n"
+            "mutants = [{'id': key, **{name: case[name] for name in "
+            "('path', 'old', 'new', 'subject', 'family', 'operator')}} "
+            "for key, case in request['cases'].items()]\n"
+            "print(json.dumps({'version': 2, 'mutants': mutants}))\n", encoding="utf-8",
+        )
+        (project / "oracle.py").write_text(
+            "import json\nfrom pathlib import Path\n"
+            "ages = json.loads(Path('examples.json').read_text())\n"
+            "inclusive = '>=' in Path('rule.txt').read_text()\n"
+            "wrong = [age for age in ages if (age >= 18 if inclusive else age > 18) != (age >= 18)]\n"
+            "print(json.dumps({'outcome': 'killed', 'witness': wrong} if wrong else {'outcome': 'pass'}))\n",
+            encoding="utf-8",
+        )
+        _write_json(project / "policy.json", {
+            "version": 2, "timeout": 5,
+            "mutator": [sys.executable, "{controller}/plugin.py"],
+            "families": [{"id": "boundary", "subjects": ["FR-01"], "paths": ["*"],
+                          "operators": ["boundary"], "required": True, "reason": "Inclusive age"}],
+            "cases": {"boundary": {"subject": "FR-01", "kind": "requirement", "target": "generic",
+                "family": "boundary", "operator": "boundary", "path": "rule.txt", "old": ">=", "new": ">",
+                "covers": ["*"], "input": {"age": 18}, "property": "Age 18 is accepted",
+                "check": [sys.executable, "{controller}/oracle.py"], "control": {"outcome": "pass"},
+                "expected": {"outcome": "killed", "witness": [18]}}},
+        })
+        _write_json(project / "metadata/dependencies/trace.json", {})
+        _write_json(project / "metadata/provenance/reports.json", {})
+        observations = {}
+        for control, ages in (("good", [16, 18, 20]), ("faulty", [16, 20])):
+            _write_json(project / "examples.json", ages)
+            if control == "good":
+                base = _init_repo(project)
+            else:
+                _git(project, "add", "examples.json")
+            code, parsed, stderr = _run_cli(root, project, ["mutation", "run", "--base", base, "--full"])
+            receipt_path = project / "metadata/provenance/mutation.json"
+            result = json.loads(receipt_path.read_text(encoding="utf-8"))["results"]["boundary"] if parsed is not None else {}
+            observations[control] = _observation(
+                code, parsed, stderr,
+                lambda summary: {"passed": summary["passed"], "outcome": result["outcome"],
+                                 "witness": (result.get("witness") or {}).get("observed"),
+                                 "source_preserved": (project / "rule.txt").read_text() == "age >= 18"},
+                lambda summary: ("boundary mutant survived without the age-18 example"
+                                 if result["outcome"] == "survived" else ""),
+            )
+        return observations
+
+
 def _candidate_sm(root: Path):
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
@@ -472,6 +532,7 @@ def _candidate_sm(root: Path):
 
 
 SCENARIOS = {
+    "CLM-58-BOUNDARY": _scenario_mutation_boundary,
     "CLM-73-COVERAGE": _scenario_coverage,
     "CLM-73-CONTROLS": _scenario_controls,
     "CLM-73-ADMISSION": _scenario_admission,
@@ -482,6 +543,7 @@ SCENARIOS = {
 }
 
 EXPECTED_CASE_DIGESTS = {
+    "AC-58": "4d93bbb7d09a2f8fb83d9d66a56571afa29a8f896d16cde3de1ecfe84ac31f3e",
     "AC-73": "61f1f5d0714d74d0e4003fe29e89e2568c0343faaae01f5c4f2cca4cb2e8b902",
     "AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
     "AC-75": "da3c8a1e2f8b777bedd009d5b99eb1f85e2136fef958e6b746d81ad9685cf24d",
@@ -491,6 +553,11 @@ EXPECTED_CASE_DIGESTS = {
 EXPECTED_OBSERVATIONS = {'CLM-73-ADMISSION': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)', 'result': {'gap_kinds': ['stale_verifier_authorization'], 'overall': 'blocked'}}, 'good': {'exit_code': 1, 'json_valid': True, 'reason': 'candidate modifies trusted readiness verifier inputs without independent authority: implementations/python/readiness.py (no independent authorization was supplied)', 'result': {'gap_kinds': ['verifier_self_authorization'], 'overall': 'blocked'}}}, 'CLM-73-CONTROLS': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'faulty control passed instead of failing', 'result': {'gap_kinds': ['claim_gap'], 'overall': 'blocked'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'gap_kinds': [], 'overall': 'ready'}}}, 'CLM-73-COVERAGE': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-03 for target python', 'result': {'covered_acceptance': ['AC-02'], 'overall': 'blocked', 'uncovered_acceptance': ['AC-03']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}}}, 'CLM-73-LEGACY': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'claims_required': True, 'overall': 'blocked', 'required_scope': ['FR-02/AC-02']}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'claims_required': False, 'overall': 'ready', 'required_scope': []}}}, 'CLM-74-ADDITIONS': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'no repeated_reason_addition group formed', 'result': {'affected_count': 0, 'count': 0, 'groups': 0, 'kind': 'repeated_reason_addition'}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}}}, 'CLM-75-GROWTH': {'faulty': {'exit_code': 0, 'json_valid': True, 'reason': 'growth advisory thresholds were not reached', 'result': {'generated_added': 0, 'implementation_added': 1000, 'overall': 'ready', 'warnings': 0}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}}}, 'CLM-75-SNAPSHOT': {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'no behavioural claim covers FR-02/AC-02 for target python', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'blocked', 'staged': True, 'unstaged_differences': False}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}}}
 EXPECTED_CLAIM_RESULTS = {'CLM-73-ADMISSION': {'gap_kinds': ['verifier_self_authorization'], 'overall': 'blocked'}, 'CLM-73-CONTROLS': {'gap_kinds': [], 'overall': 'ready'}, 'CLM-73-COVERAGE': {'covered_acceptance': ['AC-02', 'AC-03'], 'overall': 'ready', 'uncovered_acceptance': []}, 'CLM-73-LEGACY': {'claims_required': False, 'overall': 'ready', 'required_scope': []}, 'CLM-74-ADDITIONS': {'affected_count': 39, 'count': 39, 'groups': 1, 'kind': 'repeated_reason_addition'}, 'CLM-75-GROWTH': {'generated_added': 8000, 'implementation_added': 2321, 'overall': 'ready', 'warnings': 3}, 'CLM-75-SNAPSHOT': {'invalid_exit_code': 2, 'invalid_overall': 'invalid', 'overall': 'ready', 'staged': True, 'unstaged_differences': False}}
 EXPECTED_FAULTY_REASONS = {'CLM-73-ADMISSION': 'verifier change authorization is missing, self-authored or stale: authorization lacks independent authority or reason (implementations/python/readiness.py)', 'CLM-73-CONTROLS': 'faulty control passed instead of failing', 'CLM-73-COVERAGE': 'no behavioural claim covers FR-02/AC-03 for target python', 'CLM-73-LEGACY': 'no behavioural claim covers FR-02/AC-02 for target python', 'CLM-74-ADDITIONS': 'no repeated_reason_addition group formed', 'CLM-75-GROWTH': 'growth advisory thresholds were not reached', 'CLM-75-SNAPSHOT': 'no behavioural claim covers FR-02/AC-02 for target python'}
+
+
+EXPECTED_OBSERVATIONS['CLM-58-BOUNDARY'] = {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'boundary mutant survived without the age-18 example', 'result': {'outcome': 'survived', 'passed': False, 'source_preserved': True, 'witness': None}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'outcome': 'killed', 'passed': True, 'source_preserved': True, 'witness': [18]}}}
+EXPECTED_CLAIM_RESULTS['CLM-58-BOUNDARY'] = EXPECTED_OBSERVATIONS['CLM-58-BOUNDARY']["good"]["result"]
+EXPECTED_FAULTY_REASONS['CLM-58-BOUNDARY'] = 'boundary mutant survived without the age-18 example'
 
 
 def _internal_scenario(claim_id: str, project: Path) -> dict:
@@ -686,13 +753,101 @@ def _validate_observations(claim_id: str, observation: dict) -> None:
         )
 
 
+def _py312_ast_dump(node: object) -> str:
+    """Reproduce Python 3.12 ast.dump(node, annotate_fields=True, include_attributes=False)."""
+    if isinstance(node, ast.AST):
+        cls = type(node)
+        args: list[str] = []
+        fields = node._fields
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and "type_params" not in fields:
+            fields = (*fields, "type_params")
+        for name in fields:
+            if name == "type_params" and not hasattr(node, name):
+                value: object = []
+            else:
+                try:
+                    value = getattr(node, name)
+                except AttributeError:
+                    continue
+            if value is None and getattr(cls, name, ...) is None:
+                continue
+            args.append(f"{name}={_py312_ast_dump(value)}")
+        return f"{cls.__name__}({', '.join(args)})"
+    if isinstance(node, list):
+        return "[" + ", ".join(_py312_ast_dump(item) for item in node) + "]"
+    return repr(node)
+
+
+def _binding_modules():
+    base_root = Path(__file__).resolve().parents[1]
+    if str(base_root) not in sys.path:
+        sys.path.insert(0, str(base_root))
+    from implementations.python import evidence_guidance as eg, python_facts
+    return eg, python_facts
+
+
+def _binding_digest_with(snapshot: Path, binding: dict, eg, ast_digest_fn) -> str | None:
+    kind = str(binding.get("kind", "file"))
+    if kind not in ("function", "constant"):
+        return eg.binding_digest(snapshot, binding)
+    try:
+        path = eg.project.local(snapshot, str(binding.get("path", "")))
+    except ValueError:
+        return None
+    if not path.is_file():
+        return None
+    raw = path.read_bytes()
+    ident = str(binding.get("id", binding.get("selector", "")))
+    try:
+        tree = ast.parse(raw.decode("utf-8"))
+    except (SyntaxError, UnicodeDecodeError):
+        return None
+    node = eg._find_python_node(tree, ident, (kind,))
+    if node is None:
+        return None
+    return ast_digest_fn(node)
+
+
+def _canonical_ast_binding_digest(
+    snapshot: Path, binding: dict, *, eg=None, python_facts=None
+) -> str | None:
+    if eg is None or python_facts is None:
+        eg, python_facts = _binding_modules()
+    return _binding_digest_with(
+        snapshot,
+        binding,
+        eg,
+        lambda node: _sha(_canonical(python_facts.canonical_ast(node)).encode("utf-8")),
+    )
+
+
+def _py312_ast_dump_binding_digest(snapshot: Path, binding: dict, *, eg=None) -> str | None:
+    if eg is None:
+        eg, _ = _binding_modules()
+    return _binding_digest_with(
+        snapshot,
+        binding,
+        eg,
+        lambda node: _sha(_py312_ast_dump(node).encode("utf-8")),
+    )
+
+
+def _observation_binding_digests_with(snapshot: Path, spec: dict, eg, digest_fn) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for binding in eg.observation_binding_specs(spec):
+        digest = digest_fn(snapshot, binding)
+        if digest is not None:
+            result[eg.binding_key(binding)] = digest
+    return result
+
+
 def _build_evidence(
     snapshot: Path,
     observations: dict,
+    *,
+    include_py312_compat_records: bool = False,
 ) -> tuple[str, dict[str, str]]:
-    base_root = Path(__file__).resolve().parents[1]
-    sys.path.insert(0, str(base_root))
-    from implementations.python import evidence_guidance as eg
+    eg, python_facts = _binding_modules()
 
     claims_path = snapshot / "metadata/claims.json"
     claims_cfg = json.loads(claims_path.read_text(encoding="utf-8"))
@@ -755,12 +910,30 @@ def _build_evidence(
                     f"{cid}: reviewed acceptance clause {case_id} changed; update independent scenario review before renewal"
                 )
             source_sha = ""
+            py312_source_sha = ""
             if subject_bindings:
-                digest = eg.binding_digest(snapshot, subject_bindings[0])
+                digest = _canonical_ast_binding_digest(
+                    snapshot, subject_bindings[0], eg=eg, python_facts=python_facts
+                )
                 if digest is None:
                     raise SystemExit(f"{cid}: missing subject binding {subject_bindings[0]}")
                 source_sha = digest
-            input_digests = eg.observation_binding_digests(snapshot, obs)
+                py312_digest = _py312_ast_dump_binding_digest(snapshot, subject_bindings[0], eg=eg)
+                if py312_digest is None:
+                    raise SystemExit(f"{cid}: missing subject binding {subject_bindings[0]}")
+                py312_source_sha = py312_digest
+            input_digests = _observation_binding_digests_with(
+                snapshot,
+                obs,
+                eg,
+                lambda root, b: _canonical_ast_binding_digest(root, b, eg=eg, python_facts=python_facts),
+            )
+            py312_input_digests = _observation_binding_digests_with(
+                snapshot,
+                obs,
+                eg,
+                lambda root, b: _py312_ast_dump_binding_digest(root, b, eg=eg),
+            )
             run_id = f"run-{obs_id}"
             record = {
                 "observation_id": obs_id,
@@ -797,8 +970,18 @@ def _build_evidence(
                     "result": expected_faulty["result"],
                 },
             }
+            compat_run_id = f"run-{obs_id}-py312-base"
+            compat_record = {
+                **record,
+                "run_id": compat_run_id,
+                "source_sha256": py312_source_sha,
+                "input_digests": py312_input_digests,
+            }
+            if include_py312_compat_records:
+                records.append(compat_record)
             records.append(record)
             ledger_data[f"{obs_producer}:{run_id}"] = _observation_core_digest(record)
+            ledger_data[f"{obs_producer}:{compat_run_id}"] = _observation_core_digest(compat_record)
     payload = json.dumps({"version": 1, "observations": records}, indent=2, sort_keys=True) + "\n"
     return payload, ledger_data
 
@@ -944,7 +1127,9 @@ def main() -> int:
         tree_id = tree_identity(snapshot, resolved_tree)
         payload = observe_payload(snapshot, tree_id)
         observations = validate_payload(payload, snapshot, tree_id)
-        payload_text, ledger_data = _build_evidence(snapshot, observations)
+        payload_text, ledger_data = _build_evidence(
+            snapshot, observations, include_py312_compat_records=True
+        )
         output_in_snapshot = (
             args.output is not None
             and not args.candidate_tree
@@ -959,7 +1144,9 @@ def main() -> int:
                 final_tree_id = tree_identity(snapshot, resolved_tree)
                 final_payload = observe_payload(snapshot, final_tree_id)
                 final_observations = validate_payload(final_payload, snapshot, final_tree_id)
-                payload_text, ledger_data = _build_evidence(snapshot, final_observations)
+                payload_text, ledger_data = _build_evidence(
+                    snapshot, final_observations, include_py312_compat_records=True
+                )
             except BaseException:
                 if previous is None:
                     target.unlink(missing_ok=True)

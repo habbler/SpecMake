@@ -173,4 +173,6 @@ class Adoption(unittest.TestCase):
         self.tags.write_text(json.dumps(data))
         self.command("git", "add", ".")
         for args in ([], ["--base", base]):
-            self.assertIn("FR-01", self.command(*CLI, "hooks", "run", *args, ok=False))
+            result = self.command(*CLI, "hooks", "run", *args, ok=False)
+            self.assertIn("FR-01", result)
+            self.assertNotIn("mutation:", result)

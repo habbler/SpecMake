@@ -70,6 +70,8 @@ class ChangeGate(unittest.TestCase):
                 self.assertEqual(result.returncode == 0, ok, result.stderr)
                 return result.stdout + result.stderr
 
+            # A configured optional campaign may have no receipt at all.
+            (root / "metadata/provenance/mutation.json").unlink(missing_ok=True)
             git("init", "-q")
             git("config", "user.name", "Test")
             git("config", "user.email", "test@example.invalid")
@@ -87,8 +89,8 @@ class ChangeGate(unittest.TestCase):
             self.assertFalse(helper.exists())
             git("reset", "-q", "HEAD")
             helper.write_text("def unbound(): return 42\n")
-            (root / "note.md").write_text("Documentation only.\n")
-            git("add", "note.md")
+            (root / "docs/note.md").write_text("Documentation only.\n")
+            git("add", "docs/note.md")
             git("commit", "-qm", "docs")
             self.assertTrue(helper.exists())
             self.assertNotEqual(subprocess.run(["sh", ".githooks/pre-commit", "missing-base"],

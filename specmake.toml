@@ -32,3 +32,6 @@ inputs = ["implementations/python/**/*.py", "tools/selfhost.py", "metadata/seman
 [relevance]
 mode = "complete"
 views = "documentation/system-views.md"
+
+[mutation]
+policy = "metadata/mutation-policy.json"

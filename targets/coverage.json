@@ -81,6 +81,8 @@
     "implementations/python/workflow_effort.py",
     "tests/python/test_workflow_effort.py",
     "implementations/python/readiness.py",
-    "tests/python/test_readiness.py"
+    "tests/python/test_readiness.py",
+    "implementations/python/mutation.py",
+    "tests/python/test_mutation.py"
   ]
 }

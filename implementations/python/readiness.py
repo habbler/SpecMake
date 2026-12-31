@@ -1,6 +1,7 @@
 """FR-72 through FR-74. Behavioural readiness decision, repeated-review signal and pre-PR summary."""
 from __future__ import annotations
 
+import ast
 import contextlib
 import fnmatch
 import hashlib
@@ -77,6 +78,9 @@ PROTECTED_VERIFIER_PATHS = (
     "implementations/python/readiness.py",
     "implementations/python/evidence_guidance.py",
     "implementations/python/change_gate.py",
+    "implementations/python/mutation.py",
+    "implementations/python/hook_activation.py",
+    ".githooks/pre-commit",
     "tools/readiness_evidence.py",
 )
 
@@ -1166,12 +1170,48 @@ def inspect_readiness(
                     changed_verifier.append(rel)
                     changed_verifier_digests[rel] = outputs.sha(c.read_bytes()) if c.is_file() else "missing"
             if changed_verifier:
+                base_protected: frozenset[str] | None = None
+                try:
+                    base_tree_ast = ast.parse((base_snap / "implementations/python/readiness.py").read_text(encoding="utf-8"))
+                except (OSError, SyntaxError, UnicodeDecodeError):
+                    base_tree_ast = None
+                if base_tree_ast is not None:
+                    for stmt in base_tree_ast.body:
+                        if not isinstance(stmt, ast.Assign):
+                            continue
+                        if not any(
+                            isinstance(target, ast.Name) and target.id == "PROTECTED_VERIFIER_PATHS"
+                            for target in stmt.targets
+                        ):
+                            continue
+                        if isinstance(stmt.value, (ast.Tuple, ast.List)) and all(
+                            isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+                            for elt in stmt.value.elts
+                        ):
+                            base_protected = frozenset(
+                                elt.value
+                                for elt in stmt.value.elts
+                                if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+                            )
+                            break
+                readiness_approved = (
+                    isinstance(controller_verifier_digests, dict)
+                    and "implementations/python/readiness.py" in changed_verifier_digests
+                    and controller_verifier_digests.get("implementations/python/readiness.py")
+                    == changed_verifier_digests["implementations/python/readiness.py"]
+                )
+                required_controller_paths = (
+                    [rel for rel in changed_verifier if rel in base_protected]
+                    if readiness_approved and base_protected is not None
+                    else changed_verifier
+                )
                 controller_approved = (
                     isinstance(controller_verifier_digests, dict)
+                    and bool(required_controller_paths)
                     and all(
                         isinstance(controller_verifier_digests.get(rel), str)
                         and controller_verifier_digests.get(rel) == changed_verifier_digests[rel]
-                        for rel in changed_verifier
+                        for rel in required_controller_paths
                     )
                 )
                 if not controller_approved:
@@ -2124,8 +2164,10 @@ def write_controller_handoff(
     for rel in PROTECTED_VERIFIER_PATHS:
         base_blob = _git(repo, "rev-parse", f"{base}:{rel}", check=False)
         cand_blob = _git(repo, "rev-parse", f"{candidate_tree}:{rel}", check=False)
-        if base_blob.returncode != 0 or cand_blob.returncode != 0 or base_blob.stdout != cand_blob.stdout:
-            if cand_blob.returncode == 0:
+        base_exists = base_blob.returncode == 0
+        cand_exists = cand_blob.returncode == 0
+        if base_exists != cand_exists or (base_exists and base_blob.stdout != cand_blob.stdout):
+            if cand_exists:
                 content = _git(repo, "show", f"{candidate_tree}:{rel}").stdout
                 authorized[rel] = hashlib.sha256(content).hexdigest()
             else:

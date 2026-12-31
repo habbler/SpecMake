@@ -144,6 +144,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-74">FR-74 · Print the pre-PR readiness summary</a>
 </details>
 <details><summary>Runtime coverage</summary>
+<a href="#use-FR-57">FR-57 · Measure mutation evidence</a>
 <a href="#use-FR-58">FR-58 · Validate portable execution evidence</a>
 <a href="#use-FR-59">FR-59 · Collect Python per-test coverage</a>
 <a href="#use-FR-60">FR-60 · Attribute and reverse-query tests</a>
@@ -597,6 +598,12 @@ specmake test --change metadata/context-compilation.json --list</pre>
 <h3>Reproduce the CI relevance gate</h3>
 <pre>specmake hooks run --base HEAD</pre>
 <p>Use HEAD for a staged local change. In CI supply the trusted comparison commit. Investigate pending findings against the same base before updating any decision.</p>
+</section>
+<section id="use-FR-57">
+<small><a href="fr.html#FR-57">FR-57</a> · Partial</small>
+<h3>Measure mutation evidence</h3>
+<p>Configure reviewed fault families, cases and a JSON mutator. When requested, derive changed-subject obligations, run the isolated campaign, inspect missing obligations and witnesses, and optionally retain the receipt. These campaigns are independent of Git hooks and CI.</p>
+<pre>specmake mutation run --base BASE</pre>
 </section>
 <section id="use-FR-58">
 <small><a href="fr.html#FR-58">FR-58</a> · Partial</small>
