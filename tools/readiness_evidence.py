@@ -197,15 +197,19 @@ def _controlled_claims(root: Path, sm, acs: tuple[str, ...], *, faulty_passes: b
     return ledger_path
 
 
-def _run_cli(snapshot: Path, project: Path, args: list[str]) -> tuple[int, dict | None, str]:
+def _run_process(snapshot: Path, project: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
     cli = snapshot / "implementations/python/specmake.py"
-    proc = subprocess.run(
+    return subprocess.run(
         [sys.executable, "-B", str(cli), "--project", str(project), *args],
         cwd=project,
         capture_output=True,
         text=True,
         check=False,
     )
+
+
+def _run_cli(snapshot: Path, project: Path, args: list[str]) -> tuple[int, dict | None, str]:
+    proc = _run_process(snapshot, project, args)
     parsed = None
     try:
         parsed = json.loads(proc.stdout)
@@ -531,6 +535,825 @@ def _scenario_mutation_boundary(root: Path) -> dict:
         return observations
 
 
+def _identity_project(path: Path) -> Path:
+    path.mkdir(parents=True)
+    (path / ".gitignore").write_text(".build/\n__pycache__/\n", encoding="utf-8")
+    (path / "specmake.toml").write_text(
+        '[project]\nname = "IdentityFixture"\nschema = 1\nworkspace = "."\n\n'
+        '[sources]\nsections = ["specs/*.md"]\n',
+        encoding="utf-8",
+    )
+    (path / "specs").mkdir()
+    (path / "specs/base.md").write_text("# Base\n", encoding="utf-8")
+    _write_json(path / "metadata/dependencies/trace.json", {})
+    _write_json(path / "metadata/semantic.json", {"version": "1"})
+    return path
+
+
+def _scenario_identity(root: Path) -> dict:
+    """Portable collision and reservation fixtures without historical commits."""
+    with tempfile.TemporaryDirectory() as tmp:
+        project = _identity_project(Path(tmp) / "identity")
+        base = _init_repo(project)
+        _git(project, "branch", "-M", "main")
+        valid_json = True
+
+        def run_cli(args: list[str]) -> tuple[int, dict | None, str]:
+            nonlocal valid_json
+            rc, parsed, err = _run_cli(root, project, args)
+            if parsed is None:
+                valid_json = False
+            return rc, parsed, err
+
+        def commit_branch(name: str, source: str, parent: str | None = None) -> str:
+            args = ["checkout", "-q", "-B", name]
+            if parent is not None:
+                args.append(parent)
+            _git(project, *args)
+            (project / "specs" / f"{name}.md").write_text(source, encoding="utf-8")
+            _git(project, "add", ".")
+            _git(project, "commit", "-qm", name)
+            return _git(project, "rev-parse", "HEAD")
+
+        commit_branch("left", "## FR-01 Left\n\nLeft body.\n", base)
+        commit_branch("right", "## FR-01 Right\n\nRight body.\n", base)
+        commit_branch("same1", "## FR-01 Same\n\nSame body.\n", base)
+        commit_branch("same2", "## FR-01 Same\n\nSame body.\n", base)
+        _git(project, "checkout", "-q", "-B", "descendant", "left")
+        (project / "specs/left.md").write_text("## FR-01 Left\n\nEdited body.\n", encoding="utf-8")
+        _git(project, "add", ".")
+        _git(project, "commit", "-qm", "descendant")
+
+        def collisions(left: str, right: str) -> dict:
+            rc, parsed, _err = run_cli(["identities", "collisions", left, right])
+            if not isinstance(parsed, dict):
+                return {
+                    "exit_code": rc, "complete": False, "known": [], "unknown": [],
+                    "inherited": [], "clean": False,
+                }
+            inherited = parsed.get("inherited") if isinstance(parsed.get("inherited"), list) else []
+            return {
+                "exit_code": rc,
+                "complete": parsed.get("complete") is True,
+                "known": parsed.get("known") if isinstance(parsed.get("known"), list) else [],
+                "unknown": parsed.get("unknown") if isinstance(parsed.get("unknown"), list) else [],
+                "inherited": [
+                    str(item.get("status")) for item in inherited
+                    if isinstance(item, dict) and item.get("status") is not None
+                ],
+                "clean": parsed.get("clean") is True,
+            }
+
+        distinct = collisions("left", "right")
+        identical = collisions("same1", "same2")
+        ancestor = collisions("left", "descendant")
+
+        _git(project, "checkout", "-q", "main")
+        (project / "specs/base.md").write_text(
+            "## FR-00 Inherited\n\nOriginal body.\n", encoding="utf-8"
+        )
+        _git(project, "add", ".")
+        _git(project, "commit", "-qm", "inherited base")
+        inherited_base = _git(project, "rev-parse", "HEAD")
+        _git(project, "checkout", "-q", "-B", "moved", inherited_base)
+        (project / "specs/base.md").unlink()
+        (project / "specs/moved.md").write_text(
+            "## FR-00 Inherited\n\nMoved body.\n", encoding="utf-8"
+        )
+        _git(project, "add", "-A")
+        _git(project, "commit", "-qm", "move inherited")
+        _git(project, "checkout", "-q", "-B", "edited", inherited_base)
+        (project / "specs/base.md").write_text(
+            "## FR-00 Inherited\n\nEdited body.\n", encoding="utf-8"
+        )
+        _git(project, "add", ".")
+        _git(project, "commit", "-qm", "edit inherited")
+        _git(project, "checkout", "-q", "-B", "reuse", inherited_base)
+        (project / "specs/base.md").unlink()
+        _git(project, "add", "-A")
+        _git(project, "commit", "-qm", "delete inherited")
+        (project / "specs/base.md").write_text(
+            "## FR-00 Replacement\n\nNew meaning.\n", encoding="utf-8"
+        )
+        _git(project, "add", ".")
+        _git(project, "commit", "-qm", "reintroduce inherited")
+        inherited_move = collisions("moved", "edited")
+        uncertain_reuse = collisions("edited", "reuse")
+        reservation_tip = _git(project, "rev-parse", "main")
+
+        _git(project, "checkout", "-q", "-B", "reserved", reservation_tip)
+        first_rc, first, _first_err = run_cli([
+            "identities", "reserve", "--authority-ref", "main", "--expect", reservation_tip,
+            "--issue", "50", "--ids", "FR-02",
+        ])
+        second_rc, second, _second_err = run_cli([
+            "identities", "reserve", "--authority-ref", "main", "--expect", reservation_tip,
+            "--issue", "51", "--ids", "FR-02",
+        ])
+        previews_overlap = (
+            first_rc == 0 and second_rc == 0
+            and isinstance(first, dict) and isinstance(second, dict)
+            and first.get("ledger") == {
+                "version": 1, "project": "IdentityFixture",
+                "allocations": [{"issue": 50, "base": reservation_tip, "ids": ["FR-02"], "status": "active"}],
+            }
+            and second.get("ledger") == {
+                "version": 1, "project": "IdentityFixture",
+                "allocations": [{"issue": 51, "base": reservation_tip, "ids": ["FR-02"], "status": "active"}],
+            }
+        )
+        initial_available = (
+            first.get("available") if isinstance(first, dict) and isinstance(first.get("available"), list)
+            else None
+        )
+        initial_consumed = (
+            first.get("consumed") if isinstance(first, dict) and isinstance(first.get("consumed"), list)
+            else None
+        )
+
+        cas_winner = False
+        cas_loser_rejected = False
+        stale_expected_rejected = False
+        retry_available: list[object] = []
+        consumed_before: list[object] | None = None
+        check_ok = False
+        consumed_after: list[object] = []
+        remaining_after: list[object] = []
+        wrong_owner_rejected = False
+        read_only_clean = False
+        c1: str | None = None
+        authority: str | None = None
+        wrong_rc = 1
+        wrong_parsed: dict | None = None
+        wrong_diagnostic = ""
+
+        if previews_overlap:
+            assert isinstance(first, dict) and isinstance(second, dict)
+            assert isinstance(first.get("ledger"), dict) and isinstance(second.get("ledger"), dict)
+
+            def ledger_commit(ledger: dict, message: str, parent: str) -> str:
+                _write_json(project / "metadata/identity-reservations.json", ledger)
+                _git(project, "add", "metadata/identity-reservations.json")
+                tree = _git(project, "write-tree")
+                return _git(project, "commit-tree", tree, "-p", parent, "-m", message)
+
+            c1 = ledger_commit(first["ledger"], "reserve issue 50", reservation_tip)
+            loser_commit = ledger_commit(second["ledger"], "reserve issue 51", reservation_tip)
+            _git(project, "update-ref", "refs/heads/reserved", reservation_tip)
+            _git(project, "update-ref", "refs/heads/reserved", c1, reservation_tip)
+            cas_winner = _git(project, "rev-parse", "refs/heads/reserved") == c1
+            loser = subprocess.run(
+                ["git", "update-ref", "refs/heads/reserved", loser_commit, reservation_tip],
+                cwd=project, capture_output=True, text=True, check=False,
+            )
+            cas_loser_rejected = (
+                loser.returncode != 0
+                and _git(project, "rev-parse", "refs/heads/reserved") == c1
+            )
+            _git(project, "reset", "-q", "--hard", c1)
+            authority = c1
+
+            retry_rc, retry, _retry_err = run_cli([
+                "identities", "reserve", "--authority-ref", "reserved", "--expect", c1,
+                "--issue", "51", "--ids", "FR-03",
+            ])
+            if retry_rc == 0 and isinstance(retry, dict):
+                available = retry.get("available")
+                consumed = retry.get("consumed")
+                retry_available = available if isinstance(available, list) else []
+                consumed_before = consumed if isinstance(consumed, list) else None
+                if isinstance(retry.get("ledger"), dict):
+                    retry_commit = ledger_commit(retry["ledger"], "reserve issue 51", c1)
+                    _git(project, "update-ref", "refs/heads/reserved", retry_commit, c1)
+                    authority = retry_commit
+                    _git(project, "reset", "-q", "--hard", authority)
+            stale_rc, stale, _stale_err = run_cli([
+                "identities", "reserve", "--authority-ref", "reserved", "--expect", base,
+                "--issue", "52", "--ids", "FR-04",
+            ])
+            stale_expected_rejected = (
+                stale_rc != 0 and isinstance(stale, dict)
+                and stale.get("ok") is False
+                and isinstance(stale.get("diagnostics"), list) and bool(stale.get("diagnostics"))
+            )
+
+            _git(project, "checkout", "-q", "-B", "candidate", authority)
+            (project / "specs/candidate.md").write_text(
+                "## FR-03 Reserved\n\nNew declaration.\n", encoding="utf-8"
+            )
+            _git(project, "add", ".")
+            _git(project, "commit", "-qm", "candidate declaration")
+            check_rc, check, _check_err = run_cli([
+                "identities", "check", "--authority", "reserved", "--candidate", "candidate",
+                "--issue", "51",
+            ])
+            check_ok = (
+                check_rc == 0 and isinstance(check, dict) and check.get("ok") is True
+                and check.get("status") == "complete"
+            )
+            if isinstance(check, dict):
+                consumed_after = check.get("consumed") if isinstance(check.get("consumed"), list) else []
+                remaining_after = check.get("remaining") if isinstance(check.get("remaining"), list) else []
+
+            _git(project, "checkout", "-q", "-B", "wrong", authority)
+            (project / "specs/wrong.md").write_text(
+                "## FR-02 Wrong owner\n\nNew declaration.\n", encoding="utf-8"
+            )
+            _git(project, "add", ".")
+            _git(project, "commit", "-qm", "wrong owner declaration")
+            wrong_rc, wrong_parsed, _wrong_err = run_cli([
+                "identities", "check", "--authority", "reserved", "--candidate", "wrong",
+                "--issue", "51",
+            ])
+            wrong_diagnostics = (
+                wrong_parsed.get("diagnostics")
+                if isinstance(wrong_parsed, dict) and isinstance(wrong_parsed.get("diagnostics"), list)
+                else []
+            )
+            wrong_diagnostic = (
+                str(wrong_diagnostics[0]) if len(wrong_diagnostics) == 1 else ""
+            )
+            wrong_owner_rejected = (
+                wrong_rc != 0 and isinstance(wrong_parsed, dict)
+                and wrong_parsed.get("ok") is False
+                and wrong_diagnostic == "FR-02 is reserved for issue [50], not requested issue 51"
+            )
+
+            _git(project, "checkout", "-q", "candidate")
+            before_status = _git(project, "status", "--porcelain")
+            run_cli(["identities", "collisions", "left", "right"])
+            run_cli([
+                "identities", "check", "--authority", "reserved", "--candidate", "candidate",
+                "--issue", "51",
+            ])
+            after_status = _git(project, "status", "--porcelain")
+            read_only_clean = before_status == after_status == ""
+
+        result = {
+            "collisions": {
+                "distinct": distinct,
+                "identical": identical,
+                "ancestor": ancestor,
+                "inherited_move": inherited_move,
+                "uncertain_reuse": uncertain_reuse,
+            },
+            "reservation": {
+                "previews_overlap": previews_overlap,
+                "initial_available": initial_available,
+                "initial_consumed": initial_consumed,
+                "cas_winner": cas_winner,
+                "cas_loser_rejected": cas_loser_rejected,
+                "stale_expected_rejected": stale_expected_rejected,
+                "retry_available": retry_available,
+                "consumed_before_declaration": consumed_before,
+                "check_ok": check_ok,
+                "consumed_after_declaration": consumed_after,
+                "remaining_after_declaration": remaining_after,
+                "wrong_owner_rejected": wrong_owner_rejected,
+                "read_only_clean": read_only_clean,
+            },
+        }
+        collision = lambda exit_code, complete, known, unknown, inherited, clean: {
+            "exit_code": exit_code, "complete": complete, "known": known,
+            "unknown": unknown, "inherited": inherited, "clean": clean,
+        }
+        expected_good = {
+            "collisions": {
+                "distinct": collision(0, True, ["FR-01"], [], [], False),
+                "identical": collision(0, True, ["FR-01"], [], [], False),
+                "ancestor": collision(0, True, [], [], ["inherited_edit"], True),
+                "inherited_move": collision(0, True, [], [], ["inherited_move"], True),
+                "uncertain_reuse": collision(0, True, [], ["FR-00"], [], False),
+            },
+            "reservation": {
+                "previews_overlap": True,
+                "initial_available": ["FR-02"],
+                "initial_consumed": [],
+                "cas_winner": True,
+                "cas_loser_rejected": True,
+                "stale_expected_rejected": True,
+                "retry_available": ["FR-03"],
+                "consumed_before_declaration": [],
+                "check_ok": True,
+                "consumed_after_declaration": ["FR-03"],
+                "remaining_after_declaration": [],
+                "wrong_owner_rejected": True,
+                "read_only_clean": True,
+            },
+        }
+        good_ok = result == expected_good
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": valid_json,
+            "result": result,
+            "reason": "" if good_ok else "identity fixture observation mismatch",
+        }
+        if wrong_diagnostic:
+            faulty_reason = wrong_diagnostic
+        elif wrong_parsed is None:
+            faulty_reason = "wrong-owner candidate did not emit JSON diagnostic"
+        else:
+            faulty_reason = "wrong-owner candidate did not emit an actionable diagnostic"
+        faulty = {
+            "exit_code": wrong_rc,
+            "json_valid": wrong_parsed is not None,
+            "result": {
+                "ok": wrong_parsed.get("ok") if isinstance(wrong_parsed, dict) else None,
+                "status": wrong_parsed.get("status") if isinstance(wrong_parsed, dict) else None,
+                "wrong_owner_rejected": wrong_owner_rejected,
+            },
+            "reason": faulty_reason,
+        }
+        return {"good": good, "faulty": faulty}
+
+
+def _timing_fixture(path: Path, test_source: str, *, test_name: str, extra_config: str = "") -> Path:
+    path.mkdir(parents=True)
+    (path / ".gitignore").write_text(".build/\n__pycache__/\n", encoding="utf-8")
+    (path / "specmake.toml").write_text(
+        '[project]\nname = "TimingFixture"\nschema = 1\nworkspace = "."\n\n'
+        '[sources]\nsections = ["specs/*.md"]\n' + extra_config,
+        encoding="utf-8",
+    )
+    (path / "specs").mkdir()
+    (path / "specs/base.md").write_text(
+        "# Base\n\n## FR-01 Existing\nBase.\n\n## FM-01 Existing\nBase.\n\n## AC-01 Existing\nBase.\n",
+        encoding="utf-8",
+    )
+    _write_json(path / "metadata/dependencies/trace.json", {"FM-01": ["FR-01"], "AC-01": ["FM-01"]})
+    _write_json(path / "metadata/development.json", {
+        "evidence_inputs": ["tests/python/*.py"],
+        "requirements": {"FR-01": ["implemented", "Timing fixture.", ["AC-01"]]},
+        "milestones": [],
+    })
+    _write_json(path / "metadata/semantic.json", {
+        "version": "1",
+        "nodes": {
+            "TEST-01": {
+                "kind": "Test",
+                "regions": [{
+                    "path": "tests/python/test_case.py",
+                    "role": "declaration",
+                    "ordinal": 0,
+                    "text": f"def {test_name}(",
+                    "prefix": "\n    ",
+                }],
+            },
+            "FR-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+            "FM-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+            "AC-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        },
+        "edges": [{
+            "id": "test-base-FR-01",
+            "source": "TEST-01",
+            "target": "FR-01",
+            "relation": "verifies",
+            "property": "whole@1",
+            "context": {"target": "python"},
+            "standing": "accepted",
+            "origin": "authored",
+            "basis": {"case": "AC-01"},
+        }],
+    })
+    (path / "tests/python").mkdir(parents=True)
+    (path / "tests/python/test_case.py").write_text(test_source, encoding="utf-8")
+    receipt = path / "metadata/provenance/tests.json"
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+    receipt.write_bytes(b'{"result":"sentinel"}')
+    return path
+
+
+_TIMING_API_SCRIPT = r"""import io
+import itertools
+import json
+import re
+import sys
+import types
+import unittest
+from unittest import mock
+
+root = sys.argv[1]
+sys.path.insert(0, root)
+from implementations.python import test_timings
+
+
+class Passing(unittest.TestCase):
+    def test_one(self):
+        self.assertTrue(True)
+
+
+class SetupError(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        raise RuntimeError("setup boom")
+
+    def test_ok(self):
+        self.assertTrue(True)
+
+
+class Subtests(unittest.TestCase):
+    def test_delayed(self):
+        with self.subTest(phase="fail"):
+            self.assertEqual(1, 2)
+        with self.subTest(phase="skip"):
+            self.skipTest("later skip")
+
+    def test_fail_then_skip_pass(self):
+        with self.subTest(phase="fail"):
+            self.assertEqual(1, 2)
+        with self.subTest(phase="skip"):
+            self.skipTest("later skip")
+        with self.subTest(phase="pass"):
+            self.assertTrue(True)
+
+    def test_error_then_fail_skip(self):
+        with self.subTest(phase="error"):
+            raise RuntimeError("boom")
+        with self.subTest(phase="fail"):
+            self.assertEqual(1, 2)
+        with self.subTest(phase="skip"):
+            self.skipTest("later skip")
+
+
+class DelayedOnly(unittest.TestCase):
+    def test_delayed(self):
+        with self.subTest(phase="fail"):
+            self.assertEqual(1, 2)
+        with self.subTest(phase="skip"):
+            self.skipTest("later skip")
+
+
+def normalize(text):
+    return re.sub(r"in \d+\.\d{3}s", "in 0.000s", text)
+
+
+def run(make_suite, verbosity, timed, perf=None):
+    stream = io.StringIO()
+    patches = []
+    if timed:
+        clock = types.SimpleNamespace(perf_counter=mock.Mock(side_effect=perf))
+        patches.append(mock.patch.object(test_timings, "time", clock))
+        patches.append(mock.patch.object(test_timings, "_cpu_usage", return_value=(0.0, 0.0)))
+        resultclass = test_timings.TimedTextTestResult
+    else:
+        resultclass = None
+    for patch in patches:
+        patch.start()
+    try:
+        result = unittest.TextTestRunner(
+            stream=stream, verbosity=verbosity, resultclass=resultclass
+        ).run(make_suite())
+    finally:
+        for patch in reversed(patches):
+            patch.stop()
+    return stream.getvalue(), result
+
+
+def duplicate_suite():
+    suite = unittest.TestSuite()
+    suite.addTest(Passing("test_one"))
+    suite.addTest(Passing("test_one"))
+    return suite
+
+
+def setup_suite():
+    return unittest.defaultTestLoader.loadTestsFromTestCase(SetupError)
+
+
+def subtest_suite():
+    return unittest.defaultTestLoader.loadTestsFromTestCase(Subtests)
+
+
+def delayed_suite():
+    return unittest.defaultTestLoader.loadTestsFromTestCase(DelayedOnly)
+
+
+dup_std, _ = run(duplicate_suite, 2, False)
+dup_timed, dup_res = run(duplicate_suite, 2, True, itertools.count(0.0, 0.5))
+dup_lines = [
+    line for line in dup_timed.splitlines()
+    if re.search(r"\.\.\. (?:ok|FAIL|ERROR|skipped '.*'|expected failure|unexpected success) \[\d+\.\d{2}s\]$", line)
+]
+dup_descriptions = [line.split(" ... ")[0] for line in dup_lines]
+dup_stripped = re.sub(r" \[\d+\.\d{2}s\]", "", normalize(dup_timed))
+
+setup_std, _ = run(setup_suite, 2, False)
+setup_timed, setup_res = run(setup_suite, 2, True, [0.0, 0.1])
+
+sub_std_v, _ = run(subtest_suite, 2, False)
+sub_timed_v, sub_res_v = run(subtest_suite, 2, True, itertools.count(0.0, 0.5))
+sub_std_d, _ = run(subtest_suite, 1, False)
+sub_timed_d, sub_res_d = run(subtest_suite, 1, True, itertools.count(0.0, 0.5))
+parent_line = re.compile(
+    r"^[^\n]* \.\.\. (?:ok|FAIL|ERROR|skipped '.*'|expected failure|unexpected success) \[\d+\.\d{2}s\]\n",
+    re.M,
+)
+sub_stripped_v = re.sub(r" \[\d+\.\d{2}s\]", "", parent_line.sub("", normalize(sub_timed_v)))
+sub_outcomes = {
+    timing.id.rsplit(".", 1)[-1]: timing.outcome for timing in sub_res_v.timings
+}
+sub_outcomes_d = {
+    timing.id.rsplit(".", 1)[-1]: timing.outcome for timing in sub_res_d.timings
+}
+
+delayed = {}
+for verbosity in (1, 2):
+    out, res = run(delayed_suite, verbosity, True, [0.0, 0.06])
+    timing = res.timings[0] if len(res.timings) == 1 else None
+    delayed[f"verbosity_{verbosity}"] = {
+        "full_parent_wall": timing is not None and abs(timing.wall_seconds - 0.06) < 1e-9,
+        "outcome": timing.outcome if timing is not None else None,
+        "status_ok": (
+            "FAIL [0.06s]" in out if verbosity == 2 else "[0.06s]" not in out
+        ),
+        "later_skip_untimed": "skipped 'later skip' [" not in out,
+    }
+
+payload = {
+    "duplicate_verbose": {
+        "matches_standard": dup_stripped == normalize(dup_std),
+        "status_lines": len(dup_lines),
+        "unique_descriptions": len(set(dup_descriptions)),
+        "outcomes": [timing.outcome for timing in dup_res.timings],
+    },
+    "setup_error": {
+        "matches_standard": normalize(setup_timed) == normalize(setup_std),
+        "timings": len(setup_res.timings),
+        "error_visible": "ERROR: setUpClass" in setup_timed and "setup boom" in setup_timed,
+    },
+    "subtests_verbose": {
+        "matches_standard": sub_stripped_v == normalize(sub_std_v),
+        "failing_subtest_visible": "(phase='fail') ... FAIL" in sub_timed_v,
+        "skipped_subtest_visible": "(phase='skip') ... skipped 'later skip'" in sub_timed_v,
+        "later_skip_untimed": "skipped 'later skip' [" not in sub_timed_v,
+        "outcomes": sub_outcomes,
+    },
+    "subtests_dots": {
+        "matches_standard": normalize(sub_timed_d) == normalize(sub_std_d),
+        "outcomes": sub_outcomes_d,
+    },
+    "delayed": delayed,
+}
+print(json.dumps(payload, sort_keys=True))
+"""
+
+
+def _run_timing_api(root: Path, script: Path, cwd: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-B", str(script), str(root)],
+        cwd=cwd, capture_output=True, text=True, check=False,
+    )
+
+
+def _timing_payload(project: Path) -> dict | None:
+    path = project / ".build/test-timings.json"
+    if not path.is_file():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _scenario_timings(root: Path) -> dict:
+    """Focused timing output, durable JSON facts and custom-command unavailability."""
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        passing_source = (
+            "import unittest\n\nclass Cases(unittest.TestCase):\n"
+            "    def test_base(self) -> None:\n"
+            "        self.assertTrue(True)\n"
+        )
+        passing = _timing_fixture(base / "passing", passing_source, test_name="test_base")
+        pass_proc = _run_process(root, passing, ["test", "FR-01"])
+        pass_payload = _timing_payload(passing)
+        pass_output = pass_proc.stdout + pass_proc.stderr
+        pass_tests = pass_payload.get("tests", []) if isinstance(pass_payload, dict) else []
+        pass_modules = pass_payload.get("modules", []) if isinstance(pass_payload, dict) else []
+        pass_first = pass_tests[0] if isinstance(pass_tests, list) and pass_tests and isinstance(pass_tests[0], dict) else {}
+        pass_status_lines = [
+            line for line in pass_output.splitlines()
+            if re.search(r"\.\.\. ok \[\d+\.\d{2}s\]$", line)
+        ]
+        passing_facts = {
+            "exit_code": pass_proc.returncode,
+            "status_suffix": bool(re.search(r"\.\.\. ok \[\d+\.\d{2}s\]", pass_output)),
+            "status_lines": len(pass_status_lines),
+            "footer": "Slowest 1 test:" in pass_output,
+            "timing_file": isinstance(pass_payload, dict),
+            "version": pass_payload.get("version") if isinstance(pass_payload, dict) else None,
+            "scope": pass_payload.get("scope") if isinstance(pass_payload, dict) else None,
+            "runner": pass_payload.get("runner") if isinstance(pass_payload, dict) else None,
+            "tests": len(pass_tests) if isinstance(pass_tests, list) else 0,
+            "modules": len(pass_modules) if isinstance(pass_modules, list) else 0,
+            "test_id": pass_first.get("id"),
+            "outcome": pass_first.get("outcome"),
+            "wall_nonnegative": (
+                isinstance(pass_first.get("wall_seconds"), (int, float))
+                and pass_first.get("wall_seconds") >= 0
+            ),
+            "unavailable": (
+                pass_payload.get("unavailable_reason") is not None
+                if isinstance(pass_payload, dict) else False
+            ),
+            "receipt_preserved": (passing / "metadata/provenance/tests.json").read_bytes() == b'{"result":"sentinel"}',
+        }
+
+        delayed_source = (
+            "import time\nimport unittest\n\nclass Cases(unittest.TestCase):\n"
+            "    def test_delayed(self) -> None:\n"
+            "        with self.subTest(phase='fail'):\n"
+            "            self.assertEqual(1, 2)\n"
+            "        time.sleep(0.02)\n"
+            "        with self.subTest(phase='skip'):\n"
+            "            self.skipTest('later skip')\n"
+        )
+        delayed = _timing_fixture(base / "delayed", delayed_source, test_name="test_delayed")
+        delay_proc = _run_process(root, delayed, ["test", "FR-01"])
+        delay_payload = _timing_payload(delayed)
+        delay_output = delay_proc.stdout + delay_proc.stderr
+        delay_tests = delay_payload.get("tests", []) if isinstance(delay_payload, dict) else []
+        delay_first = delay_tests[0] if isinstance(delay_tests, list) and delay_tests and isinstance(delay_tests[0], dict) else {}
+        failure_facts = {
+            "exit_code": delay_proc.returncode,
+            "status_fail": bool(re.search(r"\.\.\. FAIL \[\d+\.\d{2}s\]", delay_output)),
+            "standard_result": (
+                "FAIL:" in delay_output
+                and "AssertionError" in delay_output
+                and "FAILED" in delay_output
+            ),
+            "footer": "Slowest 1 test:" in delay_output,
+            "outcome": delay_first.get("outcome"),
+            "later_skip_ignored": "skipped 'later skip' [" not in delay_output,
+            "wall_nonnegative": (
+                isinstance(delay_first.get("wall_seconds"), (int, float))
+                and delay_first.get("wall_seconds") >= 0
+            ),
+        }
+
+        api_script = base / "timing_api_fixture.py"
+        api_script.write_text(_TIMING_API_SCRIPT, encoding="utf-8")
+        api_proc = _run_timing_api(root, api_script, base)
+        try:
+            api_facts = json.loads(api_proc.stdout)
+            if not isinstance(api_facts, dict):
+                api_facts = {"error": "timing API fixture returned non-object JSON"}
+        except Exception:
+            api_facts = {
+                "error": (api_proc.stderr.strip() or api_proc.stdout.strip() or "timing API fixture failed")[:200]
+            }
+        expected_passing = {
+            "exit_code": 0,
+            "status_suffix": True,
+            "status_lines": 1,
+            "footer": True,
+            "timing_file": True,
+            "version": 1,
+            "scope": "focused",
+            "runner": "python-unittest",
+            "tests": 1,
+            "modules": 1,
+            "test_id": "test_case.Cases.test_base",
+            "outcome": "passed",
+            "wall_nonnegative": True,
+            "unavailable": False,
+            "receipt_preserved": True,
+        }
+        expected_failure = {
+            "exit_code": 1,
+            "status_fail": True,
+            "standard_result": True,
+            "footer": True,
+            "outcome": "failed",
+            "later_skip_ignored": True,
+            "wall_nonnegative": True,
+        }
+        expected_api = {
+            "duplicate_verbose": {
+                "matches_standard": True,
+                "status_lines": 2,
+                "unique_descriptions": 1,
+                "outcomes": ["passed", "passed"],
+            },
+            "setup_error": {
+                "matches_standard": True,
+                "timings": 0,
+                "error_visible": True,
+            },
+            "subtests_verbose": {
+                "matches_standard": True,
+                "failing_subtest_visible": True,
+                "skipped_subtest_visible": True,
+                "later_skip_untimed": True,
+                "outcomes": {
+                    "test_delayed": "failed",
+                    "test_fail_then_skip_pass": "failed",
+                    "test_error_then_fail_skip": "error",
+                },
+            },
+            "subtests_dots": {
+                "matches_standard": True,
+                "outcomes": {
+                    "test_delayed": "failed",
+                    "test_fail_then_skip_pass": "failed",
+                    "test_error_then_fail_skip": "error",
+                },
+            },
+            "delayed": {
+                "verbosity_1": {
+                    "full_parent_wall": True,
+                    "outcome": "failed",
+                    "status_ok": True,
+                    "later_skip_untimed": True,
+                },
+                "verbosity_2": {
+                    "full_parent_wall": True,
+                    "outcome": "failed",
+                    "status_ok": True,
+                    "later_skip_untimed": True,
+                },
+            },
+        }
+        good_ok = (
+            passing_facts == expected_passing
+            and failure_facts == expected_failure
+            and api_facts == expected_api
+        )
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": (
+                isinstance(pass_payload, dict)
+                and isinstance(delay_payload, dict)
+                and "error" not in api_facts
+            ),
+            "result": {"passing": passing_facts, "failure": failure_facts, "api": api_facts},
+            "reason": "" if good_ok else "focused timing observation mismatch",
+        }
+
+        def run_custom(exit_code: int) -> tuple[dict, bool, bool]:
+            custom_config = (
+                '\n[test]\ntarget = "python"\n'
+                f'command = ["{{python}}", "-c", "import sys; print(\'custom\'); sys.exit({exit_code})"]\n'
+            )
+            project = _timing_fixture(
+                base / f"custom_{exit_code}", passing_source,
+                test_name="test_base", extra_config=custom_config,
+            )
+            _write_json(project / ".build/test-timings.json", {
+                "version": 1, "scope": "focused", "runner": "python-unittest",
+                "tests": [{"id": "stale.Cases.test_stale"}], "modules": [], "unavailable_reason": None,
+            })
+            proc = _run_process(root, project, ["test", "FR-01"])
+            payload = _timing_payload(project)
+            output = proc.stdout + proc.stderr
+            tests = payload.get("tests", []) if isinstance(payload, dict) else []
+            modules = payload.get("modules", []) if isinstance(payload, dict) else []
+            unavailable = (
+                bool(payload.get("unavailable_reason")) if isinstance(payload, dict) else False
+            )
+            ok = (
+                isinstance(payload, dict)
+                and payload.get("runner") == "command"
+                and payload.get("scope") == "focused"
+                and tests == []
+                and modules == []
+                and unavailable
+            )
+            facts = {
+                "exit_code": proc.returncode,
+                "runner": payload.get("runner") if isinstance(payload, dict) else None,
+                "scope": payload.get("scope") if isinstance(payload, dict) else None,
+                "tests": len(tests) if isinstance(tests, list) else 0,
+                "modules": len(modules) if isinstance(modules, list) else 0,
+                "timing_file": isinstance(payload, dict),
+                "unavailable": unavailable,
+                "stale_replaced": ok,
+                "footer": "Slowest" in output,
+                "output_preserved": "custom" in output,
+            }
+            return facts, ok, isinstance(payload, dict)
+
+        zero_facts, zero_ok, zero_json = run_custom(0)
+        nonzero_facts, nonzero_ok, nonzero_json = run_custom(7)
+        custom_ok = (
+            zero_ok and nonzero_ok
+            and zero_facts["exit_code"] == 0
+            and nonzero_facts["exit_code"] == 7
+        )
+        faulty = {
+            "exit_code": nonzero_facts["exit_code"],
+            "json_valid": zero_json and nonzero_json,
+            "result": {"zero_exit": zero_facts, "nonzero_exit": nonzero_facts},
+            "reason": (
+                "custom test command has no per-test timing granularity"
+                if custom_ok
+                else "custom test command did not write an unavailable timing record"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
 def _candidate_sm(root: Path):
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
@@ -550,6 +1373,8 @@ SCENARIOS = {
     "CLM-74-ADDITIONS": _scenario_additions,
     "CLM-75-SNAPSHOT": _scenario_snapshot,
     "CLM-75-GROWTH": _scenario_growth,
+    "CLM-76-TIMINGS": _scenario_timings,
+    "CLM-77-IDENTITY": _scenario_identity,
 }
 
 EXPECTED_CASE_DIGESTS = {
@@ -557,6 +1382,8 @@ EXPECTED_CASE_DIGESTS = {
     "AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
     "AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
     "AC-75": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
+    "AC-76": "e95eacc8c560a24cc4163d09c25519e17a2d9be33ffefb2192f22e59593d856b",
+    "AC-77": "700819db8fa2e5c564726b48755c9eab58c41f35fb4ae808077950db81aba80e",
 }
 
 # Independently frozen from evaluator-owned fixtures and reviewed acceptance revisions.
@@ -568,6 +1395,180 @@ EXPECTED_FAULTY_REASONS = {'CLM-73-ADMISSION': 'no behavioural claim covers FR-0
 EXPECTED_OBSERVATIONS['CLM-58-BOUNDARY'] = {'faulty': {'exit_code': 1, 'json_valid': True, 'reason': 'boundary mutant survived without the age-18 example', 'result': {'outcome': 'survived', 'passed': False, 'source_preserved': True, 'witness': None}}, 'good': {'exit_code': 0, 'json_valid': True, 'reason': '', 'result': {'outcome': 'killed', 'passed': True, 'source_preserved': True, 'witness': [18]}}}
 EXPECTED_CLAIM_RESULTS['CLM-58-BOUNDARY'] = EXPECTED_OBSERVATIONS['CLM-58-BOUNDARY']["good"]["result"]
 EXPECTED_FAULTY_REASONS['CLM-58-BOUNDARY'] = 'boundary mutant survived without the age-18 example'
+
+EXPECTED_OBSERVATIONS['CLM-76-TIMINGS'] = {
+    'good': {
+        'exit_code': 0,
+        'json_valid': True,
+        'reason': '',
+        'result': {
+            'passing': {
+                'exit_code': 0,
+                'status_suffix': True,
+                'status_lines': 1,
+                'footer': True,
+                'timing_file': True,
+                'version': 1,
+                'scope': 'focused',
+                'runner': 'python-unittest',
+                'tests': 1,
+                'modules': 1,
+                'test_id': 'test_case.Cases.test_base',
+                'outcome': 'passed',
+                'wall_nonnegative': True,
+                'unavailable': False,
+                'receipt_preserved': True,
+            },
+            'failure': {
+                'exit_code': 1,
+                'status_fail': True,
+                'standard_result': True,
+                'footer': True,
+                'outcome': 'failed',
+                'later_skip_ignored': True,
+                'wall_nonnegative': True,
+            },
+            'api': {
+                'duplicate_verbose': {
+                    'matches_standard': True,
+                    'status_lines': 2,
+                    'unique_descriptions': 1,
+                    'outcomes': ['passed', 'passed'],
+                },
+                'setup_error': {
+                    'matches_standard': True,
+                    'timings': 0,
+                    'error_visible': True,
+                },
+                'subtests_verbose': {
+                    'matches_standard': True,
+                    'failing_subtest_visible': True,
+                    'skipped_subtest_visible': True,
+                    'later_skip_untimed': True,
+                    'outcomes': {
+                        'test_delayed': 'failed',
+                        'test_fail_then_skip_pass': 'failed',
+                        'test_error_then_fail_skip': 'error',
+                    },
+                },
+                'subtests_dots': {
+                    'matches_standard': True,
+                    'outcomes': {
+                        'test_delayed': 'failed',
+                        'test_fail_then_skip_pass': 'failed',
+                        'test_error_then_fail_skip': 'error',
+                    },
+                },
+                'delayed': {
+                    'verbosity_1': {
+                        'full_parent_wall': True,
+                        'outcome': 'failed',
+                        'status_ok': True,
+                        'later_skip_untimed': True,
+                    },
+                    'verbosity_2': {
+                        'full_parent_wall': True,
+                        'outcome': 'failed',
+                        'status_ok': True,
+                        'later_skip_untimed': True,
+                    },
+                },
+            },
+        },
+    },
+    'faulty': {
+        'exit_code': 7,
+        'json_valid': True,
+        'reason': 'custom test command has no per-test timing granularity',
+        'result': {
+            'zero_exit': {
+                'exit_code': 0,
+                'runner': 'command',
+                'scope': 'focused',
+                'tests': 0,
+                'modules': 0,
+                'timing_file': True,
+                'unavailable': True,
+                'stale_replaced': True,
+                'footer': False,
+                'output_preserved': True,
+            },
+            'nonzero_exit': {
+                'exit_code': 7,
+                'runner': 'command',
+                'scope': 'focused',
+                'tests': 0,
+                'modules': 0,
+                'timing_file': True,
+                'unavailable': True,
+                'stale_replaced': True,
+                'footer': False,
+                'output_preserved': True,
+            },
+        },
+    },
+}
+EXPECTED_CLAIM_RESULTS['CLM-76-TIMINGS'] = EXPECTED_OBSERVATIONS['CLM-76-TIMINGS']['good']['result']
+EXPECTED_FAULTY_REASONS['CLM-76-TIMINGS'] = 'custom test command has no per-test timing granularity'
+
+EXPECTED_OBSERVATIONS['CLM-77-IDENTITY'] = {
+    'good': {
+        'exit_code': 0,
+        'json_valid': True,
+        'reason': '',
+        'result': {
+            'collisions': {
+                'distinct': {
+                    'exit_code': 0, 'complete': True, 'known': ['FR-01'],
+                    'unknown': [], 'inherited': [], 'clean': False,
+                },
+                'identical': {
+                    'exit_code': 0, 'complete': True, 'known': ['FR-01'],
+                    'unknown': [], 'inherited': [], 'clean': False,
+                },
+                'ancestor': {
+                    'exit_code': 0, 'complete': True, 'known': [],
+                    'unknown': [], 'inherited': ['inherited_edit'], 'clean': True,
+                },
+                'inherited_move': {
+                    'exit_code': 0, 'complete': True, 'known': [],
+                    'unknown': [], 'inherited': ['inherited_move'], 'clean': True,
+                },
+                'uncertain_reuse': {
+                    'exit_code': 0, 'complete': True, 'known': [],
+                    'unknown': ['FR-00'], 'inherited': [], 'clean': False,
+                },
+            },
+            'reservation': {
+                'previews_overlap': True,
+                'initial_available': ['FR-02'],
+                'initial_consumed': [],
+                'cas_winner': True,
+                'cas_loser_rejected': True,
+                'stale_expected_rejected': True,
+                'retry_available': ['FR-03'],
+                'consumed_before_declaration': [],
+                'check_ok': True,
+                'consumed_after_declaration': ['FR-03'],
+                'remaining_after_declaration': [],
+                'wrong_owner_rejected': True,
+                'read_only_clean': True,
+            },
+        },
+    },
+    'faulty': {
+        'exit_code': 1,
+        'json_valid': True,
+        'reason': 'FR-02 is reserved for issue [50], not requested issue 51',
+        'result': {
+            'ok': False,
+            'status': 'invalid',
+            'wrong_owner_rejected': True,
+        },
+    },
+}
+EXPECTED_CLAIM_RESULTS['CLM-77-IDENTITY'] = EXPECTED_OBSERVATIONS['CLM-77-IDENTITY']['good']['result']
+EXPECTED_FAULTY_REASONS['CLM-77-IDENTITY'] = 'FR-02 is reserved for issue [50], not requested issue 51'
 
 
 def _internal_scenario(claim_id: str, project: Path) -> dict:

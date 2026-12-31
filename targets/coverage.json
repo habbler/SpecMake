@@ -83,6 +83,7 @@
     "implementations/python/readiness.py",
     "tests/python/test_readiness.py",
     "implementations/python/mutation.py",
-    "tests/python/test_mutation.py"
+    "tests/python/test_mutation.py",
+    "tests/python/test_trusted_producer.py"
   ]
 }

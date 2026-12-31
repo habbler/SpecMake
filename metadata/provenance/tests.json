@@ -1,5 +1,5 @@
 {
-  "inputs": "58018a54d59acb5b8d418147d5ceefcc1d25ec45594356cd06579bf627c50abc",
+  "inputs": "af786c52384e0021da86d355b8ea46c48c49135faacfa843f17c9c287779b850",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -329,6 +329,16 @@
     "test_semantic.Graph.test_static",
     "test_semantic.Graph.test_trial",
     "test_semantic.Graph.test_warm_cold",
+    "test_trusted_producer.TrustedProducerTests.test_existing_frozen_expectations_preserved",
+    "test_trusted_producer.TrustedProducerTests.test_future_scenario_expectations_and_case_digests_frozen",
+    "test_trusted_producer.TrustedProducerTests.test_identity_scenario_good_and_faulty_fixtures",
+    "test_trusted_producer.TrustedProducerTests.test_identity_scenario_negative_controls_fail_closed",
+    "test_trusted_producer.TrustedProducerTests.test_new_observations_reject_wrong_result_or_reason",
+    "test_trusted_producer.TrustedProducerTests.test_producer_observation_scope_follows_configured_claims",
+    "test_trusted_producer.TrustedProducerTests.test_producer_registry_and_candidate_expectation_enforcement",
+    "test_trusted_producer.TrustedProducerTests.test_protected_producer_change_ready_with_review_required",
+    "test_trusted_producer.TrustedProducerTests.test_timing_scenario_failure_and_unavailable_controls",
+    "test_trusted_producer.TrustedProducerTests.test_timing_scenario_good_fixture_durable_observation",
     "test_workflow_effort.Recording.test_checked_in_v1_example_and_classification",
     "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings",
     "test_workflow_effort.Recording.test_event_repeat_retry_recovery_and_planner_warning",

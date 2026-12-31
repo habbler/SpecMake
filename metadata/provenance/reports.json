@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "289cedadfab13a5eebc8bf5b1ba23937228d3b1bf919f720999280a54fdb6206",
+    "sha256": "e0fcd7d49d7cde2f75f0ce837e35e96e517c373ed2d530e95e0346c1755c1cc6",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -91,14 +91,15 @@
         "implementations/python/readiness.py",
         "tests/python/test_readiness.py",
         "implementations/python/mutation.py",
-        "tests/python/test_mutation.py"
+        "tests/python/test_mutation.py",
+        "tests/python/test_trusted_producer.py"
       ],
       "output": "docs/coverage.html",
       "repository": "habbler/SpecMake"
     }
   },
   "explorer": {
-    "sha256": "81a34a7f67f32f6c106fcd7c40af57011bd9a14fe0dc670781e4fc04d0d80c33",
+    "sha256": "36397e88161fd0a818400be17cc2703f6f004170cded26fdfc6f815a4d69e7be",
     "target": {
       "format": "semantic-explorer",
       "manifest": "metadata/public-trace.json",
@@ -111,7 +112,7 @@
       "docs/handbook/adr.html": "bf6c7f539155cb51c70416b85145b2518533483af716c9ff00c76643488150c0",
       "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
       "docs/handbook/br.html": "94b2fdb9f0979c81035cc86fb8827544c7b87144126e5866da54e6bbd8e4a4fe",
-      "docs/handbook/development.html": "cf97beb4baaea7c0aeafad6f5deeca4b1fd3bea5671604418e3db3155a1beadf",
+      "docs/handbook/development.html": "39cb89d72ae0735ff144e776fee7c6343e13d82b69f3241005b44dba5c395e4b",
       "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
       "docs/handbook/fm.html": "1ee5f9773dc5fb808c2b7c43aeda6011f78b36e950be64c807acff23b5ee5cef",
       "docs/handbook/fr.html": "d7b998c78d190d70383900cf4077a5dcaa5e7c02f5bf941b8eac976dac68df9e",
@@ -142,7 +143,7 @@
     }
   },
   "status": {
-    "sha256": "2924ab9f1fcc328e0f2aa985190e1f628d5af56c4905b9660cac453b3fe30389",
+    "sha256": "3e61de252a50472cad6fb60fe1aacbb0de0328d9fae15fa710f45495b7310b53",
     "target": {
       "format": "development",
       "output": "status.md"
