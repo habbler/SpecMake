@@ -1,6 +1,7 @@
 """AC-66 through AC-69. Independent fixtures, replay perturbations and read-only guidance."""
 from __future__ import annotations
 
+import ast
 import contextlib
 import copy
 import hashlib
@@ -15,7 +16,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from implementations.python import development, evidence_guidance, outputs, specmake
+from implementations.python import development, evidence_guidance, outputs, python_facts, specmake
 
 ROOT = Path(__file__).resolve().parents[2]
 CLI = ROOT / "implementations/python/specmake.py"
@@ -167,6 +168,46 @@ def _run_cli(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
 def _accept_review(root: Path, req: str, token: object, reason: str) -> None:
     with contextlib.redirect_stdout(io.StringIO()):
         development.review(root, specmake.index, req, token, reason)  # type: ignore[arg-type]
+
+
+def _independent_ast_digest(source: str, class_name: str | None, name: str) -> str:
+    tree = ast.parse(source)
+    if class_name is None:
+        node = next(
+            n for n in tree.body
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name
+        )
+    else:
+        cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == class_name)
+        node = next(
+            n for n in cls.body
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name
+        )
+    payload = json.dumps(
+        python_facts.canonical_ast(node), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _independent_constant_digest(source: str, name: str) -> str:
+    tree = ast.parse(source)
+    node = next(
+        n for n in tree.body
+        if isinstance(n, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == name for target in n.targets)
+    )
+    payload = json.dumps(
+        python_facts.canonical_ast(node), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _independent_clause_digest(raw: bytes, clause_id: str) -> str:
+    text = raw.decode("utf-8")
+    start = text.index(f"## {clause_id}")
+    next_heading = text.find("\n## ", start + 3)
+    section = text[start:] if next_heading < 0 else text[start:next_heading + 1]
+    return hashlib.sha256(section.encode("utf-8")).hexdigest()
 
 
 class EvidenceGuidanceTests(unittest.TestCase):
@@ -2411,6 +2452,401 @@ class EvidenceGuidanceTests(unittest.TestCase):
                 self.assertEqual(renew["renewals"][req]["review_state"], "retained")
                 self.assertTrue(renew["renewals"][req]["shared_preservation"]["support"])
                 self.assertIn("shared:shared_note.py", renew["renewals"][req]["changed_inputs"]["changed"])
+
+    def test_binding_digest_memo_exact_values_parse_counts_and_errors(self) -> None:
+        """TEST-391 / AC-73: Memoized bindings match independent canonical digests and parse once per bytes."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = (
+                "LIMIT = 7\n\n"
+                "class A:\n"
+                "    def run(self, x: int = 1) -> int:\n"
+                "        return x + LIMIT\n\n"
+                "class B:\n"
+                "    def run(self) -> int:\n"
+                "        return 2\n"
+            )
+            (root / "pkg").mkdir()
+            py_file = root / "pkg/mod.py"
+            py_file.write_text(source, encoding="utf-8")
+            md = root / "specs/note.md"
+            md.parent.mkdir()
+            md.write_text(
+                "# Note\n\n## AC-01 First\nKeep me.\n\n## AC-02 Second\nOther.\n",
+                encoding="utf-8",
+            )
+            bindings = [
+                {"role": "subject", "path": "pkg/mod.py", "kind": "file", "id": ""},
+                {"role": "subject", "path": "pkg/mod.py", "kind": "function", "id": "A.run"},
+                {"role": "input", "path": "pkg/mod.py", "kind": "function", "id": "A.run"},
+                {"role": "input", "path": "pkg/mod.py", "kind": "constant", "id": "LIMIT"},
+                {"role": "subject", "path": "pkg/mod.py", "kind": "function", "id": "B.run"},
+                {"role": "input", "path": "pkg/mod.py", "kind": "function", "id": "run"},
+                {"role": "input", "path": "specs/note.md", "kind": "clause", "id": "AC-01"},
+                {"role": "input", "path": "pkg/mod.py", "kind": "unknown", "id": "x"},
+                {"role": "input", "path": "pkg/mod.py", "kind": "function", "id": "missing"},
+            ]
+            expected = [
+                hashlib.sha256(py_file.read_bytes()).hexdigest(),
+                _independent_ast_digest(source, "A", "run"),
+                _independent_ast_digest(source, "A", "run"),
+                _independent_constant_digest(source, "LIMIT"),
+                _independent_ast_digest(source, "B", "run"),
+                None,
+                _independent_clause_digest(md.read_bytes(), "AC-01"),
+                None,
+                None,
+            ]
+            for binding, want in zip(bindings, expected):
+                self.assertEqual(evidence_guidance.binding_digest(root, binding), want, binding)
+
+            original_parse = ast.parse
+            standalone_sources: list[str] = []
+
+            def count_standalone(*args: object, **kwargs: object) -> ast.AST:
+                standalone_sources.append(str(args[0]))
+                return original_parse(*args, **kwargs)  # type: ignore[arg-type]
+
+            with patch.object(evidence_guidance.ast, "parse", side_effect=count_standalone):
+                for index in (1, 3, 1, 4):
+                    evidence_guidance.binding_digest(root, bindings[index])
+            self.assertEqual(len(standalone_sources), 4)
+
+            memo = evidence_guidance._BindingDigestMemo()
+            memo_sources: list[str] = []
+
+            def count_memo(*args: object, **kwargs: object) -> ast.AST:
+                memo_sources.append(str(args[0]))
+                return original_parse(*args, **kwargs)  # type: ignore[arg-type]
+
+            with patch.object(evidence_guidance.ast, "parse", side_effect=count_memo):
+                first = [
+                    evidence_guidance.binding_digest(root, binding, _memo=memo)
+                    for binding in bindings
+                ]
+                second = [
+                    evidence_guidance.binding_digest(root, binding, _memo=memo)
+                    for binding in bindings
+                ]
+            self.assertEqual(first, expected)
+            self.assertEqual(second, expected)
+            self.assertEqual(len(memo_sources), 1)
+            self.assertNotEqual(
+                evidence_guidance.binding_key(bindings[1]),
+                evidence_guidance.binding_key(bindings[2]),
+            )
+            self.assertEqual(first[1], first[2])
+
+            spec = {
+                "case_path": "specs/note.md",
+                "case_id": "AC-01",
+                "subject": "pkg/mod.py",
+                "subject_kind": "function",
+                "subject_selector": "A.run",
+                "inputs": [
+                    {"path": "pkg/mod.py", "kind": "function", "id": "A.run"},
+                    {"path": "pkg/mod.py", "kind": "constant", "id": "LIMIT"},
+                    {"path": "pkg/mod.py", "kind": "function", "id": "run"},
+                    {"path": "pkg/mod.py", "kind": "function", "id": "missing"},
+                ],
+            }
+            batch_sources: list[str] = []
+
+            def count_batch(*args: object, **kwargs: object) -> ast.AST:
+                batch_sources.append(str(args[0]))
+                return original_parse(*args, **kwargs)  # type: ignore[arg-type]
+
+            with patch.object(evidence_guidance.ast, "parse", side_effect=count_batch):
+                batch = evidence_guidance.observation_binding_digests(root, spec)
+            self.assertEqual(len(batch_sources), 1)
+            self.assertEqual(
+                batch,
+                {
+                    "case:specs/note.md:clause:AC-01": expected[6],
+                    "subject:pkg/mod.py:function:A.run": expected[1],
+                    "input:pkg/mod.py:function:A.run": expected[2],
+                    "input:pkg/mod.py:constant:LIMIT": expected[3],
+                },
+            )
+
+            bad = root / "pkg/bad.py"
+            bad.write_text("def broken(:\n", encoding="utf-8")
+            nonutf = root / "pkg/nonutf.py"
+            nonutf.write_bytes(b"\xff\xfe")
+            self.assertIsNone(
+                evidence_guidance.binding_digest(
+                    root, {"path": "pkg/bad.py", "kind": "function", "id": "broken"}, _memo=memo
+                )
+            )
+            self.assertIsNone(
+                evidence_guidance.binding_digest(
+                    root, {"path": "pkg/nonutf.py", "kind": "constant", "id": "X"}, _memo=memo
+                )
+            )
+            self.assertIsNone(
+                evidence_guidance.binding_digest(
+                    root, {"path": "pkg/missing.py", "kind": "file", "id": ""}, _memo=memo
+                )
+            )
+
+    def test_binding_digest_memo_rechecks_current_bytes_and_rejects_unsafe_paths(self) -> None:
+        """TEST-392 / AC-73: Memoized reads stay fresh across edits, deletion, roots and symlinks."""
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root1 = base / "one"
+            root2 = base / "two"
+            outside = base / "outside.py"
+            (root1 / "pkg").mkdir(parents=True)
+            (root2 / "pkg").mkdir(parents=True)
+            original = "LIMIT = 1\n\ndef f(x=1):\n    return x + LIMIT\n"
+            changed_same = "LIMIT = 1\n\ndef f(x=1):\n    return x - LIMIT\n"
+            self.assertEqual(len(original), len(changed_same))
+            p1 = root1 / "pkg/mod.py"
+            p2 = root2 / "pkg/mod.py"
+            p1.write_text(original, encoding="utf-8")
+            p2.write_text(changed_same, encoding="utf-8")
+            outside.write_text(original, encoding="utf-8")
+            binding = {"role": "subject", "path": "pkg/mod.py", "kind": "function", "id": "f"}
+            memo = evidence_guidance._BindingDigestMemo()
+            first = evidence_guidance.binding_digest(root1, binding, _memo=memo)
+            self.assertIsNotNone(first)
+            other_root = evidence_guidance.binding_digest(root2, binding, _memo=memo)
+            self.assertIsNotNone(other_root)
+            self.assertNotEqual(first, other_root)
+            self.assertEqual(evidence_guidance.binding_digest(root1, binding, _memo=memo), first)
+
+            stat = p1.stat()
+            p1.write_text(changed_same, encoding="utf-8")
+            os.utime(p1, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            self.assertEqual(p1.stat().st_size, stat.st_size)
+            self.assertEqual(p1.stat().st_mtime_ns, stat.st_mtime_ns)
+            changed = evidence_guidance.binding_digest(root1, binding, _memo=memo)
+            self.assertIsNotNone(changed)
+            self.assertNotEqual(changed, first)
+            p1.write_text(original, encoding="utf-8")
+            os.utime(p1, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            self.assertEqual(evidence_guidance.binding_digest(root1, binding, _memo=memo), first)
+
+            p1.unlink()
+            self.assertIsNone(evidence_guidance.binding_digest(root1, binding, _memo=memo))
+            p1.write_text(original, encoding="utf-8")
+            self.assertEqual(evidence_guidance.binding_digest(root1, binding, _memo=memo), first)
+            p1.write_text(changed_same, encoding="utf-8")
+            self.assertEqual(evidence_guidance.binding_digest(root1, binding, _memo=memo), changed)
+
+            p1.write_text(
+                "LIMIT = 1\n\n@staticmethod\ndef f(x=1):\n    return x + LIMIT\n",
+                encoding="utf-8",
+            )
+            decorated = evidence_guidance.binding_digest(root1, binding, _memo=memo)
+            self.assertIsNotNone(decorated)
+            self.assertNotEqual(decorated, first)
+            p1.write_text(
+                "LIMIT = 1\n\ndef f(x=2):\n    return x + LIMIT\n",
+                encoding="utf-8",
+            )
+            default_changed = evidence_guidance.binding_digest(root1, binding, _memo=memo)
+            self.assertNotEqual(default_changed, first)
+            self.assertNotEqual(default_changed, decorated)
+            p1.write_text(
+                "# comment\nLIMIT = 1  # note\n\ndef f(x=1):\n    # inside\n    return x + LIMIT\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(evidence_guidance.binding_digest(root1, binding, _memo=memo), first)
+
+            link = root1 / "pkg/link.py"
+            link.symlink_to(outside)
+
+            def snapshot() -> dict[str, bytes]:
+                return {
+                    path.relative_to(base).as_posix(): path.read_bytes()
+                    for path in base.rglob("*")
+                    if path.is_file()
+                }
+
+            before = snapshot()
+            self.assertIsNone(
+                evidence_guidance.binding_digest(
+                    root1,
+                    {"role": "subject", "path": "pkg/link.py", "kind": "function", "id": "f"},
+                    _memo=memo,
+                )
+            )
+            self.assertIsNone(
+                evidence_guidance.binding_digest(
+                    root1,
+                    {"role": "subject", "path": "../outside.py", "kind": "function", "id": "f"},
+                    _memo=memo,
+                )
+            )
+            self.assertIsNone(
+                evidence_guidance.binding_digest(
+                    root1, {"role": "subject", "path": "pkg", "kind": "file", "id": ""}, _memo=memo
+                )
+            )
+            self.assertEqual(evidence_guidance.binding_digest(root1, binding, _memo=memo), first)
+            self.assertEqual(before, snapshot())
+
+    def test_evaluate_claims_memo_determinism_and_stale_inputs(self) -> None:
+        """TEST-393 / AC-66: Claim evaluation uses a fresh exact-byte memo and stays stale-safe."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_consumer_project(Path(tmp), with_git=False)
+            adult_file = root / "src/adult.py"
+            adult_source = (
+                "LIMIT = 18\n\n"
+                "def adult(age: int) -> bool:\n"
+                "    return age >= LIMIT\n\n"
+                "def classify_supplied(label: str) -> str:\n"
+                "    return 'detected' if label == 'killed' else 'open'\n"
+            )
+            adult_file.write_text(adult_source, encoding="utf-8")
+            expected_outcome = {"exit_code": 0, "result": {"blockers": [], "fallback": []}}
+            faulty_control = {
+                "test": "test_classifier.ClassifierTests.test_supplied_killed",
+                "intended_reason": "weakened assertion fails",
+            }
+            observation = {
+                "id": "OBS-90",
+                "kind": "control_comparison",
+                "producer": "runner",
+                "evaluator_path": "tools/evaluator.py",
+                "test_paths": ["tests/python/test_classifier.py"],
+                "config": {"claim": "CLM-90"},
+                "case_path": "specs/clauses.md",
+                "case_id": "AC-90",
+                "subject": "src/adult.py",
+                "subject_kind": "function",
+                "subject_selector": "adult",
+                "inputs": [
+                    {"path": "src/adult.py", "kind": "function", "id": "adult"},
+                    {"path": "src/adult.py", "kind": "constant", "id": "LIMIT"},
+                    {"path": "src/adult.py", "kind": "function", "id": "classify_supplied"},
+                ],
+            }
+            claim = {
+                "id": "CLM-90",
+                "title": "Boundary behaviour",
+                "requirement": "FR-90",
+                "case": "AC-90",
+                "target": "python",
+                "expected_outcome": expected_outcome,
+                "faulty_control": faulty_control,
+                "observations": [observation],
+            }
+            _write_json(
+                root / "metadata/claims.json",
+                {
+                    "version": 1,
+                    "producers": {"runner": {"kind": "runner", "evaluator": "tools/evaluator.py"}},
+                    "claims": [claim],
+                },
+            )
+            bindings = evidence_guidance.observation_binding_digests(root, observation)
+            record = {
+                "observation_id": "OBS-90",
+                "claim_id": "CLM-90",
+                "kind": "control_comparison",
+                "run_id": "run-OBS-90",
+                "producer": "runner",
+                "target": "python",
+                "evaluator_sha256": outputs.sha((root / "tools/evaluator.py").read_bytes()),
+                "test_digests": {
+                    "tests/python/test_classifier.py": outputs.sha(
+                        (root / "tests/python/test_classifier.py").read_bytes()
+                    )
+                },
+                "case_sha256": next(v for k, v in bindings.items() if k.startswith("case:")),
+                "source_sha256": next(v for k, v in bindings.items() if k.startswith("subject:")),
+                "input_digests": bindings,
+                "config_sha256": outputs.sha(evidence_guidance.canonical(observation["config"]).encode()),
+                "expectation_sha256": outputs.sha(
+                    evidence_guidance.canonical(expected_outcome).encode()
+                ),
+                "control_sha256": outputs.sha(
+                    evidence_guidance.canonical(faulty_control).encode()
+                ),
+                "check": "test_classifier.ClassifierTests.test_supplied_killed",
+                "exit_code": 0,
+                "good": {
+                    "passed": True,
+                    "exit_code": 0,
+                    "stdout": "same",
+                    "stderr": "same",
+                    "result": {"blockers": [], "fallback": []},
+                },
+                "faulty": {
+                    "passed": False,
+                    "exit_code": 1,
+                    "reason": "weakened assertion fails",
+                    "stdout": "same",
+                    "stderr": "same",
+                    "result": {"blockers": ["unexpected"], "fallback": []},
+                },
+            }
+            _write_json(
+                root / "metadata/provenance/claims.json",
+                {"version": 1, "observations": [record]},
+            )
+            ledger_path = root / ".build/trusted-claims.json"
+            _write_json(
+                ledger_path,
+                {"runner:run-OBS-90": evidence_guidance.observation_core_digest(record)},
+            )
+            rows = specmake.index(root)
+
+            original_parse = ast.parse
+            parse_sources: list[str] = []
+
+            def count_parse(*args: object, **kwargs: object) -> ast.AST:
+                parse_sources.append(str(args[0]))
+                return original_parse(*args, **kwargs)  # type: ignore[arg-type]
+
+            with patch.object(evidence_guidance.ast, "parse", side_effect=count_parse):
+                first = evidence_guidance.evaluate_claims(
+                    root, rows, ledger_path=ledger_path, passed_tests=set()
+                )
+                second = evidence_guidance.evaluate_claims(
+                    root, rows, ledger_path=ledger_path, passed_tests=set()
+                )
+            self.assertEqual(first, second)
+            self.assertEqual(first["claims"][0]["status"], "supported")
+            self.assertEqual(set(parse_sources), {adult_source})
+            self.assertEqual(len(parse_sources), 2)
+
+            original_binding = evidence_guidance.binding_digest
+
+            def uncached(root_arg: object, binding: object, *, _memo: object = None) -> str | None:
+                return original_binding(root_arg, binding)  # type: ignore[arg-type]
+
+            with patch.object(evidence_guidance, "binding_digest", side_effect=uncached):
+                reference = evidence_guidance.evaluate_claims(
+                    root, rows, ledger_path=ledger_path, passed_tests=set()
+                )
+            self.assertEqual(first, reference)
+
+            adult_file.write_text(
+                adult_source.replace(
+                    "return 'detected' if label == 'killed' else 'open'", "return 'open'"
+                ),
+                encoding="utf-8",
+            )
+            perturbed = evidence_guidance.evaluate_claims(
+                root, rows, ledger_path=ledger_path, passed_tests=set()
+            )
+            with patch.object(evidence_guidance, "binding_digest", side_effect=uncached):
+                perturbed_reference = evidence_guidance.evaluate_claims(
+                    root, rows, ledger_path=ledger_path, passed_tests=set()
+                )
+            self.assertEqual(perturbed, perturbed_reference)
+            self.assertEqual(perturbed["claims"][0]["status"], "stale")
+            self.assertIn("input binding", perturbed["claims"][0]["reason"])
+            self.assertIn("classify_supplied", perturbed["claims"][0]["reason"])
+
+            adult_file.write_text(adult_source, encoding="utf-8")
+            restored = evidence_guidance.evaluate_claims(
+                root, rows, ledger_path=ledger_path, passed_tests=set()
+            )
+            self.assertEqual(restored, first)
 
 
 if __name__ == "__main__":

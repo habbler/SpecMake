@@ -1359,7 +1359,7 @@
       "FR-66",
       "FR-68"
     ],
-    "digest": "b918a3a3c878d2c526962d99122d3d542888ac6cf0df11fbe8a9ecd520594c12",
+    "digest": "00b8c865064f6d537a07c5798039385dc1cabe5dfafce49e1acaec3cbc459cd5",
     "id": "ADR-52",
     "path": "architecture/decisions/evidence-guidance.md",
     "title": "Advisory normalized rationale grouping and value-level public redaction"
@@ -1400,6 +1400,27 @@
     "id": "ADR-55",
     "path": "architecture/decisions/mutation.md",
     "title": "Keep mutation definitions independent of evaluation with optional campaigns"
+  },
+  {
+    "depends": [
+      "AC-66",
+      "AC-68",
+      "AC-73",
+      "AC-75",
+      "ADR-01",
+      "FM-55",
+      "FM-57",
+      "FM-62",
+      "FM-64",
+      "FR-65",
+      "FR-67",
+      "FR-72",
+      "FR-74"
+    ],
+    "digest": "8d9a94db76a5292c83ae3b23ddeebeee24e6dbc04777e2db3dbc247cf861cd87",
+    "id": "ADR-58",
+    "path": "architecture/decisions/evidence-guidance.md",
+    "title": "Bounded per-evaluation binding digest memo"
   },
   {
     "depends": [
