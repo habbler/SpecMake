@@ -40,7 +40,7 @@
       },
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
-        "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "380b560f2dfd4934406b8ab19e620f8c22366cc6470b1308190daad7c0a59e94",
+        "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "c5d6eda3344dd72a60921ec376e3cbf0afcb0ee20c61cf978f15dd29d12fef3a",
         "input:implementations/python/readiness.py:function:readiness.decide": "45bfbf14b36431ba614834f29310cc8ed747a56532a11eb5610cccde06a3b741",
         "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
         "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "4e9c89f499fa6e5c4913ec83a50b5ddb28c270bc85a7e25b7db2bce37d142566"
@@ -90,13 +90,13 @@
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "af0bc6213018d6d9ba83be01bf5dd365f56302ce252517c131e1166224d66d0b",
         "input:implementations/python/specmake.py:function:specmake.main": "c57c0b56e32ee207f6653ec77af5667c8f1d33ff1c72d541444b017937f1e74c",
-        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "380b560f2dfd4934406b8ab19e620f8c22366cc6470b1308190daad7c0a59e94"
+        "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "c5d6eda3344dd72a60921ec376e3cbf0afcb0ee20c61cf978f15dd29d12fef3a"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-73-CONTROLS",
       "producer": "readiness-runner",
       "run_id": "run-OBS-73-CONTROLS",
-      "source_sha256": "380b560f2dfd4934406b8ab19e620f8c22366cc6470b1308190daad7c0a59e94",
+      "source_sha256": "c5d6eda3344dd72a60921ec376e3cbf0afcb0ee20c61cf978f15dd29d12fef3a",
       "target": "python",
       "test_digests": {
         "tests/python/test_readiness.py": "9cc12247268d4fd1cec72f65772e559716e4e9b44f7db430c0ca37b1ea625895"

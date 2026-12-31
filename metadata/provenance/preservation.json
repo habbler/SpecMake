@@ -23508,6 +23508,449 @@
       "reason": "Shared runtime-coverage evidence/validator/guidance transitions changed while existing contracts, assertions and mapped checks remain unchanged and independent AC-59 through AC-65 controls pass.",
       "version": 2
     },
+    "8217d7641276a41b3c106056b41131a9bed2dfa579ea10904bfda3f97e419300": {
+      "authority": "Codex independent coordinator, authorized by maintainer",
+      "baseline": "3bc17eb590ace5bafda7c320570861d2cfa39afc",
+      "consumers": {
+        "FR-04": {
+          "cases": [
+            "AC-03"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_unnecessary",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "ab6ea6a56be136d5e3a596bbad934207a57a0ecb284e0c8873aeec3e7b6384a9"
+        },
+        "FR-05": {
+          "cases": [
+            "AC-04"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_conflict",
+            "test_bootstrap.Bootstrap.test_targets",
+            "test_controlled.Controlled.test_conflicts",
+            "test_controlled.Controlled.test_generate",
+            "test_controlled.Controlled.test_owners",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "48e3425c55bc3954facd6ffadd9446c2c0019499228a56a256d686b13cb54637"
+        },
+        "FR-06": {
+          "cases": [
+            "AC-04",
+            "AC-08",
+            "AC-25"
+          ],
+          "checks": [
+            "test_comparison.Comparison.test_allowed",
+            "test_comparison.Comparison.test_inconclusive",
+            "test_comparison.Comparison.test_protected",
+            "test_comparison.Comparison.test_replacement",
+            "test_comparison.Comparison.test_scope",
+            "test_comparison.Comparison.test_shared_error",
+            "test_comparison.Comparison.test_single",
+            "test_obligations.Obligations.test_receipt",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_unknown",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "d4d361e1c190cea14f96d4a5fb103118b37ed7929fccaf7116214bf9bc90b111"
+        },
+        "FR-07": {
+          "cases": [
+            "AC-01",
+            "AC-08"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_recover",
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_revisions",
+            "test_obligations.Obligations.test_group_recovery",
+            "test_obligations.Obligations.test_receipt",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "1963aa6b8e0a1af734b482985c66c480b268c67e5a47b2bfdb4786e8055e10dc"
+        },
+        "FR-10": {
+          "cases": [
+            "AC-08"
+          ],
+          "checks": [
+            "test_obligations.Obligations.test_blockers",
+            "test_obligations.Obligations.test_publish_once",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_projects.Projects.test_tracker_round_trip",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "fb21539617b98216b743322e52b140a2a5f8d74a66f99eb6f0f954962d12e8c9"
+        },
+        "FR-12": {
+          "cases": [
+            "AC-10"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_input_race",
+            "test_adoption.Adoption.test_obligation",
+            "test_adoption.Adoption.test_one_cent",
+            "test_adoption.Adoption.test_review_boundary",
+            "test_adoption.Adoption.test_unknown",
+            "test_adoption.Adoption.test_upstream",
+            "test_adoption.Adoption.test_validate",
+            "test_development.ScopedReview.test_declared_oracle_and_test_prefix_classification",
+            "test_development.ScopedReview.test_owned_templates_and_foreign_sources",
+            "test_development.ScopedReview.test_polyglot_validator_backed_scoped_reviews",
+            "test_development.ScopedReview.test_retained_review_preview",
+            "test_development.ScopedReview.test_review_baseline_and_validator",
+            "test_development.ScopedReview.test_review_checklist",
+            "test_development.ScopedReview.test_review_closure",
+            "test_development.ScopedReview.test_review_shared_inputs",
+            "test_development.ScopedReview.test_scoped_review",
+            "test_development.ScopedReview.test_shared_deduplication_and_compaction",
+            "test_development.ScopedReview.test_shared_implementation_bindings",
+            "test_development.ScopedReview.test_shared_multi_baseline_cohorts",
+            "test_development.ScopedReview.test_shared_preservation",
+            "test_development.ScopedReview.test_shared_preservation_groups",
+            "test_development.ScopedReview.test_shared_review_write_race",
+            "test_development.ScopedReview.test_shared_validator_only_subject",
+            "test_development.ScopedReview.test_validator_runtime_note_preserves_review",
+            "test_histories.Histories.test_evidence",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "81055a51734c22e0bbd5eb038792afb5dd3b95f0e53bac52db5f9ccfce0fb659"
+        },
+        "FR-13": {
+          "cases": [
+            "AC-11"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_edited_and_concurrent",
+            "test_adoption.Adoption.test_mixed",
+            "test_adoption.Adoption.test_protected",
+            "test_adoption.Adoption.test_rollback",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "6a3ae0bff5a523bdb2a2e4c9f35fe9231352464f108356ec6c26ffba190288e4"
+        },
+        "FR-17": {
+          "cases": [
+            "AC-15"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_external",
+            "test_semantic.Graph.test_lineage",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "65ba9e80b41f9bd87015e8b8e95da98c0aa65b8597cef56e1a4300be891abe83"
+        },
+        "FR-19": {
+          "cases": [
+            "AC-17"
+          ],
+          "checks": [
+            "test_histories.Histories.test_propagation",
+            "test_queries.Queries.test_collection",
+            "test_queries.Queries.test_incomplete_absence",
+            "test_queries.Queries.test_retired_member",
+            "test_queries.Queries.test_signature",
+            "test_queries.Queries.test_switch",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_property_reads",
+            "test_semantic.Graph.test_scope_and_version",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "9267fc4b4a4ccdb851a7da7af296a36d8d2f92161fd19eed68428812d3a0406c"
+        },
+        "FR-20": {
+          "cases": [
+            "AC-18"
+          ],
+          "checks": [
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_diamond",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_integrity",
+            "test_incremental.Replay.test_revisions",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_warm_cold",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "368e45051eb8f044763e0d77a3a586ecba74de7be92de9b06948361bd436a06d"
+        },
+        "FR-23": {
+          "cases": [
+            "AC-21"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_one_cent",
+            "test_receipts.Receipts.test_claim_receipt",
+            "test_receipts.Receipts.test_equal_witness",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_runtime_compatible_policy",
+            "test_revalidation.Revalidation.test_runtime_floor_invalid_policy_and_malformed_provenance",
+            "test_revalidation.Revalidation.test_runtime_minor_and_exact_policies",
+            "test_revalidation.Revalidation.test_runtime_non_python_target",
+            "test_revalidation.Revalidation.test_support",
+            "test_revalidation.Revalidation.test_switch",
+            "test_revalidation.Revalidation.test_unknown",
+            "test_semantic.Graph.test_assurance",
+            "test_semantic.Graph.test_property_reads",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "e8ee6c21dea355ad6d9c8d16feab4ec38d6f5983dae5d97f1a3dc744027e1b97"
+        },
+        "FR-24": {
+          "cases": [
+            "AC-22"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_blocker",
+            "test_controlled.Controlled.test_candidate_edit",
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_one_cent",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_protected",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_staged_writes",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_workspace_addition",
+            "test_histories.Histories.test_repair",
+            "test_semantic.Graph.test_trial",
+            "validator:bindings"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "cf26edef8872c89e7f87c98878d7c73f82d00f6bbf0a8d3038ee99bff677ae33"
+        },
+        "FR-26": {
+          "cases": [
+            "AC-26",
+            "AC-27"
+          ],
+          "checks": [
+            "test_selfhost.SelfHosting.test_audit",
+            "test_selfhost.SelfHosting.test_coverage",
+            "test_selfhost.SelfHosting.test_drill",
+            "test_selfhost.SelfHosting.test_polyglot_semantic_inventory_and_symbols",
+            "test_selfhost.SelfHosting.test_verification_links",
+            "validator:bindings",
+            "validator:core"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "8699cfeb9745bf35bc89ca055ccd9fcc75c8d6ac722ff13703e28fe7624be3ba"
+        }
+      },
+      "entries": {
+        "validator:bindings": [
+          "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+          "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+          "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+        ],
+        "validator:bindings:metadata/semantic.json": [
+          "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+          "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+        ]
+      },
+      "evidence": "Issue #65: TEST-391, TEST-392, TEST-393; metadata/provenance/tests.json (344 passed); metadata/provenance/validators.json (bindings passed); pinned base 3bc17eb590ace5bafda7c320570861d2cfa39afc; independent same-input readiness comparison and exact-byte freshness probes",
+      "execution": "81888c695605ab1ab4b39ebf7badf0d3cecb05d74b63dda24e20f814fa50c967",
+      "plan": "3699b76e80c19688d5963001ef9d50a638a5be81e9665fce1a4cdda91cc7ad08",
+      "reason": "The shared binding-validator transition is limited to the exact-byte claim binding memo and additive semantic links (six nodes and five edges, no existing nodes or edges modified or removed). Existing validator definitions, oracle tools, acceptance clauses and prior mapped assertions are unchanged. Independent baseline and candidate comparisons produced identical readiness JSON and exit status; the four-binding fixture reduced AST parses from five to one and rejected same-size/same-mtime stale input, deletion and invalid source. AC-03 test_controlled.Controlled.test_during_checks and AC-26 test_selfhost.SelfHosting.test_audit passed in the current 344-test suite, all mapped consumer checks passed, and independently rerun validator:bindings passed. Preserve only this exact common input change; FR-26 core residual still requires its joint decision.",
+      "version": 2
+    },
     "847f992f49645768e57beb2a4df07c727e782bc4e1aacd8c84560b149d4e178c": {
       "authority": "SpecMake coverage repair review",
       "consumers": {
@@ -28125,6 +28568,85 @@
       "execution": "1507e92986761d22138a5c0e3b0d02396f74de9f62edd43ba901dc809ef4cbf7",
       "plan": "6674811035d269bc92f3381d0ad5d9779af0f2c241b385633b001a38dc984c13",
       "reason": "Shared runtime-coverage delivery updates CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
+      "version": 2
+    },
+    "a3db06cea3d774e1523de69e409cc27071af9abaf8dd888da688a1ad2b319923": {
+      "authority": "Codex independent coordinator, authorized by maintainer",
+      "baseline": "3bc17eb590ace5bafda7c320570861d2cfa39afc",
+      "consumers": {
+        "FR-26": {
+          "cases": [
+            "AC-26",
+            "AC-27"
+          ],
+          "checks": [
+            "test_selfhost.SelfHosting.test_audit",
+            "test_selfhost.SelfHosting.test_coverage",
+            "test_selfhost.SelfHosting.test_drill",
+            "test_selfhost.SelfHosting.test_polyglot_semantic_inventory_and_symbols",
+            "test_selfhost.SelfHosting.test_verification_links",
+            "validator:bindings",
+            "validator:core"
+          ],
+          "entries": {
+            "validator:bindings": [
+              "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+              "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:bindings:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ],
+            "validator:core": [
+              "b508127b57a9f732bfdfc27c431f7a141b35f55e13104a65a7e4a58712b41e13",
+              "8630b03361e81616b5bdb8ac19cdea617249e49f1e7b0d085ca104e41de40104"
+            ],
+            "validator:core:implementations/python/evidence_guidance.py": [
+              "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+            ],
+            "validator:core:metadata/semantic.json": [
+              "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+              "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+            ]
+          },
+          "original": "8699cfeb9745bf35bc89ca055ccd9fcc75c8d6ac722ff13703e28fe7624be3ba"
+        }
+      },
+      "entries": {
+        "validator:bindings": [
+          "6e5c6a17f06e24e188fc6faa246b6925e4ea98de41bcc21c5fea51a8f817f781",
+          "b8e7c7eba0ebbdd8cd2bf46a997e14146e4b12837838806de9d30c00289a6cc6"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+          "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+        ],
+        "validator:bindings:metadata/semantic.json": [
+          "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+          "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+        ],
+        "validator:core": [
+          "b508127b57a9f732bfdfc27c431f7a141b35f55e13104a65a7e4a58712b41e13",
+          "8630b03361e81616b5bdb8ac19cdea617249e49f1e7b0d085ca104e41de40104"
+        ],
+        "validator:core:implementations/python/evidence_guidance.py": [
+          "850aacc64279d0426d0a7c39bcb62d6b71e80f0effd1ca77a31f8a49a4eae3a4",
+          "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448"
+        ],
+        "validator:core:metadata/semantic.json": [
+          "ae99288a80438c3b4a338870e951e52d3af7d7242c5a8a97b19cd6ec7592d6f9",
+          "f1f6538ad86275597d7ae243f0d8fb16e83cd72859ab022b973711d2ed256078"
+        ]
+      },
+      "evidence": "Issue #65: TEST-391, TEST-392, TEST-393; metadata/provenance/tests.json (344 passed); metadata/provenance/validators.json (core and bindings passed); pinned base 3bc17eb590ace5bafda7c320570861d2cfa39afc; independent readiness and freshness comparison",
+      "execution": "81888c695605ab1ab4b39ebf7badf0d3cecb05d74b63dda24e20f814fa50c967",
+      "plan": "9275bfc071f8ba92c7bab0ba25ee46a596f85555e54efdc2767e37d29ebdd368",
+      "reason": "FR-26 AC-26 and AC-27 are preserved under the joint core/binding validator input transition. The core comparison specification, checker, configured validator inputs and existing semantic declarations and edges remain unchanged; only the pure exact-byte scoped digest memo and additive bindings/new independent tests changed. AC-26 test_selfhost.SelfHosting.test_audit and AC-27 test_selfhost.SelfHosting.test_drill passed in the current 344-test suite; independent full validator:core and validator:bindings runs passed. The same pinned readiness report and exit code matched before and after the memo, while the independent changed-input fixture rejected stale evidence. This joint group covers every remaining and previously shared FR-26 difference, retaining the original review.",
       "version": 2
     },
     "a60f2bacfdf9a989432d97c4f0f520004e49c1f149ebbdf4a3d4454bc5272774": {

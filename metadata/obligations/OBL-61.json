@@ -1,0 +1,38 @@
+{
+  "title": "Memoize exact-byte binding digests within one claim evaluation or batch",
+  "kind": "development",
+  "question": "Can repeated binding digest work be cached safely for one evaluation or batch without weakening source freshness, producer authentication or acceptance boundaries?",
+  "links": {
+    "requirement": [
+      "FR-65",
+      "FR-67",
+      "FR-72",
+      "FR-74"
+    ],
+    "contract": [
+      "FM-55",
+      "FM-57",
+      "FM-62",
+      "FM-64"
+    ],
+    "acceptance": [
+      "AC-66",
+      "AC-68",
+      "AC-73",
+      "AC-75"
+    ],
+    "decision": [
+      "ADR-58"
+    ]
+  },
+  "cases": {
+    "exact-byte-memo": "Repeat bindings across roles, selectors and kinds with one explicit memo and compare canonical digests and parse counts with uncached standalone behavior.",
+    "fresh-read-controls": "Change bytes with preserved size and mtime, delete and recreate, restore old bytes, swap roots and reject symlinks without reusing stale bytes or writing files.",
+    "evaluation-invariance": "Compare independent claim evaluations and readiness CLI cold/warm output on unchanged and perturbed inputs, keeping stale observations stale and producer or receipt state untouched."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

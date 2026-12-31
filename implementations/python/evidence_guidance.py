@@ -1213,7 +1213,49 @@ def observation_binding_specs(spec: t.Record, claim_case: str | None = None) -> 
     return bindings
 
 
-def binding_digest(root: t.Path, binding: t.Record) -> str | None:
+class _BindingDigestMemo:
+    """Pure binding computations scoped to one evaluation or batch."""
+
+    def __init__(self) -> None:
+        self._parsed: dict[bytes, ast.AST | None] = {}
+        self._digests: dict[tuple[bytes, str, str], str | None] = {}
+
+    def digest(self, raw: bytes, kind: str, ident: str) -> str | None:
+        key = (raw, kind, ident)
+        if key in self._digests:
+            return self._digests[key]
+        result: str | None
+        if kind == "file":
+            result = outputs.sha(raw)
+        elif kind == "clause":
+            result = _markdown_clause_digest(raw, ident)
+        elif kind in ("function", "constant"):
+            if raw in self._parsed:
+                tree = self._parsed[raw]
+            else:
+                try:
+                    tree = ast.parse(raw.decode("utf-8"))
+                except (SyntaxError, UnicodeDecodeError):
+                    tree = None
+                self._parsed[raw] = tree
+            if tree is None:
+                result = None
+            else:
+                node = _find_python_node(tree, ident, (kind,))
+                result = (
+                    None
+                    if node is None
+                    else outputs.sha(canonical(python_facts.canonical_ast(node)).encode("utf-8"))
+                )
+        else:
+            result = None
+        self._digests[key] = result
+        return result
+
+
+def binding_digest(
+    root: t.Path, binding: t.Record, *, _memo: _BindingDigestMemo | None = None
+) -> str | None:
     try:
         path = project.local(root, str(binding.get("path", "")))
     except ValueError:
@@ -1223,28 +1265,17 @@ def binding_digest(root: t.Path, binding: t.Record) -> str | None:
     raw = path.read_bytes()
     kind = str(binding.get("kind", "file"))
     ident = str(binding.get("id", binding.get("selector", "")))
-    if kind == "file":
-        return outputs.sha(raw)
-    if kind == "clause":
-        return _markdown_clause_digest(raw, ident)
-    if kind in ("function", "constant"):
-        try:
-            tree = ast.parse(raw.decode("utf-8"))
-        except (SyntaxError, UnicodeDecodeError):
-            return None
-        node = _find_python_node(tree, ident, (kind,))
-        if node is None:
-            return None
-        return outputs.sha(canonical(python_facts.canonical_ast(node)).encode("utf-8"))
-    return None
+    memo = _memo if _memo is not None else _BindingDigestMemo()
+    return memo.digest(raw, kind, ident)
 
 
 def observation_binding_digests(
     root: t.Path, spec: t.Record, claim_case: str | None = None
 ) -> t.Strings:
     result: t.Strings = {}
+    memo = _BindingDigestMemo()
     for binding in observation_binding_specs(spec, claim_case):
-        digest = binding_digest(root, binding)
+        digest = binding_digest(root, binding, _memo=memo)
         if digest is not None:
             result[binding_key(binding)] = digest
     return result
@@ -1272,9 +1303,11 @@ def verify_control_observation(
     expected_target: str = "python",
     claim_expected: object = None,
     trusted_root: t.Path | None = None,
+    _memo: _BindingDigestMemo | None = None,
 ) -> t.Record:
     oid = str(spec["id"])
     kind = str(spec["kind"])
+    memo = _memo if _memo is not None else _BindingDigestMemo()
     if not records_for_obs:
         return {
             "id": oid,
@@ -1302,7 +1335,7 @@ def verify_control_observation(
             (b for b in observation_binding_specs(spec, claim_case) if b.get("role") == "case"), None
         )
         if case_binding is not None:
-            case_digest = binding_digest(root, case_binding)
+            case_digest = binding_digest(root, case_binding, _memo=memo)
             if case_digest is None or case_digest != rec.get("case_sha256"):
                 evaluated.append({
                     "status": "stale",
@@ -1323,7 +1356,7 @@ def verify_control_observation(
             (b for b in observation_binding_specs(spec, claim_case) if b.get("role") == "subject"), None
         )
         if subject_binding is not None:
-            subject_digest = binding_digest(root, subject_binding)
+            subject_digest = binding_digest(root, subject_binding, _memo=memo)
             if subject_digest is None or subject_digest != rec.get("source_sha256"):
                 evaluated.append({
                     "status": "stale",
@@ -1342,7 +1375,7 @@ def verify_control_observation(
             binding_failed = False
             for binding in input_bindings:
                 key = binding_key(binding)
-                current = binding_digest(root, binding)
+                current = binding_digest(root, binding, _memo=memo)
                 if current is None or recorded_inputs.get(key) != current:
                     evaluated.append({
                         "status": "stale",
@@ -1760,6 +1793,7 @@ def evaluate_claims(
 
     observations, ledger, ledger_available = load_observations(root, ledger_path=ledger_path)
     producers = config["producers"]
+    binding_memo = _BindingDigestMemo()
     obs_by_id: dict[str, list[t.Record]] = {}
     for obs_rec in observations:
         oid = obs_rec.get("observation_id")
@@ -1844,7 +1878,7 @@ def evaluate_claims(
                     effective_spec, [r for r in obs_by_id.get(oid, []) if _observation_matches(obs_spec, r, cid)],
                     root, producers, ledger, ledger_available, expected_target=ctarget,
                     claim_expected=claim.get("expected_outcome", claim.get("expected_result", claim.get("expected"))),
-                    trusted_root=trusted_root,
+                    trusted_root=trusted_root, _memo=binding_memo,
                 )
                 obs_statuses.append(res["status"])
                 refs.extend(res["references"])

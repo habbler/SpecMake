@@ -134,6 +134,7 @@ Generated from identified sections. Edit the sources.
 | ADR-53 | [Opt-in local recorder with one version 1 export projection](../architecture/decisions/workflow-effort.md) | AC-70, AC-71, AC-72, ADR-01, ADR-51, FM-59, FM-60, FM-61, FR-69, FR-70, FR-71 |
 | ADR-54 | [Trusted behavioural readiness and advisory pre-PR summary](../architecture/decisions/evidence-readiness.md) |  |
 | ADR-55 | [Keep mutation definitions independent of evaluation with optional campaigns](../architecture/decisions/mutation.md) | AC-58, FM-47, FR-57 |
+| ADR-58 | [Bounded per-evaluation binding digest memo](../architecture/decisions/evidence-guidance.md) | AC-66, AC-68, AC-73, AC-75, ADR-01, FM-55, FM-57, FM-62, FM-64, FR-65, FR-67, FR-72, FR-74 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
