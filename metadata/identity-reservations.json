@@ -1,6 +1,39 @@
 {
   "allocations": [
     {
+      "base": "260a2e69a84743585b8edf8b4119734e477082b6",
+      "ids": [
+        "AC-79",
+        "ADR-60",
+        "FM-68",
+        "FR-78",
+        "OBL-63",
+        "TEST-420",
+        "TEST-421",
+        "TEST-422",
+        "TEST-423",
+        "TEST-424"
+      ],
+      "issue": 44,
+      "status": "active"
+    },
+    {
+      "base": "260a2e69a84743585b8edf8b4119734e477082b6",
+      "ids": [
+        "AC-78",
+        "ADR-59",
+        "FM-67",
+        "FR-77",
+        "OBL-62",
+        "TEST-416",
+        "TEST-417",
+        "TEST-418",
+        "TEST-419"
+      ],
+      "issue": 48,
+      "status": "active"
+    },
+    {
       "base": "bb042a652c5158e64f35c3ad3ab3d53184953130",
       "ids": [
         "AC-77",
