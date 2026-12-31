@@ -86,6 +86,8 @@
     "tests/python/test_mutation.py",
     "implementations/python/identities.py",
     "tests/python/test_identities.py",
-    "tests/python/test_trusted_producer.py"
+    "tests/python/test_trusted_producer.py",
+    "implementations/python/test_timings.py",
+    "tests/python/test_test_timings.py"
   ]
 }

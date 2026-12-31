@@ -1336,6 +1336,16 @@
       "component": "Index",
       "process": "Discover",
       "requirement": "FR-09"
+    },
+    "work-75-runner": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-75"
+    },
+    "work-75-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-75"
     }
   },
   "flows": [
@@ -1573,7 +1583,8 @@
     "FR-72": null,
     "FR-73": null,
     "FR-74": null,
-    "FR-76": null
+    "FR-76": null,
+    "FR-75": null
   },
   "steps": [
     [

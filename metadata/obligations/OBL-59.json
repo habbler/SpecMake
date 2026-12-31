@@ -1,0 +1,29 @@
+{
+  "title": "Record per-test timings during Python test runs without changing outcomes or tracked receipts",
+  "kind": "development",
+  "question": "Can full-suite and focused Python test runs emit disposable versioned per-test and per-module timings with verbose suffixes and a slowest-tests footer, mark custom-command timings unavailable and keep tracked receipts deterministic when timing writes fail?",
+  "links": {
+    "requirement": [
+      "FR-75"
+    ],
+    "contract": [
+      "FM-65"
+    ],
+    "acceptance": [
+      "AC-76"
+    ],
+    "decision": [
+      "ADR-56"
+    ]
+  },
+  "cases": {
+    "per-test-json": "Emit deterministic version 1 per-test and aggregated module timing records in ignored .build/test-timings.json with verbose suffixes and slowest-tests footer in AC-76.",
+    "custom-command-unavailable": "Replace stale timings with an explicit unavailable record for configured custom test commands in AC-76.",
+    "write-failure-preserves-outcome": "Warn without changing test exit status or tracked receipts when timing output cannot be written in AC-76."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

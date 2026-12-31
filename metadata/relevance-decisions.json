@@ -1268,5 +1268,35 @@
     "fingerprint": "1db5d5565f35446bb2bf029e47fe6bbec713aeefbed6dec796a87abd7288d38f",
     "reason": "Candidate preflight is advisory and separate from staged admission; ordinary commit traceability does not require reservation ledger checks.",
     "state": "intentional"
+  },
+  "FR-75:dependency:BR-01": {
+    "fingerprint": "41e9660a295d175bdb60e2a89520ffbc9a0ba45c277f272454e72063f979a6bc",
+    "reason": "Timing diagnostics preserve accepted engineering decisions and disposable output without changing decision recovery or core index behaviour.",
+    "state": "intentional"
+  },
+  "FR-75:dependency:BR-03": {
+    "fingerprint": "97a99c71626ac60885f83fc9eac52ff1128c75a1cf74158a373f25dab611e60a",
+    "reason": "Disposable timing output stays offline-recoverable without changing index or obligation recovery.",
+    "state": "intentional"
+  },
+  "FR-75:dependency:FR-11": {
+    "fingerprint": "ddcf9124d3128f721999d5649e93dce1eb31fb0c35e9e91842d3986fd0cb2b1c",
+    "reason": "Timing footer and JSON are local runner diagnostics and do not change development status reporting.",
+    "state": "intentional"
+  },
+  "FR-75:dependency:FR-26": {
+    "fingerprint": "d739df7a91ac8f5528c47509e7b6c6484ff21d6da764f1b2c4009387f686c492",
+    "reason": "Shared timing result is used by repository tests without changing self-hosting audit or repair workflow.",
+    "state": "intentional"
+  },
+  "FR-75:dependency:FR-31": {
+    "fingerprint": "bde7dd8da5dd72c37731f10054db9a24994e216ab9ce1c34a235385c7559e268",
+    "reason": "Focused timing output extends existing test execution without changing static selection or fallback semantics.",
+    "state": "intentional"
+  },
+  "FR-75:text:Python": {
+    "fingerprint": "45530cc176329e72b4d2e03a9735b5357c32f2ef33865b9790e06467bccde742",
+    "reason": "Python identifies the unittest runtime; timing capture wraps the local runner without requiring the Python observation provider.",
+    "state": "intentional"
   }
 }

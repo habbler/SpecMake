@@ -523,6 +523,149 @@
         "tests/fixtures/issue50/historical-remaps.json": "7da7afc290504748d9b3c45eac55023387d8e49cce60ba5709b13009eb898d97",
         "tests/python/test_identities.py": "4fa166a57f6ff2432434d7ae13bcd32383a99fed39fbae0c130748c7e9fc5930"
       }
+    },
+    {
+      "case_sha256": "e95eacc8c560a24cc4163d09c25519e17a2d9be33ffefb2192f22e59593d856b",
+      "claim_id": "CLM-76-TIMINGS",
+      "config_sha256": "dfb9cc27928b45b07f194f7c28a1834045b5f6f334e90907a8b0b7a641bffc66",
+      "control_sha256": "3b21d0a145767ae22a5dadaef7dca67b2fa21609a2199acc475b9fca26a7eb72",
+      "evaluator_sha256": "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+      "exit_code": 0,
+      "expectation_sha256": "4e1c4a0bd18e1305152b4dc70d4d91e18607da8167b7af130c58f0ceb740d937",
+      "faulty": {
+        "exit_code": 7,
+        "passed": false,
+        "reason": "custom test command has no per-test timing granularity",
+        "result": {
+          "nonzero_exit": {
+            "exit_code": 7,
+            "footer": false,
+            "modules": 0,
+            "output_preserved": true,
+            "runner": "command",
+            "scope": "focused",
+            "stale_replaced": true,
+            "tests": 0,
+            "timing_file": true,
+            "unavailable": true
+          },
+          "zero_exit": {
+            "exit_code": 0,
+            "footer": false,
+            "modules": 0,
+            "output_preserved": true,
+            "runner": "command",
+            "scope": "focused",
+            "stale_replaced": true,
+            "tests": 0,
+            "timing_file": true,
+            "unavailable": true
+          }
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "api": {
+            "delayed": {
+              "verbosity_1": {
+                "full_parent_wall": true,
+                "later_skip_untimed": true,
+                "outcome": "failed",
+                "status_ok": true
+              },
+              "verbosity_2": {
+                "full_parent_wall": true,
+                "later_skip_untimed": true,
+                "outcome": "failed",
+                "status_ok": true
+              }
+            },
+            "duplicate_verbose": {
+              "matches_standard": true,
+              "outcomes": [
+                "passed",
+                "passed"
+              ],
+              "status_lines": 2,
+              "unique_descriptions": 1
+            },
+            "setup_error": {
+              "error_visible": true,
+              "matches_standard": true,
+              "timings": 0
+            },
+            "subtests_dots": {
+              "matches_standard": true,
+              "outcomes": {
+                "test_delayed": "failed",
+                "test_error_then_fail_skip": "error",
+                "test_fail_then_skip_pass": "failed"
+              }
+            },
+            "subtests_verbose": {
+              "failing_subtest_visible": true,
+              "later_skip_untimed": true,
+              "matches_standard": true,
+              "outcomes": {
+                "test_delayed": "failed",
+                "test_error_then_fail_skip": "error",
+                "test_fail_then_skip_pass": "failed"
+              },
+              "skipped_subtest_visible": true
+            }
+          },
+          "failure": {
+            "exit_code": 1,
+            "footer": true,
+            "later_skip_ignored": true,
+            "outcome": "failed",
+            "standard_result": true,
+            "status_fail": true,
+            "wall_nonnegative": true
+          },
+          "passing": {
+            "exit_code": 0,
+            "footer": true,
+            "modules": 1,
+            "outcome": "passed",
+            "receipt_preserved": true,
+            "runner": "python-unittest",
+            "scope": "focused",
+            "status_lines": 1,
+            "status_suffix": true,
+            "test_id": "test_case.Cases.test_base",
+            "tests": 1,
+            "timing_file": true,
+            "unavailable": false,
+            "version": 1,
+            "wall_nonnegative": true
+          }
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/test-timings.md:clause:AC-76": "e95eacc8c560a24cc4163d09c25519e17a2d9be33ffefb2192f22e59593d856b",
+        "input:implementations/python/focused.py:function:focused.execute": "9ae4d8b5f7a540d9d0637cd3b4bcf1d0f22823f8ec9407c82a1f331353127de2",
+        "input:implementations/python/focused.py:function:focused.run": "7ad21b934f0d1ba05c29afd9c21ede5f3b95d950ed89bc90ba53a49fe8ce96bd",
+        "input:implementations/python/test_timings.py:function:test_timings.TimedTextTestResult.stopTest": "f8282534834e3de5ad559ed875d5d7660460d94a00724bfac3ad0dc720fc7917",
+        "input:implementations/python/test_timings.py:function:test_timings.build_timing_payload": "e07e93911b898ab6f22b2c548cb79c80919b25224ba2949cc379697319422384",
+        "input:implementations/python/test_timings.py:function:test_timings.report_timings": "311e0acea8a34b1fafefbf3e065709ed71d92f056739a0fc2f5bbf052da4a8ee",
+        "subject:implementations/python/test_timings.py:function:test_timings.write_timings": "979b5ace89aa222da4135ce6b57292f79e04eb815c162742845d6169a1374f86"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-76-TIMINGS",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-76-TIMINGS",
+      "source_sha256": "979b5ace89aa222da4135ce6b57292f79e04eb815c162742845d6169a1374f86",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_test_timings.py": "a13d3fd26a286fbc770b57f419cf1a32d5826e6117bc3b4ba23c8cf59e0d1a5d"
+      }
     }
   ],
   "version": 1
