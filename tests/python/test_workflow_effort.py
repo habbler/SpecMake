@@ -1052,3 +1052,479 @@ class Recording(unittest.TestCase):
         self.assertEqual(opaque[0], "opaque")
         self.assertIsNone(opaque[1])
         self.assertNotIn(SENTINEL, json.dumps(opaque))
+
+    def test_measurement_registry_and_comparison_series(self) -> None:
+        registry = tool.load_measurement_registry()
+        self.assertEqual(registry["version"], 1)
+        self.assertEqual(
+            set(registry["required_scenarios"]),
+            {"shared", "guidance", "typing", "collision"},
+        )
+        measures = {item["id"]: item for item in registry["measures"]}
+        active = {"planner_calls", "consumer_visits", "internal_repeats", "validator_runs"}
+        self.assertTrue(active <= set(measures))
+        self.assertTrue({"engine_time_ms", "engine_peak_memory_bytes", "time_to_feedback_ms"} <= set(measures))
+        self.assertTrue(all(measures[name]["status"] == "active" for name in active))
+        self.assertTrue(all(measures[name]["status"] == "unmeasured" for name in (
+            "engine_time_ms", "engine_peak_memory_bytes", "time_to_feedback_ms")))
+        required = {
+            "id", "status", "summary_field", "metric_field", "source", "owner", "question",
+            "unit", "direction", "population", "denominator", "scenario", "instrument_version",
+            "comparison", "baseline_policy", "expected_overhead", "cadence", "validity",
+            "guardrails", "experiment", "coverage_field",
+        }
+        for entry in registry["measures"]:
+            self.assertTrue(required <= set(entry), entry.get("id"))
+            self.assertNotIn("composite_score", entry)
+            self.assertNotIn("score", entry)
+        self.assertNotIn("composite_score", registry)
+
+        series = [
+            10_000_000_000,
+            10_300_000_000,
+            10_609_000_000,
+            10_927_270_000,
+            11_255_088_100,
+            11_592_740_743,
+        ]
+        first = _synthetic_report(size=100, planner_calls=1, consumer_visits=series[0])
+        for previous, current in zip(series, series[1:]):
+            base = _synthetic_report(size=100, planner_calls=1, consumer_visits=previous)
+            tip = _synthetic_report(size=100, planner_calls=1, consumer_visits=current)
+            report = tool.compare_observations(base, tip, first, registry=registry)
+            self.assertTrue(report["ok"], report.get("errors"))
+            row = _row(report, "consumer_visits")
+            self.assertEqual(row["values"]["base"]["raw"], previous)
+            self.assertEqual(row["values"]["candidate"]["raw"], current)
+            self.assertEqual(row["values"]["reference"]["raw"], series[0])
+            self.assertAlmostEqual(row["adjacent"]["relative"], 0.03, places=9)
+            self.assertAlmostEqual(row["cumulative"]["relative"], current / series[0] - 1, places=9)
+            self.assertEqual(row["adjacent"]["absolute"], current - previous)
+            self.assertEqual(row["cumulative"]["absolute"], current - series[0])
+            self.assertTrue(row["synthetic"])
+        final = tool.compare_observations(
+            _synthetic_report(size=100, planner_calls=1, consumer_visits=series[-2]),
+            _synthetic_report(size=100, planner_calls=1, consumer_visits=series[-1]),
+            first,
+            registry=registry,
+        )
+        final_row = _row(final, "consumer_visits")
+        self.assertAlmostEqual(final_row["cumulative"]["relative"], 0.1592740743, places=9)
+        self.assertEqual(final_row["status"], "degraded")
+        self.assertEqual(final_row["cumulative"]["status"], "degraded")
+        self.assertEqual(final_row["values"]["reference"]["raw"], series[0])
+
+        zero_base = _synthetic_report(size=100, planner_calls=0, consumer_visits=0)
+        one = _synthetic_report(size=100, planner_calls=1, consumer_visits=1)
+        zero = tool.compare_observations(zero_base, one, zero_base, registry=registry)
+        zero_row = _row(zero, "planner_calls")
+        self.assertEqual(zero_row["values"]["base"]["raw"], 0)
+        self.assertEqual(zero_row["values"]["candidate"]["raw"], 1)
+        self.assertEqual(zero_row["adjacent"]["absolute"], 1)
+        self.assertIsNone(zero_row["adjacent"]["relative"])
+        self.assertEqual(zero_row["adjacent"]["reason"], "zero baseline")
+
+        missing_base = _synthetic_report(size=100, planner_calls=0, consumer_visits=0)
+        missing_base["summary"]["planner_calls"] = None
+        missing_base["summary"]["consumer_visits"] = None
+        missing_base["coverage"]["planner"] = "unavailable"
+        missing_base["coverage"]["missing"] = [{"field": "planner_calls", "reason": "missing"}]
+        missing = tool.compare_observations(missing_base, one, one, registry=registry)
+        missing_row = _row(missing, "planner_calls")
+        self.assertIsNone(missing_row["values"]["base"]["raw"])
+        self.assertEqual(missing_row["values"]["base"]["reason"], "missing")
+        self.assertEqual(missing_row["status"], "inconclusive")
+        self.assertIsNone(missing_row["adjacent"]["relative"])
+
+        unit_base = _synthetic_report(size=100, planner_calls=1, consumer_visits=100)
+        unit_tip = _synthetic_report(size=1000, planner_calls=1, consumer_visits=1000)
+        unit = tool.compare_observations(unit_base, unit_tip, unit_base, registry=registry)
+        self.assertFalse(unit["ok"])
+        unit_row = _row(unit, "consumer_visits")
+        self.assertEqual(unit_row["values"]["base"]["normalized"], 1.0)
+        self.assertEqual(unit_row["values"]["candidate"]["normalized"], 1.0)
+        self.assertEqual(unit_row["adjacent"]["absolute"], 900)
+        self.assertEqual(unit_row["status"], "blocked")
+        self.assertNotEqual(unit_row["status"], "improved")
+
+        low = _synthetic_report(size=100, planner_calls=10, consumer_visits=1000, revision="1" * 40)
+        high = _synthetic_report(size=100, planner_calls=20, consumer_visits=2000, revision="2" * 40)
+        first_report = tool.compare_observations(low, high, low, registry=registry)
+        second_high = _synthetic_report(size=100, planner_calls=30, consumer_visits=3000, revision="3" * 40)
+        second_report = tool.compare_observations(low, second_high, low, registry=registry)
+        planner_first = next(item for item in first_report["findings"] if item["measure"] == "planner_calls")
+        planner_second = next(item for item in second_report["findings"] if item["measure"] == "planner_calls")
+        self.assertEqual(planner_first["key"], planner_second["key"])
+        self.assertEqual(planner_first["action_owner"], measures["planner_calls"]["owner"])
+        self.assertEqual(planner_first["hypothesis"]["label"], "hypothesis")
+        self.assertIn("replay --scenario shared", planner_first["replay_command"])
+        self.assertIn("obligation_draft", planner_first)
+        self.assertIsNone(planner_first["first_observed"]["interval"])
+        self.assertTrue(planner_first["first_observed"]["reason"])
+        with_history = tool.compare_observations(
+            low, high, low, registry=registry,
+            history=[{"key": planner_first["key"], "first_observed": {"interval": "rev-1..rev-2"}}],
+        )
+        planner_history = next(item for item in with_history["findings"] if item["measure"] == "planner_calls")
+        self.assertEqual(planner_history["first_observed"]["interval"], "rev-1..rev-2")
+
+    def test_compare_rejects_bad_or_incomplete_observations(self) -> None:
+        registry = tool.load_measurement_registry()
+        base = _synthetic_report(size=100, planner_calls=10, consumer_visits=1000)
+        candidate = _synthetic_report(size=100, planner_calls=20, consumer_visits=2000)
+        valid = tool.compare_observations(base, candidate, base, registry=registry)
+        self.assertTrue(valid["ok"], valid.get("errors"))
+        self.assertEqual(_row(valid, "planner_calls")["status"], "degraded")
+
+        def blocked(mutator: object) -> dict[str, object]:
+            tip = json.loads(json.dumps(candidate))
+            assert callable(mutator)
+            mutator(tip)
+            report = tool.compare_observations(base, tip, base, registry=registry)
+            self.assertFalse(report["ok"], report)
+            self.assertTrue(report["blocked"])
+            self.assertTrue(report["errors"])
+            self.assertNotEqual(_row(report, "planner_calls")["status"], "improved")
+            return report
+
+        blocked(lambda r: r.__setitem__("dirty", True))
+        blocked(lambda r: r.__setitem__("revision", "uncommitted"))
+        blocked(lambda r: r.__setitem__("instrument_version", "2"))
+        blocked(lambda r: r.__setitem__("fixture_digest", "9" * 64))
+        blocked(lambda r: r.__setitem__("config_digest", "8" * 64))
+        blocked(lambda r: r["environment"].__setitem__("python", "3.11.0"))
+        blocked(lambda r: r.__setitem__("cache_state", "warm"))
+        blocked(lambda r: r.__setitem__("scenario", "removed_scenario"))
+        blocked(lambda r: r.__setitem__("variant", "shared"))
+        blocked(lambda r: r.__setitem__("size", 101))
+        blocked(lambda r: r.__setitem__("normalized_result_digest", "7" * 64))
+        blocked(lambda r: r.__setitem__("approval_writes", 1))
+        blocked(lambda r: r.__setitem__("tracked_files_unchanged", False))
+        blocked(lambda r: r["summary"].__setitem__("planner_calls", 5))
+        blocked(lambda r: r.__setitem__("ok", True) or r["summary"].__setitem__("planner_calls", 5))
+        blocked(lambda r: r.__setitem__("ok", False) or r["summary"].__setitem__("planner_calls", 5))
+
+        ignored = json.loads(json.dumps(candidate))
+        ignored["ok"] = False
+        ignored["elapsed_ms"] = 1
+        ignored["threshold"] = 999
+        accepted = tool.compare_observations(base, ignored, base, registry=registry)
+        self.assertTrue(accepted["ok"], accepted.get("errors"))
+
+        unknown = json.loads(json.dumps(candidate))
+        unknown["coverage"]["planner"] = "unavailable"
+        unknown["coverage"]["missing"] = [{"field": "planner_calls", "reason": "unknown"}]
+        unknown_report = tool.compare_observations(base, unknown, base, registry=registry)
+        unknown_row = _row(unknown_report, "planner_calls")
+        self.assertEqual(unknown_row["status"], "inconclusive")
+        self.assertNotEqual(unknown_row["status"], "improved")
+
+        missing = json.loads(json.dumps(candidate))
+        missing["summary"]["planner_calls"] = None
+        missing["coverage"]["planner"] = "unavailable"
+        missing["coverage"]["missing"] = [{"field": "planner_calls", "reason": "missing"}]
+        missing_report = tool.compare_observations(base, missing, base, registry=registry)
+        missing_row = _row(missing_report, "planner_calls")
+        self.assertIsNone(missing_row["values"]["candidate"]["raw"])
+        self.assertEqual(missing_row["values"]["candidate"]["reason"], "missing")
+
+        bad_registry = json.loads(json.dumps(registry))
+        bad_registry["version"] = 2
+        bad_path = self.root / "bad-registry.json"
+        bad_path.write_text(json.dumps(bad_registry), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            tool.load_measurement_registry(bad_path)
+        duplicate = json.loads(json.dumps(registry))
+        duplicate["measures"].append(json.loads(json.dumps(duplicate["measures"][0])))
+        bad_path.write_text(json.dumps(duplicate), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            tool.load_measurement_registry(bad_path)
+        missing_field = json.loads(json.dumps(registry))
+        missing_field["measures"][0].pop("experiment")
+        bad_path.write_text(json.dumps(missing_field), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            tool.load_measurement_registry(bad_path)
+
+    def test_compare_controlled_variant_and_timing_uncertainty(self) -> None:
+        registry = tool.load_measurement_registry()
+        for size in (10, 100):
+            repeated_result = shared_workload.run_workload(size, "repeated")
+            shared_result = shared_workload.run_workload(size, "shared")
+            for result, variant in ((repeated_result, "repeated"), (shared_result, "shared")):
+                errors, oracle = tool._check_shared_result(result, size, variant, None)
+                self.assertEqual(errors, [])
+                self.assertEqual(oracle["required_shared_decisions"], 1)
+                self.assertEqual(oracle["required_individual_decisions"], 0)
+            self.assertEqual(repeated_result["planner_calls"], size)
+            self.assertEqual(shared_result["planner_calls"], 1)
+            self.assertEqual(repeated_result["consumer_visits"], size * size)
+            self.assertEqual(shared_result["consumer_visits"], size)
+            fault_result = shared_workload.run_workload(10, "shared", "assertion-fr-000")
+            fault_errors, _ = tool._check_shared_result(fault_result, 10, "shared", "assertion-fr-000")
+            self.assertEqual(fault_errors, [])
+            self.assertTrue(fault_result["consumers"]["FR-000"]["individual"])
+            self.assertEqual(set(fault_result["consumers"]["FR-000"]["residual"]), {
+                "test:assertions.py", "validator:bindings", "validator:bindings:tool.py",
+            })
+
+        oracle = tool._shared_oracle(100, "repeated")
+        repeated = _synthetic_report(
+            size=100, planner_calls=oracle["planner_calls"],
+            consumer_visits=oracle["consumer_visits"], variant="repeated",
+        )
+        shared = _synthetic_report(
+            size=100, planner_calls=1, consumer_visits=100, variant="shared",
+        )
+        normal = tool.compare_observations(repeated, shared, repeated, registry=registry)
+        self.assertFalse(normal["ok"])
+        self.assertIn("variant", " ".join(normal["errors"]))
+        shared["intervention"] = "repeated_to_shared"
+        shared["oracle"] = tool._shared_oracle(100, "shared")
+        intervention = tool.compare_observations(repeated, shared, repeated, registry=registry)
+        self.assertTrue(intervention["ok"], intervention.get("errors"))
+        self.assertEqual(intervention["intervention"], "repeated_to_shared")
+        planner_row = _row(intervention, "planner_calls")
+        self.assertEqual(planner_row["values"]["base"]["raw"], 100)
+        self.assertEqual(planner_row["values"]["candidate"]["raw"], 1)
+        self.assertEqual(planner_row["status"], "improved")
+
+        bad_intervention = json.loads(json.dumps(shared))
+        bad_intervention["summary"]["planner_calls"] = 2
+        bad_intervention["events"][1]["counts"]["consumer_visits"] = 2
+        rejected = tool.compare_observations(repeated, bad_intervention, repeated, registry=registry)
+        self.assertFalse(rejected["ok"])
+
+        # Real replay on/off parity and negative controls for omitted internal events and config.
+        with mock.patch.object(tool, "_git_identity", return_value=(BASE, False)):
+            on = self._replay("shared", 10, "shared", "on")
+            off = self._replay("shared", 10, "shared", "off")
+        self.assertTrue(on["ok"], on.get("errors"))
+        self.assertTrue(off["ok"], off.get("errors"))
+        self.assertEqual(on["normalized_result_digest"], off["normalized_result_digest"])
+        self.assertEqual(tool.compare_replay_reports(on, off), [])
+        omitted = json.loads(json.dumps(on))
+        omitted["events"] = [e for e in on["export"]["events"] if e["operation"] != "preservation_plan"]
+        omitted_report = tool.compare_observations(on, omitted, on, registry=registry)
+        self.assertFalse(omitted_report["ok"])
+        self.assertIn("summary", " ".join(omitted_report["errors"]).lower())
+        faster_fake = json.loads(json.dumps(on))
+        faster_fake["summary"]["planner_calls"] = 0
+        faster_fake["summary"]["consumer_visits"] = 0
+        faster_report = tool.compare_observations(on, faster_fake, on, registry=registry)
+        self.assertFalse(faster_report["ok"])
+        changed_config = json.loads(json.dumps(on))
+        changed_config["config_digest"] = "6" * 64
+        self.assertFalse(tool.compare_observations(on, changed_config, on, registry=registry)["ok"])
+
+        # Advisory timing/memory samples never yield a composite success claim.
+        timing_base = _synthetic_report(size=100, planner_calls=10, consumer_visits=1000)
+        timing_tip = _synthetic_report(size=100, planner_calls=20, consumer_visits=2000)
+        timing_base["metrics"] = {
+            "engine_time_ms": {"unit": "ms", "samples": [100.0, 101.0]},
+            "engine_peak_memory_bytes": {"unit": "bytes", "samples": [1000, 1001]},
+            "time_to_feedback_ms": {"unit": "ms", "samples": [50.0, 51.0]},
+        }
+        timing_tip["metrics"] = {
+            "engine_time_ms": {"unit": "ms", "samples": [50.0, 51.0]},
+            "engine_peak_memory_bytes": {"unit": "bytes", "samples": [2000, 2001]},
+            "time_to_feedback_ms": {"unit": "ms", "samples": [25.0, 26.0]},
+        }
+        timing = tool.compare_observations(timing_base, timing_tip, timing_base, registry=registry)
+        self.assertTrue(timing["ok"], timing.get("errors"))
+        for measure in ("engine_time_ms", "engine_peak_memory_bytes", "time_to_feedback_ms"):
+            row = _row(timing, measure)
+            self.assertEqual(row["status"], "inconclusive")
+            self.assertTrue(row["advisory"])
+            self.assertNotIn("composite", row)
+        self.assertEqual(_row(timing, "planner_calls")["status"], "degraded")
+        self.assertNotIn("composite_score", timing)
+        self.assertEqual(timing["historical_comparison"]["status"], "unavailable")
+
+    def test_compare_cli_baseline_intervention_preview_and_isolation(self) -> None:
+        registry = tool.load_measurement_registry()
+        baseline = _synthetic_report(size=100, planner_calls=10, consumer_visits=1000)
+        excess = _synthetic_report(size=100, planner_calls=20, consumer_visits=2000)
+        base_path = self.root / "base.json"
+        tip_path = self.root / "tip.json"
+        ref_path = self.root / "ref.json"
+        for path, value in ((base_path, baseline), (tip_path, excess), (ref_path, baseline)):
+            path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        before = {path.name: path.read_bytes() for path in self.root.iterdir() if path.is_file()}
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(ROOT)
+        json_cli = subprocess.run(
+            [
+                sys.executable, str(ROOT / "tools/workflow_effort.py"), "compare",
+                "--base", str(base_path), "--candidate", str(tip_path),
+                "--reference", str(ref_path), "--json",
+            ],
+            cwd=self.root, env=env, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(json_cli.returncode, 0, json_cli.stderr + json_cli.stdout)
+        report = json.loads(json_cli.stdout)
+        self.assertEqual(report, tool.compare_observations(baseline, excess, baseline, registry=registry))
+        text_cli = subprocess.run(
+            [
+                sys.executable, str(ROOT / "tools/workflow_effort.py"), "compare",
+                "--base", str(base_path), "--candidate", str(tip_path),
+                "--reference", str(ref_path),
+            ],
+            cwd=self.root, env=env, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(text_cli.returncode, 0, text_cli.stderr + text_cli.stdout)
+        for token in ("planner_calls", "degraded", "hypothesis", "obligation_draft", "replay --scenario"):
+            self.assertIn(token, text_cli.stdout)
+        after = {path.name: path.read_bytes() for path in self.root.iterdir() if path.is_file()}
+        self.assertEqual(after, before)
+        self.assertFalse(any(path.name.startswith(".") and path.name != "." for path in self.root.iterdir()))
+
+        # Repeated reports share a finding key and preview an obligation without persisting it.
+        repeated = tool.compare_observations(baseline, excess, baseline, registry=registry)
+        first_keys = [item["key"] for item in report["findings"]]
+        second_keys = [item["key"] for item in repeated["findings"]]
+        self.assertEqual(first_keys, second_keys)
+        self.assertTrue(report["obligation_preview"])
+        self.assertEqual(report["obligation_preview"], repeated["obligation_preview"])
+        self.assertTrue(all(item["preview_only"] for item in report["obligation_preview"]))
+
+        # Invalid/missing inputs fail cleanly without writes.
+        missing_cli = subprocess.run(
+            [
+                sys.executable, str(ROOT / "tools/workflow_effort.py"), "compare",
+                "--base", str(self.root / "missing.json"), "--candidate", str(tip_path),
+                "--reference", str(ref_path), "--json",
+            ],
+            cwd=self.root, env=env, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(missing_cli.returncode, 2)
+        self.assertTrue(missing_cli.stderr.strip())
+        bad_path = self.root / "bad.json"
+        bad_path.write_text("{not json", encoding="utf-8")
+        bad_cli = subprocess.run(
+            [
+                sys.executable, str(ROOT / "tools/workflow_effort.py"), "compare",
+                "--base", str(bad_path), "--candidate", str(tip_path),
+                "--reference", str(ref_path), "--json",
+            ],
+            cwd=self.root, env=env, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(bad_cli.returncode, 2)
+
+        # Real replay reports work through the same read-only comparison and leave state unchanged.
+        with mock.patch.object(tool, "_git_identity", return_value=(BASE, False)):
+            on = self._replay("shared", 10, "repeated", "on")
+            intervention = self._replay("shared", 10, "shared", "on")
+            off = self._replay("shared", 10, "repeated", "off")
+        self.assertTrue(on["ok"], on.get("errors"))
+        self.assertTrue(intervention["ok"], intervention.get("errors"))
+        self.assertEqual(on["normalized_result_digest"], off["normalized_result_digest"])
+        intervention["intervention"] = "repeated_to_shared"
+        real = tool.compare_observations(on, intervention, on, registry=registry)
+        self.assertTrue(real["ok"], real.get("errors"))
+        self.assertEqual(real["intervention"], "repeated_to_shared")
+        self.assertEqual(_row(real, "planner_calls")["values"]["base"]["raw"], 10)
+        self.assertEqual(_row(real, "planner_calls")["values"]["candidate"]["raw"], 1)
+        self.assertEqual(real["approval_writes"], 0)
+
+
+def _row(report: dict[str, object], measure: str) -> dict[str, object]:
+    rows = report["rows"]
+    assert isinstance(rows, list)
+    for row in rows:
+        assert isinstance(row, dict)
+        if row.get("measure") == measure:
+            return row
+    raise AssertionError(f"missing row {measure}")
+
+
+def _synthetic_report(
+    *,
+    size: int,
+    planner_calls: int,
+    consumer_visits: int,
+    revision: str = "a" * 40,
+    variant: str = "repeated",
+    scenario: str = "shared",
+) -> dict[str, object]:
+    events: list[dict[str, object]] = [
+        {
+            "id": 1,
+            "parent_id": None,
+            "stage": "review",
+            "operation": "shared_review",
+            "input_digest": "1" * 64,
+            "cause": "initial",
+            "outcome": "completed",
+            "duration_ms": 10,
+            "exit_code": 0,
+            "counts": {"commands": 1},
+        }
+    ]
+    next_id = 2
+    for index in range(planner_calls):
+        events.append({
+            "id": next_id,
+            "parent_id": 1,
+            "stage": "review",
+            "operation": "preservation_plan",
+            "input_digest": "2" * 64,
+            "cause": "initial",
+            "outcome": "completed",
+            "duration_ms": 0,
+            "exit_code": None,
+            "counts": {
+                "consumer_visits": consumer_visits if index == 0 else 0,
+                "changed_digests": 1,
+                "eligible_groups": 0,
+            },
+        })
+        next_id += 1
+    summary = {
+        "commands": 1,
+        "planner_calls": planner_calls,
+        "consumer_visits": consumer_visits,
+        "internal_repeats": max(0, planner_calls - 1),
+        "validator_runs": 0,
+        "repeats": max(0, planner_calls - 1),
+        "retries": 0,
+        "recoveries": 0,
+        "full_suites": 0,
+    }
+    return {
+        "version": 1,
+        "instrument_version": "1",
+        "instrument_revision": "b" * 40,
+        "revision": revision,
+        "dirty": False,
+        "base_sha": "c" * 40,
+        "scenario": scenario,
+        "size": size,
+        "variant": variant,
+        "fixture_digest": "d" * 64,
+        "config_digest": "e" * 64,
+        "environment": {"python": "3.12.0", "os": "linux"},
+        "cache_state": "cold",
+        "sample_count": 1,
+        "outcome": "complete",
+        "elapsed_ms": 100,
+        "coverage": {
+            "internal_instrumentation": "available",
+            "internal_reason": None,
+            "planner": "available",
+            "validator_launches": "available",
+            "command_classification": "available",
+            "human_effort": "unknown",
+            "reads": "unknown",
+            "review_writes": "unknown",
+            "missing": [],
+        },
+        "events": events,
+        "summary": summary,
+        "oracle": tool._shared_oracle(size, variant),
+        "exit_codes": [0],
+        "approval_writes": 0,
+        "tracked_files_unchanged": True,
+        "source_instrumented": True,
+        "normalized_result_digest": "f" * 64,
+        "synthetic": True,
+    }

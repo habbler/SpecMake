@@ -1337,6 +1337,664 @@ def compare_replay_reports(
     return errors
 
 
+MEASUREMENT_REGISTRY_PATH = ROOT / "tools/workflow_measurements.json"
+MEASUREMENT_REQUIRED_FIELDS = (
+    "id", "status", "summary_field", "metric_field", "source", "owner", "question",
+    "unit", "direction", "population", "denominator", "scenario", "instrument_version",
+    "comparison", "baseline_policy", "expected_overhead", "cadence", "validity",
+    "guardrails", "experiment", "coverage_field", "advisory",
+)
+
+
+def load_measurement_registry(path: Path | None = None) -> Record:
+    """Load and validate the versioned static measurement registry without writes."""
+    registry_path = (path or MEASUREMENT_REGISTRY_PATH)
+    if registry_path.is_symlink():
+        raise ValueError("measurement registry cannot be a symlink")
+    if not registry_path.is_file():
+        raise ValueError("measurement registry is missing")
+    try:
+        data = json.loads(registry_path.read_text("utf-8"))
+    except ValueError as exc:
+        raise ValueError("invalid measurement registry JSON") from exc
+    if not isinstance(data, dict) or set(data) != {"version", "required_scenarios", "measures"}:
+        raise ValueError("invalid measurement registry fields")
+    if type(data.get("version")) is not int or data["version"] != 1:
+        raise ValueError("invalid measurement registry version")
+    scenarios = data.get("required_scenarios")
+    if (
+        not isinstance(scenarios, list) or not scenarios
+        or any(not isinstance(item, str) or not item.strip() for item in scenarios)
+        or len(set(scenarios)) != len(scenarios)
+    ):
+        raise ValueError("invalid required_scenarios")
+    measures = data.get("measures")
+    if not isinstance(measures, list) or not measures:
+        raise ValueError("measurement registry needs measures")
+    seen: set[str] = set()
+    for entry in measures:
+        if not isinstance(entry, dict) or set(entry) != set(MEASUREMENT_REQUIRED_FIELDS):
+            raise ValueError("invalid measurement entry fields")
+        identifier = entry.get("id")
+        if (
+            not isinstance(identifier, str)
+            or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", identifier)
+            or identifier in seen
+        ):
+            raise ValueError(f"invalid or duplicate measurement id {identifier!r}")
+        seen.add(identifier)
+        if entry.get("status") not in ("active", "unmeasured"):
+            raise ValueError(f"invalid measurement status for {identifier}")
+        for field in (
+            "source", "owner", "question", "unit", "population", "denominator",
+            "scenario", "instrument_version", "baseline_policy", "expected_overhead",
+            "cadence", "experiment",
+        ):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                raise ValueError(f"invalid measurement {field} for {identifier}")
+        if entry.get("direction") not in ("lower_is_better", "higher_is_better"):
+            raise ValueError(f"invalid measurement direction for {identifier}")
+        if entry.get("comparison") not in ("deterministic_count", "timing_sample", "memory_sample"):
+            raise ValueError(f"invalid measurement comparison for {identifier}")
+        for field in ("validity", "guardrails"):
+            values = entry.get(field)
+            if (
+                not isinstance(values, list) or not values
+                or any(not isinstance(item, str) or not item.strip() for item in values)
+            ):
+                raise ValueError(f"invalid measurement {field} for {identifier}")
+        if type(entry.get("advisory")) is not bool:
+            raise ValueError(f"invalid measurement advisory flag for {identifier}")
+        if entry["status"] == "active":
+            if (
+                not isinstance(entry.get("summary_field"), str) or not entry["summary_field"].strip()
+                or entry.get("metric_field") is not None
+                or not isinstance(entry.get("coverage_field"), str) or not entry["coverage_field"].strip()
+            ):
+                raise ValueError(f"invalid active measurement fields for {identifier}")
+        else:
+            if (
+                entry.get("summary_field") is not None
+                or not isinstance(entry.get("metric_field"), str) or not entry["metric_field"].strip()
+                or entry.get("coverage_field") is not None
+            ):
+                raise ValueError(f"invalid unmeasured measurement fields for {identifier}")
+    return data
+
+
+def _load_observation(path: Path) -> Record:
+    observation_path = Path(path)
+    if observation_path.is_symlink():
+        raise ValueError("refusing symlink observation path")
+    if not observation_path.is_file():
+        raise ValueError(f"observation file missing: {observation_path.name}")
+    try:
+        data = json.loads(observation_path.read_text("utf-8"))
+    except ValueError as exc:
+        raise ValueError(f"invalid observation JSON: {observation_path.name}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"observation must be a JSON object: {observation_path.name}")
+    return data
+
+
+def _record_events(record: Record) -> list[Record] | None:
+    events = record.get("events")
+    if isinstance(events, list):
+        return events
+    export = record.get("export")
+    if isinstance(export, dict) and isinstance(export.get("events"), list):
+        return export["events"]
+    return None
+
+
+def _record_summary(record: Record) -> Record:
+    summary = record.get("summary")
+    if isinstance(summary, dict):
+        return summary
+    export = record.get("export")
+    if isinstance(export, dict) and isinstance(export.get("summary"), dict):
+        return export["summary"]
+    return {}
+
+
+def _record_coverage(record: Record) -> Record:
+    coverage = record.get("coverage")
+    if isinstance(coverage, dict):
+        return coverage
+    export = record.get("export")
+    if isinstance(export, dict) and isinstance(export.get("coverage"), dict):
+        return export["coverage"]
+    return {}
+
+
+def _identity_errors(left: Record, right: Record, allow_variant: bool) -> list[str]:
+    errors = compare_replay_reports(left, right, allow_revision_change=True)
+    if allow_variant:
+        errors = [item for item in errors if not item.startswith("incompatible replay variant:")]
+    return errors
+
+
+def _is_repeated_to_shared(base: Record, candidate: Record, reference: Record) -> bool:
+    return (
+        isinstance(base, dict) and isinstance(candidate, dict) and isinstance(reference, dict)
+        and candidate.get("intervention") == "repeated_to_shared"
+        and base.get("scenario") == "shared"
+        and candidate.get("scenario") == "shared"
+        and reference.get("scenario") == "shared"
+        and base.get("variant") == "repeated"
+        and candidate.get("variant") == "shared"
+        and reference.get("variant") in ("repeated", "shared")
+    )
+
+
+def _metric_value(record: Record, entry: Record) -> tuple[object, object, str | None, list[float] | None]:
+    if entry["status"] == "unmeasured":
+        metrics = record.get("metrics")
+        metric = metrics.get(entry["metric_field"]) if isinstance(metrics, dict) else None
+        if isinstance(metric, dict):
+            samples = metric.get("samples")
+            if (
+                isinstance(samples, list) and samples
+                and all(isinstance(item, (int, float)) and not isinstance(item, bool) for item in samples)
+            ):
+                ordered = sorted(float(item) for item in samples)
+                raw = ordered[len(ordered) // 2]
+                return raw, raw, None, [float(item) for item in samples]
+            reason = metric.get("reason") if isinstance(metric.get("reason"), str) else "missing metric samples"
+            return None, None, reason, None
+        return None, None, f"unmeasured placeholder; {entry['owner']} producer adapter not in slice A", None
+    coverage = _record_coverage(record)
+    if not isinstance(coverage, dict) or coverage.get(entry["coverage_field"]) != "available":
+        reason = f"coverage {entry['coverage_field']} unavailable"
+        if isinstance(coverage, dict) and isinstance(coverage.get("missing"), list):
+            for item in coverage["missing"]:
+                if (
+                    isinstance(item, dict)
+                    and item.get("field") in (entry["id"], entry["coverage_field"])
+                    and item.get("reason")
+                ):
+                    reason = str(item["reason"])
+                    break
+        return None, None, reason, None
+    summary = _record_summary(record)
+    if not isinstance(summary, dict):
+        return None, None, "summary unavailable", None
+    value = summary.get(entry["summary_field"])
+    if value is None:
+        return None, None, "missing", None
+    if type(value) is not int or value < 0:
+        return None, None, "invalid value", None
+    size = record.get("size")
+    if type(size) is int and size > 0:
+        return value, value / size, None, None
+    return value, None, "zero denominator" if size == 0 else "denominator unavailable", None
+
+
+def _delta_values(base_raw: object, candidate_raw: object, direction: str) -> Record:
+    if base_raw is None or candidate_raw is None:
+        return {
+            "absolute": None, "relative": None, "status": "inconclusive",
+            "reason": "missing metric value",
+        }
+    assert isinstance(base_raw, (int, float)) and isinstance(candidate_raw, (int, float))
+    absolute = candidate_raw - base_raw
+    if base_raw == 0:
+        relative = None
+        reason: str | None = "zero baseline"
+    else:
+        relative = absolute / base_raw
+        reason = None
+    if absolute == 0:
+        status = "stable"
+    elif (direction == "lower_is_better" and absolute < 0) or (
+        direction == "higher_is_better" and absolute > 0
+    ):
+        status = "improved"
+    else:
+        status = "degraded"
+    result: Record = {"absolute": absolute, "relative": relative, "status": status}
+    if reason is not None:
+        result["reason"] = reason
+    return result
+
+
+def _identity_summary(record: Record) -> Record:
+    return {
+        "revision": record.get("revision"),
+        "instrument_revision": record.get("instrument_revision"),
+        "scenario": record.get("scenario"),
+        "size": record.get("size"),
+        "variant": record.get("variant"),
+        "dirty": record.get("dirty"),
+        "synthetic": bool(record.get("synthetic", False)),
+    }
+
+
+def compare_observations(
+    base: Record,
+    candidate: Record,
+    reference: Record,
+    *,
+    registry: Record | None = None,
+    history: list[Record] | None = None,
+) -> Record:
+    """Compare pinned replay V1 observations without writes, network or persistence."""
+    current_registry = registry if registry is not None else load_measurement_registry()
+    records = {"base": base, "candidate": candidate, "reference": reference}
+    errors: list[str] = []
+    if not all(isinstance(record, dict) for record in records.values()):
+        errors.append("invalid observation record")
+        return {
+            "version": 1, "registry_version": current_registry.get("version"),
+            "synthetic": False, "intervention": None, "ok": False, "blocked": True,
+            "errors": errors, "approval_writes": None, "rows": [], "findings": [],
+            "obligation_preview": [],
+            "historical_comparison": {
+                "status": "unavailable",
+                "reason": "no qualifying historical revision supplied; controlled variant experiment is not a past regression",
+            },
+        }
+    assert isinstance(base, dict) and isinstance(candidate, dict) and isinstance(reference, dict)
+    synthetic_flags = [bool(record.get("synthetic", False)) for record in records.values()]
+    synthetic = any(synthetic_flags)
+    if synthetic and not all(synthetic_flags):
+        errors.append("mixed synthetic and non-synthetic records")
+    allow_variant = _is_repeated_to_shared(base, candidate, reference)
+    for name, record in records.items():
+        for item in _validate_replay_identity(record):
+            errors.append(f"{name}: {item}")
+    for left_name, right_name in (
+        ("base", "candidate"), ("base", "reference"), ("candidate", "reference")
+    ):
+        for item in _identity_errors(records[left_name], records[right_name], allow_variant):
+            errors.append(f"{left_name}/{right_name}: {item}")
+    required_scenarios = current_registry.get("required_scenarios", [])
+    active_entries = [entry for entry in current_registry.get("measures", []) if entry["status"] == "active"]
+    for name, record in records.items():
+        if record.get("dirty") is not False:
+            errors.append(f"{name}: revision is dirty or unpinned")
+        revision = record.get("revision")
+        if not isinstance(revision, str) or revision == "uncommitted":
+            errors.append(f"{name}: revision is not pinned")
+        scenario = record.get("scenario")
+        if not isinstance(scenario, str) or scenario not in required_scenarios:
+            errors.append(f"{name}: removed or unsupported scenario {scenario!r}")
+        approval = record.get("approval_writes")
+        if type(approval) is not int or approval != 0:
+            errors.append(f"{name}: approval mutations must be zero")
+        if record.get("tracked_files_unchanged") is not True:
+            errors.append(f"{name}: tracked files changed or unverified")
+        if record.get("source_instrumented") is not True:
+            errors.append(f"{name}: workload source is not instrumented")
+        digest = record.get("normalized_result_digest")
+        if not isinstance(digest, str) or not recorder.SHA256.fullmatch(digest):
+            errors.append(f"{name}: missing normalized result digest")
+        exit_codes = record.get("exit_codes")
+        if not isinstance(exit_codes, list):
+            errors.append(f"{name}: missing exit codes")
+    if not allow_variant and len({record.get("normalized_result_digest") for record in records.values()}) != 1:
+        errors.append("normalized outcomes differ")
+    exit_signatures = {
+        tuple(record["exit_codes"]) if isinstance(record.get("exit_codes"), list) else None
+        for record in records.values()
+    }
+    if len(exit_signatures) != 1:
+        errors.append("exit codes differ")
+
+    for name, record in records.items():
+        summary = _record_summary(record)
+        coverage = _record_coverage(record)
+        events = _record_events(record)
+        if events is not None:
+            validated: list[Record] = []
+            seen_ids: set[int] = set()
+            try:
+                for event in events:
+                    validated.append(recorder._validate_event(event))
+                    event_id = event.get("id")
+                    if event_id in seen_ids:
+                        raise ValueError("duplicate event id")
+                    seen_ids.add(event_id)
+            except (ValueError, TypeError) as exc:
+                errors.append(f"{name}: invalid events: {exc}")
+                validated = []
+            if validated or events == []:
+                stats = recorder._project_stats(validated)
+                recomputed = {
+                    "planner_calls": len(stats["planner"]),
+                    "consumer_visits": stats["consumer_visits"],
+                    "internal_repeats": stats["internal_repeats"],
+                    "validator_runs": stats["validator_runs"],
+                }
+                for entry in active_entries:
+                    field = entry["summary_field"]
+                    value = summary.get(field) if isinstance(summary, dict) else None
+                    if value is not None and type(value) is int:
+                        if value != recomputed[field]:
+                            errors.append(
+                                f"{name}: persisted summary {field}={value} differs from recomputed {recomputed[field]}"
+                            )
+                    elif value is not None:
+                        errors.append(f"{name}: invalid summary {field}")
+        else:
+            for entry in active_entries:
+                coverage_value = coverage.get(entry["coverage_field"]) if isinstance(coverage, dict) else None
+                if coverage_value == "available":
+                    errors.append(f"{name}: events missing for available {entry['coverage_field']} coverage")
+
+    if not synthetic:
+        for name, record in records.items():
+            scenario = record.get("scenario")
+            size = record.get("size")
+            variant = record.get("variant")
+            summary = _record_summary(record)
+            coverage = _record_coverage(record)
+            events = _record_events(record)
+            export_view = {"summary": summary, "coverage": coverage, "events": events or []}
+            if scenario == "shared":
+                if not isinstance(size, int) or variant not in ("repeated", "shared"):
+                    errors.append(f"{name}: invalid shared replay size or variant")
+                else:
+                    expected_oracle = _shared_oracle(size, variant)
+                    if record.get("oracle") != expected_oracle:
+                        errors.append(f"{name}: oracle differs from independent expected oracle")
+                    if events is not None:
+                        try:
+                            for item in _check_shared_export(export_view, size, variant, None):
+                                errors.append(f"{name}: shared export {item}")
+                        except (ValueError, TypeError, KeyError) as exc:
+                            errors.append(f"{name}: shared export validation failed: {exc}")
+            elif scenario == "guidance" and events is not None:
+                try:
+                    for item in _check_guidance_export(export_view):
+                        errors.append(f"{name}: guidance export {item}")
+                except (ValueError, TypeError, KeyError) as exc:
+                    errors.append(f"{name}: guidance export validation failed: {exc}")
+            elif scenario == "typing" and events is not None:
+                try:
+                    for item in _check_typing_export(export_view):
+                        errors.append(f"{name}: typing export {item}")
+                except (ValueError, TypeError, KeyError) as exc:
+                    errors.append(f"{name}: typing export validation failed: {exc}")
+            elif scenario == "collision" and events is not None:
+                try:
+                    for item in _check_collision_export(export_view):
+                        errors.append(f"{name}: collision export {item}")
+                except (ValueError, TypeError, KeyError) as exc:
+                    errors.append(f"{name}: collision export validation failed: {exc}")
+
+    if allow_variant:
+        correctness_keys = (
+            "consumer_ids", "changed_digests", "required_shared_decisions",
+            "required_individual_decisions", "approval_writes", "group_entries",
+            "group_consumers",
+        )
+        correctness: list[Record] = []
+        for name, record in records.items():
+            size = record.get("size")
+            variant = record.get("variant")
+            if not isinstance(size, int) or variant not in ("repeated", "shared"):
+                errors.append(f"{name}: invalid intervention size or variant")
+                continue
+            expected = _shared_oracle(size, variant)
+            if record.get("oracle") != expected:
+                errors.append(f"{name}: intervention oracle differs from independent expected oracle")
+            summary = _record_summary(record)
+            expected_summary = {
+                "planner_calls": expected["planner_calls"],
+                "consumer_visits": expected["consumer_visits"],
+                "repeats": expected["repeats"],
+                "internal_repeats": expected["repeats"],
+            }
+            for field, value in expected_summary.items():
+                if summary.get(field) != value:
+                    errors.append(
+                        f"{name}: intervention {field}={summary.get(field)!r} differs from expected {value!r}"
+                    )
+            oracle = record.get("oracle")
+            if isinstance(oracle, dict):
+                correctness.append({key: oracle.get(key) for key in correctness_keys})
+        if len(correctness) != 3 or any(item != correctness[0] for item in correctness[1:]):
+            errors.append("intervention oracle correctness differs across records")
+
+    errors = list(dict.fromkeys(errors))
+    blocked = bool(errors)
+    intervention = "repeated_to_shared" if allow_variant and not blocked else None
+    measures = current_registry.get("measures", [])
+    rows: list[Record] = []
+    for entry in measures:
+        values: Record = {}
+        samples: Record = {}
+        for name, record in records.items():
+            raw, normalized, reason, sample_values = _metric_value(record, entry)
+            values[name] = {
+                "raw": raw,
+                "normalized": normalized,
+                "unit": entry["unit"],
+                "reason": reason,
+            }
+            if sample_values is not None:
+                values[name]["samples"] = sample_values
+                samples[name] = sample_values
+        base_raw = values["base"]["raw"]
+        candidate_raw = values["candidate"]["raw"]
+        reference_raw = values["reference"]["raw"]
+        adjacent = _delta_values(base_raw, candidate_raw, entry["direction"])
+        cumulative = _delta_values(reference_raw, candidate_raw, entry["direction"])
+        if entry["advisory"] or entry["comparison"] in ("timing_sample", "memory_sample"):
+            status = "blocked" if blocked else "inconclusive"
+            reason = (
+                errors[0] if blocked
+                else "advisory timing/memory samples; repeated same-version controls required"
+            )
+            adjacent["status"] = "inconclusive"
+            cumulative["status"] = "inconclusive"
+        elif blocked:
+            status = "blocked"
+            reason = errors[0]
+        else:
+            statuses = [adjacent["status"], cumulative["status"]]
+            if "degraded" in statuses:
+                status = "degraded"
+            elif "improved" in statuses:
+                status = "improved"
+            elif all(item == "stable" for item in statuses):
+                status = "stable"
+            else:
+                status = "inconclusive"
+            reason = (
+                adjacent.get("reason") or cumulative.get("reason")
+                if status == "inconclusive" else None
+            )
+        coverage_row = {
+            name: (
+                _record_coverage(record).get(entry["coverage_field"])
+                if entry["coverage_field"] and isinstance(_record_coverage(record), dict)
+                else "not_applicable"
+            )
+            for name, record in records.items()
+        }
+        row = {
+            "measure": entry["id"],
+            "unit": entry["unit"],
+            "direction": entry["direction"],
+            "population": entry["population"],
+            "denominator": entry["denominator"],
+            "scenario": base.get("scenario"),
+            "size": base.get("size"),
+            "variant": base.get("variant"),
+            "policy": entry["baseline_policy"],
+            "synthetic": synthetic,
+            "advisory": bool(entry["advisory"]),
+            "values": values,
+            "adjacent": adjacent,
+            "cumulative": cumulative,
+            "coverage": coverage_row,
+            "status": status,
+            "reason": reason,
+            "finding_key": None,
+        }
+        if samples:
+            row["samples"] = samples
+        rows.append(row)
+
+    findings: list[Record] = []
+    obligation_preview: list[Record] = []
+    measures_by_id = {entry["id"]: entry for entry in measures}
+    for row in rows:
+        if row["advisory"] or row["status"] not in ("degraded", "blocked"):
+            continue
+        entry = measures_by_id[row["measure"]]
+        cause = f"excess_{row['measure']}" if row["status"] == "degraded" else "correctness_failure"
+        scenario = row["scenario"] if isinstance(row["scenario"], str) else "unknown"
+        size = row["size"]
+        policy = entry["baseline_policy"]
+        key = _digest({
+            "measure": row["measure"],
+            "scenario": scenario,
+            "size": size,
+            "policy": policy,
+            "cause": cause,
+        })
+        first_observed: Record = {
+            "interval": None, "revision": None,
+            "reason": "no persisted history supplied in slice A",
+        }
+        if history is not None:
+            first_observed = {
+                "interval": None, "revision": None,
+                "reason": "not previously observed in supplied history",
+            }
+            for item in history:
+                if isinstance(item, dict) and item.get("key") == key:
+                    raw_first = item.get("first_observed")
+                    if isinstance(raw_first, dict):
+                        first_observed = {
+                            "interval": raw_first.get("interval"),
+                            "revision": raw_first.get("revision"),
+                        }
+                    elif isinstance(item.get("interval"), str):
+                        first_observed = {
+                            "interval": item.get("interval"),
+                            "revision": item.get("revision"),
+                        }
+                    break
+        replay_command = entry["experiment"]
+        if "{" in replay_command:
+            try:
+                replay_command = replay_command.format(
+                    scenario=scenario, size=size, variant=row.get("variant") or ""
+                )
+            except (KeyError, ValueError):
+                pass
+        hypothesis = {
+            "label": "hypothesis",
+            "statement": (
+                f"{row['measure']} excess may be removable; validate with the independent replay "
+                "and correctness controls before claiming improvement"
+            ),
+            "status": "unverified",
+        }
+        obligation_draft = {
+            "title": f"Review {row['measure']} {cause} for {scenario} size {size}",
+            "kind": "decision",
+            "question": f"Should the observed {row['measure']} change be investigated with the independent replay?",
+            "cases": {cause: f"{row['measure']} {row['status']} for {scenario} size {size}"},
+            "links": {"measurement": [row["measure"]], "requirement": ["FR-77"]},
+            "preview_only": True,
+        }
+        finding = {
+            "key": key,
+            "measure": row["measure"],
+            "scenario": scenario,
+            "size": size,
+            "variant": row.get("variant"),
+            "policy": policy,
+            "cause": cause,
+            "status": row["status"],
+            "first_observed": first_observed,
+            "action_owner": entry["owner"],
+            "hypothesis": hypothesis,
+            "replay_command": replay_command,
+            "obligation_draft": obligation_draft,
+            "synthetic": row["synthetic"],
+        }
+        findings.append(finding)
+        obligation_preview.append(obligation_draft)
+        row["finding_key"] = key
+
+    approvals = [record.get("approval_writes") for record in records.values()]
+    approval_writes = sum(approvals) if all(type(item) is int for item in approvals) else None
+    historical = (
+        {"status": "available", "reason": "history explicitly supplied by caller"}
+        if history is not None
+        else {
+            "status": "unavailable",
+            "reason": "no qualifying historical revision supplied; controlled variant experiment is not a past regression",
+        }
+    )
+    return {
+        "version": 1,
+        "registry_version": current_registry.get("version"),
+        "base": _identity_summary(base),
+        "candidate": _identity_summary(candidate),
+        "reference": _identity_summary(reference),
+        "synthetic": synthetic,
+        "intervention": intervention,
+        "ok": not blocked,
+        "blocked": blocked,
+        "errors": errors,
+        "approval_writes": approval_writes,
+        "rows": rows,
+        "findings": findings,
+        "obligation_preview": obligation_preview,
+        "historical_comparison": historical,
+    }
+
+
+def _format_comparison(report: Record) -> str:
+    lines = [
+        f"comparison v{report.get('version')} · registry v{report.get('registry_version')}"
+        f" · synthetic {str(report.get('synthetic')).lower()} · ok {str(report.get('ok')).lower()}"
+    ]
+    if report.get("intervention"):
+        lines.append(f"intervention: {report['intervention']}")
+    for row in report.get("rows", []):
+        values = row.get("values", {})
+        lines.append(
+            f"{row.get('measure')} · {row.get('status')}"
+            f" · base {values.get('base', {}).get('raw')} ({values.get('base', {}).get('normalized')})"
+            f" · candidate {values.get('candidate', {}).get('raw')} ({values.get('candidate', {}).get('normalized')})"
+            f" · reference {values.get('reference', {}).get('raw')} ({values.get('reference', {}).get('normalized')})"
+            f" · adjacent {row.get('adjacent', {}).get('absolute')} ({row.get('adjacent', {}).get('relative')})"
+            f" · cumulative {row.get('cumulative', {}).get('absolute')} ({row.get('cumulative', {}).get('relative')})"
+            f" · coverage {row.get('coverage')}"
+        )
+        if row.get("advisory"):
+            lines.append("  advisory: timing/memory samples are uncertain without repeated same-version controls")
+        if row.get("reason"):
+            lines.append(f"  reason: {row.get('reason')}")
+    for finding in report.get("findings", []):
+        hypothesis = finding.get("hypothesis", {})
+        lines.append(
+            f"finding {finding.get('key')} · {finding.get('measure')} · {finding.get('cause')}"
+            f" · {finding.get('status')} · owner {finding.get('action_owner')}"
+            f" · {hypothesis.get('label')}: {hypothesis.get('statement')}"
+            f" · replay: {finding.get('replay_command')}"
+        )
+        draft = finding.get("obligation_draft", {})
+        lines.append(
+            f"  obligation_draft: {draft.get('title')}"
+            f" (preview_only={str(draft.get('preview_only')).lower()})"
+        )
+    historical = report.get("historical_comparison", {})
+    if isinstance(historical, dict):
+        lines.append(f"historical comparison: {historical.get('status')} · {historical.get('reason')}")
+    for item in report.get("errors", []):
+        lines.append(f"error: {item}")
+    return "\n".join(lines) + "\n"
+
+
 def _show(value: object) -> str:
     return "unknown" if value is None else str(value)
 
@@ -1761,6 +2419,11 @@ def main(argv: list[str] | None = None) -> int:
     replay_cmd.add_argument("--record", choices=("on", "off"), default="on")
     replay_cmd.add_argument("--source", type=Path, help="checkout to copy for a historical baseline replay")
     replay_cmd.add_argument("--json", action="store_true")
+    compare_cmd = commands.add_parser("compare", help="compare pinned replay observations without writes")
+    compare_cmd.add_argument("--base", type=Path, required=True)
+    compare_cmd.add_argument("--candidate", type=Path, required=True)
+    compare_cmd.add_argument("--reference", type=Path, required=True)
+    compare_cmd.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     root = Path.cwd()
     try:
@@ -1797,6 +2460,17 @@ def main(argv: list[str] | None = None) -> int:
             recorder.remove_session(root, args.session)
             print(f"Removed workflow effort session {args.session}")
             return 0
+        if args.command == "compare":
+            registry = load_measurement_registry()
+            base = _load_observation(args.base)
+            candidate = _load_observation(args.candidate)
+            reference = _load_observation(args.reference)
+            report = compare_observations(base, candidate, reference, registry=registry)
+            if args.json:
+                sys.stdout.write(json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
+            else:
+                sys.stdout.write(_format_comparison(report))
+            return 0 if report.get("ok") else 1
         if args.command == "replay":
             report = replay(
                 args.scenario, args.size, args.variant, args.record,

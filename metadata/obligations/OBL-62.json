@@ -1,0 +1,47 @@
+{
+  "title": "Compare pinned workflow effort observations deterministically and preview actionable findings for #48",
+  "kind": "development",
+  "question": "Can SpecMake compare pinned workflow effort observations deterministically, reject incompatible or untrusted inputs, and preview stable actionable findings without a new event format, store or automatic acceptance?",
+  "links": {
+    "requirement": [
+      "FR-77",
+      "FR-69",
+      "FR-70",
+      "FR-71",
+      "FR-74"
+    ],
+    "contract": [
+      "FM-67",
+      "FM-59",
+      "FM-60",
+      "FM-61",
+      "FM-64"
+    ],
+    "acceptance": [
+      "AC-78",
+      "AC-70",
+      "AC-71",
+      "AC-72",
+      "AC-75"
+    ],
+    "decision": [
+      "ADR-59",
+      "ADR-53",
+      "ADR-54"
+    ],
+    "constraint": [
+      "NFR-04"
+    ]
+  },
+  "cases": {
+    "measurement-registry-and-series": "Validate the versioned static registry, deterministic entries, unmeasured #45/#47 placeholders, null versus zero, exact fixed-reference series, zero baseline and equal per-unit growth in AC-78.",
+    "comparison-validation-negative-controls": "Reject or block dirty/unpinned, incompatible, removed-scenario, tampered-summary, candidate-override, approval-mutation, unknown-coverage and bad-comparator inputs while preserving files, receipts and Git state in AC-78.",
+    "controlled-variant-and-timing-uncertainty": "Verify #35 fixed 10/100 consumer replays, independent oracle counts and outcomes, explicit repeated-to-shared intervention, advisory timing/memory samples, no composite score and unavailable historical comparison in AC-78.",
+    "finding-preview-and-obligation-draft": "Share stable finding keys for repeated causes, expose first observed interval only with supplied history, include owner, labelled hypothesis, exact replay command and obligation preview without persistence in AC-78."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

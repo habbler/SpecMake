@@ -185,6 +185,7 @@ specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kin
 <a href="#use-FR-74">FR-74 · Print the pre-PR readiness summary</a>
 <a href="#use-FR-75">FR-75 · Record per-test timings</a>
 <a href="#use-FR-76">FR-76 · Report identity collisions and reservations</a>
+<a href="#use-FR-77">FR-77 · Compare pinned workflow effort observations</a>
 </details>
 <details><summary>Runtime coverage</summary>
 <a href="#use-FR-57">FR-57 · Measure mutation evidence</a>
@@ -422,6 +423,12 @@ specmake test --change change.json</pre>
 <pre>specmake identities collisions BASE HEAD
 specmake identities reserve --authority-ref main --expect FULL_SHA --issue 50 --ids FR-76
 specmake identities check --authority main --candidate HEAD --issue 50</pre>
+</section>
+<section id="use-FR-77">
+<small><a href="#FR-77">FR-77</a></small>
+<h3>Compare pinned workflow effort observations</h3>
+<p>Compare saved replay version 1 records against a fixed reference. Inspect deterministic rows, coverage, stable finding keys and obligation previews without automatic acceptance, persistence or tracker writes.</p>
+<pre>python3 tools/workflow_effort.py compare --base BASE.json --candidate TIP.json --reference REF.json --json</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="#FR-01">FR-01</a> · Partial</small>

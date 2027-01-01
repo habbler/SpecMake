@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "required_scenarios": [
+    "shared",
+    "guidance",
+    "typing",
+    "collision"
+  ],
+  "measures": [
+    {
+      "id": "planner_calls",
+      "status": "active",
+      "summary_field": "planner_calls",
+      "metric_field": null,
+      "source": "summary.planner_calls",
+      "owner": "SpecMake workflow guidance",
+      "question": "How many shared-preservation planner calls were executed for the fixed workload?",
+      "unit": "calls",
+      "direction": "lower_is_better",
+      "population": "one pinned replay scenario, size and variant",
+      "denominator": "scenario consumers (size)",
+      "scenario": "workflow_replay",
+      "instrument_version": "1",
+      "comparison": "deterministic_count",
+      "baseline_policy": "fixed_reference",
+      "expected_overhead": "one aggregate event per planner call",
+      "cadence": "explicit local replay",
+      "validity": [
+        "clean pinned revision",
+        "matching instrument, fixture, configuration, environment and cache identity",
+        "internal instrumentation and planner coverage available",
+        "independent oracle and normalized outcome match"
+      ],
+      "guardrails": [
+        "correctness and coverage before work counts",
+        "no composite score",
+        "fixed reference is never rewritten"
+      ],
+      "experiment": "python3 tools/workflow_effort.py replay --scenario {scenario} --size {size} --variant {variant} --record on --json",
+      "coverage_field": "planner",
+      "advisory": false
+    },
+    {
+      "id": "consumer_visits",
+      "status": "active",
+      "summary_field": "consumer_visits",
+      "metric_field": null,
+      "source": "summary.consumer_visits",
+      "owner": "SpecMake workflow guidance",
+      "question": "How many consumer visits did the fixed planner workload perform?",
+      "unit": "visits",
+      "direction": "lower_is_better",
+      "population": "one pinned replay scenario, size and variant",
+      "denominator": "scenario consumers (size)",
+      "scenario": "workflow_replay",
+      "instrument_version": "1",
+      "comparison": "deterministic_count",
+      "baseline_policy": "fixed_reference",
+      "expected_overhead": "one aggregate count per planner call",
+      "cadence": "explicit local replay",
+      "validity": [
+        "clean pinned revision",
+        "matching instrument, fixture, configuration, environment and cache identity",
+        "internal instrumentation and planner coverage available",
+        "independent oracle and normalized outcome match"
+      ],
+      "guardrails": [
+        "correctness and coverage before work counts",
+        "no composite score",
+        "fixed reference is never rewritten"
+      ],
+      "experiment": "python3 tools/workflow_effort.py replay --scenario {scenario} --size {size} --variant {variant} --record on --json",
+      "coverage_field": "planner",
+      "advisory": false
+    },
+    {
+      "id": "internal_repeats",
+      "status": "active",
+      "summary_field": "internal_repeats",
+      "metric_field": null,
+      "source": "summary.internal_repeats",
+      "owner": "SpecMake workflow guidance",
+      "question": "How many repeated internal operations were observed after the first?",
+      "unit": "repeats",
+      "direction": "lower_is_better",
+      "population": "one pinned replay scenario, size and variant",
+      "denominator": "scenario consumers (size)",
+      "scenario": "workflow_replay",
+      "instrument_version": "1",
+      "comparison": "deterministic_count",
+      "baseline_policy": "fixed_reference",
+      "expected_overhead": "derived from recorded event digests",
+      "cadence": "explicit local replay",
+      "validity": [
+        "clean pinned revision",
+        "matching instrument, fixture, configuration, environment and cache identity",
+        "internal instrumentation and planner coverage available",
+        "independent oracle and normalized outcome match"
+      ],
+      "guardrails": [
+        "correctness and coverage before work counts",
+        "no composite score",
+        "fixed reference is never rewritten"
+      ],
+      "experiment": "python3 tools/workflow_effort.py replay --scenario {scenario} --size {size} --variant {variant} --record on --json",
+      "coverage_field": "planner",
+      "advisory": false
+    },
+    {
+      "id": "validator_runs",
+      "status": "active",
+      "summary_field": "validator_runs",
+      "metric_field": null,
+      "source": "summary.validator_runs",
+      "owner": "SpecMake workflow validators",
+      "question": "How many real validator launches were executed?",
+      "unit": "launches",
+      "direction": "lower_is_better",
+      "population": "one pinned replay scenario, size and variant",
+      "denominator": "scenario consumers (size)",
+      "scenario": "workflow_replay",
+      "instrument_version": "1",
+      "comparison": "deterministic_count",
+      "baseline_policy": "fixed_reference",
+      "expected_overhead": "one aggregate count per validator launch",
+      "cadence": "explicit local replay",
+      "validity": [
+        "clean pinned revision",
+        "matching instrument, fixture, configuration, environment and cache identity",
+        "internal instrumentation and validator launch coverage available",
+        "independent oracle and normalized outcome match"
+      ],
+      "guardrails": [
+        "correctness and coverage before work counts",
+        "no composite score",
+        "fixed reference is never rewritten"
+      ],
+      "experiment": "python3 tools/workflow_effort.py replay --scenario {scenario} --size {size} --variant {variant} --record on --json",
+      "coverage_field": "validator_launches",
+      "advisory": false
+    },
+    {
+      "id": "engine_time_ms",
+      "status": "unmeasured",
+      "summary_field": null,
+      "metric_field": "engine_time_ms",
+      "source": "metrics.engine_time_ms",
+      "owner": "#45 benchmark producer",
+      "question": "What is the paired elapsed engine time for the same pinned workload?",
+      "unit": "ms",
+      "direction": "lower_is_better",
+      "population": "paired benchmark cell over a pinned fixture, configuration and environment",
+      "denominator": "measured sample",
+      "scenario": "engine_benchmark",
+      "instrument_version": "1",
+      "comparison": "timing_sample",
+      "baseline_policy": "paired_same_version_controls",
+      "expected_overhead": "adapter overhead recorded separately",
+      "cadence": "explicit benchmark profile",
+      "validity": [
+        "same runner, interpreter and cache condition",
+        "repeated paired same-version controls",
+        "noise calibration before any wall-time claim"
+      ],
+      "guardrails": [
+        "advisory and uncertain in slice A",
+        "no hard acceptance threshold",
+        "no composite score"
+      ],
+      "experiment": "#45 paired benchmark adapter emits replay V1 metrics.engine_time_ms samples",
+      "coverage_field": null,
+      "advisory": true
+    },
+    {
+      "id": "engine_peak_memory_bytes",
+      "status": "unmeasured",
+      "summary_field": null,
+      "metric_field": "engine_peak_memory_bytes",
+      "source": "metrics.engine_peak_memory_bytes",
+      "owner": "#45 benchmark producer",
+      "question": "What peak memory was observed for the same pinned workload?",
+      "unit": "bytes",
+      "direction": "lower_is_better",
+      "population": "paired benchmark cell over a pinned fixture, configuration and environment",
+      "denominator": "measured sample",
+      "scenario": "engine_benchmark",
+      "instrument_version": "1",
+      "comparison": "memory_sample",
+      "baseline_policy": "paired_same_version_controls",
+      "expected_overhead": "adapter overhead recorded separately",
+      "cadence": "explicit benchmark profile",
+      "validity": [
+        "same runner, interpreter and cache condition",
+        "repeated paired same-version controls",
+        "platform counter semantics disclosed or null with reason"
+      ],
+      "guardrails": [
+        "advisory and uncertain in slice A",
+        "no hard acceptance threshold",
+        "no composite score"
+      ],
+      "experiment": "#45 paired benchmark adapter emits replay V1 metrics.engine_peak_memory_bytes samples",
+      "coverage_field": null,
+      "advisory": true
+    },
+    {
+      "id": "time_to_feedback_ms",
+      "status": "unmeasured",
+      "summary_field": null,
+      "metric_field": "time_to_feedback_ms",
+      "source": "metrics.time_to_feedback_ms",
+      "owner": "#47 feedback timing producer",
+      "question": "How long does the same pinned workflow take to return feedback?",
+      "unit": "ms",
+      "direction": "lower_is_better",
+      "population": "paired feedback-timing cell over a pinned fixture, configuration and environment",
+      "denominator": "measured sample",
+      "scenario": "feedback_timing",
+      "instrument_version": "1",
+      "comparison": "timing_sample",
+      "baseline_policy": "paired_same_version_controls",
+      "expected_overhead": "recorder or runner overhead recorded separately",
+      "cadence": "explicit feedback timing profile",
+      "validity": [
+        "same runner, interpreter and cache condition",
+        "repeated paired same-version controls",
+        "noise calibration before any wall-time claim"
+      ],
+      "guardrails": [
+        "advisory and uncertain in slice A",
+        "no hard acceptance threshold",
+        "no composite score"
+      ],
+      "experiment": "#47 feedback timing adapter emits replay V1 metrics.time_to_feedback_ms samples",
+      "coverage_field": null,
+      "advisory": true
+    }
+  ]
+}
