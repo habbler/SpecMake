@@ -720,6 +720,89 @@
       "requirement": "FR-75",
       "target": "python",
       "title": "Record focused per-test timings and mark custom commands unavailable"
+    },
+    {
+      "case": "AC-78",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "compare": {
+            "approval_writes": 0,
+            "consumer_visits": {
+              "base": 100,
+              "candidate": 10,
+              "reference": 100,
+              "status": "improved"
+            },
+            "error_count": 0,
+            "exit_code": 0,
+            "internal_repeats": {
+              "base": 9,
+              "candidate": 0,
+              "reference": 9,
+              "status": "improved"
+            },
+            "intervention": "repeated_to_shared",
+            "planner_calls": {
+              "base": 10,
+              "candidate": 1,
+              "reference": 10,
+              "status": "improved"
+            }
+          },
+          "fixture_git_clean": true,
+          "repeated": {
+            "approval_writes": 0,
+            "consumer_visits": 100,
+            "exit_code": 0,
+            "internal_repeats": 9,
+            "planner_calls": 10,
+            "tracked_files_unchanged": true
+          },
+          "shared": {
+            "approval_writes": 0,
+            "consumer_visits": 10,
+            "exit_code": 0,
+            "internal_repeats": 0,
+            "planner_calls": 1,
+            "tracked_files_unchanged": true
+          }
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "tampered persisted summary and unavailable coverage were rejected as blocked",
+        "test": "test_workflow_effort.Recording.test_compare_rejects_bad_or_incomplete_observations"
+      },
+      "id": "CLM-78-MEASUREMENT",
+      "observations": [
+        {
+          "case_id": "AC-78",
+          "case_path": "tests/abstract/workflow-effort.md",
+          "check": "test_workflow_effort.Recording.test_compare_rejects_bad_or_incomplete_observations",
+          "config": {
+            "claim": "CLM-78-MEASUREMENT",
+            "scenario": "CLM-78-MEASUREMENT"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-78-MEASUREMENT",
+          "inputs": [
+            {
+              "kind": "file",
+              "path": "tools/workflow_measurements.json"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "tools/workflow_effort.py",
+          "subject_kind": "file",
+          "test_paths": [
+            "tests/python/test_workflow_effort.py"
+          ]
+        }
+      ],
+      "requirement": "FR-77",
+      "target": "python",
+      "title": "Compare pinned workflow effort observations deterministically"
     }
   ],
   "producers": {

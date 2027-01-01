@@ -56,7 +56,9 @@
     "tools/readiness_evidence.py",
     "tools/mutation_catalogue.py",
     "metadata/mutation-policy.json",
-    ".github/workflows/traceability.yml"
+    ".github/workflows/traceability.yml",
+    "tools/workflow_effort.py",
+    "tools/workflow_measurements.json"
   ],
   "test_links": "semantic",
   "requirements": {
@@ -596,6 +598,13 @@
       [
         "AC-76"
       ]
+    ],
+    "FR-77": [
+      "implemented",
+      "Compare pinned workflow effort observations deterministically with a versioned static registry, independent validation and stable actionable finding preview without a new event format or store.",
+      [
+        "AC-78"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -1095,6 +1104,16 @@
       ],
       [
         "FR-75"
+      ]
+    ],
+    [
+      "G9 · Workflow measurement comparison",
+      "Meet AC-78 with a versioned static registry, deterministic comparison, independent controls and actionable finding preview.",
+      [
+        "OBL-62"
+      ],
+      [
+        "FR-77"
       ]
     ]
   ],

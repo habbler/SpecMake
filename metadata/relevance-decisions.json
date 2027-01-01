@@ -1090,42 +1090,42 @@
     "state": "intentional"
   },
   "FR-71:dependency:BR-01": {
-    "fingerprint": "6c1fbc6c5d916d571ea07c5dadb2d1a7f63a8bb5475267000508db0eec5bbda6",
+    "fingerprint": "495b232330befc4c762d6df006735fd016d2541d820743ccdf5584d9b52af70b",
     "reason": "Frozen replay fixtures and oracles exercise decisions on disposable copies without changing decision-preservation implementation.",
     "state": "intentional"
   },
   "FR-71:dependency:BR-03": {
-    "fingerprint": "bd0db96947bfcb0aa79d21c8df28ff1309a4fa37c187746fe8fc25f131e948c6",
+    "fingerprint": "92fb21c04b103789a5b89d8933565e812e3e18ec891d3001ccf20edf32ba3568",
     "reason": "Replay copies and fixed inputs remain offline and reproducible without changing general recovery or obligation merge semantics.",
     "state": "intentional"
   },
   "FR-71:dependency:FR-65": {
-    "fingerprint": "c6c62c16a9f5aa45ae22faf0936f9bfbae4b903676816d912485ea314f01384b",
+    "fingerprint": "8dff27a2f475c7a8e4e5911738550e763c535fe3fb187f8bac85b8c36b71e8ba",
     "reason": "Guidance replay checks existing pending behavioural claims without changing claim schema, provenance evaluation or promotion gates.",
     "state": "intentional"
   },
   "FR-71:dependency:FR-66": {
-    "fingerprint": "8da577002d9d7e78b5dfb0e6abe6e305db6e46d453e3170b4f77572de90d385e",
+    "fingerprint": "089d5be382f57d97a5204d566da259222c3892d0db53129bc6f9e6facca2ace6",
     "reason": "Guidance replay observes the existing evaluator round trip without changing isolated mutation replay or public redaction rules.",
     "state": "intentional"
   },
   "FR-71:dependency:FR-67": {
-    "fingerprint": "a99b313a6e465e2cb767ba03e1e292b614af53381584dfa3ba3d67c4a44e5b88",
+    "fingerprint": "0719f056643469eb8f5a6af0ab00f2186a12b8e29086d07a94ebd7a2eec89edc",
     "reason": "Guidance replay checks pending and supported next-action output without altering pure dependency-ordered guidance projection.",
     "state": "intentional"
   },
   "FR-71:dependency:FR-68": {
-    "fingerprint": "52dc68f8350d2535ddb222a1e338172b904d1559d31fbb1d5d93069cead1973b",
+    "fingerprint": "3f3389fd9dc6c346d7ef1a82dcadfc03040be98e4f7a6ba49f0035086d6a6156",
     "reason": "Replay scope excludes review renewal inspection and does not modify renewal diff or advisory grouping behavior.",
     "state": "intentional"
   },
   "FR-71:dependency:FR-69": {
-    "fingerprint": "377526918c499b9917f2d9b0d229a0062376b4187e24f5ba3eba08ea3e23947e",
+    "fingerprint": "533ba84e507bea68f1f70c39e10b7db9b030fcf07b1d356fb0acd15f26f5ca92",
     "reason": "Frozen replays exercise the local recorder and version 1 export without changing bounded storage or redaction rules.",
     "state": "intentional"
   },
   "FR-71:dependency:FR-70": {
-    "fingerprint": "1e1d4cc45e53497614baeb91ecb387f26328d1cd3e980fe77e26e00576fe2444",
+    "fingerprint": "0774c629afe8be0c34ccd53a9afad0ad6ef2621134785780887aced7d3886660",
     "reason": "Replay oracles validate internal planner and validator facts without changing instrumentation accounting or warning behavior.",
     "state": "intentional"
   },
@@ -1297,6 +1297,46 @@
   "FR-75:text:Python": {
     "fingerprint": "45530cc176329e72b4d2e03a9735b5357c32f2ef33865b9790e06467bccde742",
     "reason": "Python identifies the unittest runtime; timing capture wraps the local runner without requiring the Python observation provider.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:BR-01": {
+    "fingerprint": "c8da2cf01b189aef3deb7ce9c0f7cc98254d618c72dab7b933a26efe2b4a48ed",
+    "reason": "Comparison reuses existing evidence and export checks without changing general evidence preservation or recovery semantics.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:BR-03": {
+    "fingerprint": "74d1fec00fc17b04c55f73ffe5fd52e3a4e8ad1e4702295712ba5e2d1efeb528",
+    "reason": "Comparison is read-only over supplied local observations and does not change recovery or obligation merge behavior.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:FR-12": {
+    "fingerprint": "a2bf1da285777e38193024d4cee1c56e349fe933e9e85d1c72e2242a6846a4b3",
+    "reason": "Comparison consumes saved replay observations and independent oracle fields without changing cross-dependency verification or source scanning.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:FR-69": {
+    "fingerprint": "e2a4a09bc7293d1c1635a111884f9a59ca8d6114b41860d9b71ba150e01361dc",
+    "reason": "Comparison reads existing version 1 export and summary fields without changing bounded recorder storage, redaction or export semantics.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:FR-70": {
+    "fingerprint": "765bc1d93c3802071f1247a293286ae91a75b2f619d4fd4c7e26c96f03b40004",
+    "reason": "Comparison consumes recorded planner and validator facts without changing preservation planning instrumentation or advisory warnings.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:FR-71": {
+    "fingerprint": "d088db2c928b9940bee2b7967ef0ad3e215550d325b3bcc49dca1f4945f1b477",
+    "reason": "Comparison consumes frozen replay reports and existing independent oracle definitions without changing replay execution, fixtures or on/off controls.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:FR-74": {
+    "fingerprint": "f0860e1f8926342da9ece26a3512f7773eba499f5a9fe6c18428ac5739822f4a",
+    "reason": "Slice A is a developer comparison tool and does not change the pre-PR readiness summary, growth accounting or unavailable measurement projection.",
+    "state": "intentional"
+  },
+  "FR-77:dependency:NFR-04": {
+    "fingerprint": "fa4c5de1095562ba1fd35adac26001d1b10649b694d52b0e379b84c6cd9a4334",
+    "reason": "Slice A reports advisory timing and memory samples without claiming broad latency budgets or executed benchmark campaigns.",
     "state": "intentional"
   }
 }

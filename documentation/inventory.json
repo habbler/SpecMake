@@ -728,7 +728,7 @@
       "AC-71",
       "FM-61"
     ],
-    "digest": "78d9836101a5ada004f1f7d1ad7e480a64e3b47422c157a1c35f6a2da1a18af7",
+    "digest": "7c6a5f19057909fc65d3d78c5a0c136d535c093d0b8dee9d34ab861eea784bdc",
     "id": "AC-72",
     "path": "tests/abstract/workflow-effort.md",
     "title": "Frozen scenario replays, on/off comparison and negative controls"
@@ -786,6 +786,19 @@
     "id": "AC-77",
     "path": "tests/abstract/identity-reservations.md",
     "title": "Historical collisions, fixtures and reservation controls"
+  },
+  {
+    "depends": [
+      "AC-70",
+      "AC-71",
+      "AC-72",
+      "AC-75",
+      "FM-67"
+    ],
+    "digest": "5d224b72d9211513b0b363546dced59b36f6ac71371698c1bdeec21435251377",
+    "id": "AC-78",
+    "path": "tests/abstract/workflow-effort.md",
+    "title": "Deterministic measurement comparison, actionable findings and independent controls"
   },
   {
     "depends": [
@@ -1398,7 +1411,7 @@
       "FR-70",
       "FR-71"
     ],
-    "digest": "87922e4d3ed92b601c139593b5ae75a3af843d068d4c4fd03fcafc4082a0bca2",
+    "digest": "ac1a0e537d4ece4056cdad6efb4940c3a84e4302e930b369aaf9e45284c73244",
     "id": "ADR-53",
     "path": "architecture/decisions/workflow-effort.md",
     "title": "Opt-in local recorder with one version 1 export projection"
@@ -1463,6 +1476,21 @@
     "id": "ADR-58",
     "path": "architecture/decisions/evidence-guidance.md",
     "title": "Bounded per-evaluation binding digest memo"
+  },
+  {
+    "depends": [
+      "AC-78",
+      "ADR-01",
+      "ADR-53",
+      "ADR-54",
+      "FM-67",
+      "FR-77",
+      "NFR-04"
+    ],
+    "digest": "601c248774e1a231652219aa765cae422b3bebf8717a7bcd1a11dcb5249de46a",
+    "id": "ADR-59",
+    "path": "architecture/decisions/workflow-effort.md",
+    "title": "Versioned static measurement registry and read-only comparison over replay V1"
   },
   {
     "depends": [
@@ -2416,7 +2444,7 @@
       "FM-60",
       "FR-71"
     ],
-    "digest": "6d4f0f79cf6b3b534b3decfe598834fe1e620f8a9a204e2b92d50d859c1f1aed",
+    "digest": "a6a5262efa2aeff137f8cec615667849ce1503ce72d03e3f190c676296fefce1",
     "id": "FM-61",
     "path": "specifications/formal/workflow-effort.md",
     "title": "Frozen replays, independent oracles and on/off comparison"
@@ -2475,6 +2503,20 @@
     "id": "FM-66",
     "path": "specifications/formal/identity-reservations.md",
     "title": "Cross-revision collision and reservation validation"
+  },
+  {
+    "depends": [
+      "FM-59",
+      "FM-60",
+      "FM-61",
+      "FM-64",
+      "FR-77",
+      "NFR-04"
+    ],
+    "digest": "199f84db98f000cecdc213fa54ac109b50735dd3b89c1b34291449865cd29d1e",
+    "id": "FM-67",
+    "path": "specifications/formal/workflow-effort.md",
+    "title": "Deterministic measurement comparison, validation and finding identity"
   },
   {
     "depends": [
@@ -3312,7 +3354,7 @@
       "FR-69",
       "FR-70"
     ],
-    "digest": "5954c3dadebd8c7c7084715acbbe680b42ff0a3584c5060e030a068713dfa02f",
+    "digest": "db3edfb5627674c7753115e96dacce4e59ec60aa81fdacbd35ccebaae298a222",
     "id": "FR-71",
     "path": "specifications/functional/workflow-effort.md",
     "title": "Replay frozen workflow scenarios with independent oracle checks and negative controls"
@@ -3390,6 +3432,22 @@
     "id": "FR-76",
     "path": "specifications/functional/identity-reservations.md",
     "title": "Report identity collisions and validate reservations before integration"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-12",
+      "FR-69",
+      "FR-70",
+      "FR-71",
+      "FR-74",
+      "NFR-04"
+    ],
+    "digest": "f92aee3efa22f2a23a506d71eef9accd693e3fe06daebd938139c82ce3b847fa",
+    "id": "FR-77",
+    "path": "specifications/functional/workflow-effort.md",
+    "title": "Compare pinned workflow effort observations deterministically and preview actionable findings"
   },
   {
     "depends": [
@@ -3820,7 +3878,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c",
+    "digest": "9e27cccb710d5d55f6a360ae779a5fa11687ecd0c63ffa0a61b360de3b94eea0",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -4109,10 +4167,11 @@
       "FR-73",
       "FR-74",
       "FR-75",
+      "FR-77",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d",
+    "digest": "d90d838164d996c185215d068c42476eec8f04444fd13fee94e8c02ac3714f0f",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"

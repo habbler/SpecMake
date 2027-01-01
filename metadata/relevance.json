@@ -1346,6 +1346,31 @@
       "component": "Workflows",
       "process": "Guide",
       "requirement": "FR-75"
+    },
+    "work-77-guidance": {
+      "component": "Guidance",
+      "process": "Verify",
+      "requirement": "FR-77"
+    },
+    "work-77-queries": {
+      "component": "Queries",
+      "process": "Explore",
+      "requirement": "FR-77"
+    },
+    "work-77-runner": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-77"
+    },
+    "work-77-status": {
+      "component": "Status",
+      "process": "Assess",
+      "requirement": "FR-77"
+    },
+    "work-77-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-77"
     }
   },
   "flows": [
@@ -1584,7 +1609,8 @@
     "FR-73": null,
     "FR-74": null,
     "FR-76": null,
-    "FR-75": null
+    "FR-75": null,
+    "FR-77": null
   },
   "steps": [
     [

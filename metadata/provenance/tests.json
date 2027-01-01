@@ -1,5 +1,5 @@
 {
-  "inputs": "a23b21fe074b77181036278fbf5e22c36fcee5b2984d64722e95121396a12b0b",
+  "inputs": "8304f72af638b2e4a03dfae88dd2dfec4d265df0538e1565bea40a74c94ecabe",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -370,9 +370,13 @@
     "test_trusted_producer.TrustedProducerTests.test_timing_scenario_failure_and_unavailable_controls",
     "test_trusted_producer.TrustedProducerTests.test_timing_scenario_good_fixture_durable_observation",
     "test_workflow_effort.Recording.test_checked_in_v1_example_and_classification",
+    "test_workflow_effort.Recording.test_compare_cli_baseline_intervention_preview_and_isolation",
+    "test_workflow_effort.Recording.test_compare_controlled_variant_and_timing_uncertainty",
+    "test_workflow_effort.Recording.test_compare_rejects_bad_or_incomplete_observations",
     "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings",
     "test_workflow_effort.Recording.test_event_repeat_retry_recovery_and_planner_warning",
     "test_workflow_effort.Recording.test_invalid_session_operations_rejected_before_spawn",
+    "test_workflow_effort.Recording.test_measurement_registry_and_comparison_series",
     "test_workflow_effort.Recording.test_replay_result_identity_and_omitted_validator_witness",
     "test_workflow_effort.Recording.test_replay_scenarios_on_off_and_negative_controls",
     "test_workflow_effort.Recording.test_session_lifecycle_export_and_redaction",
