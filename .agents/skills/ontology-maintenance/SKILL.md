@@ -18,3 +18,4 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Use `specmake graph show ontology:specmake:1:kind:Requirement` to inspect a reflected kind and compare its identity with the authoritative schema.
 - Use `specmake learn observations.json --at HEAD` in a pinned checkout and review independent sources and conflicts. The output proposes changes without applying them.
 - Adapt `specmake compose manifest.json --from sales@2/Order --to plant --context '{"mode":"direct"}'` to the declared endpoints. Check a mismatched context too. Do not assume reverse or transitive mappings.
+- Inspect a target-neutral mapping selection with `specmake types examples/typed-accounting/types.json --use invoice` and review ambiguity, gap diagnostics, basis and excluded witnesses without generating code.

@@ -474,6 +474,124 @@ Policy authority uses an external pinned approval record supplied outside the ca
 <p>Rejected alternatives: flattening or re-instantiating test cases (breaks class/module fixtures); sorting individual test cases across classes (breaks fixture groups); reordering custom suites or bypassing <code>load_tests</code>; promoting partial fail-fast results to the full receipt; adding a persistent scheduler or parallel scheduler in this slice (kept separate for #60/#73); reusing prior receipts from ordering hints (requires a separately reviewed evidence protocol and fails the #70 boundary control).</p>
 <div class="links">Depends on <a href="ac.html#AC-80">AC-80</a> <a href="fm.html#FM-69">FM-69</a> <a href="fr.html#FR-79">FR-79</a></div>
 </article>
+<article id="ADR-65"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/architecture/decisions/type-mapping-selector.md">Source ↗</a><a class="id" href="#ADR-65">ADR-65</a><h3>Read-only target-neutral mapping selector and frozen Selection interface</h3>
+<p>Deliver issue #78 as one narrow selector over the existing FR-43 composition result, with no Python renderer and no change to FR-48/FM-34/AC-49/OBL-39 completion. Add a sibling versioned catalog format and one pure <code>select(catalog, composed, use) -&gt; Selection | Gaps</code>; never extend the FR-43 ontology manifest with target-specific fields, guess cross-namespace bridges, coerce subclasses or treat equal carriers as equal meanings. Structural validation covers the whole catalog, semantic selection considers only the requested use and its referenced roles, and a complete selection never falls back from an absent or incompatible pin, a stale basis or a first/latest match. Keep partial and lossy relations visible; only <code>unitEquals</code> with a declared finite member and <code>WrongCurrency</code> failure is supported as a partial conversion, and lossy rows cannot serve a lossless use.</p>
+<p>The catalog has exact keys <code>schema</code> (integer 1), <code>ontology</code> (root-relative path), <code>uses</code> and <code>bindings</code>. Each use has <code>profile</code>, string <code>context</code>, and nonempty <code>roles</code> mapping role names to <code>{source, pin?}</code>. Each binding key is <code>&lt;id&gt;@&lt;version&gt;</code>; row fields are <code>source</code>, <code>profile</code>, <code>origin</code>, <code>when</code> (string map), <code>standing</code> in <code>proposed|accepted|rejected|retired</code>, optional <code>basis</code>, <code>symbol</code>, <code>shape</code>, <code>relation</code>, <code>preserves</code>, and <code>residual</code>. Unknown fields, duplicate JSON keys, malformed version tokens, booleans as integers, unbounded or out-of-range scales and inconsistent property claims are malformed input (exit 2). Shapes are the closed tagged grammar nominal(<code>carrier: &quot;int&quot;</code>), finite(nonempty unique <code>members</code>), indexed(<code>unit</code>, integer <code>scale</code> 0..9), presence(<code>item</code>, boolean <code>supports_unknown</code>), and sequence(<code>item</code>, integer <code>min &gt;= 0</code>, <code>max &gt;= min</code> or null). Relations are exact, partial(<code>predicate: &quot;unitEquals&quot;</code>, <code>member</code>, <code>failure: &quot;WrongCurrency&quot;</code>; other predicates/failures are semantic unsupported-conversion gaps), and lossy(nonempty <code>policy</code>, nonempty unique <code>lost</code>; ineligible for lossless use). Shape preservation claims are nominal <code>identity</code>; finite <code>member-identity</code>; indexed <code>unit</code>, <code>minor-units</code>, <code>scale</code>; presence <code>presence-tag</code>, <code>payload</code>, and <code>unknown</code> only when <code>supports_unknown</code> is true; sequence <code>element-identity</code>, <code>order</code>, <code>bounds</code>. <code>preserves</code> and <code>lost</code> must be disjoint and residual strings are nonempty.</p>
+<p>Diagnostic codes are exactly <code>missing_mapping</code>, <code>ambiguous_mapping</code>, <code>stale_basis</code>, <code>unaccepted_mapping</code>, <code>unknown_context</code>, <code>context_mismatch</code>, <code>version_mismatch</code>, <code>unmet_pin</code>, <code>unresolved_reference</code>, <code>cyclic_shape</code>, <code>symbol_collision</code>, <code>lossy_conversion</code>, <code>unsupported_conversion</code> and <code>cross_namespace_conversion</code>. Excluded-witness reasons are <code>unaccepted_standing</code>, <code>stale_basis</code>, <code>unknown_context</code>, <code>context_mismatch</code> and <code>not_pinned</code>.</p>
+<p>Use existing <code>incremental.canonical</code> and <code>incremental.checksum</code>. For a row key and composed concepts/ontologies, let <code>semantic_fields</code> be the exact validated values of <code>source</code>, <code>profile</code>, <code>origin</code>, <code>when</code>, <code>symbol</code>, <code>shape</code>, <code>relation</code>, <code>preserves</code> and <code>residual</code> (excluding standing and basis), and let <code>refs</code> be the sorted unique set of the row source plus any shape <code>unit</code>/<code>item</code> reference. Let <code>import_pins(refs)</code> be <code>[[ns, version, sorted(imports)]]</code> over the transitive import closure of namespaces of <code>refs</code>, and <code>registry_kinds(refs)</code> be sorted <code>[[kind, parent]]</code> for each concept type of <code>refs</code> and its ancestor chain in the vocabulary registry. Then <code>source_basis = checksum(&quot;type-source@1&quot;, canonical([&quot;type-source@1&quot;, source, concepts[source], import_pins([source]), registry_kinds([source])]))</code>, <code>binding_basis = checksum(&quot;type-mapping@1&quot;, canonical([&quot;type-mapping@1&quot;, key, semantic_fields, source, [[ref, concepts[ref]] for ref in refs], import_pins(refs), registry_kinds(refs)]))</code>, <code>catalog_digest = checksum(&quot;type-catalog@1&quot;, canonical(catalog))</code>, and <code>candidate_set_digest = checksum(&quot;type-candidates@1&quot;, canonical([&quot;type-candidates@1&quot;, use, [[role, sorted matching rows represented as {binding, source, origin, version, scale, standing, when}]]]))</code> over roles sorted by name, including empty lists for absence. Composition <code>revisions</code> come unchanged from <code>composition.compose(document)</code>.</p>
+<p>The CLI <code>specmake types &lt;catalog&gt; --use &lt;name&gt;</code> reads both paths with <code>records.load</code> and <code>project.local</code>, writes nothing, prints deterministic sorted JSON and exits 0 complete, 1 semantic gaps and 2 malformed input. Complete and gap JSON both contain exact top-level keys <code>schema</code>, <code>status</code>, <code>use</code>, <code>profile</code>, <code>context</code>, <code>roles</code>, <code>symbols</code>, <code>obligations</code>, <code>excluded</code>, <code>candidate_set_digest</code>, <code>gaps</code>, <code>provenance</code>; <code>provenance</code> has exact keys <code>revisions</code> and <code>catalog</code>. Complete has <code>status: &quot;complete&quot;</code>, sorted <code>roles</code>, reverse <code>symbols</code>, sorted unique <code>obligations</code>, sorted <code>excluded</code>, <code>gaps: []</code>; gaps has <code>status: &quot;gaps&quot;</code>, empty <code>roles</code>, <code>symbols</code> and <code>obligations</code>, nonempty sorted <code>gaps</code>. Each role has exact keys <code>role</code>, <code>binding</code>, <code>source</code>, <code>symbol</code>, <code>shape</code>, <code>relation</code>, <code>preserves</code>, <code>residuals</code>, <code>origin</code>, <code>binding_basis</code>, <code>source_basis</code> with sorted preserves/residuals. Each gap has exact keys <code>code</code>, <code>use</code>, <code>role</code>, <code>source</code>, <code>candidates</code>, <code>premises</code>, with sorted candidate identities <code>{binding, source, origin, version, scale, standing}</code> and sorted premise strings. Each excluded witness has exact keys <code>role</code>, <code>binding</code>, <code>source</code>, <code>origin</code>, <code>version</code>, <code>scale</code>, <code>standing</code>, <code>reason</code>. Output contains no timestamps or machine paths.</p>
+<p>Frozen Python declarations for B:</p>
+<p>```python
+from dataclasses import dataclass
+from typing import Literal, Mapping, Sequence</p>
+<p>Shape = NominalShape | FiniteShape | IndexedShape | PresenceShape | SequenceShape
+Relation = ExactRelation | PartialRelation | LossyRelation</p>
+<p>@dataclass(frozen=True)
+class NominalShape:
+    kind: Literal[&quot;nominal&quot;]
+    carrier: Literal[&quot;int&quot;]</p>
+<p>@dataclass(frozen=True)
+class FiniteShape:
+    kind: Literal[&quot;finite&quot;]
+    members: tuple[str, ...]</p>
+<p>@dataclass(frozen=True)
+class IndexedShape:
+    kind: Literal[&quot;indexed&quot;]
+    unit: str
+    scale: int</p>
+<p>@dataclass(frozen=True)
+class PresenceShape:
+    kind: Literal[&quot;presence&quot;]
+    item: str
+    supports_unknown: bool</p>
+<p>@dataclass(frozen=True)
+class SequenceShape:
+    kind: Literal[&quot;sequence&quot;]
+    item: str
+    min: int
+    max: int | None</p>
+<p>@dataclass(frozen=True)
+class ExactRelation:
+    kind: Literal[&quot;exact&quot;]</p>
+<p>@dataclass(frozen=True)
+class PartialRelation:
+    kind: Literal[&quot;partial&quot;]
+    predicate: Literal[&quot;unitEquals&quot;]
+    member: str
+    failure: Literal[&quot;WrongCurrency&quot;]</p>
+<p>@dataclass(frozen=True)
+class LossyRelation:
+    kind: Literal[&quot;lossy&quot;]
+    policy: str
+    lost: tuple[str, ...]</p>
+<p>@dataclass(frozen=True)
+class CandidateIdentity:
+    binding: str
+    source: str
+    origin: str
+    version: str
+    scale: int | None
+    standing: str</p>
+<p>@dataclass(frozen=True)
+class ExcludedWitness:
+    role: str
+    binding: str
+    source: str
+    origin: str
+    version: str
+    scale: int | None
+    standing: str
+    reason: str</p>
+<p>@dataclass(frozen=True)
+class SelectedRole:
+    role: str
+    binding: str
+    source: str
+    symbol: str
+    shape: Shape
+    relation: Relation
+    preserves: tuple[str, ...]
+    residuals: tuple[str, ...]
+    origin: str
+    binding_basis: str
+    source_basis: str</p>
+<p>@dataclass(frozen=True)
+class GapDiagnostic:
+    code: str
+    use: str
+    role: str | None
+    source: str | None
+    candidates: tuple[CandidateIdentity, ...]
+    premises: tuple[str, ...]</p>
+<p>@dataclass(frozen=True)
+class Provenance:
+    revisions: Mapping[str, str]
+    catalog: str</p>
+<p>@dataclass(frozen=True)
+class Selection:
+    use: str
+    profile: str
+    context: Mapping[str, str]
+    roles: tuple[SelectedRole, ...]
+    symbols: Mapping[str, str]
+    obligations: tuple[str, ...]
+    excluded: tuple[ExcludedWitness, ...]
+    candidate_set_digest: str
+    provenance: Provenance</p>
+<p>@dataclass(frozen=True)
+class Gaps:
+    use: str
+    profile: str
+    context: Mapping[str, str]
+    gaps: tuple[GapDiagnostic, ...]
+    excluded: tuple[ExcludedWitness, ...]
+    candidate_set_digest: str
+    provenance: Provenance</p>
+<p>def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: str) -&gt; Selection | Gaps: ...
+```</p>
+<p>Rejected alternatives: extending the FR-43 manifest with target syntax would couple composition to one backend; resolving in the renderer would duplicate selection policy; choosing the newest/first row or refreshing basis automatically would hide ambiguity and grant review authority; adding a plugin/predicate language or a general intermediate IR exceeds the first read-only slice.</p>
+<div class="links">Depends on <a href="ac.html#AC-85">AC-85</a> <a href="fm.html#FM-73">FM-73</a> <a href="fr.html#FR-83">FR-83</a></div>
+</article>
 </section>
 <nav class="pager" aria-label="Section navigation"><a href="arch.html">← Architecture</a><a href="rule.html">Rules and evidence →</a></nav>
 </div>

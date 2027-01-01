@@ -42,7 +42,7 @@
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "c5d6eda3344dd72a60921ec376e3cbf0afcb0ee20c61cf978f15dd29d12fef3a",
         "input:implementations/python/readiness.py:function:readiness.decide": "45bfbf14b36431ba614834f29310cc8ed747a56532a11eb5610cccde06a3b741",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "4e9c89f499fa6e5c4913ec83a50b5ddb28c270bc85a7e25b7db2bce37d142566"
       },
       "kind": "control_comparison",
@@ -89,7 +89,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/readiness.py:function:readiness._evaluate_claim_control": "af0bc6213018d6d9ba83be01bf5dd365f56302ce252517c131e1166224d66d0b",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.verify_control_observation": "c5d6eda3344dd72a60921ec376e3cbf0afcb0ee20c61cf978f15dd29d12fef3a"
       },
       "kind": "control_comparison",
@@ -139,7 +139,7 @@
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/readiness.py:function:readiness.admission_errors": "87891ad012674e5055aa0831db2f2b86f4ff7c696ae33769f6790ce572388b88",
         "input:implementations/python/readiness.py:function:readiness.decide": "45bfbf14b36431ba614834f29310cc8ed747a56532a11eb5610cccde06a3b741",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "subject:implementations/python/change_gate.py:function:change_gate.run": "3e62ca7f2ee2b2897cd8aead1648a29a3a3727f9bbe6a9bfe79606835b9eb132"
       },
       "kind": "control_comparison",
@@ -188,7 +188,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-73": "2789405c2762f6591af10005e4b9bdafc5c430e9c5ad26b3eb3b05e45536d2c3",
         "input:implementations/python/readiness.py:function:readiness._claim_supporting_inputs_changed": "0bd4217e48aa9d2c121fd26355702d6837b0a31ed3189ac724d63c89e7194a45",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "4e9c89f499fa6e5c4913ec83a50b5ddb28c270bc85a7e25b7db2bce37d142566"
       },
       "kind": "control_comparison",
@@ -237,7 +237,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-74": "1ea8abbf7ff3deeceb03d31222cd2720f2a3185eafaf3291da252cda8b6509f2",
         "input:implementations/python/evidence_guidance.py:function:evidence_guidance._extract_added_passages": "6fd39f257f6d768bd382bef3bc7dd6f241d24d5baa6efea02b97e9d9cac31163",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "subject:implementations/python/evidence_guidance.py:function:evidence_guidance.inspect_renewals": "879dcc565f9f96ecf26ee7866d5a9abbb0793916f2fac80c348a1f56a34692dc"
       },
       "kind": "control_comparison",
@@ -288,7 +288,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-75": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
         "input:implementations/python/readiness.py:function:readiness._trusted_ledger_path": "c8e11a2539a2e90b171a194c1836d756c436618bf0896cdba1937008d247d65e",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "subject:implementations/python/readiness.py:function:readiness.inspect_readiness": "4e9c89f499fa6e5c4913ec83a50b5ddb28c270bc85a7e25b7db2bce37d142566"
       },
       "kind": "control_comparison",
@@ -337,7 +337,7 @@
       "input_digests": {
         "case:tests/abstract/evidence-guidance.md:clause:AC-75": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
         "input:implementations/python/readiness.py:constant:GROWTH_LIMITS": "bd94abc4d737e933cdd8811c11239d14fe7c3af8ef3d26bd9b00c56e74bcb3d1",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "subject:implementations/python/readiness.py:function:readiness.growth_summary": "4962201f9f8090084483bfa9f26a81f32808fc34d36fbe89cda17c6b997bcd2c"
       },
       "kind": "control_comparison",
@@ -509,7 +509,7 @@
         "input:implementations/python/identities.py:function:identities.reserve": "65d49e7bafeec019b2a69163f8f1447a2747af8d04615403c1ed12677dbb8d0c",
         "input:implementations/python/identities.py:function:identities.validate_ledger": "0cf9087ec63aff946b458eb352f7b03f92ebc57a7dbcd0c07c4acf8171dcb016",
         "input:implementations/python/identities.py:function:identities.validate_transition": "cbd0551f3505e2a8b717908f1027e241ac85b7ac42e92d64b9359e899b287a72",
-        "input:implementations/python/specmake.py:function:specmake.main": "04c195ae0340a87d367bbcfd1359b8f981106c90b06a329f2fe3b5d5ca4124db",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
         "input:tests/fixtures/issue50/historical-remaps.json:file:": "7da7afc290504748d9b3c45eac55023387d8e49cce60ba5709b13009eb898d97",
         "subject:implementations/python/identities.py:function:identities.run": "2c252705722fdbc773ac7842312371c0e53783ac8d07f9e4fd0e2805afcb421b"
       },
@@ -1023,6 +1023,792 @@
       "target": "python",
       "test_digests": {
         "tests/python/test_early_feedback.py": "7551b98c4275e7ab8741cecc8317ed3c2672ab3def62dde7a304af9dd3bca6a8"
+      }
+    },
+    {
+      "case_sha256": "056caaccec13c1b1fe193970ddc034480b005225a8ebba26204108322b7648a7",
+      "claim_id": "CLM-85-MAPPING",
+      "config_sha256": "e048d3298ae7ff70d76fa561d468bfac04e900f9a84d5a81d013ed79d4baeb08",
+      "control_sha256": "8fba0da41aa99b8355b0ef4aa5a3cb3c379b5f66bb6f040783eb0a2f833c7321",
+      "evaluator_sha256": "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509",
+      "exit_code": 0,
+      "expectation_sha256": "62e8355a90543f99c43eeaa045544d970a0319574bc1294854053d6fd9712319",
+      "faulty": {
+        "exit_code": 1,
+        "passed": false,
+        "reason": "ambiguous amount reported with both candidate mappings and no selection",
+        "result": {
+          "ambiguous_rejected": true,
+          "candidate_count": 2,
+          "no_selection": true,
+          "status": "gaps"
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "absent_pin": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unmet_pin"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "altered_meaning": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "stale_basis"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "ambiguity": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "ambiguous_mapping"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "ambiguity_candidates": [
+            {
+              "binding": "money@1",
+              "origin": "policy-2026",
+              "scale": 2,
+              "source": "ledger@1/Amount",
+              "standing": "accepted",
+              "version": "1"
+            },
+            {
+              "binding": "money@2",
+              "origin": "policy-2027",
+              "scale": 3,
+              "source": "ledger@1/Amount",
+              "standing": "accepted",
+              "version": "2"
+            }
+          ],
+          "candidate_set_digest": {
+            "present": true,
+            "success_vs_absence_differ": true
+          },
+          "cross_namespace": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "cross_namespace_conversion"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "current": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [
+              {
+                "binding": "money@0",
+                "origin": "draft-2025",
+                "reason": "unaccepted_standing",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "proposed",
+                "version": "0"
+              }
+            ],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "cyclic_shape": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "cyclic_shape"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "lossy_conversion": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "lossy_conversion"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "malformed": {
+            "bool_scale": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            },
+            "duplicate": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            },
+            "field": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            },
+            "scale": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            }
+          },
+          "mismatched_context": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "context_mismatch"
+            ],
+            "context": {
+              "mode": "draft"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "missing_mapping": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "missing_mapping"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "missing_unit": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unresolved_reference"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "no_writes": true,
+          "partial_supported": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "partial-domain"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "failure": "WrongCurrency",
+                  "kind": "partial",
+                  "member": "EUR",
+                  "predicate": "unitEquals"
+                },
+                "residuals": [
+                  "partial-domain"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "pinned_first": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [
+              {
+                "binding": "money@0",
+                "origin": "draft-2025",
+                "reason": "unaccepted_standing",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "proposed",
+                "version": "0"
+              },
+              {
+                "binding": "money@2",
+                "origin": "policy-2027",
+                "reason": "not_pinned",
+                "role": "total",
+                "scale": 3,
+                "source": "ledger@1/Amount",
+                "standing": "accepted",
+                "version": "2"
+              }
+            ],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "pinned_second": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [
+              {
+                "binding": "money@0",
+                "origin": "draft-2025",
+                "reason": "unaccepted_standing",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "proposed",
+                "version": "0"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "reason": "not_pinned",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "accepted",
+                "version": "1"
+              }
+            ],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@2",
+                "origin": "policy-2027",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 3,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "renamed_domain": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency_b@1",
+                "origin": "billing-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "billing@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "charge@1",
+                "origin": "billing-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "billing@1/Currency"
+                },
+                "source": "billing@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "reversed": {
+            "ambiguity_equal": true,
+            "current_equal": true
+          },
+          "stale_basis": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "stale_basis"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "symbol_collision": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "symbol_collision"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "unaccepted_standing": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unaccepted_mapping"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "unknown_context": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unknown_context"
+            ],
+            "context": {},
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "unrelated_label_removal": {
+            "ambiguity_equal": true,
+            "provenance_catalog_changed": true,
+            "selected_equal": true
+          },
+          "unsupported_conversion": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unsupported_conversion"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "version_mismatch": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "version_mismatch"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          }
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/typed-synthesis.md:clause:AC-85": "056caaccec13c1b1fe193970ddc034480b005225a8ebba26204108322b7648a7",
+        "input:examples/typed-accounting/ontology.json:file:": "2e4b625113cb07866f2a7a92973448fb7afabb722e34143dc633de3d1c3360d7",
+        "input:examples/typed-accounting/types.json:file:": "365ab31d6c81081a15829ca7c2e46391de609cced02b84627124023534191384",
+        "input:implementations/python/composition.py:function:composition.bridges": "2a4d543ce2d39da147ec7b65579ca0099636e86290fa112f34ec904d438d47f4",
+        "input:implementations/python/composition.py:function:composition.compose": "c76c7ac5a7c70e2f83b75ff1d9013be0f5156c142a423aeb4302fb4f2cd060a5",
+        "input:implementations/python/composition.py:function:composition.endpoint": "4d7f8f395625955d8610e1826568a59816e8362c148b780b3914fb18f7a03660",
+        "input:implementations/python/composition.py:function:composition.resolve": "c38fa5ee9b23b2cb8a492dd61ade17f7b047e8d976dc70ce0c547779e7ae48d7",
+        "input:implementations/python/incremental.py:function:incremental.canonical": "ca74060cb84f75d3ed3e27599274b6f5cbbe0a91ed2ecbf692882ec27342256a",
+        "input:implementations/python/incremental.py:function:incremental.checksum": "19baf712ca5bbb2fc3b6c8bfa82c3630240540ed5e85591dd92906f49f0a9a3d",
+        "input:implementations/python/outputs.py:function:outputs.sha": "b0182f2c04cc4671edb98463822dab0039cc45f8c5e1d03caf1234292db60ae7",
+        "input:implementations/python/project.py:function:project.local": "26f5300fa59dfe613e79501daf0f692f2be39da6481bcc350c19b9f137ad6504",
+        "input:implementations/python/records.py:function:records.load": "547d6b9e16aa035b5247ef1b4f668c0497adbd29cc7f87949ac9f3b23e961be1",
+        "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
+        "input:implementations/python/type_mapping.py:file:": "c7a2627fcf11353e430182874bb99d7fe7a680a8e4cea6313cd4f30e8f43621e",
+        "input:implementations/python/vocabulary.py:function:vocabulary.registry": "a66ee5b1f9351793c75b2f8dfa60632c19f3742655073619b871c166cd4a4dbd",
+        "input:ontology/semantic-index.json:file:": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
+        "subject:implementations/python/type_mapping.py:file:": "c7a2627fcf11353e430182874bb99d7fe7a680a8e4cea6313cd4f30e8f43621e"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-85-MAPPING",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-85-MAPPING",
+      "source_sha256": "c7a2627fcf11353e430182874bb99d7fe7a680a8e4cea6313cd4f30e8f43621e",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_type_mapping.py": "92dacdd2ad714c92325c64bab8c5d680a26b2ef01f69b8fd6e9b3272320a804a"
       }
     }
   ],

@@ -69,7 +69,8 @@
     ".github/workflows/traceability.yml",
     "tools/workflow_effort.py",
     "tools/workflow_measurements.json",
-    "tools/typecheck.py"
+    "tools/typecheck.py",
+    "examples/typed-accounting/**/*.json"
   ],
   "test_links": "semantic",
   "requirements": {
@@ -630,6 +631,13 @@
       [
         "AC-80"
       ]
+    ],
+    "FR-83": [
+      "implemented",
+      "Target-neutral mapping selection and the read-only types CLI are implemented with independent producer controls; final integration checks and review remain pending.",
+      [
+        "AC-85"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -1159,6 +1167,16 @@
       ],
       [
         "FR-79"
+      ]
+    ],
+    [
+      "G12 · Target-neutral mapping selector",
+      "Meet AC-85 with versioned catalog selection, explicit ambiguity and gap diagnostics, reviewed basis and no Python renderer.",
+      [
+        "OBL-68"
+      ],
+      [
+        "FR-83"
       ]
     ]
   ],

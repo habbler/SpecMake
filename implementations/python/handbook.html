@@ -188,6 +188,7 @@ specmake graph why ontology:specmake:1:relation:verifies ontology:specmake:1:kin
 <a href="#use-FR-77">FR-77 · Compare pinned workflow effort observations</a>
 <a href="#use-FR-78">FR-78 · Bootstrap pinned Python typing checks</a>
 <a href="#use-FR-79">FR-79 · Preview and run ordered early-feedback verification</a>
+<a href="#use-FR-83">FR-83 · Inspect target-neutral ontology mappings</a>
 </details>
 <details><summary>Runtime coverage</summary>
 <a href="#use-FR-57">FR-57 · Measure mutation evidence</a>
@@ -447,6 +448,12 @@ python3 tools/typecheck.py --python /path/to/python3.12</pre>
 <pre>python3 tools/record_checks.py --ordered --plan
 python3 tools/record_checks.py --ordered --change scope.json
 python3 tools/record_checks.py --ordered --failfast --change scope.json</pre>
+</section>
+<section id="use-FR-83">
+<small><a href="#FR-83">FR-83</a></small>
+<h3>Inspect target-neutral ontology mappings</h3>
+<p>Inspect a named use over a versioned mapping catalog and pinned ontology composition without generating code. Review selected roles, reviewed basis, ambiguity and gap diagnostics, excluded witnesses and provenance; malformed catalogs exit 2 and semantic gaps exit 1.</p>
+<pre>specmake types examples/typed-accounting/types.json --use invoice</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="#FR-01">FR-01</a> · Partial</small>

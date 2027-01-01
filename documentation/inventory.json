@@ -573,7 +573,7 @@
     "depends": [
       "FM-42"
     ],
-    "digest": "332de75683f89a6e5128fadaaeee33be1fdc91469eeca519ddbf41ce5663d670",
+    "digest": "a545b5b4fded9eabf3fdd49889c77c75ecb9779a6a53aaae7fa4ac6214eb48e5",
     "id": "AC-57",
     "path": "tests/abstract/typed-synthesis.md",
     "title": "Regenerate only what needs repair"
@@ -821,6 +821,15 @@
     "id": "AC-80",
     "path": "tests/abstract/early-feedback.md",
     "title": "Complete ordered verification, fixture-group fidelity and diagnostic fail-fast controls"
+  },
+  {
+    "depends": [
+      "FM-73"
+    ],
+    "digest": "056caaccec13c1b1fe193970ddc034480b005225a8ebba26204108322b7648a7",
+    "id": "AC-85",
+    "path": "tests/abstract/typed-synthesis.md",
+    "title": "Inspect target-neutral ontology mappings with exact ambiguity and gap controls"
   },
   {
     "depends": [
@@ -1535,6 +1544,17 @@
     "id": "ADR-61",
     "path": "architecture/decisions/early-feedback.md",
     "title": "Serial early-feedback ordering inside the full recorder"
+  },
+  {
+    "depends": [
+      "AC-85",
+      "FM-73",
+      "FR-83"
+    ],
+    "digest": "6173c923e0dedf686b232207efff3655372db621ae48aa4702bf2d7d3105a2f0",
+    "id": "ADR-65",
+    "path": "architecture/decisions/type-mapping-selector.md",
+    "title": "Read-only target-neutral mapping selector and frozen Selection interface"
   },
   {
     "depends": [
@@ -2287,7 +2307,7 @@
     "depends": [
       "FR-56"
     ],
-    "digest": "50d934a22d99e0cabfb3e32f69861ac51396a45d99f6e3ba9b46929e4f333ccc",
+    "digest": "4e5452637da0976af56fa94e37d0a4497a87b0dbdd7591eee12a00bcd2b9da78",
     "id": "FM-42",
     "path": "specifications/formal/typed-synthesis.md",
     "title": "Safe incremental regeneration"
@@ -2582,6 +2602,15 @@
     "id": "FM-69",
     "path": "specifications/formal/early-feedback.md",
     "title": "Complete ordered discovery, fixture-group plan and diagnostic record"
+  },
+  {
+    "depends": [
+      "FR-83"
+    ],
+    "digest": "d79b3c7fb22d874fda48afe99086e39be7817ffc026aab058155da5fa1df580a",
+    "id": "FM-73",
+    "path": "specifications/formal/typed-synthesis.md",
+    "title": "Scoped mapping selection, reviewed basis and deterministic gaps"
   },
   {
     "depends": [
@@ -3125,7 +3154,8 @@
     "depends": [
       "BR-08",
       "FR-38",
-      "FR-43"
+      "FR-43",
+      "FR-83"
     ],
     "digest": "8cf6931a17e0bd7583bfefa4bfeb3e6c8bb891218939616650029d0f5b0daf8b",
     "id": "FR-48",
@@ -3229,7 +3259,7 @@
       "FR-54",
       "FR-55"
     ],
-    "digest": "60e81afde6617970785b6ef8b897e7cfc8f2165270e130f5523eaacfd58b7648",
+    "digest": "af8e83ff07a53445d593b472bd5482e05059cafe73a1d77f8503ab30373b53d3",
     "id": "FR-56",
     "path": "specifications/functional/typed-synthesis.md",
     "title": "Incremental regeneration preserving existing valid implementations"
@@ -3537,6 +3567,16 @@
     "id": "FR-79",
     "path": "specifications/functional/early-feedback.md",
     "title": "Prioritize complete Python test verification from observed failures and affected selection with diagnostic fail-fast"
+  },
+  {
+    "depends": [
+      "BR-08",
+      "FR-43"
+    ],
+    "digest": "881e1dcc2c04235a3b8163dd195caf6973a4f094f92113047ad8f54f15bf7d2c",
+    "id": "FR-83",
+    "path": "specifications/functional/typed-synthesis.md",
+    "title": "Inspect versioned ontology-to-type mappings with explicit ambiguity and gap diagnostics"
   },
   {
     "depends": [
@@ -4066,7 +4106,7 @@
     "depends": [
       "SK-18"
     ],
-    "digest": "829d42611f6f094f5c139a5ff1a9fdc4e5995cd1fe1ae0cc61fff78b8954b7e1",
+    "digest": "9605de2df2255ad5a6088d3414c91d94318e013e745dc615a870d7531f65e0a9",
     "id": "PROC-18",
     "path": ".agents/skills/ontology-maintenance/SKILL.md",
     "title": "ontology-maintenance"
@@ -4457,9 +4497,10 @@
       "FR-42",
       "FR-43",
       "FR-46",
+      "FR-83",
       "RULE-03"
     ],
-    "digest": "6b73f5353191f14a17947efbe2952bbfaceaa97faf51cca9cbe6781b8e8e6a09",
+    "digest": "aaaac9201b7348a7ee65a29947327fb9a98f188c9654c613515611902995665d",
     "id": "SK-18",
     "path": ".agents/skills/ontology-maintenance/contract.json",
     "title": "ontology-maintenance contract"

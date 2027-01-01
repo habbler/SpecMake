@@ -295,7 +295,7 @@
     "state": "intentional"
   },
   "FR-30:implements:Workspace": {
-    "fingerprint": "2377c629d6361e3f134da00616a0a0f45e6f63a84c925e2107999c3c86d25944",
+    "fingerprint": "8cd62aaabc76b909ad12f2ed2895818c6cac99a35d31fdaa4a881c5f6bfc3081",
     "reason": "The shared CLI parses scope arguments and delegates compilation. Project discovery does not interpret selectors.",
     "state": "intentional"
   },
@@ -315,7 +315,7 @@
     "state": "intentional"
   },
   "FR-31:implements:Workspace": {
-    "fingerprint": "2f4232864c45935ece0da0447bdb712b2290fef13157f40f243bdb3d76aa5aea",
+    "fingerprint": "f309d705b470e4813dca1a60c429a27fe9634c52c5e304ad33dc1cb719fd7d75",
     "reason": "The shared CLI dispatches test arguments. The runner owns execution and fallback.",
     "state": "intentional"
   },
@@ -335,7 +335,7 @@
     "state": "intentional"
   },
   "FR-32:implements:Workspace": {
-    "fingerprint": "5c280005b0531116d48f6e356287e710abe8390c1a0043b96967d6f7f5c98729",
+    "fingerprint": "97f58d9066bc7453dc64ef4ce8f6f9be737ff0b159e3ba39becb5775cbb7389c",
     "reason": "The CLI routes the views option. Its general configuration code does not own framework diagram contents.",
     "state": "intentional"
   },
@@ -370,7 +370,7 @@
     "state": "intentional"
   },
   "FR-34:implements:Workspace": {
-    "fingerprint": "c580be603d4f8226f488e58d837f2abf81f54eb448c5385dbe6ddf191213dbe1",
+    "fingerprint": "add1ac4e0a8bca7368e431e2ad4d69a550596211213e63adf8369f063688940e",
     "reason": "The CLI passes the base argument to hook dispatch. Model validity belongs to the admission predicate.",
     "state": "intentional"
   },
@@ -390,7 +390,7 @@
     "state": "intentional"
   },
   "FR-35:implements:Workspace": {
-    "fingerprint": "bc7d3a4f953e19cea7fd0e0f899991d7acf87d0f5afa307697329de02f20a8cf",
+    "fingerprint": "f5c91c2435d24e3db90d6e32108bbbffe912890a0bfeffbdad62dc31ee148e49",
     "reason": "The CLI routes review arguments. The evidence comparison is independent of workspace initialization.",
     "state": "intentional"
   },
@@ -435,7 +435,7 @@
     "state": "intentional"
   },
   "FR-38:implements:Workspace": {
-    "fingerprint": "b131f08e3e6747815a93cfa4fe1e58958e7dee4d31b3174ac3e5b34285bdaaf1",
+    "fingerprint": "8b2375302462684a766c6dcf8cdef46c5f2f24cf895e3f7c76b42dbbdb5d5488",
     "reason": "The shared CLI routes the --schema flag. Registry projection and graph views belong to Vocabulary and Graph.",
     "state": "intentional"
   },
@@ -470,7 +470,7 @@
     "state": "intentional"
   },
   "FR-40:implements:Workspace": {
-    "fingerprint": "56bbb4fe75fdd54678fd3c9dedf7a29be335825376a095fce5e9fbf4b97657b2",
+    "fingerprint": "8d5732386374243c807ac4044c533bfdebdfd733fd70507d3930e85a24c7f833",
     "reason": "The CLI delegates discovery and planning to Workflows. Workspace initialization does not decide signature compatibility or effect budgets.",
     "state": "intentional"
   },
@@ -485,7 +485,7 @@
     "state": "intentional"
   },
   "FR-41:implements:Workspace": {
-    "fingerprint": "4355784c6b68375559259dc941583edb76b6e7cd8b76cdcd1bf8947b5ff89e6a",
+    "fingerprint": "bb6dfacbfc406a8e43079c80b97fb3511fe29bb1f84bc01ceb53ff1ac2d559fd",
     "reason": "The CLI loads a project-relative document. The Graph evaluator owns type validation, derivation and constraints independently of workspace initialization.",
     "state": "intentional"
   },
@@ -510,7 +510,7 @@
     "state": "intentional"
   },
   "FR-42:implements:Workspace": {
-    "fingerprint": "a33111343f9000656f8c2b0d15c365ae242d5ce3a410e33c82ca44e63f09264c",
+    "fingerprint": "b2462f6efd7340bf553b60f634999869f744c1e5c2dcf81c5b894183919b9f1d",
     "reason": "The CLI passes the selected revision and path. Audit performs proposal comparison and history validation independently of workspace setup.",
     "state": "intentional"
   },
@@ -545,7 +545,7 @@
     "state": "intentional"
   },
   "FR-44:implements:Workspace": {
-    "fingerprint": "8eaca1cea1a8aaf1043b4b147db4389aac8b6b9e5ffe9ad656073f419f03ef96",
+    "fingerprint": "2b629e263b00183a4480bf4f86621b32c95b256c0fa9135b2c1809d0d4b00c03",
     "reason": "The CLI forwards Git revisions to the frozen audit. Workspace initialization neither establishes trust nor scores competency answers.",
     "state": "intentional"
   },
@@ -745,32 +745,32 @@
     "state": "intentional"
   },
   "FR-56:dependency:FR-03": {
-    "fingerprint": "3c1d8d4725c3aef36a5fac03a6508db3b4a95168fa61958dafd623ee99331fe3",
+    "fingerprint": "a7c17f8ea7aa4d7073a322eaa5c3b70e568fb7facff0a7a0998a689fb81079cd",
     "reason": "Read tracking also supports queries unrelated to regeneration.",
     "state": "intentional"
   },
   "FR-56:dependency:FR-04": {
-    "fingerprint": "f782144c74b6d7aaa285fa4f79a0666a247e55e874c1f4657ffc891382ad45f6",
+    "fingerprint": "2a62cbc007316437935246eefcce713e0dee3dc6943a4eced6fe12febefae37c",
     "reason": "A one-off staged candidate need not maintain an incremental regeneration plan.",
     "state": "intentional"
   },
   "FR-56:dependency:FR-23": {
-    "fingerprint": "13a634db38eb30b11a8dc3acc518439928a6a0ebb21a69c348a8b81d62b2bca3",
+    "fingerprint": "e45988d95044f154b5544db4db9fe7d18866d289cea88b71a11d111d72b8e157",
     "reason": "Revalidation may invalidate evidence while leaving all code untouched.",
     "state": "intentional"
   },
   "FR-56:dependency:FR-24": {
-    "fingerprint": "19e08e7b72d3be75cc03a82138acfb678163aa7382a4c8881b98751f363c7e9c",
+    "fingerprint": "bb574a37570394ad0465227fc5ea1652a956b0c1e020f78a2869c7b7fe0c2617",
     "reason": "Guarded application of one patch does not compute the affected closure.",
     "state": "intentional"
   },
   "FR-56:dependency:FR-54": {
-    "fingerprint": "8280dec77f1ceee2e34951ce2e92ab123445bde33cd0a38d04f91f97f723c916",
+    "fingerprint": "32949066502ecc68d95764d6a5444589e88969d59e8cf33257567172ab9272d8",
     "reason": "Learning from witnesses on one candidate need not compare repository revisions.",
     "state": "intentional"
   },
   "FR-56:dependency:FR-55": {
-    "fingerprint": "3079336dfd813a207c883a467860d82bac9823937c4f86d7e6260ec1c89bc043",
+    "fingerprint": "bfdc7e9795ab3314de523c322a6abd0e7e58514c2bbc2d6ca939d568ce2cb5ca",
     "reason": "A first translation has no earlier implementation to preserve.",
     "state": "intentional"
   },
@@ -1377,6 +1377,31 @@
   "FR-79:dependency:FR-75": {
     "fingerprint": "3813bad62ebd5605084e1c134d7209aad99f649ee719e9ae3df29fd294cf6feb",
     "reason": "Ordered feedback consumes focused timing durations as an optional ranking hint and never changes timing output semantics or tracked receipts.",
+    "state": "intentional"
+  },
+  "FR-48:dependency:FR-83": {
+    "fingerprint": "461eccabf64fcceb345d6872ebfeabe13af9a3775f132b5404dd5e597cfecfc4",
+    "reason": "FR-83 supplies the standalone selector prerequisite; FR-48 retains its own Python backend scope and does not require selector-only contexts.",
+    "state": "intentional"
+  },
+  "FR-83:dependency:BR-08": {
+    "fingerprint": "072a00538828ac71ccc0781bf505fad2719508597083fd02a26d9872e6236cd2",
+    "reason": "The selector preserves mapped meanings under BR-08; business synthesis and posting guarantees remain outside this read-only inspection.",
+    "state": "intentional"
+  },
+  "FR-83:dependency:FR-43": {
+    "fingerprint": "2ca9350e176e9c5c66b88e0e0f41c3a40a34f3a66fb3d298bca7a887b9d005c3",
+    "reason": "Mapping selection consumes the composed concepts and revisions; composition workspace and query contexts need not select mapping inspection.",
+    "state": "intentional"
+  },
+  "FR-83:implements:Workspace": {
+    "fingerprint": "5d4a0429def5932195685d1d711d307e02741e9db31c3cd4b622e80e5f62b8a2",
+    "reason": "The shared CLI routes the types command. Selection policy belongs to Vocabulary and validation; workspace initialization does not own mapping resolution.",
+    "state": "intentional"
+  },
+  "FR-83:text:Python": {
+    "fingerprint": "e54dd0ae28dd5f5e4bcac7c4b78e410bc3d07a508294435b6197f6efd8d9a437",
+    "reason": "FR-83 excludes the Python backend; Python is mentioned only as the separate pending consumer implemented under #79.",
     "state": "intentional"
   }
 }

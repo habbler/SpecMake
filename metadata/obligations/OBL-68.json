@@ -1,0 +1,32 @@
+{
+  "title": "Inspect target-neutral ontology mappings with explicit ambiguity and gap diagnostics for #78",
+  "kind": "development",
+  "question": "Can SpecMake resolve a named use over a versioned mapping catalog and pinned ontology composition into a stable target-neutral Selection or explicit gaps, with read-only CLI output, reviewed basis, ambiguity witnesses and no Python renderer?",
+  "links": {
+    "requirement": [
+      "FR-83"
+    ],
+    "contract": [
+      "FM-73"
+    ],
+    "acceptance": [
+      "AC-85"
+    ],
+    "decision": [
+      "ADR-65"
+    ],
+    "constraint": [
+      "BR-08"
+    ]
+  },
+  "cases": {
+    "mapping-selector-current-and-pins": "Validate complete selection rows, excluded witnesses, basis, provenance, ambiguity witnesses for both scales, exact pins and reversed enumeration in AC-85.",
+    "mapping-selector-gaps-and-malformed": "Reject context, basis, standing, version, pin, reference, cycle, collision, lossy, unsupported partial, cross-namespace and malformed inputs with exact exit codes and no selection in AC-85.",
+    "mapping-selector-generality-and-invariance": "Verify the renamed second ontology, unrelated label removal invariance and no writes, and detect first-match, stale-basis and cycle-ignoring faulty selectors in AC-85."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

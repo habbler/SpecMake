@@ -1,5 +1,5 @@
 {
-  "inputs": "61dcc0e44c36c2dc6c19234d8553f0ee7a435ec2241825d2e870252b2580f3eb",
+  "inputs": "92908ce6896aa8e44f0a7baefbcbd8687326b9917f561c0c92f7b4744041d0e1",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -378,6 +378,16 @@
     "test_trusted_producer.TrustedProducerTests.test_protected_producer_change_ready_with_review_required",
     "test_trusted_producer.TrustedProducerTests.test_timing_scenario_failure_and_unavailable_controls",
     "test_trusted_producer.TrustedProducerTests.test_timing_scenario_good_fixture_durable_observation",
+    "test_type_mapping.MappingTests.test_absent_pin_missing_mapping_unit_and_reference_gaps",
+    "test_type_mapping.MappingTests.test_ambiguity_witnesses_and_exact_pins_first_and_second",
+    "test_type_mapping.MappingTests.test_cli_exit_codes_determinism_and_no_writes",
+    "test_type_mapping.MappingTests.test_context_basis_standing_and_version_gaps",
+    "test_type_mapping.MappingTests.test_current_selection_rows_basis_provenance_and_excluded_witnesses",
+    "test_type_mapping.MappingTests.test_cycles_collisions_lossy_and_partial_conversions",
+    "test_type_mapping.MappingTests.test_pure_select_api_reuses_composition_and_frozen_records",
+    "test_type_mapping.MappingTests.test_renamed_second_ontology_and_cross_namespace_rejection",
+    "test_type_mapping.MappingTests.test_reversed_enumeration_and_unrelated_label_removal_invariance",
+    "test_type_mapping.MappingTests.test_structural_validation_rejects_malformed_catalog",
     "test_typecheck.Typecheck.test_checker_argv_order_status_and_unrun_targets",
     "test_typecheck.Typecheck.test_guidance_boundary_and_coverage",
     "test_typecheck.Typecheck.test_no_implicit_provisioning",

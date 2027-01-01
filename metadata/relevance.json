@@ -1416,6 +1416,21 @@
       "component": "Python",
       "process": "Verify",
       "requirement": "FR-79"
+    },
+    "work-83-graph-project": {
+      "component": "Graph",
+      "process": "Project",
+      "requirement": "FR-83"
+    },
+    "work-83-vocabulary-link": {
+      "component": "Vocabulary",
+      "process": "Link",
+      "requirement": "FR-83"
+    },
+    "work-83-validators-validate": {
+      "component": "Validators",
+      "process": "Validate",
+      "requirement": "FR-83"
     }
   },
   "flows": [
@@ -1657,7 +1672,8 @@
     "FR-75": null,
     "FR-77": null,
     "FR-78": null,
-    "FR-79": null
+    "FR-79": null,
+    "FR-83": null
   },
   "steps": [
     [

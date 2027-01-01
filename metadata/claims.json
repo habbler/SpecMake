@@ -1098,6 +1098,843 @@
       "requirement": "FR-79",
       "target": "python",
       "title": "Prioritize complete Python test verification from observed failures and affected selection with diagnostic fail-fast"
+    },
+    {
+      "case": "AC-85",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "absent_pin": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unmet_pin"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "altered_meaning": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "stale_basis"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "ambiguity": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "ambiguous_mapping"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "ambiguity_candidates": [
+            {
+              "binding": "money@1",
+              "origin": "policy-2026",
+              "scale": 2,
+              "source": "ledger@1/Amount",
+              "standing": "accepted",
+              "version": "1"
+            },
+            {
+              "binding": "money@2",
+              "origin": "policy-2027",
+              "scale": 3,
+              "source": "ledger@1/Amount",
+              "standing": "accepted",
+              "version": "2"
+            }
+          ],
+          "candidate_set_digest": {
+            "present": true,
+            "success_vs_absence_differ": true
+          },
+          "cross_namespace": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "cross_namespace_conversion"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "current": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [
+              {
+                "binding": "money@0",
+                "origin": "draft-2025",
+                "reason": "unaccepted_standing",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "proposed",
+                "version": "0"
+              }
+            ],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "cyclic_shape": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "cyclic_shape"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "lossy_conversion": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "lossy_conversion"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "malformed": {
+            "bool_scale": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            },
+            "duplicate": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            },
+            "field": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            },
+            "scale": {
+              "exit_code": 2,
+              "json_absent": true,
+              "stderr_nonempty": true
+            }
+          },
+          "mismatched_context": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "context_mismatch"
+            ],
+            "context": {
+              "mode": "draft"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "missing_mapping": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "missing_mapping"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "missing_unit": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unresolved_reference"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "no_writes": true,
+          "partial_supported": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "partial-domain"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "failure": "WrongCurrency",
+                  "kind": "partial",
+                  "member": "EUR",
+                  "predicate": "unitEquals"
+                },
+                "residuals": [
+                  "partial-domain"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "pinned_first": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [
+              {
+                "binding": "money@0",
+                "origin": "draft-2025",
+                "reason": "unaccepted_standing",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "proposed",
+                "version": "0"
+              },
+              {
+                "binding": "money@2",
+                "origin": "policy-2027",
+                "reason": "not_pinned",
+                "role": "total",
+                "scale": 3,
+                "source": "ledger@1/Amount",
+                "standing": "accepted",
+                "version": "2"
+              }
+            ],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "pinned_second": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [
+              {
+                "binding": "money@0",
+                "origin": "draft-2025",
+                "reason": "unaccepted_standing",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "proposed",
+                "version": "0"
+              },
+              {
+                "binding": "money@1",
+                "origin": "policy-2026",
+                "reason": "not_pinned",
+                "role": "total",
+                "scale": 2,
+                "source": "ledger@1/Amount",
+                "standing": "accepted",
+                "version": "1"
+              }
+            ],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency@1",
+                "origin": "policy-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "ledger@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "money@2",
+                "origin": "policy-2027",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 3,
+                  "unit": "ledger@1/Currency"
+                },
+                "source": "ledger@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "renamed_domain": {
+            "bases_match": true,
+            "candidate_set_digest_match": true,
+            "context": {
+              "mode": "post"
+            },
+            "excluded": [],
+            "exit_code": 0,
+            "gaps_empty": true,
+            "interface_valid": true,
+            "obligations": [
+              "balance"
+            ],
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles": [
+              {
+                "binding": "currency_b@1",
+                "origin": "billing-2026",
+                "preserves": [
+                  "member-identity"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [],
+                "role": "currency",
+                "shape": {
+                  "kind": "finite",
+                  "members": [
+                    "EUR",
+                    "USD"
+                  ]
+                },
+                "source": "billing@1/Currency",
+                "symbol": "Currency"
+              },
+              {
+                "binding": "charge@1",
+                "origin": "billing-2026",
+                "preserves": [
+                  "minor-units",
+                  "unit"
+                ],
+                "relation": {
+                  "kind": "exact"
+                },
+                "residuals": [
+                  "balance"
+                ],
+                "role": "total",
+                "shape": {
+                  "kind": "indexed",
+                  "scale": 2,
+                  "unit": "billing@1/Currency"
+                },
+                "source": "billing@1/Amount",
+                "symbol": "Amount"
+              }
+            ],
+            "status": "complete",
+            "symbols": {
+              "Amount": "total",
+              "Currency": "currency"
+            },
+            "use": "invoice"
+          },
+          "reversed": {
+            "ambiguity_equal": true,
+            "current_equal": true
+          },
+          "stale_basis": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "stale_basis"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "symbol_collision": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "symbol_collision"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "unaccepted_standing": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unaccepted_mapping"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "unknown_context": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unknown_context"
+            ],
+            "context": {},
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "unrelated_label_removal": {
+            "ambiguity_equal": true,
+            "provenance_catalog_changed": true,
+            "selected_equal": true
+          },
+          "unsupported_conversion": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "unsupported_conversion"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          },
+          "version_mismatch": {
+            "candidate_set_digest_match": true,
+            "codes": [
+              "version_mismatch"
+            ],
+            "context": {
+              "mode": "post"
+            },
+            "exit_code": 1,
+            "gaps_nonempty": true,
+            "interface_valid": true,
+            "obligations_empty": true,
+            "profile": "python-mypy@1",
+            "provenance_match": true,
+            "roles_empty": true,
+            "status": "gaps",
+            "symbols_empty": true,
+            "use": "invoice"
+          }
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "ambiguous amount reported with both candidate mappings and no selection",
+        "test": "test_type_mapping.MappingTests.test_ambiguity_witnesses_and_exact_pins_first_and_second"
+      },
+      "id": "CLM-85-MAPPING",
+      "observations": [
+        {
+          "case_id": "AC-85",
+          "case_path": "tests/abstract/typed-synthesis.md",
+          "check": "test_type_mapping.MappingTests.test_ambiguity_witnesses_and_exact_pins_first_and_second",
+          "config": {
+            "claim": "CLM-85-MAPPING",
+            "scenario": "CLM-85-MAPPING"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-85-MAPPING",
+          "inputs": [
+            {
+              "kind": "file",
+              "path": "implementations/python/type_mapping.py"
+            },
+            {
+              "id": "composition.compose",
+              "kind": "function",
+              "path": "implementations/python/composition.py"
+            },
+            {
+              "id": "specmake.main",
+              "kind": "function",
+              "path": "implementations/python/specmake.py"
+            },
+            {
+              "id": "composition.resolve",
+              "kind": "function",
+              "path": "implementations/python/composition.py"
+            },
+            {
+              "id": "composition.bridges",
+              "kind": "function",
+              "path": "implementations/python/composition.py"
+            },
+            {
+              "id": "composition.endpoint",
+              "kind": "function",
+              "path": "implementations/python/composition.py"
+            },
+            {
+              "id": "records.load",
+              "kind": "function",
+              "path": "implementations/python/records.py"
+            },
+            {
+              "id": "project.local",
+              "kind": "function",
+              "path": "implementations/python/project.py"
+            },
+            {
+              "id": "vocabulary.registry",
+              "kind": "function",
+              "path": "implementations/python/vocabulary.py"
+            },
+            {
+              "id": "incremental.canonical",
+              "kind": "function",
+              "path": "implementations/python/incremental.py"
+            },
+            {
+              "id": "incremental.checksum",
+              "kind": "function",
+              "path": "implementations/python/incremental.py"
+            },
+            {
+              "id": "outputs.sha",
+              "kind": "function",
+              "path": "implementations/python/outputs.py"
+            },
+            {
+              "kind": "file",
+              "path": "ontology/semantic-index.json"
+            },
+            {
+              "kind": "file",
+              "path": "examples/typed-accounting/ontology.json"
+            },
+            {
+              "kind": "file",
+              "path": "examples/typed-accounting/types.json"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/type_mapping.py",
+          "subject_kind": "file",
+          "test_paths": [
+            "tests/python/test_type_mapping.py"
+          ]
+        }
+      ],
+      "requirement": "FR-83",
+      "target": "python",
+      "title": "Inspect target-neutral ontology mappings with exact ambiguity and gap controls"
     }
   ],
   "producers": {
