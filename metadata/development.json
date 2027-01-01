@@ -623,6 +623,13 @@
       [
         "AC-79"
       ]
+    ],
+    "FR-79": [
+      "implemented",
+      "Prioritize complete Python verification from prior failures, linked FR-31 selection and durations with fixture-group fidelity, deterministic plan preview and diagnostic fail-fast; final integration checks remain pending.",
+      [
+        "AC-80"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -1142,6 +1149,16 @@
       ],
       [
         "FR-78"
+      ]
+    ],
+    [
+      "G11 · Early failure feedback",
+      "Meet AC-80 with complete ordered verification, fixture-group fidelity, disposable history and diagnostic fail-fast controls.",
+      [
+        "OBL-64"
+      ],
+      [
+        "FR-79"
       ]
     ]
   ],

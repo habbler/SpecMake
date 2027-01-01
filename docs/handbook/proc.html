@@ -243,7 +243,8 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Use <code>specmake next --readiness --baseline BASE --json</code> to inspect trusted behavioural coverage, frozen expectations, rejected faulty controls and versioned <code>review_required</code> protected-input reasons for new framework delivery before opening a PR, including advisory repeated-review groups and growth; run from the accepted Git revision without an authorization secret and rely on independent integration review, not candidate self-authorization.
 - Use <code>specmake next --renewals --baseline BASE --json</code> to inspect added or replacement review-reason passages grouped advisably across individual and shared decisions without rewriting or bulk-renewing reasons.
 - Run <code>python3 tools/record_checks.py</code> to record the full suite and write disposable per-test timings to <code>.build/test-timings.json</code>, and inspect the slowest-tests footer or focused <code>specmake test</code> output without treating timings as tracked receipts.
-- In a SpecMake framework checkout only, run <code>python3 tools/typecheck.py</code> early and again on the final candidate; consumer projects keep their own configured checkers.</p>
+- In a SpecMake framework checkout only, run <code>python3 tools/typecheck.py</code> early and again on the final candidate; consumer projects keep their own configured checkers.
+- Use <code>python3 tools/record_checks.py --ordered --plan</code> to preview deterministic fixture-group ordering before an explicit complete ordered run or diagnostic fail-fast while keeping reference discovery as fallback and receipts unchanged.</p>
 <div class="links">Depends on <a href="sk.html#SK-07">SK-07</a></div>
 </article>
 <article id="PROC-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/SKILL.md">Source ↗</a><a class="id" href="#PROC-08">PROC-08</a><h3>manage-target</h3>

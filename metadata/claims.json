@@ -889,6 +889,215 @@
           }
         }
       ]
+    },
+    {
+      "case": "AC-80",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "failfast": {
+            "diagnostic_fields": true,
+            "executed_exact": true,
+            "executed_subset": true,
+            "exit_code": 1,
+            "feedback_history_unchanged": true,
+            "first_failure_recorded": true,
+            "no_later_test_events": true,
+            "plan_matches_execution": true,
+            "planned_order_exact": true,
+            "receipt_unchanged": true,
+            "unstarted_exact": true,
+            "unstarted_nonempty": true
+          },
+          "failure": {
+            "affected_before_remaining": true,
+            "diagnostic_fields": true,
+            "duration_tiebreak": true,
+            "failing_group_earlier": true,
+            "fixture_counts_equal": true,
+            "hints_used": true,
+            "inventory_equal": true,
+            "native_order_preserved": true,
+            "ordered_exit_code": 1,
+            "outcomes_equal": true,
+            "passed_equal": true,
+            "plan": {
+              "executed_empty": true,
+              "exit_code": 0,
+              "fields": true,
+              "history_unchanged": true,
+              "no_events": true,
+              "plan_matches_execution": true,
+              "planned_order_exact": true,
+              "receipt_unchanged": true,
+              "unstarted_inventory": true
+            },
+            "prior_failure_first": true,
+            "prior_failure_recorded": true,
+            "prior_failure_reused": true,
+            "receipt_equal": true,
+            "reference_exit_code": 1,
+            "sorted_passing": true
+          },
+          "fallback": {
+            "custom_suite": {
+              "events_equal": true,
+              "fallback_reported": true,
+              "inventory_equal": true,
+              "receipt_equal": true,
+              "summary_equal": true
+            },
+            "duplicate_ids": {
+              "events_equal": true,
+              "fallback_reported": true,
+              "inventory_equal": true,
+              "receipt_equal": true,
+              "summary_equal": true
+            },
+            "fixture_error": {
+              "events_equal": true,
+              "fallback_reported": false,
+              "inventory_equal": true,
+              "receipt_equal": true,
+              "summary_equal": true
+            },
+            "load_tests": {
+              "events_equal": true,
+              "fallback_reported": true,
+              "inventory_equal": true,
+              "receipt_equal": true,
+              "summary_equal": true
+            },
+            "zero_tests": {
+              "events_equal": true,
+              "fallback_reported": true,
+              "inventory_equal": true,
+              "receipt_equal": true,
+              "summary_equal": true
+            }
+          },
+          "hints": {
+            "malformed_timing": {
+              "durations_ignored": true,
+              "exit_code": 1,
+              "inventory_equal": true,
+              "receipt_equal": true
+            },
+            "unlinked_selection": {
+              "exit_code": 1,
+              "inventory_equal": true,
+              "module_order_exact": true,
+              "native_order_preserved": true,
+              "passed_equal": true,
+              "prior_and_duration_used": true,
+              "receipt_equal": true,
+              "selection_ignored": true
+            }
+          },
+          "history": {
+            "feedback_survives_focused": true
+          },
+          "passing": {
+            "diagnostic_fields": true,
+            "fixture_counts_equal": true,
+            "inventory_equal": true,
+            "native_order_preserved": true,
+            "ordered_exit_code": 0,
+            "plan": {
+              "executed_empty": true,
+              "exit_code": 0,
+              "fields": true,
+              "history_unchanged": true,
+              "no_events": true,
+              "plan_matches_execution": true,
+              "planned_order_exact": true,
+              "receipt_unchanged": true,
+              "unstarted_inventory": true
+            },
+            "receipt_equal": true,
+            "receipt_result": "passed",
+            "reference_exit_code": 0,
+            "sorted_passing": true
+          },
+          "plan_fallback": {
+            "executed_empty": true,
+            "exit_code": 0,
+            "fallback_reported": true,
+            "fields": true,
+            "history_unchanged": true,
+            "no_events": true,
+            "planned_order_exact": true,
+            "receipt_unchanged": true
+          }
+        }
+      },
+      "faulty_control": {
+        "test": "test_early_feedback.FeedbackTests.test_input_mutation_discards_prioritized_receipt",
+        "intended_reason": "input mutation during prioritized run discarded receipt"
+      },
+      "id": "CLM-80-FEEDBACK",
+      "observations": [
+        {
+          "case_id": "AC-80",
+          "case_path": "tests/abstract/early-feedback.md",
+          "check": "test_early_feedback.FeedbackTests.test_input_mutation_discards_prioritized_receipt",
+          "config": {
+            "claim": "CLM-80-FEEDBACK",
+            "scenario": "CLM-80-FEEDBACK"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-80-FEEDBACK",
+          "inputs": [
+            {
+              "id": "focused.selection",
+              "kind": "function",
+              "path": "implementations/python/focused.py"
+            },
+            {
+              "id": "focused.execution_names",
+              "kind": "function",
+              "path": "implementations/python/focused.py"
+            },
+            {
+              "id": "test_timings.write_timings",
+              "kind": "function",
+              "path": "implementations/python/test_timings.py"
+            },
+            {
+              "kind": "file",
+              "path": "tools/record_checks.py"
+            },
+            {
+              "kind": "file",
+              "path": "implementations/python/early_feedback.py"
+            },
+            {
+              "id": "focused.select_brief",
+              "kind": "function",
+              "path": "implementations/python/focused.py"
+            },
+            {
+              "id": "focused.match_tests",
+              "kind": "function",
+              "path": "implementations/python/focused.py"
+            },
+            {
+              "kind": "file",
+              "path": "ontology/semantic-index.json"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "tools/record_checks.py",
+          "subject_kind": "file",
+          "test_paths": [
+            "tests/python/test_early_feedback.py"
+          ]
+        }
+      ],
+      "requirement": "FR-79",
+      "target": "python",
+      "title": "Prioritize complete Python test verification from observed failures and affected selection with diagnostic fail-fast"
     }
   ],
   "producers": {

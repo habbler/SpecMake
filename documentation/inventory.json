@@ -813,6 +813,17 @@
   },
   {
     "depends": [
+      "AC-32",
+      "AC-76",
+      "FM-69"
+    ],
+    "digest": "33f153e12973099efb4a7e3b7073b16316e9eb0247499bc60ee2a5138ddd6e8a",
+    "id": "AC-80",
+    "path": "tests/abstract/early-feedback.md",
+    "title": "Complete ordered verification, fixture-group fidelity and diagnostic fail-fast controls"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1513,6 +1524,17 @@
     "id": "ADR-60",
     "path": "architecture/decisions/typing-launcher.md",
     "title": "One explicit stdlib typing launcher with a tool-owned isolated environment"
+  },
+  {
+    "depends": [
+      "AC-80",
+      "FM-69",
+      "FR-79"
+    ],
+    "digest": "e4cfca67f7fb407ee8ffae220b545f690d46515942b86ca5d5b9f640b526302f",
+    "id": "ADR-61",
+    "path": "architecture/decisions/early-feedback.md",
+    "title": "Serial early-feedback ordering inside the full recorder"
   },
   {
     "depends": [
@@ -2552,6 +2574,17 @@
   },
   {
     "depends": [
+      "FM-15",
+      "FM-46",
+      "FR-79"
+    ],
+    "digest": "1f3dff1905f2dcbcd4b14adab262a7cac0bf12c132610a2eab2e3f0400159ef3",
+    "id": "FM-69",
+    "path": "specifications/formal/early-feedback.md",
+    "title": "Complete ordered discovery, fixture-group plan and diagnostic record"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -3493,6 +3526,20 @@
   },
   {
     "depends": [
+      "BR-01",
+      "BR-03",
+      "FR-27",
+      "FR-31",
+      "FR-47",
+      "FR-75"
+    ],
+    "digest": "29c078040f64f0dbbd73a0cc4e5ead4acc3b0f5ded21103774c8c6de6317acb7",
+    "id": "FR-79",
+    "path": "specifications/functional/early-feedback.md",
+    "title": "Prioritize complete Python test verification from observed failures and affected selection with diagnostic fail-fast"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -3920,7 +3967,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "d0634bbb7f78128de724379cea262651d0d2e49337a5a195d755826888973da9",
+    "digest": "b3bb72b41ec7165659affe9c71beea460e37225eee33d086c45bffd790607b3b",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -4212,10 +4259,11 @@
       "FR-75",
       "FR-77",
       "FR-78",
+      "FR-79",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "c9309e2bce2b1994ef809cb7ff987e111a4a203385571d365e7be29a167f010c",
+    "digest": "97cc844d30842e301be512f67455c42d2d6747be02ed06aa5ffa997c16cc45c9",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"

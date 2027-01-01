@@ -89,6 +89,8 @@
     "tests/python/test_trusted_producer.py",
     "implementations/python/test_timings.py",
     "tests/python/test_test_timings.py",
-    "tests/python/test_typecheck.py"
+    "tests/python/test_typecheck.py",
+    "implementations/python/early_feedback.py",
+    "tests/python/test_early_feedback.py"
   ]
 }

@@ -1401,6 +1401,21 @@
       "component": "Python",
       "process": "Verify",
       "requirement": "FR-78"
+    },
+    "work-79-runner": {
+      "component": "Runner",
+      "process": "Execute",
+      "requirement": "FR-79"
+    },
+    "work-79-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-79"
+    },
+    "work-79-python": {
+      "component": "Python",
+      "process": "Verify",
+      "requirement": "FR-79"
     }
   },
   "flows": [
@@ -1641,7 +1656,8 @@
     "FR-76": null,
     "FR-75": null,
     "FR-77": null,
-    "FR-78": null
+    "FR-78": null,
+    "FR-79": null
   },
   "steps": [
     [
