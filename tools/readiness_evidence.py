@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import ast
 import contextlib
+import copy
 import hashlib
+import http.server
 import json
 import os
 from pathlib import Path
@@ -19,6 +21,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+from urllib.parse import urlsplit
 
 
 def _canonical(value: object) -> str:
@@ -1820,6 +1824,4310 @@ def _scenario_measurements(root: Path) -> dict:
         return {"good": good, "faulty": faulty}
 
 
+def _feedback_event_path(project: Path) -> Path:
+    return project / ".build/events.log"
+
+
+def _feedback_receipt(project: Path) -> bytes:
+    path = project / "metadata/provenance/tests.json"
+    return path.read_bytes() if path.is_file() else b""
+
+
+def _feedback_json(path: Path) -> dict | None:
+    if not path.is_file():
+        return None
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _feedback_record(project: Path, name: str) -> dict | None:
+    return _feedback_json(project / ".build" / name)
+
+
+def _feedback_events(project: Path) -> list[str]:
+    path = _feedback_event_path(project)
+    if not path.is_file():
+        return []
+    return [line for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def _clear_feedback_events(project: Path) -> None:
+    _feedback_event_path(project).unlink(missing_ok=True)
+
+
+def _feedback_event_summary(events: list[str]) -> dict:
+    counts: dict[str, int] = {}
+    class_tests: dict[str, list[str]] = {}
+    module_setups: list[str] = []
+    class_setups: list[str] = []
+    for line in events:
+        kind, _, name = line.partition(":")
+        counts[f"{kind}:{name}"] = counts.get(f"{kind}:{name}", 0) + 1
+        if kind == "module_setup":
+            module_setups.append(name)
+        elif kind == "class_setup":
+            class_setups.append(name)
+        elif kind == "test":
+            class_tests.setdefault(name.rsplit(".", 1)[0], []).append(name)
+    return {
+        "counts": counts,
+        "class_tests": class_tests,
+        "module_setups": module_setups,
+        "class_setups": class_setups,
+    }
+
+
+def _feedback_summary(output: str) -> dict:
+    ran = re.search(r"Ran (\d+) tests?", output)
+    failures = re.search(r"failures=(\d+)", output)
+    errors = re.search(r"errors=(\d+)", output)
+    return {
+        "ran": int(ran.group(1)) if ran else None,
+        "failures": int(failures.group(1)) if failures else 0,
+        "errors": int(errors.group(1)) if errors else 0,
+    }
+
+
+def _feedback_receipt_value(raw: bytes) -> dict | None:
+    try:
+        value = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _feedback_hints_ok(record: dict) -> bool:
+    hints = record.get("hint_sources")
+    if not isinstance(hints, dict) or set(hints) != {"prior_failures", "affected", "durations"}:
+        return False
+    for key in ("prior_failures", "affected", "durations"):
+        item = hints.get(key)
+        if not isinstance(item, dict) or set(item) != {"source", "status", "reason"}:
+            return False
+        if not isinstance(item.get("source"), str) or not item["source"]:
+            return False
+        if item.get("status") not in ("used", "unavailable", "ignored"):
+            return False
+        if not isinstance(item.get("reason"), str):
+            return False
+    return True
+
+
+def _feedback_fields_ok(record: dict | None, modes: tuple[str, ...], revision: str) -> bool:
+    if not isinstance(record, dict):
+        return False
+    if type(record.get("version")) is not int or record.get("version") != 1:
+        return False
+    if record.get("mode") not in modes:
+        return False
+    if record.get("revision") != revision:
+        return False
+    inventory = record.get("inventory")
+    if not isinstance(inventory, list) or inventory != sorted(inventory):
+        return False
+    if not isinstance(record.get("interpreter"), str) or not record["interpreter"]:
+        return False
+    if not isinstance(record.get("configuration"), str) or not record["configuration"]:
+        return False
+    if not _feedback_hints_ok(record):
+        return False
+    fallback = record.get("fallback_reason")
+    if fallback is not None and not isinstance(fallback, str):
+        return False
+    return True
+
+
+def _feedback_complete_fields_ok(record: dict | None, revision: str) -> bool:
+    if not _feedback_fields_ok(record, ("reference", "ordered"), revision):
+        return False
+    assert isinstance(record, dict)
+    for key in ("failed", "errored"):
+        value = record.get(key)
+        if not isinstance(value, list) or value != sorted(value) or not all(isinstance(v, str) for v in value):
+            return False
+    return True
+
+
+def _feedback_diagnostic_fields_ok(record: dict | None, mode: str, revision: str) -> bool:
+    if not _feedback_fields_ok(record, (mode,), revision):
+        return False
+    assert isinstance(record, dict)
+    executed = record.get("executed")
+    unstarted = record.get("unstarted")
+    if not isinstance(executed, list) or not all(isinstance(v, str) for v in executed):
+        return False
+    if not isinstance(unstarted, list) or unstarted != sorted(unstarted) or not all(isinstance(v, str) for v in unstarted):
+        return False
+    inventory = record.get("inventory")
+    planned = record.get("planned_order")
+    if not isinstance(planned, list) or not isinstance(inventory, list):
+        return False
+    flattened: list[str] = []
+    for group in planned:
+        if not isinstance(group, dict) or set(group) != {"module", "class", "tests"}:
+            return False
+        if not isinstance(group.get("module"), str) or not group["module"]:
+            return False
+        if not isinstance(group.get("class"), str) or not group["class"]:
+            return False
+        tests = group.get("tests")
+        if not isinstance(tests, list) or not tests or not all(isinstance(v, str) for v in tests):
+            return False
+        flattened.extend(tests)
+    if len(flattened) != len(inventory) or sorted(flattened) != sorted(inventory):
+        return False
+    first = record.get("first_failure_seconds")
+    if first is not None and (not isinstance(first, (int, float)) or first < 0):
+        return False
+    return True
+
+
+def _feedback_module_source(
+    name: str,
+    classes: list[tuple[str, list[str], bool]],
+    *,
+    module_error: bool = False,
+    fail: set[str] | None = None,
+    error: set[str] | None = None,
+    skip: set[str] | None = None,
+    mutate: str | None = None,
+) -> str:
+    fail = fail or set()
+    error = error or set()
+    skip = skip or set()
+    lines = [
+        "import os",
+        "import pathlib",
+        "import unittest",
+        "",
+        "def _log(kind, name):",
+        "    path = pathlib.Path(os.environ.get('FEEDBACK_EVENT_LOG', '.build/events.log'))",
+        "    path.parent.mkdir(parents=True, exist_ok=True)",
+        "    with path.open('a', encoding='utf-8') as handle:",
+        "        handle.write(f'{kind}:{name}\\n')",
+        "",
+    ]
+    if module_error:
+        lines += ["def setUpModule():", "    raise RuntimeError('module setup boom')", ""]
+    else:
+        lines += [
+            "def setUpModule():",
+            "    _log('module_setup', __name__)",
+            "",
+            "def tearDownModule():",
+            "    _log('module_teardown', __name__)",
+            "",
+        ]
+    for class_name, tests, class_error in classes:
+        lines.append(f"class {class_name}(unittest.TestCase):")
+        if class_error:
+            lines += [
+                "    @classmethod",
+                "    def setUpClass(cls):",
+                "        raise RuntimeError('class setup boom')",
+            ]
+        else:
+            lines += [
+                "    @classmethod",
+                "    def setUpClass(cls):",
+                "        _log('class_setup', f'{__name__}.{cls.__name__}')",
+                "    @classmethod",
+                "    def tearDownClass(cls):",
+                "        _log('class_teardown', f'{__name__}.{cls.__name__}')",
+                "    def setUp(self):",
+                "        _log('test_setup', self.id())",
+                "    def tearDown(self):",
+                "        _log('test_teardown', self.id())",
+            ]
+        for test in tests:
+            lines.append(f"    def {test}(self):")
+            if test in error:
+                lines += ["        _log('test', self.id())", "        raise RuntimeError('seeded error')"]
+            elif test in fail:
+                lines += ["        _log('test', self.id())", "        self.assertEqual(1, 2)"]
+            elif test in skip:
+                lines += ["        self.skipTest('seeded skip')"]
+            elif test == mutate:
+                lines += [
+                    "        _log('test', self.id())",
+                    "        pathlib.Path('metadata/evidence-sentinel.txt').write_text('mutated\\n', encoding='utf-8')",
+                ]
+            else:
+                lines += ["        _log('test', self.id())", "        self.assertTrue(True)"]
+        lines.append("")
+    return "\n".join(lines)
+
+
+def _feedback_fixture(root: Path, destination: Path, kind: str) -> Path:
+    destination.mkdir(parents=True)
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
+    shutil.copytree(root / "implementations", destination / "implementations", ignore=ignore)
+    (destination / "tools").mkdir()
+    shutil.copy2(root / "tools/record_checks.py", destination / "tools/record_checks.py")
+    (destination / "ontology").mkdir()
+    shutil.copy2(root / "ontology/semantic-index.json", destination / "ontology/semantic-index.json")
+    (destination / ".gitignore").write_text(".build/\n__pycache__/\n", encoding="utf-8")
+    (destination / "specmake.toml").write_text(
+        '[project]\nname = "FeedbackFixture"\nschema = 1\nworkspace = "."\n\n'
+        '[sources]\nsections = ["specs/*.md"]\n',
+        encoding="utf-8",
+    )
+    (destination / "specs").mkdir()
+    (destination / "specs/base.md").write_text(
+        "# Base\n\n## FR-01 Existing\nBase.\n\n## FR-02 Other\nOther.\n\n"
+        "## FM-01 Existing\nBase.\n\n## FM-02 Other\nOther.\n\n"
+        "## AC-01 Existing\nBase.\n\n## AC-02 Other\nOther.\n",
+        encoding="utf-8",
+    )
+    _write_json(destination / "metadata/dependencies/trace.json", {
+        "FM-01": ["FR-01"], "AC-01": ["FM-01"],
+        "FR-02": ["FR-01"], "FM-02": ["FR-02"], "AC-02": ["FM-02"],
+    })
+    _write_json(destination / "metadata/development.json", {
+        "evidence_inputs": [
+            "tests/python/*.py", "metadata/*.json", "metadata/evidence-sentinel.txt", "specs/*.md",
+        ],
+        "requirements": {
+            "FR-01": ["implemented", "Feedback fixture.", ["AC-01"]],
+            "FR-02": ["implemented", "Other fixture scope.", ["AC-02"]],
+        },
+        "milestones": [],
+    })
+    _write_json(destination / "metadata/relevance.json", {
+        "requirement": {"FR-01": None, "FR-02": None},
+        "component": {"Runner": None},
+        "process": {"Verify": None},
+        "contexts": {
+            "verify": {"requirement": "FR-01", "component": "Runner", "process": "Verify"},
+            "other": {"requirement": "FR-02", "component": "Runner", "process": "Verify"},
+        },
+        "flows": [],
+        "steps": [],
+    })
+    (destination / "scope.json").write_text(
+        json.dumps({"scope": [{"requirement": "FR-01"}]}), encoding="utf-8"
+    )
+    (destination / "unlinked-scope.json").write_text(
+        json.dumps({"scope": [{"requirement": "FR-02"}]}), encoding="utf-8"
+    )
+    (destination / "metadata/evidence-sentinel.txt").write_text("original\n", encoding="utf-8")
+    (destination / "metadata/provenance").mkdir(parents=True)
+    (destination / "metadata/provenance/tests.json").write_bytes(b'{"result":"sentinel"}')
+    tests = destination / "tests/python"
+    tests.mkdir(parents=True)
+    has_beta = False
+    if kind != "zero_tests":
+        (tests / "test_alpha.py").write_text(_feedback_module_source("test_alpha", [
+            ("AlphaOne", ["test_alpha_one", "test_alpha_two"] + (["test_alpha_skip"] if kind == "failing" else []), False),
+            ("AlphaTwo", ["test_alpha_three"], False),
+        ], skip={"test_alpha_skip"} if kind == "failing" else set()), encoding="utf-8")
+    if kind in ("passing", "failing", "fixture_error"):
+        has_beta = True
+        (tests / "test_beta.py").write_text(_feedback_module_source("test_beta", [
+            ("BetaAffected", ["test_beta_affected"], False),
+            ("BetaRemaining", ["test_beta_remaining"], False),
+        ]), encoding="utf-8")
+    if kind in ("passing", "failing"):
+        (tests / "test_delta_slow.py").write_text(_feedback_module_source("test_delta_slow", [
+            ("SlowGroup", ["test_delta_slow"], False),
+        ]), encoding="utf-8")
+        (tests / "test_epsilon_fast.py").write_text(_feedback_module_source("test_epsilon_fast", [
+            ("FastGroup", ["test_epsilon_fast"], False),
+        ]), encoding="utf-8")
+        if kind == "failing":
+            (tests / "test_zeta_fail.py").write_text(_feedback_module_source("test_zeta_fail", [
+                ("ZetaError", ["test_zeta_error"], False),
+                ("ZetaFail", ["test_zeta_pass", "test_zeta_fail"], False),
+            ], fail={"test_zeta_fail"}, error={"test_zeta_error"}), encoding="utf-8")
+        else:
+            (tests / "test_zeta_fail.py").write_text(_feedback_module_source("test_zeta_fail", [
+                ("ZetaPass", ["test_zeta_pass"], False),
+            ]), encoding="utf-8")
+    if kind == "fixture_error":
+        (tests / "test_broken.py").write_text(_feedback_module_source("test_broken", [
+            ("BrokenModule", ["test_broken_module"], False),
+        ], module_error=True), encoding="utf-8")
+        (tests / "test_class_broken.py").write_text(_feedback_module_source("test_class_broken", [
+            ("BrokenClass", ["test_broken_class"], True),
+        ]), encoding="utf-8")
+    if kind == "load_tests":
+        (tests / "test_custom.py").write_text(
+            "import unittest\n\nclass CustomCase(unittest.TestCase):\n"
+            "    def test_custom(self):\n        self.assertTrue(True)\n\n"
+            "def load_tests(loader, tests, pattern):\n"
+            "    return loader.loadTestsFromTestCase(CustomCase)\n",
+            encoding="utf-8",
+        )
+    if kind == "custom_suite":
+        (tests / "test_custom_suite.py").write_text(
+            "import unittest\n\nclass CustomCase(unittest.TestCase):\n"
+            "    def test_custom(self):\n        self.assertTrue(True)\n\n"
+            "class CustomSuite(unittest.TestSuite):\n    pass\n\n"
+            "def load_tests(loader, tests, pattern):\n"
+            "    return CustomSuite([CustomCase('test_custom')])\n",
+            encoding="utf-8",
+        )
+    if kind == "duplicate_ids":
+        (tests / "test_duplicate.py").write_text(
+            "import unittest\n\nclass DuplicateCase(unittest.TestCase):\n"
+            "    def test_one(self):\n        self.assertTrue(True)\n\n"
+            "def load_tests(loader, tests, pattern):\n"
+            "    return unittest.TestSuite([DuplicateCase('test_one'), DuplicateCase('test_one')])\n",
+            encoding="utf-8",
+        )
+    if kind == "mutation":
+        (tests / "test_mutate.py").write_text(_feedback_module_source("test_mutate", [
+            ("MutateCase", ["test_mutate"], False),
+        ], mutate="test_mutate"), encoding="utf-8")
+    semantic_nodes: dict[str, object] = {
+        "FR-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        "FR-02": {"properties": {"relevancy": [{"requirement": "FR-02"}]}},
+        "FM-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        "FM-02": {"properties": {"relevancy": [{"requirement": "FR-02"}]}},
+        "AC-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        "AC-02": {"properties": {"relevancy": [{"requirement": "FR-02"}]}},
+    }
+    edges: list[dict[str, object]] = []
+    if has_beta:
+        semantic_nodes["TEST-01"] = {
+            "kind": "Test",
+            "regions": [{
+                "path": "tests/python/test_beta.py", "role": "declaration", "ordinal": 0,
+                "text": "def test_beta_affected(", "prefix": "\n    ",
+            }],
+        }
+        edges.append({
+            "id": "test-beta-FR-01", "source": "TEST-01", "target": "FR-01",
+            "relation": "verifies", "property": "whole@1", "context": {"target": "python"},
+            "standing": "accepted", "origin": "authored", "basis": {"case": "AC-01"},
+        })
+    _write_json(destination / "metadata/semantic.json", {
+        "version": "1", "nodes": semantic_nodes, "edges": edges,
+    })
+    _git(destination, "init", "-q")
+    _git(destination, "config", "user.name", "Feedback Fixture")
+    _git(destination, "config", "user.email", "fixture@example.invalid")
+    _git(destination, "add", ".")
+    _git(destination, "commit", "-qm", "feedback fixture")
+    return destination
+
+
+def _run_recorder(fixture: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["FEEDBACK_EVENT_LOG"] = str(_feedback_event_path(fixture))
+    return subprocess.run(
+        [sys.executable, "-B", str(fixture / "tools/record_checks.py"), *args],
+        cwd=fixture, env=env, capture_output=True, text=True, check=False,
+    )
+
+
+def _run_focused_feedback(fixture: Path) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["FEEDBACK_EVENT_LOG"] = str(_feedback_event_path(fixture))
+    return subprocess.run(
+        [sys.executable, "-B", str(fixture / "implementations/python/specmake.py"),
+         "--project", str(fixture), "test", "FR-01"],
+        cwd=fixture, env=env, capture_output=True, text=True, check=False,
+    )
+
+
+def _write_feedback_timing(fixture: Path) -> None:
+    _write_json(fixture / ".build/test-timings.json", {
+        "version": 1,
+        "scope": "focused",
+        "runner": "python-unittest",
+        "tests": [
+            {
+                "id": "test_delta_slow.SlowGroup.test_delta_slow",
+                "module": "test_delta_slow",
+                "outcome": "passed",
+                "wall_seconds": 0.9,
+                "self_cpu_seconds": 0.0,
+                "child_cpu_seconds": 0.0,
+            },
+            {
+                "id": "test_epsilon_fast.FastGroup.test_epsilon_fast",
+                "module": "test_epsilon_fast",
+                "outcome": "passed",
+                "wall_seconds": 0.1,
+                "self_cpu_seconds": 0.0,
+                "child_cpu_seconds": 0.0,
+            },
+        ],
+        "modules": [
+            {
+                "module": "test_delta_slow", "tests": 1, "wall_seconds": 0.9,
+                "self_cpu_seconds": 0.0, "child_cpu_seconds": 0.0,
+            },
+            {
+                "module": "test_epsilon_fast", "tests": 1, "wall_seconds": 0.1,
+                "self_cpu_seconds": 0.0, "child_cpu_seconds": 0.0,
+            },
+        ],
+        "unavailable_reason": None,
+    })
+
+
+def _scenario_feedback(root: Path) -> dict:
+    """Complete ordered runs, fixture fidelity, fallback and diagnostic fail-fast controls."""
+    with tempfile.TemporaryDirectory(prefix="feedback-readiness-") as tmp:
+        base = Path(tmp)
+
+        def head(project: Path) -> str:
+            return _git(project, "rev-parse", "HEAD")
+
+        def failure_ids(output: str) -> list[str]:
+            found = []
+            for line in output.splitlines():
+                match = re.match(r"^(?:FAIL|ERROR): .*\(([^)]+)\)", line)
+                if match:
+                    found.append(match.group(1))
+            return sorted(found)
+
+        def inventory(record: dict | None) -> list:
+            if not isinstance(record, dict):
+                return []
+            value = record.get("inventory")
+            return value if isinstance(value, list) else []
+
+        expected_passing_plan = [
+            {"module": "test_alpha", "class": "test_alpha.AlphaOne",
+             "tests": ["test_alpha.AlphaOne.test_alpha_one", "test_alpha.AlphaOne.test_alpha_two"]},
+            {"module": "test_alpha", "class": "test_alpha.AlphaTwo",
+             "tests": ["test_alpha.AlphaTwo.test_alpha_three"]},
+            {"module": "test_beta", "class": "test_beta.BetaAffected",
+             "tests": ["test_beta.BetaAffected.test_beta_affected"]},
+            {"module": "test_beta", "class": "test_beta.BetaRemaining",
+             "tests": ["test_beta.BetaRemaining.test_beta_remaining"]},
+            {"module": "test_delta_slow", "class": "test_delta_slow.SlowGroup",
+             "tests": ["test_delta_slow.SlowGroup.test_delta_slow"]},
+            {"module": "test_epsilon_fast", "class": "test_epsilon_fast.FastGroup",
+             "tests": ["test_epsilon_fast.FastGroup.test_epsilon_fast"]},
+            {"module": "test_zeta_fail", "class": "test_zeta_fail.ZetaPass",
+             "tests": ["test_zeta_fail.ZetaPass.test_zeta_pass"]},
+        ]
+        expected_failing_plan = [
+            {"module": "test_zeta_fail", "class": "test_zeta_fail.ZetaError",
+             "tests": ["test_zeta_fail.ZetaError.test_zeta_error"]},
+            {"module": "test_zeta_fail", "class": "test_zeta_fail.ZetaFail",
+             "tests": ["test_zeta_fail.ZetaFail.test_zeta_pass", "test_zeta_fail.ZetaFail.test_zeta_fail"]},
+            {"module": "test_beta", "class": "test_beta.BetaAffected",
+             "tests": ["test_beta.BetaAffected.test_beta_affected"]},
+            {"module": "test_beta", "class": "test_beta.BetaRemaining",
+             "tests": ["test_beta.BetaRemaining.test_beta_remaining"]},
+            {"module": "test_epsilon_fast", "class": "test_epsilon_fast.FastGroup",
+             "tests": ["test_epsilon_fast.FastGroup.test_epsilon_fast"]},
+            {"module": "test_delta_slow", "class": "test_delta_slow.SlowGroup",
+             "tests": ["test_delta_slow.SlowGroup.test_delta_slow"]},
+            {"module": "test_alpha", "class": "test_alpha.AlphaOne",
+             "tests": ["test_alpha.AlphaOne.test_alpha_one", "test_alpha.AlphaOne.test_alpha_two",
+                       "test_alpha.AlphaOne.test_alpha_skip"]},
+            {"module": "test_alpha", "class": "test_alpha.AlphaTwo",
+             "tests": ["test_alpha.AlphaTwo.test_alpha_three"]},
+        ]
+        expected_load_tests_plan = [
+            {"module": "test_alpha", "class": "test_alpha.AlphaOne",
+             "tests": ["test_alpha.AlphaOne.test_alpha_one", "test_alpha.AlphaOne.test_alpha_two"]},
+            {"module": "test_alpha", "class": "test_alpha.AlphaTwo",
+             "tests": ["test_alpha.AlphaTwo.test_alpha_three"]},
+            {"module": "test_custom", "class": "test_custom.CustomCase",
+             "tests": ["test_custom.CustomCase.test_custom"]},
+        ]
+        expected_unlinked_modules = [
+            "test_zeta_fail", "test_epsilon_fast", "test_delta_slow", "test_alpha", "test_beta",
+        ]
+
+        passing = _feedback_fixture(root, base / "passing", "passing")
+        pass_ref = _run_recorder(passing, [])
+        pass_ref_receipt = _feedback_receipt(passing)
+        pass_ref_record = _feedback_record(passing, "test-feedback.json")
+        pass_ref_events = _feedback_events(passing)
+        _clear_feedback_events(passing)
+        pass_ord = _run_recorder(passing, ["--ordered"])
+        pass_ord_receipt = _feedback_receipt(passing)
+        pass_ord_record = _feedback_record(passing, "test-feedback.json")
+        pass_ord_events = _feedback_events(passing)
+        pass_rev = head(passing)
+        pass_ref_value = _feedback_receipt_value(pass_ref_receipt)
+        pass_ord_value = _feedback_receipt_value(pass_ord_receipt)
+        pass_ref_summary = _feedback_event_summary(pass_ref_events)
+        pass_ord_summary = _feedback_event_summary(pass_ord_events)
+        _clear_feedback_events(passing)
+        plan_receipt = _feedback_receipt(passing)
+        plan_history = (passing / ".build/test-feedback.json").read_bytes()
+        plan_proc = _run_recorder(passing, ["--ordered", "--plan"])
+        plan_diag = _feedback_record(passing, "test-feedback-diagnostic.json")
+        plan_inventory = inventory(plan_diag)
+        plan_facts = {
+            "exit_code": plan_proc.returncode,
+            "no_events": not _feedback_events(passing),
+            "receipt_unchanged": _feedback_receipt(passing) == plan_receipt,
+            "history_unchanged": (passing / ".build/test-feedback.json").read_bytes() == plan_history,
+            "fields": _feedback_diagnostic_fields_ok(plan_diag, "plan", pass_rev),
+            "executed_empty": isinstance(plan_diag, dict) and plan_diag.get("executed") == [],
+            "unstarted_inventory": isinstance(plan_diag, dict) and plan_diag.get("unstarted") == plan_inventory,
+            "planned_order_exact": (
+                isinstance(plan_diag, dict) and plan_diag.get("planned_order") == expected_passing_plan
+            ),
+        }
+        passing_facts = {
+            "reference_exit_code": pass_ref.returncode,
+            "ordered_exit_code": pass_ord.returncode,
+            "receipt_equal": pass_ref_receipt == pass_ord_receipt,
+            "receipt_result": pass_ord_value.get("result") if isinstance(pass_ord_value, dict) else None,
+            "sorted_passing": (
+                isinstance(pass_ord_value, dict)
+                and isinstance(pass_ord_value.get("passed"), list)
+                and pass_ord_value["passed"] == sorted(pass_ord_value["passed"])
+            ),
+            "inventory_equal": inventory(pass_ref_record) == inventory(pass_ord_record),
+            "fixture_counts_equal": pass_ref_summary["counts"] == pass_ord_summary["counts"],
+            "native_order_preserved": pass_ref_summary["class_tests"] == pass_ord_summary["class_tests"],
+            "diagnostic_fields": (
+                _feedback_complete_fields_ok(pass_ref_record, pass_rev)
+                and _feedback_complete_fields_ok(pass_ord_record, pass_rev)
+            ),
+            "plan": plan_facts,
+        }
+
+        failing = _feedback_fixture(root, base / "failing", "failing")
+        fail_ref = _run_recorder(failing, [])
+        fail_ref_receipt = _feedback_receipt(failing)
+        fail_ref_record = _feedback_record(failing, "test-feedback.json")
+        fail_ref_events = _feedback_events(failing)
+        fail_rev = head(failing)
+        fail_ref_summary = _feedback_event_summary(fail_ref_events)
+        history_before_focus = (failing / ".build/test-feedback.json").read_bytes()
+        _run_focused_feedback(failing)
+        history_after_focus = (failing / ".build/test-feedback.json").read_bytes()
+        _write_feedback_timing(failing)
+        _clear_feedback_events(failing)
+        fail_ord = _run_recorder(failing, ["--ordered", "--change", "scope.json"])
+        fail_ord_receipt = _feedback_receipt(failing)
+        fail_ord_record = _feedback_record(failing, "test-feedback.json")
+        fail_ord_events = _feedback_events(failing)
+        fail_ord_summary = _feedback_event_summary(fail_ord_events)
+        fail_ref_value = _feedback_receipt_value(fail_ref_receipt)
+        fail_ord_value = _feedback_receipt_value(fail_ord_receipt)
+        ref_failed = fail_ref_record.get("failed", []) if isinstance(fail_ref_record, dict) else []
+        ref_errored = fail_ref_record.get("errored", []) if isinstance(fail_ref_record, dict) else []
+        ord_failed = fail_ord_record.get("failed", []) if isinstance(fail_ord_record, dict) else []
+        ord_errored = fail_ord_record.get("errored", []) if isinstance(fail_ord_record, dict) else []
+        zeta_fail = "test_zeta_fail.ZetaFail.test_zeta_fail"
+        zeta_error = "test_zeta_fail.ZetaError.test_zeta_error"
+        ref_zeta_index = (
+            fail_ref_summary["module_setups"].index("test_zeta_fail")
+            if "test_zeta_fail" in fail_ref_summary["module_setups"] else -1
+        )
+        ord_zeta_index = (
+            fail_ord_summary["module_setups"].index("test_zeta_fail")
+            if "test_zeta_fail" in fail_ord_summary["module_setups"] else -1
+        )
+        class_setups = fail_ord_summary["class_setups"]
+        beta_affected = "test_beta.BetaAffected"
+        zeta_classes = [name for name in class_setups if name.startswith("test_zeta_fail.")]
+        others = [name for name in class_setups if name not in zeta_classes and name != beta_affected]
+        affected_before_remaining = (
+            beta_affected in class_setups
+            and all(class_setups.index(zeta) < class_setups.index(beta_affected) for zeta in zeta_classes)
+            and all(class_setups.index(beta_affected) < class_setups.index(other) for other in others)
+        )
+        duration_order = (
+            "test_epsilon_fast.FastGroup" in class_setups
+            and "test_delta_slow.SlowGroup" in class_setups
+            and class_setups.index("test_epsilon_fast.FastGroup")
+            < class_setups.index("test_delta_slow.SlowGroup")
+        )
+        hints_ord = fail_ord_record.get("hint_sources", {}) if isinstance(fail_ord_record, dict) else {}
+        hints_used = (
+            isinstance(hints_ord, dict)
+            and hints_ord.get("prior_failures", {}).get("status") == "used"
+            and hints_ord.get("affected", {}).get("status") == "used"
+            and hints_ord.get("durations", {}).get("status") == "used"
+        )
+        _clear_feedback_events(failing)
+        fail_plan_receipt = _feedback_receipt(failing)
+        fail_plan_history = (failing / ".build/test-feedback.json").read_bytes()
+        fail_plan_proc = _run_recorder(failing, ["--ordered", "--plan", "--change", "scope.json"])
+        fail_plan_diag = _feedback_record(failing, "test-feedback-diagnostic.json")
+        fail_plan_inventory = inventory(fail_plan_diag)
+        fail_plan_facts = {
+            "exit_code": fail_plan_proc.returncode,
+            "no_events": not _feedback_events(failing),
+            "receipt_unchanged": _feedback_receipt(failing) == fail_plan_receipt,
+            "history_unchanged": (failing / ".build/test-feedback.json").read_bytes() == fail_plan_history,
+            "fields": _feedback_diagnostic_fields_ok(fail_plan_diag, "plan", fail_rev),
+            "executed_empty": isinstance(fail_plan_diag, dict) and fail_plan_diag.get("executed") == [],
+            "unstarted_inventory": (
+                isinstance(fail_plan_diag, dict) and fail_plan_diag.get("unstarted") == fail_plan_inventory
+            ),
+            "planned_order_exact": (
+                isinstance(fail_plan_diag, dict)
+                and fail_plan_diag.get("planned_order") == expected_failing_plan
+            ),
+        }
+        failure_facts = {
+            "reference_exit_code": fail_ref.returncode,
+            "ordered_exit_code": fail_ord.returncode,
+            "receipt_equal": fail_ref_receipt == fail_ord_receipt,
+            "inventory_equal": inventory(fail_ref_record) == inventory(fail_ord_record),
+            "outcomes_equal": (
+                failure_ids(fail_ref.stdout + fail_ref.stderr)
+                == failure_ids(fail_ord.stdout + fail_ord.stderr)
+            ),
+            "passed_equal": (
+                isinstance(fail_ref_value, dict) and isinstance(fail_ord_value, dict)
+                and fail_ref_value.get("passed") == fail_ord_value.get("passed")
+            ),
+            "sorted_passing": (
+                isinstance(fail_ord_value, dict)
+                and isinstance(fail_ord_value.get("passed"), list)
+                and fail_ord_value["passed"] == sorted(fail_ord_value["passed"])
+            ),
+            "fixture_counts_equal": fail_ref_summary["counts"] == fail_ord_summary["counts"],
+            "native_order_preserved": fail_ref_summary["class_tests"] == fail_ord_summary["class_tests"],
+            "failing_group_earlier": (
+                ord_zeta_index >= 0 and (ref_zeta_index < 0 or ord_zeta_index < ref_zeta_index)
+            ),
+            "prior_failure_first": (
+                bool(fail_ord_summary["module_setups"])
+                and fail_ord_summary["module_setups"][0] == "test_zeta_fail"
+            ),
+            "affected_before_remaining": affected_before_remaining,
+            "duration_tiebreak": duration_order,
+            "prior_failure_recorded": zeta_fail in ref_failed and zeta_error in ref_errored,
+            "prior_failure_reused": zeta_fail in ord_failed and zeta_error in ord_errored,
+            "hints_used": hints_used,
+            "diagnostic_fields": (
+                _feedback_complete_fields_ok(fail_ref_record, fail_rev)
+                and _feedback_complete_fields_ok(fail_ord_record, fail_rev)
+            ),
+            "plan": fail_plan_facts,
+        }
+        history_facts = {
+            "feedback_survives_focused": (
+                bool(history_before_focus) and history_before_focus == history_after_focus
+            ),
+        }
+
+        _clear_feedback_events(failing)
+        unlinked = _run_recorder(failing, ["--ordered", "--change", "unlinked-scope.json"])
+        unlinked_record = _feedback_record(failing, "test-feedback.json")
+        unlinked_hints = unlinked_record.get("hint_sources", {}) if isinstance(unlinked_record, dict) else {}
+        unlinked_events = _feedback_events(failing)
+        unlinked_summary = _feedback_event_summary(unlinked_events)
+        unlinked_value = _feedback_receipt_value(_feedback_receipt(failing))
+        unlinked_facts = {
+            "exit_code": unlinked.returncode,
+            "inventory_equal": inventory(unlinked_record) == inventory(fail_ref_record),
+            "receipt_equal": _feedback_receipt(failing) == fail_ref_receipt,
+            "passed_equal": (
+                isinstance(fail_ref_value, dict) and isinstance(unlinked_value, dict)
+                and fail_ref_value.get("passed") == unlinked_value.get("passed")
+            ),
+            "module_order_exact": unlinked_summary["module_setups"] == expected_unlinked_modules,
+            "native_order_preserved": unlinked_summary["class_tests"] == fail_ref_summary["class_tests"],
+            "selection_ignored": (
+                isinstance(unlinked_hints, dict)
+                and unlinked_hints.get("affected", {}).get("status") == "ignored"
+                and bool(unlinked_hints.get("affected", {}).get("reason"))
+            ),
+            "prior_and_duration_used": (
+                isinstance(unlinked_hints, dict)
+                and unlinked_hints.get("prior_failures", {}).get("status") == "used"
+                and unlinked_hints.get("durations", {}).get("status") == "used"
+            ),
+        }
+
+        _clear_feedback_events(failing)
+        (failing / ".build/test-timings.json").write_text("{not-json", encoding="utf-8")
+        malformed = _run_recorder(failing, ["--ordered"])
+        malformed_record = _feedback_record(failing, "test-feedback.json")
+        malformed_hints = malformed_record.get("hint_sources", {}) if isinstance(malformed_record, dict) else {}
+        malformed_facts = {
+            "exit_code": malformed.returncode,
+            "inventory_equal": inventory(malformed_record) == inventory(fail_ref_record),
+            "receipt_equal": _feedback_receipt(failing) == fail_ref_receipt,
+            "durations_ignored": (
+                isinstance(malformed_hints, dict)
+                and malformed_hints.get("durations", {}).get("status") == "ignored"
+                and bool(malformed_hints.get("durations", {}).get("reason"))
+            ),
+        }
+        hints_facts = {"malformed_timing": malformed_facts, "unlinked_selection": unlinked_facts}
+
+        _write_feedback_timing(failing)
+        before_ff_receipt = _feedback_receipt(failing)
+        before_ff_history = (failing / ".build/test-feedback.json").read_bytes()
+        _clear_feedback_events(failing)
+        ff = _run_recorder(failing, ["--ordered", "--failfast", "--change", "scope.json"])
+        ff_diag = _feedback_record(failing, "test-feedback-diagnostic.json")
+        ff_executed = ff_diag.get("executed", []) if isinstance(ff_diag, dict) else []
+        ff_unstarted = ff_diag.get("unstarted", []) if isinstance(ff_diag, dict) else []
+        ff_inventory = inventory(ff_diag)
+        ff_events = _feedback_events(failing)
+        first_failure_test = zeta_error
+        expected_unstarted = sorted(test for test in ff_inventory if test != first_failure_test)
+        ff_partition = (
+            isinstance(ff_executed, list) and isinstance(ff_unstarted, list)
+            and sorted(ff_executed + ff_unstarted) == sorted(ff_inventory)
+            and len(ff_executed) == len(set(ff_executed))
+            and len(ff_unstarted) == len(set(ff_unstarted))
+            and set(ff_executed).isdisjoint(set(ff_unstarted))
+        )
+        ff_first = ff_diag.get("first_failure_seconds") if isinstance(ff_diag, dict) else None
+        failfast_facts = {
+            "exit_code": ff.returncode,
+            "receipt_unchanged": _feedback_receipt(failing) == before_ff_receipt,
+            "feedback_history_unchanged": (
+                (failing / ".build/test-feedback.json").read_bytes() == before_ff_history
+            ),
+            "diagnostic_fields": _feedback_diagnostic_fields_ok(ff_diag, "failfast", fail_rev),
+            "first_failure_recorded": isinstance(ff_first, (int, float)) and ff_first >= 0,
+            "unstarted_nonempty": bool(ff_unstarted),
+            "executed_subset": bool(ff_executed) and ff_partition and len(ff_executed) < len(ff_inventory),
+            "executed_exact": ff_executed == [first_failure_test],
+            "unstarted_exact": ff_unstarted == expected_unstarted,
+            "no_later_test_events": [
+                line for line in ff_events if line.startswith("test:")
+            ] == [f"test:{first_failure_test}"],
+            "planned_order_exact": (
+                isinstance(ff_diag, dict) and ff_diag.get("planned_order") == expected_failing_plan
+            ),
+        }
+
+        def fallback_facts(kind: str) -> dict:
+            fixture = _feedback_fixture(root, base / kind, kind)
+            ref = _run_recorder(fixture, [])
+            ref_receipt = _feedback_receipt(fixture)
+            ref_record = _feedback_record(fixture, "test-feedback.json")
+            ref_events = _feedback_events(fixture)
+            _clear_feedback_events(fixture)
+            ordered = _run_recorder(fixture, ["--ordered"])
+            ord_receipt = _feedback_receipt(fixture)
+            ord_record = _feedback_record(fixture, "test-feedback.json")
+            ord_events = _feedback_events(fixture)
+            fallback = ord_record.get("fallback_reason") if isinstance(ord_record, dict) else None
+            return {
+                "receipt_equal": ref_receipt == ord_receipt,
+                "inventory_equal": inventory(ref_record) == inventory(ord_record),
+                "events_equal": ref_events == ord_events,
+                "summary_equal": (
+                    _feedback_summary(ref.stdout + ref.stderr)
+                    == _feedback_summary(ordered.stdout + ordered.stderr)
+                ),
+                "fallback_reported": isinstance(fallback, str) and bool(fallback.strip()),
+            }
+
+        fallback = {
+            kind: fallback_facts(kind)
+            for kind in ("load_tests", "custom_suite", "duplicate_ids", "zero_tests", "fixture_error")
+        }
+        plan_fb = _feedback_fixture(root, base / "plan_fallback" / "load_tests", "load_tests")
+        plan_fb_receipt = _feedback_receipt(plan_fb)
+        plan_fb_history_exists = (plan_fb / ".build/test-feedback.json").exists()
+        _clear_feedback_events(plan_fb)
+        plan_fb_proc = _run_recorder(plan_fb, ["--ordered", "--plan"])
+        plan_fb_diag = _feedback_record(plan_fb, "test-feedback-diagnostic.json")
+        plan_fallback_facts = {
+            "exit_code": plan_fb_proc.returncode,
+            "no_events": not _feedback_events(plan_fb),
+            "receipt_unchanged": _feedback_receipt(plan_fb) == plan_fb_receipt,
+            "history_unchanged": (
+                (plan_fb / ".build/test-feedback.json").exists() == plan_fb_history_exists
+            ),
+            "fields": _feedback_diagnostic_fields_ok(plan_fb_diag, "plan", head(plan_fb)),
+            "fallback_reported": (
+                isinstance(plan_fb_diag, dict)
+                and isinstance(plan_fb_diag.get("fallback_reason"), str)
+                and bool(plan_fb_diag["fallback_reason"].strip())
+            ),
+            "executed_empty": isinstance(plan_fb_diag, dict) and plan_fb_diag.get("executed") == [],
+            "planned_order_exact": (
+                isinstance(plan_fb_diag, dict)
+                and plan_fb_diag.get("planned_order") == expected_load_tests_plan
+            ),
+        }
+
+        mutation = _feedback_fixture(root, base / "mutation", "mutation")
+        before_mutation = _feedback_receipt(mutation)
+        mutation_proc = _run_recorder(mutation, ["--ordered"])
+        after_mutation = _feedback_receipt(mutation)
+        output = mutation_proc.stdout + mutation_proc.stderr
+        discarded = after_mutation == before_mutation and "discard" in output.lower()
+        faulty = {
+            "exit_code": mutation_proc.returncode,
+            "json_valid": _feedback_receipt_value(after_mutation) is not None,
+            "result": {
+                "receipt_unchanged": after_mutation == before_mutation,
+                "discarded": discarded,
+            },
+            "reason": (
+                "input mutation during prioritized run discarded receipt"
+                if discarded
+                else "input mutation during prioritized run did not discard receipt"
+            ),
+        }
+
+        expected_passing = {
+            "reference_exit_code": 0,
+            "ordered_exit_code": 0,
+            "receipt_equal": True,
+            "receipt_result": "passed",
+            "sorted_passing": True,
+            "inventory_equal": True,
+            "fixture_counts_equal": True,
+            "native_order_preserved": True,
+            "diagnostic_fields": True,
+            "plan": {
+                "exit_code": 0,
+                "no_events": True,
+                "receipt_unchanged": True,
+                "history_unchanged": True,
+                "fields": True,
+                "executed_empty": True,
+                "unstarted_inventory": True,
+                "planned_order_exact": True,
+            },
+        }
+        expected_failure = {
+            "reference_exit_code": 1,
+            "ordered_exit_code": 1,
+            "receipt_equal": True,
+            "inventory_equal": True,
+            "outcomes_equal": True,
+            "passed_equal": True,
+            "sorted_passing": True,
+            "fixture_counts_equal": True,
+            "native_order_preserved": True,
+            "failing_group_earlier": True,
+            "prior_failure_first": True,
+            "affected_before_remaining": True,
+            "duration_tiebreak": True,
+            "prior_failure_recorded": True,
+            "prior_failure_reused": True,
+            "hints_used": True,
+            "diagnostic_fields": True,
+            "plan": {
+                "exit_code": 0,
+                "no_events": True,
+                "receipt_unchanged": True,
+                "history_unchanged": True,
+                "fields": True,
+                "executed_empty": True,
+                "unstarted_inventory": True,
+                "planned_order_exact": True,
+            },
+        }
+        expected_hints = {
+            "malformed_timing": {
+                "exit_code": 1,
+                "inventory_equal": True,
+                "receipt_equal": True,
+                "durations_ignored": True,
+            },
+            "unlinked_selection": {
+                "exit_code": 1,
+                "inventory_equal": True,
+                "receipt_equal": True,
+                "passed_equal": True,
+                "module_order_exact": True,
+                "native_order_preserved": True,
+                "selection_ignored": True,
+                "prior_and_duration_used": True,
+            },
+        }
+        expected_failfast = {
+            "exit_code": 1,
+            "receipt_unchanged": True,
+            "feedback_history_unchanged": True,
+            "diagnostic_fields": True,
+            "first_failure_recorded": True,
+            "unstarted_nonempty": True,
+            "executed_subset": True,
+            "executed_exact": True,
+            "unstarted_exact": True,
+            "no_later_test_events": True,
+            "planned_order_exact": True,
+        }
+        fallback_common = {
+            "receipt_equal": True,
+            "inventory_equal": True,
+            "events_equal": True,
+            "summary_equal": True,
+            "fallback_reported": True,
+        }
+        expected_fallback = {
+            "load_tests": dict(fallback_common),
+            "custom_suite": dict(fallback_common),
+            "duplicate_ids": dict(fallback_common),
+            "zero_tests": dict(fallback_common),
+            "fixture_error": {**fallback_common, "fallback_reported": False},
+        }
+        expected_plan_fallback = {
+            "exit_code": 0,
+            "no_events": True,
+            "receipt_unchanged": True,
+            "history_unchanged": True,
+            "fields": True,
+            "fallback_reported": True,
+            "executed_empty": True,
+            "planned_order_exact": True,
+        }
+        expected_result = {
+            "passing": expected_passing,
+            "failure": expected_failure,
+            "history": {"feedback_survives_focused": True},
+            "hints": expected_hints,
+            "failfast": expected_failfast,
+            "fallback": expected_fallback,
+            "plan_fallback": expected_plan_fallback,
+        }
+        result = {
+            "passing": passing_facts,
+            "failure": failure_facts,
+            "history": history_facts,
+            "hints": hints_facts,
+            "failfast": failfast_facts,
+            "fallback": fallback,
+            "plan_fallback": plan_fallback_facts,
+        }
+        good_ok = result == expected_result
+        json_valid = all(
+            _feedback_receipt_value(value) is not None
+            for value in (pass_ref_receipt, pass_ord_receipt, fail_ref_receipt, fail_ord_receipt)
+        ) and all(
+            isinstance(record, dict)
+            for record in (
+                pass_ref_record, pass_ord_record, fail_ref_record, fail_ord_record,
+                plan_diag, fail_plan_diag, plan_fb_diag, ff_diag,
+            )
+        )
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": json_valid,
+            "result": result,
+            "reason": "" if good_ok else "early feedback observation mismatch",
+        }
+        return {"good": good, "faulty": faulty}
+
+
+_REMOTE_CI_PASSING_SOURCE = '''import os
+import subprocess
+import unittest
+from pathlib import Path
+
+SECRETS = (
+    "SPECMAKE_STATUS_TOKEN",
+    "GITHUB_TOKEN",
+    "GH_TOKEN",
+    "YOTTASRC_API_KEY",
+    "SPECMAKE_CI_SIGNING_KEY",
+)
+
+
+class Cases(unittest.TestCase):
+    def test_base(self) -> None:
+        env = {key.upper() for key in os.environ}
+        for key in SECRETS:
+            self.assertNotIn(key, env)
+        self.assertFalse(Path("dirty.txt").exists())
+        self.assertFalse(Path("note_key").exists())
+        status = subprocess.check_output(["git", "status", "--porcelain"], text=True)
+        self.assertEqual(status.strip(), "")
+'''
+
+_REMOTE_CI_FAILING_SOURCE = '''import unittest
+
+class Cases(unittest.TestCase):
+    def test_base(self) -> None:
+        self.assertEqual(1, 2)
+'''
+
+_REMOTE_CI_SKIPPED_SOURCE = '''import unittest
+
+class Cases(unittest.TestCase):
+    @unittest.skip("required skipped test")
+    def test_base(self) -> None:
+        self.assertTrue(True)
+'''
+
+_REMOTE_CI_DRIFT_SOURCE = '''import unittest
+from pathlib import Path
+
+class Cases(unittest.TestCase):
+    def test_base(self) -> None:
+        target = Path("specs/base.md")
+        target.write_text(target.read_text(encoding="utf-8") + "\\n", encoding="utf-8")
+'''
+
+_REMOTE_CI_TIMEOUT_SOURCE = '''import time
+import unittest
+
+class Cases(unittest.TestCase):
+    def test_base(self) -> None:
+        time.sleep(2)
+        self.assertTrue(True)
+'''
+
+
+def _remote_ci_project(root: Path, destination: Path) -> dict[str, str]:
+    if not (root / "tools/record_checks.py").is_file() or not (root / "implementations").is_dir():
+        raise RuntimeError("candidate snapshot lacks the full-suite recorder fixture inputs")
+    destination.mkdir(parents=True)
+    (destination / ".gitignore").write_text(".build/\n__pycache__/\n", encoding="utf-8")
+    (destination / "specmake.toml").write_text(
+        '[project]\nname = "RemoteCiFixture"\nschema = 1\nworkspace = "."\n\n'
+        '[sources]\nsections = ["specs/*.md"]\n\n'
+        '[github]\nrepository = "owner/repo"\n',
+        encoding="utf-8",
+    )
+    (destination / "specs").mkdir()
+    (destination / "specs/base.md").write_text(
+        "# Base\n\n## FR-01 Existing\nBase.\n\n## FM-01 Existing\nBase.\n\n## AC-01 Existing\nBase.\n",
+        encoding="utf-8",
+    )
+    _write_json(destination / "metadata/dependencies/trace.json", {
+        "FM-01": ["FR-01"], "AC-01": ["FM-01"],
+    })
+    _write_json(destination / "metadata/development.json", {
+        "evidence_inputs": ["specs/*.md", "tests/python/*.py", "metadata/development.json"],
+        "requirements": {"FR-01": ["implemented", "Remote CI fixture.", ["AC-01"]]},
+        "milestones": [],
+    })
+    _write_json(destination / "metadata/semantic.json", {
+        "version": "1",
+        "nodes": {
+            "TEST-01": {
+                "kind": "Test",
+                "regions": [{
+                    "path": "tests/python/test_case.py",
+                    "role": "declaration",
+                    "ordinal": 0,
+                    "text": "def test_base(",
+                    "prefix": "\n    ",
+                }],
+            },
+            "FR-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+            "FM-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+            "AC-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        },
+        "edges": [{
+            "id": "test-base-FR-01",
+            "source": "TEST-01",
+            "target": "FR-01",
+            "relation": "verifies",
+            "property": "whole@1",
+            "context": {"target": "python"},
+            "standing": "accepted",
+            "origin": "authored",
+            "basis": {"case": "AC-01"},
+        }],
+    })
+    receipt = destination / "metadata/provenance/tests.json"
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+    receipt.write_bytes(b'{"result":"sentinel"}')
+    (destination / "tests/python").mkdir(parents=True)
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
+    shutil.copytree(root / "implementations", destination / "implementations", ignore=ignore)
+    (destination / "tools").mkdir()
+    shutil.copy2(root / "tools/record_checks.py", destination / "tools/record_checks.py")
+
+    def write_test(source: str) -> None:
+        (destination / "tests/python/test_case.py").write_text(source, encoding="utf-8")
+
+    _git(destination, "init", "-q", "-b", "main")
+    _git(destination, "config", "user.name", "Readiness Fixture")
+    _git(destination, "config", "user.email", "fixture@example.invalid")
+    write_test(_REMOTE_CI_PASSING_SOURCE)
+    _git(destination, "add", ".")
+    _git(destination, "commit", "-qm", "A passing")
+    commit_a = _git(destination, "rev-parse", "HEAD")
+    tree = _git(destination, "rev-parse", f"{commit_a}^{{tree}}")
+
+    def branch(name: str, source: str, message: str) -> str:
+        _git(destination, "checkout", "-q", "-B", name, commit_a)
+        write_test(source)
+        _git(destination, "add", ".")
+        _git(destination, "commit", "-qm", message)
+        return _git(destination, "rev-parse", "HEAD")
+
+    _git(destination, "checkout", "-q", "-B", "same-tree", commit_a)
+    _git(destination, "commit", "-q", "--allow-empty", "-m", "B same tree")
+    commit_b = _git(destination, "rev-parse", "HEAD")
+    failing = branch("failing", _REMOTE_CI_FAILING_SOURCE, "failing")
+    skipped = branch("skipped", _REMOTE_CI_SKIPPED_SOURCE, "skipped")
+    drift = branch("drift", _REMOTE_CI_DRIFT_SOURCE, "drift")
+    timeout = branch("timeout", _REMOTE_CI_TIMEOUT_SOURCE, "timeout")
+    _git(destination, "checkout", "-q", "main")
+    return {
+        "a": commit_a, "tree": tree, "b": commit_b, "failing": failing,
+        "skipped": skipped, "drift": drift, "timeout": timeout,
+    }
+
+
+def _remote_ci_trust(directory: Path, repository: str) -> dict[str, object]:
+    directory.mkdir(parents=True, exist_ok=True)
+    key = directory / "note_key"
+    principal = "ci@example.invalid"
+    proc = subprocess.run(
+        ["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", principal, "-f", str(key)],
+        capture_output=True, text=True, check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"ssh-keygen unavailable for producer fixture: {proc.stderr.strip()}")
+    public = (directory / "note_key.pub").read_text(encoding="utf-8").strip()
+    allowed = directory / "allowed_signers"
+    allowed.write_text(f"{principal} {public}\n", encoding="utf-8")
+    namespace = "specmake-ci-note"
+    trust_path = directory / "trust.json"
+    _write_json(trust_path, {
+        "version": 1,
+        "repository": repository,
+        "principal": principal,
+        "allowed_signers": str(allowed),
+        "signing_key": str(key),
+        "signature_namespace": namespace,
+        "require_signature": True,
+        "token_env": "SPECMAKE_STATUS_TOKEN",
+    })
+    return {
+        "path": trust_path,
+        "key": key,
+        "allowed": allowed,
+        "principal": principal,
+        "namespace": namespace,
+    }
+
+
+def _remote_ci_canonical_bytes(value: object) -> bytes:
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+def _remote_ci_sign_payload(payload: dict, key: Path, namespace: str, tempdir: Path) -> str:
+    canonical = _remote_ci_canonical_bytes(payload)
+    with tempfile.TemporaryDirectory(prefix="remote-ci-sign-", dir=str(tempdir)) as tmp:
+        path = Path(tmp) / "payload"
+        path.write_bytes(canonical)
+        proc = subprocess.run(
+            ["ssh-keygen", "-Y", "sign", "-f", str(key), "-n", namespace, str(path)],
+            capture_output=True, text=True, check=False,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"fixture note signing failed: {proc.stderr.strip()}")
+        return Path(str(path) + ".sig").read_text(encoding="utf-8")
+
+
+def _remote_ci_note_text(payload: dict, signature: str) -> str:
+    return json.dumps({"payload": payload, "signature": signature}, sort_keys=True,
+                      ensure_ascii=False, separators=(",", ":"))
+
+
+def _remote_ci_verify_note(
+    note_text: str, trust: dict[str, object], tempdir: Path,
+) -> tuple[bool, dict | None]:
+    try:
+        note = json.loads(note_text)
+    except (TypeError, ValueError):
+        return False, None
+    if not isinstance(note, dict) or not isinstance(note.get("payload"), dict) or not isinstance(note.get("signature"), str):
+        return False, note if isinstance(note, dict) else None
+    canonical = _remote_ci_canonical_bytes(note["payload"])
+    with tempfile.TemporaryDirectory(prefix="remote-ci-verify-", dir=str(tempdir)) as tmp:
+        sig = Path(tmp) / "signature"
+        sig.write_text(note["signature"], encoding="utf-8")
+        proc = subprocess.run(
+            [
+                "ssh-keygen", "-Y", "verify", "-f", str(trust["allowed"]),
+                "-I", str(trust["principal"]), "-n", str(trust["namespace"]), "-s", str(sig),
+            ],
+            input=canonical, capture_output=True, check=False,
+        )
+        return proc.returncode == 0, note
+
+
+def _remote_ci_ref(repo: Path, ref: str) -> str:
+    proc = subprocess.run(
+        ["git", "rev-parse", "--verify", ref],
+        cwd=repo, capture_output=True, text=True, check=False,
+    )
+    return proc.stdout.strip() if proc.returncode == 0 else ""
+
+
+def _remote_ci_read_note_bytes(repo: Path, sha: str) -> bytes | None:
+    proc = subprocess.run(
+        ["git", "notes", "--ref=refs/notes/ci", "show", sha],
+        cwd=repo, capture_output=True, check=False,
+    )
+    return proc.stdout if proc.returncode == 0 else None
+
+
+def _remote_ci_read_note(repo: Path, sha: str) -> str | None:
+    raw = _remote_ci_read_note_bytes(repo, sha)
+    return raw.decode("utf-8", errors="replace") if raw is not None else None
+
+
+def _remote_ci_write_note(repo: Path, sha: str, note_text: str, tempdir: Path) -> None:
+    with tempfile.TemporaryDirectory(prefix="remote-ci-note-", dir=str(tempdir)) as tmp:
+        path = Path(tmp) / "note"
+        path.write_text(note_text, encoding="utf-8")
+        proc = subprocess.run(
+            ["git", "notes", "--ref=refs/notes/ci", "add", "-f", "-F", str(path), sha],
+            cwd=repo, capture_output=True, text=True, check=False,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"fixture note write failed: {proc.stderr.strip()}")
+
+
+def _remote_ci_env(home: Path) -> dict[str, str]:
+    return _sanitized_env(str(home))
+
+
+def _remote_ci_run(
+    root: Path, cwd: Path, args: list[str], env: dict[str, str], *, timeout: int = 60,
+) -> subprocess.CompletedProcess[str]:
+    script = root / "tools/remote_ci.py"
+    command = [sys.executable, "-B", str(script), *args]
+    if not script.is_file():
+        return subprocess.CompletedProcess(command, 127, "", "tools/remote_ci.py is missing")
+    try:
+        return subprocess.run(
+            command, cwd=cwd, env=env, capture_output=True, text=True, check=False, timeout=timeout,
+        )
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        return subprocess.CompletedProcess(command, 124, out, "remote_ci command timed out")
+
+
+def _remote_ci_parse(proc: subprocess.CompletedProcess[str]) -> dict | None:
+    try:
+        parsed = json.loads(proc.stdout) if proc.stdout.strip() else None
+    except ValueError:
+        parsed = None
+    return parsed if isinstance(parsed, dict) else None
+
+
+def _remote_ci_show_facts(
+    proc: subprocess.CompletedProcess[str], *, expected_sha: str, expected_tree: str,
+) -> dict:
+    parsed = _remote_ci_parse(proc)
+    events = parsed.get("events") if isinstance(parsed, dict) and isinstance(parsed.get("events"), list) else []
+    latest = parsed.get("latest_authorized") if isinstance(parsed, dict) and isinstance(parsed.get("latest_authorized"), dict) else None
+    return {
+        "exit_code": proc.returncode,
+        "json_valid": isinstance(parsed, dict),
+        "trusted": parsed.get("trusted") is True if isinstance(parsed, dict) else False,
+        "signature_status": parsed.get("signature_status") if isinstance(parsed, dict) else None,
+        "event_count": len(events),
+        "latest_present": latest is not None,
+        "latest_outcome": latest.get("outcome") if isinstance(latest, dict) else None,
+        "latest_certified": latest.get("certified") is True if isinstance(latest, dict) else False,
+        "latest_sha_exact": isinstance(latest, dict) and latest.get("sha") == expected_sha,
+        "latest_tree_exact": isinstance(latest, dict) and latest.get("tree") == expected_tree,
+    }
+
+
+def _remote_ci_sync_facts(
+    proc: subprocess.CompletedProcess[str], *, expected_sha: str, expected_tree: str,
+) -> dict:
+    parsed = _remote_ci_parse(proc)
+    return {
+        "exit_code": proc.returncode,
+        "json_valid": isinstance(parsed, dict),
+        "state": parsed.get("state") if isinstance(parsed, dict) else None,
+        "status": parsed.get("status") if isinstance(parsed, dict) else None,
+        "context": parsed.get("context") if isinstance(parsed, dict) else None,
+        "sha_exact": isinstance(parsed, dict) and parsed.get("sha") == expected_sha,
+        "tree_exact": isinstance(parsed, dict) and parsed.get("tree") == expected_tree,
+        "ok": parsed.get("ok") is True if isinstance(parsed, dict) else False,
+    }
+
+
+def _remote_ci_note_events(note_text: str | None) -> list[dict]:
+    if note_text is None:
+        return []
+    try:
+        note = json.loads(note_text)
+    except ValueError:
+        return []
+    payload = note.get("payload") if isinstance(note, dict) else None
+    events = payload.get("events") if isinstance(payload, dict) else None
+    return [event for event in events if isinstance(event, dict)] if isinstance(events, list) else []
+
+
+def _remote_ci_failed_attempt_payload(payload: dict, attempt_id: str, sequence: int) -> dict:
+    updated = json.loads(json.dumps(payload))
+    events = updated.get("events")
+    if not isinstance(events, list):
+        raise RuntimeError("fixture note lacks events")
+    pending = next((event for event in events if isinstance(event, dict) and event.get("phase") == "pending"), None)
+    completed = next((event for event in events if isinstance(event, dict) and event.get("phase") == "completed"), None)
+    if pending is None or completed is None:
+        raise RuntimeError("fixture note lacks pending/completed events")
+    new_pending = json.loads(json.dumps(pending))
+    new_pending.update({
+        "attempt_id": attempt_id, "sequence": sequence, "phase": "pending",
+        "outcome": "pending", "certified": False, "reason": "",
+        "fingerprint_after": None, "receipt_sha256": None, "completed_at": None,
+    })
+    new_completed = json.loads(json.dumps(completed))
+    new_completed.update({
+        "attempt_id": attempt_id, "sequence": sequence, "phase": "completed",
+        "outcome": "failed", "certified": False,
+        "reason": "failing test cannot certify success", "receipt_sha256": None,
+    })
+    events.extend([new_pending, new_completed])
+    events.sort(key=lambda event: (
+        int(event.get("sequence", 0)), str(event.get("attempt_id", "")),
+        {"pending": 0, "completed": 1}.get(str(event.get("phase", "")), 2),
+    ))
+    return updated
+
+
+class _RemoteCiFakeGitHub:
+    def __init__(self, token: str) -> None:
+        self.token = token
+        self.available: set[str] = set()
+        self.statuses: dict[str, list[dict]] = {}
+        self.requests: list[dict] = []
+        self.responses: list[dict] = []
+        self.post_mode = "normal"
+        outer = self
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *_args: object) -> None:
+                return
+
+            def _send(self, code: int, payload: object) -> None:
+                outer.responses.append({"method": self.command, "path": self.path, "code": code})
+                data = json.dumps(payload, sort_keys=True).encode("utf-8")
+                self.send_response(code)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def _record(self) -> str:
+                length = int(self.headers.get("Content-Length") or 0)
+                body = self.rfile.read(length).decode("utf-8") if length else ""
+                outer.requests.append({
+                    "method": self.command, "path": self.path,
+                    "authorization": self.headers.get("Authorization", ""), "body": body,
+                })
+                return body
+
+            def _parts(self) -> list[str]:
+                return [part for part in urlsplit(self.path).path.split("/") if part]
+
+            def do_GET(self) -> None:
+                self._record()
+                parts = self._parts()
+                if len(parts) < 3 or parts[0] != "repos":
+                    self._send(404, {"message": "Not Found"})
+                    return
+                if len(parts) == 3:
+                    self._send(200, {"full_name": f"{parts[1]}/{parts[2]}"})
+                    return
+                if len(parts) >= 5 and parts[3] == "commits":
+                    sha = parts[4]
+                    if len(parts) == 5:
+                        if sha in outer.available:
+                            self._send(200, {"sha": sha})
+                        else:
+                            self._send(404, {"message": "Not Found"})
+                        return
+                    if len(parts) == 6 and parts[5] == "statuses":
+                        self._send(200, outer.statuses.get(sha, []))
+                        return
+                    if len(parts) == 6 and parts[5] == "status":
+                        entries = outer.statuses.get(sha, [])
+                        state = entries[-1]["state"] if entries else "pending"
+                        self._send(200, {"state": state, "statuses": entries})
+                        return
+                if len(parts) >= 6 and parts[3] == "git" and parts[4] == "commits":
+                    sha = parts[5]
+                    if sha in outer.available:
+                        self._send(200, {"sha": sha})
+                    else:
+                        self._send(404, {"message": "Not Found"})
+                    return
+                self._send(404, {"message": "Not Found"})
+
+            def do_POST(self) -> None:
+                body = self._record()
+                parts = self._parts()
+                if len(parts) != 5 or parts[0] != "repos" or parts[3] != "statuses":
+                    self._send(404, {"message": "Not Found"})
+                    return
+                auth = self.headers.get("Authorization", "")
+                if outer.post_mode == "auth_403":
+                    self._send(403, {"message": "Resource not accessible by integration"})
+                    return
+                if auth not in (f"Bearer {outer.token}", f"token {outer.token}"):
+                    self._send(401, {"message": "Bad credentials"})
+                    return
+                if outer.post_mode == "rate_429":
+                    self._send(429, {"message": "API rate limit exceeded"})
+                    return
+                if outer.post_mode == "server_500":
+                    self._send(500, {"message": "Server Error"})
+                    return
+                if outer.post_mode == "unrelated_422":
+                    self._send(422, {
+                        "message": "Validation Failed",
+                        "errors": [{"resource": "Status", "field": "description", "code": "invalid"}],
+                    })
+                    return
+                sha = parts[4]
+                try:
+                    payload = json.loads(body) if body.strip() else {}
+                except ValueError:
+                    payload = {}
+                if not isinstance(payload, dict) or payload.get("context") != "ci/unit-tests":
+                    self._send(422, {
+                        "message": "Validation Failed",
+                        "errors": [{"resource": "Status", "field": "context", "code": "invalid"}],
+                    })
+                    return
+                if sha not in outer.available:
+                    self._send(422, {
+                        "message": "Validation Failed",
+                        "errors": [{"resource": "Status", "field": "sha", "code": "missing"}],
+                    })
+                    return
+                entry = {
+                    "state": payload.get("state"),
+                    "context": payload.get("context"),
+                    "sha": sha,
+                    "description": payload.get("description", ""),
+                    "target_url": payload.get("target_url"),
+                }
+                outer.statuses.setdefault(sha, []).append(entry)
+                self._send(201, entry)
+
+        self._server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
+        self._thread.start()
+        self.base_url = f"http://127.0.0.1:{self._server.server_address[1]}"
+
+    def __enter__(self) -> "_RemoteCiFakeGitHub":
+        return self
+
+    def __exit__(self, *_args: object) -> None:
+        self._server.shutdown()
+        self._server.server_close()
+        self._thread.join(timeout=2)
+
+    def status_count(self, sha: str, context: str = "ci/unit-tests") -> int:
+        return sum(
+            1 for entry in self.statuses.get(sha, [])
+            if isinstance(entry, dict) and entry.get("context") == context
+        )
+
+    def successful_posts(self, sha: str | None = None) -> int:
+        return sum(
+            1 for response in self.responses
+            if response.get("method") == "POST" and response.get("code") == 201
+            and (sha is None or str(response.get("path", "")).endswith(f"/statuses/{sha}"))
+        )
+
+
+def _remote_ci_closed_url() -> str:
+    import socket
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    return f"http://127.0.0.1:{port}"
+
+
+def _remote_ci_copy_repo(source: Path, destination: Path) -> Path:
+    shutil.copytree(
+        source, destination,
+        ignore=shutil.ignore_patterns(".build", "__pycache__", "*.pyc"),
+    )
+    return destination
+
+
+def _scenario_remote_execution(root: Path) -> dict:
+    """Evaluator-owned Git fixtures for exact-commit execution, isolation and signed notes."""
+    with tempfile.TemporaryDirectory(prefix="remote-ci-exec-readiness-") as tmp:
+        base = Path(tmp)
+        home = base / "home"
+        home.mkdir()
+        trust = _remote_ci_trust(base / "trust", "owner/repo")
+        control = base / "control"
+        commits = _remote_ci_project(root, control)
+        sha_a, tree, sha_b = commits["a"], commits["tree"], commits["b"]
+        origin = base / "origin.git"
+        _git(base, "init", "-q", "--bare", str(origin))
+        _git(control, "remote", "add", "origin", str(origin))
+        _git(control, "checkout", "-q", "main")
+        (control / "dirty.txt").write_text("uncommitted workspace file\n", encoding="utf-8")
+        worker_root = base / "worker"
+        worker_root.mkdir()
+        env = _remote_ci_env(home)
+        trust_arg = str(trust["path"])
+
+        def run(sha: str, attempt_id: str, timeout: int = 10) -> subprocess.CompletedProcess[str]:
+            return _remote_ci_run(root, control, [
+                "run", sha, "--worker", "local", "--worker-root", str(worker_root),
+                "--repo", "owner/repo", "--trust-config", trust_arg,
+                "--attempt-id", attempt_id, "--timeout", str(timeout), "--json",
+            ], env)
+
+        def show(repo: Path, sha: str) -> subprocess.CompletedProcess[str]:
+            return _remote_ci_run(root, repo, [
+                "show", sha, "--repo", "owner/repo", "--trust-config", trust_arg, "--json",
+            ], env)
+
+        proc_a = run(sha_a, "attempt-A")
+        parsed_a = _remote_ci_parse(proc_a)
+        note_a_bytes = _remote_ci_read_note_bytes(control, sha_a)
+        note_a = note_a_bytes.decode("utf-8", errors="replace") if note_a_bytes is not None else None
+        verified_a, note_a_obj = _remote_ci_verify_note(note_a or "", trust, base)
+        events_a = _remote_ci_note_events(note_a)
+        phases_a = [str(event.get("phase")) for event in events_a]
+        payload_a = note_a_obj.get("payload") if isinstance(note_a_obj, dict) else None
+        completed_a = next((event for event in events_a if event.get("phase") == "completed"), {})
+        origin_note_present = False
+        origin_ref = subprocess.run(
+            ["git", "--git-dir", str(origin), "rev-parse", "--verify", "refs/notes/ci"],
+            capture_output=True, text=True, check=False,
+        )
+        origin_note_present = origin_ref.returncode == 0
+        tracked_clean = _git(control, "diff", "--name-only") == "" and _git(control, "diff", "--cached", "--name-only") == ""
+
+        passing = {
+            "exit_code": proc_a.returncode,
+            "json_valid": isinstance(parsed_a, dict),
+            "outcome": parsed_a.get("outcome") if isinstance(parsed_a, dict) else None,
+            "certified": parsed_a.get("certified") is True if isinstance(parsed_a, dict) else False,
+            "sha_exact": isinstance(parsed_a, dict) and parsed_a.get("sha") == sha_a,
+            "tree_exact": isinstance(parsed_a, dict) and parsed_a.get("tree") == tree,
+            "attempt_id": parsed_a.get("attempt_id") if isinstance(parsed_a, dict) else None,
+            "sequence": parsed_a.get("sequence") if isinstance(parsed_a, dict) else None,
+            "signature_status": parsed_a.get("signature_status") if isinstance(parsed_a, dict) else None,
+            "note_verified": verified_a,
+            "note_sha_exact": isinstance(payload_a, dict) and payload_a.get("sha") == sha_a,
+            "note_tree_exact": isinstance(payload_a, dict) and payload_a.get("tree") == tree,
+            "note_repository": payload_a.get("repository") if isinstance(payload_a, dict) else None,
+            "phases": phases_a,
+            "fingerprint_matched": (
+                isinstance(completed_a, dict)
+                and isinstance(completed_a.get("fingerprint_before"), str)
+                and completed_a.get("fingerprint_before") == completed_a.get("fingerprint_after")
+            ),
+            "receipt_bound": isinstance(completed_a, dict) and isinstance(completed_a.get("receipt_sha256"), str),
+            "origin_note_present": origin_note_present,
+            "tracked_clean": tracked_clean,
+        }
+
+        note_before_replay = note_a_bytes
+        proc_replay = run(sha_a, "attempt-A")
+        note_after_replay = _remote_ci_read_note_bytes(control, sha_a)
+        replay = {
+            "exit_code": proc_replay.returncode,
+            "note_unchanged": note_before_replay is not None and note_before_replay == note_after_replay,
+            "event_count": len(_remote_ci_note_events(
+                note_after_replay.decode("utf-8", errors="replace") if note_after_replay is not None else None
+            )),
+        }
+
+        note_ref_before = _remote_ci_ref(control, "refs/notes/ci")
+        status_before = _git(control, "status", "--porcelain")
+        proc_show = show(control, sha_a)
+        show_a = _remote_ci_show_facts(proc_show, expected_sha=sha_a, expected_tree=tree)
+        show_a["read_only"] = (
+            _remote_ci_ref(control, "refs/notes/ci") == note_ref_before
+            and _git(control, "status", "--porcelain") == status_before
+        )
+
+        show_b = _remote_ci_show_facts(show(control, sha_b), expected_sha=sha_b, expected_tree=tree)
+
+        proc_f = run(commits["failing"], "attempt-F")
+        parsed_f = _remote_ci_parse(proc_f)
+        note_f = _remote_ci_read_note(control, commits["failing"])
+        verified_f, _ = _remote_ci_verify_note(note_f or "", trust, base)
+        show_f = _remote_ci_show_facts(show(control, commits["failing"]), expected_sha=commits["failing"], expected_tree=tree)
+        failing = {
+            "exit_code": proc_f.returncode,
+            "json_valid": isinstance(parsed_f, dict),
+            "outcome": parsed_f.get("outcome") if isinstance(parsed_f, dict) else None,
+            "certified": parsed_f.get("certified") is True if isinstance(parsed_f, dict) else False,
+            "note_verified": verified_f,
+            "latest_outcome": show_f["latest_outcome"],
+            "latest_certified": show_f["latest_certified"],
+        }
+
+        proc_skip = run(commits["skipped"], "attempt-S")
+        parsed_skip = _remote_ci_parse(proc_skip)
+        skipped = {
+            "exit_code": proc_skip.returncode,
+            "json_valid": isinstance(parsed_skip, dict),
+            "outcome": parsed_skip.get("outcome") if isinstance(parsed_skip, dict) else None,
+            "certified": parsed_skip.get("certified") is True if isinstance(parsed_skip, dict) else False,
+        }
+
+        proc_timeout = run(commits["timeout"], "attempt-T", timeout=1)
+        parsed_timeout = _remote_ci_parse(proc_timeout)
+        timeout = {
+            "exit_code": proc_timeout.returncode,
+            "json_valid": isinstance(parsed_timeout, dict),
+            "outcome": parsed_timeout.get("outcome") if isinstance(parsed_timeout, dict) else None,
+            "certified": parsed_timeout.get("certified") is True if isinstance(parsed_timeout, dict) else False,
+        }
+
+        proc_drift = run(commits["drift"], "attempt-D")
+        parsed_drift = _remote_ci_parse(proc_drift)
+        drift = {
+            "exit_code": proc_drift.returncode,
+            "json_valid": isinstance(parsed_drift, dict),
+            "outcome": parsed_drift.get("outcome") if isinstance(parsed_drift, dict) else None,
+            "certified": parsed_drift.get("certified") is True if isinstance(parsed_drift, dict) else False,
+        }
+
+        tampered_repo = _remote_ci_copy_repo(control, base / "tampered")
+        if isinstance(note_a_obj, dict) and isinstance(note_a_obj.get("payload"), dict):
+            tampered_payload = json.loads(json.dumps(note_a_obj["payload"]))
+            tampered_events = tampered_payload.get("events")
+            if isinstance(tampered_events, list):
+                for event in tampered_events:
+                    if isinstance(event, dict) and event.get("phase") == "completed":
+                        event["outcome"] = "failed"
+                        break
+            tampered_note = _remote_ci_note_text(tampered_payload, str(note_a_obj.get("signature", "")))
+            _remote_ci_write_note(tampered_repo, sha_a, tampered_note, base)
+            tampered_verified, _ = _remote_ci_verify_note(
+                _remote_ci_read_note(tampered_repo, sha_a) or "", trust, base
+            )
+            show_tampered = _remote_ci_show_facts(show(tampered_repo, sha_a), expected_sha=sha_a, expected_tree=tree)
+        else:
+            tampered_verified = True
+            show_tampered = {"exit_code": 1, "json_valid": False, "trusted": True,
+                             "signature_status": "trusted", "event_count": 0,
+                             "latest_present": False, "latest_outcome": None,
+                             "latest_certified": False, "latest_sha_exact": False,
+                             "latest_tree_exact": False, "read_only": False}
+        tamper = {
+            "independent_verify": tampered_verified,
+            "trusted": show_tampered["trusted"],
+            "signature_status": show_tampered["signature_status"],
+            "exit_code": show_tampered["exit_code"],
+        }
+
+        conflict_repo = _remote_ci_copy_repo(control, base / "conflict")
+        if isinstance(note_a_obj, dict) and isinstance(note_a_obj.get("payload"), dict):
+            conflict_payload = json.loads(json.dumps(note_a_obj["payload"]))
+            conflict_events = conflict_payload.get("events")
+            if isinstance(conflict_events, list):
+                for event in conflict_events:
+                    if isinstance(event, dict) and event.get("phase") == "completed":
+                        event["reason"] = "conflicting same attempt bytes"
+                        break
+            conflict_signature = _remote_ci_sign_payload(
+                conflict_payload, trust["key"], str(trust["namespace"]), base
+            )
+            _remote_ci_write_note(conflict_repo, sha_a, _remote_ci_note_text(
+                conflict_payload, conflict_signature
+            ), base)
+            conflict_note_before = _remote_ci_read_note_bytes(conflict_repo, sha_a)
+            proc_conflict = _remote_ci_run(root, conflict_repo, [
+                "run", sha_a, "--worker", "local", "--worker-root", str(worker_root),
+                "--repo", "owner/repo", "--trust-config", trust_arg,
+                "--attempt-id", "attempt-A", "--timeout", "10", "--json",
+            ], env)
+            conflict_note_after = _remote_ci_read_note_bytes(conflict_repo, sha_a)
+            conflict_rejected = (
+                proc_conflict.returncode != 0
+                and conflict_note_before is not None
+                and conflict_note_before == conflict_note_after
+            )
+        else:
+            proc_conflict = subprocess.CompletedProcess([], 0, "", "")
+            conflict_rejected = False
+        conflict = {"exit_code": proc_conflict.returncode, "rejected": conflict_rejected}
+
+        latest_repo = _remote_ci_copy_repo(control, base / "latest")
+        if isinstance(note_a_obj, dict) and isinstance(note_a_obj.get("payload"), dict):
+            latest_payload = _remote_ci_failed_attempt_payload(note_a_obj["payload"], "attempt-fail", 2)
+            latest_signature = _remote_ci_sign_payload(
+                latest_payload, trust["key"], str(trust["namespace"]), base
+            )
+            _remote_ci_write_note(latest_repo, sha_a, _remote_ci_note_text(
+                latest_payload, latest_signature
+            ), base)
+            show_latest = _remote_ci_show_facts(show(latest_repo, sha_a), expected_sha=sha_a, expected_tree=tree)
+        else:
+            show_latest = {"exit_code": 1, "json_valid": False, "trusted": False,
+                           "signature_status": None, "event_count": 0,
+                           "latest_present": False, "latest_outcome": None,
+                           "latest_certified": True, "latest_sha_exact": False,
+                           "latest_tree_exact": False, "read_only": False}
+        latest = {
+            "exit_code": show_latest["exit_code"],
+            "trusted": show_latest["trusted"],
+            "latest_outcome": show_latest["latest_outcome"],
+            "latest_certified": show_latest["latest_certified"],
+        }
+
+        result = {
+            "passing": passing,
+            "replay": replay,
+            "show_a": show_a,
+            "show_b": show_b,
+            "failing": failing,
+            "skipped": skipped,
+            "timeout": timeout,
+            "drift": drift,
+            "tamper": tamper,
+            "conflict": conflict,
+            "latest_failed": latest,
+        }
+        expected_good = {
+            "passing": {
+                "exit_code": 0, "json_valid": True, "outcome": "passed", "certified": True,
+                "sha_exact": True, "tree_exact": True, "attempt_id": "attempt-A", "sequence": 1,
+                "signature_status": "trusted", "note_verified": True,
+                "note_sha_exact": True, "note_tree_exact": True, "note_repository": "owner/repo",
+                "phases": ["pending", "completed"], "fingerprint_matched": True,
+                "receipt_bound": True, "origin_note_present": True, "tracked_clean": True,
+            },
+            "replay": {"exit_code": 0, "note_unchanged": True, "event_count": 2},
+            "show_a": {
+                "exit_code": 0, "json_valid": True, "trusted": True,
+                "signature_status": "trusted", "event_count": 2,
+                "latest_present": True, "latest_outcome": "passed",
+                "latest_certified": True, "latest_sha_exact": True,
+                "latest_tree_exact": True, "read_only": True,
+            },
+            "show_b": {
+                "exit_code": 0, "json_valid": True, "trusted": False,
+                "signature_status": "missing", "event_count": 0,
+                "latest_present": False, "latest_outcome": None,
+                "latest_certified": False, "latest_sha_exact": False,
+                "latest_tree_exact": False,
+            },
+            "failing": {
+                "exit_code": 1, "json_valid": True, "outcome": "failed", "certified": False,
+                "note_verified": True, "latest_outcome": "failed", "latest_certified": False,
+            },
+            "skipped": {
+                "exit_code": 1, "json_valid": True, "outcome": "incomplete", "certified": False,
+            },
+            "timeout": {
+                "exit_code": 1, "json_valid": True, "outcome": "incomplete", "certified": False,
+            },
+            "drift": {
+                "exit_code": 1, "json_valid": True, "outcome": "incomplete", "certified": False,
+            },
+            "tamper": {
+                "independent_verify": False, "trusted": False,
+                "signature_status": "untrusted", "exit_code": 0,
+            },
+            "conflict": {"exit_code": 1, "rejected": True},
+            "latest_failed": {
+                "exit_code": 0, "trusted": True, "latest_outcome": "failed",
+                "latest_certified": False,
+            },
+        }
+        good_ok = result == expected_good
+        json_valid = (
+            isinstance(parsed_a, dict) and isinstance(parsed_f, dict)
+            and isinstance(parsed_skip, dict) and isinstance(parsed_timeout, dict)
+            and isinstance(parsed_drift, dict) and note_a_obj is not None
+        )
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": json_valid,
+            "result": result,
+            "reason": "" if good_ok else "remote execution fixture observation mismatch",
+        }
+        failing_ok = (
+            proc_f.returncode == 1 and isinstance(parsed_f, dict)
+            and parsed_f.get("outcome") == "failed" and parsed_f.get("certified") is False
+        )
+        faulty = {
+            "exit_code": proc_f.returncode,
+            "json_valid": isinstance(parsed_f, dict),
+            "result": {
+                "outcome": parsed_f.get("outcome") if isinstance(parsed_f, dict) else None,
+                "certified": parsed_f.get("certified") is True if isinstance(parsed_f, dict) else False,
+            },
+            "reason": (
+                "failing test cannot certify success"
+                if failing_ok else "failing test certified success or returned zero"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
+def _scenario_remote_sync(root: Path) -> dict:
+    """Evaluator-owned fake GitHub HTTP adapter for exact-SHA status and 422 distinction."""
+    with tempfile.TemporaryDirectory(prefix="remote-ci-sync-readiness-") as tmp:
+        base = Path(tmp)
+        home = base / "home"
+        home.mkdir()
+        trust = _remote_ci_trust(base / "trust", "owner/repo")
+        control = base / "control"
+        commits = _remote_ci_project(root, control)
+        sha_a, tree, sha_b = commits["a"], commits["tree"], commits["b"]
+        _git(control, "checkout", "-q", "main")
+        worker_root = base / "worker"
+        worker_root.mkdir()
+        run_env = _remote_ci_env(home)
+        token = "fixture-status-token"
+        sync_env = _remote_ci_env(home)
+        sync_env["SPECMAKE_STATUS_TOKEN"] = token
+        trust_arg = str(trust["path"])
+
+        def run_note(sha: str, attempt_id: str) -> subprocess.CompletedProcess[str]:
+            return _remote_ci_run(root, control, [
+                "run", sha, "--worker", "local", "--worker-root", str(worker_root),
+                "--repo", "owner/repo", "--trust-config", trust_arg,
+                "--attempt-id", attempt_id, "--timeout", "10", "--json",
+            ], run_env)
+
+        def sync(repo: Path, sha: str, api_base: str) -> subprocess.CompletedProcess[str]:
+            return _remote_ci_run(root, repo, [
+                "sync", sha, "--repo", "owner/repo", "--trust-config", trust_arg,
+                "--api-base", api_base, "--json",
+            ], sync_env)
+
+        proc_note_a = run_note(sha_a, "attempt-A")
+        note_a = _remote_ci_read_note(control, sha_a)
+        note_a_bytes = _remote_ci_read_note_bytes(control, sha_a)
+        note_a_verified, note_a_obj = _remote_ci_verify_note(note_a or "", trust, base)
+
+        with _RemoteCiFakeGitHub(token) as server:
+            first = _remote_ci_sync_facts(sync(control, sha_a, server.base_url), expected_sha=sha_a, expected_tree=tree)
+            first["missing_sha"] = first.get("state") == "deferred_missing_sha"
+            first["note_preserved"] = (
+                note_a_bytes is not None
+                and note_a_verified
+                and _remote_ci_read_note_bytes(control, sha_a) == note_a_bytes
+            )
+            first["post_attempted_422"] = any(
+                response.get("method") == "POST" and response.get("code") == 422
+                and str(response.get("path", "")).endswith(f"/statuses/{sha_a}")
+                for response in server.responses
+            )
+            first["status_count"] = server.status_count(sha_a)
+            first.pop("ok", None)
+
+            server.available.add(sha_a)
+            after_push = _remote_ci_sync_facts(sync(control, sha_a, server.base_url), expected_sha=sha_a, expected_tree=tree)
+            after_push["status_count"] = server.status_count(sha_a)
+            after_push["recorded_status"] = (
+                server.statuses.get(sha_a, [{}])[-1].get("state")
+                if server.statuses.get(sha_a) else None
+            )
+            after_push.pop("ok", None)
+
+            repeat = _remote_ci_sync_facts(sync(control, sha_a, server.base_url), expected_sha=sha_a, expected_tree=tree)
+            repeat["status_count"] = server.status_count(sha_a)
+            repeat.pop("ok", None)
+
+            server.available.add(sha_b)
+            b_without_note = _remote_ci_sync_facts(sync(control, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree)
+            b_without_note["status_count"] = server.status_count(sha_b)
+            b_without_note.pop("ok", None)
+
+            proc_note_b = run_note(sha_b, "attempt-B")
+            note_b_verified, _ = _remote_ci_verify_note(
+                _remote_ci_read_note(control, sha_b) or "", trust, base
+            )
+            b_with_note = _remote_ci_sync_facts(sync(control, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree)
+            b_with_note["status_count"] = server.status_count(sha_b)
+            b_with_note["note_verified"] = note_b_verified
+            b_with_note.pop("ok", None)
+
+            statuses_a = server.statuses.get(sha_a, [])
+            statuses_b = server.statuses.get(sha_b, [])
+            exact_sha = {
+                "without_note": b_without_note,
+                "with_note": b_with_note,
+                "a_status_count": len(statuses_a),
+                "b_status_count": len(statuses_b),
+                "a_state": statuses_a[-1].get("state") if statuses_a else None,
+                "b_state": statuses_b[-1].get("state") if statuses_b else None,
+                "only_unit_context": all(
+                    entry.get("context") == "ci/unit-tests"
+                    for entries in server.statuses.values() for entry in entries
+                ),
+            }
+
+            latest_repo = _remote_ci_copy_repo(control, base / "latest-sync")
+            if isinstance(note_a_obj, dict) and isinstance(note_a_obj.get("payload"), dict):
+                latest_payload = _remote_ci_failed_attempt_payload(note_a_obj["payload"], "attempt-fail", 2)
+                latest_signature = _remote_ci_sign_payload(
+                    latest_payload, trust["key"], str(trust["namespace"]), base
+                )
+                _remote_ci_write_note(latest_repo, sha_a, _remote_ci_note_text(
+                    latest_payload, latest_signature
+                ), base)
+                a_before_latest = server.status_count(sha_a)
+                latest_failed = _remote_ci_sync_facts(sync(latest_repo, sha_a, server.base_url), expected_sha=sha_a, expected_tree=tree)
+                latest_failed["new_status_count"] = server.status_count(sha_a) - a_before_latest
+                latest_failed["recorded_status"] = (
+                    server.statuses.get(sha_a, [{}])[-1].get("state")
+                    if server.statuses.get(sha_a) else None
+                )
+                latest_failed.pop("ok", None)
+            else:
+                latest_failed = {
+                    "exit_code": 1, "json_valid": False, "state": None, "status": None,
+                    "context": None, "sha_exact": False, "tree_exact": False,
+                    "new_status_count": 0, "recorded_status": None,
+                }
+
+            changed_repo = _remote_ci_copy_repo(control, base / "changed-sync")
+            if isinstance(note_a_obj, dict) and isinstance(note_a_obj.get("payload"), dict):
+                note_b_text = _remote_ci_read_note(changed_repo, sha_b)
+                if note_b_text:
+                    try:
+                        note_b_obj = json.loads(note_b_text)
+                    except ValueError:
+                        note_b_obj = None
+                    if isinstance(note_b_obj, dict) and isinstance(note_b_obj.get("payload"), dict):
+                        changed_payload = _remote_ci_failed_attempt_payload(
+                            note_b_obj["payload"], "attempt-B-fail", 2
+                        )
+                        changed_signature = _remote_ci_sign_payload(
+                            changed_payload, trust["key"], str(trust["namespace"]), base
+                        )
+                        _remote_ci_write_note(changed_repo, sha_b, _remote_ci_note_text(
+                            changed_payload, changed_signature
+                        ), base)
+
+            server.post_mode = "unrelated_422"
+            b_before = server.status_count(sha_b)
+            unrelated = _remote_ci_sync_facts(sync(changed_repo, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree)
+            unrelated["new_status_count"] = server.status_count(sha_b) - b_before
+            unrelated["deferred"] = unrelated.get("state") == "deferred_missing_sha"
+            unrelated.pop("ok", None)
+
+            server.post_mode = "auth_403"
+            b_before = server.status_count(sha_b)
+            auth_failed = _remote_ci_sync_facts(sync(changed_repo, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree)
+            auth_failed["new_status_count"] = server.status_count(sha_b) - b_before
+            auth_failed.pop("ok", None)
+
+            server.post_mode = "rate_429"
+            b_before = server.status_count(sha_b)
+            rate_limited = _remote_ci_sync_facts(sync(changed_repo, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree)
+            rate_limited["new_status_count"] = server.status_count(sha_b) - b_before
+            rate_limited.pop("ok", None)
+
+            server.post_mode = "server_500"
+            b_before = server.status_count(sha_b)
+            server_error = _remote_ci_sync_facts(sync(changed_repo, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree)
+            server_error["new_status_count"] = server.status_count(sha_b) - b_before
+            server_error.pop("ok", None)
+
+            server.post_mode = "normal"
+            transport = _remote_ci_sync_facts(sync(changed_repo, sha_b, _remote_ci_closed_url()), expected_sha=sha_b, expected_tree=tree)
+            transport["new_status_count"] = 0
+            transport.pop("ok", None)
+
+            wrong_repo_repo = _remote_ci_copy_repo(control, base / "wrong-repo-sync")
+            wrong_repo_note_valid = False
+            wrong_repo_note = _remote_ci_read_note(wrong_repo_repo, sha_b)
+            if wrong_repo_note:
+                try:
+                    wrong_repo_obj = json.loads(wrong_repo_note)
+                    if isinstance(wrong_repo_obj, dict) and isinstance(wrong_repo_obj.get("payload"), dict):
+                        wrong_repo_payload = json.loads(json.dumps(wrong_repo_obj["payload"]))
+                        wrong_repo_payload["repository"] = "other/repo"
+                        wrong_repo_signature = _remote_ci_sign_payload(
+                            wrong_repo_payload, trust["key"], str(trust["namespace"]), base
+                        )
+                        wrong_repo_text = _remote_ci_note_text(wrong_repo_payload, wrong_repo_signature)
+                        _remote_ci_write_note(wrong_repo_repo, sha_b, wrong_repo_text, base)
+                        wrong_repo_note_valid, _ = _remote_ci_verify_note(
+                            wrong_repo_text, trust, base
+                        )
+                except ValueError:
+                    pass
+            b_before = server.status_count(sha_b)
+            wrong_repository = _remote_ci_sync_facts(
+                sync(wrong_repo_repo, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree
+            )
+            wrong_repository["new_status_count"] = server.status_count(sha_b) - b_before
+            wrong_repository["note_valid"] = wrong_repo_note_valid
+            wrong_repository["distinct_from_transport"] = (
+                wrong_repository.get("state") != transport.get("state")
+            )
+            wrong_repository.pop("ok", None)
+
+            wrong_tree_repo = _remote_ci_copy_repo(control, base / "wrong-tree-sync")
+            wrong_tree_note_valid = False
+            wrong_tree_note = _remote_ci_read_note(wrong_tree_repo, sha_b)
+            if wrong_tree_note:
+                try:
+                    wrong_tree_obj = json.loads(wrong_tree_note)
+                    if isinstance(wrong_tree_obj, dict) and isinstance(wrong_tree_obj.get("payload"), dict):
+                        wrong_tree_payload = json.loads(json.dumps(wrong_tree_obj["payload"]))
+                        wrong_tree_payload["tree"] = "f" * 40
+                        wrong_tree_signature = _remote_ci_sign_payload(
+                            wrong_tree_payload, trust["key"], str(trust["namespace"]), base
+                        )
+                        wrong_tree_text = _remote_ci_note_text(wrong_tree_payload, wrong_tree_signature)
+                        _remote_ci_write_note(wrong_tree_repo, sha_b, wrong_tree_text, base)
+                        wrong_tree_note_valid, _ = _remote_ci_verify_note(
+                            wrong_tree_text, trust, base
+                        )
+                except ValueError:
+                    pass
+            b_before = server.status_count(sha_b)
+            wrong_tree = _remote_ci_sync_facts(
+                sync(wrong_tree_repo, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree
+            )
+            wrong_tree["new_status_count"] = server.status_count(sha_b) - b_before
+            wrong_tree["note_valid"] = wrong_tree_note_valid
+            wrong_tree.pop("ok", None)
+
+            unsigned_repo = _remote_ci_copy_repo(control, base / "unsigned-sync")
+            unsigned_note = _remote_ci_read_note(unsigned_repo, sha_b)
+            if unsigned_note:
+                try:
+                    unsigned_obj = json.loads(unsigned_note)
+                    if isinstance(unsigned_obj, dict) and isinstance(unsigned_obj.get("payload"), dict):
+                        unsigned_text = json.dumps(
+                            {"payload": unsigned_obj["payload"]}, sort_keys=True,
+                            ensure_ascii=False, separators=(",", ":"),
+                        )
+                        _remote_ci_write_note(unsigned_repo, sha_b, unsigned_text, base)
+                except ValueError:
+                    pass
+            b_before = server.status_count(sha_b)
+            unsigned = _remote_ci_sync_facts(sync(unsigned_repo, sha_b, server.base_url), expected_sha=sha_b, expected_tree=tree)
+            unsigned["new_status_count"] = server.status_count(sha_b) - b_before
+            unsigned.pop("ok", None)
+
+            untrusted_repo = _remote_ci_copy_repo(control, base / "untrusted-sync")
+            untrusted_note = _remote_ci_read_note(untrusted_repo, sha_b)
+            if untrusted_note:
+                try:
+                    untrusted_obj = json.loads(untrusted_note)
+                    if isinstance(untrusted_obj, dict) and isinstance(untrusted_obj.get("payload"), dict):
+                        untrusted_payload = json.loads(json.dumps(untrusted_obj["payload"]))
+                        events = untrusted_payload.get("events")
+                        if isinstance(events, list):
+                            for event in events:
+                                if isinstance(event, dict) and event.get("phase") == "completed":
+                                    event["outcome"] = "failed"
+                                    break
+                        untrusted_text = _remote_ci_note_text(
+                            untrusted_payload, str(untrusted_obj.get("signature", ""))
+                        )
+                        _remote_ci_write_note(untrusted_repo, sha_b, untrusted_text, base)
+                except ValueError:
+                    pass
+            b_before = server.status_count(sha_b)
+            proc_untrusted = sync(untrusted_repo, sha_b, server.base_url)
+            untrusted = _remote_ci_sync_facts(proc_untrusted, expected_sha=sha_b, expected_tree=tree)
+            untrusted_posts = server.status_count(sha_b) - b_before
+            untrusted_rejected = (
+                proc_untrusted.returncode != 0
+                and isinstance(_remote_ci_parse(proc_untrusted), dict)
+                and untrusted.get("state") == "failed"
+                and untrusted_posts == 0
+            )
+
+        result = {
+            "missing_sha": {"first": first, "after_push": after_push, "repeat": repeat},
+            "exact_sha": exact_sha,
+            "latest_failed": latest_failed,
+            "unrelated_422": unrelated,
+            "auth_403": auth_failed,
+            "rate_429": rate_limited,
+            "server_500": server_error,
+            "transport": transport,
+            "wrong_repository": wrong_repository,
+            "wrong_tree": wrong_tree,
+            "unsigned_note": unsigned,
+        }
+        expected_good = {
+            "missing_sha": {
+                "first": {
+                    "exit_code": 0, "json_valid": True, "state": "deferred_missing_sha",
+                    "status": None, "context": "ci/unit-tests", "sha_exact": True,
+                    "tree_exact": True, "missing_sha": True, "note_preserved": True,
+                    "post_attempted_422": True, "status_count": 0,
+                },
+                "after_push": {
+                    "exit_code": 0, "json_valid": True, "state": "posted",
+                    "status": "success", "context": "ci/unit-tests", "sha_exact": True,
+                    "tree_exact": True, "status_count": 1, "recorded_status": "success",
+                },
+                "repeat": {
+                    "exit_code": 0, "json_valid": True, "state": "unchanged",
+                    "status": "success", "context": "ci/unit-tests", "sha_exact": True,
+                    "tree_exact": True, "status_count": 1,
+                },
+            },
+            "exact_sha": {
+                "without_note": {
+                    "exit_code": 1, "json_valid": True, "state": "failed",
+                    "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                    "status_count": 0,
+                },
+                "with_note": {
+                    "exit_code": 0, "json_valid": True, "state": "posted",
+                    "status": "success", "context": "ci/unit-tests", "sha_exact": True,
+                    "tree_exact": True, "status_count": 1, "note_verified": True,
+                },
+                "a_status_count": 1,
+                "b_status_count": 1,
+                "a_state": "success",
+                "b_state": "success",
+                "only_unit_context": True,
+            },
+            "latest_failed": {
+                "exit_code": 0, "json_valid": True, "state": "posted",
+                "status": "failure", "context": "ci/unit-tests", "sha_exact": True,
+                "tree_exact": True, "new_status_count": 1, "recorded_status": "failure",
+            },
+            "unrelated_422": {
+                "exit_code": 1, "json_valid": True, "state": "failed",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0, "deferred": False,
+            },
+            "auth_403": {
+                "exit_code": 1, "json_valid": True, "state": "failed",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0,
+            },
+            "rate_429": {
+                "exit_code": 1, "json_valid": True, "state": "failed",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0,
+            },
+            "server_500": {
+                "exit_code": 1, "json_valid": True, "state": "failed",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0,
+            },
+            "transport": {
+                "exit_code": 1, "json_valid": True, "state": "uncertain",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0,
+            },
+            "wrong_repository": {
+                "exit_code": 1, "json_valid": True, "state": "failed",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0, "note_valid": True, "distinct_from_transport": True,
+            },
+            "wrong_tree": {
+                "exit_code": 1, "json_valid": True, "state": "failed",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0, "note_valid": True,
+            },
+            "unsigned_note": {
+                "exit_code": 1, "json_valid": True, "state": "failed",
+                "status": None, "context": "ci/unit-tests", "sha_exact": True, "tree_exact": True,
+                "new_status_count": 0,
+            },
+        }
+        good_ok = result == expected_good
+        json_valid = all(
+            isinstance(_remote_ci_parse(proc), dict)
+            for proc in (proc_note_a, proc_note_b, proc_untrusted)
+        )
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": json_valid,
+            "result": result,
+            "reason": "" if good_ok else "remote sync fixture observation mismatch",
+        }
+        faulty = {
+            "exit_code": proc_untrusted.returncode,
+            "json_valid": isinstance(_remote_ci_parse(proc_untrusted), dict),
+            "result": {
+                "state": untrusted.get("state"),
+                "untrusted_note_rejected": untrusted_rejected,
+                "posts": untrusted_posts,
+            },
+            "reason": (
+                "untrusted note cannot sync success"
+                if untrusted_rejected else "untrusted note was accepted or posted status"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
+# CLM-83-BENCHMARK: independent producer controls for actual CLI warm/leaf/rebuild work.
+_BENCHMARK_ROLES = ("FR", "FM", "AC", "ADR", "ARCH", "NFR", "UC", "EX", "RULE", "DOC")
+_BENCHMARK_OUTPUTS = [
+    "specmake-data/documentation/catalog.md",
+    "specmake-data/documentation/inventory.json",
+    "specmake-data/metadata/provenance/reports.json",
+]
+_BENCHMARK_LEAF_OUTPUTS = _BENCHMARK_OUTPUTS[1:]
+_BENCHMARK_INITIAL_DIGESTS = {
+    "specmake-data/documentation/catalog.md": "8b16acfa5c99e46454baab1d837a9e8011c6450123c66082a801370645a4cbce",
+    "specmake-data/documentation/inventory.json": "242db8898b310d591e325b9502657e4aaf1fddbdc4153088e7c068d234a1c062",
+    "specmake-data/metadata/provenance/reports.json": "fa0f4c1d8bd2b3becc52337855852f78f746b34ac5a93ee6db5eb5251e2c3b15",
+}
+_BENCHMARK_REBUILD_DIGESTS = {
+    "specmake-data/documentation/catalog.md": _BENCHMARK_INITIAL_DIGESTS["specmake-data/documentation/catalog.md"],
+    "specmake-data/documentation/inventory.json": "5aeac5dbc464560b8be1bbe0f138889e53885299bd0e8124a72c6156ebb9cf9c",
+    "specmake-data/metadata/provenance/reports.json": "f3b3e31112257d012c10aaf1ead0539710dd54dd4d97ca02dd04bfbeb9e91940",
+}
+_BENCHMARK_IMPACT = ["AC-108", "ADR-108", "ARCH-108", "DOC-108", "EX-108",
+                     "FM-108", "FR-108", "NFR-108", "RULE-108", "UC-108"]
+_BENCHMARK_GRAPH_STATS = {"generation": "complete", "recomputed": 0, "reused": 100, "revision": "worktree"}
+_BENCHMARK_LEAF_STATS = {"generation": "complete", "recomputed": 1, "reused": 99, "revision": "worktree"}
+_BENCHMARK_REPORT_BYTES = {
+    "specmake-data/documentation/catalog.md": 9400,
+    "specmake-data/documentation/inventory.json": 24109,
+    "specmake-data/metadata/provenance/reports.json": 367,
+}
+_BENCHMARK_REASON = "stale report output reuse failed clean rebuild equivalence"
+_BENCHMARK_RUNNER_EXPECTED = {
+    "present": True,
+    "exit_code": 0,
+    "json_valid": True,
+    "output_written": True,
+    "output_matches_stdout": True,
+    "version": 1,
+    "producer": "benchmark_cli",
+    "scenario": "engine_benchmark",
+    "size": 100,
+    "variant": "smoke",
+    "outcome": "completed",
+    "identity_ok": True,
+    "sample_count": 6,
+    "metrics_sample_count": 6,
+    "metrics_typed": True,
+    "paired_order_ok": True,
+    "reproduction_ok": True,
+    "coverage_available": True,
+    "correctness_matches": True,
+    "node_ids_match": True,
+    "edge_ids_match": True,
+    "report_bytes_match": True,
+    "stale_reuse_rejected": True,
+    "no_tracked_writes": True,
+}
+_BENCHMARK_EXPECTED_GOOD = {
+    "initial": {
+        "plan_exit_code": 0,
+        "plan_stale_lines": [f"stale {path}" for path in _BENCHMARK_OUTPUTS],
+        "build_exit_code": 0,
+        "build_writes": [f"write {path}" for path in _BENCHMARK_OUTPUTS],
+        "outputs": _BENCHMARK_OUTPUTS,
+        "digests": _BENCHMARK_INITIAL_DIGESTS,
+        "graph_exit_code": 0,
+        "graph_nodes": 100,
+        "graph_edges": 98,
+        "graph_generation": "complete",
+        "graph_gaps": 0,
+        "graph_diagnostics": 0,
+        "expected_nodes_match": True,
+        "expected_edges_match": True,
+    },
+    "warm": {
+        "plan_exit_code": 0,
+        "plan_output": "Reports current",
+        "plan_diff_exit_code": 0,
+        "plan_diff_output": "Reports current",
+        "tracked_writes": [],
+        "graph_exit_code": 0,
+        "graph_stats": _BENCHMARK_GRAPH_STATS,
+    },
+    "leaf": {
+        "plan_diff_exit_code": 0,
+        "stale_lines": [f"stale {path}" for path in _BENCHMARK_LEAF_OUTPUTS],
+        "graph_exit_code": 0,
+        "graph_stats": _BENCHMARK_LEAF_STATS,
+        "changed_nodes": ["FR-108"],
+        "changed_edges": [],
+        "branch_unchanged": True,
+        "impact_exit_code": 0,
+        "impact_paths": _BENCHMARK_IMPACT,
+        "expected_impact_match": True,
+        "build_exit_code": 0,
+        "build_writes": [f"write {path}" for path in _BENCHMARK_LEAF_OUTPUTS],
+        "changed_outputs": _BENCHMARK_LEAF_OUTPUTS,
+    },
+    "rebuild": {
+        "exit_code": 0,
+        "outputs": _BENCHMARK_OUTPUTS,
+        "digests": _BENCHMARK_REBUILD_DIGESTS,
+        "matches_incremental": True,
+    },
+    "runner": _BENCHMARK_RUNNER_EXPECTED,
+}
+_BENCHMARK_EXPECTED_FAULTY = {
+    "exit_code": 0,
+    "json_valid": True,
+    "result": {
+        "plan_diff_exit_code": 0,
+        "stale_lines": [f"stale {path}" for path in _BENCHMARK_LEAF_OUTPUTS],
+        "fresh_build_exit_code": 0,
+        "stale_inventory_equals_fresh": False,
+        "stale_reports_equals_fresh": False,
+    },
+    "reason": _BENCHMARK_REASON,
+}
+
+
+def _tree_file_digests(root: Path) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root)
+        if path.is_file() and not any(part in (".git", ".build", "__pycache__") for part in rel.parts):
+            result[rel.as_posix()] = _sha(path.read_bytes())
+    return result
+
+
+def _benchmark_fixture(root: Path, project: Path) -> dict:
+    project.mkdir(parents=True)
+    sm = _candidate_sm(root)
+    sm.project.initialize(project, False)
+    area = project / "specmake-data"
+    specs = area / "specifications"
+    main = 8
+    trace: dict[str, list[str]] = {}
+    nodes: set[str] = set()
+    edges: set[str] = set()
+    reverse: dict[str, set[str]] = {}
+    for index in range(10):
+        suffix = 100 + index
+        ids = {role: f"{role}-{suffix}" for role in _BENCHMARK_ROLES}
+        nodes.update(ids.values())
+        body = [f"# Generated group {index:03d}", ""]
+        for role in _BENCHMARK_ROLES:
+            ident = ids[role]
+            body += [f"## {ident} Generated {role} {suffix}",
+                     f"Generated clause {ident} body v1.", ""]
+        (specs / f"group-{index:04d}.md").write_text("\n".join(body), encoding="utf-8")
+        deps = {
+            ids["FM"]: [ids["FR"]], ids["AC"]: [ids["FM"]], ids["ADR"]: [ids["FR"]],
+            ids["ARCH"]: [ids["ADR"]], ids["UC"]: [ids["FR"]], ids["EX"]: [ids["UC"]],
+            ids["RULE"]: [ids["FM"]], ids["DOC"]: [ids["RULE"]],
+            ids["NFR"]: [ids["FR"]] + ([f"DOC-{suffix - 1}"] if 0 < index <= main else []),
+        }
+        for source, targets in deps.items():
+            trace[source] = targets
+            for target in targets:
+                edges.add(f"legacy:{source}:{target}")
+                reverse.setdefault(target, set()).add(source)
+    _write_json(area / "metadata/dependencies/trace.json", trace)
+    leaf = f"FR-{100 + main}"
+    impact = {leaf}
+    queue = [leaf]
+    while queue:
+        for consumer in reverse.get(queue.pop(), set()):
+            if consumer not in impact:
+                impact.add(consumer)
+                queue.append(consumer)
+    return {
+        "nodes": nodes, "edges": edges, "impact": impact, "leaf": leaf,
+        "leaf_path": specs / f"group-{main:04d}.md",
+        "branch": {f"{role}-{100 + 9}" for role in _BENCHMARK_ROLES},
+        "project": project,
+    }
+
+
+def _benchmark_report_paths(project: Path) -> list[str]:
+    paths: list[str] = []
+    for base in (project / "specmake-data/documentation", project / "specmake-data/metadata/provenance"):
+        if base.exists():
+            paths.extend(
+                path.relative_to(project).as_posix()
+                for path in sorted(base.rglob("*")) if path.is_file()
+            )
+    return sorted(paths)
+
+
+def _benchmark_report_digests(project: Path) -> dict[str, str]:
+    return {
+        rel: _sha((project / rel).read_bytes()) for rel in _benchmark_report_paths(project)
+    }
+
+
+def _benchmark_reports_json_valid(project: Path) -> bool:
+    for rel in _BENCHMARK_LEAF_OUTPUTS:
+        try:
+            json.loads((project / rel).read_text(encoding="utf-8"))
+        except Exception:
+            return False
+    return True
+
+
+def _benchmark_json(text: str) -> dict | None:
+    try:
+        value = json.loads(text)
+    except Exception:
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _benchmark_lines(proc: subprocess.CompletedProcess[str], prefix: str) -> list[str]:
+    return [line for line in proc.stdout.splitlines() if line.startswith(prefix)]
+
+
+def _benchmark_clean_copy(source: Path, destination: Path) -> None:
+    shutil.copytree(
+        source, destination,
+        ignore=shutil.ignore_patterns(".build", "__pycache__", "*.pyc"),
+    )
+    for rel in ("specmake-data/documentation", "specmake-data/metadata/provenance"):
+        target = destination / rel
+        if target.exists():
+            shutil.rmtree(target)
+
+
+def _benchmark_runner_failure(*, present: bool = False) -> dict:
+    return {
+        "present": present, "exit_code": None, "json_valid": False,
+        "output_written": False, "output_matches_stdout": False,
+        "version": None, "producer": None, "scenario": None, "size": None,
+        "variant": None, "outcome": None, "identity_ok": False,
+        "sample_count": None, "metrics_sample_count": 0,
+        "metrics_typed": False, "paired_order_ok": False, "reproduction_ok": False,
+        "coverage_available": False, "correctness_matches": False,
+        "node_ids_match": False, "edge_ids_match": False,
+        "report_bytes_match": False, "stale_reuse_rejected": False,
+        "no_tracked_writes": False,
+    }
+
+
+def _benchmark_runner_correctness(oracle: dict) -> dict:
+    return {
+        "initial": _BENCHMARK_EXPECTED_GOOD["initial"],
+        "warm": _BENCHMARK_EXPECTED_GOOD["warm"],
+        "leaf": _BENCHMARK_EXPECTED_GOOD["leaf"],
+        "rebuild": _BENCHMARK_EXPECTED_GOOD["rebuild"],
+        "stale": _BENCHMARK_EXPECTED_FAULTY["result"],
+        "node_ids": sorted(oracle["nodes"]),
+        "edge_ids": sorted(oracle["edges"]),
+        "report_bytes": {
+            "initial": _BENCHMARK_REPORT_BYTES,
+            "leaf": _BENCHMARK_REPORT_BYTES,
+            "rebuild": _BENCHMARK_REPORT_BYTES,
+        },
+    }
+
+
+def _benchmark_runner_repo(root: Path, base: Path) -> tuple[Path | None, Path | None, str | None]:
+    if not (root / "tools/bench_cli.py").is_file():
+        return None, None, None
+    repo = base / "runner-repo"
+    repo.mkdir()
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".build")
+    for name in ("implementations", "tools", "ontology"):
+        source = root / name
+        if source.is_dir():
+            shutil.copytree(source, repo / name, ignore=ignore)
+    for name in ("pyproject.toml", "specmake.toml"):
+        source = root / name
+        if source.is_file():
+            shutil.copy2(source, repo / name)
+    commit = _init_repo(repo)
+    return repo, repo / "tools/bench_cli.py", commit
+
+
+def _run_benchmark_runner(repo: Path, runner: Path, commit: str, output: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable, "-B", str(runner), "run",
+            "--scenario", "engine_benchmark", "--profile", "smoke", "--size", "100",
+            "--baseline", commit, "--candidate", commit,
+            "--output", str(output), "--json",
+        ],
+        cwd=repo,
+        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+        capture_output=True, text=True, check=False,
+    )
+
+
+def _benchmark_runner_identity_ok(exported: dict, commit: str) -> bool:
+    required = {
+        "version", "producer", "revision", "instrument_revision", "fixture_digest",
+        "config_digest", "scenario", "size", "variant", "environment",
+        "cache_state", "sample_count", "outcome", "coverage", "metrics", "correctness",
+    }
+    if not required <= set(exported):
+        return False
+    if type(exported.get("version")) is not int or exported["version"] != 1:
+        return False
+    if exported.get("producer") != "benchmark_cli":
+        return False
+    if exported.get("revision") != commit:
+        return False
+    if not isinstance(exported.get("instrument_revision"), str) or not exported["instrument_revision"]:
+        return False
+    for key in ("fixture_digest", "config_digest"):
+        value = exported.get(key)
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+            return False
+    if exported.get("scenario") != "engine_benchmark":
+        return False
+    if type(exported.get("size")) is not int or exported["size"] != 100:
+        return False
+    if exported.get("variant") != "smoke":
+        return False
+    environment = exported.get("environment")
+    if (
+        not isinstance(environment, dict)
+        or not all(isinstance(environment.get(key), str) and environment[key] for key in ("python", "os"))
+    ):
+        return False
+    if not isinstance(exported.get("cache_state"), str) or not exported["cache_state"]:
+        return False
+    if type(exported.get("sample_count")) is not int or exported["sample_count"] != 6:
+        return False
+    if exported.get("outcome") != "completed":
+        return False
+    coverage = exported.get("coverage")
+    return (
+        isinstance(coverage, dict)
+        and coverage.get("correctness") == "available"
+        and coverage.get("metrics") == "available"
+    )
+
+
+def _benchmark_runner_metrics(exported: dict) -> tuple[int, bool, bool, bool]:
+    metrics = exported.get("metrics")
+    if not isinstance(metrics, dict):
+        return 0, False, False, False
+    samples = metrics.get("samples")
+    units = metrics.get("units")
+    reproduction = metrics.get("reproduction")
+    if not isinstance(samples, list) or not isinstance(units, dict) or not isinstance(reproduction, list):
+        return 0, False, False, False
+    typed = (
+        units.get("engine_time_ms") == "ms"
+        and all(isinstance(key, str) and isinstance(value, str) and value for key, value in units.items())
+        and len(samples) == 6
+    )
+    pairs: dict[tuple[int, str], list[dict]] = {}
+    for sample in samples:
+        if not isinstance(sample, dict) or set(sample) != {"metric", "revision", "pair", "order", "value", "unit"}:
+            typed = False
+            continue
+        value = sample.get("value")
+        if (
+            sample.get("metric") != "engine_time_ms"
+            or sample.get("unit") != "ms"
+            or sample.get("revision") not in ("baseline", "candidate")
+            or type(sample.get("pair")) is not int or sample["pair"] not in (1, 2, 3)
+            or sample.get("order") not in ("A/B", "B/A")
+            or isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0
+        ):
+            typed = False
+        pairs.setdefault((sample.get("pair"), sample.get("revision")), []).append(sample)
+    paired_order_ok = (
+        len(pairs) == 6
+        and all(len(items) == 1 for items in pairs.values())
+        and all(
+            (pair, "baseline") in pairs and (pair, "candidate") in pairs
+            and pairs[(pair, "baseline")][0].get("order") == pairs[(pair, "candidate")][0].get("order")
+            for pair in (1, 2, 3)
+        )
+        and [pairs[(pair, "baseline")][0].get("order") for pair in (1, 2, 3)] == ["A/B", "B/A", "A/B"]
+    )
+    reproduction_ok = (
+        bool(reproduction)
+        and all(isinstance(item, str) and item.strip() for item in reproduction)
+        and any(
+            "bench_cli.py" in item and "engine_benchmark" in item and "smoke" in item
+            for item in reproduction
+        )
+    )
+    return len(samples), typed, paired_order_ok, reproduction_ok
+
+
+def _benchmark_runner_facts(root: Path, base: Path, oracle: dict) -> dict:
+    if not (root / "tools/bench_cli.py").is_file():
+        return _benchmark_runner_failure()
+    repo, runner, commit = _benchmark_runner_repo(root, base)
+    if repo is None or runner is None or commit is None:
+        return _benchmark_runner_failure()
+    output = base / "benchmark-runner-export.json"
+    root_before, repo_before = _worktree_digest(root), _worktree_digest(repo)
+    proc = _run_benchmark_runner(repo, runner, commit, output)
+    root_after, repo_after = _worktree_digest(root), _worktree_digest(repo)
+    facts = _benchmark_runner_failure(present=True)
+    facts["exit_code"] = proc.returncode
+    facts["no_tracked_writes"] = root_before == root_after and repo_before == repo_after
+    facts["output_written"] = output.is_file()
+    exported = _benchmark_json(proc.stdout)
+    output_exported = None
+    if facts["output_written"]:
+        try:
+            output_exported = json.loads(output.read_text(encoding="utf-8"))
+        except Exception:
+            output_exported = None
+    facts["json_valid"] = isinstance(exported, dict)
+    facts["output_matches_stdout"] = isinstance(exported, dict) and output_exported == exported
+    if not isinstance(exported, dict):
+        return facts
+    for key in ("version", "size", "sample_count"):
+        facts[key] = exported.get(key) if type(exported.get(key)) is int else None
+    for key in ("producer", "scenario", "variant", "outcome"):
+        facts[key] = exported.get(key) if isinstance(exported.get(key), str) else None
+    facts["identity_ok"] = _benchmark_runner_identity_ok(exported, commit)
+    sample_count, typed, paired, reproduction = _benchmark_runner_metrics(exported)
+    facts["metrics_sample_count"] = sample_count
+    facts["metrics_typed"] = typed
+    facts["paired_order_ok"] = paired
+    facts["reproduction_ok"] = reproduction
+    coverage = exported.get("coverage")
+    facts["coverage_available"] = (
+        isinstance(coverage, dict)
+        and coverage.get("correctness") == "available"
+        and coverage.get("metrics") == "available"
+    )
+    expected_correctness = _benchmark_runner_correctness(oracle)
+    correctness = exported.get("correctness")
+    facts["correctness_matches"] = (
+        isinstance(correctness, dict)
+        and all(correctness.get(key) == value for key, value in expected_correctness.items())
+    )
+    facts["node_ids_match"] = (
+        isinstance(correctness, dict) and correctness.get("node_ids") == expected_correctness["node_ids"]
+    )
+    facts["edge_ids_match"] = (
+        isinstance(correctness, dict) and correctness.get("edge_ids") == expected_correctness["edge_ids"]
+    )
+    facts["report_bytes_match"] = (
+        isinstance(correctness, dict)
+        and correctness.get("report_bytes") == expected_correctness["report_bytes"]
+    )
+    stale = correctness.get("stale") if isinstance(correctness, dict) else None
+    facts["stale_reuse_rejected"] = (
+        stale == expected_correctness["stale"]
+        and isinstance(stale, dict)
+        and stale.get("stale_inventory_equals_fresh") is False
+        and stale.get("stale_reports_equals_fresh") is False
+    )
+    return facts
+
+
+def _scenario_benchmark(root: Path) -> dict:
+    """Actual CLI warm, leaf-edit and clean-rebuild observations with stale-output control."""
+    with tempfile.TemporaryDirectory(prefix="benchmark-readiness-") as tmp:
+        base = Path(tmp)
+        project = base / "fixture"
+        oracle = _benchmark_fixture(root, project)
+        leaf = oracle["leaf"]
+
+        initial_plan = _run_process(root, project, ["plan"])
+        initial_build = _run_process(root, project, ["build"])
+        initial_outputs = _benchmark_report_paths(project)
+        initial_digests = _benchmark_report_digests(project)
+        built_digests = _tree_file_digests(project)
+
+        baseline_proc = _run_process(root, project, ["graph", "snapshot"])
+        baseline_graph = _benchmark_json(baseline_proc.stdout)
+        warm_plan = _run_process(root, project, ["plan"])
+        warm_diff = _run_process(root, project, ["plan", "--diff"])
+        warm_stats_proc = _run_process(root, project, ["graph", "snapshot", "--stats"])
+        warm_stats = _benchmark_json(warm_stats_proc.stderr.strip())
+        after_warm = _tree_file_digests(project)
+        warm_writes = sorted(
+            key for key in set(built_digests) | set(after_warm)
+            if built_digests.get(key) != after_warm.get(key)
+        )
+
+        source = oracle["leaf_path"]
+        original = source.read_text(encoding="utf-8")
+        edited = original.replace(
+            f"Generated clause {leaf} body v1.", f"Generated clause {leaf} body v2."
+        )
+        if edited == original:
+            raise RuntimeError("benchmark fixture leaf replacement failed")
+        source.write_text(edited, encoding="utf-8")
+
+        leaf_plan = _run_process(root, project, ["plan", "--diff"])
+        leaf_stale = _benchmark_lines(leaf_plan, "stale ")
+        leaf_stats_proc = _run_process(root, project, ["graph", "snapshot", "--stats"])
+        leaf_stats = _benchmark_json(leaf_stats_proc.stderr.strip())
+        after_graph = _benchmark_json(leaf_stats_proc.stdout)
+        impact_proc = _run_process(root, project, ["graph", "impact", leaf])
+        impact_graph = _benchmark_json(impact_proc.stdout)
+        impact_paths = (
+            sorted((impact_graph.get("paths") or {}).keys())
+            if isinstance(impact_graph, dict) else []
+        )
+        leaf_build = _run_process(root, project, ["build"])
+        leaf_writes = _benchmark_lines(leaf_build, "write ")
+        after_build_digests = _benchmark_report_digests(project)
+        changed_outputs = sorted(
+            key for key in set(initial_digests) | set(after_build_digests)
+            if initial_digests.get(key) != after_build_digests.get(key)
+        )
+
+        before_nodes = baseline_graph.get("nodes", {}) if isinstance(baseline_graph, dict) else {}
+        before_edges = baseline_graph.get("edges", {}) if isinstance(baseline_graph, dict) else {}
+        after_nodes = after_graph.get("nodes", {}) if isinstance(after_graph, dict) else {}
+        after_edges = after_graph.get("edges", {}) if isinstance(after_graph, dict) else {}
+        changed_nodes = sorted(
+            key for key in set(before_nodes) | set(after_nodes)
+            if before_nodes.get(key) != after_nodes.get(key)
+        )
+        changed_edges = sorted(
+            key for key in set(before_edges) | set(after_edges)
+            if before_edges.get(key) != after_edges.get(key)
+        )
+        branch_unchanged = all(
+            before_nodes.get(key) == after_nodes.get(key) for key in sorted(oracle["branch"])
+        )
+
+        clean = base / "clean"
+        _benchmark_clean_copy(project, clean)
+        clean_build = _run_process(root, clean, ["build"])
+        rebuild_outputs = _benchmark_report_paths(clean)
+        rebuild_digests = _benchmark_report_digests(clean)
+        rebuild_equal = _tree_file_digests(project) == _tree_file_digests(clean)
+
+        def graph_count(graph: dict | None, key: str) -> int | None:
+            if not isinstance(graph, dict):
+                return None
+            value = graph.get(key)
+            return len(value) if isinstance(value, (dict, list)) else None
+
+        result = {
+            "initial": {
+                "plan_exit_code": initial_plan.returncode,
+                "plan_stale_lines": _benchmark_lines(initial_plan, "stale "),
+                "build_exit_code": initial_build.returncode,
+                "build_writes": _benchmark_lines(initial_build, "write "),
+                "outputs": initial_outputs,
+                "digests": initial_digests,
+                "graph_exit_code": baseline_proc.returncode,
+                "graph_nodes": graph_count(baseline_graph, "nodes"),
+                "graph_edges": graph_count(baseline_graph, "edges"),
+                "graph_generation": (
+                    baseline_graph.get("generation") if isinstance(baseline_graph, dict) else None
+                ),
+                "graph_gaps": graph_count(baseline_graph, "gaps"),
+                "graph_diagnostics": graph_count(baseline_graph, "diagnostics"),
+                "expected_nodes_match": (
+                    isinstance(baseline_graph, dict)
+                    and isinstance(baseline_graph.get("nodes"), dict)
+                    and set(baseline_graph["nodes"]) == oracle["nodes"]
+                ),
+                "expected_edges_match": (
+                    isinstance(baseline_graph, dict)
+                    and isinstance(baseline_graph.get("edges"), dict)
+                    and set(baseline_graph["edges"]) == oracle["edges"]
+                ),
+            },
+            "warm": {
+                "plan_exit_code": warm_plan.returncode,
+                "plan_output": warm_plan.stdout.strip(),
+                "plan_diff_exit_code": warm_diff.returncode,
+                "plan_diff_output": warm_diff.stdout.strip(),
+                "tracked_writes": warm_writes,
+                "graph_exit_code": warm_stats_proc.returncode,
+                "graph_stats": warm_stats,
+            },
+            "leaf": {
+                "plan_diff_exit_code": leaf_plan.returncode,
+                "stale_lines": leaf_stale,
+                "graph_exit_code": leaf_stats_proc.returncode,
+                "graph_stats": leaf_stats,
+                "changed_nodes": changed_nodes,
+                "changed_edges": changed_edges,
+                "branch_unchanged": branch_unchanged,
+                "impact_exit_code": impact_proc.returncode,
+                "impact_paths": impact_paths,
+                "expected_impact_match": impact_paths == sorted(oracle["impact"]),
+                "build_exit_code": leaf_build.returncode,
+                "build_writes": leaf_writes,
+                "changed_outputs": changed_outputs,
+            },
+            "rebuild": {
+                "exit_code": clean_build.returncode,
+                "outputs": rebuild_outputs,
+                "digests": rebuild_digests,
+                "matches_incremental": rebuild_equal,
+            },
+        }
+        result["runner"] = _benchmark_runner_facts(root, base, oracle)
+
+        stale_text = edited.replace(
+            f"Generated clause {leaf} body v2.", f"Generated clause {leaf} body v3."
+        )
+        if stale_text == edited:
+            raise RuntimeError("benchmark stale leaf replacement failed")
+        source.write_text(stale_text, encoding="utf-8")
+        stale_plan = _run_process(root, project, ["plan", "--diff"])
+        stale_lines = _benchmark_lines(stale_plan, "stale ")
+        stale_inventory = (project / "specmake-data/documentation/inventory.json").read_bytes()
+        stale_reports = (project / "specmake-data/metadata/provenance/reports.json").read_bytes()
+        fresh = base / "fresh"
+        _benchmark_clean_copy(project, fresh)
+        fresh_build = _run_process(root, fresh, ["build"])
+        fresh_inventory = (fresh / "specmake-data/documentation/inventory.json").read_bytes()
+        fresh_reports = (fresh / "specmake-data/metadata/provenance/reports.json").read_bytes()
+        stale_facts = {
+            "plan_diff_exit_code": stale_plan.returncode,
+            "stale_lines": stale_lines,
+            "fresh_build_exit_code": fresh_build.returncode,
+            "stale_inventory_equals_fresh": stale_inventory == fresh_inventory,
+            "stale_reports_equals_fresh": stale_reports == fresh_reports,
+        }
+        stale_diverged = (
+            stale_plan.returncode == 0
+            and stale_lines == [f"stale {path}" for path in _BENCHMARK_LEAF_OUTPUTS]
+            and fresh_build.returncode == 0
+            and stale_inventory != fresh_inventory
+            and stale_reports != fresh_reports
+        )
+        faulty = {
+            "exit_code": stale_plan.returncode,
+            "json_valid": _benchmark_reports_json_valid(fresh),
+            "result": stale_facts,
+            "reason": (
+                _BENCHMARK_REASON if stale_diverged
+                else "stale report output reuse did not fail clean rebuild equivalence"
+            ),
+        }
+        good_ok = result == _BENCHMARK_EXPECTED_GOOD
+        direct_ok = all(
+            result.get(key) == value
+            for key, value in _BENCHMARK_EXPECTED_GOOD.items() if key != "runner"
+        )
+        good_json_valid = (
+            isinstance(baseline_graph, dict) and isinstance(after_graph, dict)
+            and isinstance(impact_graph, dict) and isinstance(warm_stats, dict)
+            and isinstance(leaf_stats, dict)
+            and _benchmark_reports_json_valid(project)
+            and _benchmark_reports_json_valid(clean)
+        )
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": good_json_valid,
+            "result": result,
+            "reason": (
+                "" if good_ok
+                else "benchmark fixture observation mismatch" if not direct_ok
+                else "benchmark runner observation mismatch"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
+# CLM-84-FINGERPRINT: independent producer controls for evidence-boundary fingerprint calls.
+_FINGERPRINT_BASE = "0a0041ea7c192a5b70b418eccbf0d378aa12e848"
+_FINGERPRINT_SENTINEL = "SECRET-SENTINEL-84-do-not-store"
+_FINGERPRINT_DRIVER = r'''import contextlib, hashlib, json, os, sys
+from pathlib import Path
+from unittest import mock
+
+root = Path(sys.argv[1]).resolve()
+mode = sys.argv[2]
+fixture = Path(sys.argv[3]).resolve()
+session_id = sys.argv[4] if len(sys.argv) > 4 else "fp"
+sys.path.insert(0, str(root))
+from implementations.python import development, workflow_effort as recorder
+
+ROWS = [
+    {"id": "FR-01", "title": "Entry", "path": "specmake-data/specifications/a.md", "digest": "x", "depends": ["AC-01"]},
+    {"id": "AC-01", "title": "Exact", "path": "specmake-data/specifications/a.md", "digest": "y", "depends": []},
+]
+BASE = "0a0041ea7c192a5b70b418eccbf0d378aa12e848"
+SENTINEL = "SECRET-SENTINEL-84-do-not-store"
+CONFIG = json.loads((fixture / "specmake-data/metadata/development.json").read_text("utf-8"))
+
+
+def emit(value):
+    print(json.dumps(value, sort_keys=True))
+
+
+def tree_digest(path):
+    entries = []
+    for item in sorted(path.rglob("*")):
+        rel = item.relative_to(path)
+        if item.is_file() and not any(part in {".build", "__pycache__"} for part in rel.parts):
+            entries.append((rel.as_posix(), hashlib.sha256(item.read_bytes()).hexdigest()))
+    return hashlib.sha256(json.dumps(entries, separators=(",", ":")).encode()).hexdigest()
+
+
+@contextlib.contextmanager
+def recording(fixture, sid, *, internal=True, source_has_instrumentation=True, internal_enabled=True):
+    recorder.create_session(
+        fixture, sid, "fingerprint", BASE, revision="fixture", dirty=False,
+        internal_enabled=internal_enabled, source_has_instrumentation=source_has_instrumentation,
+    )
+    session_dir = recorder.session_path(fixture, sid)
+    event_id = recorder.begin_command(session_dir, "verify", "verify", None, {"commands": 1})
+    keys = (recorder.ENV_DIR, recorder.ENV_PARENT, recorder.ENV_STAGE, recorder.ENV_INTERNAL)
+    old = {key: os.environ.get(key) for key in keys}
+    os.environ[recorder.ENV_DIR] = str(session_dir)
+    os.environ[recorder.ENV_PARENT] = str(event_id)
+    os.environ[recorder.ENV_STAGE] = "verify"
+    os.environ[recorder.ENV_INTERNAL] = "1" if internal else "0"
+    try:
+        yield fixture, sid, session_dir, event_id
+    finally:
+        for key, value in old.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
+def finish(fixture, sid, session_dir, event_id):
+    recorder.finish_command(session_dir, event_id, "completed", 0, 1, {"commands": 1})
+    recorder.finish_session(fixture, sid, "complete")
+    return recorder.export_session(fixture, sid)
+
+
+def view(exported):
+    events = [e for e in exported["events"] if e["operation"] == "evidence_fingerprint"]
+    command = next((e for e in exported["events"] if e["parent_id"] is None), {})
+    summary, coverage = exported["summary"], exported["coverage"]
+    missing = next(
+        (item for item in coverage.get("missing", [])
+         if isinstance(item, dict) and item.get("field") == "evidence_fingerprints"), {}
+    )
+    return {
+        "calls": summary.get("evidence_fingerprint_calls"),
+        "repeats": summary.get("evidence_fingerprint_repeats"),
+        "events": len(events),
+        "causes": [e["cause"] for e in events],
+        "outcomes": [e["outcome"] for e in events],
+        "digests": [e["input_digest"] for e in events],
+        "counts_ok": all(e["counts"] == {"evidence_fingerprints": 1} for e in events),
+        "parent_ok": all(e["parent_id"] == command.get("id") for e in events),
+        "stage_ok": all(e["stage"] == command.get("stage") for e in events),
+        "exit_null": all(e["exit_code"] is None for e in events),
+        "command_outcome": command.get("outcome"),
+        "command_exit": command.get("exit_code"),
+        "coverage": coverage.get("evidence_fingerprints"),
+        "reason": missing.get("reason"),
+        "internal_instrumentation": coverage.get("internal_instrumentation"),
+    }
+
+
+def event_facts(value):
+    return {key: value[key] for key in (
+        "calls", "repeats", "events", "causes", "outcomes", "counts_ok",
+        "parent_ok", "stage_ok", "coverage",
+    )}
+
+
+if mode == "workload":
+    calls = int(sys.argv[5])
+    before = tree_digest(fixture)
+    with recording(fixture, session_id) as (_f, sid, session_dir, event_id):
+        results = [development.inputs(fixture, CONFIG, ROWS) for _ in range(calls)]
+    value = view(finish(fixture, sid, session_dir, event_id))
+    after = tree_digest(fixture)
+    out = {key: value[key] for key in (
+        "calls", "repeats", "events", "outcomes", "command_outcome", "counts_ok",
+        "parent_ok", "stage_ok", "exit_null", "coverage",
+    )}
+    out.update({
+        "causes": {"initial": value["causes"].count("initial"),
+                   "repeat": value["causes"].count("repeat")},
+        "all_digests_equal": len(set(results)) == 1,
+        "digest": results[-1] if results else None,
+        "fixture_unchanged": before == after,
+        "approval_writes": 0 if before == after else None,
+    })
+    emit(out)
+elif mode == "changed":
+    with recording(fixture, session_id) as (_f, sid, session_dir, event_id):
+        first = development.inputs(fixture, CONFIG, ROWS)
+        (fixture / "evidence.txt").write_text("second\n", encoding="utf-8")
+        second = development.inputs(fixture, CONFIG, ROWS)
+    value = view(finish(fixture, sid, session_dir, event_id))
+    out = event_facts(value)
+    out["digests_differ"] = first != second
+    emit(out)
+elif mode == "failed_retry":
+    with recording(fixture, session_id) as (_f, sid, session_dir, event_id):
+        bad = {"evidence_inputs": ["../escape"], "requirements": CONFIG.get("requirements", {})}
+        raised = None
+        try:
+            development.inputs(fixture, bad, ROWS)
+        except Exception as exc:
+            raised = type(exc).__name__
+        development.inputs(fixture, CONFIG, ROWS)
+    exported = finish(fixture, sid, session_dir, event_id)
+    value = view(exported)
+    out = event_facts(value)
+    out.update({
+        "retries": exported["summary"].get("retries"),
+        "recoveries": exported["summary"].get("recoveries"),
+        "exception_type": raised,
+        "first_digest_null": bool(value["digests"]) and value["digests"][0] is None,
+        "second_digest_present": len(value["digests"]) > 1 and bool(value["digests"][1]),
+    })
+    emit(out)
+elif mode == "redaction":
+    with recording(fixture, session_id) as (_f, sid, session_dir, event_id):
+        digest = development.inputs(fixture, CONFIG, ROWS)
+    exported = finish(fixture, sid, session_dir, event_id)
+    events_text = json.dumps(exported["events"], sort_keys=True)
+    summary_text = json.dumps(exported["summary"], sort_keys=True)
+    store_hits = [
+        item.name for item in (fixture / ".build/workflow-effort").rglob("*")
+        if item.is_file() and item.name != "lock" and SENTINEL.encode() in item.read_bytes()
+    ]
+    keys = {"id", "parent_id", "stage", "operation", "input_digest", "cause", "outcome",
+            "duration_ms", "exit_code", "counts"}
+    emit({
+        "calls": exported["summary"].get("evidence_fingerprint_calls"),
+        "digest_present": isinstance(digest, str) and len(digest) == 64,
+        "sentinel_in_events": SENTINEL in events_text,
+        "sentinel_in_summary": SENTINEL in summary_text,
+        "sentinel_in_store": bool(store_hits),
+        "fixture_path_in_events_or_summary": str(fixture) in events_text + summary_text,
+        "event_keys_exact": all(set(e) == keys for e in exported["events"]),
+    })
+elif mode == "disabled":
+    with recording(fixture, session_id, internal=False, internal_enabled=False) as (_f, sid, session_dir, event_id):
+        digest = development.inputs(fixture, CONFIG, ROWS)
+    value = view(finish(fixture, sid, session_dir, event_id))
+    emit({
+        "calls": value["calls"], "repeats": value["repeats"], "events": value["events"],
+        "coverage": value["coverage"], "reason": value["reason"],
+        "workload_digest_present": isinstance(digest, str) and len(digest) == 64,
+    })
+elif mode == "uninstrumented":
+    with recording(fixture, session_id, source_has_instrumentation=False) as (_f, sid, session_dir, event_id):
+        pass
+    value = view(finish(fixture, sid, session_dir, event_id))
+    emit({
+        "calls": value["calls"], "repeats": value["repeats"], "events": value["events"],
+        "coverage": value["coverage"], "reason": value["reason"],
+    })
+elif mode == "opaque":
+    from tools import workflow_effort as tool
+    recorder.create_session(fixture, session_id, "fingerprint", BASE, revision="fixture", dirty=False)
+    code, _out, _err, _event_id = tool.run_command(
+        fixture, session_id, "review", [sys.executable, "-c", "print('opaque ok')"],
+        capture=True, cwd=fixture,
+    )
+    recorder.finish_session(fixture, session_id, "complete")
+    exported = recorder.export_session(fixture, session_id)
+    value = view(exported)
+    emit({
+        "calls": value["calls"], "repeats": value["repeats"], "events": value["events"],
+        "coverage": value["coverage"], "reason": value["reason"],
+        "command_operation": exported["events"][0]["operation"], "command_exit": code,
+    })
+elif mode == "write_failure":
+    baseline = development.inputs(fixture, CONFIG, ROWS)
+    with recording(fixture, session_id) as (_f, sid, session_dir, event_id):
+        with mock.patch.object(recorder, "_append_event_unlocked", side_effect=OSError("disk full")):
+            digest = development.inputs(fixture, CONFIG, ROWS)
+    exported = finish(fixture, sid, session_dir, event_id)
+    value = view(exported)
+    emit({
+        "calls": value["calls"], "repeats": value["repeats"], "events": value["events"],
+        "coverage": value["coverage"], "reason": value["reason"],
+        "internal_instrumentation": value["internal_instrumentation"],
+        "write_failure": exported["coverage"].get("write_failure"),
+        "workload_digest_preserved": digest == baseline,
+    })
+elif mode == "truncation":
+    recorder.create_session(fixture, session_id, "fingerprint", BASE, revision="fixture", dirty=False)
+    session_dir = recorder.session_path(fixture, session_id)
+    with mock.patch.object(recorder, "MAX_LOG_BYTES", 500):
+        for _ in range(30):
+            try:
+                event_id = recorder.begin_command(
+                    session_dir, "review", "status", "a" * 64, {"commands": 1}
+                )
+            except ValueError:
+                break
+            try:
+                recorder.finish_command(
+                    session_dir, event_id, "completed", 0, 1, {"commands": 1}
+                )
+            except ValueError:
+                break
+    recorder.finish_session(fixture, session_id, "complete")
+    exported = recorder.export_session(fixture, session_id)
+    value = view(exported)
+    emit({
+        "calls": value["calls"], "repeats": value["repeats"], "events": value["events"],
+        "coverage": value["coverage"], "reason": value["reason"],
+        "truncated": exported["coverage"].get("truncated"), "outcome": exported.get("outcome"),
+    })
+else:
+    raise SystemExit(f"unknown driver mode {mode}")
+'''
+
+
+def _fingerprint_workload(calls: int, repeats: int, events: int, causes: dict, outcomes: list) -> dict:
+    return {
+        "calls": calls, "repeats": repeats, "events": events, "causes": causes,
+        "outcomes": outcomes, "command_outcome": "completed", "counts_ok": True,
+        "parent_ok": True, "stage_ok": True, "exit_null": True,
+        "coverage": "available", "fixture_unchanged": True, "approval_writes": 0,
+    }
+
+
+_FINGERPRINT_EXPECTED_GOOD = {
+    "repeated": {**_fingerprint_workload(10, 9, 10, {"initial": 1, "repeat": 9}, ["completed"] * 10),
+                 "all_digests_equal": True},
+    "single": _fingerprint_workload(1, 0, 1, {"initial": 1, "repeat": 0}, ["completed"]),
+    "normalized_result_equal": True,
+    "consumer_outcomes_equal": True,
+    "real_commands": {
+        "next": {
+            "exit_code": 1, "command_outcome": "pending", "command_exit": 1, "calls": 2,
+            "repeats": 1, "events": 2, "causes": ["initial", "repeat"],
+            "stage_inherited": True, "counts_ok": True, "coverage": "available",
+            "missing_reason": None,
+        },
+        "plan": {
+            "exit_code": 0, "command_outcome": "completed", "command_exit": 0, "calls": 1,
+            "repeats": 0, "events": 1, "causes": ["initial"],
+            "stage_inherited": True, "counts_ok": True, "coverage": "available",
+            "missing_reason": None,
+        },
+        "check": {
+            "exit_code": 0, "command_outcome": "completed", "command_exit": 0, "calls": 2,
+            "repeats": 1, "events": 2, "causes": ["initial", "repeat"],
+            "stage_inherited": True, "counts_ok": True, "coverage": "available",
+            "missing_reason": None,
+        },
+    },
+    "changed_input": {
+        "calls": 2, "repeats": 0, "events": 2, "causes": ["initial", "changed_input"],
+        "outcomes": ["completed", "completed"], "digests_differ": True, "counts_ok": True,
+        "parent_ok": True, "stage_ok": True, "coverage": "available",
+    },
+    "failed_retry": {
+        "calls": 2, "repeats": 0, "retries": 1, "recoveries": 0, "events": 2,
+        "causes": ["initial", "retry"], "outcomes": ["failed", "completed"],
+        "exception_type": "ValueError", "first_digest_null": True,
+        "second_digest_present": True, "counts_ok": True, "parent_ok": True,
+        "stage_ok": True, "coverage": "available",
+    },
+    "redaction": {
+        "calls": 1, "digest_present": True, "sentinel_in_events": False,
+        "sentinel_in_summary": False, "sentinel_in_store": False,
+        "fixture_path_in_events_or_summary": False, "event_keys_exact": True,
+    },
+}
+_FINGERPRINT_FAULTY_REASON = (
+    "disabled, uninstrumented, opaque, write-failure and truncated sessions reported null "
+    "evidence counts with unavailable or truncated coverage"
+)
+_FINGERPRINT_EXPECTED_FAULTY = {
+    "disabled": {
+        "calls": None, "repeats": None, "events": 0, "coverage": "unavailable",
+        "reason": "internal instrumentation disabled", "workload_digest_present": True,
+    },
+    "uninstrumented": {
+        "calls": None, "repeats": None, "events": 0, "coverage": "unavailable",
+        "reason": "workload revision is uninstrumented",
+    },
+    "opaque": {
+        "calls": None, "repeats": None, "events": 0, "coverage": "unavailable",
+        "reason": "opaque command may hide evidence fingerprint work",
+        "command_operation": "opaque", "command_exit": 0,
+    },
+    "write_failure": {
+        "calls": None, "repeats": None, "events": 0, "coverage": "unavailable",
+        "reason": "recorder write failed", "internal_instrumentation": "unavailable",
+        "write_failure": True, "workload_digest_preserved": True,
+    },
+    "truncation": {
+        "calls": None, "repeats": None, "events": 0, "coverage": "truncated",
+        "reason": "event log reached 1 MiB limit", "truncated": True, "outcome": "incomplete",
+    },
+}
+
+
+def _write_fingerprint_fixture(directory: Path, *, sentinel: bool = False) -> tuple[Path, str]:
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "specmake.toml").write_text(
+        '[project]\nname = "FingerprintFixture"\nschema = 1\nworkspace = "."\n\n'
+        '[sources]\nsections = ["specmake-data/specifications/*.md"]\n',
+        encoding="utf-8",
+    )
+    area = directory / "specmake-data"
+    (area / "specifications").mkdir(parents=True, exist_ok=True)
+    (area / "metadata").mkdir(parents=True, exist_ok=True)
+    (area / ".gitignore").write_text(".build/\n", encoding="utf-8")
+    (area / "specifications/a.md").write_text(
+        "## FR-01 Entry\nA\n## AC-01 Exact\nB\n", encoding="utf-8"
+    )
+    evidence_name = f"{_FINGERPRINT_SENTINEL}.txt" if sentinel else "evidence.txt"
+    content = f"{_FINGERPRINT_SENTINEL}\n" if sentinel else "first\n"
+    (directory / evidence_name).write_text(content, encoding="utf-8")
+    _write_json(area / "metadata/development.json", {
+        "evidence_inputs": [evidence_name],
+        "requirements": {"FR-01": ["verified", "Entry", ["AC-01"]]},
+    })
+    return directory, evidence_name
+
+
+def _fingerprint_driver(root: Path, base: Path, mode: str, fixture: Path, *args: str) -> dict:
+    script = base / "fingerprint_driver.py"
+    if not script.exists():
+        script.write_text(_FINGERPRINT_DRIVER, encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-B", str(script), str(root), mode, str(fixture), "fp", *args],
+        capture_output=True, text=True, check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"fingerprint driver {mode} failed: {proc.stderr}\n{proc.stdout}")
+    return json.loads(proc.stdout)
+
+
+def _run_fingerprint_command(root: Path, fixture: Path, stage: str, args: list[str], session: str) -> dict:
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    tool = str(root / "tools/workflow_effort.py")
+
+    def run(*command: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "-B", tool, *command],
+            cwd=fixture, env=env, capture_output=True, text=True, check=False,
+        )
+
+    def checked(*command: str) -> subprocess.CompletedProcess[str]:
+        proc = run(*command)
+        if proc.returncode != 0:
+            raise RuntimeError(f"workflow_effort {' '.join(command[:2])} failed: {proc.stderr}")
+        return proc
+
+    checked("start", "--session", session, "--scenario", "fingerprint", "--base", _FINGERPRINT_BASE)
+    run_proc = run("run", "--session", session, "--stage", stage, "--", *args)
+    checked("finish", "--session", session, "--outcome", "complete")
+    exported = json.loads(checked("export", "--session", session).stdout)
+    events = [e for e in exported["events"] if e["operation"] == "evidence_fingerprint"]
+    command = next((e for e in exported["events"] if e["parent_id"] is None), {})
+    summary, coverage = exported["summary"], exported["coverage"]
+    missing = next(
+        (item for item in coverage.get("missing", [])
+         if isinstance(item, dict) and item.get("field") == "evidence_fingerprints"), {}
+    )
+    return {
+        "exit_code": run_proc.returncode,
+        "command_outcome": command.get("outcome"),
+        "command_exit": command.get("exit_code"),
+        "calls": summary.get("evidence_fingerprint_calls"),
+        "repeats": summary.get("evidence_fingerprint_repeats"),
+        "events": len(events),
+        "causes": [e["cause"] for e in events],
+        "stage_inherited": all(
+            e["stage"] == command.get("stage") and e["parent_id"] == command.get("id")
+            for e in events
+        ),
+        "counts_ok": all(e["counts"] == {"evidence_fingerprints": 1} for e in events),
+        "coverage": coverage.get("evidence_fingerprints"),
+        "missing_reason": missing.get("reason"),
+    }
+
+
+def _redaction_fingerprint_fixture(base: Path) -> Path:
+    fixture = base / _FINGERPRINT_SENTINEL
+    fixture.mkdir(parents=True)
+    _write_fingerprint_fixture(fixture, sentinel=True)
+    return fixture
+
+
+def _scenario_fingerprint(root: Path) -> dict:
+    with tempfile.TemporaryDirectory(prefix="fingerprint-readiness-") as tmp:
+        base = Path(tmp)
+        def fresh(name: str) -> Path:
+            return _write_fingerprint_fixture(base / name)[0]
+
+        repeated = _fingerprint_driver(root, base, "workload", fresh("repeated"), "10")
+        single = _fingerprint_driver(root, base, "workload", fresh("single"), "1")
+        equal_result = repeated.pop("digest") == single.pop("digest")
+        single.pop("all_digests_equal", None)
+        equal_outcome = repeated["command_outcome"] == single["command_outcome"] == "completed"
+        changed = _fingerprint_driver(root, base, "changed", fresh("changed"))
+        retry = _fingerprint_driver(root, base, "failed_retry", fresh("retry"))
+
+        real = {}
+        cli = str(root / "implementations/python/specmake.py")
+        for name, stage, args in (
+            ("next", "guidance", [sys.executable, "-B", cli, "--project", "{fixture}", "next", "FR-01", "--json"]),
+            ("plan", "design", [sys.executable, "-B", cli, "--project", "{fixture}", "plan"]),
+            ("check", "verify", [sys.executable, "-B", cli, "--project", "{fixture}", "check"]),
+        ):
+            fixture = base / f"example-{name}"
+            shutil.copytree(
+                root / "examples/evidence-guidance", fixture,
+                ignore=shutil.ignore_patterns(".build", "__pycache__", "*.pyc", "reports.json"),
+            )
+            if name == "check":
+                setup = subprocess.run(
+                    [sys.executable, "-B", cli, "--project", str(fixture), "build"],
+                    cwd=fixture, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+                    capture_output=True, text=True, check=False,
+                )
+                if setup.returncode != 0:
+                    raise RuntimeError(f"fingerprint check fixture setup failed: {setup.stderr}")
+            concrete = [str(fixture) if item == "{fixture}" else item for item in args]
+            real[name] = _run_fingerprint_command(root, fixture, stage, concrete, name)
+
+        redaction = _fingerprint_driver(
+            root, base, "redaction", _redaction_fingerprint_fixture(base)
+        )
+        result = {
+            "repeated": repeated, "single": single,
+            "normalized_result_equal": equal_result,
+            "consumer_outcomes_equal": equal_outcome,
+            "real_commands": real, "changed_input": changed,
+            "failed_retry": retry, "redaction": redaction,
+        }
+        good_ok = result == _FINGERPRINT_EXPECTED_GOOD
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": True,
+            "result": result,
+            "reason": "" if good_ok else "evidence fingerprint fixture observation mismatch",
+        }
+        controls = {
+            name: _fingerprint_driver(root, base, name, fresh(f"control-{name}"))
+            for name in ("disabled", "uninstrumented", "opaque", "write_failure", "truncation")
+        }
+        faulty_ok = controls == _FINGERPRINT_EXPECTED_FAULTY
+        faulty = {
+            "exit_code": 0 if faulty_ok else 1,
+            "json_valid": True,
+            "result": controls,
+            "reason": (
+                _FINGERPRINT_FAULTY_REASON if faulty_ok
+                else "negative coverage control did not report null evidence counts with explicit reason"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
+# CLM-85-MAPPING: independent producer controls for target-neutral type selection.
+_TYPE_KIND_PARENTS = {"Artifact": "Entity", "Entity": None}
+_TYPE_TOP_KEYS = {
+    "schema", "status", "use", "profile", "context", "roles", "symbols",
+    "obligations", "excluded", "candidate_set_digest", "gaps", "provenance",
+}
+_TYPE_ROLE_KEYS = {
+    "role", "binding", "source", "symbol", "shape", "relation", "preserves",
+    "residuals", "origin", "binding_basis", "source_basis",
+}
+_TYPE_WITNESS_KEYS = {
+    "role", "binding", "source", "origin", "version", "scale", "standing", "reason",
+}
+_TYPE_CANDIDATE_KEYS = {"binding", "source", "origin", "version", "scale", "standing"}
+_TYPE_GAP_KEYS = {"code", "use", "role", "source", "candidates", "premises"}
+_TYPE_PROVENANCE_KEYS = {"revisions", "catalog"}
+_TYPE_MAPPING_REASON = "type mapping selector observation mismatch"
+_TYPE_MAPPING_FAULTY_REASON = (
+    "ambiguous amount reported with both candidate mappings and no selection"
+)
+_TYPE_MAPPING_FAULTY_FALLBACK = (
+    "ambiguous amount was accepted or missing both candidate witnesses"
+)
+
+
+def _type_checksum(token: str, text: str) -> str:
+    return _sha((token + "\n" + text).encode("utf-8"))
+
+
+def _type_module(owner: str, concepts: dict[str, str], imports: dict[str, str] | None = None) -> dict:
+    return {
+        "version": "1", "owner": owner, "origin": owner.lower() + ".json",
+        "imports": dict(imports or {}),
+        "concepts": {name: {"type": "Artifact", "meaning": meaning} for name, meaning in concepts.items()},
+    }
+
+
+def _type_base_modules() -> dict:
+    return {
+        "ledger": _type_module(
+            "Accounting",
+            {"Amount": "monetary amount", "Currency": "currency unit", "TaxCode": "tax classification",
+             "CustomerId": "customer identity", "SupplierId": "supplier identity",
+             "Label": "descriptive label", "Fee": "fee amount"},
+            {"units": "1"},
+        ),
+        "units": _type_module("Standards", {"Unit": "measurement unit"}),
+    }
+
+
+def _type_billing_modules() -> dict:
+    return {
+        "billing": _type_module(
+            "Billing",
+            {"Amount": "billed amount", "Currency": "billed currency",
+             "Label": "billing label", "Fee": "billing fee"},
+            {"units": "1"},
+        ),
+        "units": _type_module("Standards", {"Unit": "measurement unit"}),
+    }
+
+
+def _type_both_modules() -> dict:
+    modules = _type_base_modules()
+    modules["billing"] = _type_billing_modules()["billing"]
+    return modules
+
+
+def _type_concepts(ontologies: dict) -> dict:
+    concepts = {}
+    for ns, module in ontologies.items():
+        for local, item in module["concepts"].items():
+            concepts[f"{ns}@{module['version']}/{local}"] = dict(
+                item, namespace=ns, version=module["version"], local=local,
+                origin=module["origin"], owner=module["owner"],
+            )
+    return concepts
+
+
+def _type_revisions(ontologies: dict) -> dict:
+    revisions: dict[str, str] = {}
+
+    def visit(ns: str) -> str:
+        if ns not in revisions:
+            deps = {dep: visit(dep) for dep in sorted(ontologies[ns]["imports"])}
+            revisions[ns] = _type_checksum("ontology@1", _canonical([ns, ontologies[ns], deps]))
+        return revisions[ns]
+
+    for namespace in sorted(ontologies):
+        visit(namespace)
+    return revisions
+
+
+def _type_import_pins(ontologies: dict, refs: list[str]) -> list:
+    seen: set[str] = set()
+    pending = [ref.split("@", 1)[0] for ref in refs]
+    while pending:
+        ns = pending.pop()
+        if ns in seen:
+            continue
+        seen.add(ns)
+        pending.extend(dep for dep in ontologies[ns]["imports"] if dep not in seen)
+    return [
+        [ns, ontologies[ns]["version"], sorted(ontologies[ns]["imports"].items())]
+        for ns in sorted(seen)
+    ]
+
+
+def _type_registry_kinds(concepts: dict, refs: list[str]) -> list:
+    kinds: set[str] = set()
+    for ref in refs:
+        kind = concepts[ref]["type"]
+        while kind is not None and kind not in kinds:
+            kinds.add(kind)
+            kind = _TYPE_KIND_PARENTS.get(kind)
+    return [[kind, _TYPE_KIND_PARENTS.get(kind)] for kind in sorted(kinds)]
+
+
+def _type_binding_refs(row: dict) -> list[str]:
+    refs = {row["source"]}
+    for key in ("unit", "item"):
+        if key in row["shape"]:
+            refs.add(row["shape"][key])
+    return sorted(refs)
+
+
+def _type_source_basis(concepts: dict, ontologies: dict, source: str) -> str:
+    return _type_checksum(
+        "type-source@1",
+        _canonical([
+            "type-source@1", source, concepts[source],
+            _type_import_pins(ontologies, [source]), _type_registry_kinds(concepts, [source]),
+        ]),
+    )
+
+
+def _type_binding_basis(concepts: dict, ontologies: dict, key: str, row: dict) -> str:
+    refs = _type_binding_refs(row)
+    semantic = {
+        field: row[field]
+        for field in ("source", "profile", "origin", "when", "symbol", "shape",
+                      "relation", "preserves", "residual")
+    }
+    return _type_checksum(
+        "type-mapping@1",
+        _canonical([
+            "type-mapping@1", key, semantic, row["source"],
+            [[ref, concepts[ref]] for ref in refs],
+            _type_import_pins(ontologies, refs), _type_registry_kinds(concepts, refs),
+        ]),
+    )
+
+
+def _type_candidates_digest(use_name: str, use: dict, bindings: dict) -> str:
+    roles = []
+    for role in sorted(use["roles"]):
+        source = use["roles"][role]["source"]
+        rows = []
+        for key, row in bindings.items():
+            if row.get("source") != source or row.get("profile") != use["profile"]:
+                continue
+            shape = row.get("shape")
+            rows.append({
+                "binding": key, "source": row["source"], "origin": row["origin"],
+                "version": key.split("@", 1)[1] if "@" in key else "",
+                "scale": shape.get("scale") if isinstance(shape, dict) and shape.get("kind") == "indexed" else None,
+                "standing": row["standing"], "when": row["when"],
+            })
+        rows.sort(key=lambda item: _canonical(item))
+        roles.append([role, rows])
+    return _type_checksum("type-candidates@1", _canonical(["type-candidates@1", use_name, roles]))
+
+
+def _type_shape_valid(shape: object) -> bool:
+    if not isinstance(shape, dict):
+        return False
+    kind = shape.get("kind")
+    if kind == "nominal":
+        return shape == {"kind": "nominal", "carrier": "int"}
+    if kind == "finite":
+        members = shape.get("members")
+        return (
+            set(shape) == {"kind", "members"} and isinstance(members, list) and bool(members)
+            and all(isinstance(item, str) and bool(item) for item in members)
+            and len(set(members)) == len(members)
+        )
+    if kind == "indexed":
+        scale = shape.get("scale")
+        return (
+            set(shape) == {"kind", "unit", "scale"} and isinstance(shape.get("unit"), str)
+            and type(scale) is int and 0 <= scale <= 9
+        )
+    if kind == "presence":
+        return (
+            set(shape) == {"kind", "item", "supports_unknown"}
+            and isinstance(shape.get("item"), str) and type(shape.get("supports_unknown")) is bool
+        )
+    if kind == "sequence":
+        minimum, maximum = shape.get("min"), shape.get("max")
+        return (
+            set(shape) == {"kind", "item", "min", "max"} and isinstance(shape.get("item"), str)
+            and type(minimum) is int and minimum >= 0
+            and (maximum is None or (type(maximum) is int and maximum >= minimum))
+        )
+    return False
+
+
+def _type_relation_valid(relation: object) -> bool:
+    if not isinstance(relation, dict):
+        return False
+    kind = relation.get("kind")
+    if kind == "exact":
+        return set(relation) == {"kind"}
+    if kind == "partial":
+        return (
+            set(relation) == {"kind", "predicate", "member", "failure"}
+            and all(isinstance(relation.get(key), str) and bool(relation.get(key))
+                    for key in ("predicate", "member", "failure"))
+        )
+    if kind == "lossy":
+        lost = relation.get("lost")
+        return (
+            set(relation) == {"kind", "policy", "lost"}
+            and isinstance(relation.get("policy"), str) and bool(relation["policy"])
+            and isinstance(lost, list) and bool(lost)
+            and all(isinstance(item, str) and bool(item) for item in lost)
+            and len(set(lost)) == len(lost)
+        )
+    return False
+
+
+def _type_witness_valid(value: object, *, require_role: bool) -> bool:
+    if not isinstance(value, dict):
+        return False
+    keys = _TYPE_WITNESS_KEYS if require_role else _TYPE_CANDIDATE_KEYS
+    if set(value) != keys:
+        return False
+    if not all(isinstance(value.get(key), str) and bool(value.get(key))
+               for key in ("binding", "source", "origin", "version", "standing")):
+        return False
+    if value.get("scale") is not None and type(value.get("scale")) is not int:
+        return False
+    return not require_role or (
+        isinstance(value.get("role"), str) and bool(value["role"])
+        and isinstance(value.get("reason"), str) and bool(value["reason"])
+    )
+
+
+def _type_interface_valid(parsed: object) -> bool:
+    if not isinstance(parsed, dict) or set(parsed) != _TYPE_TOP_KEYS:
+        return False
+    if type(parsed.get("schema")) is not int or parsed["schema"] != 1:
+        return False
+    if parsed.get("status") not in ("complete", "gaps"):
+        return False
+    if not all(isinstance(parsed.get(key), str) and bool(parsed.get(key)) for key in ("use", "profile")):
+        return False
+    context = parsed.get("context")
+    if not isinstance(context, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in context.items()):
+        return False
+    roles, symbols = parsed.get("roles"), parsed.get("symbols")
+    obligations, excluded, gaps = parsed.get("obligations"), parsed.get("excluded"), parsed.get("gaps")
+    provenance = parsed.get("provenance")
+    if not (isinstance(roles, list) and isinstance(symbols, dict) and isinstance(obligations, list)
+            and isinstance(excluded, list) and isinstance(gaps, list)):
+        return False
+    if not isinstance(provenance, dict) or set(provenance) != _TYPE_PROVENANCE_KEYS:
+        return False
+    revisions = provenance.get("revisions")
+    if not isinstance(revisions, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in revisions.items()):
+        return False
+    if not isinstance(provenance.get("catalog"), str) or not provenance["catalog"]:
+        return False
+    if not isinstance(parsed.get("candidate_set_digest"), str) or not parsed["candidate_set_digest"]:
+        return False
+    if not all(_type_witness_valid(item, require_role=True) for item in excluded):
+        return False
+    if excluded != sorted(excluded, key=_canonical):
+        return False
+    if parsed["status"] == "complete":
+        if gaps or not roles:
+            return False
+        role_names: list[str] = []
+        residuals: set[str] = set()
+        reverse: dict[str, str] = {}
+        for role in roles:
+            if not isinstance(role, dict) or set(role) != _TYPE_ROLE_KEYS:
+                return False
+            if not all(isinstance(role.get(key), str) and bool(role.get(key)) for key in (
+                "role", "binding", "source", "symbol", "origin", "binding_basis", "source_basis",
+            )):
+                return False
+            if not _type_shape_valid(role.get("shape")) or not _type_relation_valid(role.get("relation")):
+                return False
+            if not isinstance(role.get("preserves"), list) or role["preserves"] != sorted(set(role["preserves"])):
+                return False
+            if not isinstance(role.get("residuals"), list) or role["residuals"] != sorted(set(role["residuals"])):
+                return False
+            role_names.append(role["role"])
+            residuals.update(role["residuals"])
+            if role["symbol"] in reverse:
+                return False
+            reverse[role["symbol"]] = role["role"]
+        return role_names == sorted(role_names) and symbols == reverse and obligations == sorted(residuals)
+    if roles or symbols or obligations or not gaps:
+        return False
+    for gap in gaps:
+        if not isinstance(gap, dict) or set(gap) != _TYPE_GAP_KEYS:
+            return False
+        if not isinstance(gap.get("code"), str) or not gap["code"]:
+            return False
+        if not isinstance(gap.get("use"), str) or not gap["use"]:
+            return False
+        if gap.get("role") is not None and not isinstance(gap["role"], str):
+            return False
+        if gap.get("source") is not None and not isinstance(gap["source"], str):
+            return False
+        candidates, premises = gap.get("candidates"), gap.get("premises")
+        if not isinstance(candidates, list) or not all(
+            _type_witness_valid(candidate, require_role=False) for candidate in candidates
+        ):
+            return False
+        if candidates != sorted(candidates, key=_canonical):
+            return False
+        if not isinstance(premises, list) or not all(isinstance(item, str) and bool(item) for item in premises):
+            return False
+        if premises != sorted(set(premises)):
+            return False
+    return True
+
+
+def _type_tree_digest(path: Path) -> str:
+    entries = [
+        [item.relative_to(path).as_posix(), _sha(item.read_bytes())]
+        for item in sorted(path.rglob("*")) if item.is_file()
+    ]
+    return _sha(_canonical(entries).encode("utf-8"))
+
+
+def _type_facts(parsed: object, rc: int, modules: dict, catalog: dict) -> dict:
+    valid = _type_interface_valid(parsed)
+    if not valid or not isinstance(parsed, dict):
+        return {"exit_code": rc, "interface_valid": False}
+    concepts = _type_concepts(modules)
+    provenance = parsed["provenance"]
+    result = {
+        "exit_code": rc,
+        "status": parsed["status"],
+        "use": parsed["use"],
+        "profile": parsed["profile"],
+        "context": parsed["context"],
+        "provenance_match": (
+            provenance.get("revisions") == _type_revisions(modules)
+            and provenance.get("catalog") == _type_checksum("type-catalog@1", _canonical(catalog))
+        ),
+        "candidate_set_digest_match": (
+            parsed["candidate_set_digest"]
+            == _type_candidates_digest(parsed["use"], catalog["uses"][parsed["use"]], catalog["bindings"])
+        ),
+        "interface_valid": valid,
+    }
+    if parsed["status"] == "complete":
+        bases_ok = True
+        for role in parsed["roles"]:
+            row = catalog["bindings"].get(role["binding"])
+            if not isinstance(row, dict):
+                bases_ok = False
+                continue
+            if role["binding_basis"] != _type_binding_basis(concepts, modules, role["binding"], row):
+                bases_ok = False
+            if role["source_basis"] != _type_source_basis(concepts, modules, row["source"]):
+                bases_ok = False
+        result.update({
+            "roles": [
+                {key: role[key] for key in (
+                    "role", "binding", "source", "symbol", "shape", "relation",
+                    "preserves", "residuals", "origin",
+                )}
+                for role in parsed["roles"]
+            ],
+            "symbols": parsed["symbols"],
+            "obligations": parsed["obligations"],
+            "excluded": parsed["excluded"],
+            "gaps_empty": parsed["gaps"] == [],
+            "bases_match": bases_ok,
+        })
+    else:
+        result.update({
+            "codes": sorted({gap["code"] for gap in parsed["gaps"]}),
+            "roles_empty": parsed["roles"] == [],
+            "symbols_empty": parsed["symbols"] == {},
+            "obligations_empty": parsed["obligations"] == [],
+            "gaps_nonempty": bool(parsed["gaps"]),
+        })
+    return result
+
+
+def _type_ambiguity_candidates(parsed: object) -> list:
+    if not isinstance(parsed, dict):
+        return []
+    found = {}
+    for gap in parsed.get("gaps", []):
+        if isinstance(gap, dict) and gap.get("code") == "ambiguous_mapping":
+            for candidate in gap.get("candidates", []):
+                if isinstance(candidate, dict):
+                    found[_canonical(candidate)] = candidate
+    return [found[key] for key in sorted(found)]
+
+
+def _type_expected_role(name: str, binding: str, source: str, symbol: str, shape: dict,
+                        relation: dict, preserves: list[str], residuals: list[str], origin: str) -> dict:
+    return {
+        "role": name, "binding": binding, "source": source, "symbol": symbol,
+        "shape": shape, "relation": relation, "preserves": preserves,
+        "residuals": residuals, "origin": origin,
+    }
+
+
+def _type_mapping_expected_result() -> dict:
+    exact = {"kind": "exact"}
+    currency = _type_expected_role(
+        "currency", "currency@1", "ledger@1/Currency", "Currency",
+        {"kind": "finite", "members": ["EUR", "USD"]}, exact, ["member-identity"], [], "policy-2026",
+    )
+    total = _type_expected_role(
+        "total", "money@1", "ledger@1/Amount", "Amount",
+        {"kind": "indexed", "unit": "ledger@1/Currency", "scale": 2}, exact,
+        ["minor-units", "unit"], ["balance"], "policy-2026",
+    )
+    total_v2 = _type_expected_role(
+        "total", "money@2", "ledger@1/Amount", "Amount",
+        {"kind": "indexed", "unit": "ledger@1/Currency", "scale": 3}, exact,
+        ["minor-units", "unit"], ["balance"], "policy-2027",
+    )
+    partial_total = _type_expected_role(
+        "total", "money@1", "ledger@1/Amount", "Amount",
+        {"kind": "indexed", "unit": "ledger@1/Currency", "scale": 2},
+        {"kind": "partial", "predicate": "unitEquals", "member": "EUR", "failure": "WrongCurrency"},
+        ["minor-units", "unit"], ["partial-domain"], "policy-2026",
+    )
+    billing_currency = _type_expected_role(
+        "currency", "currency_b@1", "billing@1/Currency", "Currency",
+        {"kind": "finite", "members": ["EUR", "USD"]}, exact, ["member-identity"], [], "billing-2026",
+    )
+    billing_total = _type_expected_role(
+        "total", "charge@1", "billing@1/Amount", "Amount",
+        {"kind": "indexed", "unit": "billing@1/Currency", "scale": 2}, exact,
+        ["minor-units", "unit"], ["balance"], "billing-2026",
+    )
+    witness_draft = {
+        "role": "total", "binding": "money@0", "source": "ledger@1/Amount",
+        "origin": "draft-2025", "version": "0", "scale": 2,
+        "standing": "proposed", "reason": "unaccepted_standing",
+    }
+    witness_money2 = {
+        "role": "total", "binding": "money@2", "source": "ledger@1/Amount",
+        "origin": "policy-2027", "version": "2", "scale": 3,
+        "standing": "accepted", "reason": "not_pinned",
+    }
+    witness_money1 = {
+        "role": "total", "binding": "money@1", "source": "ledger@1/Amount",
+        "origin": "policy-2026", "version": "1", "scale": 2,
+        "standing": "accepted", "reason": "not_pinned",
+    }
+    symbols = {"Amount": "total", "Currency": "currency"}
+
+    def complete(roles: list, obligations: list, excluded: list, context: dict) -> dict:
+        return {
+            "exit_code": 0, "status": "complete", "use": "invoice",
+            "profile": "python-mypy@1", "context": context, "roles": roles,
+            "symbols": symbols, "obligations": obligations, "excluded": excluded,
+            "gaps_empty": True, "bases_match": True, "provenance_match": True,
+            "candidate_set_digest_match": True, "interface_valid": True,
+        }
+
+    def gap(codes: list, context: dict) -> dict:
+        return {
+            "exit_code": 1, "status": "gaps", "use": "invoice",
+            "profile": "python-mypy@1", "context": context, "codes": codes,
+            "roles_empty": True, "symbols_empty": True, "obligations_empty": True,
+            "gaps_nonempty": True, "provenance_match": True,
+            "candidate_set_digest_match": True, "interface_valid": True,
+        }
+
+    result = {
+        "current": complete([currency, total], ["balance"], [witness_draft], {"mode": "post"}),
+        "pinned_first": complete([currency, total], ["balance"], [witness_draft, witness_money2], {"mode": "post"}),
+        "pinned_second": complete([currency, total_v2], ["balance"], [witness_draft, witness_money1], {"mode": "post"}),
+        "partial_supported": complete([currency, partial_total], ["partial-domain"], [], {"mode": "post"}),
+        "renamed_domain": complete([billing_currency, billing_total], ["balance"], [], {"mode": "post"}),
+    }
+    gap_cases = {
+        "ambiguity": (["ambiguous_mapping"], {"mode": "post"}),
+        "unknown_context": (["unknown_context"], {}),
+        "mismatched_context": (["context_mismatch"], {"mode": "draft"}),
+        "stale_basis": (["stale_basis"], {"mode": "post"}),
+        "altered_meaning": (["stale_basis"], {"mode": "post"}),
+        "unaccepted_standing": (["unaccepted_mapping"], {"mode": "post"}),
+        "version_mismatch": (["version_mismatch"], {"mode": "post"}),
+        "absent_pin": (["unmet_pin"], {"mode": "post"}),
+        "missing_unit": (["unresolved_reference"], {"mode": "post"}),
+        "missing_mapping": (["missing_mapping"], {"mode": "post"}),
+        "cyclic_shape": (["cyclic_shape"], {"mode": "post"}),
+        "symbol_collision": (["symbol_collision"], {"mode": "post"}),
+        "lossy_conversion": (["lossy_conversion"], {"mode": "post"}),
+        "unsupported_conversion": (["unsupported_conversion"], {"mode": "post"}),
+        "cross_namespace": (["cross_namespace_conversion"], {"mode": "post"}),
+    }
+    for name, (codes, context) in gap_cases.items():
+        result[name] = gap(codes, context)
+    result.update({
+        "ambiguity_candidates": [
+            {"binding": "money@1", "source": "ledger@1/Amount", "origin": "policy-2026",
+             "version": "1", "scale": 2, "standing": "accepted"},
+            {"binding": "money@2", "source": "ledger@1/Amount", "origin": "policy-2027",
+             "version": "2", "scale": 3, "standing": "accepted"},
+        ],
+        "reversed": {"current_equal": True, "ambiguity_equal": True},
+        "unrelated_label_removal": {
+            "selected_equal": True, "provenance_catalog_changed": True, "ambiguity_equal": True,
+        },
+        "malformed": {
+            name: {"exit_code": 2, "json_absent": True, "stderr_nonempty": True}
+            for name in ("scale", "bool_scale", "field", "duplicate")
+        },
+        "candidate_set_digest": {"present": True, "success_vs_absence_differ": True},
+        "no_writes": True,
+    })
+    return result
+
+
+_TYPE_MAPPING_EXPECTED_RESULT = _type_mapping_expected_result()
+_TYPE_MAPPING_EXPECTED_FAULTY = {
+    "exit_code": 1,
+    "json_valid": True,
+    "result": {"status": "gaps", "no_selection": True, "candidate_count": 2, "ambiguous_rejected": True},
+    "reason": _TYPE_MAPPING_FAULTY_REASON,
+}
+
+
+def _scenario_type_mapping(root: Path) -> dict:
+    """Read-only target-neutral mapping selector controls over disposable fixtures."""
+    with tempfile.TemporaryDirectory(prefix="type-mapping-readiness-") as tmp:
+        project = Path(tmp) / "fixture"
+        project.mkdir()
+        base_modules = _type_base_modules()
+        billing_modules = _type_billing_modules()
+        both_modules = _type_both_modules()
+        altered_modules = _type_base_modules()
+        altered_modules["ledger"]["concepts"]["Amount"]["meaning"] = "tax amount"
+        for name, modules in (
+            ("ontology.json", base_modules), ("ontology_billing.json", billing_modules),
+            ("ontology_both.json", both_modules), ("ontology_altered.json", altered_modules),
+        ):
+            _write_json(project / name, {"ontologies": modules, "mappings": {}})
+
+        def amount_row(
+            source="ledger@1/Amount", unit="ledger@1/Currency", scale=2,
+            origin="policy-2026", symbol="Amount", relation=None,
+            preserves=None, residual=None, standing="accepted", when=None,
+        ):
+            return {
+                "source": source, "profile": "python-mypy@1", "origin": origin,
+                "when": {"mode": "post"} if when is None else when, "standing": standing,
+                "symbol": symbol,
+                "shape": {"kind": "indexed", "unit": unit, "scale": scale},
+                "relation": {"kind": "exact"} if relation is None else relation,
+                "preserves": ["unit", "minor-units"] if preserves is None else preserves,
+                "residual": ["balance"] if residual is None else residual,
+            }
+
+        def currency_row(source="ledger@1/Currency", origin="policy-2026", when=None, standing="accepted"):
+            return {
+                "source": source, "profile": "python-mypy@1", "origin": origin,
+                "when": {"mode": "post"} if when is None else when, "standing": standing,
+                "symbol": "Currency", "shape": {"kind": "finite", "members": ["EUR", "USD"]},
+                "relation": {"kind": "exact"}, "preserves": ["member-identity"], "residual": [],
+            }
+
+        def label_row(source="ledger@1/Label", origin="policy-2026"):
+            return {
+                "source": source, "profile": "python-mypy@1", "origin": origin,
+                "when": {"mode": "post"}, "standing": "accepted", "symbol": "Label",
+                "shape": {"kind": "nominal", "carrier": "int"}, "relation": {"kind": "exact"},
+                "preserves": ["identity"], "residual": [],
+            }
+
+        def fee_row(source="ledger@1/Fee", symbol="Amount"):
+            return {
+                "source": source, "profile": "python-mypy@1", "origin": "policy-2026",
+                "when": {"mode": "post"}, "standing": "accepted", "symbol": symbol,
+                "shape": {"kind": "nominal", "carrier": "int"}, "relation": {"kind": "exact"},
+                "preserves": ["identity"], "residual": [],
+            }
+
+        def base_bindings():
+            return {
+                "money@1": amount_row(),
+                "money@0": amount_row(origin="draft-2025", symbol="AmountDraft", standing="proposed", residual=[]),
+                "currency@1": currency_row(),
+                "label@1": label_row(),
+            }
+
+        def roles(total_pin="money@1", total_source="ledger@1/Amount",
+                  currency_source="ledger@1/Currency", include_currency=True, extra=None):
+            result = {"total": {"source": total_source}}
+            if total_pin is not None:
+                result["total"]["pin"] = total_pin
+            if include_currency:
+                result["currency"] = {"source": currency_source}
+            if extra:
+                result.update(extra)
+            return result
+
+        def make_catalog(ontology_name, modules, bindings, use_roles, context=None,
+                         use="invoice", fill_bases=True):
+            catalog = {
+                "schema": 1, "ontology": ontology_name,
+                "uses": {use: {
+                    "profile": "python-mypy@1",
+                    "context": {"mode": "post"} if context is None else context,
+                    "roles": use_roles,
+                }},
+                "bindings": bindings,
+            }
+            if fill_bases:
+                concepts = _type_concepts(modules)
+                for key, row in bindings.items():
+                    if row.get("standing") == "accepted" and "basis" not in row:
+                        row["basis"] = _type_binding_basis(concepts, modules, key, row)
+            return catalog
+
+        base = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"))
+        ambiguous_bindings = base_bindings()
+        ambiguous_bindings["money@2"] = amount_row(scale=3, origin="policy-2027")
+        ambiguous = make_catalog("ontology.json", base_modules, copy.deepcopy(ambiguous_bindings), roles(None))
+        pin1 = make_catalog("ontology.json", base_modules, copy.deepcopy(ambiguous_bindings), roles("money@1"))
+        pin2 = make_catalog("ontology.json", base_modules, copy.deepcopy(ambiguous_bindings), roles("money@2"))
+        unknown_context = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"), context={})
+        mismatch_context = make_catalog(
+            "ontology.json", base_modules, base_bindings(), roles("money@1"), context={"mode": "draft"},
+        )
+        stale_bindings = base_bindings()
+        stale_bindings["money@1"]["basis"] = "0" * 64
+        stale_basis = make_catalog("ontology.json", base_modules, stale_bindings, roles("money@1"))
+        unaccepted = make_catalog(
+            "ontology.json", base_modules,
+            {"money@1": amount_row(standing="proposed"), "currency@1": currency_row()}, roles("money@1"),
+        )
+        unaccepted["bindings"]["money@1"]["basis"] = _type_binding_basis(
+            _type_concepts(base_modules), base_modules, "money@1", unaccepted["bindings"]["money@1"],
+        )
+        version_mismatch = make_catalog(
+            "ontology.json", base_modules, base_bindings(),
+            roles("money@1", total_source="ledger@2/Amount"),
+        )
+        absent_pin = make_catalog(
+            "ontology.json", base_modules, copy.deepcopy(ambiguous_bindings), roles("money@9"),
+        )
+        missing_unit = make_catalog(
+            "ontology.json", base_modules, base_bindings(),
+            roles("money@1", include_currency=False),
+        )
+        missing_mapping = make_catalog(
+            "ontology.json", base_modules, base_bindings(),
+            roles(None, total_source="ledger@1/Fee"),
+        )
+        cycle_bindings = {
+            "money@1": amount_row(),
+            "currency@1": {
+                "source": "ledger@1/Currency", "profile": "python-mypy@1",
+                "origin": "policy-2026", "when": {"mode": "post"}, "standing": "accepted",
+                "symbol": "Currency",
+                "shape": {"kind": "presence", "item": "ledger@1/Amount", "supports_unknown": True},
+                "relation": {"kind": "exact"},
+                "preserves": ["payload", "presence-tag", "unknown"], "residual": [],
+            },
+        }
+        cyclic_shape = make_catalog("ontology.json", base_modules, cycle_bindings, roles("money@1"))
+        symbol_collision = make_catalog(
+            "ontology.json", base_modules,
+            {"money@1": amount_row(), "fee@1": fee_row(), "currency@1": currency_row()},
+            roles("money@1", extra={"fee": {"source": "ledger@1/Fee", "pin": "fee@1"}}),
+        )
+        lossy = make_catalog(
+            "ontology.json", base_modules,
+            {"money@1": amount_row(
+                relation={"kind": "lossy", "policy": "rounding-policy", "lost": ["balance"]},
+                residual=["balance"],
+             ), "currency@1": currency_row()},
+            roles("money@1"),
+        )
+        unsupported_partial = make_catalog(
+            "ontology.json", base_modules,
+            {"money@1": amount_row(
+                relation={"kind": "partial", "predicate": "scaleEquals", "member": "2", "failure": "WrongCurrency"},
+                residual=[],
+             ), "currency@1": currency_row()},
+            roles("money@1"),
+        )
+        partial_supported = make_catalog(
+            "ontology.json", base_modules,
+            {"money@1": amount_row(
+                relation={"kind": "partial", "predicate": "unitEquals", "member": "EUR", "failure": "WrongCurrency"},
+                residual=["partial-domain"],
+             ), "currency@1": currency_row()},
+            roles("money@1"),
+        )
+        renamed = make_catalog(
+            "ontology_billing.json", billing_modules,
+            {
+                "charge@1": amount_row(
+                    source="billing@1/Amount", unit="billing@1/Currency", origin="billing-2026",
+                ),
+                "currency_b@1": currency_row(source="billing@1/Currency", origin="billing-2026"),
+            },
+            roles("charge@1", total_source="billing@1/Amount", currency_source="billing@1/Currency"),
+        )
+        cross_namespace = make_catalog(
+            "ontology_both.json", both_modules,
+            {
+                "charge@1": amount_row(
+                    source="billing@1/Amount", unit="ledger@1/Currency", origin="billing-2026",
+                ),
+                "currency@1": currency_row(),
+            },
+            roles("charge@1", total_source="billing@1/Amount", currency_source="ledger@1/Currency"),
+        )
+        altered = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"))
+        altered["ontology"] = "ontology_altered.json"
+        reversed_current = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"), fill_bases=False)
+        reversed_current["bindings"] = dict(reversed(list(base["bindings"].items())))
+        reversed_current["uses"]["invoice"]["roles"] = dict(reversed(list(base["uses"]["invoice"]["roles"].items())))
+        reversed_current["uses"]["invoice"]["context"] = {"mode": "post"}
+        reversed_ambiguous = make_catalog(
+            "ontology.json", base_modules, copy.deepcopy(ambiguous_bindings), roles(None), fill_bases=False,
+        )
+        reversed_ambiguous["bindings"] = dict(reversed(list(ambiguous["bindings"].items())))
+        reversed_ambiguous["uses"]["invoice"]["roles"] = dict(reversed(list(ambiguous["uses"]["invoice"]["roles"].items())))
+        unrelated_removed = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"))
+        del unrelated_removed["bindings"]["label@1"]
+        unrelated_removed_ambiguous = make_catalog(
+            "ontology.json", base_modules, copy.deepcopy(ambiguous_bindings), roles(None),
+        )
+        del unrelated_removed_ambiguous["bindings"]["label@1"]
+        malformed_scale = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"))
+        malformed_scale["bindings"]["money@1"]["shape"]["scale"] = 10
+        malformed_bool_scale = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"))
+        malformed_bool_scale["bindings"]["money@1"]["shape"]["scale"] = True
+        malformed_field = make_catalog("ontology.json", base_modules, base_bindings(), roles("money@1"))
+        malformed_field["unexpected"] = 1
+
+        catalogs = {
+            "base.json": (base, base_modules),
+            "ambiguous.json": (ambiguous, base_modules),
+            "pin1.json": (pin1, base_modules),
+            "pin2.json": (pin2, base_modules),
+            "unknown_context.json": (unknown_context, base_modules),
+            "mismatch_context.json": (mismatch_context, base_modules),
+            "stale_basis.json": (stale_basis, base_modules),
+            "unaccepted.json": (unaccepted, base_modules),
+            "version_mismatch.json": (version_mismatch, base_modules),
+            "absent_pin.json": (absent_pin, base_modules),
+            "missing_unit.json": (missing_unit, base_modules),
+            "missing_mapping.json": (missing_mapping, base_modules),
+            "cycle.json": (cyclic_shape, base_modules),
+            "collision.json": (symbol_collision, base_modules),
+            "lossy.json": (lossy, base_modules),
+            "unsupported_partial.json": (unsupported_partial, base_modules),
+            "partial_supported.json": (partial_supported, base_modules),
+            "renamed.json": (renamed, billing_modules),
+            "cross_namespace.json": (cross_namespace, both_modules),
+            "altered.json": (altered, altered_modules),
+            "reversed_current.json": (reversed_current, base_modules),
+            "reversed_ambiguous.json": (reversed_ambiguous, base_modules),
+            "unrelated_removed.json": (unrelated_removed, base_modules),
+            "unrelated_removed_ambiguous.json": (unrelated_removed_ambiguous, base_modules),
+        }
+        for name, (catalog, _modules) in catalogs.items():
+            _write_json(project / name, catalog)
+        malformed = {
+            "malformed_scale.json": malformed_scale,
+            "malformed_bool_scale.json": malformed_bool_scale,
+            "malformed_field.json": malformed_field,
+        }
+        for name, catalog in malformed.items():
+            _write_json(project / name, catalog)
+        raw_base = json.dumps(base)
+        (project / "malformed_duplicate.json").write_text(
+            '{"schema": 1, "schema": 1, ' + raw_base[1:], encoding="utf-8",
+        )
+        malformed_catalogs = (*malformed, "malformed_duplicate.json")
+
+        before = _type_tree_digest(project)
+        outputs: dict[str, tuple[int, dict | None, str]] = {}
+        for name in (*catalogs, *malformed_catalogs):
+            outputs[name] = _run_cli(root, project, ["types", name, "--use", "invoice"])
+        after = _type_tree_digest(project)
+
+        def facts(name: str) -> dict:
+            catalog, modules = catalogs[name]
+            rc, parsed, _stderr = outputs[name]
+            return _type_facts(parsed, rc, modules, catalog)
+
+        current = facts("base.json")
+        ambiguity = facts("ambiguous.json")
+        ambiguity_candidates = _type_ambiguity_candidates(outputs["ambiguous.json"][1])
+        reversed_current_facts = facts("reversed_current.json")
+        reversed_ambiguous_facts = facts("reversed_ambiguous.json")
+        reversed_ambiguity_candidates = _type_ambiguity_candidates(outputs["reversed_ambiguous.json"][1])
+        unrelated_facts = facts("unrelated_removed.json")
+        unrelated_ambiguous_facts = facts("unrelated_removed_ambiguous.json")
+        unrelated_ambiguity_candidates = _type_ambiguity_candidates(
+            outputs["unrelated_removed_ambiguous.json"][1]
+        )
+        selected_keys = ("use", "profile", "context", "roles", "symbols", "obligations", "excluded")
+        current_parsed = outputs["base.json"][1]
+        removed_parsed = outputs["unrelated_removed.json"][1]
+        provenance_changed = (
+            isinstance(current_parsed, dict) and isinstance(removed_parsed, dict)
+            and current_parsed.get("provenance", {}).get("catalog")
+            != removed_parsed.get("provenance", {}).get("catalog")
+        )
+        current_digest = current_parsed.get("candidate_set_digest") if isinstance(current_parsed, dict) else None
+        absence_parsed = outputs["missing_mapping.json"][1]
+        absence_digest = absence_parsed.get("candidate_set_digest") if isinstance(absence_parsed, dict) else None
+        result = {
+            "current": current,
+            "ambiguity": ambiguity,
+            "ambiguity_candidates": ambiguity_candidates,
+            "pinned_first": facts("pin1.json"),
+            "pinned_second": facts("pin2.json"),
+            "unknown_context": facts("unknown_context.json"),
+            "mismatched_context": facts("mismatch_context.json"),
+            "stale_basis": facts("stale_basis.json"),
+            "altered_meaning": facts("altered.json"),
+            "unaccepted_standing": facts("unaccepted.json"),
+            "version_mismatch": facts("version_mismatch.json"),
+            "absent_pin": facts("absent_pin.json"),
+            "missing_unit": facts("missing_unit.json"),
+            "missing_mapping": facts("missing_mapping.json"),
+            "cyclic_shape": facts("cycle.json"),
+            "symbol_collision": facts("collision.json"),
+            "lossy_conversion": facts("lossy.json"),
+            "unsupported_conversion": facts("unsupported_partial.json"),
+            "partial_supported": facts("partial_supported.json"),
+            "renamed_domain": facts("renamed.json"),
+            "cross_namespace": facts("cross_namespace.json"),
+            "reversed": {
+                "current_equal": current == reversed_current_facts,
+                "ambiguity_equal": (
+                    ambiguity == reversed_ambiguous_facts
+                    and ambiguity_candidates == reversed_ambiguity_candidates
+                ),
+            },
+            "unrelated_label_removal": {
+                "selected_equal": all(current.get(key) == unrelated_facts.get(key) for key in selected_keys),
+                "provenance_catalog_changed": provenance_changed,
+                "ambiguity_equal": (
+                    ambiguity == unrelated_ambiguous_facts
+                    and ambiguity_candidates == unrelated_ambiguity_candidates
+                ),
+            },
+            "malformed": {
+                name.replace("malformed_", "").replace(".json", ""): {
+                    "exit_code": outputs[name][0],
+                    "json_absent": outputs[name][1] is None,
+                    "stderr_nonempty": bool(outputs[name][2]),
+                }
+                for name in malformed_catalogs
+            },
+            "candidate_set_digest": {
+                "present": (
+                    isinstance(current_digest, str) and bool(current_digest)
+                    and isinstance(absence_digest, str) and bool(absence_digest)
+                ),
+                "success_vs_absence_differ": (
+                    isinstance(current_digest, str) and isinstance(absence_digest, str)
+                    and current_digest != absence_digest
+                ),
+            },
+            "no_writes": before == after,
+        }
+        good_ok = result == _TYPE_MAPPING_EXPECTED_RESULT
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": (
+                all(outputs[name][1] is not None for name in catalogs)
+                and all(outputs[name][1] is None for name in malformed_catalogs)
+            ),
+            "result": result,
+            "reason": "" if good_ok else _TYPE_MAPPING_REASON,
+        }
+        ambiguity_rc, ambiguity_parsed, _stderr = outputs["ambiguous.json"]
+        ambiguity_rejected = (
+            ambiguity_rc == 1 and isinstance(ambiguity_parsed, dict)
+            and ambiguity_parsed.get("status") == "gaps"
+            and ambiguity_parsed.get("roles") == []
+            and any(gap.get("code") == "ambiguous_mapping" for gap in ambiguity_parsed.get("gaps", []))
+            and len(_type_ambiguity_candidates(ambiguity_parsed)) == 2
+        )
+        faulty = {
+            "exit_code": ambiguity_rc,
+            "json_valid": isinstance(ambiguity_parsed, dict),
+            "result": {
+                "status": ambiguity_parsed.get("status") if isinstance(ambiguity_parsed, dict) else None,
+                "no_selection": isinstance(ambiguity_parsed, dict) and ambiguity_parsed.get("roles") == [],
+                "candidate_count": len(_type_ambiguity_candidates(ambiguity_parsed)),
+                "ambiguous_rejected": ambiguity_rejected,
+            },
+            "reason": (
+                _TYPE_MAPPING_FAULTY_REASON if ambiguity_rejected
+                else _TYPE_MAPPING_FAULTY_FALLBACK
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
 SCENARIOS = {
     "CLM-58-BOUNDARY": _scenario_mutation_boundary,
     "CLM-73-COVERAGE": _scenario_coverage,
@@ -1833,6 +6141,12 @@ SCENARIOS = {
     "CLM-77-IDENTITY": _scenario_identity,
     "CLM-78-MEASUREMENT": _scenario_measurements,
     "CLM-79-TYPING": _scenario_typing_launcher,
+    "CLM-80-FEEDBACK": _scenario_feedback,
+    "CLM-81-EXEC": _scenario_remote_execution,
+    "CLM-82-SYNC": _scenario_remote_sync,
+    "CLM-83-BENCHMARK": _scenario_benchmark,
+    "CLM-84-FINGERPRINT": _scenario_fingerprint,
+    "CLM-85-MAPPING": _scenario_type_mapping,
 }
 
 EXPECTED_CASE_DIGESTS = {
@@ -1844,6 +6158,12 @@ EXPECTED_CASE_DIGESTS = {
     "AC-77": "700819db8fa2e5c564726b48755c9eab58c41f35fb4ae808077950db81aba80e",
     "AC-78": "5d224b72d9211513b0b363546dced59b36f6ac71371698c1bdeec21435251377",
     "AC-79": "bf737da242a9112c24da44225908ffa9e98a41ca87a7c14aa92c2d680a95cb56",
+    "AC-80": "33f153e12973099efb4a7e3b7073b16316e9eb0247499bc60ee2a5138ddd6e8a",
+    "AC-81": "8db25815be8cb7f6262393824c1aed6224cf8bf017cbaae6f79dcbacfbec871e",
+    "AC-82": "c1e7984a853252d86673cb434e2f454b15a7c0a9d9ffd19addd43255ad4831c1",
+    "AC-83": "215cbf692989e8b493afbb0f68e06092a75b70989f17184131c1c17d4652e75b",
+    "AC-84": "ecc541aebe6d31423be2c9e8af542aaf3b3f6b2fa589962f7f070caeb960f81a",
+    "AC-85": "056caaccec13c1b1fe193970ddc034480b005225a8ebba26204108322b7648a7",
 }
 
 # Independently frozen from evaluator-owned fixtures and reviewed acceptance revisions.
@@ -2132,6 +6452,368 @@ EXPECTED_OBSERVATIONS['CLM-79-TYPING'] = {
 }
 EXPECTED_CLAIM_RESULTS['CLM-79-TYPING'] = EXPECTED_OBSERVATIONS['CLM-79-TYPING']['good']['result']
 EXPECTED_FAULTY_REASONS['CLM-79-TYPING'] = 'invalid explicit Python 3.12 path was rejected as setup blocked without fallback'
+
+
+EXPECTED_OBSERVATIONS['CLM-80-FEEDBACK'] = {'faulty': {'exit_code': 1,
+            'json_valid': True,
+            'reason': 'input mutation during prioritized run discarded receipt',
+            'result': {'discarded': True, 'receipt_unchanged': True}},
+ 'good': {'exit_code': 0,
+          'json_valid': True,
+          'reason': '',
+          'result': {'failfast': {'diagnostic_fields': True,
+                                  'executed_exact': True,
+                                  'executed_subset': True,
+                                  'exit_code': 1,
+                                  'feedback_history_unchanged': True,
+                                  'first_failure_recorded': True,
+                                  'no_later_test_events': True,
+                                  'planned_order_exact': True,
+                                  'receipt_unchanged': True,
+                                  'unstarted_exact': True,
+                                  'unstarted_nonempty': True},
+                     'failure': {'affected_before_remaining': True,
+                                 'diagnostic_fields': True,
+                                 'duration_tiebreak': True,
+                                 'failing_group_earlier': True,
+                                 'fixture_counts_equal': True,
+                                 'hints_used': True,
+                                 'inventory_equal': True,
+                                 'native_order_preserved': True,
+                                 'ordered_exit_code': 1,
+                                 'outcomes_equal': True,
+                                 'passed_equal': True,
+                                 'plan': {'executed_empty': True,
+                                          'exit_code': 0,
+                                          'fields': True,
+                                          'history_unchanged': True,
+                                          'no_events': True,
+                                          'planned_order_exact': True,
+                                          'receipt_unchanged': True,
+                                          'unstarted_inventory': True},
+                                 'prior_failure_first': True,
+                                 'prior_failure_recorded': True,
+                                 'prior_failure_reused': True,
+                                 'receipt_equal': True,
+                                 'reference_exit_code': 1,
+                                 'sorted_passing': True},
+                     'fallback': {'custom_suite': {'events_equal': True,
+                                                   'fallback_reported': True,
+                                                   'inventory_equal': True,
+                                                   'receipt_equal': True,
+                                                   'summary_equal': True},
+                                  'duplicate_ids': {'events_equal': True,
+                                                    'fallback_reported': True,
+                                                    'inventory_equal': True,
+                                                    'receipt_equal': True,
+                                                    'summary_equal': True},
+                                  'fixture_error': {'events_equal': True,
+                                                    'fallback_reported': False,
+                                                    'inventory_equal': True,
+                                                    'receipt_equal': True,
+                                                    'summary_equal': True},
+                                  'load_tests': {'events_equal': True,
+                                                 'fallback_reported': True,
+                                                 'inventory_equal': True,
+                                                 'receipt_equal': True,
+                                                 'summary_equal': True},
+                                  'zero_tests': {'events_equal': True,
+                                                 'fallback_reported': True,
+                                                 'inventory_equal': True,
+                                                 'receipt_equal': True,
+                                                 'summary_equal': True}},
+                     'hints': {'malformed_timing': {'durations_ignored': True,
+                                                    'exit_code': 1,
+                                                    'inventory_equal': True,
+                                                    'receipt_equal': True},
+                               'unlinked_selection': {'exit_code': 1,
+                                                      'inventory_equal': True,
+                                                      'module_order_exact': True,
+                                                      'native_order_preserved': True,
+                                                      'passed_equal': True,
+                                                      'prior_and_duration_used': True,
+                                                      'receipt_equal': True,
+                                                      'selection_ignored': True}},
+                     'history': {'feedback_survives_focused': True},
+                     'passing': {'diagnostic_fields': True,
+                                 'fixture_counts_equal': True,
+                                 'inventory_equal': True,
+                                 'native_order_preserved': True,
+                                 'ordered_exit_code': 0,
+                                 'plan': {'executed_empty': True,
+                                          'exit_code': 0,
+                                          'fields': True,
+                                          'history_unchanged': True,
+                                          'no_events': True,
+                                          'planned_order_exact': True,
+                                          'receipt_unchanged': True,
+                                          'unstarted_inventory': True},
+                                 'receipt_equal': True,
+                                 'receipt_result': 'passed',
+                                 'reference_exit_code': 0,
+                                 'sorted_passing': True},
+                     'plan_fallback': {'executed_empty': True,
+                                       'exit_code': 0,
+                                       'fallback_reported': True,
+                                       'fields': True,
+                                       'history_unchanged': True,
+                                       'no_events': True,
+                                       'planned_order_exact': True,
+                                       'receipt_unchanged': True}}}}
+EXPECTED_CLAIM_RESULTS['CLM-80-FEEDBACK'] = EXPECTED_OBSERVATIONS['CLM-80-FEEDBACK']['good']['result']
+EXPECTED_FAULTY_REASONS['CLM-80-FEEDBACK'] = 'input mutation during prioritized run discarded receipt'
+
+EXPECTED_OBSERVATIONS['CLM-81-EXEC'] = {'faulty': {'exit_code': 1,
+            'json_valid': True,
+            'reason': 'failing test cannot certify success',
+            'result': {'certified': False, 'outcome': 'failed'}},
+ 'good': {'exit_code': 0,
+          'json_valid': True,
+          'reason': '',
+          'result': {'conflict': {'exit_code': 1, 'rejected': True},
+                     'drift': {'certified': False,
+                               'exit_code': 1,
+                               'json_valid': True,
+                               'outcome': 'incomplete'},
+                     'failing': {'certified': False,
+                                 'exit_code': 1,
+                                 'json_valid': True,
+                                 'latest_certified': False,
+                                 'latest_outcome': 'failed',
+                                 'note_verified': True,
+                                 'outcome': 'failed'},
+                     'latest_failed': {'exit_code': 0,
+                                       'latest_certified': False,
+                                       'latest_outcome': 'failed',
+                                       'trusted': True},
+                     'passing': {'attempt_id': 'attempt-A',
+                                 'certified': True,
+                                 'exit_code': 0,
+                                 'fingerprint_matched': True,
+                                 'json_valid': True,
+                                 'note_repository': 'owner/repo',
+                                 'note_sha_exact': True,
+                                 'note_tree_exact': True,
+                                 'note_verified': True,
+                                 'origin_note_present': True,
+                                 'outcome': 'passed',
+                                 'phases': ['pending', 'completed'],
+                                 'receipt_bound': True,
+                                 'sequence': 1,
+                                 'sha_exact': True,
+                                 'signature_status': 'trusted',
+                                 'tracked_clean': True,
+                                 'tree_exact': True},
+                     'replay': {'event_count': 2, 'exit_code': 0, 'note_unchanged': True},
+                     'show_a': {'event_count': 2,
+                                'exit_code': 0,
+                                'json_valid': True,
+                                'latest_certified': True,
+                                'latest_outcome': 'passed',
+                                'latest_present': True,
+                                'latest_sha_exact': True,
+                                'latest_tree_exact': True,
+                                'read_only': True,
+                                'signature_status': 'trusted',
+                                'trusted': True},
+                     'show_b': {'event_count': 0,
+                                'exit_code': 0,
+                                'json_valid': True,
+                                'latest_certified': False,
+                                'latest_outcome': None,
+                                'latest_present': False,
+                                'latest_sha_exact': False,
+                                'latest_tree_exact': False,
+                                'signature_status': 'missing',
+                                'trusted': False},
+                     'skipped': {'certified': False,
+                                 'exit_code': 1,
+                                 'json_valid': True,
+                                 'outcome': 'incomplete'},
+                     'tamper': {'exit_code': 0,
+                                'independent_verify': False,
+                                'signature_status': 'untrusted',
+                                'trusted': False},
+                     'timeout': {'certified': False,
+                                 'exit_code': 1,
+                                 'json_valid': True,
+                                 'outcome': 'incomplete'}}}}
+EXPECTED_CLAIM_RESULTS['CLM-81-EXEC'] = EXPECTED_OBSERVATIONS['CLM-81-EXEC']['good']['result']
+EXPECTED_FAULTY_REASONS['CLM-81-EXEC'] = 'failing test cannot certify success'
+
+EXPECTED_OBSERVATIONS['CLM-82-SYNC'] = {'faulty': {'exit_code': 1,
+            'json_valid': True,
+            'reason': 'untrusted note cannot sync success',
+            'result': {'posts': 0,
+                       'state': 'failed',
+                       'untrusted_note_rejected': True}},
+ 'good': {'exit_code': 0,
+          'json_valid': True,
+          'reason': '',
+          'result': {'auth_403': {'context': 'ci/unit-tests',
+                                  'exit_code': 1,
+                                  'json_valid': True,
+                                  'new_status_count': 0,
+                                  'sha_exact': True,
+                                  'state': 'failed',
+                                  'status': None,
+                                  'tree_exact': True},
+                     'exact_sha': {'a_state': 'success',
+                                   'a_status_count': 1,
+                                   'b_state': 'success',
+                                   'b_status_count': 1,
+                                   'only_unit_context': True,
+                                   'with_note': {'context': 'ci/unit-tests',
+                                                 'exit_code': 0,
+                                                 'json_valid': True,
+                                                 'note_verified': True,
+                                                 'sha_exact': True,
+                                                 'state': 'posted',
+                                                 'status': 'success',
+                                                 'status_count': 1,
+                                                 'tree_exact': True},
+                                   'without_note': {'context': 'ci/unit-tests',
+                                                    'exit_code': 1,
+                                                    'json_valid': True,
+                                                    'sha_exact': True,
+                                                    'state': 'failed',
+                                                    'status': None,
+                                                    'status_count': 0,
+                                                    'tree_exact': True}},
+                     'latest_failed': {'context': 'ci/unit-tests',
+                                       'exit_code': 0,
+                                       'json_valid': True,
+                                       'new_status_count': 1,
+                                       'recorded_status': 'failure',
+                                       'sha_exact': True,
+                                       'state': 'posted',
+                                       'status': 'failure',
+                                       'tree_exact': True},
+                     'missing_sha': {'after_push': {'context': 'ci/unit-tests',
+                                                    'exit_code': 0,
+                                                    'json_valid': True,
+                                                    'recorded_status': 'success',
+                                                    'sha_exact': True,
+                                                    'state': 'posted',
+                                                    'status': 'success',
+                                                    'status_count': 1,
+                                                    'tree_exact': True},
+                                     'first': {'context': 'ci/unit-tests',
+                                               'exit_code': 0,
+                                               'json_valid': True,
+                                               'missing_sha': True,
+                                               'note_preserved': True,
+                                               'post_attempted_422': True,
+                                               'sha_exact': True,
+                                               'state': 'deferred_missing_sha',
+                                               'status': None,
+                                               'status_count': 0,
+                                               'tree_exact': True},
+                                     'repeat': {'context': 'ci/unit-tests',
+                                                'exit_code': 0,
+                                                'json_valid': True,
+                                                'sha_exact': True,
+                                                'state': 'unchanged',
+                                                'status': 'success',
+                                                'status_count': 1,
+                                                'tree_exact': True}},
+                     'rate_429': {'context': 'ci/unit-tests',
+                                  'exit_code': 1,
+                                  'json_valid': True,
+                                  'new_status_count': 0,
+                                  'sha_exact': True,
+                                  'state': 'failed',
+                                  'status': None,
+                                  'tree_exact': True},
+                     'server_500': {'context': 'ci/unit-tests',
+                                    'exit_code': 1,
+                                    'json_valid': True,
+                                    'new_status_count': 0,
+                                    'sha_exact': True,
+                                    'state': 'failed',
+                                    'status': None,
+                                    'tree_exact': True},
+                     'transport': {'context': 'ci/unit-tests',
+                                   'exit_code': 1,
+                                   'json_valid': True,
+                                   'new_status_count': 0,
+                                   'sha_exact': True,
+                                   'state': 'uncertain',
+                                   'status': None,
+                                   'tree_exact': True},
+                     'unrelated_422': {'context': 'ci/unit-tests',
+                                       'deferred': False,
+                                       'exit_code': 1,
+                                       'json_valid': True,
+                                       'new_status_count': 0,
+                                       'sha_exact': True,
+                                       'state': 'failed',
+                                       'status': None,
+                                       'tree_exact': True},
+                     'unsigned_note': {'context': 'ci/unit-tests',
+                                       'exit_code': 1,
+                                       'json_valid': True,
+                                       'new_status_count': 0,
+                                       'sha_exact': True,
+                                       'state': 'failed',
+                                       'status': None,
+                                       'tree_exact': True},
+                     'wrong_repository': {'context': 'ci/unit-tests',
+                                          'distinct_from_transport': True,
+                                          'exit_code': 1,
+                                          'json_valid': True,
+                                          'new_status_count': 0,
+                                          'note_valid': True,
+                                          'sha_exact': True,
+                                          'state': 'failed',
+                                          'status': None,
+                                          'tree_exact': True},
+                     'wrong_tree': {'context': 'ci/unit-tests',
+                                    'exit_code': 1,
+                                    'json_valid': True,
+                                    'new_status_count': 0,
+                                    'note_valid': True,
+                                    'sha_exact': True,
+                                    'state': 'failed',
+                                    'status': None,
+                                    'tree_exact': True}}}}
+EXPECTED_CLAIM_RESULTS['CLM-82-SYNC'] = EXPECTED_OBSERVATIONS['CLM-82-SYNC']['good']['result']
+EXPECTED_FAULTY_REASONS['CLM-82-SYNC'] = 'untrusted note cannot sync success'
+
+
+EXPECTED_OBSERVATIONS['CLM-83-BENCHMARK'] = {
+    'good': {
+        'exit_code': 0, 'json_valid': True, 'reason': '',
+        'result': _BENCHMARK_EXPECTED_GOOD,
+    },
+    'faulty': _BENCHMARK_EXPECTED_FAULTY,
+}
+EXPECTED_CLAIM_RESULTS['CLM-83-BENCHMARK'] = _BENCHMARK_EXPECTED_GOOD
+EXPECTED_FAULTY_REASONS['CLM-83-BENCHMARK'] = _BENCHMARK_REASON
+
+EXPECTED_OBSERVATIONS['CLM-84-FINGERPRINT'] = {
+    'good': {
+        'exit_code': 0, 'json_valid': True, 'reason': '',
+        'result': _FINGERPRINT_EXPECTED_GOOD,
+    },
+    'faulty': {
+        'exit_code': 0, 'json_valid': True,
+        'result': _FINGERPRINT_EXPECTED_FAULTY,
+        'reason': _FINGERPRINT_FAULTY_REASON,
+    },
+}
+EXPECTED_CLAIM_RESULTS['CLM-84-FINGERPRINT'] = _FINGERPRINT_EXPECTED_GOOD
+EXPECTED_FAULTY_REASONS['CLM-84-FINGERPRINT'] = _FINGERPRINT_FAULTY_REASON
+
+EXPECTED_OBSERVATIONS['CLM-85-MAPPING'] = {
+    'good': {
+        'exit_code': 0, 'json_valid': True, 'reason': '',
+        'result': _TYPE_MAPPING_EXPECTED_RESULT,
+    },
+    'faulty': _TYPE_MAPPING_EXPECTED_FAULTY,
+}
+EXPECTED_CLAIM_RESULTS['CLM-85-MAPPING'] = _TYPE_MAPPING_EXPECTED_RESULT
+EXPECTED_FAULTY_REASONS['CLM-85-MAPPING'] = _TYPE_MAPPING_FAULTY_REASON
 
 
 def _internal_scenario(claim_id: str, project: Path) -> dict:
