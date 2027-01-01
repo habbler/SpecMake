@@ -202,6 +202,43 @@ def _independent_constant_digest(source: str, name: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _independent_node_digest(node: ast.AST) -> str:
+    payload = json.dumps(
+        python_facts.canonical_ast(node), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _independent_walk_ast_digest(source: str, kind: str, name: str) -> str:
+    tree = ast.parse(source)
+    if kind == "function":
+        matches = [
+            n for n in ast.walk(tree)
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name
+        ]
+    else:
+        matches = [
+            n for n in ast.walk(tree)
+            if isinstance(n, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == name for target in n.targets)
+        ]
+    if len(matches) != 1:
+        raise AssertionError(f"expected one {kind} named {name}, got {len(matches)}")
+    return _independent_node_digest(matches[0])
+
+
+def _independent_class_path_ast_digest(source: str, class_path: tuple[str, ...], name: str) -> str:
+    body = ast.parse(source).body
+    for class_name in class_path:
+        cls = next(n for n in body if isinstance(n, ast.ClassDef) and n.name == class_name)
+        body = cls.body
+    node = next(
+        n for n in body
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name
+    )
+    return _independent_node_digest(node)
+
+
 def _independent_clause_digest(raw: bytes, clause_id: str) -> str:
     text = raw.decode("utf-8")
     start = text.index(f"## {clause_id}")
@@ -2588,6 +2625,139 @@ class EvidenceGuidanceTests(unittest.TestCase):
                     root, {"path": "pkg/missing.py", "kind": "file", "id": ""}, _memo=memo
                 )
             )
+
+            structured_source = (
+                "def outer():\n"
+                "    def inner():\n"
+                "        return 1\n"
+                "    class InnerClass:\n"
+                "        CLASS_VALUE = 2\n"
+                "        def inner_method(self):\n"
+                "            return 3\n"
+                "    OUTER_VALUE = 4\n"
+                "    return inner\n\n"
+                "class OuterClass:\n"
+                "    class NestedClass:\n"
+                "        def deep(self):\n"
+                "            return 5\n"
+                "    def outer_method(self):\n"
+                "        return 6\n\n"
+                "try:\n"
+                "    def in_try():\n"
+                "        return 7\n"
+                "    TRY_VALUE = 7\n"
+                "    DUPLICATE_VALUE = 7\n"
+                "except ValueError:\n"
+                "    def in_except():\n"
+                "        return 8\n"
+                "    EXCEPT_VALUE = 8\n"
+                "else:\n"
+                "    def in_else():\n"
+                "        return 9\n"
+                "    ELSE_VALUE = 9\n"
+                "finally:\n"
+                "    def in_finally():\n"
+                "        return 10\n"
+                "    FINALLY_VALUE = 10\n\n"
+                "match 1:\n"
+                "    case 1:\n"
+                "        def in_match():\n"
+                "            return 11\n"
+                "        MATCH_VALUE = 11\n"
+                "        DUPLICATE_VALUE = 11\n"
+                "    case _:\n"
+                "        class MatchClass:\n"
+                "            def match_method(self):\n"
+                "                return 12\n\n"
+                "class DuplicateA:\n"
+                "    def duplicate(self):\n"
+                "        return 13\n\n"
+                "class DuplicateB:\n"
+                "    def duplicate(self):\n"
+                "        return 14\n\n"
+                "class AmbiguousA:\n"
+                "    class Nested:\n"
+                "        def run(self):\n"
+                "            return 15\n\n"
+                "class AmbiguousB:\n"
+                "    class Nested:\n"
+                "        def run(self):\n"
+                "            return 16\n\n"
+            )
+            if sys.version_info >= (3, 11):
+                structured_source += (
+                    "try:\n"
+                    "    def in_trystar():\n"
+                    "        return 17\n"
+                    "    TRYSTAR_VALUE = 17\n"
+                    "except* ValueError:\n"
+                    "    def in_except_star():\n"
+                    "        return 18\n"
+                    "    EXCEPTSTAR_VALUE = 18\n\n"
+                )
+            if sys.version_info >= (3, 12):
+                structured_source += (
+                    "type Alias[T] = list[T]\n\n"
+                    "def generic[T](value: T) -> T:\n"
+                    "    def nested_generic() -> T:\n"
+                    "        return value\n"
+                    "    return value\n\n"
+                    "class GenericBox[T]:\n"
+                    "    def get(self) -> T:\n"
+                    "        return self.value\n\n"
+                )
+            (root / "pkg/structured.py").write_text(structured_source, encoding="utf-8")
+            structured_cases: list[tuple[str, str, str | None]] = [
+                ("function", "inner", _independent_walk_ast_digest(structured_source, "function", "inner")),
+                ("function", "outer.inner", _independent_walk_ast_digest(structured_source, "function", "inner")),
+                ("function", "InnerClass.inner_method", _independent_walk_ast_digest(structured_source, "function", "inner_method")),
+                ("function", "outer.InnerClass.inner_method", _independent_walk_ast_digest(structured_source, "function", "inner_method")),
+                ("function", "NestedClass.deep", _independent_walk_ast_digest(structured_source, "function", "deep")),
+                ("function", "OuterClass.NestedClass.deep", _independent_walk_ast_digest(structured_source, "function", "deep")),
+                ("function", "outer_method", _independent_walk_ast_digest(structured_source, "function", "outer_method")),
+                ("function", "in_try", _independent_walk_ast_digest(structured_source, "function", "in_try")),
+                ("function", "in_except", _independent_walk_ast_digest(structured_source, "function", "in_except")),
+                ("function", "in_else", _independent_walk_ast_digest(structured_source, "function", "in_else")),
+                ("function", "in_finally", _independent_walk_ast_digest(structured_source, "function", "in_finally")),
+                ("function", "in_match", _independent_walk_ast_digest(structured_source, "function", "in_match")),
+                ("function", "MatchClass.match_method", _independent_walk_ast_digest(structured_source, "function", "match_method")),
+                ("constant", "CLASS_VALUE", _independent_walk_ast_digest(structured_source, "constant", "CLASS_VALUE")),
+                ("constant", "OUTER_VALUE", _independent_walk_ast_digest(structured_source, "constant", "OUTER_VALUE")),
+                ("constant", "TRY_VALUE", _independent_walk_ast_digest(structured_source, "constant", "TRY_VALUE")),
+                ("constant", "EXCEPT_VALUE", _independent_walk_ast_digest(structured_source, "constant", "EXCEPT_VALUE")),
+                ("constant", "ELSE_VALUE", _independent_walk_ast_digest(structured_source, "constant", "ELSE_VALUE")),
+                ("constant", "FINALLY_VALUE", _independent_walk_ast_digest(structured_source, "constant", "FINALLY_VALUE")),
+                ("constant", "MATCH_VALUE", _independent_walk_ast_digest(structured_source, "constant", "MATCH_VALUE")),
+                ("function", "duplicate", None),
+                ("function", "DuplicateA.duplicate", _independent_class_path_ast_digest(structured_source, ("DuplicateA",), "duplicate")),
+                ("function", "DuplicateB.duplicate", _independent_class_path_ast_digest(structured_source, ("DuplicateB",), "duplicate")),
+                ("function", "Nested.run", None),
+                ("function", "AmbiguousA.Nested.run", _independent_class_path_ast_digest(structured_source, ("AmbiguousA", "Nested"), "run")),
+                ("function", "AmbiguousB.Nested.run", _independent_class_path_ast_digest(structured_source, ("AmbiguousB", "Nested"), "run")),
+                ("constant", "DUPLICATE_VALUE", None),
+            ]
+            if sys.version_info >= (3, 11):
+                structured_cases.extend([
+                    ("function", "in_trystar", _independent_walk_ast_digest(structured_source, "function", "in_trystar")),
+                    ("function", "in_except_star", _independent_walk_ast_digest(structured_source, "function", "in_except_star")),
+                    ("constant", "TRYSTAR_VALUE", _independent_walk_ast_digest(structured_source, "constant", "TRYSTAR_VALUE")),
+                    ("constant", "EXCEPTSTAR_VALUE", _independent_walk_ast_digest(structured_source, "constant", "EXCEPTSTAR_VALUE")),
+                ])
+            if sys.version_info >= (3, 12):
+                structured_cases.extend([
+                    ("function", "generic", _independent_walk_ast_digest(structured_source, "function", "generic")),
+                    ("function", "generic.nested_generic", _independent_walk_ast_digest(structured_source, "function", "nested_generic")),
+                    ("function", "GenericBox.get", _independent_walk_ast_digest(structured_source, "function", "get")),
+                    ("constant", "Alias", None),
+                ])
+            for kind, selector, want in structured_cases:
+                binding = {
+                    "role": "input",
+                    "path": "pkg/structured.py",
+                    "kind": kind,
+                    "id": selector,
+                }
+                self.assertEqual(evidence_guidance.binding_digest(root, binding), want, binding)
 
     def test_binding_digest_memo_rechecks_current_bytes_and_rejects_unsafe_paths(self) -> None:
         """TEST-392 / AC-73: Memoized reads stay fresh across edits, deletion, roots and symlinks."""
