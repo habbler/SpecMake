@@ -18,6 +18,27 @@
       "status": "active"
     },
     {
+      "base": "ee3bfaf5c0bcb43569be22475bfa9f978295c28c",
+      "ids": [
+        "AC-80",
+        "ADR-61",
+        "FM-69",
+        "FR-79",
+        "OBL-64",
+        "TEST-425",
+        "TEST-426",
+        "TEST-427",
+        "TEST-428",
+        "TEST-429",
+        "TEST-430",
+        "TEST-431",
+        "TEST-432",
+        "TEST-433"
+      ],
+      "issue": 47,
+      "status": "active"
+    },
+    {
       "base": "260a2e69a84743585b8edf8b4119734e477082b6",
       "ids": [
         "AC-78",
@@ -62,6 +83,28 @@
         "TEST-390"
       ],
       "issue": 50,
+      "status": "active"
+    },
+    {
+      "base": "ee3bfaf5c0bcb43569be22475bfa9f978295c28c",
+      "ids": [
+        "AC-81",
+        "AC-82",
+        "ADR-62",
+        "FM-70",
+        "FR-80",
+        "OBL-65",
+        "TEST-434",
+        "TEST-435",
+        "TEST-436",
+        "TEST-437",
+        "TEST-438",
+        "TEST-439",
+        "TEST-440",
+        "TEST-441",
+        "TEST-442"
+      ],
+      "issue": 73,
       "status": "active"
     }
   ],
