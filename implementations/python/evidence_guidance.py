@@ -1160,23 +1160,29 @@ def _find_python_node(tree: ast.AST, selector: str, kinds: tuple[str, ...]) -> a
     matches: list[ast.AST] = []
 
     def walk(node: ast.AST, path: list[str]) -> None:
-        for child in ast.iter_child_nodes(node):
-            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                qual = _python_qualname(child, path + [child.name])
-                if "function" in kinds and (selector == qual or selector.endswith("." + qual) or qual.endswith("." + selector)):
-                    matches.append(child)
-                walk(child, path + [child.name])
-            elif isinstance(child, ast.ClassDef):
-                walk(child, path + [child.name])
-            elif isinstance(child, (ast.Assign, ast.AnnAssign)):
-                if "constant" in kinds:
-                    targets = child.targets if isinstance(child, ast.Assign) else [child.target]
-                    for target in targets:
-                        if isinstance(target, ast.Name) and target.id == selector:
-                            matches.append(child)
-                walk(child, path)
-            else:
-                walk(child, path)
+        for _name, value in ast.iter_fields(node):
+            items = value if isinstance(value, list) else (value,)
+            for child in items:
+                if not (
+                    isinstance(child, ast.stmt)
+                    or isinstance(child, (ast.ExceptHandler, ast.match_case))
+                ):
+                    continue
+                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    qual = _python_qualname(child, path + [child.name])
+                    if "function" in kinds and (selector == qual or selector.endswith("." + qual) or qual.endswith("." + selector)):
+                        matches.append(child)
+                    walk(child, path + [child.name])
+                elif isinstance(child, ast.ClassDef):
+                    walk(child, path + [child.name])
+                elif isinstance(child, (ast.Assign, ast.AnnAssign)):
+                    if "constant" in kinds:
+                        targets = child.targets if isinstance(child, ast.Assign) else [child.target]
+                        for target in targets:
+                            if isinstance(target, ast.Name) and target.id == selector:
+                                matches.append(child)
+                else:
+                    walk(child, path)
 
     walk(tree, [])
     return matches[0] if len(matches) == 1 else None

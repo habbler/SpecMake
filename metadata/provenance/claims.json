@@ -5,7 +5,7 @@
       "claim_id": "CLM-73-COVERAGE",
       "config_sha256": "26f8667779e15d8064483219e3b31104d68629caa56e5022804c676e43790b2d",
       "control_sha256": "ecf0d7c1a08e773c9400bca063516c5ea4594c95f656b25e829786233396ceec",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "0b462c3cc696157b3195cc3ad77adf165681e6c24d1f70855ebdc0743a5258e5",
       "faulty": {
@@ -60,7 +60,7 @@
       "claim_id": "CLM-73-CONTROLS",
       "config_sha256": "cad02df2dbf1e6d07e1a45bdd3bc8ee3030abaa3649888a7e326fdf46aeb99fe",
       "control_sha256": "a62f92a5b4d6bc0ce009659e8585f1c801a2bdeea190c332973667b1fda9bc78",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "50c76904fdb04a8f3c78c1728c34db8c2a185c8c3388b42825bd6f2e1da31192",
       "faulty": {
@@ -107,7 +107,7 @@
       "claim_id": "CLM-73-ADMISSION",
       "config_sha256": "e23718a9078a4a9614e1c0a5b979d55a5da4a1d8a9848d91d469499b9fa06d58",
       "control_sha256": "1a8db9dbee991dd0e95101643409881da6e04d5ca8f229dc7c47f8ae7aca5355",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "f277065f18b86bdbc5c0c0b33596c9fdc7c7f58ccbeab9a9a5173fb4b06fdf53",
       "faulty": {
@@ -157,7 +157,7 @@
       "claim_id": "CLM-73-LEGACY",
       "config_sha256": "1d546571178036bc189acb76717c8a14e9f89655555e33de5c4ca034db2a6eb8",
       "control_sha256": "1cc57360463e12d4e6efe9e48c94ad150f8a873f8f3310be163d04efe16e95ea",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "809c48b8d6535617e4193dc4aeb24c69db9602d9d87390a2a4def0a14ab4effd",
       "faulty": {
@@ -206,7 +206,7 @@
       "claim_id": "CLM-74-ADDITIONS",
       "config_sha256": "2a30aee1b77eed685d3ff57f1f90d84f92f7c2eb52aa21818b6eed94bffc0422",
       "control_sha256": "9dad4a78009bf0db66f3b820267edae36c4df91715ebbc0a7476d6fde9935374",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "64f5c7517d5fc04409ff4c8cd35496378edf03de9937f1b6ce50c204db2e7e83",
       "faulty": {
@@ -255,7 +255,7 @@
       "claim_id": "CLM-75-SNAPSHOT",
       "config_sha256": "9718d08c47bba9507459a11b9141fb9a208773c3d21cb109a57d65e46c58039e",
       "control_sha256": "77ad3f5ead9c95114b68769b7e3fce5ea6ff07abb5385fbec6caa39e37f89839",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "fda91586cfe781f12a81511bc92fec2d5c71fad5f19e7e5be4ce3c739c9550ea",
       "faulty": {
@@ -306,7 +306,7 @@
       "claim_id": "CLM-75-GROWTH",
       "config_sha256": "256cb27b2730f83200b3e69f3b63919ce745584eeed54993f0d8b879d7bf53eb",
       "control_sha256": "301040207db7d7621e0c3b0e03d3aa9be3121348680ab245d2a8a5d9bc83216c",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "fdaed2036b22f373435fc22cb047e528ba2fa41461cef9d98e360de8940891d1",
       "faulty": {
@@ -355,7 +355,7 @@
       "claim_id": "CLM-58-BOUNDARY",
       "config_sha256": "277afd4fd272a59c7f7c207dcd11e318ad39996c7f7cddf4f4724ad140fe25ac",
       "control_sha256": "5d2b77e12a8f151fdff021bbe3192bb441eb31e38c7648e805e911b8a6cb9fa2",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "98bfb6678627a7b4431547888a8d86b0c9a85572347e3657e216f1ffc5cc7239",
       "faulty": {
@@ -406,7 +406,7 @@
       "claim_id": "CLM-77-IDENTITY",
       "config_sha256": "0255bb9a61d494fdfc4a3aa89742e041890ddcd7e09f707a9710856c0cb48cef",
       "control_sha256": "df1725027f67b89253661cf96c4e5e39ee65b8cdb011c01db7e39a96cb2a2710",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "1c685a35bc982fc3ba27f0df56e7917696c10d6e586c7cf4e0e627d33bc52b3f",
       "faulty": {
@@ -529,7 +529,7 @@
       "claim_id": "CLM-76-TIMINGS",
       "config_sha256": "dfb9cc27928b45b07f194f7c28a1834045b5f6f334e90907a8b0b7a641bffc66",
       "control_sha256": "3b21d0a145767ae22a5dadaef7dca67b2fa21609a2199acc475b9fca26a7eb72",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "4e1c4a0bd18e1305152b4dc70d4d91e18607da8167b7af130c58f0ceb740d937",
       "faulty": {
@@ -672,7 +672,7 @@
       "claim_id": "CLM-78-MEASUREMENT",
       "config_sha256": "dcd4fe5abf6e5833a6ca0b03b64b48bcaf9cd20dd23a058e9222ba58c793dc65",
       "control_sha256": "f7cffbc85582cd16f63c3ed2deced122fba5cca636331e703d772c53587af403",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "845003ec27179927207f59f58b28fb753c132701767c7c677327b3e17273772f",
       "faulty": {
@@ -763,7 +763,7 @@
       "claim_id": "CLM-79-TYPING",
       "config_sha256": "2507bf197d757cb85456adc862adeb26111efc90a00b06df5d3b2cf62e2c6585",
       "control_sha256": "9db6b154516ea014370ee7a3778717dc8cf826a4aeb934b46d238ab896d9f65a",
-      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "evaluator_sha256": "a3f240e886063344fe6cbf43514431e181d01b007723b672368f464d526b04f5",
       "exit_code": 0,
       "expectation_sha256": "ee28c9979b58310c5d9f61389cf7aab2918a251337f2eaa0ff10b5477971d7cf",
       "faulty": {
