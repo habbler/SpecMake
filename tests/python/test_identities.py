@@ -707,10 +707,45 @@ class Reservations(unittest.TestCase):
         self.assertTrue(bad.stdout.strip() or bad.stderr.strip())
         if bad.stdout.strip():
             self.assertTrue(json.loads(bad.stdout)["diagnostics"])
-        # Bootstrap ledger for #50 reserves only the approved new IDs and is append-only from empty.
-        ledger = json.loads((ROOT / "metadata/identity-reservations.json").read_text())
+        # Fixed fixture preserves the #50 bootstrap assertions without binding the live ledger.
+        # The live workspace ledger transition is checked separately by the advisory CI job
+        # and coordinator review; this suite must not silently certify the live ledger.
+        bootstrap_row = {
+            "issue": 50,
+            "base": "bb042a652c5158e64f35c3ad3ab3d53184953130",
+            "ids": [
+                "AC-77", "ADR-57", "FM-66", "FR-76", "OBL-60",
+                "TEST-372", "TEST-373", "TEST-374", "TEST-375", "TEST-376",
+                "TEST-377", "TEST-378", "TEST-379", "TEST-380", "TEST-381",
+                "TEST-382", "TEST-383", "TEST-384", "TEST-385", "TEST-386",
+                "TEST-387", "TEST-388", "TEST-389", "TEST-390",
+            ],
+            "status": "active",
+        }
+        cohorts = {
+            "bootstrap": {
+                "version": 1,
+                "project": "SpecMake",
+                "allocations": [bootstrap_row],
+            },
+            "later": {
+                "version": 1,
+                "project": "SpecMake",
+                "allocations": [
+                    bootstrap_row,
+                    {
+                        "issue": 51,
+                        "base": "260a2e69a84743585b8edf8b4119734e477082b6",
+                        "ids": ["FR-901"],
+                        "status": "active",
+                    },
+                ],
+            },
+        }
+        ledger = cohorts["bootstrap"]
         self.assertEqual(ledger["project"], "SpecMake")
         self.assertEqual(ledger["version"], 1)
+        self.assertEqual(len(ledger["allocations"]), 1)
         rows = [row for row in ledger["allocations"] if row["issue"] == 50]
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["base"], "bb042a652c5158e64f35c3ad3ab3d53184953130")
@@ -721,3 +756,14 @@ class Reservations(unittest.TestCase):
         identities.validate_transition(empty, ledger, "SpecMake", authority_base=rows[0]["base"])
         with self.assertRaises(ValueError):
             identities.validate_transition(empty, ledger, "SpecMake")
+        later = cohorts["later"]
+        later_row = next(row for row in later["allocations"] if row["issue"] == 51)
+        later_base = "260a2e69a84743585b8edf8b4119734e477082b6"
+        self.assertEqual(later_row["base"], later_base)
+        self.assertEqual(later_row["ids"], ["FR-901"])
+        self.assertEqual(
+            identities.validate_transition(ledger, later, "SpecMake", authority_base=later_base),
+            identities.validate_ledger(later, "SpecMake"),
+        )
+        with self.assertRaises(ValueError):
+            identities.validate_transition(empty, later, "SpecMake", authority_base=rows[0]["base"])

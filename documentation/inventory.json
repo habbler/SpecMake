@@ -769,6 +769,16 @@
   },
   {
     "depends": [
+      "AC-32",
+      "FM-65"
+    ],
+    "digest": "e95eacc8c560a24cc4163d09c25519e17a2d9be33ffefb2192f22e59593d856b",
+    "id": "AC-76",
+    "path": "tests/abstract/test-timings.md",
+    "title": "Per-test timing output, disposable record and unavailable controls"
+  },
+  {
+    "depends": [
       "AC-01",
       "FM-66"
     ],
@@ -1410,6 +1420,17 @@
     "id": "ADR-55",
     "path": "architecture/decisions/mutation.md",
     "title": "Keep mutation definitions independent of evaluation with optional campaigns"
+  },
+  {
+    "depends": [
+      "AC-76",
+      "FM-65",
+      "FR-75"
+    ],
+    "digest": "784b900e45ab8d64169eb5ebc04204f2bbaf925543f2dd6aa2c8b4ba7dad7c42",
+    "id": "ADR-56",
+    "path": "architecture/decisions/test-timings.md",
+    "title": "Shared timing result, disposable JSON and stream output"
   },
   {
     "depends": [
@@ -2436,6 +2457,17 @@
   },
   {
     "depends": [
+      "FM-15",
+      "FM-46",
+      "FR-75"
+    ],
+    "digest": "c3c664bed383c1e36687653f73062f12112c115c08ef9471ae539ecca491d919",
+    "id": "FM-65",
+    "path": "specifications/formal/test-timings.md",
+    "title": "Versioned per-test timing records"
+  },
+  {
+    "depends": [
       "FM-06",
       "FR-76"
     ],
@@ -3335,6 +3367,19 @@
     "depends": [
       "BR-01",
       "BR-03",
+      "FR-11",
+      "FR-26",
+      "FR-31"
+    ],
+    "digest": "2824310bd7f4668ae2bb66f88308d337d954c774ba1882ee468c2fc895c3ca76",
+    "id": "FR-75",
+    "path": "specifications/functional/test-timings.md",
+    "title": "Record per-test timings during Python test runs"
+  },
+  {
+    "depends": [
+      "BR-01",
+      "BR-03",
       "FM-06",
       "FR-01",
       "FR-02",
@@ -3775,7 +3820,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+    "digest": "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -4063,10 +4108,11 @@
       "FR-72",
       "FR-73",
       "FR-74",
+      "FR-75",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+    "digest": "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"

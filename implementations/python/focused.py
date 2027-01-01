@@ -8,12 +8,13 @@ from pathlib import Path
 
 if __package__:
     from . import contracts as t
-    from . import function_coverage, project, relevance
+    from . import function_coverage, project, relevance, test_timings
 else:
     import contracts as t
     import function_coverage
     import project
     import relevance
+    import test_timings
 
 
 def selection(root: Path, graph: t.Record, texts: t.Strings, args: t.Namespace) -> t.Record:
@@ -121,14 +122,24 @@ def run(root: Path, index: t.Index, args: t.Namespace) -> int:
     print("Diagnostic run only. No suite receipt will be written.", flush=True)
     if custom is not None:
         cmd, timeout = custom
+        unavailable = "configured test command does not expose per-test timings"
         if not cmd:
             print("no tests discovered", file=sys.stderr)
+            test_timings.report_timings(
+                root, [], scope="focused", runner="command",
+                unavailable_reason=unavailable, stream=sys.stderr,
+            )
             return 1
         try:
-            return subprocess.run(cmd, cwd=root, timeout=timeout, check=False).returncode
+            code = subprocess.run(cmd, cwd=root, timeout=timeout, check=False).returncode
         except (OSError, subprocess.TimeoutExpired) as exc:
             print(str(exc), file=sys.stderr)
-            return 1
+            code = 1
+        test_timings.report_timings(
+            root, [], scope="focused", runner="command",
+            unavailable_reason=unavailable, stream=sys.stderr,
+        )
+        return code
     return subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), *names],
                           cwd=root).returncode
 
@@ -142,7 +153,13 @@ def execute(names: list[str]) -> int:
     suite = loader.loadTestsFromNames(names) if names else loader.discover(str(folder))
     if suite.countTestCases() == 0:
         sys.exit("no tests discovered")
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    result = unittest.TextTestRunner(
+        resultclass=test_timings.TimedTextTestResult, verbosity=2
+    ).run(suite)
+    assert isinstance(result, test_timings.TimedTextTestResult)
+    test_timings.report_timings(
+        Path.cwd(), result.timings, scope="focused", stream=result.stream
+    )
     return int(not result.wasSuccessful() or result.testsRun == len(result.skipped))
 
 

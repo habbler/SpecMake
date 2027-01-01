@@ -589,6 +589,13 @@
       [
         "AC-77"
       ]
+    ],
+    "FR-75": [
+      "implemented",
+      "Record per-test and per-module timings for Python test runs in disposable versioned JSON without changing outcomes or tracked receipts.",
+      [
+        "AC-76"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -1078,6 +1085,16 @@
       ],
       [
         "FR-76"
+      ]
+    ],
+    [
+      "G8 · Per-test timing diagnostics",
+      "Meet AC-76 with shared timing results, disposable JSON, verbose/footer output and unavailable/write-failure controls.",
+      [
+        "OBL-59"
+      ],
+      [
+        "FR-75"
       ]
     ]
   ],

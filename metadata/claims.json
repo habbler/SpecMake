@@ -581,6 +581,145 @@
       "requirement": "FR-76",
       "target": "python",
       "title": "Report identity collisions and validate reservations"
+    },
+    {
+      "case": "AC-76",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "api": {
+            "delayed": {
+              "verbosity_1": {
+                "full_parent_wall": true,
+                "later_skip_untimed": true,
+                "outcome": "failed",
+                "status_ok": true
+              },
+              "verbosity_2": {
+                "full_parent_wall": true,
+                "later_skip_untimed": true,
+                "outcome": "failed",
+                "status_ok": true
+              }
+            },
+            "duplicate_verbose": {
+              "matches_standard": true,
+              "outcomes": [
+                "passed",
+                "passed"
+              ],
+              "status_lines": 2,
+              "unique_descriptions": 1
+            },
+            "setup_error": {
+              "error_visible": true,
+              "matches_standard": true,
+              "timings": 0
+            },
+            "subtests_dots": {
+              "matches_standard": true,
+              "outcomes": {
+                "test_delayed": "failed",
+                "test_error_then_fail_skip": "error",
+                "test_fail_then_skip_pass": "failed"
+              }
+            },
+            "subtests_verbose": {
+              "failing_subtest_visible": true,
+              "later_skip_untimed": true,
+              "matches_standard": true,
+              "outcomes": {
+                "test_delayed": "failed",
+                "test_error_then_fail_skip": "error",
+                "test_fail_then_skip_pass": "failed"
+              },
+              "skipped_subtest_visible": true
+            }
+          },
+          "failure": {
+            "exit_code": 1,
+            "footer": true,
+            "later_skip_ignored": true,
+            "outcome": "failed",
+            "standard_result": true,
+            "status_fail": true,
+            "wall_nonnegative": true
+          },
+          "passing": {
+            "exit_code": 0,
+            "footer": true,
+            "modules": 1,
+            "outcome": "passed",
+            "receipt_preserved": true,
+            "runner": "python-unittest",
+            "scope": "focused",
+            "status_lines": 1,
+            "status_suffix": true,
+            "test_id": "test_case.Cases.test_base",
+            "tests": 1,
+            "timing_file": true,
+            "unavailable": false,
+            "version": 1,
+            "wall_nonnegative": true
+          }
+        }
+      },
+      "faulty_control": {
+        "intended_reason": "custom test command has no per-test timing granularity",
+        "test": "test_test_timings.TimingTests.test_custom_command_writes_unavailable_record"
+      },
+      "id": "CLM-76-TIMINGS",
+      "observations": [
+        {
+          "case_id": "AC-76",
+          "case_path": "tests/abstract/test-timings.md",
+          "check": "test_test_timings.TimingTests.test_custom_command_writes_unavailable_record",
+          "config": {
+            "claim": "CLM-76-TIMINGS",
+            "scenario": "CLM-76-TIMINGS"
+          },
+          "evaluator_path": "tools/readiness_evidence.py",
+          "id": "OBS-76-TIMINGS",
+          "inputs": [
+            {
+              "id": "test_timings.build_timing_payload",
+              "kind": "function",
+              "path": "implementations/python/test_timings.py"
+            },
+            {
+              "id": "test_timings.TimedTextTestResult.stopTest",
+              "kind": "function",
+              "path": "implementations/python/test_timings.py"
+            },
+            {
+              "id": "test_timings.report_timings",
+              "kind": "function",
+              "path": "implementations/python/test_timings.py"
+            },
+            {
+              "id": "focused.run",
+              "kind": "function",
+              "path": "implementations/python/focused.py"
+            },
+            {
+              "id": "focused.execute",
+              "kind": "function",
+              "path": "implementations/python/focused.py"
+            }
+          ],
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "subject": "implementations/python/test_timings.py",
+          "subject_kind": "function",
+          "subject_selector": "test_timings.write_timings",
+          "test_paths": [
+            "tests/python/test_test_timings.py"
+          ]
+        }
+      ],
+      "requirement": "FR-75",
+      "target": "python",
+      "title": "Record focused per-test timings and mark custom commands unavailable"
     }
   ],
   "producers": {
