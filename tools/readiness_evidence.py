@@ -1858,6 +1858,64 @@ def _clear_feedback_events(project: Path) -> None:
     _feedback_event_path(project).unlink(missing_ok=True)
 
 
+def _feedback_native_plan(fixture: Path) -> list[dict[str, object]]:
+    """Discover the fixed fixture with stdlib unittest, independently of the candidate."""
+    script = (
+        "import json, sys, unittest\n"
+        "suite = unittest.defaultTestLoader.discover(sys.argv[1])\n"
+        "def walk(item):\n"
+        "    if isinstance(item, unittest.TestCase):\n"
+        "        yield item\n"
+        "    elif isinstance(item, unittest.TestSuite):\n"
+        "        for child in item:\n"
+        "            yield from walk(child)\n"
+        "    else:\n"
+        "        for child in item:\n"
+        "            yield from walk(child)\n"
+        "groups = []\n"
+        "current = None\n"
+        "for test in walk(suite):\n"
+        "    test_id = test.id()\n"
+        "    module = test.__class__.__module__\n"
+        "    class_name = test_id.rsplit('.', 1)[0]\n"
+        "    key = (module, class_name)\n"
+        "    if current != key:\n"
+        "        groups.append({'module': module, 'class': class_name, 'tests': []})\n"
+        "        current = key\n"
+        "    groups[-1]['tests'].append(test_id)\n"
+        "print(json.dumps(groups, sort_keys=True))\n"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", script, str(fixture / "tests/python")],
+        cwd=fixture, capture_output=True, text=True, check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"feedback fixture native discovery failed: {proc.stderr.strip()}")
+    plan = json.loads(proc.stdout)
+    if not isinstance(plan, list):
+        raise RuntimeError("feedback fixture native discovery returned an invalid plan")
+    return plan
+
+
+def _feedback_planned_tests(record: dict | None) -> list[str]:
+    if not isinstance(record, dict):
+        return []
+    planned = record.get("planned_order")
+    if not isinstance(planned, list):
+        return []
+    tests: list[str] = []
+    for group in planned:
+        if not isinstance(group, dict) or not isinstance(group.get("tests"), list):
+            continue
+        tests.extend(str(test) for test in group["tests"])
+    return tests
+
+
+def _feedback_executed_tests(events: list[str]) -> list[str]:
+    # setUp logs every started test, including seeded skips that omit the body event.
+    return [line.partition(":")[2] for line in events if line.startswith("test_setup:")]
+
+
 def _feedback_event_summary(events: list[str]) -> dict:
     counts: dict[str, int] = {}
     class_tests: dict[str, list[str]] = {}
@@ -2295,54 +2353,12 @@ def _scenario_feedback(root: Path) -> dict:
             value = record.get("inventory")
             return value if isinstance(value, list) else []
 
-        expected_passing_plan = [
-            {"module": "test_alpha", "class": "test_alpha.AlphaOne",
-             "tests": ["test_alpha.AlphaOne.test_alpha_one", "test_alpha.AlphaOne.test_alpha_two"]},
-            {"module": "test_alpha", "class": "test_alpha.AlphaTwo",
-             "tests": ["test_alpha.AlphaTwo.test_alpha_three"]},
-            {"module": "test_beta", "class": "test_beta.BetaAffected",
-             "tests": ["test_beta.BetaAffected.test_beta_affected"]},
-            {"module": "test_beta", "class": "test_beta.BetaRemaining",
-             "tests": ["test_beta.BetaRemaining.test_beta_remaining"]},
-            {"module": "test_delta_slow", "class": "test_delta_slow.SlowGroup",
-             "tests": ["test_delta_slow.SlowGroup.test_delta_slow"]},
-            {"module": "test_epsilon_fast", "class": "test_epsilon_fast.FastGroup",
-             "tests": ["test_epsilon_fast.FastGroup.test_epsilon_fast"]},
-            {"module": "test_zeta_fail", "class": "test_zeta_fail.ZetaPass",
-             "tests": ["test_zeta_fail.ZetaPass.test_zeta_pass"]},
-        ]
-        expected_failing_plan = [
-            {"module": "test_zeta_fail", "class": "test_zeta_fail.ZetaError",
-             "tests": ["test_zeta_fail.ZetaError.test_zeta_error"]},
-            {"module": "test_zeta_fail", "class": "test_zeta_fail.ZetaFail",
-             "tests": ["test_zeta_fail.ZetaFail.test_zeta_pass", "test_zeta_fail.ZetaFail.test_zeta_fail"]},
-            {"module": "test_beta", "class": "test_beta.BetaAffected",
-             "tests": ["test_beta.BetaAffected.test_beta_affected"]},
-            {"module": "test_beta", "class": "test_beta.BetaRemaining",
-             "tests": ["test_beta.BetaRemaining.test_beta_remaining"]},
-            {"module": "test_epsilon_fast", "class": "test_epsilon_fast.FastGroup",
-             "tests": ["test_epsilon_fast.FastGroup.test_epsilon_fast"]},
-            {"module": "test_delta_slow", "class": "test_delta_slow.SlowGroup",
-             "tests": ["test_delta_slow.SlowGroup.test_delta_slow"]},
-            {"module": "test_alpha", "class": "test_alpha.AlphaOne",
-             "tests": ["test_alpha.AlphaOne.test_alpha_one", "test_alpha.AlphaOne.test_alpha_two",
-                       "test_alpha.AlphaOne.test_alpha_skip"]},
-            {"module": "test_alpha", "class": "test_alpha.AlphaTwo",
-             "tests": ["test_alpha.AlphaTwo.test_alpha_three"]},
-        ]
-        expected_load_tests_plan = [
-            {"module": "test_alpha", "class": "test_alpha.AlphaOne",
-             "tests": ["test_alpha.AlphaOne.test_alpha_one", "test_alpha.AlphaOne.test_alpha_two"]},
-            {"module": "test_alpha", "class": "test_alpha.AlphaTwo",
-             "tests": ["test_alpha.AlphaTwo.test_alpha_three"]},
-            {"module": "test_custom", "class": "test_custom.CustomCase",
-             "tests": ["test_custom.CustomCase.test_custom"]},
-        ]
         expected_unlinked_modules = [
             "test_zeta_fail", "test_epsilon_fast", "test_delta_slow", "test_alpha", "test_beta",
         ]
 
         passing = _feedback_fixture(root, base / "passing", "passing")
+        expected_passing_plan = _feedback_native_plan(passing)
         pass_ref = _run_recorder(passing, [])
         pass_ref_receipt = _feedback_receipt(passing)
         pass_ref_record = _feedback_record(passing, "test-feedback.json")
@@ -2371,6 +2387,9 @@ def _scenario_feedback(root: Path) -> dict:
             "fields": _feedback_diagnostic_fields_ok(plan_diag, "plan", pass_rev),
             "executed_empty": isinstance(plan_diag, dict) and plan_diag.get("executed") == [],
             "unstarted_inventory": isinstance(plan_diag, dict) and plan_diag.get("unstarted") == plan_inventory,
+            "plan_matches_execution": (
+                _feedback_planned_tests(plan_diag) == _feedback_executed_tests(pass_ord_events)
+            ),
             "planned_order_exact": (
                 isinstance(plan_diag, dict) and plan_diag.get("planned_order") == expected_passing_plan
             ),
@@ -2396,6 +2415,29 @@ def _scenario_feedback(root: Path) -> dict:
         }
 
         failing = _feedback_fixture(root, base / "failing", "failing")
+        fail_native = _feedback_native_plan(failing)
+        fail_native_by_class = {str(group["class"]): group for group in fail_native}
+        expected_failing_order = (
+            ("test_zeta_fail", "test_zeta_fail.ZetaError"),
+            ("test_zeta_fail", "test_zeta_fail.ZetaFail"),
+            ("test_beta", "test_beta.BetaAffected"),
+            ("test_beta", "test_beta.BetaRemaining"),
+            ("test_epsilon_fast", "test_epsilon_fast.FastGroup"),
+            ("test_delta_slow", "test_delta_slow.SlowGroup"),
+            ("test_alpha", "test_alpha.AlphaOne"),
+            ("test_alpha", "test_alpha.AlphaTwo"),
+        )
+        if set(fail_native_by_class) != {class_name for _, class_name in expected_failing_order}:
+            raise RuntimeError("feedback fixture discovery classes changed")
+        expected_failing_plan: list[dict[str, object]] = []
+        for module, class_name in expected_failing_order:
+            group = fail_native_by_class[class_name]
+            tests = group.get("tests")
+            if group.get("module") != module or not isinstance(tests, list):
+                raise RuntimeError("feedback fixture discovery shape changed")
+            expected_failing_plan.append({
+                "module": module, "class": class_name, "tests": list(tests),
+            })
         fail_ref = _run_recorder(failing, [])
         fail_ref_receipt = _feedback_receipt(failing)
         fail_ref_record = _feedback_record(failing, "test-feedback.json")
@@ -2465,6 +2507,9 @@ def _scenario_feedback(root: Path) -> dict:
             "executed_empty": isinstance(fail_plan_diag, dict) and fail_plan_diag.get("executed") == [],
             "unstarted_inventory": (
                 isinstance(fail_plan_diag, dict) and fail_plan_diag.get("unstarted") == fail_plan_inventory
+            ),
+            "plan_matches_execution": (
+                _feedback_planned_tests(fail_plan_diag) == _feedback_executed_tests(fail_ord_events)
             ),
             "planned_order_exact": (
                 isinstance(fail_plan_diag, dict)
@@ -2571,8 +2616,14 @@ def _scenario_feedback(root: Path) -> dict:
         ff_unstarted = ff_diag.get("unstarted", []) if isinstance(ff_diag, dict) else []
         ff_inventory = inventory(ff_diag)
         ff_events = _feedback_events(failing)
-        first_failure_test = zeta_error
-        expected_unstarted = sorted(test for test in ff_inventory if test != first_failure_test)
+        seeded_failures = {zeta_error, zeta_fail}
+        expected_failfast_first = next(
+            test for group in expected_failing_plan for test in group["tests"]
+            if test in seeded_failures
+        )
+        expected_unstarted = sorted(
+            test for test in ff_inventory if test != expected_failfast_first
+        )
         ff_partition = (
             isinstance(ff_executed, list) and isinstance(ff_unstarted, list)
             and sorted(ff_executed + ff_unstarted) == sorted(ff_inventory)
@@ -2591,11 +2642,15 @@ def _scenario_feedback(root: Path) -> dict:
             "first_failure_recorded": isinstance(ff_first, (int, float)) and ff_first >= 0,
             "unstarted_nonempty": bool(ff_unstarted),
             "executed_subset": bool(ff_executed) and ff_partition and len(ff_executed) < len(ff_inventory),
-            "executed_exact": ff_executed == [first_failure_test],
+            "executed_exact": ff_executed == [expected_failfast_first],
             "unstarted_exact": ff_unstarted == expected_unstarted,
             "no_later_test_events": [
                 line for line in ff_events if line.startswith("test:")
-            ] == [f"test:{first_failure_test}"],
+            ] == [f"test:{expected_failfast_first}"],
+            "plan_matches_execution": (
+                bool(ff_executed)
+                and _feedback_planned_tests(ff_diag)[:len(ff_executed)] == ff_executed
+            ),
             "planned_order_exact": (
                 isinstance(ff_diag, dict) and ff_diag.get("planned_order") == expected_failing_plan
             ),
@@ -2629,6 +2684,7 @@ def _scenario_feedback(root: Path) -> dict:
             for kind in ("load_tests", "custom_suite", "duplicate_ids", "zero_tests", "fixture_error")
         }
         plan_fb = _feedback_fixture(root, base / "plan_fallback" / "load_tests", "load_tests")
+        expected_load_tests_plan = _feedback_native_plan(plan_fb)
         plan_fb_receipt = _feedback_receipt(plan_fb)
         plan_fb_history_exists = (plan_fb / ".build/test-feedback.json").exists()
         _clear_feedback_events(plan_fb)
@@ -2692,6 +2748,7 @@ def _scenario_feedback(root: Path) -> dict:
                 "fields": True,
                 "executed_empty": True,
                 "unstarted_inventory": True,
+                "plan_matches_execution": True,
                 "planned_order_exact": True,
             },
         }
@@ -2721,6 +2778,7 @@ def _scenario_feedback(root: Path) -> dict:
                 "fields": True,
                 "executed_empty": True,
                 "unstarted_inventory": True,
+                "plan_matches_execution": True,
                 "planned_order_exact": True,
             },
         }
@@ -2753,6 +2811,7 @@ def _scenario_feedback(root: Path) -> dict:
             "executed_exact": True,
             "unstarted_exact": True,
             "no_later_test_events": True,
+            "plan_matches_execution": True,
             "planned_order_exact": True,
         }
         fallback_common = {
@@ -6468,6 +6527,7 @@ EXPECTED_OBSERVATIONS['CLM-80-FEEDBACK'] = {'faulty': {'exit_code': 1,
                                   'feedback_history_unchanged': True,
                                   'first_failure_recorded': True,
                                   'no_later_test_events': True,
+                                  'plan_matches_execution': True,
                                   'planned_order_exact': True,
                                   'receipt_unchanged': True,
                                   'unstarted_exact': True,
@@ -6488,6 +6548,7 @@ EXPECTED_OBSERVATIONS['CLM-80-FEEDBACK'] = {'faulty': {'exit_code': 1,
                                           'fields': True,
                                           'history_unchanged': True,
                                           'no_events': True,
+                                          'plan_matches_execution': True,
                                           'planned_order_exact': True,
                                           'receipt_unchanged': True,
                                           'unstarted_inventory': True},
@@ -6545,6 +6606,7 @@ EXPECTED_OBSERVATIONS['CLM-80-FEEDBACK'] = {'faulty': {'exit_code': 1,
                                           'fields': True,
                                           'history_unchanged': True,
                                           'no_events': True,
+                                          'plan_matches_execution': True,
                                           'planned_order_exact': True,
                                           'receipt_unchanged': True,
                                           'unstarted_inventory': True},

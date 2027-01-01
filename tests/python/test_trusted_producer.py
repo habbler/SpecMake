@@ -218,9 +218,14 @@ def _fake_timing_api(*, mutate=None):
 
 
 def _fake_feedback_structure(kind: str) -> dict[str, dict[str, list[str]]]:
+    # Native unittest discovery sorts method names within each class.
     alpha_one = ["test_alpha.AlphaOne.test_alpha_one", "test_alpha.AlphaOne.test_alpha_two"]
     if kind == "failing":
-        alpha_one.append("test_alpha.AlphaOne.test_alpha_skip")
+        alpha_one = [
+            "test_alpha.AlphaOne.test_alpha_one",
+            "test_alpha.AlphaOne.test_alpha_skip",
+            "test_alpha.AlphaOne.test_alpha_two",
+        ]
     modules: dict[str, dict[str, list[str]]] = {
         "test_alpha": {
             "test_alpha.AlphaOne": alpha_one,
@@ -243,8 +248,8 @@ def _fake_feedback_structure(kind: str) -> dict[str, dict[str, list[str]]]:
             modules["test_zeta_fail"] = {
                 "test_zeta_fail.ZetaError": ["test_zeta_fail.ZetaError.test_zeta_error"],
                 "test_zeta_fail.ZetaFail": [
-                    "test_zeta_fail.ZetaFail.test_zeta_pass",
                     "test_zeta_fail.ZetaFail.test_zeta_fail",
+                    "test_zeta_fail.ZetaFail.test_zeta_pass",
                 ],
             }
         else:
@@ -1005,9 +1010,12 @@ class TrustedProducerTests(unittest.TestCase):
         self.assertEqual(feedback["good"]["result"]["failure"]["affected_before_remaining"], True)
         self.assertTrue(feedback["good"]["result"]["passing"]["plan"]["planned_order_exact"])
         self.assertTrue(feedback["good"]["result"]["failure"]["plan"]["planned_order_exact"])
+        self.assertTrue(feedback["good"]["result"]["passing"]["plan"]["plan_matches_execution"])
+        self.assertTrue(feedback["good"]["result"]["failure"]["plan"]["plan_matches_execution"])
         self.assertTrue(feedback["good"]["result"]["hints"]["unlinked_selection"]["selection_ignored"])
         self.assertTrue(feedback["good"]["result"]["failfast"]["executed_exact"])
         self.assertTrue(feedback["good"]["result"]["failfast"]["no_later_test_events"])
+        self.assertTrue(feedback["good"]["result"]["failfast"]["plan_matches_execution"])
         self.assertTrue(feedback["good"]["result"]["plan_fallback"]["planned_order_exact"])
         self.assertEqual(feedback["good"]["result"]["history"]["feedback_survives_focused"], True)
         self.assertEqual(feedback["good"]["result"]["failfast"]["receipt_unchanged"], True)
@@ -1350,6 +1358,50 @@ class TrustedProducerTests(unittest.TestCase):
             self.assertNotEqual(broken, evaluator.EXPECTED_OBSERVATIONS["CLM-80-FEEDBACK"])
             with self.assertRaises(SystemExit):
                 evaluator._validate_observations("CLM-80-FEEDBACK", broken)
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate = _feedback_candidate(Path(tmp))
+            good_runner = _fake_feedback_runner()
+
+            def declaration_order_plan(
+                fixture: Path, args: list[str]
+            ) -> subprocess.CompletedProcess[str]:
+                proc = good_runner(fixture, args)
+                if fixture.name == "failing" and "--plan" in args:
+                    path = fixture / ".build/test-feedback-diagnostic.json"
+                    record = json.loads(path.read_text(encoding="utf-8"))
+                    for group in record.get("planned_order", []):
+                        if group.get("class") == "test_alpha.AlphaOne":
+                            group["tests"] = [
+                                "test_alpha.AlphaOne.test_alpha_one",
+                                "test_alpha.AlphaOne.test_alpha_two",
+                                "test_alpha.AlphaOne.test_alpha_skip",
+                            ]
+                        elif group.get("class") == "test_zeta_fail.ZetaFail":
+                            group["tests"] = [
+                                "test_zeta_fail.ZetaFail.test_zeta_pass",
+                                "test_zeta_fail.ZetaFail.test_zeta_fail",
+                            ]
+                    _write_json(path, record)
+                return proc
+
+            with (
+                mock.patch.object(evaluator, "_run_recorder", side_effect=declaration_order_plan),
+                mock.patch.object(
+                    evaluator, "_run_focused_feedback", side_effect=_fake_focused_feedback()
+                ),
+            ):
+                wrong_order = evaluator._scenario_feedback(candidate)
+            self.assertNotEqual(wrong_order, evaluator.EXPECTED_OBSERVATIONS["CLM-80-FEEDBACK"])
+            self.assertEqual(wrong_order["good"]["exit_code"], 1)
+            self.assertEqual(wrong_order["good"]["reason"], "early feedback observation mismatch")
+            self.assertFalse(
+                wrong_order["good"]["result"]["failure"]["plan"]["planned_order_exact"]
+            )
+            self.assertFalse(
+                wrong_order["good"]["result"]["failure"]["plan"]["plan_matches_execution"]
+            )
+            with self.assertRaises(SystemExit):
+                evaluator._validate_observations("CLM-80-FEEDBACK", wrong_order)
 
     def test_timing_scenario_failure_and_unavailable_controls(self) -> None:
         """TEST-412 / AC-73: Timing, exit, duplicate and standard-output faults fail closed."""
