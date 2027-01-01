@@ -12508,6 +12508,419 @@
       "reason": "Shared preservation across PR 34 architecture-review fixes (6 shared inputs: validator:bindings, validator:bindings:implementations/python/evidence_guidance.py, validator:bindings:implementations/python/mutation.py, validator:bindings:implementations/python/python_coverage.py...): existing FR/AC contracts preserved; all 341 unit tests, bindings (600/672, 0 errors), core validator, and Python 3.10/3.12 strict type checks pass.",
       "version": 2
     },
+    "3ea797f9c334d0f1a37ebd6e7e44ee35f6acf6ce90e8c039defc8da42d00c40a": {
+      "authority": "SpecMake independent preservation review ses_d2d951533ffepoUw57XKES6usA",
+      "baseline": "b9968c1d6acc9ef7f7edfb5e7ec49b8b6184732e",
+      "consumers": {
+        "FR-04": {
+          "cases": [
+            "AC-03"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_unnecessary",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "ac8586d5773585400e26abcfdb08cbeb6faf30c98ba6973e0628d054d7e97be1"
+        },
+        "FR-05": {
+          "cases": [
+            "AC-04"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_conflict",
+            "test_bootstrap.Bootstrap.test_targets",
+            "test_controlled.Controlled.test_conflicts",
+            "test_controlled.Controlled.test_generate",
+            "test_controlled.Controlled.test_owners",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "d288f2a99ddb8d557dd49d83b3f0b54de8bd50a8e5cd3fd5ea27d304dfe775aa"
+        },
+        "FR-06": {
+          "cases": [
+            "AC-04",
+            "AC-08",
+            "AC-25"
+          ],
+          "checks": [
+            "test_comparison.Comparison.test_allowed",
+            "test_comparison.Comparison.test_inconclusive",
+            "test_comparison.Comparison.test_protected",
+            "test_comparison.Comparison.test_replacement",
+            "test_comparison.Comparison.test_scope",
+            "test_comparison.Comparison.test_shared_error",
+            "test_comparison.Comparison.test_single",
+            "test_obligations.Obligations.test_receipt",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_unknown",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "1a874c6ca9e9e19175e61eac3eddb6ded914aecd1eb6f3cb87918baa8c8f156a"
+        },
+        "FR-07": {
+          "cases": [
+            "AC-01",
+            "AC-08"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_recover",
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_revisions",
+            "test_obligations.Obligations.test_group_recovery",
+            "test_obligations.Obligations.test_receipt",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "e8e3e8698708445ad971b9ccff73e99a532b50295a095c320f79ad4d7454ed48"
+        },
+        "FR-10": {
+          "cases": [
+            "AC-08"
+          ],
+          "checks": [
+            "test_obligations.Obligations.test_blockers",
+            "test_obligations.Obligations.test_publish_once",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_projects.Projects.test_tracker_round_trip",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "c1a447766f3a4bcb6368f092e42dc7c6fd237569df99a8d4714282f2744f2cc2"
+        },
+        "FR-12": {
+          "cases": [
+            "AC-10"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_input_race",
+            "test_adoption.Adoption.test_obligation",
+            "test_adoption.Adoption.test_one_cent",
+            "test_adoption.Adoption.test_review_boundary",
+            "test_adoption.Adoption.test_unknown",
+            "test_adoption.Adoption.test_upstream",
+            "test_adoption.Adoption.test_validate",
+            "test_development.ScopedReview.test_declared_oracle_and_test_prefix_classification",
+            "test_development.ScopedReview.test_owned_templates_and_foreign_sources",
+            "test_development.ScopedReview.test_polyglot_validator_backed_scoped_reviews",
+            "test_development.ScopedReview.test_retained_review_preview",
+            "test_development.ScopedReview.test_review_baseline_and_validator",
+            "test_development.ScopedReview.test_review_checklist",
+            "test_development.ScopedReview.test_review_closure",
+            "test_development.ScopedReview.test_review_shared_inputs",
+            "test_development.ScopedReview.test_scoped_review",
+            "test_development.ScopedReview.test_shared_deduplication_and_compaction",
+            "test_development.ScopedReview.test_shared_implementation_bindings",
+            "test_development.ScopedReview.test_shared_multi_baseline_cohorts",
+            "test_development.ScopedReview.test_shared_preservation",
+            "test_development.ScopedReview.test_shared_preservation_groups",
+            "test_development.ScopedReview.test_shared_review_write_race",
+            "test_development.ScopedReview.test_shared_validator_only_subject",
+            "test_development.ScopedReview.test_validator_runtime_note_preserves_review",
+            "test_histories.Histories.test_evidence",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "4765da45ce80cc638602f7214a7f68740b6d6c2dd48a0a5a86756fdb09cf8210"
+        },
+        "FR-13": {
+          "cases": [
+            "AC-11"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_edited_and_concurrent",
+            "test_adoption.Adoption.test_mixed",
+            "test_adoption.Adoption.test_protected",
+            "test_adoption.Adoption.test_rollback",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "b3c3f9bfc84af3c03cb81d15c4101baecd582d34daab63c8f18abd1e0f9629ea"
+        },
+        "FR-17": {
+          "cases": [
+            "AC-15"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_external",
+            "test_semantic.Graph.test_lineage",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "4e1cf74d66ed050bd28ac542b632bc0eecd3de9fe5c261fc7d895e6d136a8d29"
+        },
+        "FR-19": {
+          "cases": [
+            "AC-17"
+          ],
+          "checks": [
+            "test_histories.Histories.test_propagation",
+            "test_queries.Queries.test_collection",
+            "test_queries.Queries.test_incomplete_absence",
+            "test_queries.Queries.test_retired_member",
+            "test_queries.Queries.test_signature",
+            "test_queries.Queries.test_switch",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_property_reads",
+            "test_semantic.Graph.test_scope_and_version",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "b02067cff2ecccb12600c0cc54884e01b75a9557d3f97c36a5ec03b920bf7145"
+        },
+        "FR-20": {
+          "cases": [
+            "AC-18"
+          ],
+          "checks": [
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_diamond",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_integrity",
+            "test_incremental.Replay.test_revisions",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_warm_cold",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "aad236b3afabf16631cfc315409704e0c31708ecfd5d692e955f1deda9ca4676"
+        },
+        "FR-23": {
+          "cases": [
+            "AC-21"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_one_cent",
+            "test_receipts.Receipts.test_claim_receipt",
+            "test_receipts.Receipts.test_equal_witness",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_runtime_compatible_policy",
+            "test_revalidation.Revalidation.test_runtime_floor_invalid_policy_and_malformed_provenance",
+            "test_revalidation.Revalidation.test_runtime_minor_and_exact_policies",
+            "test_revalidation.Revalidation.test_runtime_non_python_target",
+            "test_revalidation.Revalidation.test_support",
+            "test_revalidation.Revalidation.test_switch",
+            "test_revalidation.Revalidation.test_unknown",
+            "test_semantic.Graph.test_assurance",
+            "test_semantic.Graph.test_property_reads",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "d4289bd7974e36336ae6874f4dde6659de8e39b950e89fb2550136fca1ed4929"
+        },
+        "FR-24": {
+          "cases": [
+            "AC-22"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_blocker",
+            "test_controlled.Controlled.test_candidate_edit",
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_one_cent",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_protected",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_staged_writes",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_workspace_addition",
+            "test_histories.Histories.test_repair",
+            "test_semantic.Graph.test_trial",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "0999b2c9d618a25ef987d28f83e2bd3428bb759423752833da5f1d54f6d5ce3b"
+        }
+      },
+      "entries": {
+        "shared:tools/readiness_evidence.py": [
+          "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+          "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+        ],
+        "validator:bindings": [
+          "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+          "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+          "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+        ]
+      },
+      "evidence": "AC-73 TEST-406 TEST-411; 393 test recorder /tmp/opencode/47-producer/full-suite.log; prior #65 decision 48b35a78479f; group 609ee7f9",
+      "execution": "badc90e28d880a33275fe39a8f50f783541643e39924c36e2d05b2cc09575aff",
+      "plan": "6337dd62998a9665da35e3b5013876bc310c2577fa55eeb129c25a3ffd1f48c5",
+      "reason": "Independent review ses_d2d951533ffepoUw57XKES6usA verified correction patch ea72bc3b42dfa91b892a3a5f6e549a76eb7e0c6a7a0310bbfcc271824c2b5043: only the unenrolled CLM-80 native unittest discovery-order expectation changes from the previously accepted producer, with AC-80 digest unchanged, 12 enrolled claims and other scenarios preserved. AC-73 TEST-406 test_trusted_producer.TrustedProducerTests.test_existing_frozen_expectations_preserved and TEST-411 test_trusted_producer.TrustedProducerTests.test_timing_scenario_good_fixture_durable_observation passed; final exact candidate 393 tests passed in 786.053s, readiness 12/12 supported with prior external ledger, staged hook passed. Complete joint preservation of producer and bindings/evidence_guidance for the 12 consumers. Validator transitions are exactly those independently supported by prior #65 decision 48b35a78479f (group 609ee7f9); only the producer endpoint changes to c79fb7a4.",
+      "version": 2
+    },
     "3f188b6f5b2bf2714e8d6723f50cf83a0ebf687fb6c1a84624ef8311f3cced3a": {
       "authority": "Codex independent coordinator, authorized by maintainer",
       "baseline": "58cc72cb946702a04c51485dabfd91594ab42a83",
@@ -41717,6 +42130,900 @@
       "execution": "1da1e8f9b086d391cb356853d3a72ce0e0f7d862c0f64dcb1975986b531313e4",
       "plan": "bdb196a5ecbbbceb55eb8b81b3510ec79d3a7475a0a7b28ce469e69b326d70bc",
       "reason": "Shared preservation across PR 34 architecture-review fixes (4 shared inputs: implementation:implementations/python/mutation.py, shared:metadata/mutation-policy.json, validator:bindings, validator:bindings:implementations/python/mutation.py): existing FR/AC contracts preserved; all 341 unit tests, bindings (600/672, 0 errors), core validator, and Python 3.10/3.12 strict type checks pass.",
+      "version": 2
+    },
+    "d82091393e586481b3c912d268fee97d42217bd07d0b973e95a9e4bbe16e0d06": {
+      "authority": "SpecMake independent preservation review ses_d2d951533ffepoUw57XKES6usA",
+      "baseline": "b9968c1d6acc9ef7f7edfb5e7ec49b8b6184732e",
+      "consumers": {
+        "FR-04": {
+          "cases": [
+            "AC-03"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_unnecessary",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "ac8586d5773585400e26abcfdb08cbeb6faf30c98ba6973e0628d054d7e97be1"
+        },
+        "FR-05": {
+          "cases": [
+            "AC-04"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_conflict",
+            "test_bootstrap.Bootstrap.test_targets",
+            "test_controlled.Controlled.test_conflicts",
+            "test_controlled.Controlled.test_generate",
+            "test_controlled.Controlled.test_owners",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "d288f2a99ddb8d557dd49d83b3f0b54de8bd50a8e5cd3fd5ea27d304dfe775aa"
+        },
+        "FR-06": {
+          "cases": [
+            "AC-04",
+            "AC-08",
+            "AC-25"
+          ],
+          "checks": [
+            "test_comparison.Comparison.test_allowed",
+            "test_comparison.Comparison.test_inconclusive",
+            "test_comparison.Comparison.test_protected",
+            "test_comparison.Comparison.test_replacement",
+            "test_comparison.Comparison.test_scope",
+            "test_comparison.Comparison.test_shared_error",
+            "test_comparison.Comparison.test_single",
+            "test_obligations.Obligations.test_receipt",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_unknown",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "1a874c6ca9e9e19175e61eac3eddb6ded914aecd1eb6f3cb87918baa8c8f156a"
+        },
+        "FR-07": {
+          "cases": [
+            "AC-01",
+            "AC-08"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_recover",
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_revisions",
+            "test_obligations.Obligations.test_group_recovery",
+            "test_obligations.Obligations.test_receipt",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "e8e3e8698708445ad971b9ccff73e99a532b50295a095c320f79ad4d7454ed48"
+        },
+        "FR-09": {
+          "cases": [
+            "AC-07"
+          ],
+          "checks": [
+            "test_projects.Projects.test_escape",
+            "test_projects.Projects.test_existing",
+            "test_projects.Projects.test_new",
+            "test_projects.Projects.test_polyglot_and_custom_format_discovery"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "79a398959f6d02850542712047f9c1207f95d5e455386e320a7833a639a74524"
+        },
+        "FR-10": {
+          "cases": [
+            "AC-08"
+          ],
+          "checks": [
+            "test_obligations.Obligations.test_blockers",
+            "test_obligations.Obligations.test_publish_once",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_projects.Projects.test_tracker_round_trip",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "c1a447766f3a4bcb6368f092e42dc7c6fd237569df99a8d4714282f2744f2cc2"
+        },
+        "FR-11": {
+          "cases": [
+            "AC-09"
+          ],
+          "checks": [
+            "test_development.Development.test_acceptance_and_mapping",
+            "test_development.Development.test_active_blockers",
+            "test_development.Development.test_blocker",
+            "test_development.Development.test_deferred",
+            "test_development.Development.test_missing",
+            "test_development.Development.test_record_refresh_cannot_approve",
+            "test_development.Development.test_released_needs_review",
+            "test_development.Development.test_stale",
+            "test_development.Development.test_views"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "6b1fea35a5a0ac81975a03214a3e327ca51fa6da32984fbb1b447026b9a6f5df"
+        },
+        "FR-12": {
+          "cases": [
+            "AC-10"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_input_race",
+            "test_adoption.Adoption.test_obligation",
+            "test_adoption.Adoption.test_one_cent",
+            "test_adoption.Adoption.test_review_boundary",
+            "test_adoption.Adoption.test_unknown",
+            "test_adoption.Adoption.test_upstream",
+            "test_adoption.Adoption.test_validate",
+            "test_development.ScopedReview.test_declared_oracle_and_test_prefix_classification",
+            "test_development.ScopedReview.test_owned_templates_and_foreign_sources",
+            "test_development.ScopedReview.test_polyglot_validator_backed_scoped_reviews",
+            "test_development.ScopedReview.test_retained_review_preview",
+            "test_development.ScopedReview.test_review_baseline_and_validator",
+            "test_development.ScopedReview.test_review_checklist",
+            "test_development.ScopedReview.test_review_closure",
+            "test_development.ScopedReview.test_review_shared_inputs",
+            "test_development.ScopedReview.test_scoped_review",
+            "test_development.ScopedReview.test_shared_deduplication_and_compaction",
+            "test_development.ScopedReview.test_shared_implementation_bindings",
+            "test_development.ScopedReview.test_shared_multi_baseline_cohorts",
+            "test_development.ScopedReview.test_shared_preservation",
+            "test_development.ScopedReview.test_shared_preservation_groups",
+            "test_development.ScopedReview.test_shared_review_write_race",
+            "test_development.ScopedReview.test_shared_validator_only_subject",
+            "test_development.ScopedReview.test_validator_runtime_note_preserves_review",
+            "test_histories.Histories.test_evidence",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "4765da45ce80cc638602f7214a7f68740b6d6c2dd48a0a5a86756fdb09cf8210"
+        },
+        "FR-13": {
+          "cases": [
+            "AC-11"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_edited_and_concurrent",
+            "test_adoption.Adoption.test_mixed",
+            "test_adoption.Adoption.test_protected",
+            "test_adoption.Adoption.test_rollback",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "b3c3f9bfc84af3c03cb81d15c4101baecd582d34daab63c8f18abd1e0f9629ea"
+        },
+        "FR-14": {
+          "cases": [
+            "AC-12"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_adoption.Adoption.test_polyglot_agent_profiles",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "247e0b5fc68f2c615d2a2650361f4f181e3c4de3322e991d689d760035f782e8"
+        },
+        "FR-15": {
+          "cases": [
+            "AC-13"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_profile"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "789058948ba10ab598d74771013228e73bf153fdee855933c28cbd266b90b9a2"
+        },
+        "FR-16": {
+          "cases": [
+            "AC-14"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_import",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_roundtrip",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "8271264dac890c2057990e7c6c47108d90f138a9505ccc61172a1cf8b650e81b"
+        },
+        "FR-17": {
+          "cases": [
+            "AC-15"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_external",
+            "test_semantic.Graph.test_lineage",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "4e1cf74d66ed050bd28ac542b632bc0eecd3de9fe5c261fc7d895e6d136a8d29"
+        },
+        "FR-18": {
+          "cases": [
+            "AC-16"
+          ],
+          "checks": [
+            "test_histories.Histories.test_graphs",
+            "test_queries.Queries.test_history",
+            "test_queries.Queries.test_removed_edge",
+            "test_queries.Queries.test_scope",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_queries",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "a2f5a243e053b47674a75b21d09204abab444b6560f2a61e854b9757f9c0af24"
+        },
+        "FR-19": {
+          "cases": [
+            "AC-17"
+          ],
+          "checks": [
+            "test_histories.Histories.test_propagation",
+            "test_queries.Queries.test_collection",
+            "test_queries.Queries.test_incomplete_absence",
+            "test_queries.Queries.test_retired_member",
+            "test_queries.Queries.test_signature",
+            "test_queries.Queries.test_switch",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_property_reads",
+            "test_semantic.Graph.test_scope_and_version",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "b02067cff2ecccb12600c0cc54884e01b75a9557d3f97c36a5ec03b920bf7145"
+        },
+        "FR-20": {
+          "cases": [
+            "AC-18"
+          ],
+          "checks": [
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_diamond",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_integrity",
+            "test_incremental.Replay.test_revisions",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_warm_cold",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "aad236b3afabf16631cfc315409704e0c31708ecfd5d692e955f1deda9ca4676"
+        },
+        "FR-21": {
+          "cases": [
+            "AC-19"
+          ],
+          "checks": [
+            "test_python_provider.PythonProvider.test_canonical_ast_across_versions",
+            "test_python_provider.PythonProvider.test_conditional_and_deferred",
+            "test_python_provider.PythonProvider.test_dynamic_and_nested",
+            "test_python_provider.PythonProvider.test_lambda_scope",
+            "test_python_provider.PythonProvider.test_missing_scope",
+            "test_python_provider.PythonProvider.test_parse_recovery",
+            "test_python_provider.PythonProvider.test_rebinding",
+            "test_python_provider.PythonProvider.test_sentinel_and_spans",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_static"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "443c10c3e1224cd7719b081cab79e584f42e2c40379d4c497b0049ea6f09fa18"
+        },
+        "FR-23": {
+          "cases": [
+            "AC-21"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_one_cent",
+            "test_receipts.Receipts.test_claim_receipt",
+            "test_receipts.Receipts.test_equal_witness",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_runtime_compatible_policy",
+            "test_revalidation.Revalidation.test_runtime_floor_invalid_policy_and_malformed_provenance",
+            "test_revalidation.Revalidation.test_runtime_minor_and_exact_policies",
+            "test_revalidation.Revalidation.test_runtime_non_python_target",
+            "test_revalidation.Revalidation.test_support",
+            "test_revalidation.Revalidation.test_switch",
+            "test_revalidation.Revalidation.test_unknown",
+            "test_semantic.Graph.test_assurance",
+            "test_semantic.Graph.test_property_reads",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "d4289bd7974e36336ae6874f4dde6659de8e39b950e89fb2550136fca1ed4929"
+        },
+        "FR-24": {
+          "cases": [
+            "AC-22"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_blocker",
+            "test_controlled.Controlled.test_candidate_edit",
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_one_cent",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_protected",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_staged_writes",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_workspace_addition",
+            "test_histories.Histories.test_repair",
+            "test_semantic.Graph.test_trial",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "0999b2c9d618a25ef987d28f83e2bd3428bb759423752833da5f1d54f6d5ce3b"
+        },
+        "FR-25": {
+          "cases": [
+            "AC-24"
+          ],
+          "checks": [
+            "test_exploration.Exploration.test_proposals",
+            "test_exploration.Exploration.test_receipt_and_open_decision",
+            "test_exploration.Exploration.test_revision",
+            "test_exploration.Exploration.test_scoped_witnesses",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "c98f0410b32ed1a68e6d0fa1b5a812d67076f91fbe2f3b4fb54b3c9a92c28f67"
+        },
+        "FR-26": {
+          "cases": [
+            "AC-26",
+            "AC-27"
+          ],
+          "checks": [
+            "test_selfhost.SelfHosting.test_audit",
+            "test_selfhost.SelfHosting.test_coverage",
+            "test_selfhost.SelfHosting.test_drill",
+            "test_selfhost.SelfHosting.test_polyglot_semantic_inventory_and_symbols",
+            "test_selfhost.SelfHosting.test_verification_links",
+            "validator:bindings",
+            "validator:core"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "dfb9ae2d1a05bac4fd6139816139859cdb4414933bf2d8501f8cb66030cd72a1"
+        },
+        "FR-30": {
+          "cases": [
+            "AC-31"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_bad_selectors",
+            "test_relevance.RelevanceTests.test_cycle",
+            "test_relevance.RelevanceTests.test_diagrams",
+            "test_relevance.RelevanceTests.test_inheritance_and_evidence",
+            "test_relevance.RelevanceTests.test_partial",
+            "test_relevance.RelevanceTests.test_prerequisite_is_not_implicit_scope",
+            "test_relevance.RelevanceTests.test_union_preserves_pairings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "50e10da5edf7c76ce00cf82f90182f38d1623b30103b9d74e05c5c78c4813ae9"
+        },
+        "FR-31": {
+          "cases": [
+            "AC-32"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_coverage_fallback",
+            "test_relevance.RelevanceTests.test_focused_execution",
+            "test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner",
+            "test_relevance.RelevanceTests.test_static_selection"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "2b6927071cf5ec136cac92908e768ed0b28a764bf81fc41bd692a1650e2bc0bb"
+        },
+        "FR-32": {
+          "cases": [
+            "AC-33"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_framework_coverage"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "fb73a0235e11df08d9ef7afdb281159cb14e9873e55133d2e7c7da38918ec00d"
+        },
+        "FR-33": {
+          "cases": [
+            "AC-34"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_installed_contracts"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "75c80749b96b02b22fad938d9f76be18d9bb770877f6c7147aeb3e3fb5c53c88"
+        },
+        "FR-34": {
+          "cases": [
+            "AC-35"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_incremental_identity",
+            "test_relevance_adoption.Adoption.test_invalid_models",
+            "test_relevance_adoption.Adoption.test_staged_relevance"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "5170b71302489d1fbe4dd6b3ae6a9c1fbe88aa3b56163114c15f92dc187a9315"
+        },
+        "FR-35": {
+          "cases": [
+            "AC-36"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_framework_omissions",
+            "test_relevance_review.Review.test_independent_signals",
+            "test_relevance_review.Review.test_recorded_history",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "5afae63eced45936555f85b25f6873a91fdf70e3dd14fd1ff611c078aff22e81"
+        },
+        "FR-36": {
+          "cases": [
+            "AC-37"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_disposition_freshness",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "ae4bc91805790583da87c0e9b39df2e828adfc3321c40abd8ec9ff788ba0d54e"
+        },
+        "FR-37": {
+          "cases": [
+            "AC-38"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_incremental_review"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "a8fcd68c483432f96975468fdc5eecf3605dfa58a6d74c4dde077c750679c200"
+        },
+        "FR-38": {
+          "cases": [
+            "AC-39"
+          ],
+          "checks": [
+            "test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node",
+            "test_reflective_registry.ReflectiveRegistry.test_authority_boundary_instances_cannot_modify_registry",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_revalidation_with_projected_definitions",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses",
+            "test_reflective_registry.ReflectiveRegistry.test_collection_scopes_preserve_legacy_members",
+            "test_reflective_registry.ReflectiveRegistry.test_every_schema_recheck_has_schema_traversal_witness",
+            "test_reflective_registry.ReflectiveRegistry.test_historical_profile_interpretation",
+            "test_reflective_registry.ReflectiveRegistry.test_invalid_candidate_preserves_prior_generation",
+            "test_reflective_registry.ReflectiveRegistry.test_partial_snapshot_gaps_preserved_in_schema_inspection",
+            "test_reflective_registry.ReflectiveRegistry.test_reorder_invariance",
+            "test_reflective_registry.ReflectiveRegistry.test_roundtrip_and_query_interface",
+            "test_reflective_registry.ReflectiveRegistry.test_schema_aware_queries_and_invalidation",
+            "test_reflective_registry.ReflectiveRegistry.test_targeted_invalidation_on_endpoint_change",
+            "test_reflective_registry.ReflectiveRegistry.test_tracked_reads_and_generalized_schema_recheck_property",
+            "test_reflective_registry.ReflectiveRegistry.test_unsupported_builtin_role_rejected_preserving_prior_generation"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "3a5c5d1a673cb7ea7aa82d6ccc6ad6834f6513c3423e3cd23cb24dc02c4e5048"
+        },
+        "FR-39": {
+          "cases": [
+            "AC-40"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_domain_dimensions",
+            "test_relevance.RelevanceTests.test_framework_context_parity",
+            "test_relevance.RelevanceTests.test_model_projection"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "c101faa6319ea49031da0ed4694ec81be230f4a1c45d2c1db843518f2623cffd"
+        },
+        "FR-40": {
+          "cases": [
+            "AC-41"
+          ],
+          "checks": [
+            "test_capabilities.Capabilities.test_bindings",
+            "test_capabilities.Capabilities.test_catalog",
+            "test_capabilities.Capabilities.test_composition",
+            "test_capabilities.Capabilities.test_effect_boundary",
+            "test_capabilities.Capabilities.test_gaps",
+            "test_capabilities.Capabilities.test_no_authority_in_request",
+            "test_capabilities.Capabilities.test_version_evidence"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "7a892357d52908be7bef72ebf7845e5bf2d50591471e4bebfe47b74a5f91ed59"
+        },
+        "FR-41": {
+          "cases": [
+            "AC-42"
+          ],
+          "checks": [
+            "test_rules.Rules.test_cli_isolation",
+            "test_rules.Rules.test_completeness",
+            "test_rules.Rules.test_fixed_point",
+            "test_rules.Rules.test_invalid_rules",
+            "test_rules.Rules.test_mandatory_validator",
+            "test_rules.Rules.test_separate_support",
+            "test_rules.Rules.test_strata",
+            "test_rules.Rules.test_uncertain_solver"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "a4f25c7789bee86d3fce578b9519aea9a9c88833936b560ce1bb04e8c1079d78"
+        },
+        "FR-42": {
+          "cases": [
+            "AC-43"
+          ],
+          "checks": [
+            "test_learning.Learning.test_history",
+            "test_learning.Learning.test_independent_decision",
+            "test_learning.Learning.test_invalid_isolation",
+            "test_learning.Learning.test_no_self_approval",
+            "test_learning.Learning.test_other_candidates",
+            "test_learning.Learning.test_owner_omission",
+            "test_learning.Learning.test_uncommitted_review",
+            "test_learning.Learning.test_unresolved"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "f3ae45feb9f70c29d2ca9cabd5f2ad3a4698be25c938d461f25e076aa2e36b61"
+        },
+        "FR-43": {
+          "cases": [
+            "AC-44"
+          ],
+          "checks": [
+            "test_composition.Composition.test_ambiguity",
+            "test_composition.Composition.test_cli",
+            "test_composition.Composition.test_identity",
+            "test_composition.Composition.test_imports",
+            "test_composition.Composition.test_invalidation",
+            "test_composition.Composition.test_other_domain",
+            "test_composition.Composition.test_scoped_review",
+            "test_composition.Composition.test_types"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "65951bc5de390db3f955e351ea04b4fd98f022e3dffe85269af023c0a164ca52"
+        },
+        "FR-44": {
+          "cases": [
+            "AC-45"
+          ],
+          "checks": [
+            "test_assessment.Assessment.test_false_support",
+            "test_assessment.Assessment.test_invalid_cli",
+            "test_assessment.Assessment.test_inventory",
+            "test_assessment.Assessment.test_permissions",
+            "test_assessment.Assessment.test_protected",
+            "test_assessment.Assessment.test_reviewed_change",
+            "test_assessment.Assessment.test_untrusted_kernel"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "8423e6b7ed78a191b8c6744d741ae3db15ebf55ab63d84d61ca633d0c3ec97c7"
+        },
+        "FR-45": {
+          "cases": [
+            "AC-46"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_decisions"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "b8954bda8c58c5421fc66db42f637f18d1d3513cf2050d25d1cd37b52063edb1"
+        },
+        "FR-46": {
+          "cases": [
+            "AC-47"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_guidance.Guidance.test_specialists"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "92aa6604ac81dda562407547ae2055de12e9f05b93613f2c603ade6cb7d5ea19"
+        },
+        "FR-47": {
+          "cases": [
+            "AC-48"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_coverage"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ]
+          },
+          "original": "cef20da55c8deff09a9541c9b86f19ef51599e6a260da31e3633c253bad312fe"
+        }
+      },
+      "entries": {
+        "shared:tools/readiness_evidence.py": [
+          "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+          "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+        ]
+      },
+      "evidence": "AC-73 TEST-406 TEST-411; 393 test recorder /tmp/opencode/47-producer/full-suite.log; prior producer decision beab1c6fb25e; group 80dcc59c",
+      "execution": "badc90e28d880a33275fe39a8f50f783541643e39924c36e2d05b2cc09575aff",
+      "plan": "681b5aa83af8b07c6bdffb6b4922076ba0a55f3065b00f045ad20be7b585b963",
+      "reason": "Independent review ses_d2d951533ffepoUw57XKES6usA verified correction patch ea72bc3b42dfa91b892a3a5f6e549a76eb7e0c6a7a0310bbfcc271824c2b5043: only the unenrolled CLM-80 native unittest discovery-order expectation changes from the previously accepted producer, with AC-80 digest unchanged, 12 enrolled claims and other scenarios preserved. AC-73 TEST-406 test_trusted_producer.TrustedProducerTests.test_existing_frozen_expectations_preserved and TEST-411 test_trusted_producer.TrustedProducerTests.test_timing_scenario_good_fixture_durable_observation passed; final exact candidate 393 tests passed in 786.053s, readiness 12/12 supported with prior external ledger, staged hook passed. Shared producer-only preservation for the 26 consumers whose complete change is the readiness evaluator. Prior producer decision beab1c6fb25e (group 80dcc59c) supported original to a3f240e8; current independently reviewed endpoint is c79fb7a4. The 13 joint consumers are separately fully supported by the exact combined decisions above.",
+      "version": 2
+    },
+    "d859589f08f2185e00949a9958a36592ad974513df01b4a64be80e6cafc29db9": {
+      "authority": "SpecMake independent preservation review ses_d2d951533ffepoUw57XKES6usA",
+      "baseline": "b9968c1d6acc9ef7f7edfb5e7ec49b8b6184732e",
+      "consumers": {
+        "FR-26": {
+          "cases": [
+            "AC-26",
+            "AC-27"
+          ],
+          "checks": [
+            "test_selfhost.SelfHosting.test_audit",
+            "test_selfhost.SelfHosting.test_coverage",
+            "test_selfhost.SelfHosting.test_drill",
+            "test_selfhost.SelfHosting.test_polyglot_semantic_inventory_and_symbols",
+            "test_selfhost.SelfHosting.test_verification_links",
+            "validator:bindings",
+            "validator:core"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+              "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+            ],
+            "validator:bindings": [
+              "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+              "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+            ],
+            "validator:bindings:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ],
+            "validator:core": [
+              "e13d522d9e63d1004e72c7d183b51ad94f889080aa2d91cff5796e66ac564a4c",
+              "4a1342095bc1ac535e6859fd9ee327530b8f69f181e60162ec3996262943b327"
+            ],
+            "validator:core:implementations/python/evidence_guidance.py": [
+              "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+              "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+            ]
+          },
+          "original": "dfb9ae2d1a05bac4fd6139816139859cdb4414933bf2d8501f8cb66030cd72a1"
+        }
+      },
+      "entries": {
+        "shared:tools/readiness_evidence.py": [
+          "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+          "c79fb7a4ee1432dd94e00009d2414eac3392e594c7f0104d166ce146ce15b509"
+        ],
+        "validator:bindings": [
+          "2f92b08d82f45ee7849415550b07f2767e3e5803e58b2a1859791db4881c95c2",
+          "0a8be80c63a183c1a6d414149664207e896afd8436f9362dab4a949f1b4b517b"
+        ],
+        "validator:bindings:implementations/python/evidence_guidance.py": [
+          "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+          "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+        ],
+        "validator:core": [
+          "e13d522d9e63d1004e72c7d183b51ad94f889080aa2d91cff5796e66ac564a4c",
+          "4a1342095bc1ac535e6859fd9ee327530b8f69f181e60162ec3996262943b327"
+        ],
+        "validator:core:implementations/python/evidence_guidance.py": [
+          "987a07232230468b72c49d435b7241055a4fe3985759122e8cfb3911c0710448",
+          "26af1ec797a3017ef7b1a02993d5caa0d05772adcecb9c67d431a4414ae6e102"
+        ]
+      },
+      "evidence": "AC-73 TEST-406 TEST-411; 393 test recorder /tmp/opencode/47-producer/full-suite.log; prior #65 decision 1f739ee055b7; group 3ebb0f09; TEST-391 TEST-392",
+      "execution": "badc90e28d880a33275fe39a8f50f783541643e39924c36e2d05b2cc09575aff",
+      "plan": "a1f8afcaf5cb134bdc68b6a36b460996af6a28e151d3ee14bb8466ae2dc0148f",
+      "reason": "Independent review ses_d2d951533ffepoUw57XKES6usA verified correction patch ea72bc3b42dfa91b892a3a5f6e549a76eb7e0c6a7a0310bbfcc271824c2b5043: only the unenrolled CLM-80 native unittest discovery-order expectation changes from the previously accepted producer, with AC-80 digest unchanged, 12 enrolled claims and other scenarios preserved. AC-73 TEST-406 test_trusted_producer.TrustedProducerTests.test_existing_frozen_expectations_preserved and TEST-411 test_trusted_producer.TrustedProducerTests.test_timing_scenario_good_fixture_durable_observation passed; final exact candidate 393 tests passed in 786.053s, readiness 12/12 supported with prior external ledger, staged hook passed. Complete joint preservation for FR-26 AC-26/AC-27 of producer, bindings and core. Prior #65 decision 1f739ee055b7 (group 3ebb0f09) covers identical validator/evidence_guidance transitions; only the producer endpoint changes. TEST-391 test_evidence_guidance.EvidenceGuidanceTests.test_binding_digest_memo_exact_values_parse_counts_and_errors and TEST-392 test_evidence_guidance.EvidenceGuidanceTests.test_binding_digest_memo_rechecks_current_bytes_and_rejects_unsafe_paths supported the prior validator change.",
       "version": 2
     },
     "d8d934f4f6e5d813acb2b8359ca065e8ebbb68a9d644fa9a23896e95fea98735": {
