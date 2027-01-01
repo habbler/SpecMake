@@ -3940,6 +3940,829 @@
       "reason": "Shared preservation across PR 34 architecture-review fixes (3 shared inputs: shared:metadata/mutation-policy.json, validator:bindings, validator:bindings:implementations/python/mutation.py): existing FR/AC contracts preserved; all 341 unit tests, bindings (600/672, 0 errors), core validator, and Python 3.10/3.12 strict type checks pass.",
       "version": 2
     },
+    "1f4986d7879577fa5bd2e1dbc3259d1d166f80261379c44c952cac7def40b180": {
+      "authority": "Codex independent integration reviewer",
+      "baseline": "9fbf369a6b90767f764509ba439798e90a744bb4",
+      "consumers": {
+        "FR-04": {
+          "cases": [
+            "AC-03"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_unnecessary",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "18425f9f4d26900ab3c7dc55e8b1aa4146980ad605d290940fb140a4449cadb1"
+        },
+        "FR-05": {
+          "cases": [
+            "AC-04"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_conflict",
+            "test_bootstrap.Bootstrap.test_targets",
+            "test_controlled.Controlled.test_conflicts",
+            "test_controlled.Controlled.test_generate",
+            "test_controlled.Controlled.test_owners",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "8aed34468424798222a90cec5eace63f628a4eff5a42b78b55881d06ecef82b6"
+        },
+        "FR-06": {
+          "cases": [
+            "AC-04",
+            "AC-08",
+            "AC-25"
+          ],
+          "checks": [
+            "test_comparison.Comparison.test_allowed",
+            "test_comparison.Comparison.test_inconclusive",
+            "test_comparison.Comparison.test_protected",
+            "test_comparison.Comparison.test_replacement",
+            "test_comparison.Comparison.test_scope",
+            "test_comparison.Comparison.test_shared_error",
+            "test_comparison.Comparison.test_single",
+            "test_obligations.Obligations.test_receipt",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_unknown",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "26d103f9f29a937448e41c59470e2ee3ee1d9b7272e78199575c53f664299102"
+        },
+        "FR-07": {
+          "cases": [
+            "AC-01",
+            "AC-08"
+          ],
+          "checks": [
+            "test_bootstrap.Bootstrap.test_recover",
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_revisions",
+            "test_obligations.Obligations.test_group_recovery",
+            "test_obligations.Obligations.test_receipt",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "adc7152f3c12025a25ba468c8aba3b6ca116c5c04980f5503d7e8cac9420ae8c"
+        },
+        "FR-09": {
+          "cases": [
+            "AC-07"
+          ],
+          "checks": [
+            "test_projects.Projects.test_escape",
+            "test_projects.Projects.test_existing",
+            "test_projects.Projects.test_new",
+            "test_projects.Projects.test_polyglot_and_custom_format_discovery"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "151bbe5e4ca76a307b476728d135e16b14aa1b558e9b728fd6257d2ccc638078"
+        },
+        "FR-10": {
+          "cases": [
+            "AC-08"
+          ],
+          "checks": [
+            "test_obligations.Obligations.test_blockers",
+            "test_obligations.Obligations.test_publish_once",
+            "test_obligations.Obligations.test_reconciliation",
+            "test_projects.Projects.test_tracker_round_trip",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "eec34a2fcefd47d5348c64e0445c821e5a4376f7b73b55278008c3c11649a8af"
+        },
+        "FR-11": {
+          "cases": [
+            "AC-09"
+          ],
+          "checks": [
+            "test_development.Development.test_acceptance_and_mapping",
+            "test_development.Development.test_active_blockers",
+            "test_development.Development.test_blocker",
+            "test_development.Development.test_deferred",
+            "test_development.Development.test_missing",
+            "test_development.Development.test_record_refresh_cannot_approve",
+            "test_development.Development.test_released_needs_review",
+            "test_development.Development.test_stale",
+            "test_development.Development.test_views"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "d3ae794a0c7583b7017cf6603f502d684c1904602fbcd46abe1f85c654a2d77b"
+        },
+        "FR-12": {
+          "cases": [
+            "AC-10"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_input_race",
+            "test_adoption.Adoption.test_obligation",
+            "test_adoption.Adoption.test_one_cent",
+            "test_adoption.Adoption.test_review_boundary",
+            "test_adoption.Adoption.test_unknown",
+            "test_adoption.Adoption.test_upstream",
+            "test_adoption.Adoption.test_validate",
+            "test_development.ScopedReview.test_declared_oracle_and_test_prefix_classification",
+            "test_development.ScopedReview.test_owned_templates_and_foreign_sources",
+            "test_development.ScopedReview.test_polyglot_validator_backed_scoped_reviews",
+            "test_development.ScopedReview.test_retained_review_preview",
+            "test_development.ScopedReview.test_review_baseline_and_validator",
+            "test_development.ScopedReview.test_review_checklist",
+            "test_development.ScopedReview.test_review_closure",
+            "test_development.ScopedReview.test_review_shared_inputs",
+            "test_development.ScopedReview.test_scoped_review",
+            "test_development.ScopedReview.test_shared_deduplication_and_compaction",
+            "test_development.ScopedReview.test_shared_implementation_bindings",
+            "test_development.ScopedReview.test_shared_multi_baseline_cohorts",
+            "test_development.ScopedReview.test_shared_preservation",
+            "test_development.ScopedReview.test_shared_preservation_groups",
+            "test_development.ScopedReview.test_shared_review_write_race",
+            "test_development.ScopedReview.test_shared_validator_only_subject",
+            "test_development.ScopedReview.test_validator_runtime_note_preserves_review",
+            "test_histories.Histories.test_evidence",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "e518b837cba0208532e5fa39be36eeedb85371791434860796136d835977de98"
+        },
+        "FR-13": {
+          "cases": [
+            "AC-11"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_edited_and_concurrent",
+            "test_adoption.Adoption.test_mixed",
+            "test_adoption.Adoption.test_protected",
+            "test_adoption.Adoption.test_rollback",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "ced3f2464cb80a146e291af798b6cf074f4d921080524831c5d29266c0adc732"
+        },
+        "FR-14": {
+          "cases": [
+            "AC-12"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_adoption.Adoption.test_polyglot_agent_profiles",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "97847918d298a372ebce850df42e982fd939009ca8303a2bc62cd9c5fafe794e"
+        },
+        "FR-15": {
+          "cases": [
+            "AC-13"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_profile"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "e97e26c6176f8493ecbb3a56a8b3858e0fc48b94ad37d609e38fb06280d6d33f"
+        },
+        "FR-16": {
+          "cases": [
+            "AC-14"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_import",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_roundtrip",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "2858d9350f1e5b4a293230510a43c6ead1fef33b370e78fc837bfd6b87dd0e1c"
+        },
+        "FR-17": {
+          "cases": [
+            "AC-15"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_external",
+            "test_semantic.Graph.test_lineage",
+            "test_semantic.Graph.test_multi_region_recovery",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "3f68185bf5e1bda9297740ac81debdd6776656d749392a5f70e61206462fb378"
+        },
+        "FR-18": {
+          "cases": [
+            "AC-16"
+          ],
+          "checks": [
+            "test_histories.Histories.test_graphs",
+            "test_queries.Queries.test_history",
+            "test_queries.Queries.test_removed_edge",
+            "test_queries.Queries.test_scope",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_queries",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "43b2a374fcf45e832d48387ebe32bb1773ca00b406c255d9a4348ea7bee91823"
+        },
+        "FR-19": {
+          "cases": [
+            "AC-17"
+          ],
+          "checks": [
+            "test_histories.Histories.test_propagation",
+            "test_queries.Queries.test_collection",
+            "test_queries.Queries.test_incomplete_absence",
+            "test_queries.Queries.test_retired_member",
+            "test_queries.Queries.test_signature",
+            "test_queries.Queries.test_switch",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_property_reads",
+            "test_semantic.Graph.test_scope_and_version",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "66be86b7284a79c3b2630f1c7df60c490f41142baf7e5c78ab2faa84ad88da06"
+        },
+        "FR-20": {
+          "cases": [
+            "AC-18"
+          ],
+          "checks": [
+            "test_incremental.Replay.test_conflicting_inputs",
+            "test_incremental.Replay.test_diamond",
+            "test_incremental.Replay.test_git_conflict",
+            "test_incremental.Replay.test_integrity",
+            "test_incremental.Replay.test_revisions",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_warm_cold",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "6cdfd1232d9910d645d56c95982e8aabf5228acdf7c1589920e9f6d1da4df77c"
+        },
+        "FR-21": {
+          "cases": [
+            "AC-19"
+          ],
+          "checks": [
+            "test_python_provider.PythonProvider.test_canonical_ast_across_versions",
+            "test_python_provider.PythonProvider.test_conditional_and_deferred",
+            "test_python_provider.PythonProvider.test_dynamic_and_nested",
+            "test_python_provider.PythonProvider.test_lambda_scope",
+            "test_python_provider.PythonProvider.test_missing_scope",
+            "test_python_provider.PythonProvider.test_parse_recovery",
+            "test_python_provider.PythonProvider.test_rebinding",
+            "test_python_provider.PythonProvider.test_sentinel_and_spans",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_static"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "9bc9e7d34e69074da5e92c19aa71ca4f2a7d92b935cfad84434264180503bca5"
+        },
+        "FR-23": {
+          "cases": [
+            "AC-21"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_one_cent",
+            "test_receipts.Receipts.test_claim_receipt",
+            "test_receipts.Receipts.test_equal_witness",
+            "test_revalidation.Revalidation.test_boundary",
+            "test_revalidation.Revalidation.test_oracle",
+            "test_revalidation.Revalidation.test_runtime_compatible_policy",
+            "test_revalidation.Revalidation.test_runtime_floor_invalid_policy_and_malformed_provenance",
+            "test_revalidation.Revalidation.test_runtime_minor_and_exact_policies",
+            "test_revalidation.Revalidation.test_runtime_non_python_target",
+            "test_revalidation.Revalidation.test_support",
+            "test_revalidation.Revalidation.test_switch",
+            "test_revalidation.Revalidation.test_unknown",
+            "test_semantic.Graph.test_assurance",
+            "test_semantic.Graph.test_property_reads",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "6d5e662430da4514a46828466c01ada057e50e64887e11f74c09bc91ffeb8a14"
+        },
+        "FR-24": {
+          "cases": [
+            "AC-22"
+          ],
+          "checks": [
+            "test_controlled.Controlled.test_blocker",
+            "test_controlled.Controlled.test_candidate_edit",
+            "test_controlled.Controlled.test_during_checks",
+            "test_controlled.Controlled.test_obsolete",
+            "test_controlled.Controlled.test_one_cent",
+            "test_controlled.Controlled.test_posting",
+            "test_controlled.Controlled.test_protected",
+            "test_controlled.Controlled.test_rollback",
+            "test_controlled.Controlled.test_staged_writes",
+            "test_controlled.Controlled.test_unavailable",
+            "test_controlled.Controlled.test_workspace_addition",
+            "test_histories.Histories.test_repair",
+            "test_semantic.Graph.test_trial",
+            "validator:bindings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "82d9af4bc71104d030f58af1b83a31a29cd8df09788564fa275e3a7f09d05add"
+        },
+        "FR-25": {
+          "cases": [
+            "AC-24"
+          ],
+          "checks": [
+            "test_exploration.Exploration.test_proposals",
+            "test_exploration.Exploration.test_receipt_and_open_decision",
+            "test_exploration.Exploration.test_revision",
+            "test_exploration.Exploration.test_scoped_witnesses",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "a48309a7474291c1954f484d9ca5d2799629f38535109a64b6d64b6db2981f19"
+        },
+        "FR-26": {
+          "cases": [
+            "AC-26",
+            "AC-27"
+          ],
+          "checks": [
+            "test_selfhost.SelfHosting.test_audit",
+            "test_selfhost.SelfHosting.test_coverage",
+            "test_selfhost.SelfHosting.test_drill",
+            "test_selfhost.SelfHosting.test_polyglot_semantic_inventory_and_symbols",
+            "test_selfhost.SelfHosting.test_verification_links",
+            "validator:bindings",
+            "validator:core"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "63490b9fbe0795d12f91312fda3be9e79e1f7ae7ef0e387ac66d71c6b3b04cfd"
+        },
+        "FR-30": {
+          "cases": [
+            "AC-31"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_bad_selectors",
+            "test_relevance.RelevanceTests.test_cycle",
+            "test_relevance.RelevanceTests.test_diagrams",
+            "test_relevance.RelevanceTests.test_inheritance_and_evidence",
+            "test_relevance.RelevanceTests.test_partial",
+            "test_relevance.RelevanceTests.test_prerequisite_is_not_implicit_scope",
+            "test_relevance.RelevanceTests.test_union_preserves_pairings"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "106b4eaa6a83e6e5281466314d282549377effa4c5f8978f855e45dfe5672504"
+        },
+        "FR-31": {
+          "cases": [
+            "AC-32"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_coverage_fallback",
+            "test_relevance.RelevanceTests.test_focused_execution",
+            "test_relevance.RelevanceTests.test_polyglot_static_list_and_custom_runner",
+            "test_relevance.RelevanceTests.test_static_selection"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "e9662813f7c940f2c2805a1e02efc1ec7c967f7df772ab5564a7979c81ad0980"
+        },
+        "FR-32": {
+          "cases": [
+            "AC-33"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_framework_coverage"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "0943647f50405eba1c7da8856e3361dc7b678817fe94a39a9496f6794445aa73"
+        },
+        "FR-33": {
+          "cases": [
+            "AC-34"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_installed_contracts"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "270ea525d046ab3a44ca10071ecc48efc1875beed27181cf27b9f9339f9ebeb3"
+        },
+        "FR-34": {
+          "cases": [
+            "AC-35"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_incremental_identity",
+            "test_relevance_adoption.Adoption.test_invalid_models",
+            "test_relevance_adoption.Adoption.test_staged_relevance"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "04f29c7d4dcf42390ef174b430f5084367d5e9c5ef85ee73fbd3fae4e3fb2790"
+        },
+        "FR-35": {
+          "cases": [
+            "AC-36"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_framework_omissions",
+            "test_relevance_review.Review.test_independent_signals",
+            "test_relevance_review.Review.test_recorded_history",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "3ac4f0315cfafe2f8312a4a7391bf008b24c929d7a96aa40592db888a30f2763"
+        },
+        "FR-36": {
+          "cases": [
+            "AC-37"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_disposition_freshness",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "85a9c43c6724ff3758328d38d39e6a5fe3d44d4a7c99b0bfaadecfa4ba60e65a"
+        },
+        "FR-37": {
+          "cases": [
+            "AC-38"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_incremental_review"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "bd7a6a7216186cce1f2b13d13b1d3195616c6d5625e8fffcfc0c320902e9d7ae"
+        },
+        "FR-38": {
+          "cases": [
+            "AC-39"
+          ],
+          "checks": [
+            "test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node",
+            "test_reflective_registry.ReflectiveRegistry.test_authority_boundary_instances_cannot_modify_registry",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_revalidation_with_projected_definitions",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses",
+            "test_reflective_registry.ReflectiveRegistry.test_collection_scopes_preserve_legacy_members",
+            "test_reflective_registry.ReflectiveRegistry.test_every_schema_recheck_has_schema_traversal_witness",
+            "test_reflective_registry.ReflectiveRegistry.test_historical_profile_interpretation",
+            "test_reflective_registry.ReflectiveRegistry.test_invalid_candidate_preserves_prior_generation",
+            "test_reflective_registry.ReflectiveRegistry.test_partial_snapshot_gaps_preserved_in_schema_inspection",
+            "test_reflective_registry.ReflectiveRegistry.test_reorder_invariance",
+            "test_reflective_registry.ReflectiveRegistry.test_roundtrip_and_query_interface",
+            "test_reflective_registry.ReflectiveRegistry.test_schema_aware_queries_and_invalidation",
+            "test_reflective_registry.ReflectiveRegistry.test_targeted_invalidation_on_endpoint_change",
+            "test_reflective_registry.ReflectiveRegistry.test_tracked_reads_and_generalized_schema_recheck_property",
+            "test_reflective_registry.ReflectiveRegistry.test_unsupported_builtin_role_rejected_preserving_prior_generation"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "1ea380297e3dab87b4d72f5c645d95811b084bc70a2fb83a0566356c0a694a20"
+        },
+        "FR-39": {
+          "cases": [
+            "AC-40"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_domain_dimensions",
+            "test_relevance.RelevanceTests.test_framework_context_parity",
+            "test_relevance.RelevanceTests.test_model_projection"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "19667cb715c2b0023eba19cd27c71cba834d78f9b3b172923e479966a21a9a62"
+        },
+        "FR-40": {
+          "cases": [
+            "AC-41"
+          ],
+          "checks": [
+            "test_capabilities.Capabilities.test_bindings",
+            "test_capabilities.Capabilities.test_catalog",
+            "test_capabilities.Capabilities.test_composition",
+            "test_capabilities.Capabilities.test_effect_boundary",
+            "test_capabilities.Capabilities.test_gaps",
+            "test_capabilities.Capabilities.test_no_authority_in_request",
+            "test_capabilities.Capabilities.test_version_evidence"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "be6b5695739473d8e6f4ae75f84dbf25d6cfc79c95f23185cf9236a2e2518a72"
+        },
+        "FR-41": {
+          "cases": [
+            "AC-42"
+          ],
+          "checks": [
+            "test_rules.Rules.test_cli_isolation",
+            "test_rules.Rules.test_completeness",
+            "test_rules.Rules.test_fixed_point",
+            "test_rules.Rules.test_invalid_rules",
+            "test_rules.Rules.test_mandatory_validator",
+            "test_rules.Rules.test_separate_support",
+            "test_rules.Rules.test_strata",
+            "test_rules.Rules.test_uncertain_solver"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "5f345d07f6887f6e3a9ac37866339e72ee35aa3c18b1d976c15e0d0d9480011b"
+        },
+        "FR-42": {
+          "cases": [
+            "AC-43"
+          ],
+          "checks": [
+            "test_learning.Learning.test_history",
+            "test_learning.Learning.test_independent_decision",
+            "test_learning.Learning.test_invalid_isolation",
+            "test_learning.Learning.test_no_self_approval",
+            "test_learning.Learning.test_other_candidates",
+            "test_learning.Learning.test_owner_omission",
+            "test_learning.Learning.test_uncommitted_review",
+            "test_learning.Learning.test_unresolved"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "df725ad740955eac30cf9f953e7a4f6fc75b8432a2c685c218dca6694df9bc3f"
+        },
+        "FR-43": {
+          "cases": [
+            "AC-44"
+          ],
+          "checks": [
+            "test_composition.Composition.test_ambiguity",
+            "test_composition.Composition.test_cli",
+            "test_composition.Composition.test_identity",
+            "test_composition.Composition.test_imports",
+            "test_composition.Composition.test_invalidation",
+            "test_composition.Composition.test_other_domain",
+            "test_composition.Composition.test_scoped_review",
+            "test_composition.Composition.test_types"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "6293fd61d6788b87c17414bf8cb8ea3650f1af91ce21a637ea27fe826d1d0ed5"
+        },
+        "FR-44": {
+          "cases": [
+            "AC-45"
+          ],
+          "checks": [
+            "test_assessment.Assessment.test_false_support",
+            "test_assessment.Assessment.test_invalid_cli",
+            "test_assessment.Assessment.test_inventory",
+            "test_assessment.Assessment.test_permissions",
+            "test_assessment.Assessment.test_protected",
+            "test_assessment.Assessment.test_reviewed_change",
+            "test_assessment.Assessment.test_untrusted_kernel"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "0c83d417d0d81c88d6b4a2690a29851b43431ff6ed6de3a38a791d0572af57ac"
+        },
+        "FR-45": {
+          "cases": [
+            "AC-46"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_decisions"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "6082d7cd1f91c79220e91c1d815417b99b15ae87bff8d37762082c34290e9f4f"
+        },
+        "FR-46": {
+          "cases": [
+            "AC-47"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_guidance.Guidance.test_specialists"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "a253ac24ee6787ccace2dead050742115a311c9cb8bc92cc5b780dd504de3fe5"
+        },
+        "FR-47": {
+          "cases": [
+            "AC-48"
+          ],
+          "checks": [
+            "test_guidance.Guidance.test_coverage"
+          ],
+          "entries": {
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ]
+          },
+          "original": "ac179760a13b0dc0e7377858fbc5ce1e5fb829ef84d51f17a34d126c2458382e"
+        }
+      },
+      "entries": {
+        "shared:tools/readiness_evidence.py": [
+          "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+          "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+        ]
+      },
+      "evidence": "Base 9fbf369 receipt 866b42a1ed07de6e5441d4ded5d8f0be39d6d173d624f9af6f87be3a38c72d51; producer candidate a23b21fe074b77181036278fbf5e22c36fcee5b2984d64722e95121396a12b0b, identical 384 passing IDs, bindings/core current. Exact producer file digest change 9c9ff831f79f to fb58b32287ee, previously inspected unchanged old functions and independent frozen observations / mutant controls; complete joint groups 422d463b40c1 and bee347f3c6be already recorded.",
+      "execution": "966200755425c675dc856872c210036760811320e30691e0134d6acc88f69db2",
+      "plan": "de5820c104dd3e52e76a1372ca41ded9a56327f71d2ea9db3328033ec4baddec",
+      "reason": "The exact producer file transition is the entire residual for the remaining 20 consumers; the 19 other listed consumers already have complete joint decisions. Existing producer function/class ASTs are unchanged. Only two new unenrolled cases, twelve helper functions, and additive registry/frozen expectations were introduced; existing case digests, controls and configuration preserved. Prior accepted producer observed and validated all ten enrolled claims; current full suite retains the identical 384 mapped test IDs. AC-03 test_controlled.Controlled.test_during_checks still rejects concurrent changed inputs and preserves them; AC-32 test_relevance.RelevanceTests.test_focused_execution preserves focused execution semantics; AC-73 test_trusted_producer.TrustedProducerTests.test_new_observations_reject_wrong_result_or_reason rejects proposed wrong results, and independent candidate/mutant probes exercise new scenario claims. Shared producer-only change does not add approvals or alter any old mapped tests. Protected verifier status is explicitly disclosed for ordinary integration review.",
+      "version": 2
+    },
     "20c58eaa9e4ae7ecdbfc6861c8e2343be5735ee522b85f47a673c53449e94704": {
       "authority": "SpecMake coverage feature review",
       "consumers": {
@@ -32613,6 +33436,70 @@
       "reason": "Shared runtime-coverage delivery updates type-checked implementation files, declaration bindings, CLI dispatch, handbook guidance, relevance model views, validators and shared evidence without changing this requirement's contract, assertions or mapped checks. Independent AC-59 through AC-65 tests pass.",
       "version": 2
     },
+    "b249d1226d19ad0c1f57bd6e3dbc54dee15b324e67bebd7676d25972350eabf5": {
+      "authority": "Codex independent integration reviewer",
+      "baseline": "9fbf369a6b90767f764509ba439798e90a744bb4",
+      "consumers": {
+        "FR-15": {
+          "cases": [
+            "AC-13"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_profile"
+          ],
+          "entries": {
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "e97e26c6176f8493ecbb3a56a8b3858e0fc48b94ad37d609e38fb06280d6d33f"
+        }
+      },
+      "entries": {
+        "shared:.agents/skills/verify/SKILL.md": [
+          "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+          "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+        ],
+        "shared:.agents/skills/verify/contract.json": [
+          "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+          "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+        ],
+        "shared:metadata/relevance.json": [
+          "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+          "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+        ],
+        "shared:tools/readiness_evidence.py": [
+          "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+          "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+        ],
+        "shared:tools/record_checks.py": [
+          "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+          "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+        ]
+      },
+      "evidence": "Base 9fbf369 receipt 866b42a1ed07de6e5441d4ded5d8f0be39d6d173d624f9af6f87be3a38c72d51 and candidate a23b21fe074b77181036278fbf5e22c36fcee5b2984d64722e95121396a12b0b: identical 384 passing IDs, exact joint group bee347f3c6be, prior decision e88459fb8b24, readiness ready/protected producer disclosed.",
+      "execution": "966200755425c675dc856872c210036760811320e30691e0134d6acc88f69db2",
+      "plan": "5de63aa2fb332389aabdc572906283c94c46221d28f049e973ae240ac0a957da",
+      "reason": "FR-15 AC-13 test_semantic.Graph.test_profile is unchanged and passed in both 384-test receipts. Joint five-entry review: #71 decision e88459fb8b24 covered the verify guidance/contract, relevance and recorder digests, all unchanged here. New readiness producer adds only the two unenrolled scenarios and fixed expectations; existing functions/classes, enrolled scope and semantic profile rules remain intact. Accepted-base observe/validate and AC-73 producer negative controls confirm equivalent prior behavior; candidate mutation probes discriminate new faulty controls. This covers the full difference from the original FR-15 manifest.",
+      "version": 2
+    },
     "b26fcd530ea6f427d6669b4c7b0c17910025d4da9330e113b10f729920b3167f": {
       "authority": "SpecMake coverage feature review",
       "consumers": {
@@ -34823,6 +35710,758 @@
       "execution": "86d83cd110d119dfbfa9fd3d76b776e6231ab7d2c774efbff78cab4c211b2d2c",
       "plan": "012bf57c2b307f2c62c910c6a3a3fae185dec5d21da9b67636796145b2fba21a",
       "reason": "FR-26 self-hosting core and bindings validators incorporate readiness.write_controller_handoff in semantic.json and F1-F5 readiness repairs while AC-26 and AC-27 test_selfhost.SelfHosting.test_audit checks remain unchanged and passing.",
+      "version": 2
+    },
+    "c5a1dc877acab29b5e99313692293a6c7c9a86e0da97c582c7c17f3aa09c7675": {
+      "authority": "Codex independent integration reviewer",
+      "baseline": "9fbf369a6b90767f764509ba439798e90a744bb4",
+      "consumers": {
+        "FR-09": {
+          "cases": [
+            "AC-07"
+          ],
+          "checks": [
+            "test_projects.Projects.test_escape",
+            "test_projects.Projects.test_existing",
+            "test_projects.Projects.test_new",
+            "test_projects.Projects.test_polyglot_and_custom_format_discovery"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "151bbe5e4ca76a307b476728d135e16b14aa1b558e9b728fd6257d2ccc638078"
+        },
+        "FR-11": {
+          "cases": [
+            "AC-09"
+          ],
+          "checks": [
+            "test_development.Development.test_acceptance_and_mapping",
+            "test_development.Development.test_active_blockers",
+            "test_development.Development.test_blocker",
+            "test_development.Development.test_deferred",
+            "test_development.Development.test_missing",
+            "test_development.Development.test_record_refresh_cannot_approve",
+            "test_development.Development.test_released_needs_review",
+            "test_development.Development.test_stale",
+            "test_development.Development.test_views"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "d3ae794a0c7583b7017cf6603f502d684c1904602fbcd46abe1f85c654a2d77b"
+        },
+        "FR-14": {
+          "cases": [
+            "AC-12"
+          ],
+          "checks": [
+            "test_adoption.Adoption.test_agent_pack",
+            "test_adoption.Adoption.test_polyglot_agent_profiles",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "97847918d298a372ebce850df42e982fd939009ca8303a2bc62cd9c5fafe794e"
+        },
+        "FR-16": {
+          "cases": [
+            "AC-14"
+          ],
+          "checks": [
+            "test_semantic.Graph.test_import",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_roundtrip",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "2858d9350f1e5b4a293230510a43c6ead1fef33b370e78fc837bfd6b87dd0e1c"
+        },
+        "FR-18": {
+          "cases": [
+            "AC-16"
+          ],
+          "checks": [
+            "test_histories.Histories.test_graphs",
+            "test_queries.Queries.test_history",
+            "test_queries.Queries.test_removed_edge",
+            "test_queries.Queries.test_scope",
+            "test_semantic.Graph.test_locations",
+            "test_semantic.Graph.test_queries",
+            "test_semantic.Graph.test_scope_and_version"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "43b2a374fcf45e832d48387ebe32bb1773ca00b406c255d9a4348ea7bee91823"
+        },
+        "FR-21": {
+          "cases": [
+            "AC-19"
+          ],
+          "checks": [
+            "test_python_provider.PythonProvider.test_canonical_ast_across_versions",
+            "test_python_provider.PythonProvider.test_conditional_and_deferred",
+            "test_python_provider.PythonProvider.test_dynamic_and_nested",
+            "test_python_provider.PythonProvider.test_lambda_scope",
+            "test_python_provider.PythonProvider.test_missing_scope",
+            "test_python_provider.PythonProvider.test_parse_recovery",
+            "test_python_provider.PythonProvider.test_rebinding",
+            "test_python_provider.PythonProvider.test_sentinel_and_spans",
+            "test_semantic.Graph.test_provider_relink",
+            "test_semantic.Graph.test_static"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "9bc9e7d34e69074da5e92c19aa71ca4f2a7d92b935cfad84434264180503bca5"
+        },
+        "FR-25": {
+          "cases": [
+            "AC-24"
+          ],
+          "checks": [
+            "test_exploration.Exploration.test_proposals",
+            "test_exploration.Exploration.test_receipt_and_open_decision",
+            "test_exploration.Exploration.test_revision",
+            "test_exploration.Exploration.test_scoped_witnesses",
+            "test_exploration.Exploration.test_sync"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "a48309a7474291c1954f484d9ca5d2799629f38535109a64b6d64b6db2981f19"
+        },
+        "FR-30": {
+          "cases": [
+            "AC-31"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_bad_selectors",
+            "test_relevance.RelevanceTests.test_cycle",
+            "test_relevance.RelevanceTests.test_diagrams",
+            "test_relevance.RelevanceTests.test_inheritance_and_evidence",
+            "test_relevance.RelevanceTests.test_partial",
+            "test_relevance.RelevanceTests.test_prerequisite_is_not_implicit_scope",
+            "test_relevance.RelevanceTests.test_union_preserves_pairings"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "106b4eaa6a83e6e5281466314d282549377effa4c5f8978f855e45dfe5672504"
+        },
+        "FR-32": {
+          "cases": [
+            "AC-33"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_expand_brief",
+            "test_relevance_adoption.Adoption.test_framework_coverage"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "0943647f50405eba1c7da8856e3361dc7b678817fe94a39a9496f6794445aa73"
+        },
+        "FR-34": {
+          "cases": [
+            "AC-35"
+          ],
+          "checks": [
+            "test_relevance_adoption.Adoption.test_incremental_identity",
+            "test_relevance_adoption.Adoption.test_invalid_models",
+            "test_relevance_adoption.Adoption.test_staged_relevance"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "04f29c7d4dcf42390ef174b430f5084367d5e9c5ef85ee73fbd3fae4e3fb2790"
+        },
+        "FR-35": {
+          "cases": [
+            "AC-36"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_framework_omissions",
+            "test_relevance_review.Review.test_independent_signals",
+            "test_relevance_review.Review.test_recorded_history",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "3ac4f0315cfafe2f8312a4a7391bf008b24c929d7a96aa40592db888a30f2763"
+        },
+        "FR-36": {
+          "cases": [
+            "AC-37"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_disposition_freshness",
+            "test_relevance_review.Review.test_region_scoped_witness_preserves_comments"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "85a9c43c6724ff3758328d38d39e6a5fe3d44d4a7c99b0bfaadecfa4ba60e65a"
+        },
+        "FR-37": {
+          "cases": [
+            "AC-38"
+          ],
+          "checks": [
+            "test_relevance_review.Review.test_incremental_review"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "bd7a6a7216186cce1f2b13d13b1d3195616c6d5625e8fffcfc0c320902e9d7ae"
+        },
+        "FR-38": {
+          "cases": [
+            "AC-39"
+          ],
+          "checks": [
+            "test_reflective_registry.ReflectiveRegistry.test_assertion_identity_does_not_collide_with_ordinary_node",
+            "test_reflective_registry.ReflectiveRegistry.test_authority_boundary_instances_cannot_modify_registry",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_revalidation_with_projected_definitions",
+            "test_reflective_registry.ReflectiveRegistry.test_claim_scope_follows_active_schema_witnesses",
+            "test_reflective_registry.ReflectiveRegistry.test_collection_scopes_preserve_legacy_members",
+            "test_reflective_registry.ReflectiveRegistry.test_every_schema_recheck_has_schema_traversal_witness",
+            "test_reflective_registry.ReflectiveRegistry.test_historical_profile_interpretation",
+            "test_reflective_registry.ReflectiveRegistry.test_invalid_candidate_preserves_prior_generation",
+            "test_reflective_registry.ReflectiveRegistry.test_partial_snapshot_gaps_preserved_in_schema_inspection",
+            "test_reflective_registry.ReflectiveRegistry.test_reorder_invariance",
+            "test_reflective_registry.ReflectiveRegistry.test_roundtrip_and_query_interface",
+            "test_reflective_registry.ReflectiveRegistry.test_schema_aware_queries_and_invalidation",
+            "test_reflective_registry.ReflectiveRegistry.test_targeted_invalidation_on_endpoint_change",
+            "test_reflective_registry.ReflectiveRegistry.test_tracked_reads_and_generalized_schema_recheck_property",
+            "test_reflective_registry.ReflectiveRegistry.test_unsupported_builtin_role_rejected_preserving_prior_generation"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "1ea380297e3dab87b4d72f5c645d95811b084bc70a2fb83a0566356c0a694a20"
+        },
+        "FR-39": {
+          "cases": [
+            "AC-40"
+          ],
+          "checks": [
+            "test_relevance.RelevanceTests.test_domain_dimensions",
+            "test_relevance.RelevanceTests.test_framework_context_parity",
+            "test_relevance.RelevanceTests.test_model_projection"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "19667cb715c2b0023eba19cd27c71cba834d78f9b3b172923e479966a21a9a62"
+        },
+        "FR-41": {
+          "cases": [
+            "AC-42"
+          ],
+          "checks": [
+            "test_rules.Rules.test_cli_isolation",
+            "test_rules.Rules.test_completeness",
+            "test_rules.Rules.test_fixed_point",
+            "test_rules.Rules.test_invalid_rules",
+            "test_rules.Rules.test_mandatory_validator",
+            "test_rules.Rules.test_separate_support",
+            "test_rules.Rules.test_strata",
+            "test_rules.Rules.test_uncertain_solver"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "5f345d07f6887f6e3a9ac37866339e72ee35aa3c18b1d976c15e0d0d9480011b"
+        },
+        "FR-42": {
+          "cases": [
+            "AC-43"
+          ],
+          "checks": [
+            "test_learning.Learning.test_history",
+            "test_learning.Learning.test_independent_decision",
+            "test_learning.Learning.test_invalid_isolation",
+            "test_learning.Learning.test_no_self_approval",
+            "test_learning.Learning.test_other_candidates",
+            "test_learning.Learning.test_owner_omission",
+            "test_learning.Learning.test_uncommitted_review",
+            "test_learning.Learning.test_unresolved"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "df725ad740955eac30cf9f953e7a4f6fc75b8432a2c685c218dca6694df9bc3f"
+        },
+        "FR-43": {
+          "cases": [
+            "AC-44"
+          ],
+          "checks": [
+            "test_composition.Composition.test_ambiguity",
+            "test_composition.Composition.test_cli",
+            "test_composition.Composition.test_identity",
+            "test_composition.Composition.test_imports",
+            "test_composition.Composition.test_invalidation",
+            "test_composition.Composition.test_other_domain",
+            "test_composition.Composition.test_scoped_review",
+            "test_composition.Composition.test_types"
+          ],
+          "entries": {
+            "implementation:implementations/python/handbook.html": [
+              "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+              "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+            ],
+            "shared:.agents/skills/verify/SKILL.md": [
+              "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+              "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+            ],
+            "shared:.agents/skills/verify/contract.json": [
+              "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+              "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+            ],
+            "shared:metadata/relevance.json": [
+              "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+              "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+            ],
+            "shared:tools/readiness_evidence.py": [
+              "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+              "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+            ],
+            "shared:tools/record_checks.py": [
+              "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+              "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+            ]
+          },
+          "original": "6293fd61d6788b87c17414bf8cb8ea3650f1af91ce21a637ea27fe826d1d0ed5"
+        }
+      },
+      "entries": {
+        "implementation:implementations/python/handbook.html": [
+          "dd2abc87ce1938488268d0eced94cc693bf11969a1c9d7484eb0f998b6ec1768",
+          "234a0856ec7b2cac69ebd6fc2f4f324be8aae80813f0c09bf88708ea0189f839"
+        ],
+        "shared:.agents/skills/verify/SKILL.md": [
+          "61803fe7f7af2215ad63a807f61a17557a72c7a213b92b7094c418cd1fb1a0ac",
+          "fa474b8d3889d0332848f6782dfc9936938605c661964ef933207773c09bfe5c"
+        ],
+        "shared:.agents/skills/verify/contract.json": [
+          "50f5f594d4d12d217ced5d4b7862243a9a946aeedcebc8d60d509618a4c25702",
+          "2975be430a9a7294fddbe314f777158335c4cff4d0127c81c6cc828c1d1d887d"
+        ],
+        "shared:metadata/relevance.json": [
+          "d90e410dd08f81d76a759a9ebbb7c5fcfb6a81ef77af4d7a09914aaf8d42a00a",
+          "9617d2b4abcf452422eb0f2a27ee2ed5866b38bbdae3dbe8363dc849a8d9675d"
+        ],
+        "shared:tools/readiness_evidence.py": [
+          "9c9ff831f79fab12e092da7263955f0586b93ebef2f7766d4675113ea9411fb5",
+          "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8"
+        ],
+        "shared:tools/record_checks.py": [
+          "731c9e5b7b99517d75070ba46992892ba50095b179dc471315d216f907739c6d",
+          "740469497220fc4aaf60852738e9f8f6095d62e8fb03923f415a2fd08d62b648"
+        ]
+      },
+      "evidence": "Base 9fbf369 receipt 866b42a1ed07de6e5441d4ded5d8f0be39d6d173d624f9af6f87be3a38c72d51; candidate receipt a23b21fe074b77181036278fbf5e22c36fcee5b2984d64722e95121396a12b0b; 384 identical passing IDs, bindings/core current. Previous #71 group 67893215f983 unchanged. Exact patch and candidate mutation probes; prior accepted producer readiness ready with protected-input disclosure.",
+      "execution": "966200755425c675dc856872c210036760811320e30691e0134d6acc88f69db2",
+      "plan": "9b5098b6d62fa77e3a924ddec75a00b1ed61022e3a70dd81b3598775a08cee7f",
+      "reason": "Joint review of the exact six-entry transition for the 18 consumers: the accepted #71 decision 67893215f983 accounts for the unchanged timing handbook, verify skill/contract, relevance and recorder digests; the sole new transition is readiness_evidence.py. Independent AST comparison found zero modified existing functions/classes, only 12 new helpers, and frozen registry additions for unenrolled AC-78/79. Accepted-base observer still produced the same enrolled outcomes and 384 mapped test IDs passed before and after. AC-09 test_development.Development.test_acceptance_and_mapping preserves independent review gating; AC-73 test_trusted_producer.TrustedProducerTests.test_new_observations_reject_wrong_result_or_reason rejects wrong frozen outcomes and reasons. Both new scenarios were independently exercised against candidate fixtures and mutated controls. This joint exact group includes every original manifest change, rather than composing partial approvals.",
       "version": 2
     },
     "c5b6ec647326942fa935e0880e7e781b7a05aa83571e722056b9fe2bcae13245": {
