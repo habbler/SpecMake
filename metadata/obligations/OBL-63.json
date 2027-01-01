@@ -1,0 +1,29 @@
+{
+  "title": "Bootstrap and run pinned Python typing checks through one launcher",
+  "kind": "development",
+  "question": "Can one explicit development launcher locate or prepare an isolated pinned Python 3.12 typing environment, run the unchanged strict checker and negative fixture, and expose recovery and guidance without implicit provisioning?",
+  "links": {
+    "requirement": [
+      "FR-78"
+    ],
+    "contract": [
+      "FM-68"
+    ],
+    "acceptance": [
+      "AC-79"
+    ],
+    "decision": [
+      "ADR-60"
+    ]
+  },
+  "cases": {
+    "typing-selection": "Validate interpreter precedence, actual 3.12 hosts, owned environment boundaries and pin verification through the selected interpreter.",
+    "typing-recovery": "Prepare, reuse, repair or block setup under exclusive ownership with offline, interrupted, drift and installer failure controls while always running the checker after setup.",
+    "typing-guidance": "Ship effective framework guidance and keep consumer projects, hooks, builds and ordinary commands free of implicit typing provisioning."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

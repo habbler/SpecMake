@@ -32,3 +32,4 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - In SpecMake run `specmake agents coverage` before publication and repair missing guidance in its owning procedure and contract.
 - Use `specmake next --readiness --baseline BASE --json` to summarize blocking behavioural evidence gaps, versioned `review_required` protected-input reasons, advisory repeated-review groups, growth by category, unavailable measurements and ordered next actions before preparing the PR draft, without requiring authorization files or secrets.
 - Use `specmake next --renewals --baseline BASE --json` to inspect repeated added review-reason passages and covered FRs without inferring misconduct or changing review files.
+- In a SpecMake framework checkout only, run `python3 tools/typecheck.py` early and again on the final candidate; consumer projects keep their own configured checkers.

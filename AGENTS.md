@@ -2,6 +2,10 @@
 
 SpecMake maintains consistency between specifications, implementations, tests and documentation across targets. Read README.md and CONTRIBUTING.md for the runnable subset. The Markdown, JSON, development and GitHub Pages targets run today. For a trusted implementation candidate, use the controlled repair workflow in documentation/controlled-repair.md. General scheduling and automatic synthesis remain design work.
 
+## Check Python types early
+
+For SpecMake engine, typing configuration, dependency, checker or typing-fixture changes, run `python3 tools/typecheck.py` early to establish a baseline and again on the final candidate after the last relevant edit. In a trusted checkout let the command install pinned development dependencies into its isolated `.build/typing` environment. A missing `mypy` on PATH is recoverable. If network permission is required, use the authorized approval path and retry; `--offline` reuses a healthy environment without downloads, and `--python PATH` selects an explicit Python 3.12 host. Fix reported errors and rerun. If blocked, report the attempted command, exact obstacle, unrun targets and recovery step, and keep verification incomplete. Include the two target outcomes and negative-fixture result separately from unit tests in the handoff.
+
 ## Prepare the change brief
 
 Before design or implementation, use `python3 implementations/python/specmake.py relevance change.json` with a project-relative scope file. For example, {"scope":[{"requirement":"FR-30"}]} selects a declared branch. Use the actual IDs and preserve process/component pairings. Report the revision and local edits, selectors, throughout and partial matches, prerequisites, source and test locations, unknowns and graph gaps. Recompute after scope, model, link or source changes. If selection is unavailable, state why and broaden review with impact, explain and source inspection. Read-only work must use existing inputs and report gaps without edits.
@@ -63,11 +67,14 @@ Run `python3 tools/selfhost.py audit` for direct function links and gaps. Review
 Run from the root with Python 3.10+.
 
 ```sh
+python3 tools/typecheck.py
 python3 implementations/python/specmake.py plan
 python3 implementations/python/specmake.py check
 python3 -m unittest discover -s tests/python -v
 git diff --check
 ```
+
+Run `python3 tools/typecheck.py` for the final typing result separately from unit tests and report both strict targets and the negative fixture. A missing checker on the default interpreter is a setup condition to recover from, not a pass.
 
 If an intentional change affects reports, run `python3 implementations/python/specmake.py build` after inspecting the plan, then repeat the checks. Review the diff and untracked files. Report changed IDs, checks actually run, unresolved risks and any parts still proposed. Never imply that checking reports verifies the whole design.
 

@@ -802,6 +802,17 @@
   },
   {
     "depends": [
+      "AC-28",
+      "AC-48",
+      "FM-68"
+    ],
+    "digest": "bf737da242a9112c24da44225908ffa9e98a41ca87a7c14aa92c2d680a95cb56",
+    "id": "AC-79",
+    "path": "tests/abstract/typing-launcher.md",
+    "title": "Typing bootstrap, offline reuse, failure and guidance controls"
+  },
+  {
+    "depends": [
       "FR-07"
     ],
     "digest": "e7fed9f3d51e26977ec83992286cd282c2dee4e4ad1e8906b4ec45f8b8f4904f",
@@ -1491,6 +1502,17 @@
     "id": "ADR-59",
     "path": "architecture/decisions/workflow-effort.md",
     "title": "Versioned static measurement registry and read-only comparison over replay V1"
+  },
+  {
+    "depends": [
+      "AC-79",
+      "FM-68",
+      "FR-78"
+    ],
+    "digest": "23c71864617eb3de8f708e6541044805c9729d761b449f1bab13126bf9516681",
+    "id": "ADR-60",
+    "path": "architecture/decisions/typing-launcher.md",
+    "title": "One explicit stdlib typing launcher with a tool-owned isolated environment"
   },
   {
     "depends": [
@@ -2520,6 +2542,16 @@
   },
   {
     "depends": [
+      "FM-11",
+      "FR-78"
+    ],
+    "digest": "f98242b2bb85e21132c492b708b35c44a2601158d5d919c35d7b60722e2cdc5a",
+    "id": "FM-68",
+    "path": "specifications/formal/typing-launcher.md",
+    "title": "Typing environment selection, setup and check outcome"
+  },
+  {
+    "depends": [
       "BR-03"
     ],
     "digest": "b9a82e6c9c60b5fbc8250118576fa277ccd837b50192eaccfeffbf67201d6f36",
@@ -3451,6 +3483,16 @@
   },
   {
     "depends": [
+      "FR-27",
+      "FR-47"
+    ],
+    "digest": "d676bd5d287bd4700455e46f62d10aeb2ec160c0e98d35996c38dbf4d368ba6c",
+    "id": "FR-78",
+    "path": "specifications/functional/typing-launcher.md",
+    "title": "Bootstrap and run pinned Python typing checks"
+  },
+  {
+    "depends": [
       "FM-03",
       "FM-08",
       "NFR-01"
@@ -3860,7 +3902,7 @@
     "depends": [
       "SK-05"
     ],
-    "digest": "2427c78bb5055deedb488e7f1d049e87585b741de84079130df8f1b4c7e3c951",
+    "digest": "c6a9f0ab353cb84b050dcdd3126d4c291ef580b1eb3002abf23a9057e411a639",
     "id": "PROC-05",
     "path": ".agents/skills/implement/SKILL.md",
     "title": "implement"
@@ -3878,7 +3920,7 @@
     "depends": [
       "SK-07"
     ],
-    "digest": "9e27cccb710d5d55f6a360ae779a5fa11687ecd0c63ffa0a61b360de3b94eea0",
+    "digest": "d0634bbb7f78128de724379cea262651d0d2e49337a5a195d755826888973da9",
     "id": "PROC-07",
     "path": ".agents/skills/verify/SKILL.md",
     "title": "verify"
@@ -3950,7 +3992,7 @@
     "depends": [
       "SK-15"
     ],
-    "digest": "4d08d2319d6e4deff5cd0406d0058d6743ce8a5ee71956bccfc31deef856a0cb",
+    "digest": "6efc46ab694f23d9c674d96b16ac10504a214392c3d4c5bffc527ced12766db7",
     "id": "PROC-15",
     "path": ".agents/skills/prepare-pull-request/SKILL.md",
     "title": "prepare-pull-request"
@@ -4121,9 +4163,10 @@
       "FR-62",
       "FR-63",
       "FR-64",
+      "FR-78",
       "RULE-03"
     ],
-    "digest": "f685b8603f4576239796ff08173d3b246c8306d857021d2767fd093d5c810ff3",
+    "digest": "d1f9cef53db2b87888753e2aaab293ba2c02d8c9e666faf79d13832679f9035a",
     "id": "SK-05",
     "path": ".agents/skills/implement/contract.json",
     "title": "implement contract"
@@ -4168,10 +4211,11 @@
       "FR-74",
       "FR-75",
       "FR-77",
+      "FR-78",
       "RULE-01",
       "RULE-03"
     ],
-    "digest": "d90d838164d996c185215d068c42476eec8f04444fd13fee94e8c02ac3714f0f",
+    "digest": "c9309e2bce2b1994ef809cb7ff987e111a4a203385571d365e7be29a167f010c",
     "id": "SK-07",
     "path": ".agents/skills/verify/contract.json",
     "title": "verify contract"
@@ -4312,9 +4356,10 @@
       "FR-72",
       "FR-73",
       "FR-74",
+      "FR-78",
       "RULE-03"
     ],
-    "digest": "092b887a429257642186839b84aa3525aff6e2ba5c0fbd41fef63948c012be20",
+    "digest": "f7152901bbf11a316c1773bcf0ee6610e8561f8b394a1effdf89325b00fd0a90",
     "id": "SK-15",
     "path": ".agents/skills/prepare-pull-request/contract.json",
     "title": "prepare-pull-request contract"

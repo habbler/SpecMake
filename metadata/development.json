@@ -6,6 +6,10 @@
     "metadata/relevance.json",
     "metadata/context-compilation.json",
     "documentation/system-views.md",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    ".github/pull_request_template.md",
+    "metadata/development.json",
     "examples/relevance/**/*.json",
     "examples/relevance/**/*.py",
     "examples/relevance/**/*.md",
@@ -53,12 +57,19 @@
     "examples/revalidation/rules.md",
     "examples/revalidation/metadata/*.json",
     "examples/revalidation/metadata/dependencies/*.json",
+    "examples/evidence-guidance/**/*.md",
+    "examples/evidence-guidance/**/*.json",
+    "examples/evidence-guidance/**/*.py",
+    "examples/evidence-guidance/**/*.toml",
+    "examples/workflow-effort/export-v1.json",
+    "tests/fixtures/workflow_effort/*.py",
     "tools/readiness_evidence.py",
     "tools/mutation_catalogue.py",
     "metadata/mutation-policy.json",
     ".github/workflows/traceability.yml",
     "tools/workflow_effort.py",
-    "tools/workflow_measurements.json"
+    "tools/workflow_measurements.json",
+    "tools/typecheck.py"
   ],
   "test_links": "semantic",
   "requirements": {
@@ -605,6 +616,13 @@
       [
         "AC-78"
       ]
+    ],
+    "FR-78": [
+      "implemented",
+      "One explicit pinned typing launcher prepares or reuses an isolated Python 3.12 environment, verifies pins and always runs the unchanged strict checker; final integration checks remain pending.",
+      [
+        "AC-79"
+      ]
     ]
   },
   "deferred_milestones": [
@@ -1114,6 +1132,16 @@
       ],
       [
         "FR-77"
+      ]
+    ],
+    [
+      "G10 · Pinned typing launcher",
+      "Meet AC-79 with controlled setup, offline, drift, failure, guidance and consumer-boundary controls.",
+      [
+        "OBL-63"
+      ],
+      [
+        "FR-78"
       ]
     ]
   ],

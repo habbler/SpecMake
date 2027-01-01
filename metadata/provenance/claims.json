@@ -398,7 +398,7 @@
       "source_sha256": "b04f708d81c65ec606fb168d7d64c3dadb92eedcef9aad8451eb59a2d7e85665",
       "target": "python",
       "test_digests": {
-        "tests/python/test_mutation.py": "76dce16c3bb29ddae456f3a6b71702d7460adf58032a21b39d6e091c0d2bcbc0"
+        "tests/python/test_mutation.py": "1a905fbfb0be7e8749ff80a4178f1c5f0851944baaadee4e283b9d0ad212660b"
       }
     },
     {
@@ -756,6 +756,90 @@
       "target": "python",
       "test_digests": {
         "tests/python/test_workflow_effort.py": "00f49ca1b9781cf1a9e1c6660893ff21dbc005ac946e9a1598efe94d7907ec79"
+      }
+    },
+    {
+      "case_sha256": "bf737da242a9112c24da44225908ffa9e98a41ca87a7c14aa92c2d680a95cb56",
+      "claim_id": "CLM-79-TYPING",
+      "config_sha256": "2507bf197d757cb85456adc862adeb26111efc90a00b06df5d3b2cf62e2c6585",
+      "control_sha256": "9db6b154516ea014370ee7a3778717dc8cf826a4aeb934b46d238ab896d9f65a",
+      "evaluator_sha256": "fb58b32287ee1669edc12f714d6f74fa2b97c1364ab0dcd4824ebf02e01903d8",
+      "exit_code": 0,
+      "expectation_sha256": "ee28c9979b58310c5d9f61389cf7aab2918a251337f2eaa0ff10b5477971d7cf",
+      "faulty": {
+        "exit_code": 2,
+        "passed": false,
+        "reason": "invalid explicit Python 3.12 path was rejected as setup blocked without fallback",
+        "result": {
+          "checker_runs": 0,
+          "explicit_rejected": true,
+          "fail_closed": true,
+          "installer_runs": 0,
+          "setup_blocked": true
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "good": {
+        "exit_code": 0,
+        "passed": true,
+        "result": {
+          "checker_failure": {
+            "exit_code": 7,
+            "failed_target_reported": true,
+            "fake_checker_marker": true,
+            "status_failed": true,
+            "status_passed": false,
+            "targets_passed_line": false,
+            "unrun_reported": true
+          },
+          "cold": {
+            "checker_entry": true,
+            "commands": [
+              "venv",
+              "pip",
+              "checker"
+            ],
+            "exit_code": 0,
+            "fake_checker_marker": true,
+            "pip_requirements": true,
+            "setup_created": true,
+            "setup_reused": false,
+            "status_passed": true,
+            "targets_passed": true
+          },
+          "warm": {
+            "checker_entry": true,
+            "commands": [
+              "checker"
+            ],
+            "exit_code": 0,
+            "fake_checker_marker": true,
+            "pip_requirements": false,
+            "setup_created": false,
+            "setup_reused": true,
+            "status_passed": true,
+            "targets_passed": true
+          }
+        },
+        "stderr": "observed",
+        "stdout": "observed"
+      },
+      "input_digests": {
+        "case:tests/abstract/typing-launcher.md:clause:AC-79": "bf737da242a9112c24da44225908ffa9e98a41ca87a7c14aa92c2d680a95cb56",
+        "input:requirements-typing.txt:file:": "67b0cd62712b3dde8b260c0d5f0366b709b36b2a28a7ba8c35069b36ca767284",
+        "input:tests/typing/invalid.py:file:": "44431fcce8d228b813c949093782c66657ea628e12827ac0a0fe521a6c62feb6",
+        "input:tools/check_types.py:file:": "e4660aa957f4b5de2390442ae27b9322cbb5776516687cea600ce35d8a94afe9",
+        "subject:tools/typecheck.py:file:": "55bdfdbae92fd833ac0c4011045d66bc4b9b9437b5eddd13e9ce46e1052d97a5"
+      },
+      "kind": "control_comparison",
+      "observation_id": "OBS-79-TYPING",
+      "producer": "readiness-runner",
+      "run_id": "run-OBS-79-TYPING",
+      "source_sha256": "55bdfdbae92fd833ac0c4011045d66bc4b9b9437b5eddd13e9ce46e1052d97a5",
+      "target": "python",
+      "test_digests": {
+        "tests/python/test_typecheck.py": "da5c36816d0a0b57e8d57aa7d1e826feda850e276406a9d0f55ccebbcb94d7b5"
       }
     }
   ],

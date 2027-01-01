@@ -1338,5 +1338,15 @@
     "fingerprint": "fa4c5de1095562ba1fd35adac26001d1b10649b694d52b0e379b84c6cd9a4334",
     "reason": "Slice A reports advisory timing and memory samples without claiming broad latency budgets or executed benchmark campaigns.",
     "state": "intentional"
+  },
+  "FR-78:dependency:FR-27": {
+    "fingerprint": "f4a66ff2958ab8fad3182d4e4c4fcf3aca1775c542834a2d5e22c92e76e5901f",
+    "reason": "The typing launcher validates a Python 3.12 host and invokes the unchanged FR-27 strict checker; ordinary engine decision checks do not require environment bootstrap.",
+    "state": "intentional"
+  },
+  "FR-78:dependency:FR-47": {
+    "fingerprint": "2ba20d609213726db9d8a418a92cc0f07e23e0bbf9899ad5eaffe7a607713ee0",
+    "reason": "FR-47 detects missing delivered guidance for the launcher; ordinary guidance coverage does not require preparing a typing environment.",
+    "state": "intentional"
   }
 }

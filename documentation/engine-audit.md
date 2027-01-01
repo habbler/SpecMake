@@ -8,7 +8,7 @@ This is the 11.1 audit of the [Python engine at 5b046e3](https://github.com/habb
 
 The rollout covers all 30 Python files in the engine, including the six audited modules, CLI, package entry points and adapters. All 182 function and method definitions in this revision have annotated parameters (apart from the implicit receiver) and return types. The count includes the index callback protocol. The implementation audit counts its declaration as unlinked.
 
-Run the [development check](../CONTRIBUTING.md#check-python-types) from the root. The command uses strict mypy 2.5.0 with 3.10 and 3.12 as static targets, on a Python 3.12 host. We retained the checker used for the receipt experiment. The same Python environment installs it and the TOML fallback. No checker runs during ordinary SpecMake operations. We did not benchmark competing checkers.
+Run `python3 tools/typecheck.py` from the root (see [the development check](../CONTRIBUTING.md#check-python-types)). The explicit launcher validates or prepares an isolated Python 3.12 host environment under `.build/typing`, verifies the pinned distributions including `tomli`, and always runs the unchanged strict checker: mypy 2.5.0 with 3.10 and 3.12 as static targets plus the negative fixture. We retained the checker used for the receipt experiment. No checker runs during ordinary SpecMake operations. We did not benchmark competing checkers.
 
 | Boundary | What the checker sees |
 |---|---|

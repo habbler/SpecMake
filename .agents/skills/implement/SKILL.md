@@ -30,3 +30,4 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Derive fault families and prioritize tests with `specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json` before running campaigns.
 - Read integrated declared, observed and mutation views with `specmake execution report metadata/provenance/execution.json --text` and keep public redaction limits.
 - When mutation testing is explicitly requested, establish the reviewed mutation policy, stage reviewed inputs and use `specmake mutation run` to evaluate required cases. Review missing obligations, survivors and policy transitions before retaining the optional receipt.
+- In a SpecMake framework checkout only, run `python3 tools/typecheck.py` early and again on the final candidate; consumer projects keep their own configured checkers.

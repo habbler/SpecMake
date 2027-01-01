@@ -803,6 +803,92 @@
       "requirement": "FR-77",
       "target": "python",
       "title": "Compare pinned workflow effort observations deterministically"
+    },
+    {
+      "id": "CLM-79-TYPING",
+      "title": "Bootstrap and run pinned typing checks",
+      "requirement": "FR-78",
+      "case": "AC-79",
+      "target": "python",
+      "expected_outcome": {
+        "exit_code": 0,
+        "result": {
+          "cold": {
+            "exit_code": 0,
+            "setup_created": true,
+            "setup_reused": false,
+            "status_passed": true,
+            "targets_passed": true,
+            "fake_checker_marker": true,
+            "commands": [
+              "venv",
+              "pip",
+              "checker"
+            ],
+            "pip_requirements": true,
+            "checker_entry": true
+          },
+          "warm": {
+            "exit_code": 0,
+            "setup_created": false,
+            "setup_reused": true,
+            "status_passed": true,
+            "targets_passed": true,
+            "fake_checker_marker": true,
+            "commands": [
+              "checker"
+            ],
+            "pip_requirements": false,
+            "checker_entry": true
+          },
+          "checker_failure": {
+            "exit_code": 7,
+            "status_failed": true,
+            "status_passed": false,
+            "failed_target_reported": true,
+            "unrun_reported": true,
+            "targets_passed_line": false,
+            "fake_checker_marker": true
+          }
+        }
+      },
+      "faulty_control": {
+        "test": "test_typecheck.Typecheck.test_precedence_and_environment_boundaries",
+        "intended_reason": "invalid explicit Python 3.12 path was rejected as setup blocked without fallback"
+      },
+      "observations": [
+        {
+          "id": "OBS-79-TYPING",
+          "kind": "control_comparison",
+          "producer": "readiness-runner",
+          "evaluator_path": "tools/readiness_evidence.py",
+          "case_path": "tests/abstract/typing-launcher.md",
+          "case_id": "AC-79",
+          "subject": "tools/typecheck.py",
+          "subject_kind": "file",
+          "inputs": [
+            {
+              "kind": "file",
+              "path": "tools/check_types.py"
+            },
+            {
+              "kind": "file",
+              "path": "requirements-typing.txt"
+            },
+            {
+              "kind": "file",
+              "path": "tests/typing/invalid.py"
+            }
+          ],
+          "test_paths": [
+            "tests/python/test_typecheck.py"
+          ],
+          "config": {
+            "claim": "CLM-79-TYPING",
+            "scenario": "CLM-79-TYPING"
+          }
+        }
+      ]
     }
   ],
   "producers": {

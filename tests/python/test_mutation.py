@@ -1025,21 +1025,29 @@ class Mutation(unittest.TestCase):
         self.assertFalse(result["summary"]["passed"])
         self.assertEqual(result["summary"]["counts"]["ungenerated"], 1)
         # The revised policy binds the real function and detects the faulty control.
-        root = Path(__file__).resolve().parents[2]
-        policy = mutation.policy(root)
-        self.assertIn("G1", policy["cases"])
-        faults = ec.derive_required_faults(
-            [{"id": "tools.workflow_effort._unittest_discover", "path": "tools/workflow_effort.py"}],
-            policy,
-        )
-        self.assertTrue(faults["complete"])
-        campaign = mutation.campaign(
-            root, policy, ["G1"], [], obligations=faults["required"],
-        )
-        self.assertTrue(campaign["summary"]["passed"])
-        self.assertEqual(campaign["results"]["G1"]["outcome"], "killed")
-        self.assertEqual(campaign["results"]["G1"]["witness"]["test"],
-                         "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings")
+        source = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "candidate"
+            shutil.copytree(
+                source, root,
+                ignore=shutil.ignore_patterns(
+                    ".git", ".build", "__pycache__", ".mypy_cache", ".pytest_cache",
+                ),
+            )
+            policy = mutation.policy(root)
+            self.assertIn("G1", policy["cases"])
+            faults = ec.derive_required_faults(
+                [{"id": "tools.workflow_effort._unittest_discover", "path": "tools/workflow_effort.py"}],
+                policy,
+            )
+            self.assertTrue(faults["complete"])
+            campaign = mutation.campaign(
+                root, policy, ["G1"], [], obligations=faults["required"],
+            )
+            self.assertTrue(campaign["summary"]["passed"])
+            self.assertEqual(campaign["results"]["G1"]["outcome"], "killed")
+            self.assertEqual(campaign["results"]["G1"]["witness"]["test"],
+                             "test_workflow_effort.Recording.test_counts_classification_union_retries_and_warnings")
 
     def test_receipt_rejects_false_evidence(self):
         (self.root / "prop.txt").write_text("value >= 1\n")

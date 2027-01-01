@@ -82,6 +82,7 @@ Generated from identified sections. Edit the sources.
 | AC-76 | [Per-test timing output, disposable record and unavailable controls](../tests/abstract/test-timings.md) | AC-32, FM-65 |
 | AC-77 | [Historical collisions, fixtures and reservation controls](../tests/abstract/identity-reservations.md) | AC-01, FM-66 |
 | AC-78 | [Deterministic measurement comparison, actionable findings and independent controls](../tests/abstract/workflow-effort.md) | AC-70, AC-71, AC-72, AC-75, FM-67 |
+| AC-79 | [Typing bootstrap, offline reuse, failure and guidance controls](../tests/abstract/typing-launcher.md) | AC-28, AC-48, FM-68 |
 | ADR-01 | [Git owns accepted state](../architecture/decisions/authority.md) | FR-07 |
 | ADR-02 | [Keep the bootstrap replaceable](../architecture/decisions/authority.md) | BR-04 |
 | ADR-03 | [Project boundary](../architecture/decisions/authority.md) | FR-09 |
@@ -141,6 +142,7 @@ Generated from identified sections. Edit the sources.
 | ADR-57 | [Optional offline reservation ledger with Git-reviewed integration](../architecture/decisions/identity-reservations.md) | AC-77, FM-66, FR-76 |
 | ADR-58 | [Bounded per-evaluation binding digest memo](../architecture/decisions/evidence-guidance.md) | AC-66, AC-68, AC-73, AC-75, ADR-01, FM-55, FM-57, FM-62, FM-64, FR-65, FR-67, FR-72, FR-74 |
 | ADR-59 | [Versioned static measurement registry and read-only comparison over replay V1](../architecture/decisions/workflow-effort.md) | AC-78, ADR-01, ADR-53, ADR-54, FM-67, FR-77, NFR-04 |
+| ADR-60 | [One explicit stdlib typing launcher with a tool-owned isolated environment](../architecture/decisions/typing-launcher.md) | AC-79, FM-68, FR-78 |
 | ARCH-01 | [Boundaries](../architecture/patterns/pipeline.md) | FR-01, FR-08 |
 | ARCH-02 | [Planning and execution](../architecture/patterns/pipeline.md) | FM-01, FM-02 |
 | ARCH-03 | [Targets and sharing](../architecture/patterns/pipeline.md) | FM-03 |
@@ -239,6 +241,7 @@ Generated from identified sections. Edit the sources.
 | FM-65 | [Versioned per-test timing records](../specifications/formal/test-timings.md) | FM-15, FM-46, FR-75 |
 | FM-66 | [Cross-revision collision and reservation validation](../specifications/formal/identity-reservations.md) | FM-06, FR-76 |
 | FM-67 | [Deterministic measurement comparison, validation and finding identity](../specifications/formal/workflow-effort.md) | FM-59, FM-60, FM-61, FM-64, FR-77, NFR-04 |
+| FM-68 | [Typing environment selection, setup and check outcome](../specifications/formal/typing-launcher.md) | FM-11, FR-78 |
 | FR-01 | [Identify fragments](../specifications/functional/system.md) | BR-03 |
 | FR-02 | [Relocate safely](../specifications/functional/system.md) | FR-01 |
 | FR-03 | [Track the actual inputs](../specifications/functional/system.md) | BR-01 |
@@ -316,6 +319,7 @@ Generated from identified sections. Edit the sources.
 | FR-75 | [Record per-test timings during Python test runs](../specifications/functional/test-timings.md) | BR-01, BR-03, FR-11, FR-26, FR-31 |
 | FR-76 | [Report identity collisions and validate reservations before integration](../specifications/functional/identity-reservations.md) | BR-01, BR-03, FM-06, FR-01, FR-02, FR-04, FR-28 |
 | FR-77 | [Compare pinned workflow effort observations deterministically and preview actionable findings](../specifications/functional/workflow-effort.md) | BR-01, BR-03, FR-12, FR-69, FR-70, FR-71, FR-74, NFR-04 |
+| FR-78 | [Bootstrap and run pinned Python typing checks](../specifications/functional/typing-launcher.md) | FR-27, FR-47 |
 | INV-01 | [Rebuild equivalence](../specifications/formal/invariants.md) | FM-03, FM-08, NFR-01 |
 | INV-02 | [Endpoint integrity](../specifications/formal/invariants.md) | FM-04 |
 | INV-03 | [No silent rebinding](../specifications/formal/invariants.md) | FM-06 |
@@ -379,9 +383,9 @@ Generated from identified sections. Edit the sources.
 | SK-02 | [formalize contract](../.agents/skills/formalize/contract.json) | ARCH-11, ARCH-12, ARCH-13, FM-01, FM-02, FM-03, FM-17, FR-41, FR-45, RULE-03 |
 | SK-03 | [impact-analysis contract](../.agents/skills/impact-analysis/contract.json) | ARCH-02, ARCH-03, FM-17, FR-03, FR-19, FR-30, FR-39, FR-45, RULE-03 |
 | SK-04 | [design contract](../.agents/skills/design/contract.json) | ADR-01, ARCH-01, ARCH-03, ARCH-12, FM-17, FR-43, FR-45, RULE-03 |
-| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, FR-57, FR-58, FR-59, FR-60, FR-61, FR-62, FR-63, FR-64, RULE-03 |
+| SK-05 | [implement contract](../.agents/skills/implement/contract.json) | ARCH-02, FM-02, FM-17, FR-04, FR-33, FR-40, FR-45, FR-57, FR-58, FR-59, FR-60, FR-61, FR-62, FR-63, FR-64, FR-78, RULE-03 |
 | SK-06 | [generate-tests contract](../.agents/skills/generate-tests/contract.json) | AC-03, ARCH-14, FM-17, FR-06, RULE-01, RULE-03 |
-| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, FR-65, FR-66, FR-67, FR-68, FR-69, FR-70, FR-71, FR-72, FR-73, FR-74, FR-75, FR-77, RULE-01, RULE-03 |
+| SK-07 | [verify contract](../.agents/skills/verify/contract.json) | AC-10, ARCH-13, FM-01, FM-17, FR-06, FR-07, FR-12, FR-23, FR-27, FR-31, FR-44, FR-45, FR-65, FR-66, FR-67, FR-68, FR-69, FR-70, FR-71, FR-72, FR-73, FR-74, FR-75, FR-77, FR-78, RULE-01, RULE-03 |
 | SK-08 | [manage-target contract](../.agents/skills/manage-target/contract.json) | AC-04, AC-11, ARCH-03, FM-17, FR-05, FR-08, FR-13, FR-45, RULE-03, RULE-04, RULE-05 |
 | SK-09 | [architecture-review contract](../.agents/skills/architecture-review/contract.json) | ADR-01, ARCH-01, ARCH-12, FM-03, FM-17, FR-32, FR-38, FR-45, RULE-03 |
 | SK-10 | [maintain-traceability contract](../.agents/skills/maintain-traceability/contract.json) | ARCH-04, ARCH-05, FM-17, FM-19, FM-20, FM-21, FR-01, FR-02, FR-07, FR-15, FR-20, FR-21, FR-45, FR-76, RULE-03 |
@@ -389,7 +393,7 @@ Generated from identified sections. Edit the sources.
 | SK-12 | [resolve-issue contract](../.agents/skills/resolve-issue/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-13 | [request-decision contract](../.agents/skills/request-decision/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
 | SK-14 | [reconcile-issues contract](../.agents/skills/reconcile-issues/contract.json) | AC-08, ADR-04, FM-17, FR-10, RULE-03 |
-| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FM-17, FR-09, FR-10, FR-11, FR-14, FR-26, FR-28, FR-29, FR-34, FR-35, FR-36, FR-37, FR-44, FR-45, FR-46, FR-47, FR-72, FR-73, FR-74, RULE-03 |
+| SK-15 | [prepare-pull-request contract](../.agents/skills/prepare-pull-request/contract.json) | AC-08, ADR-04, FM-17, FR-09, FR-10, FR-11, FR-14, FR-26, FR-28, FR-29, FR-34, FR-35, FR-36, FR-37, FR-44, FR-45, FR-46, FR-47, FR-72, FR-73, FR-74, FR-78, RULE-03 |
 | SK-16 | [specmake-explore contract](../.agents/skills/specmake-explore/contract.json) | AC-24, FM-17, FR-01, FR-16, FR-17, FR-18, FR-19, FR-21, FR-22, FR-25, FR-38, FR-45, RULE-03 |
 | SK-17 | [specmake-repair contract](../.agents/skills/specmake-repair/contract.json) | AC-22, FM-02, FM-17, FR-04, FR-05, FR-23, FR-24, FR-45, RULE-03 |
 | SK-18 | [ontology-maintenance contract](../.agents/skills/ontology-maintenance/contract.json) | FM-17, FR-38, FR-42, FR-43, FR-46, RULE-03 |
