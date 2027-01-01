@@ -1,5 +1,5 @@
 {
-  "inputs": "8304f72af638b2e4a03dfae88dd2dfec4d265df0538e1565bea40a74c94ecabe",
+  "inputs": "450e2ce567413c033afca18c082098b622082b90b2891bdec9d0cf9caf17a322",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -369,6 +369,11 @@
     "test_trusted_producer.TrustedProducerTests.test_protected_producer_change_ready_with_review_required",
     "test_trusted_producer.TrustedProducerTests.test_timing_scenario_failure_and_unavailable_controls",
     "test_trusted_producer.TrustedProducerTests.test_timing_scenario_good_fixture_durable_observation",
+    "test_typecheck.Typecheck.test_checker_argv_order_status_and_unrun_targets",
+    "test_typecheck.Typecheck.test_guidance_boundary_and_coverage",
+    "test_typecheck.Typecheck.test_no_implicit_provisioning",
+    "test_typecheck.Typecheck.test_precedence_and_environment_boundaries",
+    "test_typecheck.Typecheck.test_setup_reuse_drift_offline_and_lock",
     "test_workflow_effort.Recording.test_checked_in_v1_example_and_classification",
     "test_workflow_effort.Recording.test_compare_cli_baseline_intervention_preview_and_isolation",
     "test_workflow_effort.Recording.test_compare_controlled_variant_and_timing_uncertainty",

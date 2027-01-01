@@ -41,14 +41,17 @@ Collect receipts only explicitly in a trusted checkout. Install `requirements-co
 
 ## Check Python types
 
-Use Python 3.12 in a development environment at the repository root.
+Run the explicit development launcher from the repository root with any supported Python 3.10+ interpreter:
 
 ```sh
-python3 -m pip install -r requirements-typing.txt
-python3 tools/check_types.py
+python3 tools/typecheck.py
+python3 tools/typecheck.py --offline
+python3 tools/typecheck.py --python /path/to/python3.12
 ```
 
-This checks every module in `implementations/python` with strict mypy for the Python 3.10 and 3.12 targets, then checks two intentional mistakes in [the negative fixture](tests/typing/invalid.py). A missing checker, a new engine error or a missing expected diagnostic fails the command. Keep new engine modules in scope. Use `python3 -m mypy` for the default 3.12 pass alone. Run the ordinary test and evidence sequence separately.
+The launcher validates an actual Python 3.12 host, prepares or reuses an isolated `.build/typing` environment with the pinned dependencies in [requirements-typing.txt](requirements-typing.txt), verifies the installed distributions through that interpreter, and then always runs `tools/check_types.py`. That unchanged checker remains the sole authority for strict mypy over every module in `implementations/python` at analysis targets 3.10 and 3.12 plus the exact negative fixture in [tests/typing/invalid.py](tests/typing/invalid.py). A missing checker, wrong installed version, missing `tomli`, changed pin, new engine error or missing expected diagnostic fails with a nonzero status; setup blocked and typecheck failed are reported separately with unrun targets.
+
+Explicit `--python PATH` takes precedence. Otherwise the launcher reuses a healthy owned `.build/typing` environment, the current interpreter when it is 3.12, a standard PATH or platform 3.12 launcher, or a verified existing uv-managed installation. It never scans arbitrary environments, changes user-owned environments or installs Python automatically. If no 3.12 host exists, install one explicitly when authorized (for example `uv python install 3.12`) or pass its path. `--offline` performs no downloads; a healthy environment is reused and still checked, while a cold offline setup fails promptly unless a local wheelhouse is explicitly configured. Keep new engine modules in scope. Run the ordinary test and evidence sequence separately.
 
 The type checker is a development dependency. Installed packages publish annotations through `py.typed`. See [the boundary review](documentation/engine-audit.md#engine-wide-type-checking) for what the checks establish.
 

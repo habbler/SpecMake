@@ -1371,6 +1371,36 @@
       "component": "Workflows",
       "process": "Guide",
       "requirement": "FR-77"
+    },
+    "work-78-audit": {
+      "component": "Audit",
+      "process": "Verify",
+      "requirement": "FR-78"
+    },
+    "work-78-validators": {
+      "component": "Validators",
+      "process": "Verify",
+      "requirement": "FR-78"
+    },
+    "work-78-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
+      "requirement": "FR-78"
+    },
+    "work-78-workspace": {
+      "component": "Workspace",
+      "process": "Configure",
+      "requirement": "FR-78"
+    },
+    "work-78-hooks": {
+      "component": "Hooks",
+      "process": "Commit",
+      "requirement": "FR-78"
+    },
+    "work-78-python": {
+      "component": "Python",
+      "process": "Verify",
+      "requirement": "FR-78"
     }
   },
   "flows": [
@@ -1610,7 +1640,8 @@
     "FR-74": null,
     "FR-76": null,
     "FR-75": null,
-    "FR-77": null
+    "FR-77": null,
+    "FR-78": null
   },
   "steps": [
     [

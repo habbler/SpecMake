@@ -182,7 +182,8 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 - Compare pinned snapshots and reviewed coverage policy with <code>specmake execution compare baseline.json candidate.json --policy coverage-policy.json</code>.
 - Derive fault families and prioritize tests with <code>specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json</code> before running campaigns.
 - Read integrated declared, observed and mutation views with <code>specmake execution report metadata/provenance/execution.json --text</code> and keep public redaction limits.
-- When mutation testing is explicitly requested, establish the reviewed mutation policy, stage reviewed inputs and use <code>specmake mutation run</code> to evaluate required cases. Review missing obligations, survivors and policy transitions before retaining the optional receipt.</p>
+- When mutation testing is explicitly requested, establish the reviewed mutation policy, stage reviewed inputs and use <code>specmake mutation run</code> to evaluate required cases. Review missing obligations, survivors and policy transitions before retaining the optional receipt.
+- In a SpecMake framework checkout only, run <code>python3 tools/typecheck.py</code> early and again on the final candidate; consumer projects keep their own configured checkers.</p>
 <div class="links">Depends on <a href="sk.html#SK-05">SK-05</a></div>
 </article>
 <article id="PROC-06"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/generate-tests/SKILL.md">Source ↗</a><a class="id" href="#PROC-06">PROC-06</a><h3>generate-tests</h3>
@@ -241,7 +242,8 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Compare pinned replay observations with <code>python3 tools/workflow_effort.py compare --base BASE --candidate TIP --reference REF --json</code>; inspect deterministic rows, coverage, stable findings and obligation previews without automatic acceptance or persistence.
 - Use <code>specmake next --readiness --baseline BASE --json</code> to inspect trusted behavioural coverage, frozen expectations, rejected faulty controls and versioned <code>review_required</code> protected-input reasons for new framework delivery before opening a PR, including advisory repeated-review groups and growth; run from the accepted Git revision without an authorization secret and rely on independent integration review, not candidate self-authorization.
 - Use <code>specmake next --renewals --baseline BASE --json</code> to inspect added or replacement review-reason passages grouped advisably across individual and shared decisions without rewriting or bulk-renewing reasons.
-- Run <code>python3 tools/record_checks.py</code> to record the full suite and write disposable per-test timings to <code>.build/test-timings.json</code>, and inspect the slowest-tests footer or focused <code>specmake test</code> output without treating timings as tracked receipts.</p>
+- Run <code>python3 tools/record_checks.py</code> to record the full suite and write disposable per-test timings to <code>.build/test-timings.json</code>, and inspect the slowest-tests footer or focused <code>specmake test</code> output without treating timings as tracked receipts.
+- In a SpecMake framework checkout only, run <code>python3 tools/typecheck.py</code> early and again on the final candidate; consumer projects keep their own configured checkers.</p>
 <div class="links">Depends on <a href="sk.html#SK-07">SK-07</a></div>
 </article>
 <article id="PROC-08"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/manage-target/SKILL.md">Source ↗</a><a class="id" href="#PROC-08">PROC-08</a><h3>manage-target</h3>
@@ -341,7 +343,8 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Use <code>specmake agents check</code> after installation and confirm both specmake-ontology-maintenance and specmake-ontology-reasoning are available.
 - In SpecMake run <code>specmake agents coverage</code> before publication and repair missing guidance in its owning procedure and contract.
 - Use <code>specmake next --readiness --baseline BASE --json</code> to summarize blocking behavioural evidence gaps, versioned <code>review_required</code> protected-input reasons, advisory repeated-review groups, growth by category, unavailable measurements and ordered next actions before preparing the PR draft, without requiring authorization files or secrets.
-- Use <code>specmake next --renewals --baseline BASE --json</code> to inspect repeated added review-reason passages and covered FRs without inferring misconduct or changing review files.</p>
+- Use <code>specmake next --renewals --baseline BASE --json</code> to inspect repeated added review-reason passages and covered FRs without inferring misconduct or changing review files.
+- In a SpecMake framework checkout only, run <code>python3 tools/typecheck.py</code> early and again on the final candidate; consumer projects keep their own configured checkers.</p>
 <div class="links">Depends on <a href="sk.html#SK-15">SK-15</a></div>
 </article>
 <article id="PROC-16"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/specmake-explore/SKILL.md">Source ↗</a><a class="id" href="#PROC-16">PROC-16</a><h3>specmake-explore</h3>

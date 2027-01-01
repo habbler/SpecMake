@@ -14,7 +14,7 @@ class Bootstrap(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for name in ("specmake.toml", "pyproject.toml"):
+        for name in ("specmake.toml", "pyproject.toml", "AGENTS.md", "CONTRIBUTING.md"):
             shutil.copy(ROOT / name, self.root)
         for folder in ("implementations/python", "ontology", "tools", "tests", "docs", "examples", ".githooks", ".github",
                        ".agents/skills", "metadata", "targets", "specifications", "architecture",

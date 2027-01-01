@@ -1,13 +1,13 @@
 {
   "catalog": {
-    "sha256": "413cc9f68a91a958a0ca9306b6a27e1a38f47321f3834a2b8e9ae04cc33b337d",
+    "sha256": "3a0909b52e425075f886373212ef1f99b54475b3b86065132ffaa794ab6487e1",
     "target": {
       "format": "markdown",
       "output": "catalog.md"
     }
   },
   "coverage": {
-    "sha256": "eb73a6f51a74d86416ca031dae77eafde348f26a127d53fbdfa73e680deac65f",
+    "sha256": "19bc2d740f1fec4b57a1cda21bb7736a9f70266a5c7b12499a28c174846f0269",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -96,7 +96,8 @@
         "tests/python/test_identities.py",
         "tests/python/test_trusted_producer.py",
         "implementations/python/test_timings.py",
-        "tests/python/test_test_timings.py"
+        "tests/python/test_test_timings.py",
+        "tests/python/test_typecheck.py"
       ],
       "output": "docs/coverage.html",
       "repository": "habbler/SpecMake"
@@ -112,27 +113,27 @@
   },
   "github-pages": {
     "files": {
-      "docs/handbook/ac.html": "81b5b151b7c8033089a333d52034f2ac740a6e83809b1fc396c9d6c1a2c9d3ed",
-      "docs/handbook/adr.html": "e076bfdd6bad99c4be12617f1ae7a2b9f4b4fb0df556db9435a8e99523448c0f",
+      "docs/handbook/ac.html": "52b8425060addc9cd39be399c9d543c8b12863bb72a9781cfae8c5ee90e81e66",
+      "docs/handbook/adr.html": "c160d0c670903022233ab354c5bc3a26766bc324e7de6d86696f1e025e0dc7f2",
       "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
       "docs/handbook/br.html": "bbea4a5f1fb0daea1f2259370a014193f1a5dd6187bc5b2e0b3f011394229c17",
-      "docs/handbook/development.html": "68beb1ed9e10a25c2724faaa6265629252704c74ba7a25eff4fdded724a6dbdd",
+      "docs/handbook/development.html": "6c5f2df416c7159f20a7a2a26924927a5ee0f507e0138ba4840b1ecaa6d62afe",
       "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
-      "docs/handbook/fm.html": "772308afc531b6cb52f07971193af1123823322d100b0a51756230984e84607c",
-      "docs/handbook/fr.html": "42a0884cf8ddb6efffab3d1665396721d6b3c86c1feb069a5f56f56c54f18b18",
+      "docs/handbook/fm.html": "dc6095bf5d984073be284458a5ab5ecdfbec295c531e7175671c739622dd35ac",
+      "docs/handbook/fr.html": "a6b2739d25df756cef540e2146c2d1843cbd6f3bd32d3579b63d2d7a99eeda3a",
       "docs/handbook/inv.html": "fef36b0d841da01733a8192ea1c2adc0acb64bace5fd67a87f783bc12fd4a983",
       "docs/handbook/nfr.html": "3b86ecffe20b0100d1234f03e693e56d5638f1c2874ace52f9ffec4f6567a2ce",
       "docs/handbook/ont.html": "653cfe185d53b11bde3d94097ac973030a55f305d220cccf95c08ba912290c90",
       "docs/handbook/ontology.html": "2d6c57214c65c07957801dadffb659959b6de3f90c3d3a91cab2644d17d3fb17",
       "docs/handbook/plan.html": "ef27416f88f2952a9939f54e1abf6425438a011e4344f77e2eb405c08f2716d5",
-      "docs/handbook/proc.html": "1a2c5a602fae7f854795dfaaf31d5dc2fd4de7271720d8cc9189bb9a62530a5b",
+      "docs/handbook/proc.html": "87f7757b1482b9900648e3f7cdb286928c94591ec9a2d59563ac3a346d3b8fe3",
       "docs/handbook/rule.html": "196f1ec17d5891d25b820dff1fdbc67f5ba9a4d627ceb08faf2dc6842e93f649",
-      "docs/handbook/sk.html": "edfa99dcfabd8f6dc4ec62a75e91ef4cd06674eb790d0d5d98a1399b90044471",
+      "docs/handbook/sk.html": "d7cf822d75a7b51df8e8c52e64d35460d7dd4d311bba1e200f6bcdc8dcdb1cc4",
       "docs/handbook/uc.html": "0718e325cbb8a7b78b039c34fe838cbe6ab608f96927ebbcb6f8ea80167556e0",
-      "docs/handbook/usage.html": "45a11f4eafc5030a35df7f6b82e63147268230723f3cc4089e153002a363d5e7",
-      "docs/index.html": "f76be846d87e965dc9523615c6a9fd9307a13e47a7da99452a615b445e70da2e"
+      "docs/handbook/usage.html": "dc6d6eb09735d33e6d90e0008b7fc555a34efd6da01fcf033f55f3de855cd45d",
+      "docs/index.html": "4d98460a13bc1a5f74f49593e5737bcd008f5d6bbc4ce222055b4d0a4d9dce22"
     },
-    "sha256": "f76be846d87e965dc9523615c6a9fd9307a13e47a7da99452a615b445e70da2e",
+    "sha256": "4d98460a13bc1a5f74f49593e5737bcd008f5d6bbc4ce222055b4d0a4d9dce22",
     "target": {
       "format": "github-pages",
       "output": "docs/index.html",
@@ -140,14 +141,14 @@
     }
   },
   "inventory": {
-    "sha256": "786ad5b7627d3c83f6a56ccb125bed680b38c6959c42aa0be0310c5e4ebd501c",
+    "sha256": "62ad885ece9ad43c2bb173dfe00b98575261e0dc85b09206c49c17b49a997403",
     "target": {
       "format": "json",
       "output": "inventory.json"
     }
   },
   "status": {
-    "sha256": "df0870142ab631450a8c914b8a8507114c45d9811116d05e2b070e03051184ee",
+    "sha256": "dda670a1749363aa0c6044c09de0b4f5a3236617de99aad549491cd46136c216",
     "target": {
       "format": "development",
       "output": "status.md"

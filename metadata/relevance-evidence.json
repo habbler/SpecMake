@@ -315,7 +315,9 @@
     "tests/python/test_trusted_producer.py": "Guidance",
     "tests/python/test_workflow_effort.py": "Guidance",
     "tests/python/test_workflows.py": "Workflows",
-    "tools/mutation_catalogue.py": "Runner"
+    "tools/mutation_catalogue.py": "Runner",
+    "tools/typecheck.py": "Validators",
+    "tests/python/test_typecheck.py": "Validators"
   },
   "terms": {
     "Compiler": [

@@ -145,6 +145,7 @@ input{font:inherit;border:1px solid #879d96;background:white;padding:11px;width:
 <a href="#use-FR-75">FR-75 · Record per-test timings</a>
 <a href="#use-FR-76">FR-76 · Report identity collisions and reservations</a>
 <a href="#use-FR-77">FR-77 · Compare pinned workflow effort observations</a>
+<a href="#use-FR-78">FR-78 · Bootstrap pinned Python typing checks</a>
 </details>
 <details><summary>Runtime coverage</summary>
 <a href="#use-FR-57">FR-57 · Measure mutation evidence</a>
@@ -388,6 +389,14 @@ specmake identities check --authority main --candidate HEAD --issue 50</pre>
 <h3>Compare pinned workflow effort observations</h3>
 <p>Compare saved replay version 1 records against a fixed reference. Inspect deterministic rows, coverage, stable finding keys and obligation previews without automatic acceptance, persistence or tracker writes.</p>
 <pre>python3 tools/workflow_effort.py compare --base BASE.json --candidate TIP.json --reference REF.json --json</pre>
+</section>
+<section id="use-FR-78">
+<small><a href="fr.html#FR-78">FR-78</a></small>
+<h3>Bootstrap pinned Python typing checks</h3>
+<p>Run the explicit launcher from the repository root. It validates a Python 3.12 host, prepares or reuses the isolated <code>.build/typing</code> environment with pinned requirements, verifies installed distributions and always runs <code>tools/check_types.py</code> for both strict targets and the negative fixture. Use <code>--offline</code> for a healthy environment without downloads, or <code>--python PATH</code> for an explicit host; consumer projects keep their own configured checkers.</p>
+<pre>python3 tools/typecheck.py
+python3 tools/typecheck.py --offline
+python3 tools/typecheck.py --python /path/to/python3.12</pre>
 </section>
 <section id="use-FR-01">
 <small><a href="fr.html#FR-01">FR-01</a> · Partial</small>

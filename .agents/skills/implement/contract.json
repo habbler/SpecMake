@@ -1,7 +1,7 @@
 {
   "id": "SK-05",
   "name": "implement",
-  "version": 4,
+  "version": 5,
   "requires": [
     "RULE-03",
     "FR-04",
@@ -18,7 +18,8 @@
     "FR-61",
     "FR-62",
     "FR-63",
-    "FR-64"
+    "FR-64",
+    "FR-78"
   ],
   "inputs": [
     "contract",
@@ -51,6 +52,7 @@
     "FR-61": "specmake execution reconcile metadata/provenance/execution.json",
     "FR-62": "specmake execution compare baseline.json candidate.json --policy coverage-policy.json",
     "FR-63": "specmake execution mutation-plan metadata/provenance/execution.json mutation-policy.json",
-    "FR-64": "specmake execution report metadata/provenance/execution.json --text"
+    "FR-64": "specmake execution report metadata/provenance/execution.json --text",
+    "FR-78": "python3 tools/typecheck.py"
   }
 }
