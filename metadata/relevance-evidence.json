@@ -317,7 +317,9 @@
     "tests/python/test_workflows.py": "Workflows",
     "tools/mutation_catalogue.py": "Runner",
     "tools/typecheck.py": "Validators",
-    "tests/python/test_typecheck.py": "Validators"
+    "tests/python/test_typecheck.py": "Validators",
+    "implementations/python/early_feedback.py": "Runner",
+    "tests/python/test_early_feedback.py": "Runner"
   },
   "terms": {
     "Compiler": [

@@ -58,3 +58,4 @@ Replace uppercase arguments and example inputs with project values. Commands for
 - Use `specmake next --renewals --baseline BASE --json` to inspect added or replacement review-reason passages grouped advisably across individual and shared decisions without rewriting or bulk-renewing reasons.
 - Run `python3 tools/record_checks.py` to record the full suite and write disposable per-test timings to `.build/test-timings.json`, and inspect the slowest-tests footer or focused `specmake test` output without treating timings as tracked receipts.
 - In a SpecMake framework checkout only, run `python3 tools/typecheck.py` early and again on the final candidate; consumer projects keep their own configured checkers.
+- Use `python3 tools/record_checks.py --ordered --plan` to preview deterministic fixture-group ordering before an explicit complete ordered run or diagnostic fail-fast while keeping reference discovery as fallback and receipts unchanged.

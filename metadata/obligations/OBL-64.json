@@ -1,0 +1,30 @@
+{
+  "title": "Deliver issue #47 early failure feedback",
+  "kind": "development",
+  "question": "Can the full Python test recorder provide bounded serial early-feedback ordering, deterministic plan preview and disposable fail-fast diagnostics while preserving complete reference inventory, fixture semantics, deterministic receipts and independent residual controls?",
+  "links": {
+    "requirement": [
+      "FR-79"
+    ],
+    "contract": [
+      "FM-69"
+    ],
+    "acceptance": [
+      "AC-80"
+    ],
+    "decision": [
+      "ADR-61"
+    ]
+  },
+  "cases": {
+    "ordered-feedback": "Prioritize whole standard unittest fixture groups from prior failures, valid linked FR-31 selection and durations while preserving reference inventory, outcomes, counters and deterministic receipts in AC-80.",
+    "fixture-fidelity": "Keep module and class fixture groups contiguous and native within-class order intact; fall back with a reported reason for load_tests, custom suites, duplicate IDs, zero tests or unrecognized structure in AC-80.",
+    "diagnostic-failfast": "Preview deterministic planned_order without execution or tracked writes and stop diagnostic fail-fast exactly after the first failure or error without touching receipts or feedback history in AC-80.",
+    "disposable-history": "Preserve prior failures across focused timing writes in ignored .build observations and discard receipts on input mutation without evidence reuse in AC-80."
+  },
+  "targets": [
+    "python"
+  ],
+  "blocked_by": [],
+  "escalate": true
+}

@@ -1,7 +1,7 @@
 {
   "id": "SK-07",
   "name": "verify",
-  "version": 11,
+  "version": 12,
   "requires": [
     "RULE-03",
     "FM-01",
@@ -29,7 +29,8 @@
     "FR-74",
     "FR-75",
     "FR-77",
-    "FR-78"
+    "FR-78",
+    "FR-79"
   ],
   "inputs": [
     "claim",
@@ -74,6 +75,7 @@
     "FR-74": "specmake next --readiness --baseline BASE --json",
     "FR-75": "python3 tools/record_checks.py",
     "FR-77": "python3 tools/workflow_effort.py compare --base BASE --candidate TIP --reference REF --json",
-    "FR-78": "python3 tools/typecheck.py"
+    "FR-78": "python3 tools/typecheck.py",
+    "FR-79": "python3 tools/record_checks.py --ordered --plan"
   }
 }

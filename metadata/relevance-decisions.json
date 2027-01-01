@@ -1348,5 +1348,35 @@
     "fingerprint": "2ba20d609213726db9d8a418a92cc0f07e23e0bbf9899ad5eaffe7a607713ee0",
     "reason": "FR-47 detects missing delivered guidance for the launcher; ordinary guidance coverage does not require preparing a typing environment.",
     "state": "intentional"
+  },
+  "FR-79:dependency:BR-01": {
+    "fingerprint": "53121efc31efed7afb2e621dac3c6b0bf4f67039cc672d2ac6c222e694ccf193",
+    "reason": "Ordered verification preserves accepted engineering decisions and disposable ordering observations without changing decision recovery or core index behaviour.",
+    "state": "intentional"
+  },
+  "FR-79:dependency:BR-03": {
+    "fingerprint": "4eb9e8b0c1f0d3e8cd114d26b7a82ecad8bf8795c7a1868e7a62d1930e325742",
+    "reason": "Disposable feedback and diagnostic output stays offline-recoverable without changing index or obligation recovery.",
+    "state": "intentional"
+  },
+  "FR-79:dependency:FR-27": {
+    "fingerprint": "718cc2f15309b120fa037474be5011b6f2d2b35dabd5bfd20f57c166d57572ee",
+    "reason": "The recorder reuses existing complete verification and receipt semantics; ordinary engine decision checks do not require ordered feedback ordering.",
+    "state": "intentional"
+  },
+  "FR-79:dependency:FR-31": {
+    "fingerprint": "dbc6068a861f5b2d7affe593e16f35c2b593eb5a1a4f5c96a2749bb9eed945a9",
+    "reason": "Ordering consumes FR-31 selection matches as a ranking hint only and preserves full discovery fallback and unlinked test reporting.",
+    "state": "intentional"
+  },
+  "FR-79:dependency:FR-47": {
+    "fingerprint": "97498fc9edf0024fc7335b9ddd8988595eaf8715ae6cf5608484c1ffceb49c82",
+    "reason": "FR-47 detects missing delivered guidance for the recorder; ordinary guidance coverage does not require running ordered verification.",
+    "state": "intentional"
+  },
+  "FR-79:dependency:FR-75": {
+    "fingerprint": "3813bad62ebd5605084e1c134d7209aad99f649ee719e9ae3df29fd294cf6feb",
+    "reason": "Ordered feedback consumes focused timing durations as an optional ranking hint and never changes timing output semantics or tracked receipts.",
+    "state": "intentional"
   }
 }

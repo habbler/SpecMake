@@ -1,5 +1,5 @@
 {
-  "inputs": "fbb06cd533fc07ff4e48b4afcefd87df20c7e58e474e6913c06a9990c3499d9d",
+  "inputs": "61dcc0e44c36c2dc6c19234d8553f0ee7a435ec2241825d2e870252b2580f3eb",
   "passed": [
     "test_adoption.Adoption.test_agent_pack",
     "test_adoption.Adoption.test_edited_and_concurrent",
@@ -103,6 +103,15 @@
     "test_development.ScopedReview.test_shared_review_write_race",
     "test_development.ScopedReview.test_shared_validator_only_subject",
     "test_development.ScopedReview.test_validator_runtime_note_preserves_review",
+    "test_early_feedback.FeedbackTests.test_custom_suite_load_tests_duplicate_and_zero_fallbacks",
+    "test_early_feedback.FeedbackTests.test_failfast_records_first_failure_and_never_writes_receipt",
+    "test_early_feedback.FeedbackTests.test_input_mutation_discards_prioritized_receipt",
+    "test_early_feedback.FeedbackTests.test_plan_priorities_duration_ties_native_order_and_metadata",
+    "test_early_feedback.FeedbackTests.test_prior_failures_survive_focused_timing_overwrite",
+    "test_early_feedback.FeedbackTests.test_reference_and_prioritized_complete_inventory_and_fixture_counts",
+    "test_early_feedback.FeedbackTests.test_skipped_failed_errored_and_fixture_error_outcomes",
+    "test_early_feedback.FeedbackTests.test_unbound_ledger_input_cannot_skip_test_or_credit_reuse",
+    "test_early_feedback.FeedbackTests.test_unknown_malformed_timing_and_stale_selection_fallbacks",
     "test_evidence_guidance.EvidenceGuidanceTests.test_advisory_template_and_shared_suffix_grouping",
     "test_evidence_guidance.EvidenceGuidanceTests.test_binding_digest_memo_exact_values_parse_counts_and_errors",
     "test_evidence_guidance.EvidenceGuidanceTests.test_binding_digest_memo_rechecks_current_bytes_and_rejects_unsafe_paths",
