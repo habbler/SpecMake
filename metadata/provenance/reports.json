@@ -7,7 +7,7 @@
     }
   },
   "coverage": {
-    "sha256": "2bbe0874761a27064912f5c5f0c1c1cf9327518b5a908bec05c787a53c378604",
+    "sha256": "5ee66d9060a861ca0f8b4acb01179ab8ddc3893bedd2ec7c01761c52eeb4112d",
     "target": {
       "format": "specification-coverage",
       "modules": [
@@ -116,7 +116,7 @@
       "docs/handbook/adr.html": "9cddd1caa6a5e2ec32e7a07bb2c8ff0b43d589c562d8961a1c76e89b382b3c42",
       "docs/handbook/arch.html": "4a7c20bd7de0301e43eae53e464cf6aa357590bd3bcd2e57faad1813910b29f3",
       "docs/handbook/br.html": "6a2bc26032025fd04adf0039bb895a37da03cf3a419dc5e12ad9c2ee3b4d01f8",
-      "docs/handbook/development.html": "6a5ae16a5152859ff10ad94e6918f57e75baaf5abd755d7c31bbd802fa6b5f89",
+      "docs/handbook/development.html": "25e7058b09ba9f64e8820f1dbe0e8d39846e358df280cffed49401a444f5b1a5",
       "docs/handbook/ex.html": "2b03efce1c36489b7e61aff5e86a9bac6a91d94fd2c2d88b8fd77e3384457077",
       "docs/handbook/fm.html": "3a57137f4644e1246ecf6309678d3559294e4540e8a992e6223604dc6f020752",
       "docs/handbook/fr.html": "39cbba6eabd240cb34027a5920dcdf0317464a667f4d71788dbd694d3242ae24",
@@ -147,7 +147,7 @@
     }
   },
   "status": {
-    "sha256": "ab4191f0b5917e0aa6673e01cef21f5ad3c2a47b89725663a1cd3556509cb1f8",
+    "sha256": "23154fdb42016dd5a192d4e6829d2383c19335da5987ce527ebffe2646f76f5b",
     "target": {
       "format": "development",
       "output": "status.md"

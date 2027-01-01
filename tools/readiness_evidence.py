@@ -1364,6 +1364,462 @@ def _candidate_sm(root: Path):
     return sm
 
 
+def _typing_fake_script(log: Path, version: str, *, host: bool, env_source: str | None = None,
+                        checker_exit: int = 0) -> str:
+    return f"""#!{sys.executable}
+import json
+import pathlib
+import sys
+
+LOG = pathlib.Path({str(log)!r})
+VERSION = {version!r}
+HOST = {host!r}
+ENV_SOURCE = {env_source!r}
+CHECKER_EXIT = {checker_exit!r}
+args = sys.argv[1:]
+
+
+def record(kind, argv):
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    with LOG.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps({{"kind": kind, "argv": [str(item) for item in argv]}}) + "\\n")
+
+
+if len(args) >= 2 and args[0] == "-c":
+    if "sys.version_info" in args[1]:
+        print(VERSION)
+        raise SystemExit(0)
+    if "importlib.metadata" in args[1]:
+        print(json.dumps({{name: "2.5.0" for name in args[2:]}}, sort_keys=True))
+        raise SystemExit(0)
+if HOST and len(args) >= 3 and args[0:2] == ["-m", "venv"]:
+    env_dir = pathlib.Path(args[2])
+    record("venv", args)
+    (env_dir / "bin").mkdir(parents=True, exist_ok=True)
+    env_python = env_dir / "bin" / "python"
+    env_python.write_text(ENV_SOURCE, encoding="utf-8")
+    env_python.chmod(0o755)
+    raise SystemExit(0)
+if len(args) >= 3 and args[0:2] == ["-m", "pip"]:
+    record("pip", args)
+    raise SystemExit(0)
+if args and args[0] == "tools/check_types.py":
+    record("checker", args)
+    print("FAKE CHECKER FIXTURE (not real mypy)")
+    print("Checking Python 3.10")
+    if CHECKER_EXIT:
+        print("fake strict checker failed", file=sys.stderr)
+        raise SystemExit(CHECKER_EXIT)
+    print("Success: fake target passed")
+    print("Checking Python 3.12")
+    print("Success: fake target passed")
+    print("Rejected a swapped token and an invalid validator protocol.")
+    raise SystemExit(0)
+record("other", args)
+raise SystemExit(1)
+"""
+
+
+def _typing_launcher_fixture(candidate: Path, destination: Path, *, version: str = "3.12.16",
+                             checker_exit: int = 0) -> tuple[Path, Path, Path]:
+    destination.mkdir(parents=True)
+    (destination / "tools").mkdir()
+    shutil.copy2(candidate / "tools/typecheck.py", destination / "tools/typecheck.py")
+    (destination / "tools/check_types.py").write_text("pass\n", encoding="utf-8")
+    (destination / "requirements-typing.txt").write_text(
+        "mypy==2.5.0\n# comment\ntomli==2.5.0\n", encoding="utf-8"
+    )
+    log = destination / ".build/launcher-log.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    env_source = _typing_fake_script(log, version, host=False, checker_exit=checker_exit)
+    host = destination / "host312"
+    host.write_text(
+        _typing_fake_script(log, version, host=True, env_source=env_source, checker_exit=checker_exit),
+        encoding="utf-8",
+    )
+    host.chmod(0o755)
+    return destination, host, log
+
+
+def _typing_commands(log: Path) -> list[dict]:
+    if not log.is_file():
+        return []
+    commands = []
+    for line in log.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            item = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(item, dict):
+            commands.append(item)
+    return commands
+
+
+def _typing_observation(proc: subprocess.CompletedProcess[str], commands: list[dict]) -> dict:
+    output = (proc.stdout or "") + (proc.stderr or "")
+    kinds = [str(item.get("kind")) for item in commands]
+    pip = [item for item in commands if item.get("kind") == "pip"]
+    checker = [item for item in commands if item.get("kind") == "checker"]
+    return {
+        "exit_code": proc.returncode,
+        "setup_created": "Setup: created .build/typing" in output,
+        "setup_reused": "Setup: reused .build/typing" in output,
+        "status_passed": "Status: passed" in output,
+        "targets_passed": "Targets: Python 3.10 passed; Python 3.12 passed; negative fixture passed" in output,
+        "fake_checker_marker": "FAKE CHECKER FIXTURE (not real mypy)" in output,
+        "commands": kinds,
+        "pip_requirements": bool(
+            pip and any(str(arg).endswith("requirements-typing.txt") for arg in pip[0].get("argv", []))
+        ),
+        "checker_entry": bool(checker and checker[0].get("argv", [])[-1:] == ["tools/check_types.py"]),
+    }
+
+
+def _scenario_typing_launcher(root: Path) -> dict:
+    """Evaluator-owned offline launcher fixture; fake checker output is not real mypy evidence."""
+    with tempfile.TemporaryDirectory(prefix="typing-launcher-readiness-") as tmp:
+        base = Path(tmp)
+        valid, host, log = _typing_launcher_fixture(root, base / "valid")
+
+        def run(fixture: Path, *args: str) -> subprocess.CompletedProcess[str]:
+            env = dict(os.environ)
+            env["PYTHONDONTWRITEBYTECODE"] = "1"
+            return subprocess.run(
+                [sys.executable, "-B", str(fixture / "tools/typecheck.py"), *args],
+                cwd=fixture, env=env, capture_output=True, text=True, check=False,
+            )
+
+        cold = run(valid, "--python", str(host))
+        cold_commands = _typing_commands(log)
+        if log.exists():
+            log.unlink()
+        warm = run(valid, "--offline")
+        warm_commands = _typing_commands(log)
+
+        bad, bad_host, bad_log = _typing_launcher_fixture(root, base / "invalid", version="3.14.4")
+        invalid = run(bad, "--python", str(bad_host))
+        invalid_commands = _typing_commands(bad_log)
+        invalid_output = (invalid.stdout or "") + (invalid.stderr or "")
+        invalid_kinds = [str(item.get("kind")) for item in invalid_commands]
+        invalid_rejected = (
+            invalid.returncode != 0
+            and "Status: setup blocked" in invalid_output
+            and "explicit Python 3.12 path" in invalid_output
+            and not any(kind in ("venv", "pip", "checker") for kind in invalid_kinds)
+        )
+
+        failed, failed_host, _failed_log = _typing_launcher_fixture(
+            root, base / "checker-failed", checker_exit=7
+        )
+        failed_run = run(failed, "--python", str(failed_host))
+        failed_output = (failed_run.stdout or "") + (failed_run.stderr or "")
+        failure_result = {
+            "exit_code": failed_run.returncode,
+            "status_failed": "Status: typecheck failed" in failed_output,
+            "status_passed": "Status: passed" in failed_output,
+            "failed_target_reported": "Failed: Python 3.10" in failed_output,
+            "unrun_reported": "Unrun: Python 3.12, negative fixture" in failed_output,
+            "targets_passed_line": "Targets: Python 3.10 passed" in failed_output,
+            "fake_checker_marker": "FAKE CHECKER FIXTURE (not real mypy)" in failed_output,
+        }
+
+        result = {
+            "cold": _typing_observation(cold, cold_commands),
+            "warm": _typing_observation(warm, warm_commands),
+            "checker_failure": failure_result,
+        }
+        expected_good = {
+            "cold": {
+                "exit_code": 0,
+                "setup_created": True,
+                "setup_reused": False,
+                "status_passed": True,
+                "targets_passed": True,
+                "fake_checker_marker": True,
+                "commands": ["venv", "pip", "checker"],
+                "pip_requirements": True,
+                "checker_entry": True,
+            },
+            "warm": {
+                "exit_code": 0,
+                "setup_created": False,
+                "setup_reused": True,
+                "status_passed": True,
+                "targets_passed": True,
+                "fake_checker_marker": True,
+                "commands": ["checker"],
+                "pip_requirements": False,
+                "checker_entry": True,
+            },
+            "checker_failure": {
+                "exit_code": 7,
+                "status_failed": True,
+                "status_passed": False,
+                "failed_target_reported": True,
+                "unrun_reported": True,
+                "targets_passed_line": False,
+                "fake_checker_marker": True,
+            },
+        }
+        good_ok = result == expected_good
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": True,
+            "result": result,
+            "reason": "" if good_ok else "typing launcher fixture observation mismatch",
+        }
+        faulty = {
+            "exit_code": invalid.returncode,
+            "json_valid": True,
+            "result": {
+                "setup_blocked": "Status: setup blocked" in invalid_output,
+                "explicit_rejected": "explicit Python 3.12 path" in invalid_output,
+                "installer_runs": sum(1 for kind in invalid_kinds if kind in ("venv", "pip")),
+                "checker_runs": sum(1 for kind in invalid_kinds if kind == "checker"),
+                "fail_closed": invalid_rejected,
+            },
+            "reason": (
+                "invalid explicit Python 3.12 path was rejected as setup blocked without fallback"
+                if invalid_rejected
+                else "invalid explicit Python 3.12 path was not rejected fail-closed"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
+def _measurement_replay_fixture(candidate: Path, destination: Path) -> Path:
+    destination.mkdir(parents=True)
+    (destination / ".gitignore").write_text(".build/\n__pycache__/\n", encoding="utf-8")
+    (destination / "tools").mkdir()
+    shutil.copy2(candidate / "tools/workflow_effort.py", destination / "tools/workflow_effort.py")
+    shutil.copy2(candidate / "tools/workflow_measurements.json", destination / "tools/workflow_measurements.json")
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
+    shutil.copytree(candidate / "implementations", destination / "implementations", ignore=ignore)
+    shutil.copytree(candidate / "tests/fixtures/workflow_effort", destination / "tests/fixtures/workflow_effort", ignore=ignore)
+    _git(destination, "init", "-q")
+    _git(destination, "config", "user.name", "Readiness Fixture")
+    _git(destination, "config", "user.email", "fixture@example.invalid")
+    _git(destination, "add", ".")
+    _git(destination, "commit", "-qm", "pinned replay fixture")
+    if _git(destination, "status", "--porcelain") != "":
+        raise RuntimeError("clean pinned replay fixture is unavailable")
+    return destination
+
+
+def _run_measurement_replay(fixture: Path, variant: str) -> tuple[subprocess.CompletedProcess[str], dict | None]:
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    proc = subprocess.run(
+        [
+            sys.executable, "-B", str(fixture / "tools/workflow_effort.py"), "replay",
+            "--scenario", "shared", "--size", "10", "--variant", variant, "--record", "on", "--json",
+        ],
+        cwd=fixture, env=env, capture_output=True, text=True, check=False,
+    )
+    try:
+        parsed = json.loads(proc.stdout) if proc.stdout.strip() else None
+    except ValueError:
+        parsed = None
+    return proc, parsed if isinstance(parsed, dict) else None
+
+
+def _measurement_compare(root: Path, directory: Path, base: dict, candidate: dict,
+                         reference: dict) -> tuple[subprocess.CompletedProcess[str], dict | None]:
+    directory.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, record in (("base.json", base), ("candidate.json", candidate), ("reference.json", reference)):
+        path = directory / name
+        path.write_text(json.dumps(record, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        paths.append(path)
+    proc = subprocess.run(
+        [
+            sys.executable, "-B", str(root / "tools/workflow_effort.py"), "compare",
+            "--base", str(paths[0]), "--candidate", str(paths[1]), "--reference", str(paths[2]), "--json",
+        ],
+        cwd=directory, capture_output=True, text=True, check=False,
+    )
+    try:
+        parsed = json.loads(proc.stdout) if proc.stdout.strip() else None
+    except ValueError:
+        parsed = None
+    return proc, parsed if isinstance(parsed, dict) else None
+
+
+def _measurement_row(report: dict | None, measure: str) -> dict:
+    if not isinstance(report, dict) or not isinstance(report.get("rows"), list):
+        return {}
+    for row in report["rows"]:
+        if isinstance(row, dict) and row.get("measure") == measure:
+            return row
+    return {}
+
+
+def _measurement_row_summary(report: dict | None, measure: str) -> dict:
+    row = _measurement_row(report, measure)
+    values = row.get("values") if isinstance(row.get("values"), dict) else {}
+    return {
+        "base": (values.get("base") or {}).get("raw") if isinstance(values.get("base"), dict) else None,
+        "candidate": (values.get("candidate") or {}).get("raw") if isinstance(values.get("candidate"), dict) else None,
+        "reference": (values.get("reference") or {}).get("raw") if isinstance(values.get("reference"), dict) else None,
+        "status": row.get("status"),
+    }
+
+
+def _measurement_replay_summary(proc: subprocess.CompletedProcess[str], report: dict | None) -> dict:
+    summary = report.get("summary") if isinstance(report, dict) and isinstance(report.get("summary"), dict) else {}
+    return {
+        "exit_code": proc.returncode,
+        "planner_calls": summary.get("planner_calls"),
+        "consumer_visits": summary.get("consumer_visits"),
+        "internal_repeats": summary.get("internal_repeats"),
+        "approval_writes": report.get("approval_writes") if isinstance(report, dict) else None,
+        "tracked_files_unchanged": report.get("tracked_files_unchanged") is True if isinstance(report, dict) else False,
+    }
+
+
+def _scenario_measurements(root: Path) -> dict:
+    """Actual N=10 shared/repeated replays in a disposable clean pinned Git fixture."""
+    with tempfile.TemporaryDirectory(prefix="measurement-readiness-") as tmp:
+        directory = Path(tmp)
+        fixture = _measurement_replay_fixture(root, directory / "fixture")
+        repeated_proc, repeated = _run_measurement_replay(fixture, "repeated")
+        repeated_clean = _git(fixture, "status", "--porcelain") == ""
+        shared_proc, shared = _run_measurement_replay(fixture, "shared")
+        shared_clean = _git(fixture, "status", "--porcelain") == ""
+        if isinstance(shared, dict):
+            candidate = json.loads(json.dumps(shared))
+            candidate["intervention"] = "repeated_to_shared"
+        else:
+            candidate = {}
+        good_proc, good_report = _measurement_compare(
+            fixture, directory / "good", repeated or {}, candidate, repeated or {}
+        )
+        if isinstance(good_report, dict):
+            errors = good_report.get("errors") if isinstance(good_report.get("errors"), list) else None
+            compare_result = {
+                "exit_code": good_proc.returncode,
+                "intervention": good_report.get("intervention"),
+                "approval_writes": good_report.get("approval_writes"),
+                "planner_calls": _measurement_row_summary(good_report, "planner_calls"),
+                "consumer_visits": _measurement_row_summary(good_report, "consumer_visits"),
+                "internal_repeats": _measurement_row_summary(good_report, "internal_repeats"),
+                "error_count": len(errors) if errors is not None else None,
+            }
+        else:
+            compare_result = {
+                "exit_code": good_proc.returncode,
+                "intervention": None,
+                "approval_writes": None,
+                "planner_calls": {},
+                "consumer_visits": {},
+                "internal_repeats": {},
+                "error_count": None,
+            }
+        result = {
+            "repeated": _measurement_replay_summary(repeated_proc, repeated),
+            "shared": _measurement_replay_summary(shared_proc, shared),
+            "fixture_git_clean": repeated_clean and shared_clean,
+            "compare": compare_result,
+        }
+        expected_good = {
+            "repeated": {
+                "exit_code": 0,
+                "planner_calls": 10,
+                "consumer_visits": 100,
+                "internal_repeats": 9,
+                "approval_writes": 0,
+                "tracked_files_unchanged": True,
+            },
+            "shared": {
+                "exit_code": 0,
+                "planner_calls": 1,
+                "consumer_visits": 10,
+                "internal_repeats": 0,
+                "approval_writes": 0,
+                "tracked_files_unchanged": True,
+            },
+            "fixture_git_clean": True,
+            "compare": {
+                "exit_code": 0,
+                "intervention": "repeated_to_shared",
+                "approval_writes": 0,
+                "planner_calls": {"base": 10, "candidate": 1, "reference": 10, "status": "improved"},
+                "consumer_visits": {"base": 100, "candidate": 10, "reference": 100, "status": "improved"},
+                "internal_repeats": {"base": 9, "candidate": 0, "reference": 9, "status": "improved"},
+                "error_count": 0,
+            },
+        }
+        good_ok = result == expected_good
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": isinstance(repeated, dict) and isinstance(shared, dict) and isinstance(good_report, dict),
+            "result": result,
+            "reason": "" if good_ok else "measurement comparison fixture observation mismatch",
+        }
+
+        tampered_summary = json.loads(json.dumps(candidate))
+        tampered_summary["summary"]["planner_calls"] = 0
+        summary_proc, summary_report = _measurement_compare(
+            fixture, directory / "summary", repeated or {}, tampered_summary, repeated or {}
+        )
+        tampered_coverage = json.loads(json.dumps(candidate))
+        tampered_coverage["coverage"]["internal_instrumentation"] = "unavailable"
+        tampered_coverage["coverage"]["internal_reason"] = "tampered coverage"
+        coverage_proc, coverage_report = _measurement_compare(
+            fixture, directory / "coverage", repeated or {}, tampered_coverage, repeated or {}
+        )
+        summary_errors = (
+            [str(item) for item in summary_report.get("errors", [])]
+            if isinstance(summary_report, dict) and isinstance(summary_report.get("errors"), list)
+            else []
+        )
+        coverage_errors = (
+            [str(item) for item in coverage_report.get("errors", [])]
+            if isinstance(coverage_report, dict) and isinstance(coverage_report.get("errors"), list)
+            else []
+        )
+        summary_rejected = (
+            summary_proc.returncode != 0
+            and isinstance(summary_report, dict)
+            and summary_report.get("ok") is False
+            and summary_report.get("blocked") is True
+            and _measurement_row(summary_report, "planner_calls").get("status") == "blocked"
+            and any("persisted summary" in item and "planner_calls" in item for item in summary_errors)
+        )
+        coverage_rejected = (
+            coverage_proc.returncode != 0
+            and isinstance(coverage_report, dict)
+            and coverage_report.get("ok") is False
+            and coverage_report.get("blocked") is True
+            and any("internal coverage unavailable" in item for item in coverage_errors)
+        )
+        rejected = summary_rejected and coverage_rejected
+        faulty = {
+            "exit_code": summary_proc.returncode,
+            "json_valid": isinstance(summary_report, dict) and isinstance(coverage_report, dict),
+            "result": {
+                "summary": {
+                    "exit_code": summary_proc.returncode,
+                    "blocked": summary_rejected,
+                    "planner_status": _measurement_row(summary_report, "planner_calls").get("status"),
+                },
+                "coverage": {
+                    "exit_code": coverage_proc.returncode,
+                    "blocked": coverage_rejected,
+                },
+                "rejected": rejected,
+            },
+            "reason": (
+                "tampered persisted summary and unavailable coverage were rejected as blocked"
+                if rejected
+                else "tampered persisted summary or unavailable coverage was not rejected"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
 SCENARIOS = {
     "CLM-58-BOUNDARY": _scenario_mutation_boundary,
     "CLM-73-COVERAGE": _scenario_coverage,
@@ -1375,6 +1831,8 @@ SCENARIOS = {
     "CLM-75-GROWTH": _scenario_growth,
     "CLM-76-TIMINGS": _scenario_timings,
     "CLM-77-IDENTITY": _scenario_identity,
+    "CLM-78-MEASUREMENT": _scenario_measurements,
+    "CLM-79-TYPING": _scenario_typing_launcher,
 }
 
 EXPECTED_CASE_DIGESTS = {
@@ -1384,6 +1842,8 @@ EXPECTED_CASE_DIGESTS = {
     "AC-75": "94f41834226bf13bb6159bdb90e1edf63aa127603ce8a0401fc187c4a5b4df85",
     "AC-76": "e95eacc8c560a24cc4163d09c25519e17a2d9be33ffefb2192f22e59593d856b",
     "AC-77": "700819db8fa2e5c564726b48755c9eab58c41f35fb4ae808077950db81aba80e",
+    "AC-78": "5d224b72d9211513b0b363546dced59b36f6ac71371698c1bdeec21435251377",
+    "AC-79": "bf737da242a9112c24da44225908ffa9e98a41ca87a7c14aa92c2d680a95cb56",
 }
 
 # Independently frozen from evaluator-owned fixtures and reviewed acceptance revisions.
@@ -1569,6 +2029,109 @@ EXPECTED_OBSERVATIONS['CLM-77-IDENTITY'] = {
 }
 EXPECTED_CLAIM_RESULTS['CLM-77-IDENTITY'] = EXPECTED_OBSERVATIONS['CLM-77-IDENTITY']['good']['result']
 EXPECTED_FAULTY_REASONS['CLM-77-IDENTITY'] = 'FR-02 is reserved for issue [50], not requested issue 51'
+
+EXPECTED_OBSERVATIONS['CLM-78-MEASUREMENT'] = {
+    'good': {
+        'exit_code': 0,
+        'json_valid': True,
+        'reason': '',
+        'result': {
+            'repeated': {
+                'exit_code': 0,
+                'planner_calls': 10,
+                'consumer_visits': 100,
+                'internal_repeats': 9,
+                'approval_writes': 0,
+                'tracked_files_unchanged': True,
+            },
+            'shared': {
+                'exit_code': 0,
+                'planner_calls': 1,
+                'consumer_visits': 10,
+                'internal_repeats': 0,
+                'approval_writes': 0,
+                'tracked_files_unchanged': True,
+            },
+            'fixture_git_clean': True,
+            'compare': {
+                'exit_code': 0,
+                'intervention': 'repeated_to_shared',
+                'approval_writes': 0,
+                'planner_calls': {'base': 10, 'candidate': 1, 'reference': 10, 'status': 'improved'},
+                'consumer_visits': {'base': 100, 'candidate': 10, 'reference': 100, 'status': 'improved'},
+                'internal_repeats': {'base': 9, 'candidate': 0, 'reference': 9, 'status': 'improved'},
+                'error_count': 0,
+            },
+        },
+    },
+    'faulty': {
+        'exit_code': 1,
+        'json_valid': True,
+        'reason': 'tampered persisted summary and unavailable coverage were rejected as blocked',
+        'result': {
+            'summary': {'exit_code': 1, 'blocked': True, 'planner_status': 'blocked'},
+            'coverage': {'exit_code': 1, 'blocked': True},
+            'rejected': True,
+        },
+    },
+}
+EXPECTED_CLAIM_RESULTS['CLM-78-MEASUREMENT'] = EXPECTED_OBSERVATIONS['CLM-78-MEASUREMENT']['good']['result']
+EXPECTED_FAULTY_REASONS['CLM-78-MEASUREMENT'] = 'tampered persisted summary and unavailable coverage were rejected as blocked'
+
+EXPECTED_OBSERVATIONS['CLM-79-TYPING'] = {
+    'good': {
+        'exit_code': 0,
+        'json_valid': True,
+        'reason': '',
+        'result': {
+            'cold': {
+                'exit_code': 0,
+                'setup_created': True,
+                'setup_reused': False,
+                'status_passed': True,
+                'targets_passed': True,
+                'fake_checker_marker': True,
+                'commands': ['venv', 'pip', 'checker'],
+                'pip_requirements': True,
+                'checker_entry': True,
+            },
+            'warm': {
+                'exit_code': 0,
+                'setup_created': False,
+                'setup_reused': True,
+                'status_passed': True,
+                'targets_passed': True,
+                'fake_checker_marker': True,
+                'commands': ['checker'],
+                'pip_requirements': False,
+                'checker_entry': True,
+            },
+            'checker_failure': {
+                'exit_code': 7,
+                'status_failed': True,
+                'status_passed': False,
+                'failed_target_reported': True,
+                'unrun_reported': True,
+                'targets_passed_line': False,
+                'fake_checker_marker': True,
+            },
+        },
+    },
+    'faulty': {
+        'exit_code': 2,
+        'json_valid': True,
+        'reason': 'invalid explicit Python 3.12 path was rejected as setup blocked without fallback',
+        'result': {
+            'setup_blocked': True,
+            'explicit_rejected': True,
+            'installer_runs': 0,
+            'checker_runs': 0,
+            'fail_closed': True,
+        },
+    },
+}
+EXPECTED_CLAIM_RESULTS['CLM-79-TYPING'] = EXPECTED_OBSERVATIONS['CLM-79-TYPING']['good']['result']
+EXPECTED_FAULTY_REASONS['CLM-79-TYPING'] = 'invalid explicit Python 3.12 path was rejected as setup blocked without fallback'
 
 
 def _internal_scenario(claim_id: str, project: Path) -> dict:

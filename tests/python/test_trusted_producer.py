@@ -27,7 +27,12 @@ OLD_CLAIMS = (
     "CLM-75-SNAPSHOT",
     "CLM-75-GROWTH",
 )
-NEW_CLAIMS = ("CLM-76-TIMINGS", "CLM-77-IDENTITY")
+NEW_CLAIMS = (
+    "CLM-76-TIMINGS",
+    "CLM-77-IDENTITY",
+    "CLM-78-MEASUREMENT",
+    "CLM-79-TYPING",
+)
 
 
 def _write_json(path: Path, value: object) -> None:
@@ -227,7 +232,7 @@ class TrustedProducerTests(unittest.TestCase):
         )
 
     def test_future_scenario_expectations_and_case_digests_frozen(self) -> None:
-        """TEST-407 / AC-73: AC-76 and AC-77 scenarios and case digests are independently frozen."""
+        """TEST-407 / AC-73: AC-76, AC-77, AC-78 and AC-79 scenarios and case digests are independently frozen."""
         self.assertEqual(
             evaluator.EXPECTED_CASE_DIGESTS["AC-76"],
             "e95eacc8c560a24cc4163d09c25519e17a2d9be33ffefb2192f22e59593d856b",
@@ -235,6 +240,14 @@ class TrustedProducerTests(unittest.TestCase):
         self.assertEqual(
             evaluator.EXPECTED_CASE_DIGESTS["AC-77"],
             "700819db8fa2e5c564726b48755c9eab58c41f35fb4ae808077950db81aba80e",
+        )
+        self.assertEqual(
+            evaluator.EXPECTED_CASE_DIGESTS["AC-78"],
+            "5d224b72d9211513b0b363546dced59b36f6ac71371698c1bdeec21435251377",
+        )
+        self.assertEqual(
+            evaluator.EXPECTED_CASE_DIGESTS["AC-79"],
+            "bf737da242a9112c24da44225908ffa9e98a41ca87a7c14aa92c2d680a95cb56",
         )
         for claim_id in NEW_CLAIMS:
             self.assertIn(claim_id, evaluator.SCENARIOS)
@@ -270,6 +283,117 @@ class TrustedProducerTests(unittest.TestCase):
         faulty = evaluator.EXPECTED_OBSERVATIONS["CLM-76-TIMINGS"]["faulty"]["result"]
         self.assertEqual(faulty["zero_exit"]["exit_code"], 0)
         self.assertEqual(faulty["nonzero_exit"]["exit_code"], 7)
+        measurement = {
+            "good": {
+                "exit_code": 0,
+                "json_valid": True,
+                "reason": "",
+                "result": {
+                    "repeated": {
+                        "exit_code": 0,
+                        "planner_calls": 10,
+                        "consumer_visits": 100,
+                        "internal_repeats": 9,
+                        "approval_writes": 0,
+                        "tracked_files_unchanged": True,
+                    },
+                    "shared": {
+                        "exit_code": 0,
+                        "planner_calls": 1,
+                        "consumer_visits": 10,
+                        "internal_repeats": 0,
+                        "approval_writes": 0,
+                        "tracked_files_unchanged": True,
+                    },
+                    "fixture_git_clean": True,
+                    "compare": {
+                        "exit_code": 0,
+                        "intervention": "repeated_to_shared",
+                        "approval_writes": 0,
+                        "planner_calls": {
+                            "base": 10, "candidate": 1, "reference": 10, "status": "improved",
+                        },
+                        "consumer_visits": {
+                            "base": 100, "candidate": 10, "reference": 100, "status": "improved",
+                        },
+                        "internal_repeats": {
+                            "base": 9, "candidate": 0, "reference": 9, "status": "improved",
+                        },
+                        "error_count": 0,
+                    },
+                },
+            },
+            "faulty": {
+                "exit_code": 1,
+                "json_valid": True,
+                "reason": "tampered persisted summary and unavailable coverage were rejected as blocked",
+                "result": {
+                    "summary": {
+                        "exit_code": 1, "blocked": True, "planner_status": "blocked",
+                    },
+                    "coverage": {"exit_code": 1, "blocked": True},
+                    "rejected": True,
+                },
+            },
+        }
+        typing = {
+            "good": {
+                "exit_code": 0,
+                "json_valid": True,
+                "reason": "",
+                "result": {
+                    "cold": {
+                        "exit_code": 0,
+                        "setup_created": True,
+                        "setup_reused": False,
+                        "status_passed": True,
+                        "targets_passed": True,
+                        "fake_checker_marker": True,
+                        "commands": ["venv", "pip", "checker"],
+                        "pip_requirements": True,
+                        "checker_entry": True,
+                    },
+                    "warm": {
+                        "exit_code": 0,
+                        "setup_created": False,
+                        "setup_reused": True,
+                        "status_passed": True,
+                        "targets_passed": True,
+                        "fake_checker_marker": True,
+                        "commands": ["checker"],
+                        "pip_requirements": False,
+                        "checker_entry": True,
+                    },
+                    "checker_failure": {
+                        "exit_code": 7,
+                        "status_failed": True,
+                        "status_passed": False,
+                        "failed_target_reported": True,
+                        "unrun_reported": True,
+                        "targets_passed_line": False,
+                        "fake_checker_marker": True,
+                    },
+                },
+            },
+            "faulty": {
+                "exit_code": 2,
+                "json_valid": True,
+                "reason": "invalid explicit Python 3.12 path was rejected as setup blocked without fallback",
+                "result": {
+                    "setup_blocked": True,
+                    "explicit_rejected": True,
+                    "installer_runs": 0,
+                    "checker_runs": 0,
+                    "fail_closed": True,
+                },
+            },
+        }
+        self.assertEqual(evaluator.EXPECTED_OBSERVATIONS["CLM-78-MEASUREMENT"], measurement)
+        self.assertEqual(evaluator.EXPECTED_CLAIM_RESULTS["CLM-78-MEASUREMENT"], measurement["good"]["result"])
+        self.assertEqual(evaluator.EXPECTED_FAULTY_REASONS["CLM-78-MEASUREMENT"], measurement["faulty"]["reason"])
+        self.assertEqual(evaluator.EXPECTED_OBSERVATIONS["CLM-79-TYPING"], typing)
+        self.assertEqual(evaluator.EXPECTED_CLAIM_RESULTS["CLM-79-TYPING"], typing["good"]["result"])
+        self.assertEqual(evaluator.EXPECTED_FAULTY_REASONS["CLM-79-TYPING"], typing["faulty"]["reason"])
 
     def test_new_observations_reject_wrong_result_or_reason(self) -> None:
         """TEST-408 / AC-73: Producer validation rejects altered result or faulty reason."""
@@ -279,8 +403,12 @@ class TrustedProducerTests(unittest.TestCase):
             wrong_result = copy.deepcopy(expected)
             if claim_id == "CLM-76-TIMINGS":
                 wrong_result["good"]["result"]["passing"]["outcome"] = "failed"
-            else:
+            elif claim_id == "CLM-77-IDENTITY":
                 wrong_result["good"]["result"]["collisions"]["distinct"]["known"] = []
+            elif claim_id == "CLM-78-MEASUREMENT":
+                wrong_result["good"]["result"]["shared"]["planner_calls"] = 2
+            else:
+                wrong_result["good"]["result"]["checker_failure"]["exit_code"] = 0
             with self.assertRaises(SystemExit):
                 evaluator._validate_observations(claim_id, wrong_result)
             wrong_reason = copy.deepcopy(expected)
