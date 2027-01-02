@@ -343,6 +343,9 @@ def main() -> int:
     compose.add_argument("--from", dest="source", help="namespace@version/local")
     compose.add_argument("--to", help="destination namespace")
     compose.add_argument("--context", help="JSON object of known conditions")
+    types_cmd = commands.add_parser("types", help="inspect a target-neutral mapping selection")
+    types_cmd.add_argument("catalog", help="project-relative mapping catalog JSON")
+    types_cmd.add_argument("--use", required=True, help="named use to select")
     learn = commands.add_parser("learn", help="compare evidence with a committed ontology")
     learn.add_argument("observations", nargs="?", help="project-relative observations JSON")
     learn.add_argument("--at", default="HEAD", help="trusted accepted Git revision")
@@ -525,6 +528,12 @@ def main() -> int:
                                          destination=args.to, context=context)
             print(json.dumps(answer, indent=2, sort_keys=True))
             return 0
+        if args.command == "types":
+            if __package__:
+                from . import type_mapping
+            else:
+                import type_mapping
+            return type_mapping.run(root, args.catalog, args.use)
         if args.command == "learn":
             if __package__:
                 from . import learning

@@ -1,0 +1,75 @@
+{
+  "bindings": {
+    "currency@1": {
+      "basis": "d6b785f17ecec4b365a7edba6ab7483161307783c4e92330b33840f52b974367",
+      "origin": "policy-2026",
+      "preserves": [
+        "member-identity"
+      ],
+      "profile": "python-mypy@1",
+      "relation": {
+        "kind": "exact"
+      },
+      "residual": [],
+      "shape": {
+        "kind": "finite",
+        "members": [
+          "EUR",
+          "USD"
+        ]
+      },
+      "source": "ledger@1/Currency",
+      "standing": "accepted",
+      "symbol": "Currency",
+      "when": {
+        "mode": "post"
+      }
+    },
+    "money@1": {
+      "basis": "044bf27a77ead7fb6896d1d14d01fe07f20f6b4af2e954cc4fff6c0b3e2c8b5c",
+      "origin": "policy-2026",
+      "preserves": [
+        "unit",
+        "minor-units"
+      ],
+      "profile": "python-mypy@1",
+      "relation": {
+        "kind": "exact"
+      },
+      "residual": [
+        "balance"
+      ],
+      "shape": {
+        "kind": "indexed",
+        "scale": 2,
+        "unit": "ledger@1/Currency"
+      },
+      "source": "ledger@1/Amount",
+      "standing": "accepted",
+      "symbol": "Amount",
+      "when": {
+        "mode": "post"
+      }
+    }
+  },
+  "ontology": "examples/typed-accounting/ontology.json",
+  "schema": 1,
+  "uses": {
+    "invoice": {
+      "context": {
+        "mode": "post"
+      },
+      "profile": "python-mypy@1",
+      "roles": {
+        "currency": {
+          "pin": "currency@1",
+          "source": "ledger@1/Currency"
+        },
+        "total": {
+          "pin": "money@1",
+          "source": "ledger@1/Amount"
+        }
+      }
+    }
+  }
+}

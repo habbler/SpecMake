@@ -105,13 +105,14 @@ def bridges(mappings: t.Records, modules: t.Records, concepts: t.Records,
     return result
 
 
-def compose(document: t.Record, *, find: str | None = None, source: str | None = None,
-            destination: str | None = None, context: t.Strings | None = None) -> t.Record:
+def compose(document: t.Record, *, schema: t.Record | None = None, find: str | None = None,
+            source: str | None = None, destination: str | None = None,
+            context: t.Strings | None = None) -> t.Record:
     check(set(document) == {"ontologies", "mappings"}, "expected ontologies and mappings")
     modules = document["ontologies"]
-    schema = vocabulary.registry()
-    concepts, revisions = resolve(modules, schema)
-    mappings = bridges(document["mappings"], modules, concepts, revisions, schema)
+    resolved_schema = vocabulary.registry(base_spec=schema) if schema is not None else vocabulary.registry()
+    concepts, revisions = resolve(modules, resolved_schema)
+    mappings = bridges(document["mappings"], modules, concepts, revisions, resolved_schema)
     if source is None and destination is None:
         check(context is None, "context requires --from and --to")
         if find is not None:

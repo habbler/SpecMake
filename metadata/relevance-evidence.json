@@ -319,7 +319,9 @@
     "tools/typecheck.py": "Validators",
     "tests/python/test_typecheck.py": "Validators",
     "implementations/python/early_feedback.py": "Runner",
-    "tests/python/test_early_feedback.py": "Runner"
+    "tests/python/test_early_feedback.py": "Runner",
+    "implementations/python/type_mapping.py": "Vocabulary",
+    "tests/python/test_type_mapping.py": "Vocabulary"
   },
   "terms": {
     "Compiler": [

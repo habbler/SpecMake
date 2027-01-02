@@ -1,0 +1,39 @@
+{
+  "mappings": {},
+  "ontologies": {
+    "ledger": {
+      "concepts": {
+        "Amount": {
+          "meaning": "monetary amount",
+          "type": "Artifact"
+        },
+        "Currency": {
+          "meaning": "currency unit",
+          "type": "Artifact"
+        },
+        "Label": {
+          "meaning": "descriptive label",
+          "type": "Artifact"
+        }
+      },
+      "imports": {
+        "units": "1"
+      },
+      "origin": "examples/typed-accounting/ontology.json",
+      "owner": "Accounting",
+      "version": "1"
+    },
+    "units": {
+      "concepts": {
+        "Unit": {
+          "meaning": "measurement unit",
+          "type": "Artifact"
+        }
+      },
+      "imports": {},
+      "origin": "examples/typed-accounting/ontology.json",
+      "owner": "Standards",
+      "version": "1"
+    }
+  }
+}

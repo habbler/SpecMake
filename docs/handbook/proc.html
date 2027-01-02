@@ -401,7 +401,8 @@ Replace uppercase arguments and example inputs with project values. Commands for
 <p>Replace uppercase arguments and example inputs with project values. Commands for the framework require a trusted SpecMake checkout.</p>
 <p>- Use <code>specmake graph show ontology:specmake:1:kind:Requirement</code> to inspect a reflected kind and compare its identity with the authoritative schema.
 - Use <code>specmake learn observations.json --at HEAD</code> in a pinned checkout and review independent sources and conflicts. The output proposes changes without applying them.
-- Adapt <code>specmake compose manifest.json --from sales@2/Order --to plant --context &#x27;{&quot;mode&quot;:&quot;direct&quot;}&#x27;</code> to the declared endpoints. Check a mismatched context too. Do not assume reverse or transitive mappings.</p>
+- Adapt <code>specmake compose manifest.json --from sales@2/Order --to plant --context &#x27;{&quot;mode&quot;:&quot;direct&quot;}&#x27;</code> to the declared endpoints. Check a mismatched context too. Do not assume reverse or transitive mappings.
+- Inspect a target-neutral mapping selection with <code>specmake types examples/typed-accounting/types.json --use invoice</code> and review ambiguity, gap diagnostics, basis and excluded witnesses without generating code.</p>
 <div class="links">Depends on <a href="sk.html#SK-18">SK-18</a></div>
 </article>
 <article id="PROC-19"><a class="source" href="https://github.com/habbler/SpecMake/blob/main/.agents/skills/ontology-reasoning/SKILL.md">Source ↗</a><a class="id" href="#PROC-19">PROC-19</a><h3>ontology-reasoning</h3>
