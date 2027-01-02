@@ -1,6 +1,7 @@
 """FR-83. Resolve versioned ontology mappings into a target-neutral selection."""
 from __future__ import annotations
 
+from collections.abc import Mapping as MappingABC
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -17,6 +18,8 @@ else:
     import project
     import records
     import vocabulary
+
+_DEFAULT_SCHEMA: t.Record = vocabulary.registry()
 
 @dataclass(frozen=True)
 class NominalShape:
@@ -172,6 +175,14 @@ def _nonempty(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _plain(value: object) -> object:
+    if isinstance(value, MappingABC):
+        return {key: _plain(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_plain(item) for item in value]
+    return value
+
+
 def _string_map(value: object) -> bool:
     return isinstance(value, dict) and all(
         isinstance(key, str) and bool(key) and isinstance(item, str) and bool(item)
@@ -293,17 +304,18 @@ def _validate_binding(key: object, row: object) -> None:
 
 
 def _validate_catalog(catalog: object) -> t.Record:
-    _require(isinstance(catalog, dict), "expected mapping catalog object")
-    assert isinstance(catalog, dict)
-    _require(set(catalog) == {"schema", "ontology", "uses", "bindings"},
+    _require(isinstance(catalog, MappingABC), "expected mapping catalog object")
+    record = cast(t.Record, _plain(catalog))
+    assert isinstance(record, dict)
+    _require(set(record) == {"schema", "ontology", "uses", "bindings"},
              "mapping catalog has invalid fields")
-    _require(type(catalog["schema"]) is int and catalog["schema"] == 1,
+    _require(type(record["schema"]) is int and record["schema"] == 1,
              "mapping catalog requires schema 1")
-    ontology = catalog["ontology"]
+    ontology = record["ontology"]
     _require(_nonempty(ontology) and not Path(ontology).is_absolute()
              and ".." not in Path(ontology).parts,
              "invalid ontology path")
-    uses = catalog["uses"]
+    uses = record["uses"]
     _require(isinstance(uses, dict) and bool(uses), "expected named uses")
     for use_name, use in uses.items():
         _require(_nonempty(use_name), "invalid use name")
@@ -324,19 +336,20 @@ def _validate_catalog(catalog: object) -> t.Record:
             if "pin" in role:
                 _require(_parse_binding(role["pin"]) is not None,
                          f"use {use_name} role {role_name}: invalid pin")
-    bindings = catalog["bindings"]
+    bindings = record["bindings"]
     _require(isinstance(bindings, dict), "expected named bindings")
     for key, row in bindings.items():
         _validate_binding(key, row)
-    return catalog
+    return record
 
 
 def _validate_composed(composed: object) -> t.Record:
-    _require(isinstance(composed, dict), "expected composed ontology result")
-    assert isinstance(composed, dict)
+    _require(isinstance(composed, MappingABC), "expected composed ontology result")
+    record = cast(t.Record, _plain(composed))
+    assert isinstance(record, dict)
     for field in ("ontologies", "concepts", "revisions"):
-        _require(isinstance(composed.get(field), dict), f"composed result lacks {field}")
-    return composed
+        _require(isinstance(record.get(field), dict), f"composed result lacks {field}")
+    return record
 
 
 def _import_pins(ontologies: t.Record, refs: Sequence[str]) -> list[object]:
@@ -387,6 +400,116 @@ def _binding_refs(row: t.Record) -> list[str]:
     return sorted(refs)
 
 
+def _when_satisfied(when: object, context: Mapping[str, str]) -> bool:
+    return isinstance(when, dict) and all(
+        key in context and context[key] == value for key, value in when.items()
+    )
+
+
+def _explicit_bridges(ref: str, source_ns: str, mappings: t.Record,
+                      context: Mapping[str, str]) -> list[tuple[str, t.Record]]:
+    candidates: list[tuple[str, t.Record]] = []
+    for key, mapping in sorted(mappings.items()):
+        if not isinstance(mapping, dict):
+            continue
+        if mapping.get("source") != ref or mapping.get("relation") != "equivalent":
+            continue
+        target = mapping.get("target")
+        parsed = _parse_ref(target)
+        if parsed is None or parsed[0] != source_ns:
+            continue
+        if not _when_satisfied(mapping.get("when"), context):
+            continue
+        candidates.append((key, mapping))
+    return candidates
+
+
+def _bridge_lookup(ref: str, source_ns: str, mappings: t.Record,
+                   context: Mapping[str, str]) -> tuple[t.Record | None, str | None, list[str]]:
+    candidates = _explicit_bridges(ref, source_ns, mappings, context)
+    if not candidates:
+        return None, "absent", []
+    if len(candidates) > 1:
+        return None, "ambiguous", [key for key, _mapping in candidates]
+    key, mapping = candidates[0]
+    if mapping.get("current") is not True:
+        return None, "stale", [key]
+    return mapping, None, [key]
+
+
+def _required_bridge_issue(row: t.Record, mappings: t.Record,
+                           context: Mapping[str, str]) -> tuple[str, str, tuple[str, ...]] | None:
+    source = cast(str, row["source"])
+    parsed_source = _parse_ref(source)
+    assert parsed_source is not None
+    source_ns = parsed_source[0]
+    for ref in _binding_refs(row):
+        if ref == source:
+            continue
+        parsed_ref = _parse_ref(ref)
+        assert parsed_ref is not None
+        if parsed_ref[0] == source_ns:
+            continue
+        bridge, issue, keys = _bridge_lookup(ref, source_ns, mappings, context)
+        if bridge is None:
+            return ref, issue or "absent", tuple(keys)
+    return None
+
+
+def _bridge_gap(use: str, role: str, role_source: str, ref: str,
+                issue: str | None, keys: Sequence[str]) -> GapDiagnostic:
+    if issue == "ambiguous":
+        premise = (
+            f"cross-namespace reference {ref} from {role_source} has "
+            f"ambiguous reviewed bridges {' '.join(keys)}"
+        )
+    elif issue == "stale":
+        premise = (
+            f"cross-namespace reference {ref} from {role_source} requires "
+            "a current reviewed bridge"
+        )
+    else:
+        premise = (
+            f"cross-namespace reference {ref} from {role_source} has no "
+            "reviewed bridge"
+        )
+    return GapDiagnostic(
+        code="cross_namespace_conversion",
+        use=use,
+        role=role,
+        source=ref,
+        candidates=(),
+        premises=(premise,),
+    )
+
+
+def _bridge_witnesses(row: t.Record, mappings: t.Record,
+                      context: Mapping[str, str]) -> list[list[object]]:
+    source = cast(str, row["source"])
+    parsed_source = _parse_ref(source)
+    assert parsed_source is not None
+    source_ns = parsed_source[0]
+    witnesses: list[list[object]] = []
+    for ref in _binding_refs(row):
+        if ref == source:
+            continue
+        parsed_ref = _parse_ref(ref)
+        assert parsed_ref is not None
+        if parsed_ref[0] == source_ns:
+            continue
+        bridge, _issue, keys = _bridge_lookup(ref, source_ns, mappings, context)
+        if bridge is None:
+            continue
+        expected = bridge.get("expected_basis")
+        if isinstance(expected, str) and keys:
+            witnesses.append([
+                ref, keys[0], bridge["source"], bridge["target"], bridge["version"],
+                bridge["relation"], expected, bridge["when"],
+            ])
+    witnesses.sort(key=lambda item: (cast(str, item[0]), cast(str, item[1])))
+    return witnesses
+
+
 def _semantic_fields(row: t.Record) -> t.Record:
     return {
         field: row[field]
@@ -411,20 +534,23 @@ def _source_basis(concepts: t.Record, ontologies: t.Record, schema: t.Record,
 
 
 def _binding_basis(concepts: t.Record, ontologies: t.Record, schema: t.Record,
-                   key: str, row: t.Record) -> str:
+                   key: str, row: t.Record, *, mappings: t.Record | None = None,
+                   context: Mapping[str, str] | None = None) -> str:
     refs = _binding_refs(row)
     definitions = []
     for ref in refs:
         _require(ref in concepts, f"missing concept {ref}")
         definitions.append([ref, concepts[ref]])
-    return incremental.checksum(
-        "type-mapping@1",
-        incremental.canonical([
-            "type-mapping@1", key, _semantic_fields(row), row["source"],
-            definitions, _import_pins(ontologies, refs),
-            _registry_kinds(concepts, refs, schema),
-        ]),
-    )
+    parts: list[object] = [
+        "type-mapping@1", key, _semantic_fields(row), row["source"],
+        definitions, _import_pins(ontologies, refs),
+        _registry_kinds(concepts, refs, schema),
+    ]
+    if mappings is not None and context is not None:
+        witnesses = _bridge_witnesses(row, mappings, context)
+        if witnesses:
+            parts.append(witnesses)
+    return incremental.checksum("type-mapping@1", incremental.canonical(parts))
 
 
 def _candidate_set_digest(use_name: str, use: t.Record, bindings: t.Record) -> str:
@@ -515,21 +641,58 @@ def _shape_object(shape: t.Record) -> Shape:
     raise ValueError(f"unknown shape kind {kind!r}")
 
 
-def _relation_object(relation: t.Record) -> Relation:
+def _relation_object(relation: t.Record) -> Relation | None:
     kind = relation["kind"]
     if kind == "exact":
         return ExactRelation(kind="exact")
     if kind == "partial":
+        if relation["predicate"] != "unitEquals" or relation["failure"] != "WrongCurrency":
+            return None
         return PartialRelation(
             kind="partial",
-            predicate=cast(Literal["unitEquals"], relation["predicate"]),
+            predicate="unitEquals",
             member=cast(str, relation["member"]),
-            failure=cast(Literal["WrongCurrency"], relation["failure"]),
+            failure="WrongCurrency",
         )
     if kind == "lossy":
         return LossyRelation(kind="lossy", policy=cast(str, relation["policy"]),
                              lost=tuple(cast(list[str], relation["lost"])))
     raise ValueError(f"unknown relation kind {kind!r}")
+
+
+@dataclass(frozen=True)
+class _Selected:
+    role: str
+    binding: str
+    source: str
+    symbol: str
+    shape: Shape
+    relation: Relation | None
+    relation_raw: t.Record
+    preserves: tuple[str, ...]
+    residuals: tuple[str, ...]
+    origin: str
+    binding_basis: str
+    source_basis: str
+
+
+def _selected_entry(role_name: str, chosen: t.Record) -> _Selected:
+    row = cast(t.Record, chosen["row"])
+    relation = cast(t.Record, row["relation"])
+    return _Selected(
+        role=role_name,
+        binding=cast(str, chosen["key"]),
+        source=cast(str, row["source"]),
+        symbol=cast(str, row["symbol"]),
+        shape=_shape_object(cast(t.Record, row["shape"])),
+        relation=_relation_object(relation),
+        relation_raw=relation,
+        preserves=tuple(sorted(set(cast(list[str], row["preserves"])))),
+        residuals=tuple(sorted(set(cast(list[str], row["residual"])))),
+        origin=cast(str, row["origin"]),
+        binding_basis=cast(str, chosen["basis"]),
+        source_basis=cast(str, chosen["source_basis"]),
+    )
 
 
 def _ref_issue(ref: str, ontologies: t.Record, concepts: t.Record) -> str | None:
@@ -549,10 +712,10 @@ def _ref_issue(ref: str, ontologies: t.Record, concepts: t.Record) -> str | None
 
 def _context_state(when: object, context: Mapping[str, str]) -> str:
     assert isinstance(when, dict)
+    if any(key in context and context[key] != value for key, value in when.items()):
+        return "context_mismatch"
     if any(key not in context for key in when):
         return "unknown_context"
-    if any(context[key] != value for key, value in when.items()):
-        return "context_mismatch"
     return "applicable"
 
 
@@ -678,7 +841,8 @@ def payload(result: Selection | Gaps) -> t.Record:
     }
 
 
-def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: str) -> Selection | Gaps:
+def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: str, *,
+           schema: Mapping[str, object] | None = None) -> Selection | Gaps:
     validated = _validate_catalog(catalog)
     composed_record = _validate_composed(composed)
     uses = validated["uses"]
@@ -697,10 +861,16 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
     assert isinstance(bindings, dict)
     ontologies = cast(t.Record, composed_record["ontologies"])
     concepts = cast(t.Record, composed_record["concepts"])
+    mappings_raw = composed_record.get("mappings", {})
+    _require(isinstance(mappings_raw, dict), "composed result lacks mappings")
+    mappings = cast(t.Record, mappings_raw)
     revisions_raw = composed_record["revisions"]
     assert isinstance(revisions_raw, dict)
     revisions = {str(key): str(value) for key, value in revisions_raw.items()}
-    schema = vocabulary.registry()
+    if schema is None:
+        schema_record = _DEFAULT_SCHEMA
+    else:
+        schema_record = vocabulary.registry(base_spec=cast(t.Record, _plain(schema)))
     catalog_digest = incremental.checksum(
         "type-catalog@1", incremental.canonical(validated)
     )
@@ -708,7 +878,7 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
     provenance = Provenance(revisions=revisions, catalog=catalog_digest)
     excluded: list[ExcludedWitness] = []
     gaps: list[GapDiagnostic] = []
-    selected: list[SelectedRole] = []
+    selected: list[_Selected] = []
 
     for role_name in sorted(roles_spec):
         role_spec = roles_spec[role_name]
@@ -752,6 +922,7 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
             basis = ""
             source_basis = ""
             ref_issue: str | None = None
+            bridge_failure: tuple[str, str, tuple[str, ...]] | None = None
             if row["standing"] != "accepted":
                 reason = "unaccepted_standing"
             else:
@@ -765,11 +936,15 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
                         if ref_issue is not None:
                             break
                     if ref_issue is not None:
-                        reason = None
+                        reason = "not_pinned" if pin is not None and key != pin else None
                     else:
-                        basis = _binding_basis(concepts, ontologies, schema, key, row)
+                        bridge_failure = _required_bridge_issue(row, mappings, context)
+                        basis = _binding_basis(
+                            concepts, ontologies, schema_record, key, row,
+                            mappings=mappings, context=context,
+                        )
                         source_basis = _source_basis(
-                            concepts, ontologies, schema, cast(str, row["source"])
+                            concepts, ontologies, schema_record, cast(str, row["source"])
                         )
                         if row.get("basis") != basis:
                             reason = "stale_basis"
@@ -781,7 +956,7 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
                 "key": key, "row": row, "identity": identity,
                 "reason": reason, "eligible": eligible,
                 "basis": basis, "source_basis": source_basis,
-                "ref_issue": ref_issue,
+                "ref_issue": ref_issue, "bridge_failure": bridge_failure,
             })
             if reason is not None:
                 excluded.append(ExcludedWitness(
@@ -813,6 +988,16 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
                 continue
             chosen = pinned[0]
             if not chosen["eligible"]:
+                failure = cast(
+                    tuple[str, str, tuple[str, ...]] | None,
+                    chosen["bridge_failure"],
+                )
+                if failure is not None:
+                    failure_ref, failure_issue, failure_keys = failure
+                    gaps.append(_bridge_gap(
+                        use, role_name, source, failure_ref, failure_issue, failure_keys,
+                    ))
+                    continue
                 if chosen["ref_issue"] is not None:
                     code = cast(str, chosen["ref_issue"])
                 else:
@@ -826,37 +1011,10 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
                     premises=(f"pinned binding {pin} is not eligible ({code})",),
                 ))
                 continue
-            row = chosen["row"]
-            selected.append(SelectedRole(
-                role=role_name,
-                binding=chosen["key"],
-                source=cast(str, row["source"]),
-                symbol=cast(str, row["symbol"]),
-                shape=_shape_object(row["shape"]),
-                relation=_relation_object(row["relation"]),
-                preserves=tuple(sorted(set(cast(list[str], row["preserves"])))),
-                residuals=tuple(sorted(set(cast(list[str], row["residual"])))),
-                origin=cast(str, row["origin"]),
-                binding_basis=cast(str, chosen["basis"]),
-                source_basis=cast(str, chosen["source_basis"]),
-            ))
+            selected.append(_selected_entry(role_name, chosen))
             continue
         if len(eligible_infos) == 1:
-            chosen = eligible_infos[0]
-            row = chosen["row"]
-            selected.append(SelectedRole(
-                role=role_name,
-                binding=chosen["key"],
-                source=cast(str, row["source"]),
-                symbol=cast(str, row["symbol"]),
-                shape=_shape_object(row["shape"]),
-                relation=_relation_object(row["relation"]),
-                preserves=tuple(sorted(set(cast(list[str], row["preserves"])))),
-                residuals=tuple(sorted(set(cast(list[str], row["residual"])))),
-                origin=cast(str, row["origin"]),
-                binding_basis=cast(str, chosen["basis"]),
-                source_basis=cast(str, chosen["source_basis"]),
-            ))
+            selected.append(_selected_entry(role_name, eligible_infos[0]))
             continue
         if len(eligible_infos) > 1:
             ambiguity = sorted(
@@ -884,15 +1042,26 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
             cast(str, info["ref_issue"]) for info in accepted_infos
             if info["ref_issue"] is not None
         })
+        bridge_issues = sorted({
+            cast(tuple[str, str, tuple[str, ...]], info["bridge_failure"])
+            for info in accepted_infos
+            if info["bridge_failure"] is not None
+        })
         accepted_reasons = [cast(str | None, info["reason"]) for info in accepted_infos]
         if ref_issues:
             code = ref_issues[0]
+        elif bridge_issues:
+            for issue_ref, issue_kind, issue_keys in bridge_issues:
+                gaps.append(_bridge_gap(
+                    use, role_name, source, issue_ref, issue_kind, issue_keys,
+                ))
+            continue
+        elif "stale_basis" in accepted_reasons:
+            code = "stale_basis"
         elif "unknown_context" in accepted_reasons:
             code = "unknown_context"
         elif "context_mismatch" in accepted_reasons:
             code = "context_mismatch"
-        elif "stale_basis" in accepted_reasons:
-            code = "stale_basis"
         elif accepted_infos:
             code = "unresolved_reference"
         else:
@@ -906,14 +1075,25 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
             premises=(f"no eligible binding for {source} in use {use}",),
         ))
 
-    selected_by_source: dict[str, list[SelectedRole]] = {}
+    selected_by_source: dict[str, list[_Selected]] = {}
     for role in selected:
         selected_by_source.setdefault(role.source, []).append(role)
     graph: dict[str, set[str]] = {}
     for role in selected:
         targets: set[str] = set()
+        parsed_source = _parse_ref(role.source)
+        assert parsed_source is not None
         for ref in _shape_refs(role.shape):
-            matches = selected_by_source.get(ref, [])
+            parsed_ref = _parse_ref(ref)
+            assert parsed_ref is not None
+            resolved_ref = ref
+            if parsed_source[0] != parsed_ref[0]:
+                bridge, _issue, _keys = _bridge_lookup(
+                    ref, parsed_source[0], mappings, context
+                )
+                if bridge is not None:
+                    resolved_ref = cast(str, bridge["target"])
+            matches = selected_by_source.get(resolved_ref, [])
             if len(matches) == 1:
                 targets.add(matches[0].role)
         graph[role.role] = targets
@@ -933,22 +1113,27 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
                 premises=(f"cyclic shape reference {' -> '.join(cycle)}",),
             ))
     for role in selected:
-        if role.role in cyclic_roles:
-            continue
+        parsed_source = _parse_ref(role.source)
+        assert parsed_source is not None
+        source_ns = parsed_source[0]
         for ref in _shape_refs(role.shape):
-            source_ns = cast(tuple[str, str, str], _parse_ref(role.source))[0]
-            ref_ns = cast(tuple[str, str, str], _parse_ref(ref))[0]
+            parsed_ref = _parse_ref(ref)
+            assert parsed_ref is not None
+            ref_ns = parsed_ref[0]
+            resolved_ref = ref
             if source_ns != ref_ns:
-                gaps.append(GapDiagnostic(
-                    code="cross_namespace_conversion",
-                    use=use,
-                    role=role.role,
-                    source=ref,
-                    candidates=(),
-                    premises=(f"cross-namespace reference {ref} from {role.source}",),
-                ))
+                bridge, bridge_issue, bridge_keys = _bridge_lookup(
+                    ref, source_ns, mappings, context,
+                )
+                if bridge is None:
+                    gaps.append(_bridge_gap(
+                        use, role.role, role.source, ref, bridge_issue, bridge_keys,
+                    ))
+                    continue
+                resolved_ref = cast(str, bridge["target"])
+            if role.role in cyclic_roles:
                 continue
-            matches = selected_by_source.get(ref, [])
+            matches = selected_by_source.get(resolved_ref, [])
             if len(matches) != 1:
                 gaps.append(GapDiagnostic(
                     code="unresolved_reference",
@@ -970,24 +1155,33 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
                     premises=(f"indexed unit role {target.role} is not finite",),
                 ))
     for role in selected:
-        if isinstance(role.relation, LossyRelation):
+        relation = role.relation_raw
+        kind = relation["kind"]
+        if kind == "lossy":
             gaps.append(GapDiagnostic(
                 code="lossy_conversion",
                 use=use,
                 role=role.role,
                 source=role.source,
                 candidates=(),
-                premises=(f"lossy policy {role.relation.policy} cannot serve a lossless use",),
+                premises=(f"lossy policy {relation['policy']} cannot serve a lossless use",),
             ))
-        if isinstance(role.relation, PartialRelation):
-            if role.relation.predicate != "unitEquals" or role.relation.failure != "WrongCurrency":
+        elif kind == "partial":
+            predicate = relation["predicate"]
+            failure = relation["failure"]
+            issues = []
+            if predicate != "unitEquals":
+                issues.append(f"unsupported partial predicate {predicate}")
+            if failure != "WrongCurrency":
+                issues.append(f"unsupported partial failure {failure}")
+            if issues:
                 gaps.append(GapDiagnostic(
                     code="unsupported_conversion",
                     use=use,
                     role=role.role,
                     source=role.source,
                     candidates=(),
-                    premises=(f"unsupported partial predicate {role.relation.predicate}",),
+                    premises=tuple(sorted(issues)),
                 ))
             elif not isinstance(role.shape, IndexedShape):
                 gaps.append(GapDiagnostic(
@@ -999,19 +1193,33 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
                     premises=("partial unitEquals requires an indexed finite member reference",),
                 ))
             else:
-                matches = selected_by_source.get(role.shape.unit, [])
+                unit_ref = role.shape.unit
+                parsed_source = _parse_ref(role.source)
+                parsed_unit = _parse_ref(unit_ref)
+                assert parsed_source is not None and parsed_unit is not None
+                resolved_ref = unit_ref
+                if parsed_source[0] != parsed_unit[0]:
+                    bridge, _issue, _keys = _bridge_lookup(
+                        unit_ref, parsed_source[0], mappings, context
+                    )
+                    if bridge is None:
+                        continue
+                    resolved_ref = cast(str, bridge["target"])
+                matches = selected_by_source.get(resolved_ref, [])
                 unit_target = matches[0] if len(matches) == 1 else None
                 if (unit_target is None or not isinstance(unit_target.shape, FiniteShape)
-                        or role.relation.member not in unit_target.shape.members):
+                        or relation["member"] not in unit_target.shape.members):
                     gaps.append(GapDiagnostic(
                         code="unsupported_conversion",
                         use=use,
                         role=role.role,
                         source=role.source,
                         candidates=(),
-                        premises=(f"partial member {role.relation.member} is not a declared finite member",),
+                        premises=(
+                            f"partial member {relation['member']} is not a declared finite member",
+                        ),
                     ))
-    by_symbol: dict[str, list[SelectedRole]] = {}
+    by_symbol: dict[str, list[_Selected]] = {}
     for role in selected:
         by_symbol.setdefault(role.symbol, []).append(role)
     for symbol, roles in sorted(by_symbol.items()):
@@ -1053,7 +1261,25 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
             candidate_set_digest=candidates_digest,
             provenance=provenance,
         )
-    ordered_roles = tuple(sorted(selected, key=lambda item: item.role))
+    ordered_entries = tuple(sorted(selected, key=lambda item: item.role))
+    roles_list: list[SelectedRole] = []
+    for entry in ordered_entries:
+        if entry.relation is None:
+            raise ValueError("unresolved relation")
+        roles_list.append(SelectedRole(
+            role=entry.role,
+            binding=entry.binding,
+            source=entry.source,
+            symbol=entry.symbol,
+            shape=entry.shape,
+            relation=entry.relation,
+            preserves=entry.preserves,
+            residuals=entry.residuals,
+            origin=entry.origin,
+            binding_basis=entry.binding_basis,
+            source_basis=entry.source_basis,
+        ))
+    ordered_roles = tuple(roles_list)
     symbols = {role.symbol: role.role for role in ordered_roles}
     obligations = tuple(sorted({item for role in ordered_roles for item in role.residuals}))
     return Selection(
@@ -1069,16 +1295,23 @@ def select(catalog: Mapping[str, object], composed: Mapping[str, object], use: s
     )
 
 
+def _scrub_paths(message: str, root: Path) -> str:
+    root_text = str(root)
+    return message.replace(root_text + "/", "").replace(root_text, ".")
+
+
 def run(root: Path, catalog_name: str, use_name: str) -> int:
     try:
         catalog = records.load(project.local(root, catalog_name))
         validated = _validate_catalog(catalog)
         ontology_name = cast(str, validated["ontology"])
         document = records.load(project.local(root, ontology_name))
-        composed = composition.compose(document)
-        result = select(validated, composed, use_name)
+        profile, _meta = vocabulary.resolve_profile(root)
+        schema = vocabulary.registry(base_spec=profile)
+        composed = composition.compose(document, schema=schema)
+        result = select(validated, composed, use_name, schema=schema)
     except Exception as exc:
-        print(f"invalid mapping input: {exc}", file=sys.stderr)
+        print(f"invalid mapping input: {_scrub_paths(str(exc), root)}", file=sys.stderr)
         return 2
     print(json.dumps(payload(result), indent=2, sort_keys=True, ensure_ascii=False))
     return 0 if isinstance(result, Selection) else 1

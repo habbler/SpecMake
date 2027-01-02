@@ -1417,19 +1417,14 @@
       "process": "Verify",
       "requirement": "FR-79"
     },
-    "work-83-graph-project": {
-      "component": "Graph",
-      "process": "Project",
-      "requirement": "FR-83"
-    },
     "work-83-vocabulary-link": {
       "component": "Vocabulary",
       "process": "Link",
       "requirement": "FR-83"
     },
-    "work-83-validators-validate": {
-      "component": "Validators",
-      "process": "Validate",
+    "work-83-workflows": {
+      "component": "Workflows",
+      "process": "Guide",
       "requirement": "FR-83"
     }
   },

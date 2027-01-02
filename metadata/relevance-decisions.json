@@ -1380,27 +1380,27 @@
     "state": "intentional"
   },
   "FR-48:dependency:FR-83": {
-    "fingerprint": "461eccabf64fcceb345d6872ebfeabe13af9a3775f132b5404dd5e597cfecfc4",
+    "fingerprint": "bc8b9c7cab0f51a84e811184d631dc7272d3cc91fc2d560bca043e7318a4e095",
     "reason": "FR-83 supplies the standalone selector prerequisite; FR-48 retains its own Python backend scope and does not require selector-only contexts.",
     "state": "intentional"
   },
   "FR-83:dependency:BR-08": {
-    "fingerprint": "072a00538828ac71ccc0781bf505fad2719508597083fd02a26d9872e6236cd2",
+    "fingerprint": "64d8c7f8c8b43e38e4f2aae2777607d064b100008055e6930eca6b9f866430d5",
     "reason": "The selector preserves mapped meanings under BR-08; business synthesis and posting guarantees remain outside this read-only inspection.",
     "state": "intentional"
   },
   "FR-83:dependency:FR-43": {
-    "fingerprint": "2ca9350e176e9c5c66b88e0e0f41c3a40a34f3a66fb3d298bca7a887b9d005c3",
+    "fingerprint": "9d9e483bc1aa5a405e2455e6d1e41be7f8ade846e39e6f63930e8a294b4262d3",
     "reason": "Mapping selection consumes the composed concepts and revisions; composition workspace and query contexts need not select mapping inspection.",
     "state": "intentional"
   },
   "FR-83:implements:Workspace": {
-    "fingerprint": "5d4a0429def5932195685d1d711d307e02741e9db31c3cd4b622e80e5f62b8a2",
+    "fingerprint": "fc3ac5ba96d7df7a9dadc59b69259be84abae9c408ddb22115a40f76d73d3a65",
     "reason": "The shared CLI routes the types command. Selection policy belongs to Vocabulary and validation; workspace initialization does not own mapping resolution.",
     "state": "intentional"
   },
   "FR-83:text:Python": {
-    "fingerprint": "e54dd0ae28dd5f5e4bcac7c4b78e410bc3d07a508294435b6197f6efd8d9a437",
+    "fingerprint": "b75f1586e9663ca2be9c3fb4cca52b5696749fe1988d452ea5aa9887d8812c8f",
     "reason": "FR-83 excludes the Python backend; Python is mentioned only as the separate pending consumer implemented under #79.",
     "state": "intentional"
   }

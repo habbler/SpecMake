@@ -1551,7 +1551,7 @@
       "FM-73",
       "FR-83"
     ],
-    "digest": "6173c923e0dedf686b232207efff3655372db621ae48aa4702bf2d7d3105a2f0",
+    "digest": "9587400af10b85a813261aa13764e70eb6818f87681c6064fbebe18a184cfe0a",
     "id": "ADR-65",
     "path": "architecture/decisions/type-mapping-selector.md",
     "title": "Read-only target-neutral mapping selector and frozen Selection interface"
@@ -2607,7 +2607,7 @@
     "depends": [
       "FR-83"
     ],
-    "digest": "d79b3c7fb22d874fda48afe99086e39be7817ffc026aab058155da5fa1df580a",
+    "digest": "418a82f5e2d066feb9f8ed94e7af9978eb00aab7f45a559e5fd0762cbe967239",
     "id": "FM-73",
     "path": "specifications/formal/typed-synthesis.md",
     "title": "Scoped mapping selection, reviewed basis and deterministic gaps"

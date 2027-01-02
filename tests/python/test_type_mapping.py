@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -82,8 +83,9 @@ def _import_pins(ontologies: dict, refs: list[str]) -> list:
     ]
 
 
-def _registry_kinds(concepts: dict, refs: list[str]) -> list:
-    parents = {"Artifact": "Entity", "Entity": None}
+def _registry_kinds(concepts: dict, refs: list[str],
+                    parents: dict | None = None) -> list:
+    parents = {"Artifact": "Entity", "Entity": None} if parents is None else parents
     kinds: set[str] = set()
     for ref in refs:
         kind = concepts[ref]["type"]
@@ -101,8 +103,45 @@ def _binding_refs(row: dict) -> list[str]:
     return sorted(refs)
 
 
-def _basis(modules: dict, key: str, row: dict) -> str:
-    composed = _composed(modules)
+def _when_satisfied(when: object, context: dict) -> bool:
+    return isinstance(when, dict) and all(
+        key in context and context[key] == value for key, value in when.items()
+    )
+
+
+def _bridge_witnesses(composed: dict, row: dict, context: dict) -> list:
+    mappings = composed.get("mappings", {})
+    source = row["source"]
+    source_ns = source.split("@", 1)[0]
+    witnesses = []
+    for ref in sorted(set(_binding_refs(row)) - {source}):
+        ref_ns = ref.split("@", 1)[0]
+        if ref_ns == source_ns:
+            continue
+        candidates = []
+        for key, mapping in sorted(mappings.items()):
+            if mapping.get("source") != ref or mapping.get("relation") != "equivalent":
+                continue
+            target = mapping.get("target", "")
+            if target.split("@", 1)[0] != source_ns:
+                continue
+            if not _when_satisfied(mapping.get("when"), context):
+                continue
+            candidates.append((key, mapping))
+        if len(candidates) == 1:
+            key, mapping = candidates[0]
+            expected = mapping.get("expected_basis")
+            if mapping.get("current") is True and isinstance(expected, str):
+                witnesses.append([
+                    ref, key, mapping["source"], mapping["target"], mapping["version"],
+                    mapping["relation"], expected, mapping["when"],
+                ])
+    return sorted(witnesses, key=lambda item: (item[0], item[1]))
+
+
+def _basis(modules: dict, key: str, row: dict, *, composed: dict | None = None,
+           context: dict | None = None, schema: dict | None = None) -> str:
+    composed = _composed(modules) if composed is None else composed
     concepts, ontologies = composed["concepts"], composed["ontologies"]
     refs = _binding_refs(row)
     semantic = {
@@ -110,14 +149,16 @@ def _basis(modules: dict, key: str, row: dict) -> str:
         for field in ("source", "profile", "origin", "when", "symbol", "shape",
                       "relation", "preserves", "residual")
     }
-    return incremental.checksum(
-        "type-mapping@1",
-        incremental.canonical([
-            "type-mapping@1", key, semantic, row["source"],
-            [[ref, concepts[ref]] for ref in refs],
-            _import_pins(ontologies, refs), _registry_kinds(concepts, refs),
-        ]),
-    )
+    parents = schema.get("parents") if schema is not None else None
+    parts: list[object] = [
+        "type-mapping@1", key, semantic, row["source"],
+        [[ref, concepts[ref]] for ref in refs],
+        _import_pins(ontologies, refs), _registry_kinds(concepts, refs, parents),
+    ]
+    witnesses = _bridge_witnesses(composed, row, context) if context is not None else []
+    if witnesses:
+        parts.append(witnesses)
+    return incremental.checksum("type-mapping@1", incremental.canonical(parts))
 
 
 def _source_basis(modules: dict, source: str) -> str:
@@ -251,6 +292,13 @@ class MappingTests(unittest.TestCase):
     def select(self, catalog: dict, modules: dict | None = None) -> object:
         chosen = self.modules if modules is None else modules
         return type_mapping.select(catalog, _composed(chosen), "invoice")
+
+    def compose_with_bridges(self, bridges: dict[str, dict]) -> dict:
+        document = {"ontologies": copy.deepcopy(self.both), "mappings": copy.deepcopy(bridges)}
+        pre = composition.compose(document)
+        for key, row in document["mappings"].items():
+            row["basis"] = pre["mappings"][key]["expected_basis"]
+        return composition.compose(document)
 
     def test_structural_validation_rejects_malformed_catalog(self) -> None:
         """TEST-460 / AC-85: Whole-catalog validation rejects malformed input."""
@@ -429,6 +477,33 @@ class MappingTests(unittest.TestCase):
                 assert isinstance(result, type_mapping.Gaps)
                 self.assertEqual({gap.code for gap in result.gaps}, codes)
 
+        masked = self.catalog({
+            "money_draft@1": _amount_row(when={"mode": "draft"}, symbol="AmountDraft"),
+            "money_post@1": _amount_row(when={"mode": "post"}),
+        }, roles={"total": {"source": "ledger@1/Amount"}}, fill_bases=False)
+        masked["bindings"]["money_draft@1"]["basis"] = _basis(
+            self.modules, "money_draft@1", masked["bindings"]["money_draft@1"]
+        )
+        masked["bindings"]["money_post@1"]["basis"] = "0" * 64
+        result = self.select(masked)
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"stale_basis"})
+        self.assertEqual(
+            [(item.binding, item.reason) for item in result.excluded],
+            [("money_draft@1", "context_mismatch"), ("money_post@1", "stale_basis")],
+        )
+
+        self.assertEqual(
+            type_mapping._context_state({"mode": "draft", "region": "EU"}, {"mode": "post"}),
+            "context_mismatch",
+        )
+        conjunction = self.catalog({
+            "money@1": _amount_row(when={"mode": "draft", "region": "EU"}),
+        }, roles={"total": {"source": "ledger@1/Amount"}}, context={"mode": "post"})
+        result = self.select(conjunction)
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"context_mismatch"})
+
     def test_absent_pin_missing_mapping_unit_and_reference_gaps(self) -> None:
         """TEST-464 / AC-85: Absent pins, missing mappings and unresolved references stay gaps."""
         bindings = self.base_bindings()
@@ -479,6 +554,25 @@ class MappingTests(unittest.TestCase):
                 gap = next(gap for gap in result.gaps if gap.code == code)
                 self.assertTrue(any(code in premise for premise in gap.premises), gap.premises)
 
+        sibling = self.catalog({
+            "money@1": _amount_row(),
+            "money_old@0": _amount_row(unit="ledger@0/Currency"),
+            "currency@1": _currency_row(),
+        }, roles={
+            "total": {"source": "ledger@1/Amount", "pin": "money@1"},
+            "currency": {"source": "ledger@1/Currency"},
+        }, fill_bases=False)
+        for key in ("money@1", "currency@1"):
+            sibling["bindings"][key]["basis"] = _basis(
+                self.modules, key, sibling["bindings"][key]
+            )
+        result = self.select(sibling)
+        assert isinstance(result, type_mapping.Selection)
+        self.assertEqual(
+            [(item.binding, item.reason) for item in result.excluded],
+            [("money_old@0", "not_pinned")],
+        )
+
     def test_cycles_collisions_lossy_and_partial_conversions(self) -> None:
         """TEST-465 / AC-85: Cycles, collisions, lossy and partial relations behave explicitly."""
         cycle_bindings = {
@@ -528,6 +622,25 @@ class MappingTests(unittest.TestCase):
         result = self.select(self.catalog(unsupported_bindings))
         assert isinstance(result, type_mapping.Gaps)
         self.assertEqual({gap.code for gap in result.gaps}, {"unsupported_conversion"})
+        gap = next(gap for gap in result.gaps if gap.code == "unsupported_conversion")
+        self.assertTrue(any("predicate" in item and "scaleEquals" in item
+                            for item in gap.premises), gap.premises)
+
+        wrong_failure_bindings = copy.deepcopy(unsupported_bindings)
+        wrong_failure_bindings["money@1"]["relation"] = {
+            "kind": "partial", "predicate": "unitEquals", "member": "EUR",
+            "failure": "WrongUnit",
+        }
+        result = self.select(self.catalog(wrong_failure_bindings))
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"unsupported_conversion"})
+        gap = next(gap for gap in result.gaps if gap.code == "unsupported_conversion")
+        self.assertTrue(any("failure" in item and "WrongUnit" in item
+                            for item in gap.premises), gap.premises)
+        self.assertFalse(any("predicate" in item for item in gap.premises), gap.premises)
+        self.assertIsNone(type_mapping._relation_object(
+            wrong_failure_bindings["money@1"]["relation"]
+        ))
 
         partial_bindings = {
             "money@1": _amount_row(
@@ -657,6 +770,225 @@ class MappingTests(unittest.TestCase):
         assert isinstance(result, type_mapping.Gaps)
         self.assertEqual({gap.code for gap in result.gaps}, {"cross_namespace_conversion"})
 
+        bridge = {
+            "source": "ledger@1/Currency", "target": "billing@1/Currency",
+            "relation": "equivalent", "version": "1", "origin": "policy-2026",
+            "standing": "accepted", "when": {"mode": "post"},
+        }
+        comp_bridge = self.compose_with_bridges({"currency_equiv": bridge})
+        self.assertTrue(comp_bridge["mappings"]["currency_equiv"]["current"])
+        bridged_bindings = {
+            "charge@1": _amount_row(
+                source="billing@1/Amount", unit="ledger@1/Currency", origin="billing-2026",
+            ),
+            "currency_b@1": _currency_row(
+                source="billing@1/Currency", origin="billing-2026",
+            ),
+        }
+        bridged_roles = {
+            "total": {"source": "billing@1/Amount", "pin": "charge@1"},
+            "currency": {"source": "billing@1/Currency", "pin": "currency_b@1"},
+        }
+        bridged = self.catalog(
+            bridged_bindings, modules=self.both, ontology="ontology_both.json",
+            roles=bridged_roles, fill_bases=False,
+        )
+        for key, row in bridged["bindings"].items():
+            bridged["bindings"][key]["basis"] = _basis(
+                self.both, key, row, composed=comp_bridge, context={"mode": "post"},
+            )
+        result = type_mapping.select(bridged, comp_bridge, "invoice")
+        assert isinstance(result, type_mapping.Selection)
+        self.assertEqual([role.binding for role in result.roles],
+                         ["currency_b@1", "charge@1"])
+        self.assertEqual(result.roles[1].binding_basis, _basis(
+            self.both, "charge@1", bridged["bindings"]["charge@1"],
+            composed=comp_bridge, context={"mode": "post"},
+        ))
+        self.assertNotEqual(result.roles[1].binding_basis, _basis(
+            self.both, "charge@1", bridged["bindings"]["charge@1"],
+            composed=_composed(self.both), context={"mode": "post"},
+        ))
+        self.assertEqual(result.roles[1].shape,
+                         type_mapping.IndexedShape("indexed", "ledger@1/Currency", 2))
+
+        reviewed_unpinned = copy.deepcopy(bridged)
+        for role in reviewed_unpinned["uses"]["invoice"]["roles"].values():
+            role.pop("pin", None)
+        reviewed_catalogs = [("pinned", bridged), ("unpinned", reviewed_unpinned)]
+        transition_comps = [
+            ("proposed", self.compose_with_bridges({
+                "currency_equiv": dict(bridge, standing="proposed"),
+            })),
+            ("removed", self.compose_with_bridges({})),
+            ("context-mismatch", self.compose_with_bridges({
+                "currency_equiv": dict(bridge, when={"mode": "draft"}),
+            })),
+        ]
+        for catalog_name, reviewed in reviewed_catalogs:
+            before = copy.deepcopy(reviewed)
+            for transition, comp_transition in transition_comps:
+                with self.subTest(catalog=catalog_name, transition=transition):
+                    result = type_mapping.select(reviewed, comp_transition, "invoice")
+                    assert isinstance(result, type_mapping.Gaps)
+                    self.assertEqual(
+                        {gap.code for gap in result.gaps}, {"cross_namespace_conversion"},
+                    )
+                    self.assertIn(
+                        ("charge@1", "stale_basis"),
+                        [(item.binding, item.reason) for item in result.excluded],
+                    )
+            self.assertEqual(reviewed, before)
+
+        changed_bridge = dict(bridge, origin="policy-2027")
+        comp_changed = self.compose_with_bridges({"currency_equiv": changed_bridge})
+        self.assertTrue(comp_changed["mappings"]["currency_equiv"]["current"])
+        for catalog_name, reviewed in reviewed_catalogs:
+            with self.subTest(catalog=catalog_name, transition="changed-witness"):
+                result = type_mapping.select(reviewed, comp_changed, "invoice")
+                assert isinstance(result, type_mapping.Gaps)
+                self.assertEqual({gap.code for gap in result.gaps}, {"stale_basis"})
+                self.assertIn(
+                    ("charge@1", "stale_basis"),
+                    [(item.binding, item.reason) for item in result.excluded],
+                )
+
+        comp_no_bridge = self.compose_with_bridges({})
+        no_bridge_catalog = self.catalog(
+            copy.deepcopy(bridged_bindings), modules=self.both,
+            ontology="ontology_both.json", roles=bridged_roles, fill_bases=False,
+        )
+        for key, row in no_bridge_catalog["bindings"].items():
+            no_bridge_catalog["bindings"][key]["basis"] = _basis(
+                self.both, key, row, composed=comp_no_bridge, context={"mode": "post"},
+            )
+        result = type_mapping.select(no_bridge_catalog, comp_no_bridge, "invoice")
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"cross_namespace_conversion"})
+        self.assertEqual(no_bridge_catalog["bindings"]["charge@1"]["basis"], _basis(
+            self.both, "charge@1", no_bridge_catalog["bindings"]["charge@1"],
+            composed=_composed(self.both), context={"mode": "post"},
+        ))
+
+        narrower_bridge = dict(bridge, relation="narrower")
+        comp_narrower = self.compose_with_bridges({"currency_equiv": narrower_bridge})
+        self.assertTrue(comp_narrower["mappings"]["currency_equiv"]["current"])
+        narrower_catalog = self.catalog(
+            copy.deepcopy(bridged_bindings), modules=self.both,
+            ontology="ontology_both.json", roles=bridged_roles, fill_bases=False,
+        )
+        for key, row in narrower_catalog["bindings"].items():
+            narrower_catalog["bindings"][key]["basis"] = _basis(
+                self.both, key, row, composed=comp_narrower, context={"mode": "post"},
+            )
+        result = type_mapping.select(narrower_catalog, comp_narrower, "invoice")
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"cross_namespace_conversion"})
+
+        no_currency = self.catalog(
+            {"charge@1": bridged_bindings["charge@1"]}, modules=self.both,
+            ontology="ontology_both.json", roles={
+                "total": {"source": "billing@1/Amount", "pin": "charge@1"},
+            }, fill_bases=False,
+        )
+        no_currency["bindings"]["charge@1"]["basis"] = _basis(
+            self.both, "charge@1", no_currency["bindings"]["charge@1"],
+            composed=comp_bridge, context={"mode": "post"},
+        )
+        result = type_mapping.select(no_currency, comp_bridge, "invoice")
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"unresolved_reference"})
+
+        stale_bridge = copy.deepcopy(bridge)
+        stale_bridge["standing"] = "proposed"
+        comp_stale = self.compose_with_bridges({"currency_equiv": stale_bridge})
+        self.assertFalse(comp_stale["mappings"]["currency_equiv"]["current"])
+        stale_catalog = self.catalog(
+            copy.deepcopy(bridged_bindings), modules=self.both,
+            ontology="ontology_both.json", roles=bridged_roles, fill_bases=False,
+        )
+        for key, row in stale_catalog["bindings"].items():
+            stale_catalog["bindings"][key]["basis"] = _basis(
+                self.both, key, row, composed=comp_stale, context={"mode": "post"},
+            )
+        result = type_mapping.select(stale_catalog, comp_stale, "invoice")
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"cross_namespace_conversion"})
+        self.assertEqual(stale_catalog["bindings"]["charge@1"]["basis"], _basis(
+            self.both, "charge@1", stale_catalog["bindings"]["charge@1"],
+            composed=comp_stale, context={"mode": "post"},
+        ))
+
+        ambiguous_bridges = {
+            "currency_equiv": copy.deepcopy(bridge),
+            "amount_equiv": {
+                "source": "ledger@1/Currency", "target": "billing@1/Amount",
+                "relation": "equivalent", "version": "1", "origin": "policy-2026",
+                "standing": "proposed", "when": {"mode": "post"},
+            },
+        }
+        comp_ambiguous = self.compose_with_bridges(ambiguous_bridges)
+        ambiguous_catalog = self.catalog(
+            copy.deepcopy(bridged_bindings), modules=self.both,
+            ontology="ontology_both.json", roles=bridged_roles, fill_bases=False,
+        )
+        for key, row in ambiguous_catalog["bindings"].items():
+            ambiguous_catalog["bindings"][key]["basis"] = _basis(
+                self.both, key, row, composed=comp_ambiguous, context={"mode": "post"},
+            )
+        result = type_mapping.select(ambiguous_catalog, comp_ambiguous, "invoice")
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"cross_namespace_conversion"})
+
+        reverse_bridge = dict(bridge, source="billing@1/Currency",
+                              target="ledger@1/Currency")
+        comp_reverse = self.compose_with_bridges({"currency_equiv": reverse_bridge})
+        reverse_catalog = self.catalog(
+            copy.deepcopy(bridged_bindings), modules=self.both,
+            ontology="ontology_both.json", roles=bridged_roles, fill_bases=False,
+        )
+        for key, row in reverse_catalog["bindings"].items():
+            reverse_catalog["bindings"][key]["basis"] = _basis(
+                self.both, key, row, composed=comp_reverse, context={"mode": "post"},
+            )
+        result = type_mapping.select(reverse_catalog, comp_reverse, "invoice")
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"cross_namespace_conversion"})
+
+        context_bridge = dict(bridge, when={"mode": "draft"})
+        comp_context = self.compose_with_bridges({"currency_equiv": context_bridge})
+        context_catalog = self.catalog(
+            copy.deepcopy(bridged_bindings), modules=self.both,
+            ontology="ontology_both.json", roles=bridged_roles, fill_bases=False,
+        )
+        for key, row in context_catalog["bindings"].items():
+            context_catalog["bindings"][key]["basis"] = _basis(
+                self.both, key, row, composed=comp_context, context={"mode": "post"},
+            )
+        result = type_mapping.select(context_catalog, comp_context, "invoice")
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps}, {"cross_namespace_conversion"})
+
+        a_row = _amount_row(source="billing@1/Amount", origin="billing-2026")
+        a_row.update(
+            shape={"kind": "presence", "item": "ledger@1/Currency", "supports_unknown": False},
+            preserves=["presence-tag", "payload"], residual=[], symbol="BilledAmount",
+        )
+        b_row = _currency_row(source="ledger@1/Currency")
+        b_row.update(
+            shape={"kind": "presence", "item": "billing@1/Amount", "supports_unknown": False},
+            preserves=["presence-tag", "payload"],
+        )
+        cross_cycle = self.catalog({"a@1": a_row, "b@1": b_row}, modules=self.both,
+                                   ontology="ontology_both.json", roles={
+                                       "a": {"source": "billing@1/Amount"},
+                                       "b": {"source": "ledger@1/Currency"},
+                                   })
+        result = self.select(cross_cycle, self.both)
+        assert isinstance(result, type_mapping.Gaps)
+        self.assertEqual({gap.code for gap in result.gaps},
+                         {"cyclic_shape", "cross_namespace_conversion"})
+
     def test_cli_exit_codes_determinism_and_no_writes(self) -> None:
         """TEST-468 / AC-85: CLI exits 0/1/2, is deterministic and writes nothing."""
         cli = [sys.executable, "-B", str(ROOT / "implementations/python/specmake.py")]
@@ -716,7 +1048,72 @@ class MappingTests(unittest.TestCase):
                 self.assertEqual(failed.returncode, 2, name)
                 self.assertEqual(failed.stdout, "")
                 self.assertTrue(failed.stderr)
+                self.assertNotIn(str(root), failed.stderr)
+            missing_file = subprocess.run(
+                cli + ["--project", str(root), "types", "missing.json", "--use", "invoice"],
+                cwd=root, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(missing_file.returncode, 2)
+            self.assertEqual(missing_file.stdout, "")
+            self.assertTrue(missing_file.stderr)
+            self.assertNotIn(str(root), missing_file.stderr)
             self.assertEqual(tree_before, sorted(path.name for path in root.iterdir()))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            schema = json.loads((ROOT / "ontology/semantic-index.json").read_text("utf-8"))
+            schema["parents"]["billing.Kind"] = "Artifact"
+            (root / "ontology").mkdir()
+            _write_json(root / "ontology/semantic-index.json", schema)
+            modules = {
+                "ledger": {
+                    "version": "1", "owner": "Accounting", "origin": "accounting.json",
+                    "imports": {},
+                    "concepts": {"Amount": {"type": "billing.Kind", "meaning": "amount"}},
+                },
+            }
+            _write_json(root / "ontology.json", {"ontologies": modules, "mappings": {}})
+            row = {
+                "source": "ledger@1/Amount", "profile": "python-mypy@1",
+                "origin": "policy-2026", "when": {"mode": "post"},
+                "standing": "accepted", "symbol": "Amount",
+                "shape": {"kind": "nominal", "carrier": "int"},
+                "relation": {"kind": "exact"}, "preserves": ["identity"], "residual": [],
+            }
+            concepts = {
+                "ledger@1/Amount": {
+                    "type": "billing.Kind", "meaning": "amount", "namespace": "ledger",
+                    "version": "1", "local": "Amount", "origin": "accounting.json",
+                    "owner": "Accounting",
+                },
+            }
+            expected_composed = {
+                "ontologies": modules, "concepts": concepts,
+                "revisions": {"ledger": "0" * 64}, "mappings": {},
+            }
+            row["basis"] = _basis(
+                modules, "money@1", row, composed=expected_composed, schema=schema,
+            )
+            _write_json(root / "types.json", {
+                "schema": 1, "ontology": "ontology.json",
+                "uses": {"invoice": {
+                    "profile": "python-mypy@1", "context": {"mode": "post"},
+                    "roles": {"total": {"source": "ledger@1/Amount", "pin": "money@1"}},
+                }},
+                "bindings": {"money@1": row},
+            })
+            profile_run = subprocess.run(
+                cli + ["--project", str(root), "types", "types.json", "--use", "invoice"],
+                cwd=root, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(profile_run.returncode, 0, profile_run.stderr)
+            self.assertEqual(json.loads(profile_run.stdout)["status"], "complete")
+            with self.assertRaises(ValueError):
+                composition.compose({"ontologies": modules, "mappings": {}})
+            custom_composed = composition.compose(
+                {"ontologies": modules, "mappings": {}}, schema=schema,
+            )
+            self.assertIn("ledger@1/Amount", custom_composed["concepts"])
 
     def test_pure_select_api_reuses_composition_and_frozen_records(self) -> None:
         """TEST-469 / AC-85: select is pure over composed input and returns frozen records."""
@@ -729,6 +1126,16 @@ class MappingTests(unittest.TestCase):
             result = type_mapping.select(catalog, composed, "invoice")
         self.assertEqual(catalog, catalog_before)
         self.assertEqual(composed, composed_before)
+        with mock.patch.object(type_mapping.vocabulary, "load",
+                               side_effect=AssertionError("select must not read the vocabulary profile")):
+            pure = type_mapping.select(catalog, composed, "invoice")
+        self.assertEqual(pure, result)
+        proxy_result = type_mapping.select(
+            types.MappingProxyType(copy.deepcopy(catalog)),
+            types.MappingProxyType(copy.deepcopy(composed)),
+            "invoice",
+        )
+        self.assertEqual(proxy_result, result)
         assert isinstance(result, type_mapping.Selection)
         with self.assertRaises(FrozenInstanceError):
             result.use = "other"  # type: ignore[misc]

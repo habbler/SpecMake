@@ -1787,7 +1787,7 @@
         "input:examples/typed-accounting/ontology.json:file:": "2e4b625113cb07866f2a7a92973448fb7afabb722e34143dc633de3d1c3360d7",
         "input:examples/typed-accounting/types.json:file:": "365ab31d6c81081a15829ca7c2e46391de609cced02b84627124023534191384",
         "input:implementations/python/composition.py:function:composition.bridges": "2a4d543ce2d39da147ec7b65579ca0099636e86290fa112f34ec904d438d47f4",
-        "input:implementations/python/composition.py:function:composition.compose": "c76c7ac5a7c70e2f83b75ff1d9013be0f5156c142a423aeb4302fb4f2cd060a5",
+        "input:implementations/python/composition.py:function:composition.compose": "7e6c78bf24a24cde8a757e1e2dafe00e135b25c9891d06c2e47bd66d63bc3b3b",
         "input:implementations/python/composition.py:function:composition.endpoint": "4d7f8f395625955d8610e1826568a59816e8362c148b780b3914fb18f7a03660",
         "input:implementations/python/composition.py:function:composition.resolve": "c38fa5ee9b23b2cb8a492dd61ade17f7b047e8d976dc70ce0c547779e7ae48d7",
         "input:implementations/python/incremental.py:function:incremental.canonical": "ca74060cb84f75d3ed3e27599274b6f5cbbe0a91ed2ecbf692882ec27342256a",
@@ -1796,19 +1796,19 @@
         "input:implementations/python/project.py:function:project.local": "26f5300fa59dfe613e79501daf0f692f2be39da6481bcc350c19b9f137ad6504",
         "input:implementations/python/records.py:function:records.load": "547d6b9e16aa035b5247ef1b4f668c0497adbd29cc7f87949ac9f3b23e961be1",
         "input:implementations/python/specmake.py:function:specmake.main": "fe12f3ffed09a432815332ebdcd779f944e073b73d5e6fe4792b4fefff2c1d40",
-        "input:implementations/python/type_mapping.py:file:": "c7a2627fcf11353e430182874bb99d7fe7a680a8e4cea6313cd4f30e8f43621e",
+        "input:implementations/python/type_mapping.py:file:": "ee50f6830281d5d51f02a314550fa1482d877655b46a1f026d84c0df2d80c1eb",
         "input:implementations/python/vocabulary.py:function:vocabulary.registry": "a66ee5b1f9351793c75b2f8dfa60632c19f3742655073619b871c166cd4a4dbd",
         "input:ontology/semantic-index.json:file:": "0fe955ac34f2a34fe1ea6a3a765650cdebeb7d4edbc38f0e505de57afe1211d7",
-        "subject:implementations/python/type_mapping.py:file:": "c7a2627fcf11353e430182874bb99d7fe7a680a8e4cea6313cd4f30e8f43621e"
+        "subject:implementations/python/type_mapping.py:file:": "ee50f6830281d5d51f02a314550fa1482d877655b46a1f026d84c0df2d80c1eb"
       },
       "kind": "control_comparison",
       "observation_id": "OBS-85-MAPPING",
       "producer": "readiness-runner",
       "run_id": "run-OBS-85-MAPPING",
-      "source_sha256": "c7a2627fcf11353e430182874bb99d7fe7a680a8e4cea6313cd4f30e8f43621e",
+      "source_sha256": "ee50f6830281d5d51f02a314550fa1482d877655b46a1f026d84c0df2d80c1eb",
       "target": "python",
       "test_digests": {
-        "tests/python/test_type_mapping.py": "92dacdd2ad714c92325c64bab8c5d680a26b2ef01f69b8fd6e9b3272320a804a"
+        "tests/python/test_type_mapping.py": "6a5065ddd77bc699f0881cc6f3185e9df8fff73b102ba9ffe21afd376e5708f7"
       }
     }
   ],
