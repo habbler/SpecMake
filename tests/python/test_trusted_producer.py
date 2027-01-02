@@ -39,6 +39,7 @@ NEW_CLAIMS = (
     "CLM-83-BENCHMARK",
     "CLM-84-FINGERPRINT",
     "CLM-85-MAPPING",
+    "CLM-86-PARALLEL",
 )
 
 
@@ -851,10 +852,15 @@ class TrustedProducerTests(unittest.TestCase):
             evaluator.EXPECTED_CASE_DIGESTS["AC-85"],
             "056caaccec13c1b1fe193970ddc034480b005225a8ebba26204108322b7648a7",
         )
+        self.assertEqual(
+            evaluator.EXPECTED_CASE_DIGESTS["AC-86"],
+            "b8724d1d04ea72a0c3a50614e443f5f94091bd09ea1dd8eb53c9541f69d31556",
+        )
         for claim_id, digest in {
             "CLM-83-BENCHMARK": "9c7897caf25199c0fab50e8f0ec0c9ad33ae5a44879f76adb8b4b3f091c7df55",
             "CLM-84-FINGERPRINT": "06e48e53f09e91aace99a6308ec437b1be416b6899db47a26cfdd76657c50ae9",
             "CLM-85-MAPPING": "4e75c8579ea41e178112aa97ae309e74c85ba20e9ed3f43c17a8518d4f63acf7",
+            "CLM-86-PARALLEL": "1325146000d88b4d1c388b606fad2f77831b3456d5ed8e11c6afaaecdcd30850",
         }.items():
             self.assertEqual(
                 hashlib.sha256(evaluator._canonical(evaluator.EXPECTED_OBSERVATIONS[claim_id]).encode()).hexdigest(),
@@ -1098,6 +1104,41 @@ class TrustedProducerTests(unittest.TestCase):
         self.assertEqual(evaluator.EXPECTED_CLAIM_RESULTS["CLM-83-BENCHMARK"]["leaf"]["changed_nodes"], ["FR-108"])
         self.assertEqual(evaluator.EXPECTED_CLAIM_RESULTS["CLM-84-FINGERPRINT"]["repeated"]["repeats"], 9)
         self.assertEqual(evaluator.EXPECTED_CLAIM_RESULTS["CLM-84-FINGERPRINT"]["failed_retry"]["retries"], 1)
+        parallel = evaluator.EXPECTED_CLAIM_RESULTS["CLM-86-PARALLEL"]
+        self.assertEqual(parallel["passing"]["native_inventory"], [
+            "test_alpha.AlphaOne.test_one",
+            "test_alpha.AlphaOne.test_two",
+            "test_alpha.AlphaTwo.test_three",
+            "test_beta.BetaOne.test_one",
+            "test_beta.BetaTwo.test_two",
+            "test_gamma.GammaOne.test_one",
+            "test_gamma.GammaTwo.test_two",
+        ])
+        self.assertEqual(parallel["failing"]["receipt_result"], "incomplete")
+        self.assertEqual(parallel["focused"]["selected_ids"], [
+            "test_alpha.AlphaOne.test_alpha_one",
+            "test_alpha.AlphaTwo.test_alpha_two",
+            "test_beta.BetaOne.test_beta_fail",
+        ])
+        self.assertEqual(sorted(parallel["fallback"]), ["custom_suite", "duplicate_ids", "load_tests"])
+        self.assertTrue(parallel["passing"]["jobs2_overlap"])
+        self.assertTrue(parallel["passing"]["receipt_fresh_write_jobs2"])
+        self.assertTrue(parallel["focused"]["jobs2_overlap"])
+        self.assertTrue(parallel["failing"]["fresh_receipt_written"])
+        self.assertTrue(parallel["fallback"]["load_tests"]["fresh_receipt_written"])
+        faulty_result = evaluator.EXPECTED_OBSERVATIONS["CLM-86-PARALLEL"]["faulty"]["result"]
+        self.assertTrue(faulty_result["receipt_skip_control"]["skipped_receipt_write_rejected"])
+        self.assertTrue(faulty_result["dead_setup_overlap_control"]["stale_setup_not_overlap"])
+        self.assertTrue(faulty_result["serial_worker_control"]["serial_not_overlap"])
+        self.assertTrue(faulty_result["over_budget_control"]["over_budget_detected"])
+        self.assertTrue(faulty_result["timeout_group_reap_control"]["group_cleanup_complete"])
+        self.assertTrue(faulty_result["liveness_unavailable_control"]["explicitly_unavailable"])
+        self.assertTrue(faulty_result["liveness_unavailable_control"]["overlap_rejected"])
+        self.assertTrue(faulty_result["liveness_unavailable_control"]["no_leak_rejected"])
+        self.assertEqual(
+            evaluator.EXPECTED_FAULTY_REASONS["CLM-86-PARALLEL"],
+            "worker exit without result kept prior receipt unchanged and was refused as complete",
+        )
 
         with self.subTest(case='CLM-83-BENCHMARK actual CLI observations'):
             with tempfile.TemporaryDirectory() as tmp:
@@ -1196,6 +1237,8 @@ class TrustedProducerTests(unittest.TestCase):
                 wrong_result["good"]["result"]["leaf"]["changed_nodes"] = ["FR-108", "FR-109"]
             elif claim_id == "CLM-84-FINGERPRINT":
                 wrong_result["good"]["result"]["repeated"]["calls"] = 9
+            elif claim_id == "CLM-86-PARALLEL":
+                wrong_result["good"]["result"]["passing"]["jobs2_overlap"] = False
             else:
                 wrong_result["good"]["result"]["ambiguity"]["codes"] = []
             with self.assertRaises(SystemExit):

@@ -18,10 +18,12 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 from urllib.parse import urlsplit
 
 
@@ -6187,6 +6189,2096 @@ def _scenario_type_mapping(root: Path) -> dict:
         return {"good": good, "faulty": faulty}
 
 
+# CLM-86-PARALLEL: independent producer controls for bounded parallel Python verification.
+_PARALLEL_PASSING_SPECS = {
+    "test_alpha": [("AlphaOne", ("test_one", "test_two")), ("AlphaTwo", ("test_three",))],
+    "test_beta": [("BetaOne", ("test_one",)), ("BetaTwo", ("test_two",))],
+    "test_gamma": [("GammaOne", ("test_one",)), ("GammaTwo", ("test_two",))],
+}
+_PARALLEL_FAILING_SPECS = {
+    "test_alpha": [("AlphaOne", ("test_one", "test_two")), ("AlphaTwo", ("test_three",))],
+    "test_broken": [("BrokenModule", ("test_broken_module",))],
+    "test_class_broken": [("BrokenClass", ("test_broken_class",))],
+    "test_outcomes": [(
+        "Outcomes",
+        ("test_error", "test_expected", "test_fail", "test_pass", "test_skip", "test_unexpected"),
+    )],
+}
+_PARALLEL_FOCUSED_SPECS = {
+    "test_alpha": [("AlphaOne", ("test_alpha_one",)), ("AlphaTwo", ("test_alpha_two",))],
+    "test_beta": [("BetaOne", ("test_beta_fail",)), ("BetaTwo", ("test_beta_other",))],
+    "test_gamma": [("GammaOne", ("test_gamma_pass",))],
+}
+_PARALLEL_FOCUSED_SELECTED_SPECS = {
+    "test_alpha": [("AlphaOne", ("test_alpha_one",)), ("AlphaTwo", ("test_alpha_two",))],
+    "test_beta": [("BetaOne", ("test_beta_fail",))],
+}
+_PARALLEL_FOCUSED_LINKS = (
+    ("TEST-01", "test_alpha.AlphaOne.test_alpha_one", "test_alpha.py", "def test_alpha_one("),
+    ("TEST-02", "test_alpha.AlphaTwo.test_alpha_two", "test_alpha.py", "def test_alpha_two("),
+    ("TEST-03", "test_beta.BetaOne.test_beta_fail", "test_beta.py", "def test_beta_fail("),
+)
+_PARALLEL_FOCUSED_SELECTED = [
+    "test_alpha.AlphaOne.test_alpha_one",
+    "test_alpha.AlphaTwo.test_alpha_two",
+    "test_beta.BetaOne.test_beta_fail",
+]
+_PARALLEL_FOCUSED_OUTCOMES = {
+    "test_alpha.AlphaOne.test_alpha_one": "passed",
+    "test_alpha.AlphaTwo.test_alpha_two": "passed",
+    "test_beta.BetaOne.test_beta_fail": "failed",
+}
+_PARALLEL_FOCUSED_REFERENCE_PASSED = [
+    "test_alpha.AlphaOne.test_alpha_one",
+    "test_alpha.AlphaTwo.test_alpha_two",
+    "test_beta.BetaTwo.test_beta_other",
+    "test_gamma.GammaOne.test_gamma_pass",
+]
+_PARALLEL_FAILING_PASSED = [
+    "test_alpha.AlphaOne.test_one",
+    "test_alpha.AlphaOne.test_two",
+    "test_alpha.AlphaTwo.test_three",
+    "test_outcomes.Outcomes.test_pass",
+]
+_PARALLEL_CUSTOM_SPECS = {
+    "test_alpha": [("AlphaOne", ("test_alpha_one",))],
+}
+_PARALLEL_FALLBACK_SPECS = {
+    "load_tests": [
+        "test_alpha.AlphaOne.test_alpha_one",
+        "test_custom.CustomCase.test_custom",
+    ],
+    "custom_suite": [
+        "test_alpha.AlphaOne.test_alpha_one",
+        "test_custom_suite.CustomCase.test_custom",
+    ],
+    "duplicate_ids": [
+        "test_alpha.AlphaOne.test_alpha_one",
+        "test_duplicate.DuplicateCase.test_one",
+        "test_duplicate.DuplicateCase.test_one",
+    ],
+}
+_PARALLEL_CRASH_SPECS = {
+    "test_ok": [("Ok", ("test_ok",))],
+    "test_crash": [("Crash", ("test_crash",))],
+}
+_PARALLEL_MUTATION_SPECS = {
+    "test_ok": [("Ok", ("test_ok",))],
+    "test_mutate": [("Mutate", ("test_mutate",))],
+}
+_PARALLEL_GOOD_REASON = "parallel verification observation mismatch"
+_PARALLEL_FAULTY_REASON = (
+    "worker exit without result kept prior receipt unchanged and was refused as complete"
+)
+
+
+def _parallel_spec_inventory(specs: dict) -> list[str]:
+    inventory: list[str] = []
+    for module in sorted(specs):
+        for class_name, tests in sorted(specs[module], key=lambda item: item[0]):
+            for test in sorted(tests):
+                inventory.append(f"{module}.{class_name}.{test}")
+    return inventory
+
+
+def _parallel_expected_counts(specs: dict) -> dict[str, int]:
+    counts: dict[str, int] = {}
+
+    def add(key: str) -> None:
+        counts[key] = counts.get(key, 0) + 1
+
+    for module in sorted(specs):
+        add(f"module_setup:{module}")
+        add(f"module_teardown:{module}")
+        for class_name, tests in sorted(specs[module], key=lambda item: item[0]):
+            full_class = f"{module}.{class_name}"
+            add(f"class_setup:{full_class}")
+            add(f"class_teardown:{full_class}")
+            for test in sorted(tests):
+                test_id = f"{full_class}.{test}"
+                add(f"test_start:{test_id}")
+                add(f"test_end:{test_id}")
+    return counts
+
+
+def _parallel_expected_result() -> dict:
+    passing_inventory = _parallel_spec_inventory(_PARALLEL_PASSING_SPECS)
+    failing_inventory = _parallel_spec_inventory(_PARALLEL_FAILING_SPECS)
+    focused_inventory = _parallel_spec_inventory(_PARALLEL_FOCUSED_SPECS)
+    return {
+        "passing": {
+            "exit_codes": {"default": 0, "jobs1": 0, "jobs2": 0, "jobs4": 0},
+            "native_inventory": passing_inventory,
+            "native_discovery_matches": True,
+            "receipt_equal_default_jobs1": True,
+            "receipt_equal_jobs1_jobs2": True,
+            "receipt_equal_jobs1_jobs4": True,
+            "receipt_fresh_write_jobs1": True,
+            "receipt_fresh_write_jobs2": True,
+            "receipt_fresh_write_jobs4": True,
+            "live_pid_observation_available": True,
+            "receipt_result": "passed",
+            "receipt_keys_exact": True,
+            "sorted_passed": True,
+            "passed_exact": True,
+            "reference_order_native": True,
+            "jobs1_order_native": True,
+            "fixture_counts_exact": {
+                "reference": True, "jobs1": True, "jobs2": True, "jobs4": True,
+            },
+            "jobs2_per_module_order_native": True,
+            "jobs4_per_module_order_native": True,
+            "jobs2_overlap": True,
+            "jobs2_within_cap": True,
+            "jobs4_overlap": True,
+            "jobs4_within_cap": True,
+            "jobs4_bounded_by_units": True,
+            "jobs1_serial_only": True,
+            "feedback_history_equal_default_jobs1": True,
+            "feedback_history_preserved_jobs2": True,
+            "feedback_history_preserved_jobs4": True,
+            "jobs2_timing_valid": True,
+            "jobs4_timing_valid": True,
+            "jobs2_parallel_feedback_valid": True,
+            "jobs4_parallel_feedback_valid": True,
+            "protocol_noise_emitted": True,
+            "protocol_noise_isolated": True,
+        },
+        "failing": {
+            "exit_codes": {"reference": 1, "jobs2": 1},
+            "native_inventory": failing_inventory,
+            "native_discovery_matches": True,
+            "passed_exact": True,
+            "receipt_equal": True,
+            "fresh_receipt_written": True,
+            "receipt_result": "incomplete",
+            "receipt_keys_exact": True,
+            "sorted_passed": True,
+            "feedback_history_preserved": True,
+            "fixture_counts_equal": True,
+            "module_test_orders_equal": True,
+            "jobs2_parallel_feedback_valid": True,
+        },
+        "focused": {
+            "reference_exit": 1,
+            "reference_passed_exact": True,
+            "reference_receipt_incomplete": True,
+            "native_inventory": focused_inventory,
+            "native_discovery_matches": True,
+            "preview_exit": 0,
+            "preview_no_events": True,
+            "preview_receipt_unchanged": True,
+            "preview_history_unchanged": True,
+            "preview_timing_unchanged": True,
+            "jobs1_exit": 1,
+            "jobs2_exit": 1,
+            "selected_ids": list(_PARALLEL_FOCUSED_SELECTED),
+            "selected_exact_jobs1": True,
+            "selected_exact_jobs2": True,
+            "jobs1_order_native": True,
+            "timing_scope_focused_jobs1": True,
+            "timing_scope_focused_jobs2": True,
+            "timing_ids_exact_jobs1": True,
+            "timing_ids_exact_jobs2": True,
+            "timing_outcomes_exact_jobs1": True,
+            "timing_outcomes_exact_jobs2": True,
+            "fixture_counts_exact_jobs1": True,
+            "fixture_counts_exact_jobs2": True,
+            "fixture_counts_equal": True,
+            "per_module_order_native": True,
+            "jobs2_overlap": True,
+            "jobs2_within_cap": True,
+            "live_pid_observation_available": True,
+            "receipt_unchanged": True,
+            "history_unchanged": True,
+        },
+        "custom": {
+            "preview_exit": 0,
+            "preview_no_invocations": True,
+            "preview_no_events": True,
+            "preview_receipt_unchanged": True,
+            "preview_history_unchanged": True,
+            "preview_timing_unchanged": True,
+            "run_exit": 0,
+            "invocations": 1,
+            "no_events": True,
+            "timing_runner_command": True,
+            "timing_empty_tests": True,
+            "timing_unavailable_reason": True,
+            "receipt_unchanged": True,
+            "history_unchanged": True,
+            "reason_reported": True,
+        },
+        "fallback": {
+            kind: {
+                "exit_codes": {"reference": 0, "jobs2": 0},
+                "native_inventory": list(expected_ids),
+                "native_discovery_matches": True,
+                "passed_exact": True,
+                "receipt_equal": True,
+                "fresh_receipt_written": True,
+                "receipt_keys_exact": True,
+                "sorted_passed": True,
+                "events_equal_reference": True,
+                "native_order_equal": True,
+                "fallback_reported": True,
+                "serial_only": True,
+                "live_pid_observation_available": True,
+                "history_unchanged": True,
+                "jobs2_parallel_feedback_valid": True,
+            }
+            for kind, expected_ids in _PARALLEL_FALLBACK_SPECS.items()
+        },
+        "ordered": {
+            "jobs1_exit": 0,
+            "jobs1_receipt_equal": True,
+            "jobs1_fresh_receipt_written": True,
+            "jobs1_feedback_mode": "ordered",
+            "jobs1_fallback_null": True,
+            "jobs1_order_native": True,
+            "jobs1_counts_exact": True,
+            "plan_exit": 0,
+            "plan_no_events": True,
+            "plan_receipt_unchanged": True,
+            "plan_history_unchanged": True,
+            "plan_diagnostic_valid": True,
+            "failfast_exit": 0,
+            "failfast_receipt_unchanged": True,
+            "failfast_history_unchanged": True,
+            "failfast_diagnostic_valid": True,
+            "failfast_events_native": True,
+            "parallel_rejected": True,
+            "parallel_rejected_no_events": True,
+            "parallel_rejected_receipt_unchanged": True,
+            "parallel_rejected_history_unchanged": True,
+        },
+        "invalid": {
+            "recorder_rejected": True,
+            "recorder_no_events": True,
+            "recorder_receipt_unchanged": True,
+            "recorder_history_unchanged": True,
+            "focused_rejected": True,
+            "focused_no_events": True,
+            "focused_receipt_unchanged": True,
+            "focused_history_unchanged": True,
+        },
+        "mutation": {
+            "nonzero_result": True,
+            "receipt_unchanged": True,
+            "complete_passing": False,
+            "history_unchanged": True,
+            "overlap_started": True,
+            "no_leaked_worker": True,
+            "live_pid_observation_available": True,
+        },
+    }
+
+
+_PARALLEL_EXPECTED_GOOD = _parallel_expected_result()
+_PARALLEL_EXPECTED_FAULTY = {
+    "exit_code": 1,
+    "json_valid": True,
+    "result": {
+        "zero_exit": {
+            "nonzero_result": True,
+            "receipt_unchanged": True,
+            "complete_passing": False,
+            "overlap_started": True,
+            "no_leaked_worker": True,
+            "live_pid_observation_available": True,
+        },
+        "seven_exit": {
+            "nonzero_result": True,
+            "receipt_unchanged": True,
+            "complete_passing": False,
+            "overlap_started": True,
+            "no_leaked_worker": True,
+            "live_pid_observation_available": True,
+        },
+        "receipt_skip_control": {
+            "skipped_receipt_write_rejected": True,
+        },
+        "dead_setup_overlap_control": {
+            "stale_setup_not_overlap": True,
+            "live_pid_observation_available": True,
+        },
+        "serial_worker_control": {
+            "serial_not_overlap": True,
+            "live_pid_observation_available": True,
+        },
+        "over_budget_control": {
+            "over_budget_detected": True,
+            "no_leaked_worker": True,
+            "live_pid_observation_available": True,
+        },
+        "timeout_group_reap_control": {
+            "timed_out": True,
+            "group_cleanup_complete": True,
+            "live_pid_observation_available": True,
+        },
+        "liveness_unavailable_control": {
+            "explicitly_unavailable": True,
+            "overlap_rejected": True,
+            "no_leak_rejected": True,
+        },
+    },
+    "reason": _PARALLEL_FAULTY_REASON,
+}
+
+
+def _parallel_event_path(project: Path) -> Path:
+    return project / ".build/parallel-events.jsonl"
+
+
+def _parallel_receipt(project: Path) -> bytes:
+    path = project / "metadata/provenance/tests.json"
+    return path.read_bytes() if path.is_file() else b""
+
+
+def _parallel_receipt_value(project: Path) -> dict | None:
+    return _feedback_receipt_value(_parallel_receipt(project))
+
+
+def _parallel_history(project: Path) -> bytes:
+    path = project / ".build/test-feedback.json"
+    return path.read_bytes() if path.is_file() else b""
+
+
+def _parallel_timing_bytes(project: Path) -> bytes:
+    path = project / ".build/test-timings.json"
+    return path.read_bytes() if path.is_file() else b""
+
+
+def _parallel_timing(project: Path) -> dict | None:
+    return _feedback_json(project / ".build/test-timings.json")
+
+
+def _parallel_feedback(project: Path) -> dict | None:
+    return _feedback_json(project / ".build/test-parallel-feedback.json")
+
+
+def _parallel_read_events(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    events: list[dict] = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            value = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            events.append(value)
+    return events
+
+
+def _parallel_clear_events(project: Path) -> None:
+    _parallel_event_path(project).unlink(missing_ok=True)
+    (project / ".build/parallel-controller.json").unlink(missing_ok=True)
+    shutil.rmtree(project / ".build/parallel-gate", ignore_errors=True)
+
+
+def _parallel_event_facts(events: list[dict]) -> dict:
+    counts: dict[str, int] = {}
+    test_starts: list[str] = []
+    pids: set[int] = set()
+    for event in events:
+        phase = event.get("phase")
+        name = event.get("name")
+        pid = event.get("pid")
+        if isinstance(pid, int) and not isinstance(pid, bool):
+            pids.add(pid)
+        if isinstance(phase, str) and isinstance(name, str):
+            key = f"{phase}:{name}"
+            counts[key] = counts.get(key, 0) + 1
+        if phase == "test_start" and isinstance(name, str):
+            test_starts.append(name)
+    per_module: dict[str, list[str]] = {}
+    for test_id in test_starts:
+        per_module.setdefault(test_id.split(".", 1)[0], []).append(test_id)
+    return {
+        "counts": counts,
+        "test_starts": test_starts,
+        "per_module": per_module,
+        "pids": pids,
+    }
+
+
+def _parallel_event_pairs(events: list[dict]) -> list[tuple[object, object]]:
+    return [(event.get("phase"), event.get("name")) for event in events]
+
+
+def _parallel_pid_alive(pid: int) -> bool | None:
+    """Portable process liveness probe; None means liveness is unavailable."""
+    if type(pid) is not int or pid <= 0:
+        return False
+    if os.name == "posix":
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        except OSError:
+            return None
+        return True
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            handle = kernel32.OpenProcess(0x1000 | 0x00100000, False, pid)
+            if not handle:
+                error = ctypes.get_last_error()
+                if error == 5:
+                    return True
+                return False if error == 87 else None
+            try:
+                code = ctypes.c_ulong()
+                if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                    return None
+                return code.value == 259
+            finally:
+                kernel32.CloseHandle(handle)
+        except Exception:
+            return None
+    return None
+
+
+def _parallel_pid_running(pid: int) -> bool | None:
+    alive = _parallel_pid_alive(pid)
+    if alive is not True:
+        return alive
+    if os.name == "posix":
+        try:
+            stat = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8")
+        except OSError:
+            return True
+        close = stat.rfind(")")
+        if close != -1:
+            fields = stat[close + 2:].split()
+            if fields and fields[0] == "Z":
+                return False
+    return True
+
+
+def _parallel_live_pids(
+    pids: set[int], *, running_only: bool = False,
+) -> tuple[list[int], bool]:
+    available = _parallel_pid_alive(os.getpid()) is True
+    probe = _parallel_pid_running if running_only else _parallel_pid_alive
+    live: list[int] = []
+    for pid in sorted(pids):
+        state = probe(pid)
+        if state is None:
+            available = False
+        elif state:
+            live.append(pid)
+    return live, available
+
+
+def _parallel_wait_pids(pids: set[int], timeout: float) -> tuple[list[int], bool]:
+    deadline = time.monotonic() + timeout
+    available = True
+    while True:
+        live, ok = _parallel_live_pids(pids)
+        available = available and ok
+        if not live or time.monotonic() >= deadline:
+            return live, available
+        time.sleep(0.02)
+
+
+def _parallel_terminate_group(proc: subprocess.Popen[str], *, hard: bool = False) -> None:
+    if os.name == "posix":
+        sig = signal.SIGKILL if hard else signal.SIGTERM
+        try:
+            os.killpg(proc.pid, sig)
+        except (ProcessLookupError, PermissionError, OSError):
+            try:
+                if hard:
+                    proc.kill()
+                else:
+                    proc.terminate()
+            except OSError:
+                pass
+    elif os.name == "nt":
+        try:
+            subprocess.run(
+                ["taskkill", "/T", "/F", "/PID", str(proc.pid)],
+                capture_output=True, text=True, check=False,
+            )
+        except OSError:
+            try:
+                proc.kill()
+            except OSError:
+                pass
+    else:
+        try:
+            if hard:
+                proc.kill()
+            else:
+                proc.terminate()
+        except OSError:
+            pass
+
+
+def _parallel_controller(project: Path) -> dict | None:
+    return _feedback_json(project / ".build/parallel-controller.json")
+
+
+def _parallel_controller_available(controller: dict | None) -> bool:
+    return isinstance(controller, dict) and controller.get("liveness_available") is True
+
+
+def _parallel_controller_overlap(controller: dict | None) -> bool:
+    return (
+        _parallel_controller_available(controller)
+        and bool(controller.get("barrier_overlap_observed"))
+        and isinstance(controller.get("max_pending_live"), int)
+        and controller["max_pending_live"] >= 2
+        and isinstance(controller.get("max_live_workers"), int)
+        and controller["max_live_workers"] >= 2
+    )
+
+
+def _parallel_controller_max_live(controller: dict | None) -> int:
+    if isinstance(controller, dict) and isinstance(controller.get("max_live_workers"), int):
+        return int(controller["max_live_workers"])
+    return -1
+
+
+def _parallel_controller_no_leak(controller: dict | None) -> bool:
+    return (
+        _parallel_controller_available(controller)
+        and controller.get("live_after_exit_count") == 0
+        and controller.get("cleanup_complete") is True
+    )
+
+
+def _parallel_seed_receipt(project: Path, label: str) -> bytes:
+    payload = json.dumps({"result": f"stale-{label}"}, sort_keys=True).encode("utf-8")
+    path = project / "metadata/provenance/tests.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(payload)
+    return payload
+
+
+def _parallel_fresh_receipt(project: Path, reference: bytes, seeded: bytes) -> bool:
+    current = _parallel_receipt(project)
+    return current != seeded and current == reference
+
+
+def _parallel_control_script(directory: Path, name: str, source: str) -> Path:
+    path = directory / ".build" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(source, encoding="utf-8")
+    return path
+
+
+_PARALLEL_CONTROL_HEADER = """import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+
+_ROOT = pathlib.Path(__file__).resolve().parents[1]
+_EVENTS = _ROOT / ".build" / "parallel-events.jsonl"
+_GATE = _ROOT / ".build" / "parallel-gate"
+
+def log(phase, name, module, pid):
+    _EVENTS.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps({"phase": phase, "name": name, "module": module, "pid": pid}, sort_keys=True) + "\\n"
+    fd = os.open(str(_EVENTS), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    try:
+        os.write(fd, payload.encode("utf-8"))
+    finally:
+        os.close(fd)
+"""
+
+_PARALLEL_DEAD_SETUP_SCRIPT = _PARALLEL_CONTROL_HEADER + """
+if len(sys.argv) > 1 and sys.argv[1] == "child":
+    log("module_setup", "fake_dead", "fake_dead", os.getpid())
+    sys.exit(0)
+
+child = subprocess.Popen([sys.executable, "-B", __file__, "child"])
+child.wait()
+log("module_setup", "fake_live", "fake_live", os.getpid())
+release = _GATE / "fake_live.release"
+deadline = time.monotonic() + 3.0
+while not release.exists() and time.monotonic() < deadline:
+    time.sleep(0.01)
+log("module_teardown", "fake_live", "fake_live", os.getpid())
+"""
+
+_PARALLEL_OVER_BUDGET_SCRIPT = _PARALLEL_CONTROL_HEADER + """
+if len(sys.argv) > 1:
+    idx = sys.argv[1]
+    log("module_setup", f"fake_{idx}", f"fake_{idx}", os.getpid())
+    release = _GATE / f"fake_{idx}.release"
+    deadline = time.monotonic() + 5.0
+    while not release.exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    log("module_teardown", f"fake_{idx}", f"fake_{idx}", os.getpid())
+    sys.exit(0)
+
+children = [subprocess.Popen([sys.executable, "-B", __file__, str(i)]) for i in range(3)]
+for child in children:
+    child.wait()
+"""
+
+_PARALLEL_HANG_SCRIPT = _PARALLEL_CONTROL_HEADER + """
+if len(sys.argv) > 1 and sys.argv[1] == "child":
+    log("module_setup", "hang_child", "hang_child", os.getpid())
+    time.sleep(30)
+    sys.exit(0)
+
+child = subprocess.Popen([sys.executable, "-B", __file__, "child"])
+child.wait()
+"""
+
+_PARALLEL_ONE_MODULE_SCRIPT = _PARALLEL_CONTROL_HEADER + """
+log("module_setup", "fake_one", "fake_one", os.getpid())
+time.sleep(0.1)
+log("module_teardown", "fake_one", "fake_one", os.getpid())
+"""
+
+
+def _parallel_per_module(specs: dict) -> dict[str, list[str]]:
+    result: dict[str, list[str]] = {}
+    for module in sorted(specs):
+        result[module] = [test_id for test_id in _parallel_spec_inventory(specs) if test_id.startswith(module + ".")]
+    return result
+
+
+def _parallel_reason_reported(output: str, records: list[dict | None] | tuple = ()) -> bool:
+    for record in records:
+        if isinstance(record, dict):
+            for key in ("fallback_reason", "unavailable_reason", "reason"):
+                value = record.get(key)
+                if isinstance(value, str) and value.strip():
+                    return True
+    for line in output.lower().splitlines():
+        if any(key in line for key in ("parallel", "worker", "--jobs", "serial")) and any(
+            reason in line
+            for reason in (
+                "unavailable", "fallback", "serial", "unsupported", "cannot",
+                "not support", "single", "once",
+            )
+        ):
+            return True
+    return False
+
+
+def _parallel_timing_facts(
+    project: Path,
+    expected_ids: list[str],
+    *,
+    scope: str,
+    expected_outcomes: dict[str, str] | None = None,
+) -> dict[str, bool]:
+    record = _parallel_timing(project)
+    if not isinstance(record, dict):
+        return {
+            "scope_focused": False, "ids_exact": False, "outcomes_exact": False,
+            "runner_unittest": False, "unavailable_absent": False,
+        }
+    tests = record.get("tests")
+    ids: list[str] = []
+    outcomes: dict[str, str] = {}
+    if isinstance(tests, list):
+        for item in tests:
+            if not isinstance(item, dict):
+                continue
+            test_id = item.get("id")
+            outcome = item.get("outcome")
+            if isinstance(test_id, str) and isinstance(outcome, str):
+                ids.append(test_id)
+                outcomes[test_id] = outcome
+    return {
+        "scope_focused": record.get("scope") == scope,
+        "ids_exact": ids == sorted(expected_ids),
+        "outcomes_exact": expected_outcomes is not None and outcomes == expected_outcomes,
+        "runner_unittest": record.get("runner") == "python-unittest",
+        "unavailable_absent": record.get("unavailable_reason") is None,
+    }
+
+
+def _parallel_feedback_valid(project: Path) -> bool:
+    record = _parallel_feedback(project)
+    return (
+        isinstance(record, dict)
+        and type(record.get("version")) is int
+        and bool(record)
+    )
+
+
+def _parallel_receipt_facts(
+    project: Path, expected_passed: list[str]
+) -> dict:
+    raw = _parallel_receipt(project)
+    value = _feedback_receipt_value(raw)
+    passed = value.get("passed") if isinstance(value, dict) else None
+    return {
+        "raw": raw,
+        "value": value,
+        "keys_exact": isinstance(value, dict) and set(value) == {"inputs", "result", "passed"},
+        "result": value.get("result") if isinstance(value, dict) else None,
+        "sorted_passed": isinstance(passed, list) and passed == sorted(passed),
+        "passed_exact": passed == sorted(expected_passed),
+    }
+
+
+def _parallel_diagnostic_valid(
+    project: Path,
+    mode: str,
+    expected_order: list[str],
+    expected_executed: list[str],
+    expected_unstarted: list[str],
+) -> bool:
+    record = _feedback_record(project, "test-feedback-diagnostic.json")
+    if not isinstance(record, dict):
+        return False
+    revision = _git(project, "rev-parse", "HEAD")
+    if not _feedback_diagnostic_fields_ok(record, mode, revision):
+        return False
+    planned = _feedback_planned_tests(record)
+    return (
+        planned == expected_order
+        and record.get("executed") == expected_executed
+        and record.get("unstarted") == expected_unstarted
+        and record.get("first_failure_seconds") is None
+        and record.get("fallback_reason") is None
+    )
+
+
+def _parallel_module_source(
+    module: str,
+    classes: list[tuple[str, tuple[str, ...]]],
+    *,
+    fail: set[str] | None = None,
+    error: set[str] | None = None,
+    skip: set[str] | None = None,
+    expected_failure: set[str] | None = None,
+    unexpected_success: set[str] | None = None,
+    module_error: bool = False,
+    class_error: set[str] | None = None,
+    noisy: bool = False,
+    crash: tuple[str, int] | None = None,
+    mutate: str | None = None,
+    extra: str = "",
+) -> str:
+    fail = fail or set()
+    error = error or set()
+    skip = skip or set()
+    expected_failure = expected_failure or set()
+    unexpected_success = unexpected_success or set()
+    class_error = class_error or set()
+    lines = [
+        "import json",
+        "import os",
+        "import pathlib",
+        "import sys",
+        "import time",
+        "import unittest",
+        "",
+        "_ROOT = pathlib.Path(__file__).resolve().parents[2]",
+        "_EVENTS = _ROOT / '.build' / 'parallel-events.jsonl'",
+        "_GATE = _ROOT / '.build' / 'parallel-gate'",
+        "",
+        "def _log(phase, name):",
+        "    _EVENTS.parent.mkdir(parents=True, exist_ok=True)",
+        "    payload = json.dumps({'phase': phase, 'name': name, 'module': __name__, 'pid': os.getpid()}, sort_keys=True) + '\\n'",
+        "    fd = os.open(str(_EVENTS), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)",
+        "    try:",
+        "        os.write(fd, payload.encode('utf-8'))",
+        "    finally:",
+        "        os.close(fd)",
+        "",
+        "def _gate():",
+        "    release = _GATE / (__name__ + '.release')",
+        "    deadline = time.monotonic() + 15.0",
+        "    while not release.exists() and time.monotonic() < deadline:",
+        "        time.sleep(0.01)",
+        "    if not release.exists():",
+        "        _log('gate_timeout', __name__)",
+        "",
+    ]
+    if module_error:
+        lines += [
+            "def setUpModule():",
+            "    _log('module_setup', __name__)",
+            "    raise RuntimeError('module setup boom')",
+            "",
+        ]
+    else:
+        lines += [
+            "def setUpModule():",
+            "    _log('module_setup', __name__)",
+            "    _gate()",
+        ]
+        if noisy:
+            lines += [
+                "    print('{\"result\": \"passed\", \"passed\": [\"foreign.module.Foreign.test_fake\"]}', flush=True)",
+                "    print('{\"error\": \"fake protocol\"}', file=sys.stderr, flush=True)",
+            ]
+        lines += [
+            "",
+            "def tearDownModule():",
+            "    _log('module_teardown', __name__)",
+            "",
+        ]
+    for class_name, tests in classes:
+        lines.append(f"class {class_name}(unittest.TestCase):")
+        if class_name in class_error:
+            lines += [
+                "    @classmethod",
+                "    def setUpClass(cls):",
+                "        _log('class_setup', f'{__name__}.{cls.__name__}')",
+                "        raise RuntimeError('class setup boom')",
+            ]
+        else:
+            lines += [
+                "    @classmethod",
+                "    def setUpClass(cls):",
+                "        _log('class_setup', f'{__name__}.{cls.__name__}')",
+                "    @classmethod",
+                "    def tearDownClass(cls):",
+                "        _log('class_teardown', f'{__name__}.{cls.__name__}')",
+                "    def setUp(self):",
+                "        _log('test_start', self.id())",
+                "    def tearDown(self):",
+                "        _log('test_end', self.id())",
+            ]
+        for test in tests:
+            if test in expected_failure or test in unexpected_success:
+                lines.append("    @unittest.expectedFailure")
+            lines.append(f"    def {test}(self):")
+            if crash is not None and test == crash[0]:
+                lines += [f"        os._exit({crash[1]})"]
+            elif test in expected_failure:
+                lines += ["        self.assertEqual(1, 2)"]
+            elif test in error:
+                lines += ["        raise RuntimeError('seeded error')"]
+            elif test in fail:
+                lines += ["        self.assertEqual(1, 2)"]
+            elif test in skip:
+                lines += ["        self.skipTest('seeded skip')"]
+            elif test == mutate:
+                lines += [
+                    "        pathlib.Path('metadata/evidence-sentinel.txt').write_text('mutated\\n', encoding='utf-8')",
+                    "        self.assertTrue(True)",
+                ]
+            else:
+                lines += ["        self.assertTrue(True)"]
+        lines.append("")
+    if extra:
+        lines.append(extra)
+    return "\n".join(lines)
+
+
+def _parallel_fixture(root: Path, destination: Path, kind: str) -> Path:
+    destination.mkdir(parents=True)
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
+    shutil.copytree(root / "implementations", destination / "implementations", ignore=ignore)
+    (destination / "tools").mkdir()
+    shutil.copy2(root / "tools/record_checks.py", destination / "tools/record_checks.py")
+    (destination / "ontology").mkdir()
+    shutil.copy2(root / "ontology/semantic-index.json", destination / "ontology/semantic-index.json")
+    (destination / ".gitignore").write_text(".build/\n__pycache__/\n", encoding="utf-8")
+    config = (
+        '[project]\nname = "ParallelFixture"\nschema = 1\nworkspace = "."\n\n'
+        '[sources]\nsections = ["specs/*.md"]\n'
+    )
+    if kind == "custom":
+        config += '\n[test]\ncommand = ["{python}", "tools/custom_test.py"]\n'
+    (destination / "specmake.toml").write_text(config, encoding="utf-8")
+    (destination / "specs").mkdir()
+    (destination / "specs/base.md").write_text(
+        "# Base\n\n## FR-01 Existing\nBase.\n\n## FR-02 Other\nOther.\n\n"
+        "## FM-01 Existing\nBase.\n\n## FM-02 Other\nOther.\n\n"
+        "## AC-01 Existing\nBase.\n\n## AC-02 Other\nOther.\n",
+        encoding="utf-8",
+    )
+    _write_json(destination / "metadata/dependencies/trace.json", {
+        "FM-01": ["FR-01"], "AC-01": ["FM-01"],
+        "FR-02": ["FR-01"], "FM-02": ["FR-02"], "AC-02": ["FM-02"],
+    })
+    _write_json(destination / "metadata/development.json", {
+        "evidence_inputs": [
+            "tests/python/*.py", "metadata/*.json", "metadata/evidence-sentinel.txt", "specs/*.md",
+        ],
+        "requirements": {
+            "FR-01": ["implemented", "Parallel fixture.", ["AC-01"]],
+            "FR-02": ["implemented", "Other fixture scope.", ["AC-02"]],
+        },
+        "milestones": [],
+    })
+    _write_json(destination / "metadata/relevance.json", {
+        "requirement": {"FR-01": None, "FR-02": None},
+        "component": {"Runner": None},
+        "process": {"Verify": None},
+        "contexts": {
+            "verify": {"requirement": "FR-01", "component": "Runner", "process": "Verify"},
+            "other": {"requirement": "FR-02", "component": "Runner", "process": "Verify"},
+        },
+        "flows": [],
+        "steps": [],
+    })
+    (destination / "metadata/evidence-sentinel.txt").write_text("original\n", encoding="utf-8")
+    (destination / "metadata/provenance").mkdir(parents=True)
+    (destination / "metadata/provenance/tests.json").write_bytes(b'{"result":"sentinel"}')
+    tests = destination / "tests/python"
+    tests.mkdir(parents=True)
+    semantic_nodes: dict[str, object] = {
+        "FR-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        "FR-02": {"properties": {"relevancy": [{"requirement": "FR-02"}]}},
+        "FM-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        "FM-02": {"properties": {"relevancy": [{"requirement": "FR-02"}]}},
+        "AC-01": {"properties": {"relevancy": [{"requirement": "FR-01"}]}},
+        "AC-02": {"properties": {"relevancy": [{"requirement": "FR-02"}]}},
+    }
+    edges: list[dict[str, object]] = []
+
+    def add_links(links: tuple) -> None:
+        for node_id, test_id, filename, text in links:
+            semantic_nodes[node_id] = {
+                "kind": "Test",
+                "regions": [{
+                    "path": f"tests/python/{filename}", "role": "declaration", "ordinal": 0,
+                    "text": text, "prefix": "\n    ",
+                }],
+            }
+            edges.append({
+                "id": f"{node_id}-FR-01", "source": node_id, "target": "FR-01",
+                "relation": "verifies", "property": "whole@1", "context": {"target": "python"},
+                "standing": "accepted", "origin": "authored", "basis": {"case": "AC-01"},
+            })
+
+    if kind == "passing":
+        for module, classes in _PARALLEL_PASSING_SPECS.items():
+            (tests / f"{module}.py").write_text(
+                _parallel_module_source(module, classes, noisy=module == "test_gamma"),
+                encoding="utf-8",
+            )
+    elif kind == "failing":
+        (tests / "test_alpha.py").write_text(
+            _parallel_module_source("test_alpha", _PARALLEL_FAILING_SPECS["test_alpha"]),
+            encoding="utf-8",
+        )
+        (tests / "test_broken.py").write_text(
+            _parallel_module_source(
+                "test_broken", _PARALLEL_FAILING_SPECS["test_broken"], module_error=True,
+            ),
+            encoding="utf-8",
+        )
+        (tests / "test_class_broken.py").write_text(
+            _parallel_module_source(
+                "test_class_broken", _PARALLEL_FAILING_SPECS["test_class_broken"],
+                class_error={"BrokenClass"},
+            ),
+            encoding="utf-8",
+        )
+        (tests / "test_outcomes.py").write_text(
+            _parallel_module_source(
+                "test_outcomes", _PARALLEL_FAILING_SPECS["test_outcomes"],
+                fail={"test_fail"}, error={"test_error"}, skip={"test_skip"},
+                expected_failure={"test_expected"}, unexpected_success={"test_unexpected"},
+            ),
+            encoding="utf-8",
+        )
+    elif kind == "focused":
+        (tests / "test_alpha.py").write_text(
+            _parallel_module_source("test_alpha", _PARALLEL_FOCUSED_SPECS["test_alpha"]),
+            encoding="utf-8",
+        )
+        (tests / "test_beta.py").write_text(
+            _parallel_module_source(
+                "test_beta", _PARALLEL_FOCUSED_SPECS["test_beta"], fail={"test_beta_fail"},
+            ),
+            encoding="utf-8",
+        )
+        (tests / "test_gamma.py").write_text(
+            _parallel_module_source("test_gamma", _PARALLEL_FOCUSED_SPECS["test_gamma"]),
+            encoding="utf-8",
+        )
+        add_links(_PARALLEL_FOCUSED_LINKS)
+    elif kind == "custom":
+        (tests / "test_alpha.py").write_text(
+            _parallel_module_source("test_alpha", _PARALLEL_CUSTOM_SPECS["test_alpha"]),
+            encoding="utf-8",
+        )
+        (destination / "tools/custom_test.py").write_text(
+            "import pathlib\n"
+            "path = pathlib.Path('.build/custom-invocations.log')\n"
+            "path.parent.mkdir(parents=True, exist_ok=True)\n"
+            "with path.open('a', encoding='utf-8') as handle:\n"
+            "    handle.write('run\\n')\n",
+            encoding="utf-8",
+        )
+        add_links(((
+            "TEST-01", "test_alpha.AlphaOne.test_alpha_one", "test_alpha.py", "def test_alpha_one(",
+        ),))
+    elif kind == "load_tests":
+        (tests / "test_alpha.py").write_text(
+            _parallel_module_source("test_alpha", [("AlphaOne", ("test_alpha_one",))]),
+            encoding="utf-8",
+        )
+        (tests / "test_custom.py").write_text(
+            _parallel_module_source(
+                "test_custom", [("CustomCase", ("test_custom",))],
+                extra="\ndef load_tests(loader, tests, pattern):\n"
+                      "    return loader.loadTestsFromTestCase(CustomCase)\n",
+            ),
+            encoding="utf-8",
+        )
+    elif kind == "custom_suite":
+        (tests / "test_alpha.py").write_text(
+            _parallel_module_source("test_alpha", [("AlphaOne", ("test_alpha_one",))]),
+            encoding="utf-8",
+        )
+        (tests / "test_custom_suite.py").write_text(
+            _parallel_module_source(
+                "test_custom_suite", [("CustomCase", ("test_custom",))],
+                extra="\nclass CustomSuite(unittest.TestSuite):\n    pass\n\n"
+                      "def load_tests(loader, tests, pattern):\n"
+                      "    return CustomSuite([CustomCase('test_custom')])\n",
+            ),
+            encoding="utf-8",
+        )
+    elif kind == "duplicate_ids":
+        (tests / "test_alpha.py").write_text(
+            _parallel_module_source("test_alpha", [("AlphaOne", ("test_alpha_one",))]),
+            encoding="utf-8",
+        )
+        (tests / "test_duplicate.py").write_text(
+            _parallel_module_source(
+                "test_duplicate", [("DuplicateCase", ("test_one",))],
+                extra="\ndef load_tests(loader, tests, pattern):\n"
+                      "    return unittest.TestSuite([DuplicateCase('test_one'), DuplicateCase('test_one')])\n",
+            ),
+            encoding="utf-8",
+        )
+    elif kind in ("crash_zero", "crash_seven"):
+        code = 0 if kind == "crash_zero" else 7
+        (tests / "test_ok.py").write_text(
+            _parallel_module_source("test_ok", _PARALLEL_CRASH_SPECS["test_ok"]),
+            encoding="utf-8",
+        )
+        (tests / "test_crash.py").write_text(
+            _parallel_module_source(
+                "test_crash", _PARALLEL_CRASH_SPECS["test_crash"], crash=("test_crash", code),
+            ),
+            encoding="utf-8",
+        )
+    elif kind == "mutation":
+        (tests / "test_ok.py").write_text(
+            _parallel_module_source("test_ok", _PARALLEL_MUTATION_SPECS["test_ok"]),
+            encoding="utf-8",
+        )
+        (tests / "test_mutate.py").write_text(
+            _parallel_module_source(
+                "test_mutate", _PARALLEL_MUTATION_SPECS["test_mutate"], mutate="test_mutate",
+            ),
+            encoding="utf-8",
+        )
+    else:
+        raise RuntimeError(f"unknown parallel fixture kind {kind}")
+    _write_json(destination / "metadata/semantic.json", {
+        "version": "1", "nodes": semantic_nodes, "edges": edges,
+    })
+    _git(destination, "init", "-q")
+    _git(destination, "config", "user.name", "Parallel Fixture")
+    _git(destination, "config", "user.email", "fixture@example.invalid")
+    _git(destination, "add", ".")
+    _git(destination, "commit", "-qm", "parallel fixture")
+    return destination
+
+
+def _parallel_run_command(
+    fixture: Path,
+    command: list[str],
+    *,
+    target: int,
+    total_modules: int,
+    timeout: float = 10.0,
+    process_timeout: float = 30.0,
+    observe_window: float = 0.2,
+) -> subprocess.CompletedProcess[str]:
+    _parallel_clear_events(fixture)
+    gate = fixture / ".build/parallel-gate"
+    gate.mkdir(parents=True, exist_ok=True)
+    events_path = _parallel_event_path(fixture)
+    stop = threading.Event()
+    stats: dict[str, object] = {
+        "liveness_available": _parallel_pid_alive(os.getpid()) is True,
+        "max_live_workers": 0,
+        "max_pending_live": 0,
+        "barrier_overlap_observed": False,
+        "forced_release": False,
+        "tracked_pid_count": 0,
+        "invalid_pid_events": 0,
+    }
+
+    def controller() -> None:
+        processed = 0
+        known_pids: set[int] = set()
+        pending: dict[int, str] = {}
+        started = 0
+        wait_since: float | None = None
+        observe_since: float | None = None
+        forced = False
+        max_live = 0
+        max_pending_live = 0
+        overlap = False
+
+        def release_pending() -> None:
+            for module in set(pending.values()):
+                try:
+                    (gate / f"{module}.release").write_text("release\n", encoding="utf-8")
+                except OSError:
+                    pass
+            pending.clear()
+
+        while not stop.is_set():
+            events = _parallel_read_events(events_path)
+            for event in events[processed:]:
+                phase = event.get("phase")
+                module = event.get("module")
+                pid = event.get("pid")
+                if type(pid) is not int or pid <= 0:
+                    stats["invalid_pid_events"] = int(stats["invalid_pid_events"]) + 1
+                    continue
+                if phase == "module_setup" and isinstance(module, str):
+                    known_pids.add(pid)
+                    pending[pid] = module
+                    started += 1
+                elif phase == "module_teardown":
+                    pending.pop(pid, None)
+            processed = len(events)
+            stats["tracked_pid_count"] = len(known_pids)
+            live_known, ok_known = _parallel_live_pids(known_pids, running_only=True)
+            live_set = set(live_known)
+            if not ok_known:
+                stats["liveness_available"] = False
+            live_count = len(live_known)
+            if live_count > max_live:
+                max_live = live_count
+            for pid in list(pending):
+                if pid not in live_set:
+                    pending.pop(pid, None)
+            pending_count = len(pending)
+            if pending_count > max_pending_live:
+                max_pending_live = pending_count
+            if pending_count >= 2 and live_count >= 2:
+                overlap = True
+            stats["max_live_workers"] = max_live
+            stats["max_pending_live"] = max_pending_live
+            stats["barrier_overlap_observed"] = overlap
+
+            if pending_count:
+                reached = (
+                    forced
+                    or pending_count >= target
+                    or (total_modules is not None and started >= total_modules)
+                )
+                if reached:
+                    if observe_since is None:
+                        observe_since = time.monotonic()
+                    if forced or time.monotonic() - observe_since >= observe_window:
+                        release_pending()
+                        observe_since = None
+                        wait_since = None
+                else:
+                    observe_since = None
+                    if wait_since is None:
+                        wait_since = time.monotonic()
+                    if time.monotonic() - wait_since >= timeout:
+                        forced = True
+                        stats["forced_release"] = True
+                        release_pending()
+                        wait_since = None
+            else:
+                observe_since = None
+                if not pending:
+                    wait_since = None
+            stop.wait(0.01)
+
+    thread = threading.Thread(target=controller, daemon=True)
+    thread.start()
+    popen_kwargs: dict[str, object] = {}
+    if os.name == "posix":
+        popen_kwargs["start_new_session"] = True
+    elif os.name == "nt":
+        popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    proc = subprocess.Popen(
+        command,
+        cwd=fixture,
+        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        **popen_kwargs,
+    )
+    timed_out = False
+    stdout = ""
+    stderr = ""
+    try:
+        try:
+            stdout, stderr = proc.communicate(timeout=process_timeout)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            _parallel_terminate_group(proc)
+            try:
+                stdout, stderr = proc.communicate(timeout=2.0)
+            except subprocess.TimeoutExpired:
+                _parallel_terminate_group(proc, hard=True)
+                stdout, stderr = proc.communicate()
+    finally:
+        stop.set()
+        thread.join(timeout=2.0)
+    stats["process_timed_out"] = timed_out
+    tracked_pids = {
+        pid for pid in _parallel_event_facts(_parallel_read_events(events_path))["pids"]
+        if type(pid) is int and pid > 0
+    }
+    live_after, ok_after = _parallel_wait_pids(tracked_pids, 0.5)
+    if not ok_after:
+        stats["liveness_available"] = False
+    stats["live_after_exit_count"] = len(live_after)
+    cleanup_needed = timed_out or bool(live_after)
+    if cleanup_needed:
+        _parallel_terminate_group(proc, hard=True)
+        live_after_cleanup, ok_cleanup = _parallel_wait_pids(tracked_pids, 1.0)
+        if not ok_cleanup:
+            stats["liveness_available"] = False
+        stats["cleanup_complete"] = not live_after_cleanup and bool(stats["liveness_available"])
+    else:
+        stats["cleanup_complete"] = bool(stats["liveness_available"])
+    _write_json(fixture / ".build/parallel-controller.json", stats)
+    return subprocess.CompletedProcess(command, proc.returncode, stdout, stderr)
+
+
+def _parallel_run_recorder(
+    fixture: Path,
+    args: list[str],
+    *,
+    target: int,
+    total_modules: int,
+    timeout: float = 10.0,
+    process_timeout: float = 30.0,
+    observe_window: float = 0.2,
+) -> subprocess.CompletedProcess[str]:
+    return _parallel_run_command(
+        fixture,
+        [sys.executable, "-B", str(fixture / "tools/record_checks.py"), *args],
+        target=target,
+        total_modules=total_modules,
+        timeout=timeout,
+        process_timeout=process_timeout,
+        observe_window=observe_window,
+    )
+
+
+def _parallel_run_focused(
+    fixture: Path,
+    args: list[str],
+    *,
+    target: int,
+    total_modules: int,
+    timeout: float = 10.0,
+    process_timeout: float = 30.0,
+    observe_window: float = 0.2,
+) -> subprocess.CompletedProcess[str]:
+    return _parallel_run_command(
+        fixture,
+        [
+            sys.executable, "-B", str(fixture / "implementations/python/specmake.py"),
+            "--project", str(fixture), "test", *args,
+        ],
+        target=target,
+        total_modules=total_modules,
+        timeout=timeout,
+        process_timeout=process_timeout,
+        observe_window=observe_window,
+    )
+
+
+def _scenario_parallel(root: Path) -> dict:
+    """Bounded module-level parallel verification controls for CLM-86-PARALLEL."""
+    with tempfile.TemporaryDirectory(prefix="parallel-readiness-") as tmp:
+        base = Path(tmp)
+        passing_inventory = _parallel_spec_inventory(_PARALLEL_PASSING_SPECS)
+        passing_counts = _parallel_expected_counts(_PARALLEL_PASSING_SPECS)
+        failing_inventory = _parallel_spec_inventory(_PARALLEL_FAILING_SPECS)
+        focused_inventory = _parallel_spec_inventory(_PARALLEL_FOCUSED_SPECS)
+        focused_counts = _parallel_expected_counts(_PARALLEL_FOCUSED_SELECTED_SPECS)
+        passing_expected_per_module = _parallel_per_module(_PARALLEL_PASSING_SPECS)
+        focused_expected_per_module = _parallel_per_module(_PARALLEL_FOCUSED_SELECTED_SPECS)
+
+        # Passing fixture: reference, --jobs 1, --jobs 2 and --jobs 4.
+        passing = _parallel_fixture(root, base / "passing", "passing")
+        passing_native = [
+            test_id for group in _feedback_native_plan(passing) for test_id in group["tests"]
+        ]
+        ref_proc = _parallel_run_recorder(
+            passing, [], target=1, total_modules=3, timeout=10.0,
+        )
+        ref_events = _parallel_read_events(_parallel_event_path(passing))
+        ref_facts = _parallel_event_facts(ref_events)
+        ref_receipt = _parallel_receipt(passing)
+        ref_history = _parallel_history(passing)
+        ref_controller = _parallel_controller(passing)
+
+        j1_seed = _parallel_seed_receipt(passing, "jobs1")
+        j1_proc = _parallel_run_recorder(
+            passing, ["--jobs", "1"], target=1, total_modules=3, timeout=10.0,
+        )
+        j1_events = _parallel_read_events(_parallel_event_path(passing))
+        j1_facts = _parallel_event_facts(j1_events)
+        j1_receipt = _parallel_receipt(passing)
+        j1_fresh = _parallel_fresh_receipt(passing, ref_receipt, j1_seed)
+        j1_history = _parallel_history(passing)
+        j1_receipt_facts = _parallel_receipt_facts(passing, passing_inventory)
+        j1_controller = _parallel_controller(passing)
+
+        j2_seed = _parallel_seed_receipt(passing, "jobs2")
+        j2_proc = _parallel_run_recorder(
+            passing, ["--jobs", "2"], target=2, total_modules=3, timeout=10.0,
+        )
+        j2_events = _parallel_read_events(_parallel_event_path(passing))
+        j2_facts = _parallel_event_facts(j2_events)
+        j2_receipt = _parallel_receipt(passing)
+        j2_fresh = _parallel_fresh_receipt(passing, ref_receipt, j2_seed)
+        j2_history = _parallel_history(passing)
+        j2_receipt_facts = _parallel_receipt_facts(passing, passing_inventory)
+        j2_controller = _parallel_controller(passing)
+        j2_timing = _parallel_timing_facts(
+            passing,
+            passing_inventory,
+            scope="full",
+            expected_outcomes={test_id: "passed" for test_id in passing_inventory},
+        )
+
+        j4_seed = _parallel_seed_receipt(passing, "jobs4")
+        j4_proc = _parallel_run_recorder(
+            passing, ["--jobs", "4"], target=3, total_modules=3, timeout=10.0,
+        )
+        j4_events = _parallel_read_events(_parallel_event_path(passing))
+        j4_facts = _parallel_event_facts(j4_events)
+        j4_receipt = _parallel_receipt(passing)
+        j4_fresh = _parallel_fresh_receipt(passing, ref_receipt, j4_seed)
+        j4_history = _parallel_history(passing)
+        j4_controller = _parallel_controller(passing)
+        j4_timing = _parallel_timing_facts(
+            passing,
+            passing_inventory,
+            scope="full",
+            expected_outcomes={test_id: "passed" for test_id in passing_inventory},
+        )
+        noise = "foreign.module.Foreign.test_fake"
+        noise_emitted = noise in (ref_proc.stdout + ref_proc.stderr)
+        noise_isolated = (
+            noise_emitted
+            and j2_proc.returncode == 0
+            and j2_receipt_facts["passed_exact"]
+            and noise not in (j2_receipt_facts["value"] or {}).get("passed", [])
+        )
+        passing_live_available = all(
+            _parallel_controller_available(controller)
+            for controller in (ref_controller, j1_controller, j2_controller, j4_controller)
+        )
+        passing_result = {
+            "exit_codes": {
+                "default": ref_proc.returncode,
+                "jobs1": j1_proc.returncode,
+                "jobs2": j2_proc.returncode,
+                "jobs4": j4_proc.returncode,
+            },
+            "native_inventory": passing_native,
+            "native_discovery_matches": passing_native == passing_inventory,
+            "receipt_equal_default_jobs1": j1_receipt == ref_receipt,
+            "receipt_equal_jobs1_jobs2": j2_receipt == j1_receipt,
+            "receipt_equal_jobs1_jobs4": j4_receipt == j1_receipt,
+            "receipt_fresh_write_jobs1": j1_fresh,
+            "receipt_fresh_write_jobs2": j2_fresh,
+            "receipt_fresh_write_jobs4": j4_fresh,
+            "live_pid_observation_available": passing_live_available,
+            "receipt_result": j2_receipt_facts["result"],
+            "receipt_keys_exact": j2_receipt_facts["keys_exact"],
+            "sorted_passed": j2_receipt_facts["sorted_passed"],
+            "passed_exact": j2_receipt_facts["passed_exact"],
+            "reference_order_native": ref_facts["test_starts"] == passing_inventory,
+            "jobs1_order_native": j1_facts["test_starts"] == passing_inventory,
+            "fixture_counts_exact": {
+                "reference": ref_facts["counts"] == passing_counts,
+                "jobs1": j1_facts["counts"] == passing_counts,
+                "jobs2": j2_facts["counts"] == passing_counts,
+                "jobs4": j4_facts["counts"] == passing_counts,
+            },
+            "jobs2_per_module_order_native": (
+                j2_facts["per_module"] == passing_expected_per_module
+            ),
+            "jobs4_per_module_order_native": (
+                j4_facts["per_module"] == passing_expected_per_module
+            ),
+            "jobs2_overlap": _parallel_controller_overlap(j2_controller),
+            "jobs2_within_cap": (
+                _parallel_controller_available(j2_controller)
+                and _parallel_controller_max_live(j2_controller) <= 2
+            ),
+            "jobs4_overlap": _parallel_controller_overlap(j4_controller),
+            "jobs4_within_cap": (
+                _parallel_controller_available(j4_controller)
+                and _parallel_controller_max_live(j4_controller) <= 4
+            ),
+            "jobs4_bounded_by_units": (
+                _parallel_controller_available(j4_controller)
+                and _parallel_controller_max_live(j4_controller)
+                <= len(_PARALLEL_PASSING_SPECS)
+            ),
+            "jobs1_serial_only": (
+                _parallel_controller_available(j1_controller)
+                and _parallel_controller_max_live(j1_controller) == 1
+            ),
+            "feedback_history_equal_default_jobs1": j1_history == ref_history,
+            "feedback_history_preserved_jobs2": j2_history == j1_history,
+            "feedback_history_preserved_jobs4": j4_history == j1_history,
+            "jobs2_timing_valid": all(j2_timing.values()),
+            "jobs4_timing_valid": all(j4_timing.values()),
+            "jobs2_parallel_feedback_valid": _parallel_feedback_valid(passing),
+            "jobs4_parallel_feedback_valid": _parallel_feedback_valid(passing),
+            "protocol_noise_emitted": noise_emitted,
+            "protocol_noise_isolated": noise_isolated,
+        }
+
+        # Failing fixture: outcome, fixture-error and completeness semantics.
+        failing = _parallel_fixture(root, base / "failing", "failing")
+        failing_native = [
+            test_id for group in _feedback_native_plan(failing) for test_id in group["tests"]
+        ]
+        fail_ref_proc = _parallel_run_recorder(
+            failing, [], target=1, total_modules=4, timeout=10.0,
+        )
+        fail_ref_events = _parallel_read_events(_parallel_event_path(failing))
+        fail_ref_facts = _parallel_event_facts(fail_ref_events)
+        fail_ref_receipt = _parallel_receipt(failing)
+        fail_ref_history = _parallel_history(failing)
+        fail_par_seed = _parallel_seed_receipt(failing, "failing-jobs2")
+        fail_par_proc = _parallel_run_recorder(
+            failing, ["--jobs", "2"], target=1, total_modules=4, timeout=10.0,
+        )
+        fail_par_events = _parallel_read_events(_parallel_event_path(failing))
+        fail_par_facts = _parallel_event_facts(fail_par_events)
+        fail_par_receipt = _parallel_receipt(failing)
+        fail_par_fresh = _parallel_fresh_receipt(failing, fail_ref_receipt, fail_par_seed)
+        fail_par_history = _parallel_history(failing)
+        fail_receipt_facts = _parallel_receipt_facts(failing, _PARALLEL_FAILING_PASSED)
+        failing_result = {
+            "exit_codes": {"reference": fail_ref_proc.returncode, "jobs2": fail_par_proc.returncode},
+            "native_inventory": failing_native,
+            "native_discovery_matches": failing_native == failing_inventory,
+            "passed_exact": fail_receipt_facts["passed_exact"],
+            "receipt_equal": fail_par_receipt == fail_ref_receipt,
+            "fresh_receipt_written": fail_par_fresh,
+            "receipt_result": fail_receipt_facts["result"],
+            "receipt_keys_exact": fail_receipt_facts["keys_exact"],
+            "sorted_passed": fail_receipt_facts["sorted_passed"],
+            "feedback_history_preserved": fail_par_history == fail_ref_history,
+            "fixture_counts_equal": fail_par_facts["counts"] == fail_ref_facts["counts"],
+            "module_test_orders_equal": fail_par_facts["per_module"] == fail_ref_facts["per_module"],
+            "jobs2_parallel_feedback_valid": _parallel_feedback_valid(failing),
+        }
+
+        # Focused fixture: linked selection, preview, failure exit and no receipt renewal.
+        focused = _parallel_fixture(root, base / "focused", "focused")
+        focused_native = [
+            test_id for group in _feedback_native_plan(focused) for test_id in group["tests"]
+        ]
+        focused_ref_proc = _parallel_run_recorder(
+            focused, [], target=1, total_modules=3, timeout=10.0,
+        )
+        focused_ref_controller = _parallel_controller(focused)
+        focused_receipt = _parallel_receipt(focused)
+        focused_history = _parallel_history(focused)
+        focused_timing_before = _parallel_timing_bytes(focused)
+        focused_ref_facts = _parallel_receipt_facts(focused, _PARALLEL_FOCUSED_REFERENCE_PASSED)
+        preview_proc = _parallel_run_focused(
+            focused, ["FR-01", "--list", "--jobs", "2"],
+            target=1, total_modules=3, timeout=10.0,
+        )
+        preview_controller = _parallel_controller(focused)
+        preview_events = _parallel_read_events(_parallel_event_path(focused))
+        preview_result = {
+            "exit": preview_proc.returncode,
+            "no_events": not preview_events,
+            "receipt_unchanged": _parallel_receipt(focused) == focused_receipt,
+            "history_unchanged": _parallel_history(focused) == focused_history,
+            "timing_unchanged": _parallel_timing_bytes(focused) == focused_timing_before,
+        }
+        fj1_proc = _parallel_run_focused(
+            focused, ["FR-01", "--jobs", "1"],
+            target=1, total_modules=2, timeout=10.0,
+        )
+        fj1_controller = _parallel_controller(focused)
+        fj1_events = _parallel_read_events(_parallel_event_path(focused))
+        fj1_facts = _parallel_event_facts(fj1_events)
+        fj1_timing = _parallel_timing_facts(
+            focused, _PARALLEL_FOCUSED_SELECTED,
+            scope="focused", expected_outcomes=_PARALLEL_FOCUSED_OUTCOMES,
+        )
+        fj1_timing_record = _parallel_timing(focused)
+        fj1_receipt_unchanged = _parallel_receipt(focused) == focused_receipt
+        fj1_history_unchanged = _parallel_history(focused) == focused_history
+
+        fj2_proc = _parallel_run_focused(
+            focused, ["FR-01", "--jobs", "2"],
+            target=2, total_modules=2, timeout=10.0,
+        )
+        fj2_controller = _parallel_controller(focused)
+        fj2_events = _parallel_read_events(_parallel_event_path(focused))
+        fj2_facts = _parallel_event_facts(fj2_events)
+        fj2_timing = _parallel_timing_facts(
+            focused, _PARALLEL_FOCUSED_SELECTED,
+            scope="focused", expected_outcomes=_PARALLEL_FOCUSED_OUTCOMES,
+        )
+        fj2_receipt_unchanged = _parallel_receipt(focused) == focused_receipt
+        fj2_history_unchanged = _parallel_history(focused) == focused_history
+        selected = _PARALLEL_FOCUSED_SELECTED
+        focused_result = {
+            "reference_exit": focused_ref_proc.returncode,
+            "reference_passed_exact": focused_ref_facts["passed_exact"],
+            "reference_receipt_incomplete": focused_ref_facts["result"] == "incomplete",
+            "native_inventory": focused_native,
+            "native_discovery_matches": focused_native == focused_inventory,
+            "preview_exit": preview_result["exit"],
+            "preview_no_events": preview_result["no_events"],
+            "preview_receipt_unchanged": preview_result["receipt_unchanged"],
+            "preview_history_unchanged": preview_result["history_unchanged"],
+            "preview_timing_unchanged": preview_result["timing_unchanged"],
+            "jobs1_exit": fj1_proc.returncode,
+            "jobs2_exit": fj2_proc.returncode,
+            "selected_ids": selected,
+            "selected_exact_jobs1": sorted(fj1_facts["test_starts"]) == sorted(selected),
+            "selected_exact_jobs2": sorted(fj2_facts["test_starts"]) == sorted(selected),
+            "jobs1_order_native": fj1_facts["test_starts"] == selected,
+            "timing_scope_focused_jobs1": (
+                isinstance(fj1_timing_record, dict)
+                and fj1_timing_record.get("scope") == "focused"
+            ),
+            "timing_scope_focused_jobs2": (
+                isinstance(_parallel_timing(focused), dict)
+                and (_parallel_timing(focused) or {}).get("scope") == "focused"
+            ),
+            "timing_ids_exact_jobs1": fj1_timing["ids_exact"],
+            "timing_ids_exact_jobs2": fj2_timing["ids_exact"],
+            "timing_outcomes_exact_jobs1": fj1_timing["outcomes_exact"],
+            "timing_outcomes_exact_jobs2": fj2_timing["outcomes_exact"],
+            "fixture_counts_exact_jobs1": fj1_facts["counts"] == focused_counts,
+            "fixture_counts_exact_jobs2": fj2_facts["counts"] == focused_counts,
+            "fixture_counts_equal": fj1_facts["counts"] == fj2_facts["counts"],
+            "per_module_order_native": (
+                fj1_facts["per_module"] == focused_expected_per_module
+                and fj2_facts["per_module"] == focused_expected_per_module
+            ),
+            "jobs2_overlap": _parallel_controller_overlap(fj2_controller),
+            "jobs2_within_cap": (
+                _parallel_controller_available(fj2_controller)
+                and _parallel_controller_max_live(fj2_controller) <= 2
+            ),
+            "live_pid_observation_available": all(
+                _parallel_controller_available(controller)
+                for controller in (
+                    focused_ref_controller, preview_controller, fj1_controller, fj2_controller,
+                )
+            ),
+            "receipt_unchanged": fj1_receipt_unchanged and fj2_receipt_unchanged,
+            "history_unchanged": fj1_history_unchanged and fj2_history_unchanged,
+        }
+
+        # Custom command: unavailable parallelism reason, one invocation, no receipt/history writes.
+        custom = _parallel_fixture(root, base / "custom", "custom")
+        custom_receipt = _parallel_receipt(custom)
+        custom_history_path = custom / ".build/test-feedback.json"
+        custom_history_path.parent.mkdir(parents=True, exist_ok=True)
+        custom_history_path.write_bytes(b'{"sentinel":true}\n')
+        custom_history = custom_history_path.read_bytes()
+        custom_timing_before = _parallel_timing_bytes(custom)
+        invocations_path = custom / ".build/custom-invocations.log"
+        custom_preview = _parallel_run_focused(
+            custom, ["FR-01", "--list", "--jobs", "2"],
+            target=1, total_modules=1, timeout=10.0,
+        )
+        custom_preview_events = _parallel_read_events(_parallel_event_path(custom))
+        custom_preview_invocations = (
+            invocations_path.read_text(encoding="utf-8").splitlines()
+            if invocations_path.is_file() else []
+        )
+        custom_preview_receipt = _parallel_receipt(custom)
+        custom_preview_history = _parallel_history(custom)
+        custom_preview_timing_after = _parallel_timing_bytes(custom)
+        custom_run = _parallel_run_focused(
+            custom, ["FR-01", "--jobs", "2"],
+            target=1, total_modules=1, timeout=10.0,
+        )
+        custom_run_events = _parallel_read_events(_parallel_event_path(custom))
+        custom_invocations = (
+            invocations_path.read_text(encoding="utf-8").splitlines()
+            if invocations_path.is_file() else []
+        )
+        custom_timing = _parallel_timing(custom)
+        custom_parallel_record = _parallel_feedback(custom)
+        custom_result = {
+            "preview_exit": custom_preview.returncode,
+            "preview_no_invocations": not custom_preview_invocations,
+            "preview_no_events": not custom_preview_events,
+            "preview_receipt_unchanged": custom_preview_receipt == custom_receipt,
+            "preview_history_unchanged": custom_preview_history == custom_history,
+            "preview_timing_unchanged": custom_preview_timing_after == custom_timing_before,
+            "run_exit": custom_run.returncode,
+            "invocations": len(custom_invocations),
+            "no_events": not custom_run_events,
+            "timing_runner_command": (
+                isinstance(custom_timing, dict) and custom_timing.get("runner") == "command"
+            ),
+            "timing_empty_tests": (
+                isinstance(custom_timing, dict)
+                and custom_timing.get("tests") == []
+                and custom_timing.get("modules") == []
+            ),
+            "timing_unavailable_reason": (
+                isinstance(custom_timing, dict)
+                and isinstance(custom_timing.get("unavailable_reason"), str)
+                and bool(custom_timing["unavailable_reason"].strip())
+            ),
+            "receipt_unchanged": _parallel_receipt(custom) == custom_receipt,
+            "history_unchanged": _parallel_history(custom) == custom_history,
+            "reason_reported": _parallel_reason_reported(
+                custom_run.stdout + custom_run.stderr, [custom_parallel_record],
+            ),
+        }
+
+        # Unsupported discovery structures: conservative serial reference fallback with reason.
+        fallback_result: dict[str, dict] = {}
+        for kind, expected_ids in _PARALLEL_FALLBACK_SPECS.items():
+            fixture = _parallel_fixture(root, base / f"fallback-{kind}", kind)
+            native_flat = [
+                test_id for group in _feedback_native_plan(fixture) for test_id in group["tests"]
+            ]
+            fb_ref = _parallel_run_recorder(
+                fixture, [], target=1, total_modules=2, timeout=10.0,
+            )
+            fb_ref_controller = _parallel_controller(fixture)
+            fb_ref_receipt = _parallel_receipt(fixture)
+            fb_ref_history = _parallel_history(fixture)
+            fb_ref_events = _parallel_read_events(_parallel_event_path(fixture))
+            fb_par_seed = _parallel_seed_receipt(fixture, f"fallback-{kind}-jobs2")
+            fb_par = _parallel_run_recorder(
+                fixture, ["--jobs", "2"], target=2, total_modules=2, timeout=1.5,
+            )
+            fb_par_controller = _parallel_controller(fixture)
+            fb_par_events = _parallel_read_events(_parallel_event_path(fixture))
+            fb_par_facts = _parallel_event_facts(fb_par_events)
+            fb_par_receipt = _parallel_receipt(fixture)
+            fb_par_fresh = _parallel_fresh_receipt(fixture, fb_ref_receipt, fb_par_seed)
+            fb_par_history = _parallel_history(fixture)
+            fb_receipt_facts = _parallel_receipt_facts(fixture, expected_ids)
+            fb_parallel_record = _parallel_feedback(fixture)
+            fallback_result[kind] = {
+                "exit_codes": {"reference": fb_ref.returncode, "jobs2": fb_par.returncode},
+                "native_inventory": native_flat,
+                "native_discovery_matches": native_flat == expected_ids,
+                "passed_exact": fb_receipt_facts["passed_exact"],
+                "receipt_equal": fb_par_receipt == fb_ref_receipt,
+                "fresh_receipt_written": fb_par_fresh,
+                "receipt_keys_exact": fb_receipt_facts["keys_exact"],
+                "sorted_passed": fb_receipt_facts["sorted_passed"],
+                "events_equal_reference": (
+                    _parallel_event_pairs(fb_par_events) == _parallel_event_pairs(fb_ref_events)
+                ),
+                "native_order_equal": fb_par_facts["test_starts"] == expected_ids,
+                "fallback_reported": _parallel_reason_reported(
+                    fb_par.stdout + fb_par.stderr, [fb_parallel_record],
+                ),
+                "serial_only": (
+                    _parallel_controller_available(fb_par_controller)
+                    and _parallel_controller_max_live(fb_par_controller) == 1
+                    and not _parallel_controller_overlap(fb_par_controller)
+                ),
+                "live_pid_observation_available": (
+                    _parallel_controller_available(fb_ref_controller)
+                    and _parallel_controller_available(fb_par_controller)
+                ),
+                "history_unchanged": fb_par_history == fb_ref_history,
+                "jobs2_parallel_feedback_valid": _parallel_feedback_valid(fixture),
+            }
+
+        # Ordered serial behavior with --jobs 1 unchanged; parallel ordered/plan/fail-fast rejected.
+        ordered_base_receipt = _parallel_receipt(passing)
+        ordered_base_history = _parallel_history(passing)
+        ordered_seed = _parallel_seed_receipt(passing, "ordered-jobs1")
+        ordered_proc = _parallel_run_recorder(
+            passing, ["--ordered", "--jobs", "1"], target=1, total_modules=3, timeout=10.0,
+        )
+        ordered_events = _parallel_read_events(_parallel_event_path(passing))
+        ordered_facts = _parallel_event_facts(ordered_events)
+        ordered_receipt = _parallel_receipt(passing)
+        ordered_fresh = _parallel_fresh_receipt(passing, ordered_base_receipt, ordered_seed)
+        ordered_history = _parallel_history(passing)
+        ordered_record = _feedback_record(passing, "test-feedback.json")
+        plan_proc = _parallel_run_recorder(
+            passing, ["--ordered", "--jobs", "1", "--plan"],
+            target=1, total_modules=3, timeout=10.0,
+        )
+        plan_events = _parallel_read_events(_parallel_event_path(passing))
+        plan_receipt_ok = _parallel_receipt(passing) == ordered_receipt
+        plan_history_ok = _parallel_history(passing) == ordered_history
+        plan_diag_ok = _parallel_diagnostic_valid(
+            passing, "plan", passing_inventory, [], sorted(passing_inventory),
+        )
+        failfast_proc = _parallel_run_recorder(
+            passing, ["--ordered", "--jobs", "1", "--failfast"],
+            target=1, total_modules=3, timeout=10.0,
+        )
+        failfast_events = _parallel_read_events(_parallel_event_path(passing))
+        failfast_facts = _parallel_event_facts(failfast_events)
+        failfast_receipt_ok = _parallel_receipt(passing) == ordered_receipt
+        failfast_history_ok = _parallel_history(passing) == ordered_history
+        failfast_diag_ok = _parallel_diagnostic_valid(
+            passing, "failfast", passing_inventory, passing_inventory, [],
+        )
+        rejected_combinations = (
+            ["--ordered", "--jobs", "2"],
+            ["--ordered", "--plan", "--jobs", "2"],
+            ["--ordered", "--failfast", "--jobs", "2"],
+            ["--plan", "--jobs", "2"],
+            ["--failfast", "--jobs", "2"],
+        )
+        rejected_results = []
+        for args in rejected_combinations:
+            proc = _parallel_run_recorder(
+                passing, args, target=1, total_modules=3, timeout=10.0,
+            )
+            rejected_events = _parallel_read_events(_parallel_event_path(passing))
+            rejected_results.append({
+                "rejected": proc.returncode != 0,
+                "no_events": not rejected_events,
+                "receipt_unchanged": _parallel_receipt(passing) == ordered_receipt,
+                "history_unchanged": _parallel_history(passing) == ordered_history,
+            })
+        ordered_result = {
+            "jobs1_exit": ordered_proc.returncode,
+            "jobs1_receipt_equal": ordered_receipt == ordered_base_receipt,
+            "jobs1_fresh_receipt_written": ordered_fresh,
+            "jobs1_feedback_mode": (
+                ordered_record.get("mode") if isinstance(ordered_record, dict) else None
+            ),
+            "jobs1_fallback_null": (
+                isinstance(ordered_record, dict) and ordered_record.get("fallback_reason") is None
+            ),
+            "jobs1_order_native": ordered_facts["test_starts"] == passing_inventory,
+            "jobs1_counts_exact": ordered_facts["counts"] == passing_counts,
+            "plan_exit": plan_proc.returncode,
+            "plan_no_events": not plan_events,
+            "plan_receipt_unchanged": plan_receipt_ok,
+            "plan_history_unchanged": plan_history_ok,
+            "plan_diagnostic_valid": plan_diag_ok,
+            "failfast_exit": failfast_proc.returncode,
+            "failfast_receipt_unchanged": failfast_receipt_ok,
+            "failfast_history_unchanged": failfast_history_ok,
+            "failfast_diagnostic_valid": failfast_diag_ok,
+            "failfast_events_native": failfast_facts["test_starts"] == passing_inventory,
+            "parallel_rejected": all(item["rejected"] for item in rejected_results),
+            "parallel_rejected_no_events": all(item["no_events"] for item in rejected_results),
+            "parallel_rejected_receipt_unchanged": all(
+                item["receipt_unchanged"] for item in rejected_results
+            ),
+            "parallel_rejected_history_unchanged": all(
+                item["history_unchanged"] for item in rejected_results
+            ),
+        }
+
+        # Invalid budgets rejected before discovery/execution at both CLI entry points.
+        invalid_recorder_results = []
+        for value in ("0", "-1", "abc"):
+            proc = _parallel_run_recorder(
+                passing, [f"--jobs={value}"], target=1, total_modules=3, timeout=10.0,
+            )
+            invalid_events = _parallel_read_events(_parallel_event_path(passing))
+            invalid_recorder_results.append({
+                "rejected": proc.returncode != 0,
+                "no_events": not invalid_events,
+                "receipt_unchanged": _parallel_receipt(passing) == ordered_receipt,
+                "history_unchanged": _parallel_history(passing) == ordered_history,
+            })
+        focused_invalid_receipt = _parallel_receipt(focused)
+        focused_invalid_history = _parallel_history(focused)
+        invalid_focused_results = []
+        for value in ("0", "-1", "abc"):
+            proc = _parallel_run_focused(
+                focused, ["FR-01", f"--jobs={value}"],
+                target=1, total_modules=2, timeout=10.0,
+            )
+            invalid_events = _parallel_read_events(_parallel_event_path(focused))
+            invalid_focused_results.append({
+                "rejected": proc.returncode != 0,
+                "no_events": not invalid_events,
+                "receipt_unchanged": _parallel_receipt(focused) == focused_invalid_receipt,
+                "history_unchanged": _parallel_history(focused) == focused_invalid_history,
+            })
+        invalid_result = {
+            "recorder_rejected": all(item["rejected"] for item in invalid_recorder_results),
+            "recorder_no_events": all(item["no_events"] for item in invalid_recorder_results),
+            "recorder_receipt_unchanged": all(
+                item["receipt_unchanged"] for item in invalid_recorder_results
+            ),
+            "recorder_history_unchanged": all(
+                item["history_unchanged"] for item in invalid_recorder_results
+            ),
+            "focused_rejected": all(item["rejected"] for item in invalid_focused_results),
+            "focused_no_events": all(item["no_events"] for item in invalid_focused_results),
+            "focused_receipt_unchanged": all(
+                item["receipt_unchanged"] for item in invalid_focused_results
+            ),
+            "focused_history_unchanged": all(
+                item["history_unchanged"] for item in invalid_focused_results
+            ),
+        }
+
+        # Mutation during parallel verification must not publish a passing receipt.
+        mutation = _parallel_fixture(root, base / "mutation", "mutation")
+        mutation_before = _parallel_receipt(mutation)
+        mutation_history_before = _parallel_history(mutation)
+        mutation_proc = _parallel_run_recorder(
+            mutation, ["--jobs", "2"], target=2, total_modules=2, timeout=10.0,
+        )
+        mutation_controller = _parallel_controller(mutation)
+        mutation_after_value = _parallel_receipt_value(mutation)
+        mutation_result = {
+            "nonzero_result": mutation_proc.returncode != 0,
+            "receipt_unchanged": _parallel_receipt(mutation) == mutation_before,
+            "complete_passing": (
+                isinstance(mutation_after_value, dict)
+                and mutation_after_value.get("result") == "passed"
+            ),
+            "history_unchanged": _parallel_history(mutation) == mutation_history_before,
+            "overlap_started": _parallel_controller_overlap(mutation_controller),
+            "no_leaked_worker": _parallel_controller_no_leak(mutation_controller),
+            "live_pid_observation_available": _parallel_controller_available(mutation_controller),
+        }
+
+        result = {
+            "passing": passing_result,
+            "failing": failing_result,
+            "focused": focused_result,
+            "custom": custom_result,
+            "fallback": fallback_result,
+            "ordered": ordered_result,
+            "invalid": invalid_result,
+            "mutation": mutation_result,
+        }
+        good_ok = result == _PARALLEL_EXPECTED_GOOD
+        json_valid = (
+            _parallel_receipt_value(passing) is not None
+            and _parallel_receipt_value(failing) is not None
+            and _parallel_receipt_value(focused) is not None
+            and _parallel_receipt_value(custom) is not None
+            and isinstance(_parallel_timing(passing), dict)
+            and isinstance(_parallel_timing(focused), dict)
+            and isinstance(_parallel_timing(custom), dict)
+        )
+        good = {
+            "exit_code": 0 if good_ok else 1,
+            "json_valid": json_valid,
+            "result": result,
+            "reason": "" if good_ok else _PARALLEL_GOOD_REASON,
+        }
+
+        # Faulty controls: worker exit without result, stale receipt skip, serial/dead setup,
+        # over-budget scheduler, and bounded timeout/process-group reaping.
+        crash_results: dict[str, dict] = {}
+        crash_json_valid = True
+        for label, kind in (("zero_exit", "crash_zero"), ("seven_exit", "crash_seven")):
+            fixture = _parallel_fixture(root, base / kind, kind)
+            before = _parallel_receipt(fixture)
+            proc = _parallel_run_recorder(
+                fixture, ["--jobs", "2"], target=2, total_modules=2, timeout=10.0,
+            )
+            controller = _parallel_controller(fixture)
+            after_value = _parallel_receipt_value(fixture)
+            crash_json_valid = crash_json_valid and after_value is not None
+            crash_results[label] = {
+                "nonzero_result": proc.returncode != 0,
+                "receipt_unchanged": _parallel_receipt(fixture) == before,
+                "complete_passing": (
+                    isinstance(after_value, dict) and after_value.get("result") == "passed"
+                ),
+                "overlap_started": _parallel_controller_overlap(controller),
+                "no_leaked_worker": _parallel_controller_no_leak(controller),
+                "live_pid_observation_available": _parallel_controller_available(controller),
+            }
+
+        receipt_control = base / "control-receipt-skip"
+        receipt_control.mkdir()
+        receipt_seed = _parallel_seed_receipt(receipt_control, "receipt-skip")
+        receipt_proc = _parallel_run_command(
+            receipt_control,
+            [sys.executable, "-B", "-c", "pass"],
+            target=1, total_modules=0, timeout=0.2,
+            process_timeout=5.0, observe_window=0.05,
+        )
+        receipt_after = _parallel_receipt(receipt_control)
+        receipt_skip_control = {
+            "skipped_receipt_write_rejected": (
+                receipt_proc.returncode == 0
+                and receipt_after == receipt_seed
+                and not _parallel_fresh_receipt(receipt_control, ref_receipt, receipt_seed)
+            ),
+        }
+
+        dead_dir = base / "control-dead-setup"
+        dead_script = _parallel_control_script(
+            dead_dir, "dead_setup.py", _PARALLEL_DEAD_SETUP_SCRIPT,
+        )
+        dead_proc = _parallel_run_command(
+            dead_dir,
+            [sys.executable, "-B", str(dead_script)],
+            target=2, total_modules=2, timeout=0.4,
+            process_timeout=5.0, observe_window=0.05,
+        )
+        dead_controller = _parallel_controller(dead_dir)
+        dead_setup_control = {
+            "stale_setup_not_overlap": (
+                dead_proc.returncode == 0
+                and _parallel_controller_available(dead_controller)
+                and _parallel_controller_max_live(dead_controller) <= 1
+                and not _parallel_controller_overlap(dead_controller)
+            ),
+            "live_pid_observation_available": _parallel_controller_available(dead_controller),
+        }
+
+        serial_dir = base / "control-serial"
+        serial_fixture = _parallel_fixture(root, serial_dir / "fixture", "passing")
+        serial_proc = _parallel_run_recorder(
+            serial_fixture, [], target=2, total_modules=3, timeout=0.3,
+            process_timeout=10.0, observe_window=0.05,
+        )
+        serial_controller = _parallel_controller(serial_fixture)
+        serial_worker_control = {
+            "serial_not_overlap": (
+                serial_proc.returncode == 0
+                and _parallel_controller_available(serial_controller)
+                and _parallel_controller_max_live(serial_controller) == 1
+                and not _parallel_controller_overlap(serial_controller)
+            ),
+            "live_pid_observation_available": _parallel_controller_available(serial_controller),
+        }
+
+        over_dir = base / "control-over-budget"
+        over_script = _parallel_control_script(
+            over_dir, "over_budget.py", _PARALLEL_OVER_BUDGET_SCRIPT,
+        )
+        over_proc = _parallel_run_command(
+            over_dir,
+            [sys.executable, "-B", str(over_script)],
+            target=2, total_modules=3, timeout=2.0,
+            process_timeout=10.0, observe_window=1.0,
+        )
+        over_controller = _parallel_controller(over_dir)
+        over_budget_control = {
+            "over_budget_detected": (
+                over_proc.returncode == 0
+                and _parallel_controller_available(over_controller)
+                and _parallel_controller_max_live(over_controller) > 2
+            ),
+            "no_leaked_worker": _parallel_controller_no_leak(over_controller),
+            "live_pid_observation_available": _parallel_controller_available(over_controller),
+        }
+
+        timeout_dir = base / "control-timeout"
+        timeout_script = _parallel_control_script(
+            timeout_dir, "hang.py", _PARALLEL_HANG_SCRIPT,
+        )
+        timeout_proc = _parallel_run_command(
+            timeout_dir,
+            [sys.executable, "-B", str(timeout_script)],
+            target=1, total_modules=1, timeout=1.0,
+            process_timeout=1.0, observe_window=0.05,
+        )
+        timeout_controller = _parallel_controller(timeout_dir)
+        timeout_group_reap_control = {
+            "timed_out": (
+                isinstance(timeout_controller, dict)
+                and timeout_controller.get("process_timed_out") is True
+            ),
+            "group_cleanup_complete": (
+                isinstance(timeout_controller, dict)
+                and timeout_controller.get("cleanup_complete") is True
+            ),
+            "live_pid_observation_available": _parallel_controller_available(timeout_controller),
+        }
+
+        liveness_dir = base / "control-liveness-unavailable"
+        liveness_script = _parallel_control_script(
+            liveness_dir, "one_module.py", _PARALLEL_ONE_MODULE_SCRIPT,
+        )
+        original_pid_alive = _parallel_pid_alive
+        try:
+            globals()["_parallel_pid_alive"] = lambda _pid: None
+            _parallel_run_command(
+                liveness_dir,
+                [sys.executable, "-B", str(liveness_script)],
+                target=1, total_modules=1, timeout=0.2,
+                process_timeout=5.0, observe_window=0.05,
+            )
+            liveness_controller = _parallel_controller(liveness_dir)
+        finally:
+            globals()["_parallel_pid_alive"] = original_pid_alive
+        liveness_unavailable_control = {
+            "explicitly_unavailable": not _parallel_controller_available(liveness_controller),
+            "overlap_rejected": not _parallel_controller_overlap(liveness_controller),
+            "no_leak_rejected": not _parallel_controller_no_leak(liveness_controller),
+        }
+
+        faulty_results = {
+            **crash_results,
+            "receipt_skip_control": receipt_skip_control,
+            "dead_setup_overlap_control": dead_setup_control,
+            "serial_worker_control": serial_worker_control,
+            "over_budget_control": over_budget_control,
+            "timeout_group_reap_control": timeout_group_reap_control,
+            "liveness_unavailable_control": liveness_unavailable_control,
+        }
+        faulty_json_valid = (
+            crash_json_valid
+            and all(
+                isinstance(controller, dict)
+                for controller in (
+                    dead_controller, serial_controller, over_controller,
+                    timeout_controller, liveness_controller,
+                )
+            )
+        )
+        faulty_ok = faulty_results == _PARALLEL_EXPECTED_FAULTY["result"]
+        faulty = {
+            "exit_code": 1 if faulty_ok else 0,
+            "json_valid": faulty_json_valid,
+            "result": faulty_results,
+            "reason": (
+                _PARALLEL_FAULTY_REASON
+                if faulty_ok
+                else "worker exit control did not keep prior receipt and refuse complete passing"
+            ),
+        }
+        return {"good": good, "faulty": faulty}
+
+
 SCENARIOS = {
     "CLM-58-BOUNDARY": _scenario_mutation_boundary,
     "CLM-73-COVERAGE": _scenario_coverage,
@@ -6206,6 +8298,7 @@ SCENARIOS = {
     "CLM-83-BENCHMARK": _scenario_benchmark,
     "CLM-84-FINGERPRINT": _scenario_fingerprint,
     "CLM-85-MAPPING": _scenario_type_mapping,
+    "CLM-86-PARALLEL": _scenario_parallel,
 }
 
 EXPECTED_CASE_DIGESTS = {
@@ -6223,6 +8316,7 @@ EXPECTED_CASE_DIGESTS = {
     "AC-83": "215cbf692989e8b493afbb0f68e06092a75b70989f17184131c1c17d4652e75b",
     "AC-84": "ecc541aebe6d31423be2c9e8af542aaf3b3f6b2fa589962f7f070caeb960f81a",
     "AC-85": "056caaccec13c1b1fe193970ddc034480b005225a8ebba26204108322b7648a7",
+    "AC-86": "b8724d1d04ea72a0c3a50614e443f5f94091bd09ea1dd8eb53c9541f69d31556",
 }
 
 # Independently frozen from evaluator-owned fixtures and reviewed acceptance revisions.
@@ -6876,6 +8970,16 @@ EXPECTED_OBSERVATIONS['CLM-85-MAPPING'] = {
 }
 EXPECTED_CLAIM_RESULTS['CLM-85-MAPPING'] = _TYPE_MAPPING_EXPECTED_RESULT
 EXPECTED_FAULTY_REASONS['CLM-85-MAPPING'] = _TYPE_MAPPING_FAULTY_REASON
+
+EXPECTED_OBSERVATIONS['CLM-86-PARALLEL'] = {
+    'good': {
+        'exit_code': 0, 'json_valid': True, 'reason': '',
+        'result': _PARALLEL_EXPECTED_GOOD,
+    },
+    'faulty': _PARALLEL_EXPECTED_FAULTY,
+}
+EXPECTED_CLAIM_RESULTS['CLM-86-PARALLEL'] = _PARALLEL_EXPECTED_GOOD
+EXPECTED_FAULTY_REASONS['CLM-86-PARALLEL'] = _PARALLEL_FAULTY_REASON
 
 
 def _internal_scenario(claim_id: str, project: Path) -> dict:
